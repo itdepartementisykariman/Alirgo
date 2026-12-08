@@ -10,6 +10,8 @@ Perusahaan bergerak ketika setiap bagian tahu apa yang sudah dikerjakan dan apa 
 
 **Alirgo menghubungkan pekerjaan itu dalam satu sistem.** Setiap tim bisa bekerja dari data yang sama, sementara manajemen bisa melihat proses mana yang sudah selesai, apa yang masih tertahan, dan di mana keputusan perlu diambil. Dengan begitu, perusahaan bisa menangani lebih banyak transaksi, tim, dan cabang sambil tetap memegang kendali atas operasionalnya.
 
-**Tagline Indonesia***Operasional terhubung. Bisnis terus bergerak.*
+**Tagline Indonesia**\
+*Operasional terhubung. Bisnis terus bergerak.*
 
-**Tagline Inggris***Connected operations. Business moves forward.*
+**Tagline Inggris**\
+*Connected operations. Business moves forward.*
