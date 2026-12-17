@@ -1169,7 +1169,7 @@ Jalur kedua (lane Approver, diputuskan 16 Des 2026, DOC-25 B2/TA-08): pasangan a
 
 ### 3.17 SWL-17 Voucher Pengeluaran (WFT-08, usulan)
 
-> **Usulan.** Swimlane ini menggambar template WFT-08 di [DOC-24 §10.9](Usulan-Modul-Workflow_DOC-24.md) (modul workflow dipilih 17 Des 2026, OQ-WF-01 ditutup, DOC-25 K5), serta FR-PU-021 dan BR-OPS-031 di [DOC-18](DOC-18_SRS-OPS_Operations-Modules-Requirements.md). Voucher Pengeluaran (`DISBURSEMENT_VOUCHER`) adalah dokumen internal Finance per tagihan; entitasnya masih usulan (DOC-20 §4.6A). Entitasnya masih perlu rancangan fisik sebelum dibangun.
+> **Usulan.** Swimlane ini menggambar template WFT-08 di [DOC-24 §10.9](Usulan-Modul-Workflow_DOC-24.md) (modul workflow dipilih 17 Des 2026, OQ-WF-01 ditutup, DOC-25 K5), serta FR-PU-021 dan BR-OPS-031 di [DOC-18](../acuan/spesifikasi/Kebutuhan-Modul-Operasional_DOC-18.md). Voucher Pengeluaran (`DISBURSEMENT_VOUCHER`) adalah dokumen internal Finance per tagihan; entitasnya masih usulan (DOC-20 §4.6A). Entitasnya masih perlu rancangan fisik sebelum dibangun.
 
 ```mermaid
 flowchart LR
