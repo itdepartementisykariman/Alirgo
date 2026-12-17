@@ -2,6 +2,23 @@
 
 Dokumen bisnis Alirgo: kebutuhan, alur proses, hasil meeting, aturan, dan panduan. Dokumen teknis (ERD, database, diagram, spesifikasi) ada di branch [`functional-architectures`](https://github.com/itdepartementisykariman/Alirgo/tree/functional-architectures/sisi-teknis).
 
+## Per modul
+
+Mulai dari modul yang ingin dibaca. Dokumen sedang dipindah satu per satu dari format per jenis (`DOC-xx`) ke format per modul.
+
+| Modul | Milestone | Buka |
+|---|---|---|
+| Fondasi: pembulatan, PT, tahun buku, dan akses user | M1 | [alur](modul/fondasi/alur.md) · [aturan](modul/fondasi/aturan.md) · [keputusan](modul/fondasi/keputusan.md) |
+| Modul lain | M0, M2–M17 | Belum dipindah, pakai dokumen acuan di bawah |
+
+| File | Menjawab |
+|---|---|
+| `alur.md` | Siapa melakukan apa, dan urutannya |
+| `aturan.md` | Aturan yang dijalankan sistem dan nilai yang perlu ditetapkan |
+| `keputusan.md` | Apa yang sudah diputuskan dan apa yang masih perlu dijawab |
+
+## Dokumen acuan (`DOC-xx`)
+
 | Folder | Isi |
 |---|---|
 | [01-kebutuhan-bisnis](01-kebutuhan-bisnis) | DOC-01 BRD, DOC-13 struktur organisasi, profil bisnis |
@@ -13,8 +30,8 @@ Dokumen bisnis Alirgo: kebutuhan, alur proses, hasil meeting, aturan, dan pandua
 | [07-bahan-procurement](07-bahan-procurement) | Flow chart dan form dari tim Procurement |
 | [08-rencana-kerja](08-rencana-kerja) | Task list ALIRGO_ERP |
 
-Keputusan terbaru ada di [DOC-25](03-hasil-meeting/DOC-25_REG_Telaah-AL20-35-dan-Inventaris-Data.md) §5.1 dan pertanyaan terbuka di §7. File HTML perlu diunduh dulu, lalu dibuka di browser; Kartu Alur memerlukan `kartu-glosarium.js` di folder yang sama.
+Keputusan terbaru lintas modul ada di [DOC-25](03-hasil-meeting/DOC-25_REG_Telaah-AL20-35-dan-Inventaris-Data.md) §5.1 dan pertanyaan terbuka di §7. File HTML perlu diunduh dulu, lalu dibuka di browser; Kartu Alur memerlukan `kartu-glosarium.js` di folder yang sama.
 
 ## Sumber
 
-Disalin dari repositori ERP_Architectures, commit `25d9262` (17 Des 2026), ditambah Alur-Procurement-Lama-vs-Baru yang belum di-commit di sana. Isi dokumen tidak diubah, kecuali tautan antar-dokumen yang disesuaikan dengan folder baru.
+Folder `01` sampai `08` disalin dari repositori ERP_Architectures, commit `25d9262` (17 Des 2026), ditambah Alur-Procurement-Lama-vs-Baru yang belum di-commit di sana. Isinya tidak diubah, kecuali tautan antar-dokumen yang disesuaikan dengan folder baru. Folder `modul` disusun dari dokumen-dokumen itu.
