@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISYKARIMAN ERP — Menu & Screen Mockup</title>
+<style>
+:root{
+  --bg:#f4f6f9;--panel:#fff;--ink:#1d2530;--muted:#667085;--line:#e3e7ee;--soft:#f0f3f7;
+  --side:#18212d;--side-ink:#c9d2de;--side-muted:#7f8b9b;--side-hover:#232f3f;--side-active:#2c3c52;
+  --brand:#2f6fde;--brand-soft:#e8f0fd;--ok:#16794c;--ok-soft:#e3f4ea;--warn:#a15c00;--warn-soft:#fdf0dc;
+  --bad:#b42318;--bad-soft:#fde8e6;--info:#475467;--info-soft:#eef1f5;--radius:8px;
+  font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:14px;color:var(--ink);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);height:100vh;display:grid;grid-template-rows:52px 1fr;overflow:hidden}
+button,select,input{font:inherit;color:inherit}
+/* header */
+header{display:flex;align-items:center;gap:12px;padding:0 14px;background:var(--panel);border-bottom:1px solid var(--line)}
+.brand{font-weight:700;letter-spacing:.2px;display:flex;align-items:center;gap:8px;min-width:200px}
+.brand i{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:6px;background:var(--brand);color:#fff;font-style:normal;font-size:13px}
+.hsp{flex:1}
+.ctl{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12px}
+.ctl select{border:1px solid var(--line);border-radius:6px;padding:5px 8px;background:var(--panel);font-size:13px;color:var(--ink)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:var(--panel);padding:5px 10px;cursor:pointer;font-size:12px;font-weight:600;color:var(--muted)}
+.seg button.on{background:var(--brand);color:#fff}
+.tbtn{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:5px 10px;cursor:pointer;font-size:12px}
+.tbtn.on{background:var(--brand-soft);border-color:var(--brand);color:var(--brand)}
+/* layout */
+.app{display:grid;grid-template-columns:260px 1fr;min-height:0}
+aside.side{background:var(--side);color:var(--side-ink);overflow:auto;padding:10px 0 20px}
+.search{margin:0 12px 8px;position:relative}
+.search input{width:100%;border:1px solid #2c3746;background:#111923;color:var(--side-ink);border-radius:6px;padding:7px 9px;font-size:13px}
+.menu{margin:2px 0}
+.mhead{display:flex;align-items:center;gap:9px;padding:8px 14px;cursor:pointer;font-weight:600;font-size:13px;user-select:none}
+.mhead:hover{background:var(--side-hover)}
+.mhead svg{width:16px;height:16px;flex:none;opacity:.85}
+.mhead .car{margin-left:auto;transition:transform .15s;opacity:.6}
+.menu.closed .car{transform:rotate(-90deg)}
+.menu.closed .mbody{display:none}
+.grp{padding:8px 14px 3px 39px;font-size:10.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--side-muted)}
+.it{display:flex;align-items:center;gap:6px;padding:6px 14px 6px 39px;cursor:pointer;font-size:13px;color:var(--side-ink);border-left:3px solid transparent}
+.it:hover{background:var(--side-hover)}
+.it.act{background:var(--side-active);border-left-color:var(--brand);color:#fff}
+.it .code{margin-left:auto;font-size:10.5px;color:var(--side-muted);font-family:ui-monospace,Consolas,monospace}
+.it>span:first-child{flex:1 1 auto;min-width:0}.it .flt{font-size:10.5px;color:var(--side-muted);white-space:nowrap}.it .code{white-space:nowrap}
+.it .cnt{margin-left:auto;background:var(--bad);color:#fff;border-radius:9px;padding:0 6px;font-size:11px}
+.nocodes .code{display:none}
+.empty-side{padding:16px;color:var(--side-muted);font-size:13px}
+main{overflow:auto;display:grid;grid-template-columns:1fr 300px;min-height:0}
+.content{padding:18px 22px 40px;min-width:0}
+.crumb{color:var(--muted);font-size:12px;margin-bottom:4px}
+.titlebar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h1{font-size:20px;margin:0}
+.chip{display:inline-block;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:2px 9px;font-size:11.5px;color:var(--muted)}
+.chip.code{font-family:ui-monospace,Consolas,monospace}
+.nocodes .chip.code{display:none}
+.access{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px}
+.lvl{border-radius:5px;padding:2px 8px;font-size:11.5px;font-weight:600}
+.lvl.manage{background:#efe9fd;color:#5b3cc4}.lvl.create{background:var(--brand-soft);color:var(--brand)}
+.lvl.submit{background:var(--info-soft);color:var(--info)}.lvl.approve{background:var(--warn-soft);color:var(--warn)}
+.lvl.view{background:var(--ok-soft);color:var(--ok)}
+.toolbar{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:6px 12px;cursor:pointer;font-size:13px}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn[title]:disabled{cursor:help}
+.filters{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.filters span{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:5px 9px;font-size:12px;color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-weight:600;color:var(--muted);font-size:12px;background:var(--soft);padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:12px}
+.st{display:inline-block;border-radius:4px;padding:1px 7px;font-size:11.5px;font-weight:600}
+.st.DRAFT{background:var(--info-soft);color:var(--info)}.st.SUBMITTED,.st.PENDING{background:var(--warn-soft);color:var(--warn)}
+.st.APPROVED{background:var(--brand-soft);color:var(--brand)}.st.POSTED,.st.ACTIVE,.st.COMPLETED,.st.MATCHED,.st.SUCCESS{background:var(--ok-soft);color:var(--ok)}
+.st.REJECTED,.st.FAILED,.st.DENIED,.st.UNMATCHED{background:var(--bad-soft);color:var(--bad)}.st.CLOSED,.st.INACTIVE{background:#eceef2;color:#555}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px}
+.kpi b{display:block;font-size:19px;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi small{color:var(--muted)}
+.kpi .d{font-size:11.5px;margin-top:2px}.up{color:var(--ok)}.down{color:var(--bad)}
+.grid2{display:grid;grid-template-columns:1.3fr 1fr;gap:12px}
+.bars{padding:14px;display:grid;gap:9px}
+.bar{display:grid;grid-template-columns:150px 1fr 90px;align-items:center;gap:10px;font-size:12.5px}
+.bar .tr{height:10px;background:var(--soft);border-radius:5px;overflow:hidden}
+.bar .tr i{display:block;height:100%;background:var(--brand);border-radius:5px}
+.bar .tr i.neg{background:var(--bad)}
+.sec-title{font-weight:600;padding:10px 12px;border-bottom:1px solid var(--line);font-size:13px}
+.form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 16px;padding:14px}
+.f label{display:block;font-size:11.5px;color:var(--muted);margin-bottom:4px}
+.f div{border:1px solid var(--line);border-radius:6px;padding:7px 9px;background:var(--panel);min-height:34px}
+.f.req label::after{content:" *";color:var(--bad)}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.tabs button{border:0;background:none;padding:8px 12px;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;font-size:13px}
+.tabs button.on{color:var(--brand);border-bottom-color:var(--brand);font-weight:600}
+.tree{padding:10px 14px;font-size:13px;line-height:1.9}
+.tree div{white-space:nowrap}.tree .lv1{padding-left:18px}.tree .lv2{padding-left:36px}.tree .lv3{padding-left:54px}
+.tree .tag{font-size:10.5px;color:var(--muted);margin-left:6px}
+.note{background:var(--warn-soft);color:#6b4100;border-radius:6px;padding:9px 11px;font-size:12.5px;margin:10px 0}
+.denied{text-align:center;padding:60px 20px;color:var(--muted)}
+/* spec panel */
+.spec{border-left:1px solid var(--line);background:var(--panel);padding:16px;overflow:auto;font-size:12.5px}
+.spec h3{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin:14px 0 6px}
+.spec h3:first-child{margin-top:0}
+.spec p{margin:0 0 8px;line-height:1.5}
+.spec code{font-size:11.5px;background:var(--soft);padding:1px 5px;border-radius:4px}
+.perm-row{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px dashed var(--line)}
+.perm-row .y{color:var(--ok);font-weight:700}.perm-row .n{color:#b0b7c3}
+.spec .ref{padding:5px 0;border-bottom:1px dashed var(--line);line-height:1.45}.spec .ref a{color:var(--brand);font-weight:600;text-decoration:none}.spec .ref a:hover{text-decoration:underline}.spec .ref .sec{font-family:ui-monospace,Consolas,monospace;font-size:11.5px}.spec .muted{color:var(--muted)}.legend{font-size:11.5px;color:var(--muted);margin:6px 0 0}
+/* matrix */
+.matrix td,.matrix th{text-align:center;font-size:12px;padding:6px}
+.matrix td:first-child,.matrix th:first-child{text-align:left}
+.matrix tr.me td{background:var(--brand-soft)}
+.matrix .c0{color:#c0c6cf}
+.matrix tr{cursor:pointer}
+footer.foot{color:var(--muted);font-size:11.5px;margin-top:22px;line-height:1.6}
+@media (max-width:1100px){main{grid-template-columns:1fr}.spec{border-left:0;border-top:1px solid var(--line)}.kpis{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><i>IG</i><span>ISYKARIMAN ERP</span></div>
+  <div class="ctl"><span data-t="company"></span><select id="company"></select></div>
+  <div class="hsp"></div>
+  <div class="ctl"><span data-t="viewAs"></span><select id="role"></select></div>
+  <div class="seg" id="lang"><button data-l="en">EN</button><button data-l="id">ID</button></div>
+  <button class="tbtn" id="codes" data-t="codesBtn"></button>
+  <button class="tbtn" id="matrixBtn" data-t="matrix"></button>
+</header>
+<div class="app">
+  <aside class="side" id="side"></aside>
+  <main><section class="content" id="content"></section><section class="spec" id="spec"></section></main>
+</div>
+<script>
+const DATA = {"generated":"2026-12-16 (data role diperbarui manual; TOOL-07 tidak ada di repo)","sources":{"fsd":"0.8","ops":"0.3","map":"0.3.1"},"screens":{"SCR-01":{"code":"SCR-01","en":"Setup Wizard","id":"Wizard Pengaturan Awal","module":"Settings","fd":"FD-02"},"SCR-02":{"code":"SCR-02","en":"Company","id":"Perusahaan","module":"Settings","fd":"FD-03"},"SCR-03":{"code":"SCR-03","en":"Fiscal Year & Periods","id":"Tahun Fiskal & Periode","module":"Settings","fd":"FD-03"},"SCR-04":{"code":"SCR-04","en":"Chart of Accounts","id":"Bagan Akun","module":"Settings","fd":"FD-04, FD-31"},"SCR-05":{"code":"SCR-05","en":"Cost Center","id":"Pusat Biaya","module":"Settings","fd":"FD-05"},"SCR-06":{"code":"SCR-06","en":"Accounting Dimension","id":"Dimensi Akuntansi","module":"Settings","fd":"FD-06"},"SCR-07":{"code":"SCR-07","en":"Dimension Filter","id":"Filter Dimensi","module":"Settings","fd":"FD-06"},"SCR-08":{"code":"SCR-08","en":"Voucher Type & Numbering Series","id":"Tipe Voucher & Seri Penomoran","module":"Settings","fd":"FD-07"},"SCR-09":{"code":"SCR-09","en":"Approval Rule","id":"Aturan Persetujuan","module":"Settings","fd":"FD-09"},"SCR-10":{"code":"SCR-10","en":"Closing Checklist Template","id":"Template Checklist Tutup Buku","module":"Settings","fd":"FD-14"},"SCR-11":{"code":"SCR-11","en":"Voucher List","id":"Daftar Voucher","module":"Accounting","fd":"FD-08"},"SCR-12":{"code":"SCR-12","en":"Voucher","id":"Voucher","module":"Accounting","fd":"FD-08, FD-30"},"SCR-13":{"code":"SCR-13","en":"Approval Inbox","id":"Kotak Persetujuan","module":"Home","fd":"FD-09"},"SCR-14":{"code":"SCR-14","en":"Opening Balance Import","id":"Impor Saldo Awal","module":"Accounting","fd":"FD-13"},"SCR-15":{"code":"SCR-15","en":"Period Closing","id":"Tutup Periode","module":"Accounting","fd":"FD-14"},"SCR-16":{"code":"SCR-16","en":"General Ledger","id":"Buku Besar","module":"Reports","fd":"FD-15"},"SCR-17":{"code":"SCR-17","en":"Trial Balance","id":"Neraca Saldo","module":"Reports","fd":"FD-15"},"SCR-18":{"code":"SCR-18","en":"Profit & Loss and Balance Sheet","id":"Laba Rugi & Neraca","module":"Reports","fd":"FD-15"},"SCR-19":{"code":"SCR-19","en":"Dimension Analysis","id":"Analisis Dimensi","module":"Reports","fd":"FD-15"},"SCR-20":{"code":"SCR-20","en":"My Exports","id":"Ekspor Saya","module":"Reports","fd":"FD-16"},"SCR-21":{"code":"SCR-21","en":"Integration Monitor","id":"Monitor Integrasi","module":"Integration","fd":"FD-18"},"SCR-22":{"code":"SCR-22","en":"Integration Reconciliation","id":"Rekonsiliasi Integrasi","module":"Integration","fd":"FD-18"},"SCR-23":{"code":"SCR-23","en":"Users & Roles","id":"Pengguna & Role","module":"Administration","fd":"FD-19"},"SCR-24":{"code":"SCR-24","en":"Support Access","id":"Akses Dukungan","module":"Administration","fd":"FD-20"},"SCR-25":{"code":"SCR-25","en":"Audit Trail","id":"Jejak Audit","module":"Administration","fd":"FD-21"},"SCR-26":{"code":"SCR-26","en":"Report Definition","id":"Definisi Laporan","module":"Settings","fd":"— (P1)"},"SCR-27":{"code":"SCR-27","en":"Organization Tree","id":"Pohon Organisasi","module":"Settings","fd":"FD-22"},"SCR-28":{"code":"SCR-28","en":"Company–Project Assignment","id":"Penugasan PT–Project","module":"Settings","fd":"FD-22"},"SCR-29":{"code":"SCR-29","en":"Group Parameters","id":"Parameter Grup","module":"Settings","fd":"FD-24"},"SCR-30":{"code":"SCR-30","en":"Bank Account","id":"Rekening Bank","module":"Cash & Bank","fd":"FD-25"},"SCR-31":{"code":"SCR-31","en":"Bank Statement & Matching","id":"Rekening Koran & Pencocokan","module":"Cash & Bank","fd":"FD-26"},"SCR-32":{"code":"SCR-32","en":"Bank Reconciliation","id":"Rekonsiliasi Bank","module":"Cash & Bank","fd":"FD-27"},"SCR-33":{"code":"SCR-33","en":"Hierarchical Reports","id":"Laporan Berjenjang","module":"Reports","fd":"FD-28"},"SCR-34":{"code":"SCR-34","en":"Company Setup from Template","id":"Inisiasi PT dari Template","module":"Settings","fd":"FD-23"},"SCR-35":{"code":"SCR-35","en":"Group Dashboard","id":"Dashboard Grup","module":"Home","fd":"FD-29"},"SCR-36":{"code":"SCR-36","en":"Journal Template","id":"Template Jurnal","module":"Accounting","fd":"FD-32"},"SCR-37":{"code":"SCR-37","en":"Sales Invoice","id":"Faktur Penjualan","module":"Accounting","fd":"FD-33"},"SCR-38":{"code":"SCR-38","en":"Purchase Invoice","id":"Faktur Pembelian","module":"Accounting","fd":"FD-33"},"SCR-39":{"code":"SCR-39","en":"Payment Entry","id":"Pembayaran","module":"Accounting","fd":"FD-33"},"SCR-40":{"code":"SCR-40","en":"Item","id":"Barang","module":"Inventory","fd":"FD-34"},"SCR-41":{"code":"SCR-41","en":"Item Group & UOM","id":"Kelompok Barang & Satuan","module":"Inventory","fd":"FD-34"},"SCR-42":{"code":"SCR-42","en":"Customer","id":"Pelanggan","module":"Sales","fd":"FD-34"},"SCR-43":{"code":"SCR-43","en":"Supplier","id":"Pemasok","module":"Purchasing","fd":"FD-34"},"SCR-44":{"code":"SCR-44","en":"Price List & Item Price","id":"Daftar Harga & Harga Barang","module":"Sales","fd":"FD-34"},"SCR-45":{"code":"SCR-45","en":"Warehouse","id":"Gudang","module":"Inventory","fd":"FD-34"},"SCR-46":{"code":"SCR-46","en":"Quotation","id":"Penawaran","module":"Sales","fd":"FD-35"},"SCR-47":{"code":"SCR-47","en":"Sales Order","id":"Pesanan Penjualan","module":"Sales","fd":"FD-35"},"SCR-48":{"code":"SCR-48","en":"Delivery Note","id":"Surat Jalan","module":"Sales","fd":"FD-35, FD-38"},"SCR-49":{"code":"SCR-49","en":"Material Request","id":"Permintaan Barang","module":"Purchasing","fd":"FD-36"},"SCR-50":{"code":"SCR-50","en":"Purchase Order","id":"Pesanan Pembelian","module":"Purchasing","fd":"FD-36"},"SCR-51":{"code":"SCR-51","en":"Purchase Receipt","id":"Penerimaan Barang","module":"Purchasing","fd":"FD-36, FD-38"},"SCR-52":{"code":"SCR-52","en":"Direct Purchase","id":"Belanja Langsung","module":"Purchasing","fd":"FD-37"},"SCR-53":{"code":"SCR-53","en":"Stock Entry","id":"Mutasi Stok","module":"Inventory","fd":"FD-38"},"SCR-54":{"code":"SCR-54","en":"Stock Reconciliation","id":"Stok Opname","module":"Inventory","fd":"FD-39"},"SCR-55":{"code":"SCR-55","en":"Stock Reports & Valuation","id":"Laporan Stok & Valuasi","module":"Inventory","fd":"FD-40, FD-41"},"SCR-56":{"code":"SCR-56","en":"Operations Settings","id":"Pengaturan Operasional","module":"Settings","fd":"FD-34"},"SCR-57":{"code":"SCR-57","en":"Master Data Import","id":"Impor Master Data","module":"Settings","fd":"FD-34"},"SCR-58":{"code":"SCR-58","en":"Default Accounts & Finance Settings","id":"Akun Default & Pengaturan Keuangan","module":"Settings","fd":"FD-34"}},"labels":{"menu":{"Reports":"Laporan","Integration":"Integrasi","Administration":"Administrasi","Settings":"Pengaturan","Home":"Beranda","Accounting":"Keuangan","Purchasing":"Pembelian","Inventory":"Persediaan","Cash & Bank":"Kas & Bank","Sales":"Penjualan"},"item":{"Operational Reports":"Laporan Operasional","Sales Reports":"Laporan Penjualan","Purchasing Reports":"Laporan Pembelian"},"group":{"Financial":"Keuangan","Journal":"Jurnal","Transactions":"Transaksi","Masters":"Master","Operational":"Operasional","Company & Organization":"Perusahaan & Organisasi","Reports":"Laporan","Valuation":"Valuasi","Opening Balance":"Saldo Awal","Receivables & Payables":"Piutang & Utang","Accounting":"Akuntansi","Period Closing":"Penutupan","Operations":"Operasional","Billing (shortcut)":"Tagihan (pintasan)"}},"items":[{"menu":"Home","group":"—","name":"Group Dashboard","filter":"","rpt":"","scr":"SCR-35","scrNote":"SCR-35","perms":["report.view","bank.reconcile","bank.reconciliation.sign"],"permText":"report.view (scope ORG_UNIT atau Company); aksi rekonsiliasi: bank.reconcile, bank.reconciliation.sign"},{"menu":"Home","group":"—","name":"Approval Inbox","filter":"","rpt":"","scr":"SCR-13","scrNote":"SCR-13","perms":["voucher.approve","material_request.approve","purchase_order.approve","price.override","credit_limit.override","direct_purchase.approve","stock_reconciliation.approve","purchase_invoice.verify","stock_reconciliation.verify"],"permText":"Salah satu permission persetujuan: voucher.approve, material_request.approve, purchase_order.approve, price.override, credit_limit.override, direct_purchase.approve, stock_reconciliation.verify, stock_reconciliation.approve, purchase_invoice.verify"},{"menu":"Sales","group":"Transactions","name":"Quotation","filter":"","rpt":"","scr":"SCR-46","scrNote":"SCR-46","perms":["quotation.manage"],"permText":"quotation.manage"},{"menu":"Sales","group":"Transactions","name":"Sales Order","filter":"","rpt":"","scr":"SCR-47","scrNote":"SCR-47","perms":["sales_order.create","sales_order.submit","sales_order.close","price.override","credit_limit.override"],"permText":"sales_order.create / sales_order.submit; sales_order.close; persetujuan: price.override, credit_limit.override"},{"menu":"Sales","group":"Transactions","name":"Delivery Note","filter":"","rpt":"","scr":"SCR-48","scrNote":"SCR-48","perms":["delivery_note.submit","sales_return.submit"],"permText":"delivery_note.submit; retur: sales_return.submit"},{"menu":"Sales","group":"Billing (shortcut)","name":"Sales Invoice","filter":"","rpt":"","scr":"SCR-37","scrNote":"SCR-37","perms":["sales_invoice.submit","ops_document.view","sales_order.create"],"permText":"sales_invoice.submit (ubah); ops_document.view atau sales_order.create (lihat)"},{"menu":"Sales","group":"Billing (shortcut)","name":"Payment Entry","filter":"","rpt":"","scr":"SCR-39","scrNote":"SCR-39","perms":["payment_entry.create","ops_document.view","sales_order.create"],"permText":"payment_entry.create (ubah); ops_document.view atau sales_order.create (lihat)"},{"menu":"Sales","group":"Masters","name":"Customer","filter":"","rpt":"","scr":"SCR-42","scrNote":"SCR-42","perms":["customer.manage","customer.draft","master_data.view"],"permText":"customer.manage (ubah); customer.draft (draft); master_data.view (lihat)"},{"menu":"Sales","group":"Masters","name":"Price List & Item Price","filter":"selling","rpt":"","scr":"SCR-44","scrNote":"SCR-44","perms":["sales_price.manage","master_data.view"],"permText":"sales_price.manage (ubah); master_data.view (lihat)"},{"menu":"Sales","group":"Reports","name":"Sales Reports","filter":"","rpt":"RPT-OPS-04, 06, 10, 13","scr":"","scrNote":"— (GAP-11)","perms":["report.view"],"permText":"report.view"},{"menu":"Purchasing","group":"Transactions","name":"Material Request","filter":"","rpt":"","scr":"SCR-49","scrNote":"SCR-49","perms":["material_request.create","material_request.approve"],"permText":"material_request.create / material_request.approve"},{"menu":"Purchasing","group":"Transactions","name":"Purchase Order","filter":"","rpt":"","scr":"SCR-50","scrNote":"SCR-50","perms":["purchase_order.create","purchase_order.approve","supplier_quotation.manage"],"permText":"purchase_order.create / purchase_order.approve; supplier_quotation.manage"},{"menu":"Purchasing","group":"Transactions","name":"Purchase Receipt","filter":"","rpt":"","scr":"SCR-51","scrNote":"SCR-51","perms":["purchase_receipt.submit"],"permText":"purchase_receipt.submit"},{"menu":"Purchasing","group":"Transactions","name":"Direct Purchase","filter":"","rpt":"","scr":"SCR-52","scrNote":"SCR-52","perms":["direct_purchase.create","direct_purchase.approve"],"permText":"direct_purchase.create / direct_purchase.approve"},{"menu":"Purchasing","group":"Billing (shortcut)","name":"Purchase Invoice","filter":"","rpt":"","scr":"SCR-38","scrNote":"SCR-38","perms":["purchase_invoice.create","purchase_invoice.verify"],"permText":"purchase_invoice.create / purchase_invoice.verify"},{"menu":"Purchasing","group":"Billing (shortcut)","name":"Payment Entry","filter":"","rpt":"","scr":"SCR-39","scrNote":"SCR-39","perms":["payment_entry.create","ops_document.view","purchase_order.create"],"permText":"payment_entry.create (ubah); ops_document.view atau purchase_order.create (lihat)"},{"menu":"Purchasing","group":"Masters","name":"Supplier","filter":"","rpt":"","scr":"SCR-43","scrNote":"SCR-43","perms":["supplier.manage","supplier.draft","master_data.view"],"permText":"supplier.manage (ubah); supplier.draft (draft); master_data.view (lihat)"},{"menu":"Purchasing","group":"Masters","name":"Price List & Item Price","filter":"buying","rpt":"","scr":"SCR-44","scrNote":"SCR-44","perms":["purchase_price.manage","master_data.view"],"permText":"purchase_price.manage (ubah); master_data.view (lihat)"},{"menu":"Purchasing","group":"Reports","name":"Purchasing Reports","filter":"","rpt":"RPT-OPS-05, 07, 08, 12","scr":"","scrNote":"— (GAP-11)","perms":["report.view"],"permText":"report.view"},{"menu":"Inventory","group":"Transactions","name":"Stock Entry","filter":"","rpt":"","scr":"SCR-53","scrNote":"SCR-53","perms":["stock_entry.create","stock_entry.submit","stock_transfer.intercompany","stock.backdate"],"permText":"stock_entry.create / stock_entry.submit; antar-PT: stock_transfer.intercompany; mundur tanggal: stock.backdate"},{"menu":"Inventory","group":"Transactions","name":"Stock Reconciliation","filter":"","rpt":"","scr":"SCR-54","scrNote":"SCR-54","perms":["stock_reconciliation.create","stock_reconciliation.verify","stock_reconciliation.approve"],"permText":"stock_reconciliation.create / stock_reconciliation.verify / stock_reconciliation.approve"},{"menu":"Inventory","group":"Valuation","name":"Stock Reports & Valuation","filter":"","rpt":"","scr":"SCR-55","scrNote":"SCR-55","perms":["report.view","stock.repost"],"permText":"report.view (scope Company); repost manual: stock.repost"},{"menu":"Inventory","group":"Masters","name":"Item","filter":"","rpt":"","scr":"SCR-40","scrNote":"SCR-40","perms":["item.manage","master_data.view"],"permText":"item.manage (ubah); master_data.view (lihat)"},{"menu":"Inventory","group":"Masters","name":"Item Group & UOM","filter":"","rpt":"","scr":"SCR-41","scrNote":"SCR-41","perms":["item.manage","master_data.view"],"permText":"item.manage (ubah); master_data.view (lihat)"},{"menu":"Inventory","group":"Masters","name":"Warehouse","filter":"","rpt":"","scr":"SCR-45","scrNote":"SCR-45","perms":["warehouse.manage","master_data.view"],"permText":"warehouse.manage (ubah, scope Company); master_data.view (lihat)"},{"menu":"Accounting","group":"Journal","name":"Voucher List","filter":"","rpt":"","scr":"SCR-11","scrNote":"SCR-11","perms":["voucher.view"],"permText":"voucher.view"},{"menu":"Accounting","group":"Journal","name":"Voucher","filter":"","rpt":"","scr":"SCR-12","scrNote":"SCR-12","perms":["voucher.create","voucher.view"],"permText":"voucher.create / voucher.view"},{"menu":"Accounting","group":"Journal","name":"Journal Template","filter":"","rpt":"","scr":"SCR-36","scrNote":"SCR-36","perms":["voucher.create","master.manage"],"permText":"voucher.create (pakai), master.manage (kelola template)"},{"menu":"Accounting","group":"Receivables & Payables","name":"Sales Invoice","filter":"","rpt":"","scr":"SCR-37","scrNote":"SCR-37","perms":["sales_invoice.submit"],"permText":"sales_invoice.submit (dokumen milik Accounting, D-OPS-07)"},{"menu":"Accounting","group":"Receivables & Payables","name":"Purchase Invoice","filter":"","rpt":"","scr":"SCR-38","scrNote":"SCR-38","perms":["purchase_invoice.create","purchase_invoice.verify"],"permText":"purchase_invoice.create / purchase_invoice.verify (dokumen milik Accounting, D-OPS-07)"},{"menu":"Accounting","group":"Receivables & Payables","name":"Payment Entry","filter":"","rpt":"","scr":"SCR-39","scrNote":"SCR-39","perms":["payment_entry.create","payment_entry.submit"],"permText":"payment_entry.create / payment_entry.submit; persetujuan lewat Approval Inbox (FD-09)"},{"menu":"Accounting","group":"Opening Balance","name":"Opening Balance Import","filter":"","rpt":"","scr":"SCR-14","scrNote":"SCR-14","perms":["opening_balance.import","opening_balance.approve"],"permText":"opening_balance.import / opening_balance.approve"},{"menu":"Accounting","group":"Period Closing","name":"Period Closing","filter":"","rpt":"","scr":"SCR-15","scrNote":"SCR-15","perms":["period.close"],"permText":"period.close"},{"menu":"Cash & Bank","group":"—","name":"Bank Account","filter":"","rpt":"","scr":"SCR-30","scrNote":"SCR-30","perms":["bank_account.manage","voucher.view"],"permText":"bank_account.manage (ubah), voucher.view (lihat)"},{"menu":"Cash & Bank","group":"—","name":"Bank Statement & Matching","filter":"","rpt":"","scr":"SCR-31","scrNote":"SCR-31","perms":["bank.statement.import","bank.reconcile"],"permText":"bank.statement.import, bank.reconcile"},{"menu":"Cash & Bank","group":"—","name":"Bank Reconciliation","filter":"","rpt":"","scr":"SCR-32","scrNote":"SCR-32","perms":["bank.reconcile","bank.reconciliation.sign"],"permText":"bank.reconcile, bank.reconciliation.sign"},{"menu":"Reports","group":"Financial","name":"General Ledger","filter":"","rpt":"","scr":"SCR-16","scrNote":"SCR-16","perms":["report.view"],"permText":"report.view"},{"menu":"Reports","group":"Financial","name":"Trial Balance","filter":"","rpt":"","scr":"SCR-17","scrNote":"SCR-17","perms":["report.view"],"permText":"report.view"},{"menu":"Reports","group":"Financial","name":"Profit & Loss and Balance Sheet","filter":"","rpt":"","scr":"SCR-18","scrNote":"SCR-18","perms":["report.view"],"permText":"report.view"},{"menu":"Reports","group":"Financial","name":"Dimension Analysis","filter":"","rpt":"","scr":"SCR-19","scrNote":"SCR-19","perms":["report.view"],"permText":"report.view"},{"menu":"Reports","group":"Financial","name":"Hierarchical Reports","filter":"","rpt":"","scr":"SCR-33","scrNote":"SCR-33","perms":["report.view"],"permText":"report.view (scope ORG_UNIT atau Company)"},{"menu":"Reports","group":"Operational","name":"Operational Reports","filter":"","rpt":"","scr":"SCR-55","scrNote":"SCR-55 (stock); others GAP-11","perms":["report.view"],"permText":"report.view"},{"menu":"Reports","group":"—","name":"My Exports","filter":"","rpt":"","scr":"SCR-20","scrNote":"SCR-20","perms":["report.export"],"permText":"report.export"},{"menu":"Integration","group":"—","name":"Integration Monitor","filter":"","rpt":"","scr":"SCR-21","scrNote":"SCR-21","perms":["integration.monitor"],"permText":"integration.monitor"},{"menu":"Integration","group":"—","name":"Integration Reconciliation","filter":"","rpt":"","scr":"SCR-22","scrNote":"SCR-22","perms":["integration.reconcile"],"permText":"integration.reconcile"},{"menu":"Settings","group":"Company & Organization","name":"Setup Wizard","filter":"","rpt":"","scr":"SCR-01","scrNote":"SCR-01","perms":["setup.manage"],"permText":"setup.manage"},{"menu":"Settings","group":"Company & Organization","name":"Company","filter":"","rpt":"","scr":"SCR-02","scrNote":"SCR-02","perms":["company.manage","voucher.view"],"permText":"company.manage (ubah), voucher.view (lihat)"},{"menu":"Settings","group":"Company & Organization","name":"Fiscal Year & Periods","filter":"","rpt":"","scr":"SCR-03","scrNote":"SCR-03","perms":["company.manage"],"permText":"company.manage"},{"menu":"Settings","group":"Company & Organization","name":"Organization Tree","filter":"","rpt":"","scr":"SCR-27","scrNote":"SCR-27","perms":["org.manage","report.view"],"permText":"org.manage (ubah), report.view (lihat)"},{"menu":"Settings","group":"Company & Organization","name":"Company–Project Assignment","filter":"","rpt":"","scr":"SCR-28","scrNote":"SCR-28","perms":["pt_assignment.manage"],"permText":"pt_assignment.manage"},{"menu":"Settings","group":"Company & Organization","name":"Company Setup from Template","filter":"","rpt":"","scr":"SCR-34","scrNote":"SCR-34","perms":["pt.initiate"],"permText":"pt.initiate"},{"menu":"Settings","group":"Company & Organization","name":"Group Parameters","filter":"","rpt":"","scr":"SCR-29","scrNote":"SCR-29","perms":["group_param.manage","report.view"],"permText":"group_param.manage (ubah), report.view scope Organisasi (lihat)"},{"menu":"Settings","group":"Accounting","name":"Chart of Accounts","filter":"","rpt":"","scr":"SCR-04","scrNote":"SCR-04","perms":["master.manage","report.view"],"permText":"master.manage (ubah), report.view (lihat saldo dan slicer)"},{"menu":"Settings","group":"Accounting","name":"Cost Center","filter":"","rpt":"","scr":"SCR-05","scrNote":"SCR-05","perms":["master.manage"],"permText":"master.manage"},{"menu":"Settings","group":"Accounting","name":"Accounting Dimension","filter":"","rpt":"","scr":"SCR-06","scrNote":"SCR-06","perms":["dimension.manage"],"permText":"dimension.manage"},{"menu":"Settings","group":"Accounting","name":"Dimension Filter","filter":"","rpt":"","scr":"SCR-07","scrNote":"SCR-07","perms":["dimension.manage"],"permText":"dimension.manage"},{"menu":"Settings","group":"Accounting","name":"Voucher Type & Numbering Series","filter":"","rpt":"","scr":"SCR-08","scrNote":"SCR-08","perms":["numbering.manage"],"permText":"numbering.manage"},{"menu":"Settings","group":"Accounting","name":"Approval Rule","filter":"","rpt":"","scr":"SCR-09","scrNote":"SCR-09","perms":["approval_rule.manage"],"permText":"approval_rule.manage"},{"menu":"Settings","group":"Accounting","name":"Closing Checklist Template","filter":"","rpt":"","scr":"SCR-10","scrNote":"SCR-10","perms":["checklist.manage"],"permText":"checklist.manage"},{"menu":"Settings","group":"Accounting","name":"Report Definition","filter":"","rpt":"","scr":"SCR-26","scrNote":"SCR-26","perms":["company.manage"],"permText":"company.manage"},{"menu":"Settings","group":"Accounting","name":"Default Accounts & Finance Settings","filter":"","rpt":"","scr":"SCR-58","scrNote":"SCR-58","perms":["finance_default.manage"],"permText":"finance_default.manage"},{"menu":"Settings","group":"Operations","name":"Operations Settings","filter":"","rpt":"","scr":"SCR-56","scrNote":"SCR-56","perms":["ops_settings.manage"],"permText":"ops_settings.manage"},{"menu":"Settings","group":"—","name":"Master Data Import","filter":"","rpt":"","scr":"SCR-57","scrNote":"SCR-57","perms":["item.manage","customer.manage","supplier.manage","sales_price.manage","purchase_price.manage","warehouse.manage","finance_default.manage"],"permText":"permission kelola master sesuai jenis yang diimpor: item.manage, customer.manage, supplier.manage, sales_price.manage, purchase_price.manage, warehouse.manage, finance_default.manage"},{"menu":"Administration","group":"—","name":"Users & Roles","filter":"","rpt":"","scr":"SCR-23","scrNote":"SCR-23","perms":["user.manage"],"permText":"user.manage"},{"menu":"Administration","group":"—","name":"Support Access","filter":"","rpt":"","scr":"SCR-24","scrNote":"SCR-24","perms":["support.approve"],"permText":"support.approve"},{"menu":"Administration","group":"—","name":"Audit Trail","filter":"","rpt":"","scr":"SCR-25","scrNote":"SCR-25","perms":["audit.view"],"permText":"audit.view"}],"roles":[{"code":"TENANT_ADMIN","name":"Tenant Administrator","scope":"Tenant","perms":["user.manage","support.approve","audit.view"]},{"code":"FIN_ADMIN","name":"Finance Administrator","scope":"Company","perms":["setup.manage","setup.change_precision","company.manage","master.manage","dimension.manage","numbering.manage","approval_rule.manage","checklist.manage","voucher.view","voucher.cancel_any","opening_balance.import","report.view","report.export","integration.monitor","integration.retry","org.manage","pt_assignment.manage","pt.initiate","group_param.manage","bank_account.manage","master_data.view","finance_default.manage","ops_document.view","ops_settings.manage"]},{"code":"ACCOUNTANT","name":"Accountant / Journal Preparer","scope":"Company (satu atau lebih)","perms":["voucher.view","voucher.create","voucher.submit","voucher.post","voucher.reverse","report.view","report.export","integration.monitor","bank.internal_transfer","master_data.view","ops_document.view","sales_invoice.submit","purchase_invoice.create","purchase_invoice.verify","payment_entry.verify"]},{"code":"FINANCE_OFFICER","name":"Finance / Kasir","scope":"Company (satu atau lebih)","perms":["voucher.view","report.view","master_data.view","ops_document.view","payment_entry.create","payment_entry.submit"]},{"code":"APPROVER","name":"Approver / Finance Manager","scope":"Company","perms":["voucher.view","voucher.approve","voucher.post","report.view","report.export","master_data.view","ops_document.view","credit_limit.override","stock_reconciliation.approve"]},{"code":"ACCOUNTING_MANAGER","name":"Manager Accounting","scope":"Company","perms":["report.view","ops_document.view","master_data.view","stock_reconciliation.approve"]},{"code":"CONTROLLER","name":"Controller / Period Closer","scope":"Company","perms":["checklist.manage","voucher.view","opening_balance.approve","period.close","period.reopen","report.view","report.export","integration.monitor","integration.reconcile","audit.view","master_data.view","ops_document.view"]},{"code":"AUDITOR","name":"Auditor (read-only)","scope":"Company","perms":["voucher.view","report.view","report.export","integration.monitor","audit.view","master_data.view","ops_document.view"]},{"code":"GROUP_TREASURY","name":"Treasury / Finance Grup","scope":"Organisasi (ORG_UNIT)","perms":["voucher.view","voucher.create","voucher.post","report.view","report.export","bank.statement.import","bank.reconcile","bank.reconciliation.sign","audit.view"]},{"code":"BU_HEAD","name":"Kepala Bisnis Unit","scope":"BU (ORG_UNIT)","perms":["voucher.view","report.view","report.export"]},{"code":"PROJECT_FINANCE","name":"Finance Project","scope":"Project (ORG_UNIT; satu atau lebih)","perms":["voucher.view","report.view","report.export"]},{"code":"PROJECT_MANAGER","name":"Project Manager (usulan)","scope":"Company","perms":["master_data.view","material_request.approve"]},{"code":"SALES_USER","name":"Staf Penjualan","scope":"Company","perms":["master_data.view","customer.draft","quotation.manage","sales_order.create","sales_order.submit","material_request.create","direct_purchase.create"]},{"code":"SALES_MANAGER","name":"Manajer Penjualan","scope":"Company","perms":["master_data.view","quotation.manage","sales_order.create","sales_order.submit","sales_order.close","price.override","credit_limit.override","sales_return.submit","material_request.create"]},{"code":"PURCHASE_USER","name":"Staf Purchasing","scope":"Company","perms":["master_data.view","supplier.draft","material_request.create","supplier_quotation.manage","purchase_order.create","purchase_receipt.submit","purchase_invoice.create","direct_purchase.create"]},{"code":"PURCHASE_SUPERVISOR","name":"SPV Procurement","scope":"Company","perms":["master_data.view","material_request.create","supplier_quotation.manage","purchase_order.create","purchase_order.approve","purchase_receipt.submit","purchase_invoice.create","direct_purchase.create"]},{"code":"PURCHASE_MANAGER","name":"Kepala Procurement","scope":"Company","perms":["master_data.view","material_request.create","supplier_quotation.manage","purchase_order.create","purchase_order.approve","direct_purchase.approve"]},{"code":"STOCK_USER","name":"Staf Gudang","scope":"Company (pembatasan per gudang opsional, P1; OQ-OPS-14)","perms":["master_data.view","delivery_note.submit","material_request.create","purchase_receipt.submit","direct_purchase.create","stock_entry.create","stock_entry.submit","stock_reconciliation.create"]},{"code":"STOCK_MANAGER","name":"Kepala Gudang","scope":"Company","perms":["master_data.view","warehouse.manage","delivery_note.submit","sales_return.submit","material_request.create","purchase_receipt.submit","direct_purchase.create","stock_entry.create","stock_entry.submit","stock_transfer.intercompany","stock_reconciliation.create","stock.backdate","stock.repost","stock_reconciliation.verify"]},{"code":"ITEM_MANAGER","name":"Pengelola Master Barang","scope":"Grup (tenant)","perms":["master_data.view","item.manage"]},{"code":"SALES_MASTER_MANAGER","name":"Pengelola Master Penjualan","scope":"Grup (tenant)","perms":["master_data.view","customer.manage","sales_price.manage"]},{"code":"PURCHASE_MASTER_MANAGER","name":"Pengelola Master Pembelian","scope":"Grup (tenant)","perms":["master_data.view","supplier.manage","purchase_price.manage"]}],"features":{"SCR-36":"Jurnal berulang/standar","SCR-45":"Pohon gudang per PT (stok hanya di daun), project yang diizinkan per gudang, Stock Entry Type, titik pesan ulang","SCR-50":"Bandingkan penawaran (P1); PO dengan syarat Lunas/DP/Tempo; persetujuan bertingkat (tingkat dua CFG-PU07 **Perlu konfirmasi**); blokir pemasok `on_hold`","SCR-11":"Jenis Journal/Bank/Cash/Contra; satu voucher satu PT; project wajib per baris; seimbang per project; draft → submit → approve → post; pasangan antar-PT otomatis","SCR-52":"Pembelian kecil kas kecil/uang pribadi ≤ CFG-PU02, foto nota wajib, disetujui Finance, stok langsung bertambah","SCR-54":"Opname: snapshot qty sistem, input hitung (buta, opsional), alasan selisih wajib, persetujuan ≠ penghitung; jenis Opening untuk saldo awal stok (K 3900)","SCR-20":"Ekspor asinkron, mengikuti scope pengguna","SCR-38":"Input oleh Purchasing atau Accounting; verifikasi tiga arah PO–PR–faktur oleh pemeriksa ≠ penginput • Dokumen milik Accounting (D-OPS-07), alokasi pembayaran, uang muka, status pelunasan","SCR-51":"Terima bertahap, foto bukti wajib, toleransi CFG-PU04; barang STOCK → 2150, aset → 2155; retur merujuk PR asal","SCR-18":"Filter PT, project, dimensi; drill-down ke voucher dan dokumen sumber","SCR-12":"Jenis Journal/Bank/Cash/Contra; satu voucher satu PT; project wajib per baris; seimbang per project; draft → submit → approve → post; pasangan antar-PT otomatis • Voucher POSTED tidak diubah; koreksi lewat reversal","SCR-22":"Dokumen sumber vs voucher: POSTED, PENDING, MISSING, AMOUNT_MISMATCH","SCR-57":"Urutan impor DOC-19 §9, validasi OPS-VAL-001–014","SCR-17":"Filter PT, project, dimensi; drill-down ke voucher dan dokumen sumber","SCR-43":"Supplier, Supplier Group, Item Supplier, status `on_hold`, Party Account","SCR-21":"Status pesan FD-17 (POSTED, VALIDATION_FAILED, TECHNICAL_FAILURE, QUARANTINED), retry aman dengan idempotency key","SCR-48":"Kirim parsial dari SO; cek stok per item + gudang + project; posting HPP otomatis; retur merujuk DN asal ke gudang asal atau gudang DAMAGED","SCR-24":"Sesi operator platform dengan persetujuan Tenant Admin, maks. 4 jam","SCR-35":"KPI per node organisasi (Organisasi, BU, Project, PT); saldo kas per project dengan peringatan negatif; drill-down ke laporan; aksi rekonsiliasi untuk Treasury","SCR-46":"Penawaran per PT dan project; konversi ke SO","SCR-41":"Konversi UOM, UOM bilangan bulat","SCR-15":"Checklist blocking (termasuk dokumen operasional Draft, repost gagal, selisih persediaan vs GL, saldo 3900), close/reopen dengan alasan","SCR-16":"Filter PT, project, dimensi; drill-down ke voucher dan dokumen sumber","SCR-23":"Role, scope (Tenant/Company/ORG_UNIT), masa berlaku, status; tolak kombinasi terlarang; ekspor \"Hak akses per user\"","SCR-32":"Siapkan dan tanda tangani rekonsiliasi; tidak boleh ada baris UNMATCHED; penyiap ≠ penanda tangan (SOD-09)","SCR-40":"Item (STOCK, NON_STOCK, FIXED_ASSET), Item Default akun per PT (FIN_ADMIN), batch","SCR-37":"Dibuat Keuangan dari DN atau SO (jasa); lihat status Unpaid/Partly Paid/Paid • Dokumen milik Accounting (D-OPS-07), alokasi pembayaran, uang muka, status pelunasan","SCR-44":"Harga per item per price list; aturan diskon • Harga beli per pemasok/item","SCR-49":"Permintaan per PT, project, gudang; jenis Pembelian/Transfer; persetujuan bila > CFG-PU02; MR otomatis dari pesan ulang (P1)","SCR-55":"Rata-rata bergerak default, FIFO per barang; repost asinkron saat transaksi mundur tanggal; status repost terlihat • Kartu stok, saldo stok, nilai persediaan vs GL, umur stok, pemakaian per project, selisih opname","SCR-33":"Node switcher Organisasi/BU/Project/PT; hanya node dalam scope dan turunannya","SCR-25":"Filter pelaku, objek, aksi, hasil, correlation ID; nilai sebelum/sesudah","SCR-31":"Impor mutasi; cocokkan ke Payment Entry/voucher; buat jurnal dari baris rekening koran (SOD-08)","SCR-39":"Payment Entry penerimaan, alokasi ke faktur, uang muka pelanggan • Payment Entry pembayaran bertahap, uang muka pemasok, penggantian karyawan • Dokumen milik Accounting (D-OPS-07), alokasi pembayaran, uang muka, status pelunasan","SCR-30":"Rekening milik PT; daftar project pemakai (rekening bersama); akun 1112.nn","SCR-19":"Filter PT, project, dimensi; drill-down ke voucher dan dokumen sumber","SCR-13":"Antrean terpadu (ditetapkan 8 Des 2026): voucher termasuk Payment Entry, MR, PO, verifikasi PI, belanja langsung, SO harga/kredit, opname. Approve, Reject (alasan wajib), Buka dokumen, Delegasi (P1). Persetujuan dari layar dokumen tetap bisa","SCR-47":"Header PT, project, gudang, price list; cek harga vs price list (persetujuan `price.override`); cek batas kredit per PT (`credit_limit.override`); status To Deliver and Bill; tutup sisa SO","SCR-14":"Unggah, validasi, persetujuan pihak berbeda (SOD-03)","SCR-42":"Customer, Customer Group, Territory, Sales Person, batas kredit per PT, Party Account (FIN_ADMIN); draft pelanggan oleh staf bila CFG mengizinkan","SCR-53":"Penerimaan lain, pemakaian (beban dari Item Default), transfer intra-PT, transfer antar-project (akun 1190), transfer antar-PT berpasangan (P1, tanpa approval PT tujuan); mundur tanggal > CFG-ST07 perlu `stock.backdate`","SCR-56":"CFG-SL/PU/ST"}};
+
+/* ---------- i18n untuk elemen antarmuka (label menu/layar dari katalog FSD §4.0) ---------- */
+const T = {
+  en:{company:'Company',viewAs:'View as role',matrix:'Access matrix',search:'Search menu…',yourAccess:'Your access',noAccess:'No access to this screen',
+    manage:'Manage',create:'Create',submit:'Submit / Post',approve:'Approve',view:'View',new:'New',approveBtn:'Approve',reject:'Reject',post:'Post',save:'Save',export:'Export',
+    filter:'Filter',period:'Period',project:'Project',node:'Node',spec:'Specification',features:'Main features (DOC-22)',perms:'Required permission (any)',
+    roleHas:'Role holds',shortcut:'Shortcut: same screen as Accounting, filtered to this module',filterNote:'Filtered view',status:'Status',date:'Date',number:'No.',
+    party:'Party',amount:'Amount',total:'Total',desc:'Description',owner:'Created by',age:'Age',type:'Type',code:'Code',name:'Name',account:'Account',debit:'Debit',credit:'Credit',
+    balance:'Balance',warehouse:'Warehouse',item:'Item',qty:'Qty',user:'User',role:'Role',scope:'Scope',time:'Time',actor:'Actor',action:'Action',result:'Result',message:'Message',
+    noMenu:'This role has no menu.',matrixTitle:'Role × menu access (visible screens)',matrixHint:'Click a role to view the menu as that role. Numbers = visible screens per menu.',
+    footer:'Mockup with simulated data — not the final visual design. Built from',mockData:'Simulated data',lines:'Lines',header:'Header',tenantSettings:'Tenant settings',defaultLang:'Default language',
+    enabledLangs:'Enabled languages',users:'Users',reportFor:'Report',days:'days',open:'Open',screens:'screens',noScr:'No screen code yet (GAP-11)',codesBtn:'Screen codes',codesTip:'Show/hide screen codes (SCR-xx). SCR = Screen code, the unique ID of each screen. Official list: DOC-09 FSD §4.0 Screen catalog',scrTip:'Screen code. Defined in DOC-09 FSD §4.0 (Screen catalog)',fdTip:'Functional Design section in DOC-09 FSD §5 with fields, rules, and validations for this screen',refs:'Document references',refScr:'Screen catalog (code, official name, Indonesian label)',refMenu:'Menu structure and minimum permission',refFd:'Functional design of this screen',refPerm:'Permission catalog and role matrix',refFeat:'Main features per menu',refGlos:'Glossary of all ID prefixes (SCR, FD, CFG, ...)',legend:'SCR = Screen code (DOC-09 FSD §4.0) · FD = Functional Design (DOC-09 FSD §5)'},
+  id:{company:'Perusahaan',viewAs:'Lihat sebagai role',matrix:'Matriks akses',search:'Cari menu…',yourAccess:'Akses Anda',noAccess:'Tidak ada akses ke layar ini',
+    manage:'Kelola',create:'Buat',submit:'Submit / Posting',approve:'Setujui',view:'Lihat',new:'Baru',approveBtn:'Setujui',reject:'Tolak',post:'Posting',save:'Simpan',export:'Ekspor',
+    filter:'Filter',period:'Periode',project:'Project',node:'Node',spec:'Spesifikasi',features:'Fitur utama (DOC-22)',perms:'Permission yang dibutuhkan (salah satu)',
+    roleHas:'Dimiliki role',shortcut:'Pintasan: layar yang sama dengan menu Keuangan, disaring ke modul ini',filterNote:'Tampilan tersaring',status:'Status',date:'Tanggal',number:'Nomor',
+    party:'Pihak',amount:'Nilai',total:'Total',desc:'Keterangan',owner:'Dibuat oleh',age:'Umur',type:'Jenis',code:'Kode',name:'Nama',account:'Akun',debit:'Debit',credit:'Kredit',
+    balance:'Saldo',warehouse:'Gudang',item:'Barang',qty:'Qty',user:'Pengguna',role:'Role',scope:'Scope',time:'Waktu',actor:'Pelaku',action:'Aksi',result:'Hasil',message:'Pesan',
+    noMenu:'Role ini tidak memiliki menu.',matrixTitle:'Akses role × menu (layar yang terlihat)',matrixHint:'Klik role untuk melihat menu sebagai role tersebut. Angka = jumlah layar terlihat per menu.',
+    footer:'Mockup dengan data simulasi — bukan desain visual final. Dibangun dari',mockData:'Data simulasi',lines:'Baris',header:'Header',tenantSettings:'Pengaturan tenant',defaultLang:'Bahasa default',
+    enabledLangs:'Bahasa aktif',users:'Pengguna',reportFor:'Laporan',days:'hari',open:'Buka',screens:'layar',noScr:'Belum ada kode layar (GAP-11)',codesBtn:'Kode layar',codesTip:'Tampilkan/sembunyikan kode layar (SCR-xx). SCR = Screen code, ID unik setiap layar. Daftar resmi: DOC-09 FSD §4.0 Katalog layar',scrTip:'Kode layar (Screen code). Didefinisikan di DOC-09 FSD §4.0 (Katalog layar)',fdTip:'Bagian Desain Fungsional di DOC-09 FSD §5: field, aturan, dan validasi layar ini',refs:'Referensi dokumen',refScr:'Katalog layar (kode, nama resmi, label Indonesia)',refMenu:'Struktur menu dan permission minimum',refFd:'Desain fungsional layar ini',refPerm:'Katalog permission dan matriks role',refFeat:'Fitur utama per menu',refGlos:'Glosarium semua awalan ID (SCR, FD, CFG, ...)',legend:'SCR = Screen code / kode layar (DOC-09 FSD §4.0) · FD = Functional Design / desain fungsional (DOC-09 FSD §5)'}
+};
+const STATUS = {en:{DRAFT:'Draft',SUBMITTED:'Submitted',APPROVED:'Approved',POSTED:'Posted',REJECTED:'Rejected',CANCELLED:'Cancelled',PENDING:'Pending',ACTIVE:'Active',INACTIVE:'Inactive',CLOSED:'Closed',COMPLETED:'Completed',FAILED:'Failed',MATCHED:'Matched',UNMATCHED:'Unmatched',SUCCESS:'Success',DENIED:'Denied'},
+  id:{DRAFT:'Draf',SUBMITTED:'Diajukan',APPROVED:'Disetujui',POSTED:'Diposting',REJECTED:'Ditolak',CANCELLED:'Dibatalkan',PENDING:'Menunggu',ACTIVE:'Aktif',INACTIVE:'Nonaktif',CLOSED:'Ditutup',COMPLETED:'Selesai',FAILED:'Gagal',MATCHED:'Cocok',UNMATCHED:'Belum cocok',SUCCESS:'Berhasil',DENIED:'Ditolak'}};
+/* pesan disimpan sebagai kode + parameter, dirender per bahasa (FSD R-42.4, R-42.5) */
+const MSG = {en:{'ACC-VAL-014':'You are not permitted to perform this action','ACC-VAL-013':'Maker and approver must be different users','OPS-VAL-017':'Insufficient stock for {item} in {wh}','ACC-VAL-041':'Language {loc} is not enabled'},
+  id:{'ACC-VAL-014':'Anda tidak memiliki hak untuk aksi ini','ACC-VAL-013':'Pembuat dan penyetuju harus pengguna berbeda','OPS-VAL-017':'Stok {item} di {wh} tidak cukup','ACC-VAL-041':'Bahasa {loc} tidak aktif'}};
+
+const COMPANIES = ['PT A1','PT B1a','PT C1a','PT C3a'];
+const ICONS = {Home:'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',Sales:'M3 3h2l2.4 12h11l2-8H6.2M9 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm9 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2z',
+  Purchasing:'M4 7h16l-1.5 12h-13zM9 7V5a3 3 0 0 1 6 0v2',Inventory:'M3 7l9-4 9 4-9 4zm0 0v10l9 4 9-4V7M12 11v10',Accounting:'M4 4h16v16H4zM8 8h8M8 12h8M8 16h5',
+  'Cash & Bank':'M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18',Reports:'M5 20V10M12 20V4M19 20v-7',Integration:'M8 7h11l-3-3M16 17H5l3 3',
+  Settings:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z',
+  Administration:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z'};
+
+const S = {lang:'en',role:'ACCOUNTANT',company:'PT A1',item:null,codes:true,view:'screen',q:'',closed:{}};
+const t = k => (T[S.lang][k] ?? k);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const role = () => DATA.roles.find(r => r.code === S.role);
+const OPS_DOC = new Set(['SCR-37','SCR-38','SCR-39','SCR-46','SCR-47','SCR-48','SCR-49','SCR-50','SCR-51','SCR-52','SCR-53','SCR-54']);
+
+function lbl(kind, en){ return S.lang === 'id' ? (DATA.labels[kind]?.[en] ?? en) : en; }
+function itemName(it){
+  if (it.scr && DATA.screens[it.scr]) return S.lang === 'id' ? DATA.screens[it.scr].id : DATA.screens[it.scr].en;
+  return lbl('item', it.name);
+}
+function filterLabel(f){ return f ? (S.lang === 'id' ? (f === 'selling' ? 'jual' : 'beli') : f) : ''; }
+function grants(it, r = role()){
+  const g = it.perms.filter(p => r.perms.includes(p));
+  if (OPS_DOC.has(it.scr) && r.perms.includes('ops_document.view')) g.push('ops_document.view');
+  return [...new Set(g)];
+}
+function levels(perms){
+  const L = new Set();
+  perms.forEach(p => {
+    if (/\.manage$|initiate|change_precision|repost|retry/.test(p)) L.add('manage');
+    else if (/approve|override|verify|\.sign$/.test(p)) L.add('approve');
+    else if (/\.create$|\.draft$|\.import$/.test(p)) L.add('create');
+    else if (/\.submit$|\.post$|\.close$|\.reopen$|\.reverse$|\.reconcile$|internal_transfer|backdate|intercompany|cancel_any/.test(p)) L.add('submit');
+    else L.add('view');
+  });
+  return ['manage','create','submit','approve','view'].filter(x => L.has(x));
+}
+const visible = (it, r) => grants(it, r).length > 0;
+/* aksi di layar: semua permission role untuk objek yang sama (mis. voucher.*), bukan hanya permission minimum menu.
+   Approval Inbox dikecualikan karena memuat permission persetujuan dari banyak objek. */
+function actionPerms(it, r = role()){
+  const g = grants(it, r); if (!g.length || it.scr === 'SCR-13') return g;
+  const objs = new Set(it.perms.map(p => p.split('.')[0]).filter(o => o !== 'report' && !o.endsWith('_document') && o !== 'master_data'));
+  return [...new Set(g.concat(r.perms.filter(p => objs.has(p.split('.')[0]))))];
+}
+const menus = () => [...new Set(DATA.items.map(i => i.menu))];
+const svg = m => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${ICONS[m]||''}"/></svg>`;
+const st = s => `<span class="st ${s}">${esc(STATUS[S.lang][s] ?? s)}</span>`;
+const rp = n => 'Rp ' + Number(n).toLocaleString(S.lang === 'id' ? 'id-ID' : 'en-US');
+const dt = d => new Date(d).toLocaleDateString(S.lang === 'id' ? 'id-ID' : 'en-US', {day:'2-digit',month:'short',year:'numeric'});
+const msg = (code, p = {}) => code + ' — ' + MSG[S.lang][code].replace(/\{(\w+)\}/g, (_, k) => p[k] ?? '');
+
+/* ---------- sidebar ---------- */
+function renderSide(){
+  const r = role(); const q = S.q.toLowerCase(); let html = `<div class="search"><input id="q" placeholder="${esc(t('search'))}" value="${esc(S.q)}"></div>`; let any = false;
+  menus().forEach(m => {
+    const its = DATA.items.filter(i => i.menu === m && visible(i, r) && (!q || itemName(i).toLowerCase().includes(q) || (i.scr||'').toLowerCase().includes(q) || i.name.toLowerCase().includes(q)));
+    if (!its.length) return; any = true;
+    const closed = S.closed[m] && !q;
+    html += `<div class="menu ${closed ? 'closed' : ''}"><div class="mhead" data-m="${esc(m)}">${svg(m)}<span>${esc(lbl('menu', m))}</span><span class="car">▾</span></div><div class="mbody">`;
+    let g = null;
+    its.forEach(i => {
+      if (i.group !== '—' && i.group !== g) { g = i.group; html += `<div class="grp">${esc(lbl('group', g))}</div>`; } else if (i.group === '—') g = '—';
+      const idx = DATA.items.indexOf(i); const act = S.view === 'screen' && S.item === idx ? 'act' : '';
+      const badge = i.scr === 'SCR-13' ? `<span class="cnt">5</span>` : `<span class="code">${esc(i.scr || '—')}</span>`;
+      html += `<div class="it ${act}" data-i="${idx}"><span>${esc(itemName(i))}</span>${i.filter ? `<span class="flt">(${esc(filterLabel(i.filter))})</span>` : ''}${badge}</div>`;
+    });
+    html += `</div></div>`;
+  });
+  if (!any) html += `<div class="empty-side">${esc(t('noMenu'))}</div>`;
+  const side = document.getElementById('side'); side.innerHTML = html;
+  const qi = document.getElementById('q'); qi.oninput = e => { S.q = e.target.value; renderSide(); const n = document.getElementById('q'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); };
+  side.querySelectorAll('.mhead').forEach(h => h.onclick = () => { S.closed[h.dataset.m] = !S.closed[h.dataset.m]; renderSide(); });
+  side.querySelectorAll('.it').forEach(e => e.onclick = () => { S.view = 'screen'; S.item = +e.dataset.i; render(); });
+}
+
+/* ---------- konten per jenis layar (data simulasi) ---------- */
+const TYPE = {'SCR-35':'dashboard','SCR-13':'inbox','SCR-12':'voucher','SCR-27':'tree','SCR-04':'coa','SCR-23':'users','SCR-25':'audit','SCR-15':'close','SCR-31':'bank','SCR-32':'bank','SCR-21':'integration','SCR-22':'integration'};
+['SCR-16','SCR-17','SCR-18','SCR-19','SCR-33','SCR-55','SCR-20'].forEach(s => TYPE[s] = 'report');
+['SCR-01','SCR-02','SCR-03','SCR-26','SCR-29','SCR-56','SCR-58','SCR-34','SCR-57','SCR-24'].forEach(s => TYPE[s] = 'settings');
+
+const H = (cols, rows) => `<div class="card"><table><thead><tr>${cols.map(c => `<th class="${c[1]||''}">${esc(c[0])}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((v, i) => `<td class="${cols[i][1]||''}">${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+
+const LISTS = {
+  'SCR-11':()=>H([[t('number')],[t('date')],[t('type')],[t('desc')],[t('total'),'num'],[t('status')]],[
+    ['<span class="mono">JV/2026/00118</span>',dt('2026-12-05'),'Journal','Alokasi biaya bersama Project E2',rp(50000000),st('POSTED')],
+    ['<span class="mono">DRAFT-0042</span>',dt('2026-12-07'),'Bank','Biaya administrasi bank Desember',rp(185000),st('SUBMITTED')],
+    ['<span class="mono">DRAFT-0043</span>',dt('2026-12-08'),'Journal','Koreksi akrual listrik',rp(2400000),st('DRAFT')]]),
+  'SCR-47':()=>H([[t('number')],[t('party')],[t('project')],[t('date')],[t('total'),'num'],[t('status')]],[
+    ['<span class="mono">SO/2026/00087</span>','CUST-00045 Gym Member Corp','Project A1 (GYM)',dt('2026-12-03'),rp(12500000),st('SUBMITTED')],
+    ['<span class="mono">SO/2026/00088</span>','CUST-00012 Toko Sehat','Project A1 (GYM)',dt('2026-12-06'),rp(4200000),st('PENDING')],
+    ['<span class="mono">SO/2026/00089</span>','CUST-00051 CV Prima','Project A1 (GYM)',dt('2026-12-08'),rp(980000),st('DRAFT')]]),
+  'SCR-53':()=>H([[t('number')],[t('type')],[t('warehouse')],[t('project')],[t('date')],[t('status')]],[
+    ['<span class="mono">SE/2026/00031</span>','Material Issue','A1-UTAMA','Project A1 (GYM)',dt('2026-12-04'),st('POSTED')],
+    ['<span class="mono">SE/2026/00032</span>','Project Transfer','C1A-UTAMA','Sub BU 2.1 - Project C1 → C2',dt('2026-12-07'),st('DRAFT')]]),
+  'SCR-40':()=>H([[t('code')],[t('name')],['Item Group'],['UOM'],[t('type')],[t('status')]],[
+    ['<span class="mono">MNM-0001</span>','Air mineral 600 ml','Minuman','PCS','STOCK',st('ACTIVE')],
+    ['<span class="mono">ALT-0007</span>','Treadmill TX-500','Alat Gym','UNIT','FIXED_ASSET',st('ACTIVE')],
+    ['<span class="mono">JSA-0002</span>','Jasa servis alat','Jasa','JAM','NON_STOCK',st('ACTIVE')]])
+};
+function genericList(it){
+  const n = itemName(it); const code = (it.scr||'XX').replace('SCR-','');
+  return H([[t('number')],[t('desc')],[t('company')],[t('project')],[t('date')],[t('status')]],[
+    [`<span class="mono">${code}-0001</span>`,esc(n)+' #1',S.company,'Project A1 (GYM)',dt('2026-12-02'),st('POSTED')],
+    [`<span class="mono">${code}-0002</span>`,esc(n)+' #2',S.company,'Sub BU 2.1 - Project C1',dt('2026-12-06'),st('SUBMITTED')],
+    [`<span class="mono">${code}-0003</span>`,esc(n)+' #3',S.company,'Project E2',dt('2026-12-08'),st('DRAFT')]]);
+}
+const B = (label, need, L, pri) => { const ok = L.includes(need); return `<button class="btn ${pri?'pri':''}" ${ok?'':`disabled title="${esc(msg('ACC-VAL-014'))}"`}>${esc(label)}</button>`; };
+
+function body(it, L){
+  const type = TYPE[it.scr] || (it.scr ? 'list' : 'report');
+  const filt = `<div class="filters"><span>${esc(t('company'))}: ${esc(S.company)}</span><span>${esc(t('period'))}: Des 2026</span><span>${esc(t('project'))}: ${S.lang==='id'?'Semua':'All'}</span></div>`;
+  if (type === 'dashboard') return `<div class="kpis">${[['Cash & Bank','Kas & Bank',2.84e9,'+4.2%','up'],['Receivables','Piutang',1.12e9,'+1.1%','up'],['Payables','Utang',0.76e9,'-3.0%','down'],['Inventory','Persediaan',0.43e9,'+0.6%','up']].map(k=>`<div class="kpi"><small>${S.lang==='id'?k[1]:k[0]}</small><b>${rp(k[2])}</b><div class="d ${k[4]}">${k[3]}</div></div>`).join('')}</div>
+    <div class="grid2"><div class="card"><div class="sec-title">${S.lang==='id'?'Saldo kas per project':'Cash balance by project'}</div><div class="bars">${[['Project A1 (GYM)',72,'Rp 1,02 M'],['Sub BU 2.1 - Project C1',55,'Rp 0,78 M'],['Project E2',38,'Rp 0,54 M'],['Sub BU 6.1 - Project K1',-8,'-Rp 0,11 M']].map(b=>`<div class="bar"><span>${b[0]}</span><span class="tr"><i class="${b[1]<0?'neg':''}" style="width:${Math.abs(b[1])}%"></i></span><span class="num ${b[1]<0?'down':''}">${b[2]}</span></div>`).join('')}</div></div>
+    <div class="card"><div class="sec-title">${S.lang==='id'?'Perlu perhatian':'Needs attention'}</div>${H([[t('type')],[t('desc')]],[[st('UNMATCHED'),S.lang==='id'?'12 mutasi rekening koran belum cocok':'12 bank statement lines unmatched'],[st('PENDING'),S.lang==='id'?'5 item menunggu persetujuan':'5 items waiting for approval'],[st('FAILED'),S.lang==='id'?'1 pesan integrasi gagal':'1 integration message failed']]).replace('class="card"','')}</div></div>`;
+  if (type === 'inbox') return `<div class="tabs">${['All','Voucher','Material Request','Purchase Order','Stock Reconciliation'].map((x,i)=>`<button class="${i?'':'on'}">${x}</button>`).join('')}</div>`+H([[t('type')],[t('number')],[t('company')],[t('project')],[t('amount'),'num'],[t('owner')],[t('age')],['']],[
+    ['Payment Entry','<span class="mono">DRAFT-PE-0019</span>','PT A1','Project A1 (GYM)',rp(18750000),'ua.acc1','2 '+t('days'),B(t('approveBtn'),'approve',L,true)+' '+B(t('reject'),'approve',L)],
+    ['Material Request','<span class="mono">MR/2026/00044</span>','PT C1a','Sub BU 2.1 - Project C1',rp(2000000),'ops.c1a','1 '+t('days'),B(t('approveBtn'),'approve',L,true)+' '+B(t('reject'),'approve',L)],
+    ['Purchase Order','<span class="mono">PO/2026/00102</span>','PT A1','Project A1 (GYM)',rp(30000000),'pur.a1','0 '+t('days'),B(t('approveBtn'),'approve',L,true)+' '+B(t('reject'),'approve',L)]])+
+    `<div class="note">${esc(msg('ACC-VAL-013'))} — ${S.lang==='id'?'item milik Anda sendiri tampil tanpa tombol Setujui (SoD).':'items you created show no Approve button (SoD).'}</div>`;
+  if (type === 'voucher') return `<div class="card"><div class="sec-title">${t('header')}</div><div class="form">${[['company',S.company,1],['date','08 Des 2026',1],['type','Journal Entry',1],['desc',S.lang==='id'?'Koreksi akrual listrik':'Electricity accrual correction',0]].map(f=>`<div class="f ${f[2]?'req':''}"><label>${t(f[0])}</label><div>${f[1]}</div></div>`).join('')}</div></div><br>`+
+    H([[t('account')],[t('project')],[t('debit'),'num'],[t('credit'),'num']],[['5110 '+(S.lang==='id'?'Beban listrik':'Electricity expense'),'Project A1 (GYM)',rp(2400000),''],['2190 '+(S.lang==='id'?'Akrual':'Accrued liabilities'),'Project A1 (GYM)','',rp(2400000)],[`<b>${t('total')}</b>`,'',`<b>${rp(2400000)}</b>`,`<b>${rp(2400000)}</b>`]]);
+  if (type === 'tree') return `<div class="card tree"><div>▾ <b>ISYKARIMAN GROUP</b><span class="tag">ORG</span></div><div class="lv1">▾ BU 2<span class="tag">BU</span></div><div class="lv2">▾ Sub BU 2.1 - Project C1<span class="tag">PROJECT · PT C1a, PT C1b</span></div><div class="lv2">▸ Project C2<span class="tag">PROJECT · PT C1a, PT C1c</span></div><div class="lv1">▾ BU 1<span class="tag">BU</span></div><div class="lv2">▸ Project A1 (GYM)<span class="tag">PROJECT · PT A1, PT B1a</span></div><div class="lv1">▸ BU 4<span class="tag">BU</span></div></div>`;
+  if (type === 'coa') return `<div class="tabs"><button class="on">Tree</button><button>${S.lang==='id'?'Tabel':'Table'}</button></div><div class="card tree"><div>▾ 1000 ${S.lang==='id'?'Aset':'Assets'}</div><div class="lv1">▾ 1100 ${S.lang==='id'?'Aset Lancar':'Current Assets'}</div><div class="lv2">1112.01 Bank BCA PT A1<span class="tag">${rp(1.02e9)}</span></div><div class="lv2">1150 ${S.lang==='id'?'Persediaan barang':'Inventory'}<span class="tag">${rp(4.3e8)}</span></div><div>▸ 2000 ${S.lang==='id'?'Liabilitas':'Liabilities'}</div><div>▸ 4000 ${S.lang==='id'?'Pendapatan':'Income'}</div></div><div class="note">${S.lang==='id'?'Nama akun mengikuti nama asli; terjemahan nama master adalah P1 (FR-064).':'Account names show the original name; translated master names are P1 (FR-064).'}</div>`;
+  if (type === 'users') return `<div class="tabs"><button class="on">${t('users')}</button><button>${t('tenantSettings')}</button></div>`+H([[t('user')],[t('role')],[t('scope')],[S.lang==='id'?'Bahasa':'Language'],[t('status')]],[
+    ['ua.acc1','ACCOUNTANT','COMPANY: PT A1, PT B1a','id-ID',st('ACTIVE')],['fin.admin','FIN_ADMIN','ORG_UNIT: ISYKARIMAN GROUP','en-US',st('ACTIVE')],['ug.prje2','PROJECT_FINANCE','ORG_UNIT: Project E2','— (tenant)',st('ACTIVE')]])+
+    `<br><div class="card"><div class="sec-title">${t('tenantSettings')} (R-19.5)</div><div class="form"><div class="f"><label>${t('defaultLang')} (CFG-A07)</label><div>id-ID — Bahasa Indonesia</div></div><div class="f"><label>${t('enabledLangs')} (CFG-A08)</label><div>en-US, id-ID</div></div></div></div>`;
+  if (type === 'audit') return H([[t('time')],[t('actor')],[t('action')],[t('result')],[t('message')]],[
+    ['08 Des 2026 09:14','ug.prje2','voucher.post',st('DENIED'),esc(msg('ACC-VAL-014'))],['08 Des 2026 09:02','stk.a1','delivery_note.submit',st('FAILED'),esc(msg('OPS-VAL-017',{item:'MNM-0001',wh:'A1-UTAMA'}))],['07 Des 2026 16:40','ua.acc1','voucher.submit',st('SUCCESS'),'—']])+
+    `<div class="note">${S.lang==='id'?'Pesan disimpan sebagai kode + parameter dan dirender dalam bahasa pembaca (R-42.5). Ganti EN/ID untuk melihat.':'Messages are stored as code + parameters and rendered in the reader\'s language (R-42.5). Toggle EN/ID to see.'}</div>`;
+  if (type === 'close') return H([['Checklist'],[t('status')]],[['CL-01 '+(S.lang==='id'?'Tidak ada voucher Draft/Submitted':'No Draft/Submitted vouchers'),st('COMPLETED')],['CL-07 '+(S.lang==='id'?'Rekonsiliasi bank ditandatangani':'Bank reconciliation signed'),st('PENDING')],['CL-OPS '+(S.lang==='id'?'Nilai persediaan = GL 1150':'Inventory value = GL 1150'),st('COMPLETED')]]);
+  if (type === 'bank') return H([[t('date')],[t('desc')],[t('amount'),'num'],[t('project')],[t('status')]],[[dt('2026-12-04'),'TRF CUST-00045',rp(12500000),'Project A1 (GYM)',st('MATCHED')],[dt('2026-12-05'),'BIAYA ADM',rp(-15000),'—',st('UNMATCHED')],[dt('2026-12-06'),'TRF SUP-00007',rp(-3000000),'Project A1 (GYM)',st('MATCHED')]]);
+  if (type === 'integration') return H([['Correlation ID'],[t('type')],[t('number')],[t('status')],[t('message')]],[['<span class="mono">c0a1-77f2</span>','DN SUBMIT','DN/2026/00012',st('POSTED'),'—'],['<span class="mono">c0a1-77f9</span>','PR SUBMIT','PR/2026/00040',st('FAILED'),esc(msg('ACC-VAL-014'))]]);
+  if (type === 'report') return filt + H([[t('account')],[t('debit'),'num'],[t('credit'),'num'],[t('balance'),'num']],[['1112.01 Bank BCA PT A1',rp(1.24e9),rp(2.2e8),rp(1.02e9)],['1120 '+(S.lang==='id'?'Piutang usaha':'Accounts receivable'),rp(4.1e8),rp(1.9e8),rp(2.2e8)],['4130 '+(S.lang==='id'?'Pendapatan penjualan barang':'Sales revenue – goods'),'',rp(3.6e8),rp(-3.6e8)]]) + `<div class="note">${S.lang==='id'?'Angka identik di semua bahasa; hanya judul kolom yang berubah (FR-062).':'Figures are identical in every language; only headings change (FR-062).'}</div>`;
+  if (type === 'settings') return `<div class="card"><div class="form">${[['company',S.company],['code','—'],['status',STATUS[S.lang].ACTIVE]].map(f=>`<div class="f"><label>${t(f[0])}</label><div>${f[1]}</div></div>`).join('')}</div></div><div class="note">${S.lang==='id'?'Form pengaturan; field rinci mengikuti FD terkait di FSD.':'Settings form; detailed fields follow the related FD in the FSD.'}</div>`;
+  return (LISTS[it.scr] ? LISTS[it.scr]() : genericList(it));
+}
+
+function renderScreen(){
+  const it = DATA.items[S.item]; const c = document.getElementById('content'); const sp = document.getElementById('spec');
+  if (!it) { c.innerHTML = ''; sp.innerHTML = ''; return; }
+  const r = role(); const g = actionPerms(it, r); const L = levels(g); const scr = DATA.screens[it.scr];
+  const title = itemName(it) + (it.filter ? ` (${filterLabel(it.filter)})` : '');
+  let html = `<div class="crumb">${esc(lbl('menu', it.menu))}${it.group !== '—' ? ' › ' + esc(lbl('group', it.group)) : ''}</div>
+    <div class="titlebar"><h1>${esc(title)}</h1><span class="chip code" title="${esc(t('scrTip'))}">${esc(it.scr || '—')}</span>${scr ? `<span class="chip" title="${esc(t('fdTip'))}">${esc(scr.fd)}</span>` : ''}${it.rpt ? `<span class="chip">${esc(it.rpt)}</span>` : ''}</div>`;
+  if (!L.length) { html += `<div class="denied"><b>${esc(t('noAccess'))}</b><br>${esc(msg('ACC-VAL-014'))}</div>`; }
+  else {
+    html += `<div class="legend">${esc(t('legend'))}</div><div class="access"><span class="chip">${esc(t('yourAccess'))}</span>${L.map(l => `<span class="lvl ${l}">${esc(t(l))}</span>`).join('')}</div>`;
+    const isList = !['dashboard','report','tree','coa','audit','settings'].includes(TYPE[it.scr] || (it.scr ? 'list' : 'report'));
+    html += `<div class="toolbar">${isList ? B('+ ' + t('new'), 'create', L, true) : ''}${TYPE[it.scr]==='voucher' ? B(t('submit'),'submit',L)+B(t('approveBtn'),'approve',L)+B(t('post'),'submit',L) : ''}${TYPE[it.scr]==='settings' ? B(t('save'),'manage',L,true) : ''}<button class="btn">${esc(t('export'))}</button></div>`;
+    if (it.group === 'Billing (shortcut)') html += `<div class="note">${esc(t('shortcut'))}</div>`;
+    if (!it.scr) html += `<div class="note">${esc(t('noScr'))}</div>`;
+    html += body(it, L);
+  }
+  html += `<footer class="foot">${esc(t('footer'))} FSD v${DATA.sources.fsd}, DOC-18 v${DATA.sources.ops}, DOC-22 v${DATA.sources.map} · ${DATA.generated}.</footer>`;
+  c.innerHTML = html;
+  const feat = it.scr ? DATA.features[it.scr] : null;
+  sp.innerHTML = `<h3>${esc(t('spec'))}</h3><p><b>${esc(scr ? scr.en : it.name)}</b>${scr ? `<br><span style="color:var(--muted)">id-ID: ${esc(scr.id)} · ${esc(scr.module)}</span>` : ''}</p>
+    ${feat ? `<h3>${esc(t('features'))}</h3><p>${esc(feat)}</p>` : ''}
+    <h3>${esc(t('perms'))}</h3>${it.perms.map(p => `<div class="perm-row"><code>${esc(p)}</code><span class="${r.perms.includes(p) ? 'y' : 'n'}">${r.perms.includes(p) ? '✓' : '–'}</span></div>`).join('')}
+    ${OPS_DOC.has(it.scr) ? `<div class="perm-row"><code>ops_document.view</code><span class="${r.perms.includes('ops_document.view') ? 'y' : 'n'}">${r.perms.includes('ops_document.view') ? '✓' : '–'}</span></div>` : ''}
+    <p style="color:var(--muted);margin-top:8px">FSD §4.1: ${esc(it.permText)}</p>
+    <h3>${esc(t('roleHas'))}</h3><p><b>${esc(r.code)}</b> — ${esc(r.name)}<br><span style="color:var(--muted)">${esc(t('scope'))}: ${esc(r.scope)}</span></p>
+    ${refs(it, scr)}`;
+}
+
+/* referensi dokumen: file berada di folder yang sama dengan mockup */
+const DOCS = {fsd:'Spesifikasi-Fungsional_DOC-09.md',map:'Peta-Menu-dan-Hak-Akses_DOC-22.md',ops:'Kebutuhan-Modul-Operasional_DOC-18.md',glos:'Glosarium_DOC-21.md'};
+function refs(it, scr){
+  const row = (label, file, sec) => `<div class="ref"><a href="${file}" target="_blank">${esc(file.slice(0, 6))}</a> <span class="sec">${esc(sec)}</span><br><span class="muted">${esc(label)}</span></div>`;
+  let h = `<h3>${esc(t('refs'))}</h3>` + row(t('refScr'), DOCS.fsd, '§4.0') + row(t('refMenu'), DOCS.fsd, '§4.1');
+  if (scr && scr.fd && scr.fd.startsWith('FD')) h += row(t('refFd'), DOCS.fsd, '§5 ' + scr.fd);
+  h += row(t('refPerm'), DOCS.fsd, '§3.2–§3.3; DOC-18 §3.3') + row(t('refFeat'), DOCS.map, '§B, §E') + row(t('refGlos'), DOCS.glos, '§3.2');
+  return h;
+}
+
+function renderMatrix(){
+  const ms = menus(); const c = document.getElementById('content');
+  const rows = DATA.roles.map(r => { const counts = ms.map(m => DATA.items.filter(i => i.menu === m && visible(i, r)).length);
+    return `<tr class="${r.code === S.role ? 'me' : ''}" data-r="${r.code}"><td><b>${esc(r.code)}</b><br><span style="color:var(--muted);font-size:11px">${esc(r.name)}</span></td>${counts.map(n => `<td class="${n ? '' : 'c0'}">${n || '–'}</td>`).join('')}<td><b>${counts.reduce((a, b) => a + b, 0)}</b></td></tr>`; }).join('');
+  c.innerHTML = `<h1>${esc(t('matrixTitle'))}</h1><p style="color:var(--muted)">${esc(t('matrixHint'))}</p><div class="card"><table class="matrix"><thead><tr><th>Role</th>${ms.map(m => `<th>${esc(lbl('menu', m))}</th>`).join('')}<th>${esc(t('total'))}</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <footer class="foot">${esc(t('footer'))} FSD v${DATA.sources.fsd}, DOC-18 v${DATA.sources.ops}, DOC-22 v${DATA.sources.map} · ${DATA.generated}.</footer>`;
+  c.querySelectorAll('tr[data-r]').forEach(tr => tr.onclick = () => { S.role = tr.dataset.r; document.getElementById('role').value = S.role; S.view = 'screen'; pickFirst(); render(); });
+  document.getElementById('spec').innerHTML = `<h3>${esc(t('spec'))}</h3><p>DOC-22 §E.3, FSD §3.3, DOC-18 §3.3</p>${refs(null, null)}`;
+}
+
+function pickFirst(){ if (S.item == null || !visible(DATA.items[S.item], role())) { const i = DATA.items.findIndex(x => visible(x, role())); S.item = i < 0 ? null : i; } }
+function render(){
+  document.documentElement.lang = S.lang;
+  document.querySelectorAll('[data-t]').forEach(e => e.textContent = t(e.dataset.t));
+  document.querySelectorAll('#lang button').forEach(b => b.classList.toggle('on', b.dataset.l === S.lang));
+  document.body.classList.toggle('nocodes', !S.codes);
+  document.getElementById('codes').classList.toggle('on', S.codes); document.getElementById('codes').title = t('codesTip');
+  document.getElementById('matrixBtn').classList.toggle('on', S.view === 'matrix');
+  renderSide();
+  if (S.view === 'matrix') renderMatrix(); else renderScreen();
+  const it = DATA.items[S.item]; const h = `lang=${S.lang}&role=${S.role}&company=${encodeURIComponent(S.company)}` + (S.view === 'matrix' ? '&view=matrix' : (it ? `&item=${S.item}` : ''));
+  if (location.hash.slice(1) !== h) history.replaceState(null, '', '#' + h);
+}
+function init(){
+  const rs = document.getElementById('role'); rs.innerHTML = DATA.roles.map(r => `<option value="${r.code}">${r.code}</option>`).join(''); rs.value = S.role;
+  rs.onchange = () => { S.role = rs.value; S.view = 'screen'; pickFirst(); render(); };
+  const cs = document.getElementById('company'); cs.innerHTML = COMPANIES.map(c => `<option>${c}</option>`).join(''); cs.onchange = () => { S.company = cs.value; render(); };
+  document.querySelectorAll('#lang button').forEach(b => b.onclick = () => { S.lang = b.dataset.l; render(); });
+  document.getElementById('codes').onclick = () => { S.codes = !S.codes; render(); };
+  document.getElementById('matrixBtn').onclick = () => { S.view = S.view === 'matrix' ? 'screen' : 'matrix'; render(); };
+  S.item = DATA.items.findIndex(i => i.scr === 'SCR-35');
+  const hp = new URLSearchParams(location.hash.slice(1));
+  if (T[hp.get('lang')]) S.lang = hp.get('lang');
+  if (DATA.roles.some(r => r.code === hp.get('role'))) S.role = hp.get('role');
+  if (COMPANIES.includes(hp.get('company'))) S.company = hp.get('company');
+  if (hp.get('scr')) { const k = DATA.items.findIndex(i => i.scr === hp.get('scr')); if (k >= 0) S.item = k; }
+  if (hp.get('item') && DATA.items[+hp.get('item')]) S.item = +hp.get('item');
+  if (hp.get('view') === 'matrix') S.view = 'matrix';
+  rs.value = S.role; cs.value = S.company; pickFirst(); render();
+}
+init();
+</script>
+</body>
+</html>

@@ -22,7 +22,7 @@
 | E. Fiscal year dan periode | Siap dibangun | Bulanan saja |
 | F. User dan role | Siap dibangun | Cara membuat user baru ditahan ([terbuka 4](terbuka.md#1-keputusan-yang-memblokir)) |
 
-**Di luar modul ini:** COA, Cost Center, tipe voucher dan series (M2); tutup dan buka kembali periode (M7); struktur BU/Project dan PT dari template (M9); akses dukungan platform (FD-20); bahasa antarmuka lengkap (FD-42).
+**Di luar modul ini:** COA, Cost Center, tipe voucher dan series ([akun-dimensi](../akun-dimensi/spec.md)); tutup dan buka kembali periode ([tutup-buku](../tutup-buku/spec.md)); struktur BU/Project dan PT dari template ([organisasi](../organisasi/spec.md)); audit trail, akses dukungan platform, dan bahasa antarmuka lengkap ([platform](../platform/spec.md)).
 
 ## Layar dan hak akses
 
@@ -117,7 +117,7 @@ stateDiagram-v2
 |---|---|
 | R-03.1 | Company hanya dapat diaktifkan bila semua butir checklist di bawah terpenuhi. Tombol **Aktifkan** menampilkan butir yang belum terpenuhi. |
 | R-03.5 | PT dalam grup dibuat lewat **Inisiasi PT dari Template** (FD-23, M9). Pembuatan manual di layar ini tetap tersedia untuk kasus khusus dan tercatat sebagai penyimpangan dari template. |
-| R-03.6 | Akun default disimpan per peran dan diisi otomatis dari template COA. Akun yang ditunjuk harus akun posting aktif milik Company yang sama dan sesuai syarat perannya (ACC-VAL-043). Daftar peran: [DOC-06 §5.2.1](../../01-erd-database/DOC-06_ERD_Accounting-Data-Model.md). |
+| R-03.6 | Akun default disimpan per peran dan diisi otomatis dari template COA. Akun yang ditunjuk harus akun posting aktif milik Company yang sama dan sesuai syarat perannya (ACC-VAL-043). Daftar peran: [DOC-06 §5.2.1](../../acuan/erd/Model-Data-Accounting_DOC-06.md). |
 
 **Checklist aktivasi (R-03.1):**
 
@@ -163,7 +163,7 @@ Validasi tanggal posting terhadap periode (FR-024) dipakai semua modul, jadi bua
 | SOD-05 | Service account tidak boleh diberi `voucher.approve`, `period.close`, `period.reopen`, atau `*.manage` | Blokir saat penugasan |
 | SOD-07 | `voucher.create` + `voucher.approve` pada satu user hanya boleh bila SOD-01 aktif | Peringatan dan laporan |
 
-Satu user boleh punya beberapa role dan beberapa scope, satu baris penugasan per scope. Daftar role dan permission lengkap: [DOC-09 §3](../../04-spesifikasi-sistem/DOC-09_FSD_Functional-Specification.md). Kombinasi lain yang memunculkan peringatan: CFG-J04 di [DOC-10 §2.J](https://github.com/itdepartementisykariman/Alirgo/blob/amal-business-proses/sisi-bisnis/04-aturan-konfigurasi/DOC-10_CFG_Configuration-Workbook.md).
+Satu user boleh punya beberapa role dan beberapa scope, satu baris penugasan per scope. Daftar role dan permission lengkap: [DOC-09 §3](../../acuan/spesifikasi/Spesifikasi-Fungsional_DOC-09.md). Kombinasi lain yang memunculkan peringatan: CFG-J04 di [DOC-10 §2.J](https://github.com/itdepartementisykariman/Alirgo/blob/amal-business-proses/sisi-bisnis/panduan/Buku-Kerja-Konfigurasi_DOC-10.md).
 
 ---
 
@@ -231,10 +231,10 @@ Aturan berikut belum punya AC di DOC-03. Uji ini diturunkan langsung dari aturan
 
 | Isi | Dokumen |
 |---|---|
-| Aturan R-01, R-02, R-03, R-19 | [DOC-09 FSD](../../04-spesifikasi-sistem/DOC-09_FSD_Functional-Specification.md) §5; role dan SoD §3; pesan §6 |
-| Kebutuhan FR | [DOC-02 SRS](../../04-spesifikasi-sistem/DOC-02_SRS_Accounting-System-Requirements.md) §6 |
-| Acceptance criteria | [DOC-03 User Stories](../../04-spesifikasi-sistem/DOC-03_US_User-Stories-Acceptance-Criteria.md) |
-| Default parameter | [DOC-10 Configuration Workbook](https://github.com/itdepartementisykariman/Alirgo/blob/amal-business-proses/sisi-bisnis/04-aturan-konfigurasi/DOC-10_CFG_Configuration-Workbook.md) §2.A–2.C, §2.J |
-| Langkah pengguna | [DOC-11 SOP](https://github.com/itdepartementisykariman/Alirgo/blob/amal-business-proses/sisi-bisnis/05-panduan/DOC-11_SOP_User-Manual.md) SOP-01, SOP-18 |
-| Diagram | [DOC-07](../../02-diagram/DOC-07_DIAG_System-Diagrams.md) SWL-03, SD-01 |
-| Contoh tampilan | [Mockup menu](../../05-mockup/Mockup-Menu-Navigation.html), pilih SCR-01, 02, 03, 23 |
+| Aturan R-01, R-02, R-03, R-19 | [DOC-09 FSD](../../acuan/spesifikasi/Spesifikasi-Fungsional_DOC-09.md) §5; role dan SoD §3; pesan §6 |
+| Kebutuhan FR | [DOC-02 SRS](../../acuan/spesifikasi/Kebutuhan-Sistem-Accounting_DOC-02.md) §6 |
+| Acceptance criteria | [DOC-03 User Stories](../../acuan/spesifikasi/User-Story-dan-Kriteria-Uji_DOC-03.md) |
+| Default parameter | [DOC-10 Configuration Workbook](https://github.com/itdepartementisykariman/Alirgo/blob/amal-business-proses/sisi-bisnis/panduan/Buku-Kerja-Konfigurasi_DOC-10.md) §2.A–2.C, §2.J |
+| Langkah pengguna | [DOC-11 SOP](https://github.com/itdepartementisykariman/Alirgo/blob/amal-business-proses/sisi-bisnis/panduan/SOP-dan-Panduan-Pengguna_DOC-11.md) SOP-01, SOP-18 |
+| Diagram | [DOC-07](../../arsitektur/Diagram-Sistem-Lengkap_DOC-07.md) SWL-03, SD-01 |
+| Contoh tampilan | [Mockup menu](../../acuan/mockup/Mockup-Menu.html), pilih SCR-01, 02, 03, 23 |

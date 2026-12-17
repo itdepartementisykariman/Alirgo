@@ -6,8 +6,8 @@ Semua yang belum pasti di modul ini. Butir yang harus dijawab Finance dan Manaje
 
 | No | Pertanyaan | Yang tertahan | Perlu sebelum | Pemilik |
 |---|---|---|---|---|
-| 1 | **ADR-001: satu database per tenant, atau satu schema per tenant?** DOC-06 memakai schema per tenant (D-02, MT-01–MT-08, Ditetapkan). ADR-001, yang ada di branch `miftah_branch` repo ERP_Architectures, menyatakan diri menggantikan D-02 dan berstatus "DISETUJUI & WAJIB DITERAPKAN", tetapi belum digabung ke dokumen utama. | Middleware tenant, pembuatan tenant, migrasi, letak tabel katalog | M0 | Belum ditetapkan |
-| 2 | Apakah platform IAM sudah ada? Bila tidak, baseline-nya Keycloak: di mana dijalankan dan siapa yang mengoperasikan? (AD-005, DOC-17 §9.1 no. 1) | Login | M1 | Engineering Lead + Platform |
+| 1 | **[ADR-001](../../keputusan/ADR-001_Isolasi-Tenant.md): satu database per tenant, atau satu schema per tenant?** DOC-06 memakai schema per tenant (D-02, MT-01–MT-08, Ditetapkan). ADR-001, yang ada di branch `miftah_branch` repo ERP_Architectures, menyatakan diri menggantikan D-02 dan berstatus "DISETUJUI & WAJIB DITERAPKAN", tetapi belum digabung ke dokumen utama. | Middleware tenant, pembuatan tenant, migrasi, letak tabel katalog | M0 | Belum ditetapkan |
+| 2 | ([ADR-008](../../keputusan/ADR-008_Login-dan-IAM.md)) Apakah platform IAM sudah ada? Bila tidak, baseline-nya Keycloak: di mana dijalankan dan siapa yang mengoperasikan? (AD-005, DOC-17 §9.1 no. 1) | Login | M1 | Engineering Lead + Platform |
 | 3 | Tenant dibaca dari token dengan cara apa: satu realm per tenant, atau satu realm dengan claim tenant? (DOC-17 §9.1 no. 2) | Middleware tenant | M0–M1 | Tech Lead + Platform *(usulan)* |
 | 4 | User baru masuk lewat undangan, sinkronisasi, atau manual? (DOC-17 §9.1 no. 3) | Pembuatan user di SCR-23 | M1 | Tech Lead *(usulan)* |
 
@@ -20,6 +20,8 @@ Semua yang belum pasti di modul ini. Butir yang harus dijawab Finance dan Manaje
 | Tabel `TENANT` | Satu tabel dengan `schema_name` | `TENANT_REGISTRY` dan `TENANT_DB_ROUTE` di `erp_master` |
 | Uji isolasi | Dua schema, satu koneksi pool dipakai bergantian | Dua database, kredensial terpisah |
 | Tabel bisnis di [data.md](data.md) | Sama | Sama |
+
+Perbandingan lengkapnya ada di ADR-001.
 
 Bagian C sampai F di `spec.md` tidak berubah dengan pilihan mana pun.
 
@@ -58,7 +60,7 @@ Voucher di M3 ditolak bila Company belum aktif (ACC-VAL-032). M9 memang dijadwal
 | 13 | Pesan yang tidak cocok atau belum ada:<br>• ACC-VAL-002 dipakai untuk fiscal year tumpang tindih, tetapi teksnya tentang tanggal posting<br>• ACC-VAL-019 berbunyi "sudah dipakai di Company ini", padahal kode Company unik per tenant<br>• Belum ada kode untuk aktivasi tanpa fiscal year, aktivasi tanpa Cost Center default, dan penolakan SOD-05 | Minta kode baru ke System Analyst. Jangan membuat kode sendiri |
 | 14 | Kolom NPWP (`COMPANY.tax_id`) ada di DOC-06, tetapi tidak ada di daftar field SCR-02. Formatnya sudah ditetapkan 16 digit (OQ-OPS-11, ditutup 16 Des 2026), tetapi DOC-09 FD-23 masih menulis **Perlu konfirmasi** | Tampilkan sebagai field opsional 16 digit |
 | 15 | Siapa dan kapan Company boleh diubah ke `INACTIVE`, dan apakah bisa diaktifkan lagi | Jangan buat tombolnya dulu |
-| 16 | `FISCAL_YEAR.status` punya nilai `CLOSED`, tetapi tidak ada aturan kapan fiscal year ditutup | Selalu `OPEN`; kontrol ada di status periode |
+| 16 | Fiscal year hanya boleh ditutup bila semua periodenya `CLOSED` (DOC-09 R-14.5). Fiturnya baru dibangun di [tutup-buku](../tutup-buku/spec.md), M7 | Di M1 statusnya selalu `OPEN` |
 | 17 | Role kustom boleh dipakai (CFG-J01), tetapi cara membuat role dan mengubah permission-nya belum ditulis | Pakai role default dulu |
 | 18 | `COMPANY_DEFAULT_ACCOUNT` masih **Usulan** (DOC-06 D-16), padahal sudah menjadi syarat aktivasi di R-03.1 | Bangun sesuai usulan |
 

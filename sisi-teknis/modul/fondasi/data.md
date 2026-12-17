@@ -183,8 +183,8 @@ FK ke `ACCOUNT` dan `COST_CENTER` ditambahkan di M2. Di M1 kolomnya nullable, da
 | UAT-A | CMP-A2 | PT Contoh Dua | CS2 | IDR |
 | UAT-B | CMP-B1 | PT Contoh Bravo | CB1 | IDR |
 
-Dua tenant diperlukan untuk uji isolasi (AC-X01). User contoh dan role-nya: [DOC-10 §5](https://github.com/itdepartementisykariman/Alirgo/blob/amal-business-proses/sisi-bisnis/04-aturan-konfigurasi/DOC-10_CFG_Configuration-Workbook.md).
+Dua tenant diperlukan untuk uji isolasi (AC-X01). User contoh dan role-nya: [DOC-10 §5](https://github.com/itdepartementisykariman/Alirgo/blob/amal-business-proses/sisi-bisnis/panduan/Buku-Kerja-Konfigurasi_DOC-10.md).
 
 ## Sumber
 
-[DOC-06](../../01-erd-database/DOC-06_ERD_Accounting-Data-Model.md) §3, §4, §5.1, §5.2, §8, §10. Lihat bergambar: [ERD-Viewer](../../01-erd-database/ERD-Viewer.html), area SA-0 sampai SA-2.
+[DOC-06](../../acuan/erd/Model-Data-Accounting_DOC-06.md) §3, §4, §5.1, §5.2, §8, §10. Lihat bergambar: [ERD-Viewer](../../acuan/erd/ERD-Viewer.html), area SA-0 sampai SA-2.

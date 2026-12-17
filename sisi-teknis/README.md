@@ -1,53 +1,59 @@
 # Sisi Teknis
 
-Dokumen teknis Alirgo untuk developer. Dokumen bisnis (alur, hasil meeting, aturan, panduan) ada di branch [`amal-business-proses`](https://github.com/itdepartementisykariman/Alirgo/tree/amal-business-proses/sisi-bisnis).
+Dokumen teknis Alirgo untuk developer. Dokumen bisnis (alur, aturan, hasil meeting, panduan) ada di branch [`amal-business-proses`](https://github.com/itdepartementisykariman/Alirgo/tree/amal-business-proses/sisi-bisnis).
+
+## Mulai dari mana
+
+1. Baca [Panduan Engineering](arsitektur/Panduan-Engineering_DOC-12.md) §3 sampai §6: gambaran sistem, aturan yang berlaku di semua modul, dan struktur kode.
+2. Lihat [keputusan arsitektur](keputusan/README.md), terutama yang masih perlu diputuskan.
+3. Buka folder modul yang akan dikerjakan. Baca `spec.md`, lalu `terbuka.md`.
 
 ## Status modul
 
-Mulai dari modul yang akan dikerjakan. Dokumen sedang dipindah satu per satu dari format per jenis (`DOC-xx`) ke format per modul.
+Angka di tabel adalah jumlah bagian di tiap modul. Dari 87 bagian, 32 siap dibangun, 31 sebagian, dan 24 ditahan. Rinciannya ada di tabel **Kesiapan per bagian** di tiap `spec.md`.
 
-| Modul | Milestone | Status | Buka |
-|---|---|---|---|
-| Fondasi: akses, setup awal, Company, fiscal year, periode | M1 | **Sebagian** | [spec](modul/fondasi/spec.md) · [data](modul/fondasi/data.md) · [terbuka](modul/fondasi/terbuka.md) |
-| Modul lain | M0, M2–M17 | Belum dipindah | [DOC-12 §9](03-arsitektur-teknis/DOC-12_EHG_Engineering-Handover-Guide.md) |
+| Modul | Milestone | Siap | Sebagian | Ditahan | Penahan utama | Buka |
+|---|---|---|---|---|---|---|
+| Platform: audit, bahasa, dan akses dukungan | M0 | 1 | 2 | 0 | Kolom kode pesan di audit, rancangan akses dukungan | [spec](modul/platform/spec.md) · [data](modul/platform/data.md) · [terbuka](modul/platform/terbuka.md) |
+| Fondasi: login, setup awal, PT, tahun buku, dan akses user | M1 | 5 | 1 | 1 | [ADR-001](keputusan/ADR-001_Isolasi-Tenant.md), [ADR-008](keputusan/ADR-008_Login-dan-IAM.md) | [spec](modul/fondasi/spec.md) · [data](modul/fondasi/data.md) · [terbuka](modul/fondasi/terbuka.md) |
+| Akun, Cost Center, dimensi, dan penomoran | M2, M6 | 1 | 4 | 0 | Master Cabang (TA-17), template COA grup (QD-016) | [spec](modul/akun-dimensi/spec.md) · [data](modul/akun-dimensi/data.md) · [terbuka](modul/akun-dimensi/terbuka.md) |
+| Struktur organisasi dan PT baru | M9 | 2 | 1 | 1 | Master Cabang (TA-17), bentuk template PT (QD-016) | [spec](modul/organisasi/spec.md) · [data](modul/organisasi/data.md) · [terbuka](modul/organisasi/terbuka.md) |
+| Voucher, persetujuan, dan posting | M3, M4 | 3 | 3 | 1 | [ADR-007](keputusan/ADR-007_Model-Persetujuan.md), daftar penyetuju (OQ-FIN-10) | [spec](modul/voucher/spec.md) · [data](modul/voucher/data.md) · [terbuka](modul/voucher/terbuka.md) |
+| Laporan dan dashboard | M5, M10 | 2 | 2 | 0 | Data dari M6 dan M11, Master Cabang (TA-17) | [spec](modul/laporan/spec.md) · [data](modul/laporan/data.md) · [terbuka](modul/laporan/terbuka.md) |
+| Saldo awal dan tutup buku | M7 | 0 | 2 | 0 | Kolom template saldo awal, cara menutup tahun buku (GAP-01) | [spec](modul/tutup-buku/spec.md) · [data](modul/tutup-buku/data.md) · [terbuka](modul/tutup-buku/terbuka.md) |
+| Integrasi dan rekonsiliasi transaksi | M8 | 0 | 2 | 0 | Daftar sistem luar (Q-005), data pembanding rekonsiliasi | [spec](modul/integrasi/spec.md) · [data](modul/integrasi/data.md) · [terbuka](modul/integrasi/terbuka.md) |
+| Rekening bank dan rekonsiliasi | M11 | 2 | 1 | 2 | Contoh file CSV bank, model kas kecil (TA-18) | [spec](modul/bank/spec.md) · [data](modul/bank/data.md) · [terbuka](modul/bank/terbuka.md) |
+| Master data operasional | M12 | 5 | 3 | 1 | Akun per Item Group, sumber impor selain GFC | [spec](modul/master-data/spec.md) · [data](modul/master-data/data.md) · [terbuka](modul/master-data/terbuka.md) |
+| Stok, opname, dan valuasi | M13, M16 | 4 | 2 | 2 | [ADR-007](keputusan/ADR-007_Model-Persetujuan.md) untuk opname | [spec](modul/stok/spec.md) · [data](modul/stok/data.md) · [terbuka](modul/stok/terbuka.md) |
+| Pembelian | M14 | 1 | 3 | 2 | [ADR-007](keputusan/ADR-007_Model-Persetujuan.md) untuk semua langkah setuju | [spec](modul/pembelian/spec.md) · [data](modul/pembelian/data.md) · [terbuka](modul/pembelian/terbuka.md) |
+| Penjualan | M15 | 4 | 2 | 4 | [ADR-007](keputusan/ADR-007_Model-Persetujuan.md), pengakuan pendapatan sebelum kirim (OQ-FIN-35) | [spec](modul/penjualan/spec.md) · [data](modul/penjualan/data.md) · [terbuka](modul/penjualan/terbuka.md) |
+| Faktur dan pembayaran | M14, M15 | 2 | 3 | 6 | Daftar penyetuju (OQ-FIN-10), OQ-FIN-35, properti (TA-24) | [spec](modul/faktur-pembayaran/spec.md) · [data](modul/faktur-pembayaran/data.md) · [terbuka](modul/faktur-pembayaran/terbuka.md) |
+| SPK dan Voucher Pengeluaran | M17 | **Ditahan seluruhnya** |  |  | Rancangan layar dan tabel belum ada, [ADR-007](keputusan/ADR-007_Model-Persetujuan.md) | [spec](modul/spk-pengeluaran/spec.md) · [data](modul/spk-pengeluaran/data.md) · [terbuka](modul/spk-pengeluaran/terbuka.md) |
 
 | Status | Arti |
 |---|---|
-| **Siap dibangun** | Semua aturan sudah pasti |
-| **Sebagian** | Bagian yang siap dan yang tertahan ditandai di `spec.md` |
+| **Siap dibangun** | Boleh dikerjakan. Bila ada yang belum pasti, default sementaranya sudah tertulis |
+| **Sebagian** | Sebagian isinya boleh dikerjakan. Batasnya ditulis di kolom Catatan |
 | **Ditahan** | Jangan dibangun |
 
-## Isi setiap folder modul
+Urutan dan ketergantungan antar-milestone ada di [Panduan Engineering](arsitektur/Panduan-Engineering_DOC-12.md) §9.
 
-| File | Menjawab |
-|---|---|
-| `spec.md` | Apa yang dibangun: layar, field, aturan, hak akses, pesan, dan kriteria uji |
-| `data.md` | Tabel, relasi, dan constraint |
-| `terbuka.md` | Apa yang belum diputuskan, apa yang bertentangan, dan default sementara |
-
-## Aturan pakai
-
-1. Kode seperti `FR-006`, `R-03.1`, `AC-037d`, dan `ACC-VAL-025` sama dengan di dokumen `DOC-xx`. Pakai kode itu di nama tes, PR, dan task.
-2. Tanda ⚠ dengan nomor (mis. ⚠7) menunjuk butir bernomor sama di `terbuka.md`. Baca dulu sebelum membangun bagian itu.
-3. Aturan bisnis tidak diubah lewat kode. Tanyakan dulu, perbarui dokumen, baru ubah kode.
-4. Aturan yang berlaku di semua modul (konteks tenant, uang tanpa floating-point, append-only, dan lain-lain) ada di [DOC-12 §4](03-arsitektur-teknis/DOC-12_EHG_Engineering-Handover-Guide.md).
-5. Bila isi folder modul berbeda dari `DOC-xx` dan perbedaannya tidak tercatat di `terbuka.md`, tanyakan ke System Analyst.
-
-## Dokumen acuan (`DOC-xx`)
-
-Dipakai untuk modul yang belum dipindah, dan untuk melihat rincian di balik ringkasan modul.
+## Isi folder
 
 | Folder | Isi |
 |---|---|
-| [01-erd-database](01-erd-database) | DOC-06 ERD Accounting, DOC-20 ERD Operasional, DOC-19 katalog master data, ERD-Viewer, file draw.io, peta ERD interaktif, skrip pembangun ERD |
-| [02-diagram](02-diagram) | DOC-07 diagram detail, DOC-08 diagram ringkas |
-| [03-arsitektur-teknis](03-arsitektur-teknis) | DOC-12 panduan engineering, DOC-17 blueprint dan tech stack, DOC-24 modul workflow (usulan) |
-| [04-spesifikasi-sistem](04-spesifikasi-sistem) | DOC-02 SRS, DOC-03 user story, DOC-04 RTM, DOC-09 FSD, DOC-15 dashboard, DOC-18 SRS operasional, DOC-22 menu dan hak akses |
-| [05-mockup](05-mockup) | DOC-16 penyelarasan mockup, mockup menu, mockup organisasi dan accounting |
-| [06-analisis-sistem-lama](06-analisis-sistem-lama) | Analisis ERP grup yang sudah ada dan integrasi GFC. Bahan latar belakang, bukan acuan rancangan |
+| [modul](modul) | Satu folder per modul: `spec.md` (apa yang dibangun), `data.md` (tabel dan constraint), `terbuka.md` (yang belum pasti) |
+| [keputusan](keputusan/README.md) | Keputusan arsitektur (ADR), satu file per keputusan |
+| [arsitektur](arsitektur) | Panduan engineering, blueprint dan tech stack, diagram sistem, usulan modul workflow |
+| [acuan](acuan/README.md) | Dokumen sumber: spesifikasi lengkap, ERD, dan mockup |
+| [arsip](arsip) | Analisis ERP grup yang lama dan integrasi GFC. Latar belakang, bukan acuan rancangan |
 
-Untuk melihat ERD, unduh lalu buka [ERD-Viewer.html](01-erd-database/ERD-Viewer.html) di browser.
+ERD dan mockup berupa HTML. Unduh dulu, lalu buka di browser: [ERD-Viewer](acuan/erd/ERD-Viewer.html), [Mockup-Menu](acuan/mockup/Mockup-Menu.html).
 
-## Sumber
+## Aturan pakai
 
-Folder `01` sampai `06` disalin dari repositori ERP_Architectures, commit `25d9262` (17 Des 2026). Isinya tidak diubah, kecuali tautan antar-dokumen yang disesuaikan dengan folder baru. Folder `modul` disusun dari dokumen-dokumen itu.
+1. Kode seperti `FR-006`, `R-03.1`, `AC-037d`, dan `ACC-VAL-025` sama di semua dokumen. Pakai kode itu di nama tes, PR, dan task.
+2. Tanda ⚠ dengan nomor (mis. ⚠7) menunjuk butir bernomor sama di `terbuka.md`. Baca dulu sebelum membangun bagian itu.
+3. Aturan, kriteria uji, dan tabel di folder modul disalin apa adanya dari dokumen acuan. Kesiapan, default sementara, dan saran di `terbuka.md` adalah usulan System Analyst.
+4. Aturan bisnis tidak diubah lewat kode. Tanyakan dulu, perbarui dokumen, baru ubah kode.
+5. Bila isi modul berbeda dari dokumen acuan dan tidak tercatat di `terbuka.md`, tanyakan ke System Analyst.
