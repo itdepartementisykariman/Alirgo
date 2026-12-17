@@ -4,6 +4,7 @@
 
 | Keputusan | Tanggal | Rujukan |
 |---|---|---|
+| Batas selisih opname yang naik ke Controller atau Direksi adalah isian pengaturan (CFG-ST08). Selama kosong, persetujuan Manager Accounting sudah cukup | 17 Des 2026 | DOC-25 K17 |
 | Petugas gudang menghitung, Kepala Gudang memeriksa tanpa membukukan, lalu Manager Accounting menyetujui dan membukukan selisih opname | 16 Des 2026 | DOC-25 A10, TA-07b |
 | Manager Accounting dan Kepala Gudang tidak boleh dipegang orang yang sama | 16 Des 2026 | CFG-J04 |
 | Nilai stok memakai harga rata-rata yang berjalan, dihitung per barang, gudang, dan project | 7 Des 2026 | CFG-ST01, BR-OPS-004 |
@@ -16,9 +17,7 @@
 
 ## Perlu dijawab
 
-| No | Pertanyaan | Bila belum dijawab | Siapa |
-|---|---|---|---|
-| 1 | Berapa nilai atau persentase selisih opname yang harus naik ke Controller atau Direksi? (TA-07a) | Berapa pun selisihnya, persetujuan Manager Accounting sudah cukup | Finance, Accounting |
+Tidak ada yang perlu dijawab sekarang.
 
 Nomor yang tidak ada di tabel sudah dijawab, digabung ke pertanyaan lain, atau dipindah ke usulan di bawah (disaring 17 Des 2026).
 
@@ -40,7 +39,7 @@ Tidak perlu dijawab. Sistem dibangun dengan cara ini, kecuali ada yang keberatan
 
 | Hal | Dampak ke bisnis |
 |---|---|
-| Tempat menyimpan langkah pemeriksaan dan persetujuan opname | Opname belum bisa disahkan di sistem sampai ini diputuskan. Alurnya tidak berubah |
+| Tempat menyimpan langkah pemeriksaan dan persetujuan opname | Memakai modul persetujuan yang sudah dipilih. Opname bisa disahkan setelah modul itu jadi |
 | Urutan pembangunan transfer barang antar-PT | Baru tersedia setelah modul pembelian dan penjualan jadi |
 | Hitung ulang nilai stok untuk transaksi bertanggal mundur | Sebelum bagian ini jadi, transaksi yang mendahului mutasi terakhir barang itu ditolak |
 | Pencatatan alasan selisih per barang | Tabel saat ini hanya menampung satu alasan untuk satu dokumen opname |

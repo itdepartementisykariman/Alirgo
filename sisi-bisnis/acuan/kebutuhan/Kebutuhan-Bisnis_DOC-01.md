@@ -5,7 +5,7 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft untuk validasi stakeholder |
-| Versi | 0.8.17 |
+| Versi | 0.8.18 |
 | Tanggal | 17 Desember 2026 |
 | Pemilik bisnis | Belum ditetapkan |
 | Sumber kebutuhan | `Kebutuhan-Sistem-Accounting_DOC-02.md`, `Kebutuhan-Modul-Operasional_DOC-18.md` (DOC-18), `Katalog-Master-Data_DOC-19.md` (DOC-19), `Model-Data-Operasional_DOC-20.md` (DOC-20), `Struktur-Organisasi_DOC-13.md`, `Penyelarasan-Mockup_DOC-16.md` |
@@ -199,7 +199,7 @@ Sumber: [DOC-23](../../hasil-meeting/Review-Proses-Finance_DOC-23.md) §6, hasil
 |---|---|---|---|
 | BREQ-026 | Must (usulan) | Cash In dan deposit pelanggan: status booking, PPJB, DP, pelunasan; booking fee dan DP tetap titipan/uang muka sampai PPJB ditandatangani; verifikasi pembayaran, kuitansi, identifikasi penerimaan tanpa identitas | FIN-G-05, 06, 07 |
 | BREQ-027 | Must (usulan) | Cash Out terkendali: Payment Request per kategori, lampiran di satu halaman, approval beralasan, status dan jadwal bayar; verifikasi Accounting sebelum bayar untuk semua pengeluaran (ditetapkan 12 Des 2026) | FIN-G-01–04 |
-| BREQ-028 | Should (usulan) | Cash flow forecast (Finance) dan laporan arus kas aktual (Accounting) yang terpisah tetapi dapat dibandingkan | FIN-G-08 |
+| BREQ-028 | Must untuk laporan arus kas aktual (go-live, 17 Des 2026, DOC-25 K13); Should untuk forecast | Laporan arus kas aktual (Accounting) dan cash flow forecast (Finance) yang terpisah tetapi dapat dibandingkan. Forecast menyusul setelah go-live | FIN-G-08 |
 | BREQ-029 | Should (usulan) | RAB per project/tahap, progres mingguan, budget vs actual | FIN-G-10 |
 | BREQ-030 | Should (usulan) | Stok lahan dan unit dengan versi site plan dan approval perubahan | FIN-G-11 |
 | BREQ-031 | Should (usulan) | Register aset tetap, audit fisik, depresiasi | FIN-G-12 |
@@ -454,6 +454,7 @@ BRD dianggap siap untuk persetujuan bisnis ketika:
 | 0.8.15 | 16 Desember 2026 | Penyetuju jenis biaya non-PO: SPV lalu DBO (jawaban 16 Des 2026, DOC-25 K1–K4) |
 | 0.8.16 | 17 Desember 2026 | Lingkup Purchase: Supplier Quotation P0 dan uang muka hanya untuk SPK (keputusan 15 Des 2026) (DOC-14 §3.68). |
 | 0.8.17 | 17 Desember 2026 | R-BRD-OPS-02: faktur sebelum barang datang hanya untuk PO bertermin CBD (DOC-14 §3.69). |
+| 0.8.18 | 17 Desember 2026 | BREQ-028: laporan arus kas aktual menjadi Must untuk go-live (DOC-14 §3.70). |
 
 ## 14. Persetujuan
 

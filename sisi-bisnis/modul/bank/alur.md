@@ -74,7 +74,7 @@ _SOP-22_
 | Item | Isi |
 |---|---|
 | Tujuan | Memindahkan dana antar-project dalam satu rekening bersama tanpa mutasi bank, dan memantau agar saldo setiap project tidak negatif. |
-| Pelaksana | Treasury Grup (`bank.internal_transfer`); pemantauan oleh Treasury Grup dan Controller |
+| Pelaksana | Finance, default Accountant (`bank.internal_transfer`; DOC-25 K8, 17 Des 2026); pemantauan oleh Treasury Grup dan Controller |
 | Frekuensi/pemicu | Saat project membutuhkan dana dari project lain di rekening yang sama; saat muncul peringatan ACC-WARN-001 atau ACC-WARN-002; tinjauan mingguan saldo project. |
 | Prasyarat | Rekening dipakai lebih dari satu project; persetujuan manajemen kedua project **(Perlu konfirmasi** bentuk persetujuannya**)**. |
 | Menu | Cash & Bank → Bank Account (SCR-30), tab Saldo per Project dan aksi **Pemindahan Dana Antar-Project** |

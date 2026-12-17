@@ -12,7 +12,7 @@
 | Pembayaran didahului Voucher Pengeluaran. Pembuat, yang mengetahui, pemeriksa, dan pengotorisasi adalah orang yang berbeda | Tidak ada satu orang yang bisa mengeluarkan uang sendiri | FR-PU-021, OPS-SOD-09 |
 | Voucher hanya bisa diajukan bila PO atau SPK-nya sudah disetujui di sistem | Tanda tangan di kertas tidak menggantikan persetujuan | OPS-SOD-09 |
 | Tagihan yang ditanggung beberapa PT dibagi di voucher. Jumlah pembagiannya harus sama dengan nilai voucher | Setiap PT mencatat bagiannya sendiri | BR-OPS-031 |
-| Biaya tanpa PO disetujui SPV, lalu DBO. Biaya berbasis kontrak wajib nomor kontrak dan periode | Sewa atau langganan yang sama tidak dibayar dua kali | FR-PU-031 |
+| Biaya tanpa PO dari BU disetujui SPV atau PM, lalu DBO. Dari HO disetujui SPV, lalu Manager departemen. Biaya berbasis kontrak wajib nomor kontrak dan periode | Sewa atau langganan yang sama tidak dibayar dua kali | FR-PU-031 |
 | Melebihi RAB hanya memunculkan peringatan | Pekerjaan tidak berhenti, tetapi kelebihannya terlihat | FR-PU-030 |
 
 ## Nilai yang perlu ditetapkan

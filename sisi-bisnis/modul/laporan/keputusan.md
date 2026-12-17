@@ -4,6 +4,8 @@
 
 | Keputusan | Tanggal | Rujukan |
 |---|---|---|
+| Laporan arus kas aktual ada saat go-live. Perkiraan kas menyusul | 17 Des 2026 | DOC-25 K13 |
+| Laporan per Unit Bisnis memakai BU di struktur organisasi | 17 Des 2026 | DOC-25 K14 |
 | Tidak ada jabatan atau role CFO. Laporan tingkat grup dan tanda tangan rekonsiliasi bank dipegang Treasury / Finance Grup (pengganti role ini masih usulan) | 17 Des 2026 | DOC-14 §3.69 |
 | Umur piutang dikelompokkan: belum jatuh tempo, 1–30, 31–60, 61–90, dan lebih dari 90 hari. Kelompoknya bisa diubah | 16 Des 2026 | DOC-25 B9 |
 | Cabang dicatat di setiap baris transaksi, sehingga laporan per cabang bisa disusun. Susunan dimensinya masih standar sementara | 16 Des 2026 | DOC-25 A4, B4 |
@@ -20,15 +22,9 @@
 
 | No | Pertanyaan | Bila belum dijawab | Siapa |
 |---|---|---|---|
-| 2 | Apakah laporan arus kas dan perkiraan kas harus ada saat go-live? Sekarang baru usulan (BREQ-028) | Tidak dibangun. Arus kas tetap disusun di Excel | Finance, Accounting, Manajemen |
-| 9 | Setelah go-live, apakah grup perlu laporan konsolidasi resmi, atau cukup laporan manajemen? (OQ-FIN-21) | Pendapatan dan beban antar-PT tetap terhitung dua kali di laporan gabungan | Manajemen |
+| 9 | **Setuju dengan usulan ini?** Saat go-live cukup laporan gabungan untuk manajemen. Laporan konsolidasi resmi, yang menghapus transaksi antar-PT, menyusul bila diperlukan (OQ-FIN-21, DOC-25 K23) | Rancangan memakai usulan ini. Pendapatan dan beban antar-PT terhitung dua kali di laporan gabungan | Manajemen |
 
 Nomor yang tidak ada di tabel sudah dijawab, digabung ke pertanyaan lain, atau dipindah ke usulan di bawah (disaring 17 Des 2026).
-
-Ditanyakan di modul lain, jadi tidak perlu dijawab dua kali:
-
-- Cabang, area, dan hubungan Unit Bisnis dengan BU: [Struktur organisasi](../organisasi/keputusan.md#perlu-dijawab) nomor 2
-- Laba tahun lalu yang belum dipindahkan ke laba ditahan: [Tutup buku](../tutup-buku/keputusan.md#perlu-dijawab) nomor 5
 
 ## Dipakai sebagai usulan
 
@@ -45,6 +41,7 @@ Tidak perlu dijawab. Sistem dibangun dengan cara ini, kecuali ada yang keberatan
 
 | Hal | Dampak ke bisnis |
 |---|---|
+| Rancangan laporan arus kas | Sudah diputuskan masuk go-live, tetapi kebutuhan rincinya belum ditulis |
 | Urutan pembangunan | Dashboard muncul bertahap. Bagian rekonsiliasi bank dan peringatan saldo project baru terisi setelah modul bank jadi. Analisis per dimensi menyusul setelah modul dimensi |
 | Cara menyimpan hak akses di file ekspor | Tidak mengubah isi laporan. File tetap hanya berisi data yang boleh dilihat pemintanya |
 | Keterlambatan data di laporan besar | Transaksi yang baru diposting mungkin belum langsung terlihat. Layar selalu menampilkan waktu datanya |

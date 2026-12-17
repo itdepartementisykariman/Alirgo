@@ -6,7 +6,7 @@
 |---|---|
 | ID dokumen | DOC-26 |
 | Status | Final notulen; keputusan berlabel **Perlu konfirmasi** atau **Hold** belum mengikat |
-| Versi | 1.6 |
+| Versi | 1.7 |
 | Tanggal meeting | 15 Desember 2026 |
 | Peserta | Tim Procurement (Kepala Procurement, SPV, staf), Tim Business Analyst / ERP |
 | Catatan jabatan | **GM Procurement = Kepala Procurement** (Yadi Mulyadi; role `PURCHASE_MANAGER`). Di dokumen ini keduanya dipakai bergantian untuk orang dan peran yang sama. |
@@ -112,7 +112,7 @@ flowchart TD
 | X-02 | Struktur voucher | **Header** berisi satu invoice (satu vendor, satu PO atau SPK). **Baris alokasi per PT/sumber dana** wajib diisi bila invoice dibiayai lebih dari satu PT. **Wadah alokasi per unit/blok tetap disediakan**; boleh kosong saat voucher dibuat dan dilengkapi Admin Logistik kemudian. | Ditetapkan BA; dikonfirmasi Finance 16 Des 2026 (DOC-25 TA-08, BR-OPS-031) |
 | X-03 | Lampiran voucher | Untuk material: invoice, Surat Jalan, dan foto barang. Untuk SPK: SPK, invoice, dan Opname Progres. | Ditetapkan |
 | X-04 | SoD tanda tangan | Tanda tangan Kepala Procurement di voucher hanya sah bila PR/PO atau SPK sudah di-approve di sistem. Bila tanda tangan dipakai tanpa approve, kesalahan ada pada staf yang memakainya. | Ditetapkan |
-| X-05 | Kontrol anggaran RAB | Pengendalian overbudget terhadap RAB bukan wewenang Procurement, karena RAB tidak diterima Procurement. Pemilik kontrol adalah **Finance/Accounting** (cost control), sedangkan angka RAB berasal dari tim Proyek. | Usulan BA; 16 Des 2026: melebihi RAB cukup peringatan (DOC-25 TA-12); pemilik dan level kontrol **Perlu konfirmasi** |
+| X-05 | Kontrol anggaran RAB | Pengendalian overbudget terhadap RAB bukan wewenang Procurement, karena RAB tidak diterima Procurement. Pemilik kontrol adalah **Finance/Accounting** (cost control), sedangkan angka RAB berasal dari tim Proyek. | Usulan BA; 16 Des 2026: melebihi RAB cukup peringatan (DOC-25 TA-12); usulan 17 Des 2026 (DOC-25 K21): level project per kategori pekerjaan, pemilik Finance/Accounting; menunggu konfirmasi Manajemen/PM |
 | X-06 | Alokasi per unit/blok | Alokasi material ke unit/blok (misalnya A1, B2) dipegang **Admin Logistik cabang** (role baru) lewat pemakaian material dan stock opname, bukan oleh Procurement. | Ditetapkan |
 | X-07 | Belanja langsung | Tetap dimasukkan ke rancangan, tetapi istilah dan alurnya mengikuti meeting: dicatat lewat Voucher Pengeluaran (penggantian), diketahui Kepala Procurement, diverifikasi Accounting, lalu diotorisasi Finance. | Ditetapkan BA; ambang ditutup 16 Des 2026 (DOC-25 B6a) |
 | X-08 | Kontrol material alam | Usulan kontrol tambahan meliputi master vendor warga, harga kesepakatan bertanggal, alert deviasi, bukti volume, transfer, dan audit sampling. | **Hold** |
@@ -139,13 +139,13 @@ flowchart TD
 | ID | Pertanyaan | Pemilik | Status |
 |---|---|---|---|
 | OQ-PRC-01 | Apakah Finance menyetujui struktur Voucher Pengeluaran (header per invoice + alokasi per PT dan per unit)? Alokasi lintas PT di satu dokumen menyimpang dari BR-OPS-001 (satu dokumen satu PT). **Usulan SA (16 Des 2026):** satu layar voucher dengan baris alokasi; sistem memecah menjadi jurnal per PT plus pasangan antar-PT 1130/2140, sehingga BR-OPS-001 tetap terpenuhi (DOC-25 §5 B2). **Ditutup 16 Des 2026:** Finance memilih opsi otomatis (DOC-25 TA-08; DOC-18 BR-OPS-031, DOC-24 WFT-08). | Finance, Accounting | Ditutup |
-| OQ-PRC-02 | Kontrol overbudget RAB: siapa pemiliknya, dan apakah sistem cukup memberi peringatan atau memblokir PR/PO yang melebihi sisa RAB? **16 Des 2026:** cukup peringatan (DOC-25 TA-12); level kontrol menunggu OQ-FIN-14 | Finance, Accounting, Proyek | Sebagian terjawab |
+| OQ-PRC-02 | Kontrol overbudget RAB: siapa pemiliknya, dan apakah sistem cukup memberi peringatan atau memblokir PR/PO yang melebihi sisa RAB? **16 Des 2026:** cukup peringatan (DOC-25 TA-12); level kontrol: usulan project per kategori pekerjaan (DOC-25 K21), menunggu konfirmasi | Finance, Accounting, Proyek | Sebagian terjawab |
 | OQ-PRC-03 | Format kode material dan kode proyek yang seragam dengan Accounting. | Procurement, Accounting | Terbuka |
 | OQ-PRC-04 | Format nomor PO final dan contoh dokumen PO yang berlaku saat ini. | Procurement | Terbuka |
 | OQ-PRC-05 | Kontrol tambahan material alam. | Procurement, Internal Audit | **Hold** |
 | OQ-PRC-06 | Ambang belanja langsung untuk procurement proyek properti: apakah Rp500.000 (warisan GFC, `CFG-PU02`) tetap dipakai? **Ditutup 16 Des 2026:** pengeluaran non-PO tanpa batas pengunci, Rp500.000 hanya estimasi (`CFG-PU13`); barang/material di atas `CFG-PU02` tetap wajib PO (DOC-25 §5 B6). | Procurement, Finance | Ditutup |
 | OQ-PRC-07 | Daftar kolom template Voucher Pengeluaran Finance yang berlaku saat ini. | Finance | Terbuka |
-| OQ-PRC-08 | Jabatan resmi Bu Meta di struktur role sistem, dan apakah DBO ikut menyetujui SPK di sistem atau hanya menandatangani fisik. | Procurement | Terbuka |
+| OQ-PRC-08 | Jabatan resmi Bu Meta di struktur role sistem, dan apakah DBO ikut menyetujui SPK di sistem atau hanya menandatangani fisik. **17 Des 2026 (DOC-25 K10):** Bu Meta = Manager Finance; DBO cukup menandatangani dokumen SPK (S-07), tidak menyetujui di sistem (**Usulan**). | Procurement | Ditutup |
 | OQ-PRC-09 | Kepanjangan dan format impor KomPIA (Form PR cabang). | Procurement | Terbuka |
 | OQ-PRC-10 | Akun uang muka kontraktor untuk termin SPK ber-DP: apakah memakai 1160 Uang muka pemasok? | Accounting | **Ditutup 16 Des 2026:** akun terpisah 1161 Uang muka kontraktor (slot disetujui, DOC-25 TA-02) |
 
@@ -156,10 +156,10 @@ Aturan telaah: **hasil meeting yang berlaku** bila isi folder berbeda. Butir ber
 | ID | Pertanyaan | Temuan di folder | Yang berlaku sementara | Pemilik | Status |
 |---|---|---|---|---|---|
 | OQ-PRC-11 | Apakah template Form PR Excel diganti ke format nomor hasil meeting? | Form PR memakai `001 - VII - PR - GKJ` (bulan Romawi, tanpa tahun) | Format meeting `001/7/PR/GKJ/2026` (M-02) | Procurement | Terbuka |
-| OQ-PRC-12 | Apakah PR wajib memuat perkiraan harga/nilai? | Form PR tidak punya kolom harga | PR tanpa nilai; kontrol RAB paling awal di PO (terkait OQ-PRC-02) | Procurement, Finance | Terbuka |
-| OQ-PRC-13 | Apa arti kolom **Order By** (HO atau cabang), dan apakah PO yang dibeli HO dan PO yang dibeli proyek dibedakan alur, nomor, atau penyetujunya? | Form PR kolom "Order By: HO"; data link memisahkan "PO Material ke HO" dan "PO Project" | Satu alur PO (M-04, M-05) | Procurement | Terbuka |
-| OQ-PRC-14 | Siapa pengisi tiap kolom approval Form Komparasi (Prepared by, Checked by, User/Requestor, Approved by, Final Decision), dan apakah komparasi wajib di-approve di sistem sebelum PO? | Form komparasi punya 5 kolom approval | Komparasi sebagai lampiran PO, tanpa approval sendiri | Procurement | Terbuka |
-| OQ-PRC-15 | Kapan 3 penawaran boleh dikecualikan, dan apakah sistem memblokir atau cukup memberi peringatan? | Petunjuk: minimal 3 vendor "untuk pengadaan yang memungkinkan", berlaku barang dan jasa | Wajib 3 pembanding untuk vendor belum terdaftar (M-03, CFG-PU11) | Procurement | Terbuka |
+| OQ-PRC-12 | Apakah PR wajib memuat perkiraan harga/nilai? | Form PR tidak punya kolom harga | PR tanpa nilai; kontrol RAB paling awal di PO (terkait OQ-PRC-02) | Procurement, Finance | Ditutup 17 Des 2026 (DOC-25 K15): kolomnya ada, tidak wajib, terisi otomatis dari harga beli terakhir |
+| OQ-PRC-13 | Apa arti kolom **Order By** (HO atau cabang), dan apakah PO yang dibeli HO dan PO yang dibeli proyek dibedakan alur, nomor, atau penyetujunya? | Form PR kolom "Order By: HO"; data link memisahkan "PO Material ke HO" dan "PO Project" | Satu alur PO (M-04, M-05) | Procurement | Ditutup 17 Des 2026 (DOC-25 K15): satu alur untuk semua PO; Order By hanya keterangan |
+| OQ-PRC-14 | Siapa pengisi tiap kolom approval Form Komparasi (Prepared by, Checked by, User/Requestor, Approved by, Final Decision), dan apakah komparasi wajib di-approve di sistem sebelum PO? | Form komparasi punya 5 kolom approval | Komparasi sebagai lampiran PO, tanpa approval sendiri | Procurement | Ditutup 17 Des 2026 (DOC-25 K15, **Usulan**): komparasi tetap lampiran PO tanpa persetujuan sendiri |
+| OQ-PRC-15 | Kapan 3 penawaran boleh dikecualikan, dan apakah sistem memblokir atau cukup memberi peringatan? | Petunjuk: minimal 3 vendor "untuk pengadaan yang memungkinkan", berlaku barang dan jasa | Wajib 3 pembanding untuk vendor belum terdaftar (M-03, CFG-PU11) | Procurement | Ditutup 17 Des 2026 (DOC-25 K15): material alam dari warga dikecualikan; alasan lain dari daftar dan disetujui Kepala Procurement; tanpa itu PO ditolak |
 | OQ-PRC-16 | Apakah evaluasi vendor berbobot (harga 35%, kualitas 20%, lead time 15%, termin 10%, garansi 10%, legal 10%) wajib di sistem? Untuk semua pengadaan atau hanya "pengadaan strategis", dan apa definisinya? | Sheet Evaluasi Vendor; vendor terpilih tidak harus termurah | Belum dimodelkan; alasan pemilihan vendor dicatat di komparasi. **Usulan (16 Des 2026):** backlog P2 (DOC-25 §5 B7) | Procurement | Ditunda P2 |
 | OQ-PRC-17 | Apakah log negosiasi (harga awal, penawaran, hasil negosiasi, saving) dan target saving ≥ 5% dicatat di sistem? | Sheet Log Negosiasi dan dashboard saving | Go-live: harga awal vs harga final di komparasi; log negosiasi penuh backlog P2 (16 Des 2026, DOC-25 §5 B7) | Procurement | Ditunda P2 |
 | OQ-PRC-18 | Apakah KPI dashboard menjadi laporan atau target sistem: SLA approval PO ≤ 1×24 jam, on-time delivery ≥ 95%, compliance 100%? | Sheet Dashboard (Procurement Control Matrix) | Belum ada di DOC-18 §10 | Procurement | Terbuka |
@@ -194,3 +194,4 @@ Sejalan dengan meeting (tidak perlu ditanyakan): PR disetujui PM (M-01), RFQ min
 | 1.4 | 16 Desember 2026 | OQ-PRC-02 dan OQ-PRC-19 sebagian terjawab (DOC-25 TA-12, TA-10b). |
 | 1.5 | 16 Desember 2026 | OQ-PRC-01 ditutup: voucher alokasi antar-PT otomatis (DOC-25 TA-08). |
 | 1.6 | 16 Desember 2026 | X-02, X-05, X-07 diselaraskan; OQ-PRC-10 ditutup (audit 16 Des 2026). |
+| 1.7 | 17 Desember 2026 | OQ-PRC-08, 12, 13, 14, 15 ditutup; X-05 dan OQ-PRC-02 (level RAB, usulan) (DOC-14 §3.70). |

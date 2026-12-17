@@ -4,6 +4,8 @@
 
 | Keputusan | Tanggal | Rujukan |
 |---|---|---|
+| Daftar akun final diisi setelah fase development. Semua akun sekarang hanya contoh, dan user bisa menambah akun sendiri | 17 Des 2026 | DOC-25 K17 |
+| Unit Bisnis sama dengan BU di struktur organisasi | 17 Des 2026 | DOC-25 K14 |
 | Dimensi standar sementara: Cabang (wajib di semua baris), Project, Cost Center, dan Unit Bisnis (opsional). Daftarnya dikunci sebelum go-live | 16 Des 2026 | DOC-25 A4, TA-03 |
 | Cabang adalah dimensi. Cabang menjadi PT tersendiri hanya bila berbadan hukum sendiri | 16 Des 2026 | DOC-25 B4 |
 | Accounting dan Finance boleh menambah akun kapan saja, termasuk setelah go-live. Akun yang sudah dipakai tidak dihapus atau dipindah, hanya dinonaktifkan | 16 Des 2026 | FR-008, TA-02 |
@@ -18,7 +20,13 @@
 
 ## Perlu dijawab
 
-| No | Pertanyaan | Bila belum dijawab | Siapa |
+Tidak ada yang perlu dijawab sekarang.
+
+### Dikumpulkan setelah fase development
+
+Data dan kebiasaan kerja ini tidak menahan pembangunan sistem (DOC-25 K17).
+
+| No | Yang dibutuhkan | Bila belum ada | Siapa |
 |---|---|---|---|
 | 1 | Kapan workshop COA, dan siapa yang menyetujui daftar akun final? Dua hal ikut dibahas: apakah akun 1160 masih dipakai setelah uang muka kontraktor pindah ke 1161, dan akun apa yang dikredit untuk biaya transfer sebelum uangnya keluar (TA-01) | Sistem tetap bisa dibangun, tetapi daftar akun yang dimuat masih usulan. Uji dengan data nyata dan saldo awal tertunda | Finance, Accounting |
 | 5 | Akun apa untuk uang muka pelanggan di luar properti, misalnya gym dan penjualan barang? (TA-16) | Sementara memakai usulan 2123, di bawah 2120. Pengelompokan 2120 tidak bisa diubah lagi setelah ada transaksi | Accounting |
@@ -27,7 +35,6 @@ Nomor yang tidak ada di tabel sudah dijawab, digabung ke pertanyaan lain, atau d
 
 Ditanyakan di modul lain, jadi tidak perlu dijawab dua kali:
 
-- Cabang, area, dan hubungan Unit Bisnis dengan BU: [Struktur organisasi](../organisasi/keputusan.md#perlu-dijawab) nomor 2
 - Daftar resmi cabang: [Struktur organisasi](../organisasi/keputusan.md#perlu-dijawab) nomor 1
 
 ## Dipakai sebagai usulan

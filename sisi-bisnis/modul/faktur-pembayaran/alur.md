@@ -32,7 +32,7 @@ Langkah di bawah disalin dari SOP, dan keempatnya masih **draft**. Yang belum fi
 
 _SOP-34_
 
-> **Status: Draft dari discovery Finance 8 Des 2026** (DOC-23 §3.2). Jam di bawah adalah **praktik berjalan**, belum menjadi aturan sistem (OQ-FIN-11). Pembuat Payment Entry: **Finance** (`FINANCE_OFFICER`, ditetapkan 12 Des 2026, OQ-FIN-08; nama role Perlu konfirmasi).
+> **Status: Draft dari discovery Finance 8 Des 2026** (DOC-23 §3.2). Jam di bawah adalah **praktik berjalan**. Jam 10.00 hanya pengingat yang bisa diatur, bukan batas yang menolak (17 Des 2026, DOC-25 K16). Pembuat Payment Entry: **Finance** (`FINANCE_OFFICER`, ditetapkan 12 Des 2026, OQ-FIN-08; nama role Perlu konfirmasi).
 
 | Item | Isi |
 |---|---|
@@ -46,9 +46,9 @@ _SOP-34_
 
 | Waktu (praktik berjalan) | Langkah |
 |---|---|
-| Sebelum 10.00 | 1. Pengaju melengkapi dokumen dasar di sistem dan **mengunggah semua lampiran** (voucher, PO, invoice, bukti pendukung) pada dokumen yang sama. Pengajuan setelah batas masuk siklus berikutnya (**Perlu konfirmasi**). |
+| Sebelum 10.00 | 1. Pengaju melengkapi dokumen dasar di sistem dan **mengunggah semua lampiran** (voucher, PO, invoice, bukti pendukung) pada dokumen yang sama. Pengajuan setelah jam itu tetap diterima; sistem hanya mengingatkan. |
 | ±10.30 | 2. Finance HO memeriksa kelengkapan lampiran dan merangkum daftar bayar hari itu. Dokumen tidak lengkap dikembalikan dengan alasan. Untuk yang lengkap, Finance (`FINANCE_OFFICER`) membuat Payment Entry dari dokumen dasar, memilih rekening PT pembayar, lalu mengajukannya. |
-| Sebelum approval | 3. **Accounting memverifikasi semua pengeluaran:** utang pemasok sudah terverifikasi di Purchase Invoice; selainnya Accounting memverifikasi Payment Entry (`payment_entry.verify`). Batas waktu pemeriksaan belum ditetapkan (OQ-FIN-25). |
+| Sebelum approval | 3. **Accounting memverifikasi semua pengeluaran:** utang pemasok sudah terverifikasi di Purchase Invoice; selainnya Accounting memverifikasi Payment Entry (`payment_entry.verify`). Payment Entry dari Voucher Pengeluaran yang sudah diverifikasi tidak diperiksa lagi (DOC-25 K6). Tidak ada batas waktu pemeriksaan yang mengunci (OQ-FIN-25 ditutup 17 Des 2026). |
 | ±30 menit | 4. Approver membuka **Approval Inbox**, menyetujui atau menolak **dengan alasan**. Pengaju tidak boleh menyetujui pengajuannya sendiri (SOD-01), kecuali DBO: pengajuan DBO otomatis disetujui pada langkah DBO. |
 | 11.00–12.00 | 5. Finance mentransfer hanya pengeluaran yang sudah diverifikasi dan disetujui. |
 | Setelah bayar | 6. Unggah bukti transfer ke Payment Entry. Accounting mencatat (posting). Rekonsiliasi bank oleh Treasury Grup (SOP-21). |
@@ -64,7 +64,7 @@ _SOP-34_
 
 _SOP-35_
 
-> **Status: Draft dari discovery Finance 8 Des 2026** (DOC-23 §3.1). Prinsipnya sudah jelas: **booking fee dan DP belum pendapatan selama PPJB belum ditandatangani**. Akun titipan vs uang muka, pemicu pengakuan, dan status PPJB di sistem **menunggu keputusan Accounting** (OQ-FIN-07, BREQ-026).
+> **Status: Draft dari discovery Finance 8 Des 2026** (DOC-23 §3.1). Prinsipnya sudah jelas: **booking fee dan DP belum pendapatan selama PPJB belum ditandatangani**. Penerimaan dicatat langsung di ERP per pelanggan: sebelum PPJB ke akun titipan **2121**, setelah PPJB ke uang muka **2122** (**Usulan** 17 Des 2026, DOC-25 K19, menunggu konfirmasi Accounting; kode akun usulan). Pemicu pengakuan pendapatan dan status PPJB di sistem masih menunggu Accounting (OQ-FIN-07, BREQ-026).
 
 | Item | Isi |
 |---|---|
@@ -77,20 +77,20 @@ _SOP-35_
 **Langkah (interim, memakai fitur baseline)**
 
 1. Cocokkan bukti transfer dengan mutasi bank. Bila pengirim tidak jelas, ikuti SOP-36.
-2. Buat **Payment Entry penerimaan uang muka** terhadap dokumen penjualan pelanggan. Sistem mencatat D Bank / K **2120** (FR-SL-006). Jangan membuat Sales Invoice sebelum PPJB ditandatangani.
+2. Buat **Payment Entry penerimaan uang muka** terhadap dokumen penjualan pelanggan. Sistem mencatat D Bank / K **2121** sebelum PPJB, atau K **2122** setelah PPJB (FR-SL-006; kode usulan). Jangan membuat Sales Invoice sebelum PPJB ditandatangani.
 3. Catat di keterangan: jenis penerimaan (booking fee / DP / angsuran), nomor unit/blok, dan status PPJB.
 4. Setelah PPJB ditandatangani, Accounting memproses penjualan sesuai kebijakan yang disepakati, dan uang muka dialokasikan ke faktur.
 
 | Item | Isi |
 |---|---|
-| Belum tersedia | Status booking/PPJB di sistem, pemisahan akun titipan booking vs uang muka DP, dan cetak kuitansi (DOC-22 F-08). Sementara status PPJB tetap dipantau di buku piutang yang berjalan. |
+| Belum tersedia | Status booking/PPJB di sistem dan cetak kuitansi (DOC-22 F-08). Sementara status PPJB tetap dipantau di buku piutang yang berjalan. |
 | Referensi | DOC-23 §3.1, FIN-G-05, FIN-G-07; FR-SL-006, BR-OPS-024 |
 
 ## Penerimaan yang pengirimnya belum teridentifikasi (DRAFT)
 
 _SOP-36_
 
-> **Status: Draft** (DOC-23 FIN-AS-14, FIN-G-06). Akun penampung **2170 Penerimaan belum teridentifikasi** disetujui 16 Des 2026 (DOC-25 TA-02), tetapi kodenya masih usulan sampai workshop COA dan batas waktu identifikasinya masih terbuka (OQ-FIN-32). Sampai keduanya ditetapkan, langkah di bawah tetap berlaku. Jangan memposting penerimaan ke project atau pelanggan tebakan.
+> **Status: Draft** (DOC-23 FIN-AS-14, FIN-G-06). Akun penampung **2170 Penerimaan belum teridentifikasi** disetujui 16 Des 2026 (DOC-25 TA-02), tetapi kodenya masih usulan sampai workshop COA. Lama maksimalnya diisi Finance di CFG-B14 dan hanya memunculkan peringatan (DOC-25 K17, OQ-FIN-32). Sampai akunnya ditetapkan, langkah di bawah tetap berlaku. Jangan memposting penerimaan ke project atau pelanggan tebakan.
 
 **Langkah**
 

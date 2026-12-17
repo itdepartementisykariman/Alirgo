@@ -3,7 +3,7 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft; As-Is Finance tersedia sebagian dari discovery 8 Des 2026 (§2.6, belum divalidasi); As-Is unit GFC (operasional) tersedia sebagian |
-| Versi | 0.7.3 |
+| Versi | 0.7.4 |
 | Tanggal | 17 Desember 2026 |
 | Sumber | `Kebutuhan-Sistem-Accounting_DOC-02.md`, kebutuhan pengguna, `Struktur-Organisasi_DOC-13.md`, `Penyelarasan-Mockup_DOC-16.md`, `Kebutuhan-Modul-Operasional_DOC-18.md` (DOC-18), `Katalog-Master-Data_DOC-19.md` (DOC-19), `Model-Data-Operasional_DOC-20.md` (DOC-20) |
 
@@ -87,7 +87,7 @@ Sumber: [DOC-23](../hasil-meeting/Review-Proses-Finance_DOC-23.md) §3 (diskusi 
 |---|---|---|---|
 | Cash In | Sales/Legal siapkan PPJB → Finance periksa ketentuan finansial → pelanggan bayar → Finance cek bukti transfer + mutasi, identifikasi pengirim bersama Sales Admin → buku piutang + kuitansi → Accounting catat | Excel, bukti transfer | Booking fee dan DP = titipan sampai PPJB ditandatangani; status PPJB belum ada di baseline (FIN-G-05) |
 | Cash Out | Cabang/Purchasing/departemen ajukan sebelum 10.00 → Finance rangkum ±10.30 → approval Pak Bun ±30 menit → **Finance bayar** 11.00–12.00 → Accounting catat dari dokumen/buku bank | Dokumen fisik, Excel | Baseline: Payment Entry hanya `ACCOUNTANT` dan PI diverifikasi Accounting sebelum bayar (FIN-G-01, FIN-G-02) |
-| Cash flow | Forecast bulanan Finance (proyeksi departemen + penjualan); laporan arus kas aktual Accounting | Excel | Belum ada di baseline (FIN-G-08) |
+| Cash flow | Forecast bulanan Finance (proyeksi departemen + penjualan); laporan arus kas aktual Accounting | Excel | Laporan arus kas aktual masuk go-live (DOC-25 K13), FR belum ditulis; forecast menyusul (FIN-G-08) |
 | Cost control | RAB → progres mingguan Operational → input Finance → budget vs actual | Excel | Budgeting belum masuk lingkup (FIN-G-10) |
 | Perubahan lahan/unit | Surveyor → Operational → Marcom/Admin Sales → Finance → Accounting | WhatsApp | Belum ada di baseline (FIN-G-11) |
 | Penerimaan Gym | Admin Gym input di sistem Gym → Finance HO rekonsiliasi dengan mutasi PT Gym → Accounting HO catat | Sistem Gym, Excel | Baseline: ringkasan harian POS ke Sales Invoice (OQ-OPS-20) (FIN-G-17) |
@@ -307,7 +307,7 @@ flowchart TD
     D -- Ya --> E["SO Submitted<br/>To Deliver and Bill"]
     C -- Tidak --> E
     E --> P{"Pelanggan membayar lebih dulu<br/>tanpa DP?"}
-    P -- Ya --> Q["Sales Invoice dari SO sebelum DN<br/>D 1120, K 4130, K 2130<br/>pengakuan pendapatan Ditahan (OQ-FIN-35)"]
+    P -- Ya --> Q["Sales Invoice dari SO sebelum DN<br/>D 1120, K 4130, K 2130<br/>pengakuan pendapatan menunggu konfirmasi Accounting (OQ-FIN-35)"]
     Q --> R["Payment Entry penerimaan<br/>D 1112.nn, K 1120"]
     R --> S["Delivery Note menyusul<br/>D 5120 HPP, K 1150"]
     S --> L
@@ -495,3 +495,4 @@ Proses To-Be siap menjadi baseline desain ketika:
 | 0.7.1 | 16 Desember 2026 | Tabel to-be belanja langsung: kategori non-PO, batas hanya barang/material (DOC-25 §5 B6). |
 | 0.7.2 | 16 Desember 2026 | Penyelarasan audit 16 Des 2026: opname, NPWP/NITKU, belanja langsung. |
 | 0.7.3 | 17 Desember 2026 | Penyetuju belanja langsung per jenis: barang Kepala Procurement, biaya SPV lalu DBO (DOC-14 §3.69). |
+| 0.7.4 | 17 Desember 2026 | Arus kas aktual masuk go-live; catatan OQ-FIN-35 (DOC-14 §3.70). |

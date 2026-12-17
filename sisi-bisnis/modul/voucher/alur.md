@@ -193,13 +193,13 @@ _SOP-24_
 | Tujuan | Membebankan biaya PT yang tidak terkait satu project (overhead, biaya umum) ke project yang diikuti PT, agar laporan per project lengkap. |
 | Pelaksana | Accountant PT; approval sesuai aturan PT |
 | Frekuensi/pemicu | Bulanan, sebelum tutup buku (SOP-17 H+1). |
-| Prasyarat | Biaya bersama sudah dicatat ke project penampung **"Umum – PT x"**; dasar alokasi disepakati **(Perlu konfirmasi**: proporsi pendapatan, jam kerja, atau tetap**)**. |
+| Prasyarat | Biaya bersama sudah dicatat ke project penampung **"Umum – PT x"**; persentase tiap project sudah diisi Finance dan dapat diubah tiap bulan (**Usulan** 17 Des 2026, DOC-25 K18, menunggu Finance Controller). |
 | Menu | Accounting → Voucher (SCR-12) |
 
 **Langkah**
 
 1. Jalankan Laba Rugi porsi PT di project "Umum – PT x" untuk periode berjalan (SCR-33).
-2. Hitung porsi tiap project sesuai dasar alokasi.
+2. Hitung porsi tiap project sesuai persentase bulan itu. Contoh: sewa kantor HO dipakai tiga project dengan porsi 50%, 30%, dan 20%.
 3. Buat voucher JOURNAL: kredit akun beban di project "Umum", debit akun beban yang sama di setiap project penerima. Pastikan setiap project seimbang, dibantu akun Rekening antar-project bila perlu (BR-017).
 4. Lampirkan perhitungan alokasi, lalu submit (SOP-05).
 

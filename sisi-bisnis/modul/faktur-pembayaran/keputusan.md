@@ -4,6 +4,9 @@
 
 | Keputusan | Tanggal | Rujukan |
 |---|---|---|
+| Batas selisih pelunasan yang boleh dihapus tanpa persetujuan adalah isian pengaturan (CFG-B13). Nilainya menyusul dari Finance | 17 Des 2026 | DOC-25 K17 |
+| Jam 10.00 hanya pengingat yang bisa diatur. Pengajuan setelahnya tetap diterima, dan pemeriksaan Accounting tidak diberi batas waktu yang mengunci | 17 Des 2026 | DOC-25 K16 |
+| Pembayaran dari Voucher Pengeluaran yang sudah diotorisasi tidak diperiksa dan tidak disetujui lagi | 17 Des 2026 | DOC-25 K6 |
 | Pembayaran yang sudah disetujui tidak otomatis masuk jurnal. Accounting yang mempostingnya. Waktunya setelah uang ditransfer, sesuai SOP-34 yang masih draft | 7 Des 2026 | DOC-09 FDD-01 |
 | Satu rekening bank hanya untuk satu PT. Rekening yang dipakai bersama dipisah sebelum go-live | 16 Des 2026 | DOC-25 A5 |
 | Disediakan akun terpisah untuk titipan booking fee, uang muka PPJB, uang masuk yang belum dikenal, dan selisih pelunasan. Nomor akunnya menunggu workshop COA | 16 Des 2026 | DOC-25 TA-02, A3 |
@@ -22,19 +25,15 @@
 
 | No | Pertanyaan | Bila belum dijawab | Siapa |
 |---|---|---|---|
-| 2 | Selama modul properti belum ada, booking fee, DP, dan angsuran dicatat langsung di ERP per pelanggan, atau tetap di sistem unit lalu dijurnal berkala? DP yang masuk sebelum PPJB dianggap titipan atau uang muka? (TA-24, OQ-FIN-07) | Penerimaan properti tidak dicatat lewat modul ini | Finance, Accounting, Sales |
-| 3 | Apakah booking fee bisa dikembalikan bila pembeli batal? (TA-06) | Pengembalian booking fee tidak bisa diproses di sistem | Finance, Accounting |
-| 5 | Sampai berapa rupiah selisih pelunasan boleh dihapus tanpa persetujuan? (TA-04) | Faktur yang kurang bayar sedikit tetap muncul sebagai piutang | Finance |
+| 2 | **Setuju dengan usulan ini?** Selama modul properti belum ada, booking fee, DP, dan angsuran dicatat langsung di ERP per pelanggan. Sebelum PPJB dianggap titipan (2121), setelah PPJB menjadi uang muka (2122) (TA-24, DOC-25 K19) | Rancangan memakai usulan ini. Penerimaan properti belum dibangun sampai dikonfirmasi | Finance, Accounting, Sales |
+| 3 | **Setuju dengan anggapan ini?** Booking fee tidak dikembalikan bila pembeli batal (TA-06) | Dianggap tidak dikembalikan. Pengembalian tidak bisa diproses di sistem | Finance, Accounting |
 | 9 | Bila pajak penghasilan dipotong, baik oleh pelanggan dari pembayaran ke kita maupun oleh kita dari tagihan kontraktor, bagaimana sisanya dicatat? Mohon satu contoh perhitungan | Sementara sisa sebesar PPh dikurangi lewat jurnal manual. Sisa faktur kontraktor bisa tampak belum lunas padahal sudah dibayar | Accounting |
-| 11 | Apakah jam 10.00 menjadi batas pengajuan di sistem, dan berapa lama Accounting boleh memeriksa? (OQ-FIN-11, OQ-FIN-25) | Sistem tidak menolak pengajuan yang terlambat dan tidak mengingatkan pemeriksaan yang lama | Finance, Accounting |
 
 Nomor yang tidak ada di tabel sudah dijawab, digabung ke pertanyaan lain, atau dipindah ke usulan di bawah (disaring 17 Des 2026).
 
 Ditanyakan di modul lain, jadi tidak perlu dijawab dua kali:
 
-- Penyetuju pembayaran dan penggantinya: [Voucher](../voucher/keputusan.md#perlu-dijawab) nomor 1
 - Pengakuan pendapatan bila pelanggan membayar sebelum barang dikirim: [Penjualan](../penjualan/keputusan.md#perlu-dijawab) nomor 1
-- Batas waktu uang masuk yang belum dikenal: [Rekening bank](../bank/keputusan.md#perlu-dijawab) nomor 10
 - PT mana yang PKP: [Struktur organisasi](../organisasi/keputusan.md#perlu-dijawab) nomor 1
 
 ## Dipakai sebagai usulan
@@ -53,7 +52,6 @@ Tidak perlu dijawab. Sistem dibangun dengan cara ini, kecuali ada yang keberatan
 | Hal | Dampak ke bisnis |
 |---|---|
 | Voucher Pengeluaran baru ada setelah tahap SPK | Sementara itu pembayaran pemasok dibuat langsung dari faktur yang sudah diperiksa Accounting |
-| Apakah pembayaran dari Voucher Pengeluaran diperiksa dan disetujui lagi (OQ-WF-11) | Bila ya, satu pengeluaran diperiksa dua kali dan siklus harian bisa terlambat |
 | Urutan pembangunan faktur dan rekening bank | Pembayaran baru bisa dipakai setelah daftar rekening per PT selesai |
 | Jurnal pengembalian uang ke pelanggan | Menahan pengembalian uang setelah barang diretur. Potong piutang tetap bisa |
 

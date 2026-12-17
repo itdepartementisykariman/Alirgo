@@ -4,6 +4,7 @@
 
 | Keputusan | Tanggal | Rujukan |
 |---|---|---|
+| Pesanan yang sudah disetujui dibatalkan lewat pengajuan pembuatnya dengan alasan, lalu disetujui penyetuju terakhir | 17 Des 2026 | DOC-25 K9 |
 | Barang ke PT lain dalam grup dipindahkan senilai harga pokok. Penjualan antar-PT dengan untung tidak masuk go-live | 7 Des 2026 | OQ-OPS-04 |
 | Penjualan unit properti, PPJB, dan jadwal angsuran tidak masuk go-live | 16 Des 2026 | DOC-25 K1 |
 | Tanpa DP, barang boleh dikirim sebelum atau sesudah pelanggan membayar penuh. Dengan DP, urutannya DP, kirim, lalu pelunasan | 11 Des 2026 | BR-OPS-024 |
@@ -19,14 +20,13 @@
 
 | No | Pertanyaan | Bila belum dijawab | Siapa |
 |---|---|---|---|
-| 1 | Pelanggan membayar penuh sebelum barang dikirim. Apakah pendapatan dan PPN diakui saat faktur terbit, atau setelah barang dikirim? (OQ-FIN-35, ditahan) | Faktur barang baru bisa terbit setelah barang dikirim. Uang yang sudah masuk dicatat sebagai uang muka | Finance, Accounting |
+| 1 | **Setuju dengan usulan ini?** Uang yang masuk sebelum barang dikirim dicatat sebagai uang muka. Pendapatan diakui saat barang dikirim, dan PPN mengikuti saat uang diterima (OQ-FIN-35, DOC-25 K22) | Rancangan memakai usulan ini. Faktur barang baru terbit setelah barang dikirim | Accounting |
 | 9 | Seperti apa bentuk cetak penawaran, pesanan, dan surat jalan per PT? (DOC-22 F-08) | Penawaran belum bisa dicetak dari sistem | Product Owner, Finance |
 
 Nomor yang tidak ada di tabel sudah dijawab, digabung ke pertanyaan lain, atau dipindah ke usulan di bawah (disaring 17 Des 2026).
 
 Ditanyakan di modul lain, jadi tidak perlu dijawab dua kali:
 
-- Siapa yang boleh membatalkan pesanan atau surat jalan: [Pembelian](../pembelian/keputusan.md#perlu-dijawab) nomor 2
 - Booking fee, DP, dan angsuran properti selama go-live: [Faktur dan pembayaran](../faktur-pembayaran/keputusan.md#perlu-dijawab) nomor 2
 - Data dari sistem gym: [Integrasi](../integrasi/keputusan.md#perlu-dijawab) nomor 2
 
@@ -39,12 +39,13 @@ Tidak perlu dijawab. Sistem dibangun dengan cara ini, kecuali ada yang keberatan
 | Diskon | Sistem memeriksa apakah harga akhir di bawah daftar harga. Tidak ada batas diskon tersendiri |
 | Batas kredit (CFG-SL03) | Semua PT hanya mendapat peringatan |
 | Barang kembali dari pelanggan | Dicatat Manajer Penjualan atau Kepala Gudang. Barang pengganti memakai pesanan baru |
+| Pembatalan surat jalan | Disetujui atasan di modulnya, misalnya Kepala Gudang, karena surat jalan tidak punya penyetuju (DOC-25 K9) |
 
 ## Sedang ditangani tim teknis
 
 | Hal | Dampak ke bisnis |
 |---|---|
-| Tempat menyimpan persetujuan harga dan kredit | Menahan tombol setuju dan tolak. Siapa yang menyetujui tidak berubah |
+| Rancangan rinci modul persetujuan | Tombol setuju, tolak, dan batal menunggu modul ini jadi. Siapa yang menyetujui tidak berubah |
 | Urutan pembangunan faktur, pembelian, dan penjualan | Hitungan batas kredit baru lengkap setelah faktur penjualan jadi |
 | Tempat data untuk ringkasan harian kasir gym | Menahan penjualan kasir gym, walaupun sistem gym sudah bisa mengirim data |
 

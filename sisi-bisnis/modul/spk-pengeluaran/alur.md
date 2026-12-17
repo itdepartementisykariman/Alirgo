@@ -85,7 +85,7 @@ Berlaku untuk reimburse, kas kecil, dan pembayaran rutin seperti listrik, air, i
 
 1. Staf memilih jenis biaya, mengisi nilai, dan mengunggah bukti. Untuk sewa dan kontrak, nomor kontrak dan periodenya wajib. Kontrak dan periode yang sudah dibayar ditolak.
 2. Tidak ada batas nominal. Di atas Rp 500.000 muncul peringatan dan alasan wajib diisi.
-3. SPV menyetujui, lalu DBO. Bila DBO yang mengajukan, langkah DBO disetujui otomatis.
+3. SPV menyetujui, lalu DBO. Untuk pengajuan HO, setelah SPV disetujui Manager departemen. Bila DBO yang mengajukan, langkah DBO disetujui otomatis.
 4. Finance, termasuk Finance cabang, membuat Voucher Pengeluaran. Voucher langsung diperiksa Accounting tanpa melewati Kepala Procurement *(usulan)*, lalu diotorisasi Finance Manager.
 5. Finance/Kasir membayar.
 

@@ -4,6 +4,11 @@
 
 | Keputusan | Tanggal | Rujukan |
 |---|---|---|
+| Voucher Pengeluaran diverifikasi Accounting, lalu diotorisasi Finance. Batas nilai dan nama penyetujunya diisi Finance di pengaturan | 17 Des 2026 | DOC-25 K6 |
+| Semua persetujuan memakai satu modul yang alurnya bisa diubah kemudian | 17 Des 2026 | DOC-25 K5 |
+| Pembayaran dari voucher yang sudah diotorisasi tidak diperiksa dan tidak disetujui lagi. Pembayaran tanpa voucher dan tanpa faktur terverifikasi tetap diperiksa Accounting sebagai tahap tersendiri | 17 Des 2026 | DOC-25 K6 |
+| Pengajuan departemen: di HO disetujui SPV lalu Manager departemen, di BU disetujui SPV atau PM lalu DBO | 17 Des 2026 | DOC-25 K7 |
+| Dokumen yang sudah disetujui dibatalkan lewat pengajuan pembuatnya dengan alasan, lalu disetujui penyetuju terakhir. Tolak hanya berlaku sebelum disetujui | 17 Des 2026 | DOC-25 K9 |
 | Biaya dalam satu Voucher Pengeluaran boleh dibagi ke beberapa PT. Sistem membuat jurnal antar-PT secara otomatis | 16 Des 2026 | DOC-25 TA-08 |
 | Nomor dokumen berurutan per PT, memuat tahun, dan tidak bisa diubah manual | 16 Des 2026 | DOC-25 B3 |
 | Setiap baris jurnal wajib diberi cabang. Daftar cabangnya sendiri belum siap | 16 Des 2026 | DOC-25 A4, B4 |
@@ -20,17 +25,13 @@
 
 ## Perlu dijawab
 
-| No | Pertanyaan | Bila belum dijawab | Siapa |
-|---|---|---|---|
-| 1 | Siapa menyetujui voucher dan pembayaran, untuk nilai berapa, untuk jenis transaksi apa, dan siapa penggantinya bila berhalangan? (OQ-FIN-10, OQ-FIN-26, CFG-H01) | Voucher dan pembayaran yang perlu persetujuan tidak bisa diajukan sama sekali | Manajemen, Finance |
-| 2 | Apakah persetujuan semua dokumen memakai satu modul yang alurnya bisa diatur sendiri, atau cukup model sederhana yang sudah ada? (OQ-WF-01) | Bagian persetujuan belum bisa dibangun | Product Owner, Finance, tim teknis |
-| 3 | Verifikasi Accounting sudah wajib sebelum Payment Entry disetujui. Apakah verifikasi itu menjadi tahap tersendiri di sistem, dan apakah Payment Entry dari Voucher Pengeluaran yang sudah diverifikasi perlu diverifikasi lagi? (R-33.7, OQ-WF-11) | Pembayaran uang muka, penggantian karyawan, dan refund belum bisa diproses di sistem | Finance, Accounting |
+Tidak ada yang perlu dijawab sekarang.
 
 Nomor yang tidak ada di tabel sudah dijawab, digabung ke pertanyaan lain, atau dipindah ke usulan di bawah (disaring 17 Des 2026).
 
 Ditanyakan di modul lain, jadi tidak perlu dijawab dua kali:
 
-- Daftar cabang dan pengelompokan area: [Struktur organisasi](../organisasi/keputusan.md#perlu-dijawab) nomor 2
+- Daftar cabang: [Struktur organisasi](../organisasi/keputusan.md#perlu-dijawab) nomor 1
 - Dasar pembagian biaya bersama ke project: [Struktur organisasi](../organisasi/keputusan.md#perlu-dijawab) nomor 8
 - Lama penyimpanan lampiran: [Platform](../platform/keputusan.md#perlu-dijawab) nomor 1
 
@@ -52,7 +53,7 @@ Tidak perlu dijawab. Sistem dibangun dengan cara ini, kecuali ada yang keberatan
 
 | Hal | Dampak ke bisnis |
 |---|---|
-| Aturan persetujuan dua tingkat di dokumen saling bertentangan | Persetujuan bertingkat baru bisa diuji setelah dirapikan |
+| Rancangan rinci modul persetujuan | Alurnya sudah disepakati. Tombol setuju dan tolak menunggu modul ini jadi |
 | Tempat menyimpan isian PT lawan pada jurnal antar-PT | Sementara satu voucher hanya untuk satu PT lawan. Bila ada dua PT lawan, buat dua voucher |
 | Selisih pembulatan pada voucher yang memuat beberapa project | Nilainya kecil. Keputusan ini menentukan project mana yang menanggung selisihnya |
 | Contoh jurnal sewa di [alur.md](alur.md) memakai kode akun data uji | Ikuti langkahnya, jangan meniru kode akunnya |

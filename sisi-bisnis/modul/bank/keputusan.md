@@ -4,6 +4,8 @@
 
 | Keputusan | Tanggal | Rujukan |
 |---|---|---|
+| Finance mengelola rekening, pemindahan dana antar-project, dan parameter grup | 17 Des 2026 | DOC-25 K8 |
+| Lama uang masuk boleh belum dikenal pengirimnya adalah isian pengaturan (CFG-B14). Bila lewat, muncul peringatan. Nilainya menyusul dari Finance | 17 Des 2026 | DOC-25 K17 |
 | Satu rekening hanya untuk satu PT. Rekening yang sekarang dipakai bersama beberapa PT dipisah sebelum go-live | 16 Des 2026 | DOC-25 A5 |
 | Kode akun rekening bank: 1112 diikuti nomor urut 01 sampai 99 | 16 Des 2026 | DOC-25 A1 |
 | Uang masuk yang belum diketahui pengirimnya punya akun penampung sendiri. Nomor akunnya dibahas di workshop COA | 16 Des 2026 | DOC-25 TA-02 |
@@ -19,11 +21,16 @@
 | No | Pertanyaan | Bila belum dijawab | Siapa |
 |---|---|---|---|
 | 1 | Bank apa saja yang dipakai, bisakah kami mendapat contoh file rekening koran (CSV) dari tiap bank, dan apakah bank menyediakan virtual account per project? (CFG-Q05, R-BANK-05) | Unggah rekening koran belum bisa dibangun, sehingga pencocokan masih manual | Treasury Grup |
+
+### Dikumpulkan setelah fase development
+
+Data dan kebiasaan kerja ini tidak menahan pembangunan sistem (DOC-25 K17).
+
+| No | Yang dibutuhkan | Bila belum ada | Siapa |
+|---|---|---|---|
 | 2 | Apa daftar semua rekening per PT, project mana yang memakai tiap rekening, dan transfer atau cek apa yang belum cair pada tanggal go-live? (CFG-Q03) | Rekening belum bisa diisi dan PT belum bisa diaktifkan. Rekonsiliasi bulan pertama juga akan selisih | Treasury Grup, Finance |
 | 3 | Rekening mana yang sekarang dipakai lebih dari satu PT, dan kapan dipisah? (TA-05) | Rekening itu tidak bisa dimasukkan ke sistem saat go-live | Finance |
-| 6 | Siapa yang mendaftarkan rekening, mencatat pemindahan dana antar-project, dan mengubah parameter grup: Treasury Grup, Finance Administrator, atau Accounting? (DOC-22 F-09) | Sementara: Finance Administrator mendaftarkan rekening dan mengubah parameter grup, Accounting mencatat pemindahan dana | Finance Controller |
 | 8 | Adakah minimal dua orang di Treasury? Penyiap dan penanda tangan rekonsiliasi harus berbeda. Bila hanya satu orang, Finance Controller perlu menyetujui pengecualiannya (CFG-P02, CFG-P03) | Rekonsiliasi tidak bisa ditandatangani, dan tutup buku ikut tertahan | Finance Controller, Treasury Grup |
-| 10 | Berapa lama uang masuk boleh tetap di akun penampung sebelum harus jelas pengirimnya? (OQ-FIN-32) | Uang itu bisa mengendap tanpa ada yang menindaklanjuti | Finance, Accounting |
 
 Nomor yang tidak ada di tabel sudah dijawab, digabung ke pertanyaan lain, atau dipindah ke usulan di bawah (disaring 17 Des 2026).
 
@@ -38,6 +45,7 @@ Tidak perlu dijawab. Sistem dibangun dengan cara ini, kecuali ada yang keberatan
 | Persetujuan pemindahan dana antar-project (SOP-22) | Mengikuti aturan persetujuan jurnal di PT itu |
 | Uang masuk tanpa kode project | Treasury memilih project-nya satu per satu |
 | Kas kecil per cabang (TA-18, ditunda 16 Des 2026) | Tidak dibangun dulu |
+| Pembagian tugas di Finance | Finance Administrator mendaftarkan rekening dan mengubah parameter grup, Accountant mencatat pemindahan dana (DOC-25 K8) |
 | Nilai berstatus *Rekomendasi* di [aturan.md](aturan.md) | Dipakai apa adanya. Persetujuannya diminta sekali untuk semua modul ([README](../../README.md#nilai-rekomendasi)) |
 
 ## Sedang ditangani tim teknis

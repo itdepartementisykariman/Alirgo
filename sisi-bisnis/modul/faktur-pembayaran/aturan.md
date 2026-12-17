@@ -12,7 +12,7 @@
 | Pemasok yang sedang ditahan tidak bisa dibayar | Masalah dengan pemasok selesai dulu | OPS-VAL-035 |
 | DP pelanggan dicatat sebagai uang muka, bukan pendapatan, sampai fakturnya terbit | Pendapatan tidak diakui terlalu cepat | FR-SL-006 |
 | Pembayaran baru dianggap cocok dengan bank setelah Treasury Grup mencocokkannya dengan rekening koran | Catatan Finance tidak memeriksa dirinya sendiri | R-33.4 |
-| Faktur barang terbit setelah barangnya dikirim. Pengecualian untuk pelanggan yang membayar dulu masih ditahan ([Penjualan, pertanyaan 1](../penjualan/keputusan.md#perlu-dijawab)) | Yang ditagih sama dengan yang dikirim | CFG-SL02, OQ-FIN-35 |
+| Faktur barang terbit setelah barangnya dikirim. Untuk pelanggan yang membayar dulu, usulannya uang dicatat sebagai uang muka ([Penjualan, pertanyaan 1](../penjualan/keputusan.md#perlu-dijawab)) | Yang ditagih sama dengan yang dikirim | CFG-SL02, OQ-FIN-35 |
 
 ## Nilai yang perlu ditetapkan
 

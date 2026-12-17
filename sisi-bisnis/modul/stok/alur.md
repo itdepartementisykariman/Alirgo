@@ -26,7 +26,7 @@ flowchart TD
     G --> H
 ```
 
-Nilai ambang belum ditetapkan. Selama kosong, persetujuan Manager Accounting sudah cukup. Penerimaan lain, pemakaian, dan transfer dalam satu PT langsung dicatat petugas gudang tanpa langkah persetujuan. Transfer antar-PT dicatat Kepala Gudang.
+Nilai ambang diisi user (17 Des 2026). Selama kosong, persetujuan Manager Accounting sudah cukup. Penerimaan lain, pemakaian, dan transfer dalam satu PT langsung dicatat petugas gudang tanpa langkah persetujuan. Transfer antar-PT dicatat Kepala Gudang.
 
 ## Penerimaan dan mutasi stok
 
@@ -87,7 +87,7 @@ _SOP-32_
 2. Cetak atau ekspor lembar hitung. Sistem menyimpan snapshot qty sistem pada jam opname.
 3. Penghitung memasukkan qty fisik per barang (dan batch).
 4. Sistem menghitung selisih qty dan nilai. Untuk setiap selisih, pilih **alasan** (hilang, rusak, kedaluwarsa, salah hitung).
-5. Ajukan. Kepala gudang memverifikasi hasil hitung; Manager Accounting (bukan penghitung) menyetujui dan memposting; eskalasi ke Approver bila selisih melebihi CFG-ST08 (nilai **Perlu konfirmasi**, boleh kosong).
+5. Ajukan. Kepala gudang memverifikasi hasil hitung; Manager Accounting (bukan penghitung) menyetujui dan memposting; eskalasi ke Approver bila selisih melebihi CFG-ST08 (nilai diisi user, boleh kosong).
 6. Setelah disetujui, sistem memposting: lebih D 1150 / K 5230; kurang D 5230 / K 1150 (atau akun alasan). Contoh: sistem 100, hitung 97 @ Rp 3.200 → D 5230 / K 1150 Rp 9.600. Pembekuan gudang dibuka.
 
 *B. Saldo awal stok (cut-over)*

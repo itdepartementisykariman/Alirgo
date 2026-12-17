@@ -17,7 +17,13 @@
 
 ## Perlu dijawab
 
-| No | Pertanyaan | Bila belum dijawab | Siapa |
+Tidak ada yang perlu dijawab sekarang.
+
+### Dikumpulkan setelah fase development
+
+Data dan kebiasaan kerja ini tidak menahan pembangunan sistem (DOC-25 K17).
+
+| No | Yang dibutuhkan | Bila belum ada | Siapa |
 |---|---|---|---|
 | 1 | Data apa yang wajib diisi saat mendaftarkan pemasok: kategori, status, rating, termin, lama pengiriman, rekening bank? (TA-10) | Pemasok bisa tersimpan dengan data yang kurang, dan template datanya belum bisa dibagikan | Procurement |
 | 2 | Kode barang memakai nomor urut (`MAT-000123`) atau kode kelompok (`MNM-0001`)? Siapa wakil Accounting yang ikut menyepakati? (TA-11) | Barang belum bisa dimuat dalam jumlah besar. Kode yang sudah dipakai tidak bisa diganti | Procurement, Accounting |

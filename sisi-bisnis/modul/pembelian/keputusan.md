@@ -4,6 +4,12 @@
 
 | Keputusan | Tanggal | Rujukan |
 |---|---|---|
+| Permintaan dan PO yang sudah disetujui dibatalkan lewat pengajuan pembuatnya dengan alasan, lalu disetujui penyetuju terakhir. Bila barang atau fakturnya sudah ada, sisanya ditutup atau barangnya diretur | 17 Des 2026 | DOC-25 K9 |
+| Syarat 3 penawaran tidak berlaku untuk material alam dari warga. Alasan lain dipilih dari daftar yang bisa ditambah, dan disetujui Kepala Procurement. Tanpa itu PO ditolak | 17 Des 2026 | DOC-25 K15, DOC-26 M-14 |
+| Purchase Request punya kolom perkiraan harga yang terisi dari harga beli terakhir. Boleh diubah dan tidak wajib | 17 Des 2026 | DOC-25 K15 |
+| Semua PO memakai satu alur. Kolom Order By hanya keterangan | 17 Des 2026 | DOC-25 K15 |
+| Purchase Request dari departemen HO disetujui SPV lalu Manager departemen. Purchase Request project tetap disetujui PM | 17 Des 2026 | DOC-25 K7 |
+| Pengajuan jenis biaya dari HO disetujui SPV lalu Manager departemen. Dari BU tetap SPV atau PM lalu DBO | 17 Des 2026 | DOC-25 K7 |
 | Hanya PO bertermin CBD yang ditagih dan dibayar sebelum barang datang. COD dan TOP menunggu barang | 15 Des 2026 | DOC-26 M-06 |
 | Penerimaan barang dicatat QC, Admin Logistik, atau staf procurement cabang dengan foto ber-watermark. Petugas gudang juga boleh | 15 Des 2026 | DOC-26 M-08, DOC-18 §3.3 |
 | Pembuat PO boleh mencatat penerimaan barangnya sendiri | 7 Des 2026 | CFG-PU09 |
@@ -24,20 +30,17 @@
 
 ## Perlu dijawab
 
-| No | Pertanyaan | Bila belum dijawab | Siapa |
+Tidak ada yang perlu dijawab sekarang.
+
+### Dikumpulkan setelah fase development
+
+Data dan kebiasaan kerja ini tidak menahan pembangunan sistem (DOC-25 K17).
+
+| No | Yang dibutuhkan | Bila belum ada | Siapa |
 |---|---|---|---|
 | 1 | Apa format final nomor Purchase Request dan PO? Mohon contoh PO yang berlaku sekarang, dan pastikan form Excel cabang ikut diganti (OQ-PRC-04, OQ-PRC-11) | Sementara nomor permintaan seperti `001/07/PR/GKJ/2026`, dan nomor PO mengikutinya. Bila berubah setelah dipakai, nomor di satu tahun menjadi campur | Procurement |
-| 2 | Siapa boleh membatalkan permintaan, PO, pesanan penjualan, atau surat jalan yang sudah disetujui, dan apakah pembatalannya perlu persetujuan? (OQ-WF-07) | Tombol batal tidak dibuat dulu | Finance, Operasional |
-| 5 | Kapan syarat 3 penawaran boleh dikecualikan, dan apakah sistem menolak atau cukup memperingatkan? Siapa yang mengisi kolom persetujuan di form komparasi? (OQ-PRC-14, OQ-PRC-15) | Sementara PO ditolak, kecuali Kepala Procurement menyetujui alasannya | Procurement |
-| 7 | Apakah Purchase Request wajib memuat perkiraan harga? Form cabang sekarang tidak punya kolomnya (OQ-PRC-12) | Sementara tidak wajib, sehingga peringatan melebihi RAB baru bisa muncul di PO | Procurement, Finance |
-| 8 | Apa arti kolom Order By (HO atau cabang), dan apakah PO yang dibeli HO berbeda alur atau penyetujunya? (OQ-PRC-13) | Sementara satu alur untuk semua PO | Procurement |
-| 9 | Siapa SPV untuk pengajuan jenis biaya, dan bagaimana pengajuan dari HO yang tidak punya BU atau project? Apakah belanja barang tetap cukup diketahui Kepala Procurement? (TA-14) | Belanja langsung hanya bisa dipakai untuk barang | Finance, HR/Organisasi |
 
 Nomor yang tidak ada di tabel sudah dijawab, digabung ke pertanyaan lain, atau dipindah ke usulan di bawah (disaring 17 Des 2026).
-
-Ditanyakan di modul lain, jadi tidak perlu dijawab dua kali:
-
-- Pengganti penyetuju yang berhalangan: [Voucher](../voucher/keputusan.md#perlu-dijawab) nomor 1
 
 ## Dipakai sebagai usulan
 
@@ -49,12 +52,15 @@ Tidak perlu dijawab. Sistem dibangun dengan cara ini, kecuali ada yang keberatan
 | Barang CBD yang datang kurang atau tidak datang | Sisanya tampil di laporan diterima belum ditagih, dan ditindaklanjuti manual |
 | Belanja yang dipecah menjadi beberapa nota | Hanya muncul peringatan |
 | Material alam dari warga (OQ-PRC-05, ditunda) | Cukup nota atau kuitansi dan foto barang |
+| Form komparasi harga | Cukup menjadi lampiran PO, tanpa persetujuan sendiri (DOC-25 K15) |
+| Belanja barang tanpa PO | Tetap cukup diketahui Kepala Procurement (DOC-25 K7) |
+| Manager departemen yang mengajukan sendiri | Langkahnya disetujui otomatis, sama seperti DBO (DOC-25 K7) |
 
 ## Sedang ditangani tim teknis
 
 | Hal | Dampak ke bisnis |
 |---|---|
-| Tempat menyimpan langkah persetujuan | Menahan tombol setuju dan tolak. Urutan penyetuju tidak berubah |
+| Rancangan rinci modul persetujuan | Tombol setuju, tolak, dan batal menunggu modul ini jadi. Urutan penyetuju tidak berubah |
 | Pelacakan pesanan, watermark foto, harga per kota, dan nomor baru tercatat di tahap SPK yang belum boleh dibangun | Diusulkan dimajukan ke tahap pembelian, supaya cabang tidak memakai cara lama dulu |
 | Voucher Pengeluaran baru ada setelah tahap SPK | Sementara itu pembayaran memakai pemeriksaan Accounting dan persetujuan Finance yang sudah ada |
 

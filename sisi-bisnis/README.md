@@ -4,31 +4,33 @@ Dokumen bisnis Alirgo untuk Finance, Accounting, Manajemen, dan kepala divisi. D
 
 ## Per modul
 
-Mulai dari modul yang berhubungan dengan pekerjaan Anda. Kolom terakhir menunjukkan berapa pertanyaan yang masih menunggu jawaban bisnis.
+Mulai dari modul yang berhubungan dengan pekerjaan Anda. Kolom **Perlu dijawab** menunjukkan pertanyaan yang dibutuhkan sekarang. Kolom **Setelah development** menunjukkan data yang dikumpulkan belakangan.
 
-| Modul | Buka | Perlu dijawab |
-|---|---|---|
-| Platform: audit, bahasa, dan akses dukungan | [alur](modul/platform/alur.md) · [aturan](modul/platform/aturan.md) · [keputusan](modul/platform/keputusan.md) | 1 |
-| Fondasi: login, setup awal, PT, tahun buku, dan akses user | [alur](modul/fondasi/alur.md) · [aturan](modul/fondasi/aturan.md) · [keputusan](modul/fondasi/keputusan.md) | 1 |
-| Akun, Cost Center, dimensi, dan penomoran | [alur](modul/akun-dimensi/alur.md) · [aturan](modul/akun-dimensi/aturan.md) · [keputusan](modul/akun-dimensi/keputusan.md) | 2 |
-| Struktur organisasi dan PT baru | [alur](modul/organisasi/alur.md) · [aturan](modul/organisasi/aturan.md) · [keputusan](modul/organisasi/keputusan.md) | 4 |
-| Voucher, persetujuan, dan posting | [alur](modul/voucher/alur.md) · [aturan](modul/voucher/aturan.md) · [keputusan](modul/voucher/keputusan.md) | 3 |
-| Laporan dan dashboard | [alur](modul/laporan/alur.md) · [aturan](modul/laporan/aturan.md) · [keputusan](modul/laporan/keputusan.md) | 2 |
-| Saldo awal dan tutup buku | [alur](modul/tutup-buku/alur.md) · [aturan](modul/tutup-buku/aturan.md) · [keputusan](modul/tutup-buku/keputusan.md) | 4 |
-| Integrasi dan rekonsiliasi transaksi | [alur](modul/integrasi/alur.md) · [aturan](modul/integrasi/aturan.md) · [keputusan](modul/integrasi/keputusan.md) | 2 |
-| Rekening bank dan rekonsiliasi | [alur](modul/bank/alur.md) · [aturan](modul/bank/aturan.md) · [keputusan](modul/bank/keputusan.md) | 6 |
-| Master data operasional | [alur](modul/master-data/alur.md) · [aturan](modul/master-data/aturan.md) · [keputusan](modul/master-data/keputusan.md) | 4 |
-| Stok, opname, dan valuasi | [alur](modul/stok/alur.md) · [aturan](modul/stok/aturan.md) · [keputusan](modul/stok/keputusan.md) | 1 |
-| Pembelian | [alur](modul/pembelian/alur.md) · [aturan](modul/pembelian/aturan.md) · [keputusan](modul/pembelian/keputusan.md) | 6 |
-| Penjualan | [alur](modul/penjualan/alur.md) · [aturan](modul/penjualan/aturan.md) · [keputusan](modul/penjualan/keputusan.md) | 2 |
-| Faktur dan pembayaran | [alur](modul/faktur-pembayaran/alur.md) · [aturan](modul/faktur-pembayaran/aturan.md) · [keputusan](modul/faktur-pembayaran/keputusan.md) | 5 |
-| SPK dan Voucher Pengeluaran | [alur](modul/spk-pengeluaran/alur.md) · [aturan](modul/spk-pengeluaran/aturan.md) · [keputusan](modul/spk-pengeluaran/keputusan.md) | 6 |
+| Modul | Buka | Perlu dijawab | Setelah development |
+|---|---|---|---|
+| Platform: audit, bahasa, dan akses dukungan | [alur](modul/platform/alur.md) · [aturan](modul/platform/aturan.md) · [keputusan](modul/platform/keputusan.md) | 0 | 1 |
+| Fondasi: login, setup awal, PT, tahun buku, dan akses user | [alur](modul/fondasi/alur.md) · [aturan](modul/fondasi/aturan.md) · [keputusan](modul/fondasi/keputusan.md) | 0 | 1 |
+| Akun, Cost Center, dimensi, dan penomoran | [alur](modul/akun-dimensi/alur.md) · [aturan](modul/akun-dimensi/aturan.md) · [keputusan](modul/akun-dimensi/keputusan.md) | 0 | 2 |
+| Struktur organisasi dan PT baru | [alur](modul/organisasi/alur.md) · [aturan](modul/organisasi/aturan.md) · [keputusan](modul/organisasi/keputusan.md) | 1 | 2 |
+| Voucher, persetujuan, dan posting | [alur](modul/voucher/alur.md) · [aturan](modul/voucher/aturan.md) · [keputusan](modul/voucher/keputusan.md) | 0 | 0 |
+| Laporan dan dashboard | [alur](modul/laporan/alur.md) · [aturan](modul/laporan/aturan.md) · [keputusan](modul/laporan/keputusan.md) | 1 | 0 |
+| Saldo awal dan tutup buku | [alur](modul/tutup-buku/alur.md) · [aturan](modul/tutup-buku/aturan.md) · [keputusan](modul/tutup-buku/keputusan.md) | 0 | 2 |
+| Integrasi dan rekonsiliasi transaksi | [alur](modul/integrasi/alur.md) · [aturan](modul/integrasi/aturan.md) · [keputusan](modul/integrasi/keputusan.md) | 2 | 0 |
+| Rekening bank dan rekonsiliasi | [alur](modul/bank/alur.md) · [aturan](modul/bank/aturan.md) · [keputusan](modul/bank/keputusan.md) | 1 | 3 |
+| Master data operasional | [alur](modul/master-data/alur.md) · [aturan](modul/master-data/aturan.md) · [keputusan](modul/master-data/keputusan.md) | 0 | 4 |
+| Stok, opname, dan valuasi | [alur](modul/stok/alur.md) · [aturan](modul/stok/aturan.md) · [keputusan](modul/stok/keputusan.md) | 0 | 0 |
+| Pembelian | [alur](modul/pembelian/alur.md) · [aturan](modul/pembelian/aturan.md) · [keputusan](modul/pembelian/keputusan.md) | 0 | 1 |
+| Penjualan | [alur](modul/penjualan/alur.md) · [aturan](modul/penjualan/aturan.md) · [keputusan](modul/penjualan/keputusan.md) | 2 | 0 |
+| Faktur dan pembayaran | [alur](modul/faktur-pembayaran/alur.md) · [aturan](modul/faktur-pembayaran/aturan.md) · [keputusan](modul/faktur-pembayaran/keputusan.md) | 3 | 0 |
+| SPK dan Voucher Pengeluaran | [alur](modul/spk-pengeluaran/alur.md) · [aturan](modul/spk-pengeluaran/aturan.md) · [keputusan](modul/spk-pengeluaran/keputusan.md) | 4 | 0 |
 
 | File | Menjawab |
 |---|---|
 | `alur.md` | Siapa melakukan apa, dan urutannya |
 | `aturan.md` | Aturan yang dijalankan sistem dan nilai yang perlu ditetapkan |
 | `keputusan.md` | Apa yang sudah diputuskan dan apa yang masih perlu dijawab |
+
+Pertanyaan yang diawali **Setuju dengan usulan ini?** cukup dijawab setuju atau koreksi. Rancangan sudah berjalan memakai usulan itu.
 
 Setiap pertanyaan ditanyakan di satu modul saja. Modul lain yang terpengaruh menautkannya. Hal yang punya usulan dan tidak perlu dijawab ada di bagian **Dipakai sebagai usulan**.
 

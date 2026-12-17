@@ -9,7 +9,13 @@
 
 ## Perlu dijawab
 
-| No | Pertanyaan | Bila belum dijawab | Siapa |
+Tidak ada yang perlu dijawab sekarang.
+
+### Dikumpulkan setelah fase development
+
+Data dan kebiasaan kerja ini tidak menahan pembangunan sistem (DOC-25 K17).
+
+| No | Yang dibutuhkan | Bila belum ada | Siapa |
 |---|---|---|---|
 | 1 | Berapa lama jejak audit dan lampiran harus disimpan, dan adakah kewajiban menghapus atau menyerahkan data? (Q-014) | Sementara semua disimpan dan tidak ada yang dihapus. Biaya penyimpanan terus naik, dan kesesuaian dengan aturan hukum belum dipastikan | Legal, Finance, Security |
 

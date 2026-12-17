@@ -104,17 +104,17 @@ _SOP-10_
 | CL-06 | Jurnal penyesuaian/akrual sudah direview | Manual | Ya | Review dan beri catatan |
 | CL-07 | Rekonsiliasi semua rekening bank PT sudah ditandatangani di sistem (FD-27) | Otomatis | Ya | Minta Treasury Grup menyelesaikan rekonsiliasi (SOP-21) |
 | CL-08 | Tidak ada saldo project negatif di rekening bersama tanpa penjelasan | Otomatis | Tidak | Isi penjelasan; koordinasikan pemindahan dana dengan Treasury Grup (SOP-22) |
-| CL-09 | Tidak ada dokumen penjualan, pembelian, atau stok yang belum selesai | Otomatis | Ya (usulan) | Submit atau batalkan dokumennya |
-| CL-10 | Tidak ada hitung ulang nilai stok yang gagal | Otomatis | Ya (usulan) | Perbaiki penyebabnya, jalankan ulang (SOP-31) |
-| CL-11 | Nilai stok sama dengan akun persediaan 1150 | Otomatis | Ya (usulan) | Telusuri selisih (SOP-32 bagian C) |
-| CL-12 | Tidak ada saldo 2150/2155 yang lama menggantung | Otomatis | Tidak (usulan) | Cocokkan penerimaan barang dengan faktur |
+| CL-09 | Tidak ada dokumen penjualan, pembelian, atau stok yang belum selesai | Otomatis | Tidak, peringatan | Submit atau batalkan dokumennya |
+| CL-10 | Tidak ada hitung ulang nilai stok yang gagal | Otomatis | Tidak, peringatan | Perbaiki penyebabnya, jalankan ulang (SOP-31) |
+| CL-11 | Nilai stok sama dengan akun persediaan 1150 | Otomatis | Tidak, peringatan | Telusuri selisih (SOP-32 bagian C) |
+| CL-12 | Tidak ada saldo 2150/2155 yang lama menggantung | Otomatis | Tidak, peringatan | Cocokkan penerimaan barang dengan faktur |
 
 4. Untuk item manual, isi hasil (PASS atau ACCEPTED_EXCEPTION) dan **catatan**. Item otomatis yang FAIL tidak dapat diterima sebagai pengecualian; perbaiki sumber masalahnya lalu jalankan checklist lagi.
 5. Bila semua item blocking PASS atau diterima, klik **Tutup Periode** dan konfirmasi.
 
 | Item | Isi |
 |---|---|
-| Kontrol | Periode CLOSED menolak posting baru, termasuk reversal. Penutupan tercatat di riwayat periode dan audit. Fiscal year hanya dapat ditutup bila seluruh periodenya CLOSED. Jurnal penutup laba rugi ke laba ditahan belum otomatis: buat sebagai jurnal JOURNAL di periode terakhir tahun buku (GAP-01, **Perlu konfirmasi**). Periode ditutup **per PT**. Laporan Project ke atas menampilkan berapa PT terkait yang sudah CLOSED; laporan dianggap final bila semuanya sudah tutup. |
+| Kontrol | Periode CLOSED menolak posting baru, termasuk reversal. Penutupan tercatat di riwayat periode dan audit. Fiscal year hanya dapat ditutup bila seluruh periodenya CLOSED. Jurnal penutup laba rugi ke laba ditahan dibuat otomatis oleh sistem; Controller memeriksa lalu memposting (17 Des 2026, DOC-25 K12). Fiturnya belum tersedia; sampai ada, buat jurnal JOURNAL di periode terakhir tahun buku. Periode ditutup **per PT**. Laporan Project ke atas menampilkan berapa PT terkait yang sudah CLOSED; laporan dianggap final bila semuanya sudah tutup. |
 | Hasil | Periode CLOSED; pengguna terkait menerima notifikasi. |
 | Referensi | FD-14, FD-27; FR-024, FR-025, FR-027, FR-047; SWL-08, SD-04 |
 

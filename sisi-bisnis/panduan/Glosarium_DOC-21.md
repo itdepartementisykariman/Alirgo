@@ -5,7 +5,7 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Aktif. Diperbarui bila ada awalan ID atau dokumen baru |
-| Versi | 1.9.1 |
+| Versi | 1.9.2 |
 | Tanggal | 17 Desember 2026 |
 | ID dokumen | DOC-21 |
 | Pemilik | System Analyst |
@@ -36,7 +36,7 @@
 | DOC-18 | [Kebutuhan-Modul-Operasional_DOC-18.md](https://github.com/itdepartementisykariman/Alirgo/blob/functional-architectures/sisi-teknis/acuan/spesifikasi/Kebutuhan-Modul-Operasional_DOC-18.md) | **FRD** | Rincian kebutuhan modul Sales, Purchase, Gudang/Stok, Inventory | FR-MD/SL/PU/ST/IN, BR-OPS, OPS-VAL-015–047, OPS-SOD, NFR-OPS, RPT-OPS, TB-OPS, A-OPS, R-OPS |
 | DOC-19 | [Katalog-Master-Data_DOC-19.md](https://github.com/itdepartementisykariman/Alirgo/blob/functional-architectures/sisi-teknis/acuan/spesifikasi/Katalog-Master-Data_DOC-19.md) | **FRD** | Katalog master data, padanan ERPNext/Odoo, keputusan modul operasional | MD, D-OPS, OPS-VAL-001–014, OQ-OPS, CFG-SL/PU/ST (definisi awal) |
 | DOC-09 | [Spesifikasi-Fungsional_DOC-09.md](https://github.com/itdepartementisykariman/Alirgo/blob/functional-architectures/sisi-teknis/acuan/spesifikasi/Spesifikasi-Fungsional_DOC-09.md) | **FRD** (desain fungsional) | Role, permission, menu, layar, desain fungsional, pesan validasi | FD, SCR, R-xx.y, FDD, DP, SOD, ACC-VAL, ACC-WARN, CL, GAP, AS |
-| DOC-24 | [Usulan-Modul-Workflow_DOC-24.md](https://github.com/itdepartementisykariman/Alirgo/blob/functional-architectures/sisi-teknis/arsitektur/Usulan-Modul-Workflow_DOC-24.md) | **FRD** (desain fungsional; draft usulan) | Rancangan modul workflow lintas modul berpola Frappe Workflow: state, transisi, syarat, scope penyetuju, Approval Inbox, template persetujuan per dokumen | TB-WF, FR-WF, BR-WF, NFR-WF, WFT, WF-VAL, WF-GAP, D-WF, A-WF, R-WF, OQ-WF, DR-WF, CFG-WF (usulan) |
+| DOC-24 | [Usulan-Modul-Workflow_DOC-24.md](https://github.com/itdepartementisykariman/Alirgo/blob/functional-architectures/sisi-teknis/arsitektur/Usulan-Modul-Workflow_DOC-24.md) | **FRD** (desain fungsional; modul dipilih 17 Des 2026) | Rancangan modul workflow lintas modul berpola Frappe Workflow: state, transisi, syarat, scope penyetuju, Approval Inbox, template persetujuan per dokumen | TB-WF, FR-WF, BR-WF, NFR-WF, WFT, WF-VAL, WF-GAP, D-WF, A-WF, R-WF, OQ-WF, DR-WF, CFG-WF (usulan) |
 | DOC-03 | [User-Story-dan-Kriteria-Uji_DOC-03.md](https://github.com/itdepartementisykariman/Alirgo/blob/functional-architectures/sisi-teknis/acuan/spesifikasi/User-Story-dan-Kriteria-Uji_DOC-03.md) | **FRD** | User story dan kriteria penerimaan (Given/When/Then) | US, AC, US-/AC-MD/SL/PU/ST/IN, AC-X |
 | DOC-04 | [Matriks-Keterlacakan_DOC-04.md](https://github.com/itdepartementisykariman/Alirgo/blob/functional-architectures/sisi-teknis/acuan/spesifikasi/Matriks-Keterlacakan_DOC-04.md) | **FRD** (penelusuran) | BIZ → BREQ → FR → US/AC → entitas → FD/SCR → verifikasi | BIZ |
 | DOC-15 | [Analisis-Dashboard-Grup_DOC-15.md](https://github.com/itdepartementisykariman/Alirgo/blob/functional-architectures/sisi-teknis/acuan/spesifikasi/Analisis-Dashboard-Grup_DOC-15.md) | **FRD** (spesifikasi layar) | Spesifikasi dashboard konsolidasi grup (SCR-35) | G (koreksi dashboard), OQ-DASH |
@@ -115,7 +115,7 @@ Kolom **Di mana** menunjukkan tempat definisi resmi. Dokumen lain hanya merujuk.
 | **FDD** | Functional Design Decision: keputusan desain fungsional | FSD §2.3 | FDD-10 node switcher |
 | **DP** | Design Principle: prinsip desain fungsional | FSD §2.2 | DP-08 |
 | **AS** | Asumsi FSD | FSD §12 | AS-03 single-currency |
-| **GAP** | Celah/isu terbuka desain | FSD §12 | GAP-01 jurnal penutup |
+| **GAP** | Celah/isu terbuka desain | FSD §12 | GAP-01 jurnal penutup (keputusan ditutup 17 Des 2026) |
 | **CL** | Checklist item tutup periode | FSD FD-14 (parameter di Workbook CFG-I) | CL-07 rekonsiliasi bank |
 | **WFT** | Workflow Template: template alur persetujuan default per jenis dokumen (draft usulan) | DOC-24 §10 | WFT-03 Purchase Order dua tingkat |
 | **WF-GAP** | Celah rancangan persetujuan saat ini | DOC-24 §3 | WF-GAP-01 dua mekanisme approval |
@@ -144,7 +144,7 @@ Kolom **Di mana** menunjukkan tempat definisi resmi. Dokumen lain hanya merujuk.
 | **AD** | Asumsi desain data | ERD Accounting §14 | AD-007 PostgreSQL |
 | **FIN-AS / FIN-P / FIN-G** | Discovery Finance: fakta As-Is / masalah bisnis / kesenjangan terhadap baseline | DOC-23 §2–§5 | FIN-G-01 pembuat Payment Entry |
 | **OQ-FIN** | Open Question discovery Finance | DOC-23 §7 | OQ-FIN-08 pembuat Payment Entry |
-| **D-WF / A-WF / R-WF / OQ-WF** | Modul workflow: keputusan desain (usulan) / asumsi / risiko / pertanyaan terbuka | DOC-24 §5 / §18 | D-WF-01 satu modul workflow, OQ-WF-01 |
+| **D-WF / A-WF / R-WF / OQ-WF** | Modul workflow: keputusan desain (usulan) / asumsi / risiko / pertanyaan terbuka | DOC-24 §5 / §18 | D-WF-01 satu modul workflow (dipilih 17 Des 2026), OQ-WF-02 |
 | **OQ-ORG / OQ-IKG / OQ-DASH / OQ-OPS** | Open Question: struktur org / mockup ISYKARIMAN / dashboard / modul operasional | DOC-13 §8 / DOC-16 §5 / DOC-15 §5 / DOC-19 §10 & DOC-18 §14 | OQ-OPS-11 NPWP |
 | **Q** | Pertanyaan terbuka SRS | SRS §13 | Q-014 RPO/RTO |
 | **QD / QD-OPS** | Pertanyaan desain data, akuntansi / operasional | ERD Accounting §14 / DOC-20 §9 | QD-008, QD-OPS-04 |
@@ -296,6 +296,7 @@ Kode berikut muncul di contoh dan data, **bukan** nomor butir dokumen:
 
 | Versi | Tanggal | Perubahan |
 |---|---|---|
+| 1.9.2 | 17 Desember 2026 | Contoh D-WF dan GAP mengikuti keputusan 17 Des 2026 (DOC-14 §3.70). |
 | 1.9 | 16 Desember 2026 | Rentang OPS-VAL-015–047; contoh WFT-03 dua tingkat; urutan riwayat diperbaiki (audit 16 Des 2026). |
 | 1.9.1 | 17 Desember 2026 | Aturan emas DOC-12 menjadi 1–22 (aturan 22: jangan hardcode kode akun); milestone DOC-12 M0–M17. |
 | 1.8 | 16 Desember 2026 | DOC-25 dicatat di peta dokumen dan daftar akronim REG; ID lokal A1–B9, HD-nn, TA-nn. |

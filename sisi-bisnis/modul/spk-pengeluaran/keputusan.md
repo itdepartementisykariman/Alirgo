@@ -4,6 +4,10 @@
 
 | Keputusan | Tanggal | Rujukan |
 |---|---|---|
+| Bu Meta menyetujui SPK sebagai Manager Finance | 17 Des 2026 | DOC-25 K10 |
+| Bagian biaya PT lain dicatat saat voucher diotorisasi, jadi bebannya masuk bulan yang benar walaupun dibayar bulan berikutnya | 17 Des 2026 | DOC-25 K20 |
+| Pembayaran dari voucher yang sudah diotorisasi tidak diperiksa dan tidak disetujui lagi | 17 Des 2026 | DOC-25 K6 |
+| Biaya tanpa PO dari HO disetujui SPV lalu Manager departemen. Dari BU tetap SPV atau PM lalu DBO | 17 Des 2026 | DOC-25 K7 |
 | Voucher untuk biaya tanpa PO tidak lewat Kepala Procurement: setelah SPV dan DBO, langsung diverifikasi Accounting lalu diotorisasi Finance | 16 Des 2026 | DOC-25 B6, K4 |
 | SPK butuh minimal 3 pembanding bila vendornya belum terdaftar | 15 Des 2026 | CFG-PU11, DOC-26 M-03 |
 | Satu Voucher Pengeluaran boleh ditanggung beberapa PT. Jurnal tiap PT dan utang-piutang antar-PT dibuat otomatis | 16 Des 2026 | DOC-25 B2, TA-08 |
@@ -27,19 +31,15 @@
 
 | No | Pertanyaan | Bila belum dijawab | Siapa |
 |---|---|---|---|
-| 1 | Apa jabatan resmi Bu Meta, dan apakah DBO ikut menyetujui SPK di sistem atau hanya menandatangani kertasnya? (OQ-PRC-08) | Hak menyetujui SPK belum bisa diberikan ke siapa pun | Procurement |
-| 3 | Kapan DP kontraktor boleh dibayar, berapa batasnya, dan bagaimana dipotong dari termin? Aturan sekarang menolak semua tagihan sebelum ada progres | SPK yang memakai DP tidak bisa dibayar lewat sistem | Finance, Accounting, Procurement |
-| 4 | Apakah SPK memakai retensi? Bila ya, berapa persen dan kapan dilepas? (TA-06) | Nilai termin dan penutupan SPK belum bisa dihitung | Finance, Accounting |
-| 6 | Kapan bagian biaya PT lain dicatat: saat voucher diotorisasi atau saat dibayar? Dokumen yang ada berbeda | Voucher untuk beberapa PT belum bisa dirancang. Bila voucher diotorisasi akhir bulan dan dibayar bulan berikutnya, pilihannya menentukan bulan pembebanan | Finance, Accounting |
-| 13 | Di tingkat mana RAB dikontrol (proyek, cluster, blok, atau tahap), dan dari mana angkanya? (TA-12) | Peringatan melebihi RAB belum bisa muncul | Manajemen, PM, Finance |
+| 3 | Kapan DP kontraktor boleh dibayar, berapa batasnya, dan bagaimana dipotong dari termin? Aturan sekarang menolak semua tagihan sebelum ada progres (**ditahan** 17 Des 2026) | SPK yang memakai DP tidak bisa dibayar lewat sistem | Finance, Accounting, Procurement |
+| 4 | Apakah SPK memakai retensi? Bila ya, berapa persen dan kapan dilepas? (TA-06, **masih dikonfirmasi**) | Nilai termin dan penutupan SPK belum bisa dihitung | Finance, Accounting |
+| 13 | **Setuju dengan usulan ini?** RAB dikontrol per project dan kategori pekerjaan; cluster atau blok tidak wajib. Angkanya diimpor dari RAB tim proyek dan dipantau Finance (TA-12, DOC-25 K21) | Rancangan memakai usulan ini | Manajemen, PM |
 | 14 | Mohon template yang dipakai sekarang: SPK, form verifikasi vendor, Opname Progres, dan Voucher Pengeluaran (OQ-PRC-07) | Layar dan cetakan belum bisa dirancang | Procurement, Finance |
 
 Nomor yang tidak ada di tabel sudah dijawab, digabung ke pertanyaan lain, atau dipindah ke usulan di bawah (disaring 17 Des 2026).
 
 Ditanyakan di modul lain, jadi tidak perlu dijawab dua kali:
 
-- Pemeriksaan ulang pembayaran dari Voucher Pengeluaran: [Voucher](../voucher/keputusan.md#perlu-dijawab) nomor 3
-- SPV untuk pengajuan biaya: [Pembelian](../pembelian/keputusan.md#perlu-dijawab) nomor 9
 - Daftar jenis biaya, akun, dan bukti wajibnya: [Master data](../master-data/keputusan.md#perlu-dijawab) nomor 4
 - Potongan PPh kontraktor: [Faktur dan pembayaran](../faktur-pembayaran/keputusan.md#perlu-dijawab) nomor 9
 
@@ -54,13 +54,15 @@ Tidak perlu dijawab. Sistem dibangun dengan cara ini, kecuali ada yang keberatan
 | Vendor SPK yang direkomendasikan cabang | Tetap butuh 3 pembanding bila belum terdaftar |
 | SPK yang dihentikan di tengah jalan | Tombol hentikan tidak dibuat dulu |
 | Isi ulang kas kecil lewat voucher (TA-18, ditunda 16 Des 2026) | Tidak dibuat dulu |
+| DBO dan persetujuan SPK | DBO cukup menandatangani dokumen SPK, tidak menyetujui di sistem (DOC-25 K10) |
 
 ## Sedang ditangani tim teknis
 
 | Hal | Dampak ke bisnis |
 |---|---|
+| Tempat menyimpan angka RAB | Belum dirancang. Peringatan melebihi RAB menyusul setelahnya |
 | Rancangan layar dan data untuk SPK dan Voucher Pengeluaran belum ditulis | Modul belum bisa dijadwalkan. Jawaban di tabel atas paling dibutuhkan, terutama template di nomor 14 |
-| Tempat menyimpan langkah persetujuan | Menahan semua tombol setuju di modul ini |
+| Rancangan rinci modul persetujuan, termasuk alur SPK | Tombol setuju menunggu modul ini jadi |
 | Pembebanan otomatis sewa dibayar di muka | Sementara dijurnal manual oleh Accounting |
 | Selama Voucher Pengeluaran belum ada | Pembayaran barang memakai pemeriksaan Accounting dan persetujuan Finance yang sudah ada |
 

@@ -6,6 +6,8 @@
 |---|---|---|
 | Setiap permintaan pembelian disetujui PM, berapa pun nilainya. Pengaju tidak bisa menyetujui permintaannya sendiri | Barang dibeli karena dibutuhkan project | FR-PU-002, OPS-SOD-01 |
 | Barang di atas Rp 500.000 wajib lewat PO | Belanja besar tidak bisa lewat jalur nota | FR-PU-005, CFG-PU02 |
+| Purchase Request project disetujui PM. Purchase Request departemen HO disetujui SPV lalu Manager departemen | Kebutuhan diperiksa oleh yang bertanggung jawab atas pekerjaannya | FR-PU-002, DOC-25 K7 |
+| Dokumen yang sudah disetujui dibatalkan lewat pengajuan pembuatnya, lalu disetujui penyetuju terakhir | Pembatalan tercatat dan diketahui orang yang menyetujuinya | BR-OPS-013, DOC-25 K9 |
 | PO disetujui SPV Procurement. Mulai Rp 5.000.000, dilanjutkan ke Kepala Procurement. Pembuat PO tidak bisa menyetujui, dan satu orang tidak bisa menyetujui dua tingkat | Komitmen ke vendor selalu dilihat orang kedua | FR-PU-006, OPS-SOD-02 |
 | Vendor yang belum terdaftar butuh minimal 3 penawaran. Harga final ditetapkan di pusat | Vendor baru dipakai setelah ada pembanding harga | FR-PU-003, CFG-PU11 |
 | Pembayaran barang hanya CBD, COD, atau TOP. Tidak ada DP | Tidak ada uang muka yang harus dipotong dari faktur berikutnya | FR-PU-004, CFG-PU12 |

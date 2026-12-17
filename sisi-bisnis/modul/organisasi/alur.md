@@ -42,7 +42,7 @@ _SOP-23_
 1. **Project:** di **Struktur Organisasi**, tambahkan node Project langsung di bawah BU yang tepat (atau di bawah project induk bila sub-project), isi tanggal mulai. Bila project termasuk kelompok tertentu, awali namanya dengan kelompok tersebut, mis. `Sub BU 2.1 - Project C1` (D-ORG-16).
 2. **PT baru:** di **Inisiasi PT dari Template**, isi kode, nama legal, singkatan, dan mata uang, lalu klik **Buat dari Template**. Sistem menyalin COA grup, kebijakan, tipe voucher dan series, aturan approval, dan checklist. Catat bila ada penyimpangan dari template.
 3. Lengkapi fiscal year dan periode, Cost Center, serta akun round-off (Workbook §4.3 B2–B3).
-4. **Rekening:** Treasury Grup mendaftarkan rekening PT beserta project pemakainya (SCR-30).
+4. **Rekening:** Finance Administrator mendaftarkan rekening PT beserta project pemakainya (SCR-30).
 5. **Penugasan:** di **Penugasan PT–Project**, tambahkan PT ke project dengan tanggal mulai. Ulangi untuk setiap PT yang terlibat. Untuk PT yang sudah ada, cukup langkah 4 (bila perlu) dan 5.
 6. **Aktifkan** PT (SCR-02) dan, bila ada, impor saldo awal per project (SOP-09).
 7. **Project selesai:** isi tanggal selesai pada penugasan. PT tetap aktif dan dapat dipakai project lain.

@@ -4,6 +4,8 @@
 
 | Keputusan | Tanggal | Rujukan |
 |---|---|---|
+| Unit Bisnis sama dengan BU di struktur organisasi. Pengelompokan cabang per area menyusul setelah go-live | 17 Des 2026 | DOC-25 K14 |
+| Finance mengubah parameter grup | 17 Des 2026 | DOC-25 K8 |
 | Cabang adalah penanda wajib di setiap transaksi, bukan PT. Cabang menjadi PT hanya bila punya badan hukum sendiri | 16 Des 2026 | DOC-25 B4 |
 | Penanda transaksi yang dipakai sementara: Cabang, Project, Cost Center, dan Unit Bisnis | 16 Des 2026 | DOC-25 A4 |
 | NPWP memakai format 16 digit | 16 Des 2026 | DOC-25 A6 |
@@ -19,16 +21,18 @@
 
 | No | Pertanyaan | Bila belum dijawab | Siapa |
 |---|---|---|---|
+| 8 | **Setuju dengan usulan ini?** Tiap PT punya project "Umum" untuk biaya bersama. Biayanya dibagi ke project memakai persentase yang diisi Finance dan bisa diubah tiap bulan. Contoh: sewa kantor HO dibagi ke tiga project (CFG-Q06, SOP-24, DOC-25 K18) | Rancangan memakai usulan ini. Pembagiannya dijurnal manual dulu | Finance Controller |
+
+### Dikumpulkan setelah fase development
+
+Data dan kebiasaan kerja ini tidak menahan pembangunan sistem (DOC-25 K17).
+
+| No | Yang dibutuhkan | Bila belum ada | Siapa |
+|---|---|---|---|
 | 1 | Apa daftar resmi PT (nama legal, NPWP, status PKP) dan daftar cabang beserta kode dan areanya? (TA-13) | PT dan cabang belum bisa diisi. Nama PT di rancangan sekarang hanya contoh | Manajemen, Finance, Procurement |
-| 2 | Apakah Unit Bisnis sama dengan BU di susunan organisasi, atau daftar tersendiri? Apakah cabang perlu dikelompokkan per area? (TA-17). Tim System Analyst akan menjelaskan konsepnya dulu | Daftar cabang dan Unit Bisnis tidak dibangun, dan laporan per cabang ikut tertunda | Finance, Accounting |
 | 3 | Apa daftar final BU, project, dan sub-project, PT mana bekerja di project mana, dan DBO siapa memegangnya? (CFG-Q01, CFG-Q02) | Susunan yang ada baru contoh. Transaksi belum bisa dicatat ke project yang benar, dan permintaan belum bisa diarahkan ke DBO-nya | Manajemen, Finance Controller |
-| 8 | Apakah setiap PT punya project "Umum" untuk biaya bersama? Biaya itu dibagi ke project dengan dasar apa: pendapatan, jam kerja, atau angka tetap? (CFG-Q06, SOP-24) | Biaya bersama tertahan di project "Umum", sehingga laba per project terlihat lebih besar dari sebenarnya | Finance Controller |
 
 Nomor yang tidak ada di tabel sudah dijawab, digabung ke pertanyaan lain, atau dipindah ke usulan di bawah (disaring 17 Des 2026).
-
-Ditanyakan di modul lain, jadi tidak perlu dijawab dua kali:
-
-- Siapa yang boleh mengubah parameter grup: [Rekening bank](../bank/keputusan.md#perlu-dijawab) nomor 6
 
 ## Dipakai sebagai usulan
 

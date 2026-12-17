@@ -44,12 +44,12 @@ _SOP-29_
 
 *A. Material Request*
 
-1. Pemohon (mis. Supervisor PT A1): **Purchasing → Material Request → Baru**. Isi project ("Project A1 (GYM)"), gudang tujuan (`A1-UTAMA`), tanggal dibutuhkan, alasan, barang, qty, dan perkiraan nilai; lampirkan bukti bila ada. Submit.
-2. Purchase Request masuk **Menunggu Persetujuan**. PM project (bukan pengaju) menyetujui atau menolak dengan alasan di Approval Inbox (diubah 15 Des 2026).
+1. Pemohon (mis. Supervisor PT A1): **Purchasing → Material Request → Baru**. Isi project ("Project A1 (GYM)"), gudang tujuan (`A1-UTAMA`), tanggal dibutuhkan, alasan, barang, qty, dan perkiraan harga (terisi otomatis dari harga beli terakhir, dapat diubah, tidak wajib; DOC-25 K15); lampirkan bukti bila ada. Submit.
+2. Purchase Request masuk **Menunggu Persetujuan**. PM project (bukan pengaju) menyetujui atau menolak dengan alasan di Approval Inbox (diubah 15 Des 2026). Purchase Request departemen HO disetujui SPV, lalu Manager departemen (17 Des 2026, DOC-25 K7).
 
 *B. Purchase Order*
 
-3. Purchasing: bila vendor belum terdaftar, kumpulkan minimal 3 penawaran (Supplier Quotation, CFG-PU11). Dari Purchase Request klik **Buat Purchase Order**, satu PO per vendor. Pilih Payment Terms **CBD, COD, atau TOP** (tanpa DP, CFG-PU12) dan tanggal terima.
+3. Purchasing: bila vendor belum terdaftar, kumpulkan minimal 3 penawaran (Supplier Quotation, CFG-PU11), kecuali material alam dari warga atau alasan pengecualian yang disetujui Kepala Procurement (DOC-25 K15). Dari Purchase Request klik **Buat Purchase Order**, satu PO per vendor. Pilih Payment Terms **CBD, COD, atau TOP** (tanpa DP, CFG-PU12) dan tanggal terima.
 4. Ajukan. SPV Procurement menyetujui; PO di bawah CFG-PU10 (Rp 5.000.000) selesai di SPV. PO ≥ Rp 5.000.000 dilanjutkan ke Kepala Procurement. Tidak ada tingkat Dirut untuk PO (15 Des 2026). Satu orang tidak menyetujui dua tingkat (OPS-SOD-02).
 5. Kirim PO ke vendor; perbarui status kirim **Di Vendor → Delivery** (nomor Surat Jalan).
 
@@ -91,8 +91,8 @@ _SOP-30_
 
 | Item | Isi |
 |---|---|
-| Tujuan | Mencatat pengeluaran non-PO (pembelian kecil barang ≤ CFG-PU02, reimburse, petty cash, dan pembayaran recurring/kontrak seperti sewa) yang dibayar dari kas kecil, transfer, atau uang pribadi staf, lengkap dengan bukti, disetujui menurut jenisnya (barang: Kepala Procurement; biaya: SPV lalu DBO), dan diganti lewat Voucher Pengeluaran. |
-| Pelaksana | Staf pembelanja (`direct_purchase.create`); Kepala Procurement (`direct_purchase.approve`, mengetahui belanja barang); SPV pengaju, lalu DBO sesuai BU/project (jenis biaya, DOC-24 WFT-05); Finance termasuk Finance cabang (`FINANCE_OFFICER`, membuat Voucher Pengeluaran); `ACCOUNTANT` (verifikasi Voucher Pengeluaran); `APPROVER` (otorisasi); `FINANCE_OFFICER` (Payment Entry) |
+| Tujuan | Mencatat pengeluaran non-PO (pembelian kecil barang ≤ CFG-PU02, reimburse, petty cash, dan pembayaran recurring/kontrak seperti sewa) yang dibayar dari kas kecil, transfer, atau uang pribadi staf, lengkap dengan bukti, disetujui menurut jenisnya (barang: Kepala Procurement; biaya: SPV lalu DBO, atau SPV lalu Manager departemen untuk HO), dan diganti lewat Voucher Pengeluaran. |
+| Pelaksana | Staf pembelanja (`direct_purchase.create`); Kepala Procurement (`direct_purchase.approve`, mengetahui belanja barang); SPV pengaju, lalu DBO sesuai BU/project atau Manager departemen untuk HO (jenis biaya, DOC-24 WFT-05); Finance termasuk Finance cabang (`FINANCE_OFFICER`, membuat Voucher Pengeluaran); `ACCOUNTANT` (verifikasi Voucher Pengeluaran); `APPROVER` (otorisasi); `FINANCE_OFFICER` (Payment Entry) |
 | Frekuensi/pemicu | Setiap belanja kecil. |
 | Prasyarat | Nota/kuitansi tersedia; Item tersedia (barang stok atau jasa/beban); gudang dan project milik PT. |
 | Menu | Purchasing → Direct Purchase (SCR-52); Accounting → Payment Entry (SCR-39) |
@@ -103,7 +103,7 @@ _SOP-30_
 2. Isi project, gudang (untuk barang stok, mis. `A1-UTAMA`), pemasok, barang, qty, harga, dan PPN bila ada faktur pajak.
 3. Pilih **Sumber dana**: Kas kecil, Transfer (dibayar Finance lewat Voucher Pengeluaran dan Payment Entry), atau Uang pribadi (isi karyawan penerima penggantian).
 4. Unggah **foto nota**, lalu klik **Ajukan**.
-5. Penyetuju (bukan pembelanja) memeriksa nota dan nilai, lalu **Ketahui/Setujui** atau **Kembalikan** dengan alasan: barang → Kepala Procurement; jenis biaya → SPV pengaju, lalu DBO sesuai BU/project.
+5. Penyetuju (bukan pembelanja) memeriksa nota dan nilai, lalu **Ketahui/Setujui** atau **Kembalikan** dengan alasan: barang → Kepala Procurement; jenis biaya → SPV pengaju, lalu DBO sesuai BU/project, atau Manager departemen untuk HO.
 6. Setelah disetujui, stok bertambah dan sistem memposting D 1150 atau beban, D 1140 bila ada faktur pajak / K **1111 Kas kecil**, atau K **2160 Utang penggantian karyawan**. Contoh: sabun Rp 300.000 dengan uang pribadi di PT A1 → D 1150 / K 2160.
 7. Penggantian uang pribadi atau isi ulang kas kecil: Finance (`FINANCE_OFFICER`, termasuk Finance cabang) membuat **Voucher Pengeluaran** (diverifikasi Accounting, diotorisasi `APPROVER`; tanpa langkah Kepala Procurement untuk sumber non-PO, DOC-24 WFT-08), lalu Finance membuat Payment Entry (D 2160 / K 1112.nn).
 
