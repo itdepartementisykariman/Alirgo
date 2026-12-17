@@ -8,6 +8,8 @@ Dokumen teknis Alirgo untuk developer. Dokumen bisnis (alur, aturan, hasil meeti
 2. Lihat [keputusan arsitektur](keputusan/README.md), terutama yang masih perlu diputuskan.
 3. Buka folder modul yang akan dikerjakan. Baca `spec.md`, lalu `terbuka.md`.
 
+Untuk mereview dokumen ini, ikuti [Panduan review](PANDUAN-REVIEW.md).
+
 ## Status modul
 
 Angka di tabel adalah jumlah bagian di tiap modul. Dari 85 bagian, 32 siap dibangun, 39 sebagian, dan 14 ditahan. Rinciannya ada di tabel **Kesiapan per bagian** di tiap `spec.md`.
