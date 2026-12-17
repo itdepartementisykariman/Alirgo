@@ -52,7 +52,7 @@ _SOP-28_
 *B. Delivery Note*
 
 6. Staf Gudang: dari SO klik **Buat Delivery Note**, ubah qty bila kirim parsial, pilih batch bila barang ber-batch (saran FEFO).
-7. Klik **Submit**. Barang boleh dikirim sebelum atau sesudah pelanggan membayar. Uang yang masuk sebelum barang dikirim dicatat sebagai uang muka, dan Sales Invoice tetap terbit setelah DN (DOC-25 K22). Stok berkurang dan sistem memposting D 5120 HPP / K 1150 pada rate valuasi. Contoh: 60 BTL @ Rp 3.200 → Rp 192.000 project C1.
+7. Klik **Submit**. Barang boleh dikirim sebelum atau sesudah pelanggan membayar. Uang yang masuk sebelum barang dikirim dicatat sebagai uang muka (saat go-live lewat voucher jurnal, DOC-25 K24), dan Sales Invoice tetap terbit setelah DN (DOC-25 K22). Stok berkurang dan sistem memposting D 5120 HPP / K 1150 pada rate valuasi. Contoh: 60 BTL @ Rp 3.200 → Rp 192.000 project C1.
 
 *C. Faktur (Accounting) dan pembayaran (Finance)*
 

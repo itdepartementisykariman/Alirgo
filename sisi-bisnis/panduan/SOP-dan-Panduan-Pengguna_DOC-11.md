@@ -5,7 +5,7 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft untuk review Finance Process Owner |
-| Versi | 0.12 |
+| Versi | 0.12.1 |
 | Tanggal | 17 Desember 2026 |
 | Penyusun | Functional Consultant (draft) |
 | Sumber | `Spesifikasi-Fungsional_DOC-09.md`, `Kebutuhan-Sistem-Accounting_DOC-02.md`, `Model-Data-Accounting_DOC-06.md`, `Alur-Proses-Lama-dan-Baru_DOC-05.md`, `Struktur-Organisasi_DOC-13.md`, `Penyelarasan-Mockup_DOC-16.md`, `Kebutuhan-Modul-Operasional_DOC-18.md` (DOC-18), `Katalog-Master-Data_DOC-19.md` (DOC-19), `Model-Data-Operasional_DOC-20.md` (DOC-20), `Buku-Kerja-Konfigurasi_DOC-10.md` |
@@ -1301,7 +1301,7 @@ gantt
 *B. Delivery Note*
 
 6. Staf Gudang: dari SO klik **Buat Delivery Note**, ubah qty bila kirim parsial, pilih batch bila barang ber-batch (saran FEFO).
-7. Klik **Submit**. Barang boleh dikirim sebelum atau sesudah pelanggan membayar. Uang yang masuk sebelum barang dikirim dicatat sebagai uang muka, dan Sales Invoice tetap terbit setelah DN (DOC-25 K22). Stok berkurang dan sistem memposting D 5120 HPP / K 1150 pada rate valuasi. Contoh: 60 BTL @ Rp 3.200 → Rp 192.000 project C1.
+7. Klik **Submit**. Barang boleh dikirim sebelum atau sesudah pelanggan membayar. Uang yang masuk sebelum barang dikirim dicatat sebagai uang muka (saat go-live lewat voucher jurnal, DOC-25 K24), dan Sales Invoice tetap terbit setelah DN (DOC-25 K22). Stok berkurang dan sistem memposting D 5120 HPP / K 1150 pada rate valuasi. Contoh: 60 BTL @ Rp 3.200 → Rp 192.000 project C1.
 
 *C. Faktur (Accounting) dan pembayaran (Finance)*
 
@@ -1565,6 +1565,8 @@ gantt
 ### SOP-35 Penerimaan booking fee dan DP sebelum PPJB (DRAFT)
 
 > **Status: Draft dari discovery Finance 8 Des 2026** (DOC-23 §3.1). Prinsipnya sudah jelas: **booking fee dan DP belum pendapatan selama PPJB belum ditandatangani**. Penerimaan dicatat langsung di ERP per pelanggan: sebelum PPJB ke akun titipan **2121**, setelah PPJB ke uang muka **2122** (diputuskan 17 Des 2026, DOC-25 K19; kode akun usulan). Bila pembeli batal, uangnya dikembalikan dengan potongan. Pemicu pengakuan pendapatan dan status PPJB di sistem masih menunggu Accounting (OQ-FIN-07, BREQ-026).
+>
+> **Saat go-live (DOC-25 K24):** fitur uang muka di Payment Entry belum ada. Sebagai ganti langkah 2, Accounting membuat voucher jurnal D Bank / K 2121 atau 2122 dengan nama pelanggan dan nomor unit di keterangan, dan rincian per pelanggan tetap dicatat di buku piutang (**Usulan**).
 
 | Item | Isi |
 |---|---|
@@ -1803,6 +1805,7 @@ Untuk barang/material, batas belanja langsung adalah CFG-PU02 (acuan Rp 500.000)
 | 0.10.7 | 17-12-2026 | SOP-29 (CBD, pencatat penerimaan), SOP-30 ringkasan penyetuju per jenis, OPS-VAL-025 (DOC-14 §3.69). | Functional Consultant |
 | 0.11 | 17-12-2026 | CL-09–CL-12 peringatan; penutup tahun otomatis; SOP-22 (Finance), SOP-24 (persentase), SOP-29 (PR HO, perkiraan harga, pengecualian penawaran), SOP-34, SOP-35, SOP-36 (DOC-14 §3.70). | Functional Consultant |
 | 0.12 | 17-12-2026 | SOP-35: pembatalan dan pengembalian dana properti (PP 12/2021); SOP-24 total 100% dan tanggal berlaku; SOP-28 dan OPS-VAL-025 (DOC-14 §3.71). | Functional Consultant |
+| 0.12.1 | 17-12-2026 | SOP-28 dan SOP-35: uang muka lewat voucher jurnal saat go-live (DOC-14 §3.72). | Functional Consultant |
 
 | Peran | Nama | Status | Tanggal |
 |---|---|---|---|

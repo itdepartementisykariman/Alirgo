@@ -65,6 +65,8 @@ _SOP-34_
 _SOP-35_
 
 > **Status: Draft dari discovery Finance 8 Des 2026** (DOC-23 §3.1). Prinsipnya sudah jelas: **booking fee dan DP belum pendapatan selama PPJB belum ditandatangani**. Penerimaan dicatat langsung di ERP per pelanggan: sebelum PPJB ke akun titipan **2121**, setelah PPJB ke uang muka **2122** (diputuskan 17 Des 2026, DOC-25 K19; kode akun usulan). Bila pembeli batal, uangnya dikembalikan dengan potongan. Pemicu pengakuan pendapatan dan status PPJB di sistem masih menunggu Accounting (OQ-FIN-07, BREQ-026).
+>
+> **Saat go-live (DOC-25 K24):** fitur uang muka di Payment Entry belum ada. Sebagai ganti langkah 2, Accounting membuat voucher jurnal D Bank / K 2121 atau 2122 dengan nama pelanggan dan nomor unit di keterangan, dan rincian per pelanggan tetap dicatat di buku piutang (**Usulan**).
 
 | Item | Isi |
 |---|---|

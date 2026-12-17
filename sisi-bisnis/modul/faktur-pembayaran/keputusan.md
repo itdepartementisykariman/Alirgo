@@ -4,6 +4,7 @@
 
 | Keputusan | Tanggal | Rujukan |
 |---|---|---|
+| Fitur uang muka pelanggan **tidak ikut go-live**. Aturan pencatatannya tetap berlaku | 17 Des 2026 | DOC-25 K24 |
 | Booking fee, DP, dan angsuran properti dicatat langsung di ERP per pelanggan. Sebelum PPJB menjadi titipan (2121), setelah PPJB menjadi uang muka (2122). Nomor akunnya masih usulan | 17 Des 2026 | DOC-25 K19, SOP-35 |
 | Bila pembelian properti batal, uang **dikembalikan dengan potongan** mengikuti PP 12/2021. Menggantikan anggapan lama bahwa booking fee tidak dikembalikan. Rinciannya di [alur.md](alur.md#bila-pembelian-dibatalkan) | 17 Des 2026 | DOC-25 K19 |
 | Uang yang masuk sebelum barang dikirim dicatat sebagai uang muka. Untuk PT yang PKP, PPN dicatat saat uang diterima | 17 Des 2026 | DOC-25 K22 |
@@ -42,6 +43,7 @@ Tidak perlu dijawab. Sistem dibangun dengan cara ini, kecuali ada yang keberatan
 
 | Hal | Yang dipakai |
 |---|---|
+| Mencatat uang muka, booking fee, dan DP selama fiturnya belum ada | Accounting membuat voucher jurnal, dengan nama pelanggan dan nomor pesanan atau unit di keterangan. Rincian per pelanggan tetap dijaga di buku piutang yang berjalan |
 | Pembatalan unit selain rumah, misalnya wisata dan makam | Memakai aturan PP 12/2021 yang sama, sampai Legal menyatakan lain. PP itu hanya mengatur rumah tunggal, rumah deret, dan rumah susun |
 | Pembatalan faktur dan pembayaran yang sudah disahkan | Tidak ada tombol batal. Faktur dikoreksi lewat nota retur, pembayaran lewat jurnal balik |
 | Pelanggan yang membayar tunai | Yang dicatat hanya uang yang masuk lewat rekening bank |
@@ -52,7 +54,7 @@ Tidak perlu dijawab. Sistem dibangun dengan cara ini, kecuali ada yang keberatan
 
 | Hal | Dampak ke bisnis |
 |---|---|
-| Tempat mencatat PPN atas uang muka | Sampai dirancang, PPN uang muka dijurnal manual oleh Accounting |
+| Fitur uang muka pelanggan, termasuk PPN-nya (menyusul setelah go-live) | Dijurnal manual oleh Accounting. Saldo uang muka per pelanggan belum bisa dilihat di sistem |
 | Kolom potongan pembatalan properti | Sementara ditulis di keterangan pembayaran |
 | Voucher Pengeluaran baru ada setelah tahap SPK | Sementara itu pembayaran pemasok dibuat langsung dari faktur yang sudah diperiksa Accounting |
 | Urutan pembangunan faktur dan rekening bank | Pembayaran baru bisa dipakai setelah daftar rekening per PT selesai |
