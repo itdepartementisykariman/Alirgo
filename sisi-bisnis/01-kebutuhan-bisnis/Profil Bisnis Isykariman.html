@@ -1,0 +1,262 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Profil Bisnis Isykariman</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: satu kolom baca; tiap proses sebagai rangkaian langkah bernomor; tabel untuk data referensi */
+:root{
+  --bg:#f5f7f4; --surface:#ffffff; --fg:#1a2520; --muted:#5a6a62; --line:#dbe3de;
+  --accent:#0f6b4f; --accent-soft:#e2f0ea; --gold:#8a6a1c; --gold-soft:#f6eed9;
+  --crit:#b3261e; --crit-soft:#fbe9e7; --warn:#9a6200; --warn-soft:#fdf1dc; --info:#3a5f8a; --info-soft:#e6edf6;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111814; --surface:#19221d; --fg:#e3ebe6; --muted:#98a8a0; --line:#2b3631;
+  --accent:#5cc49a; --accent-soft:#1d392e; --gold:#e0c070; --gold-soft:#352c14;
+  --crit:#f2867c; --crit-soft:#3a1f1d; --warn:#e8b35a; --warn-soft:#3a2d16; --info:#8fb3dc; --info-soft:#1c2a3a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111814; --surface:#19221d; --fg:#e3ebe6; --muted:#98a8a0; --line:#2b3631;
+  --accent:#5cc49a; --accent-soft:#1d392e; --gold:#e0c070; --gold-soft:#352c14;
+  --crit:#f2867c; --crit-soft:#3a1f1d; --warn:#e8b35a; --warn-soft:#3a2d16; --info:#8fb3dc; --info-soft:#1c2a3a; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.65;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 64px}
+.wrap{max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:44px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.2;margin:0}
+h1{font-size:2.1rem} h2{font-size:1.45rem;padding-bottom:8px;border-bottom:1px solid var(--line)} h3{font-size:1.08rem;margin-top:6px}
+p{margin:0;max-width:70ch} ul{margin:0;padding-left:1.2rem;max-width:72ch;display:flex;flex-direction:column;gap:4px}
+.eyebrow{font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.meta{color:var(--muted);font-size:.9rem}
+section{display:flex;flex-direction:column;gap:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px}
+.stat b{display:block;font-family:var(--display);font-size:1.6rem;font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:.82rem}
+.bars{display:flex;flex-direction:column;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px}
+.bar{display:grid;grid-template-columns:minmax(120px,210px) 1fr 40px;gap:10px;align-items:center;font-size:.88rem}
+.bar .track{background:var(--accent-soft);border-radius:3px;height:14px;overflow:hidden}
+.bar .fill{background:var(--accent);height:100%}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.tbl{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td.n{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.steps{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0;max-width:none;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.steps li:last-child{border-bottom:0}
+.steps li::before{content:counter(s);font-family:var(--mono);font-size:.8rem;width:28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:500}
+.steps b{font-family:var(--display);font-weight:500}
+.steps p{color:var(--muted);font-size:.9rem}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.term{display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:6px 16px;font-size:.9rem}
+.term dt{font-weight:600;color:var(--gold)} .term dd{margin:0;color:var(--fg)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:.8rem;padding:2px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent)}
+.chip.g{background:var(--gold-soft);color:var(--gold)}
+.issues{display:flex;flex-direction:column;gap:10px}
+.issue{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:6px;padding:12px 16px;display:flex;flex-direction:column;gap:4px}
+.issue.crit{border-left-color:var(--crit)} .issue.info{border-left-color:var(--info)}
+.issue h4{margin:0;font-family:var(--display);font-size:1rem}
+.issue p{color:var(--muted);font-size:.9rem}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.cols>*{min-width:0}
+@media (max-width:520px){.term{grid-template-columns:1fr}.term dd{margin-bottom:6px}}
+</style>
+
+<div class="wrap">
+<header style="display:flex;flex-direction:column;gap:10px">
+  <div class="eyebrow">Profil bisnis &amp; cara kerja · disusun dari ERP</div>
+  <h1>Isykariman Group</h1>
+  <p class="meta">Sumber: konfigurasi dan data master di test-erp.isykarimangroup.com, dibaca 3 Desember 2026 sebagai Administrator. Pencarian web tidak menemukan profil publik grup ini, jadi seluruh isi laporan ini disimpulkan dari ERP.</p>
+  <p>Isykariman adalah grup usaha properti dan hospitality berbasis syariah. Grup ini membangun dan mengelola kost/hunian mahasiswa, resort dan wisata alam, serta taman pemakaman muslim (memorial park). Setiap proyek dijalankan oleh PT tersendiri. Para Director Business Operation (DBO) mengawasi sekelompok PT, dan fungsi pendukung seperti procurement, finance, legal, HR dan audit dipusatkan di grup. Seluruh transaksi penjualan memakai akad syariah dan diawasi Dewan Pengawas Syariah (DPS).</p>
+</header>
+
+<section>
+  <h2>Ringkasan angka</h2>
+  <div class="stats">
+    <div class="stat"><b>93</b><span>PT dalam grup</span></div>
+    <div class="stat"><b>92</b><span>Proyek (1 PT = 1 proyek)</span></div>
+    <div class="stat"><b>±35</b><span>Kota / kawasan</span></div>
+    <div class="stat"><b>26</b><span>DBO yang memegang PT</span></div>
+    <div class="stat"><b>740</b><span>Karyawan</span></div>
+    <div class="stat"><b>19</b><span>Departemen</span></div>
+    <div class="stat"><b>64</b><span>Posisi jabatan</span></div>
+    <div class="stat"><b>73</b><span>Akun COA</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>1. Lini bisnis</h2>
+  <p>Klasifikasi dibuat dari nama 92 proyek. Kost dan hunian mahasiswa adalah bisnis utama, sekitar 60% portofolio.</p>
+  <div class="bars">
+    <div class="bar"><span>Kost &amp; student housing</span><div class="track"><div class="fill" style="width:100%"></div></div><b>54</b></div>
+    <div class="bar"><span>Resort &amp; wisata alam</span><div class="track"><div class="fill" style="width:35%"></div></div><b>19</b></div>
+    <div class="bar"><span>Hunian, villa &amp; lainnya</span><div class="track"><div class="fill" style="width:22%"></div></div><b>12</b></div>
+    <div class="bar"><span>Memorial park syariah</span><div class="track"><div class="fill" style="width:13%"></div></div><b>7</b></div>
+  </div>
+  <div class="cols">
+    <div class="box"><h3>Kost &amp; student housing</h3><p class="meta">Granada Student House (Bogor, Depok, Jatinangor, Semarang, Malang, Medan, Makassar, dll.), Granada Kost, Mahakarya Student House, Avaasa Premiere Kost, Urban Icon / Urban Premiere / Urban Padjajaran Kost, Velora, Vibe, Padjadjaran Luxury Kost, Panoramic Kostel Syariah, Selaso Kost Signature, Alexandria Luxury Kost.</p><p class="meta">Pendapatannya terutama dari sewa (akun 4102). Ada posisi khusus "Staff Pengelola Rukos".</p></div>
+    <div class="box"><h3>Resort &amp; wisata</h3><p class="meta">Aruna Riverside Resort, Granada Ocean/Riverside Resort, Mangrod Laguna (Anyer), Citarik Riverside Lodge, Granada Lakeside Jatiluhur/Solok, Granada Waterfall Ciater, Granada Sky Park, Granada Skyline &amp; Urban Hills Wonosobo, Shizuku Onsen Village, Mahakarya Lake Toba, Pesona Alam Merbabu, Granada Hills Ciwidey.</p></div>
+    <div class="box"><h3>Memorial park</h3><p class="meta">Assalam Memorial Garden, Baqi Memorial Park (Bogor, Malang), Al Ma'la Memorial Park Pekanbaru, Jannati Memorial Park Solo, Syuhada Memorial Park Bandung, Ottoman Memorial Garden Lebak. Kavling makam dijual memakai akad syariah dan bisa diangsur.</p></div>
+    <div class="box"><h3>Hunian &amp; lainnya</h3><p class="meta">Granada Garden Ville (villa, proyek uji ERP), Casa Sincera, Granada Pavilion, Granada Palace Surabaya, Granada Royale, Granada Nusa Mataram, Granada Land, Granada Fitness Center (ada departemen Gym dan posisi Personal Trainer).</p></div>
+  </div>
+  <p class="meta">Departemen di luar properti menunjukkan bahwa grup juga bergerak di <b>Agribisnis</b>, <b>Ekspor-Impor</b> dan <b>Isykariman Academy</b> (pelatihan).</p>
+  <h3>Sebaran lokasi</h3>
+  <p>Grup berpusat di <b>Bogor (18 proyek)</b> dan <b>Jatinangor (16)</b>, lalu Anyer dan Depok (5), Pekanbaru dan Wonosobo (4), serta Padang (3). Proyek lainnya tersebar di Sumatra (Medan, Jambi, Palembang, Solok, Alahan Panjang), Jawa (Semarang, Solo, Malang, Surabaya, Cirebon, Tasikmalaya, dll.), NTB (Mataram), Sulawesi (Makassar, Gorontalo).</p>
+</section>
+
+<section>
+  <h2>2. Struktur organisasi</h2>
+  <div class="cols">
+    <div class="box">
+      <h3>Lapisan grup (holding)</h3>
+      <ul>
+        <li><b>Direksi / PMO</b> dan <b>Dewan Pengawas Syariah</b> di puncak.</li>
+        <li>Direktur fungsional: Accounting &amp; Tax, Human Capital, Procurement Director.</li>
+        <li>Departemen pusat: Finance, Accounting &amp; Tax, Procurement, Legal, Legal LA (akuisisi lahan), Internal Audit, IT, SDM, Branding, Sales &amp; Marketing, General Affair, Business Development, Konstruksi.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Lapisan PT / proyek</h3>
+      <ul>
+        <li>Setiap PT punya slot <b>Director</b>. Saat ini slot ini kosong (Vacant) di 93 PT.</li>
+        <li><b>DBO (Director Business Operation)</b> memegang 1–14 PT. Contohnya satu DBO memegang 14 PT, ada yang 8 dan ada yang 6.</li>
+        <li>Di lapangan ada Project Manager, Site Engineer, Admin Project, Admin Teknik &amp; Logistik, Branch Manager, Staff Front Office, Customer Service dan Staff Wisata.</li>
+        <li>Tukang dan kontraktor <b>bukan karyawan</b>. Mereka dikontrak lewat SPK.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tbl"><table><thead><tr><th>Urutan</th><th>Jenjang</th><th>Contoh posisi</th></tr></thead><tbody>
+    <tr><td class="n">10</td><td>Direktur</td><td>Director, DBO, Direktur Accounting &amp; Tax, Direktur Human Capital, Business Owner</td></tr>
+    <tr><td class="n">20</td><td>Manager</td><td>Manager Finance, Procurement, Legal, Internal Audit, Export Import, Club Gym, Sales Manager, Project Manager</td></tr>
+    <tr><td class="n">30</td><td>Supervisor</td><td>SPV Finance, Procurement, Project, Sales, Surveyor, Training, Agribisnis</td></tr>
+    <tr><td class="n">35</td><td>Specialist</td><td>Specialist Accounting &amp; Tax, Advertiser, Surveyor; Senior Lawyer</td></tr>
+    <tr><td class="n">40</td><td>Staff</td><td>Arsitek, Drafter/Estimator, Quality Control, Logistik, Teknisi, Content Creator, Analis Data, Land Acquisition, dll.</td></tr>
+  </tbody></table></div>
+  <p class="meta">Ada empat status kerja: Karyawan Tetap (PKWTT), Kontrak (PKWT, wajib ada tanggal akhir kontrak), Harian Lepas (dibayar upah harian) dan Magang. Dari 740 karyawan, baru 105 yang sudah tercatat di 23 PT. Sebanyak <b>635 karyawan belum ditentukan PT-nya</b>.</p>
+</section>
+
+<section>
+  <h2>3. Prinsip syariah yang dipakai</h2>
+  <p>Istilah dan aturan di ERP menunjukkan bahwa seluruh model bisnis dirancang tanpa riba dan tanpa denda yang menjadi pendapatan.</p>
+  <div class="box"><dl class="term">
+    <dt>Akad &amp; SPR</dt><dd>Penjualan unit atau kavling memakai akad (Surat Pemesanan Rumah) dari template yang ditelaah DPS. Akad aktif yang tidak memakai template resmi ditandai pelanggaran.</dd>
+    <dt>Hamish Jiddiyyah</dt><dd>Booking fee dicatat sebagai titipan (akun 2107), bukan pendapatan, sampai akad terjadi.</dd>
+    <dt>Ta'widh</dt><dd>Ganti rugi atas biaya riil penagihan. Boleh menjadi pendapatan (akun 4903).</dd>
+    <dt>Ta'zir</dt><dd>Sanksi bagi konsumen yang mampu tetapi sengaja menunda pembayaran. <b>Wajib</b> masuk Dana Qardhul Hasan (akun 2110), tidak boleh menjadi pendapatan, dan tidak boleh dikenakan ke konsumen yang sedang kesulitan.</dd>
+    <dt>Qardhul Hasan</dt><dd>Dana kebajikan yang menampung ta'zir lalu disalurkan.</dd>
+    <dt>Qardh (kasbon)</dt><dd>Pinjaman karyawan tanpa bunga (akun 1204), dicicil lewat potongan gaji.</dd>
+    <dt>Zakat &amp; infak</dt><dd>Tersedia sebagai komponen potongan gaji.</dd>
+    <dt>Pembiayaan</dt><dd>Utang jangka panjang hanya berupa "Pembiayaan Syariah" (akun 2301).</dd>
+    <dt>Piutang bermasalah</dt><dd>Diselesaikan lewat jual bersama atau buyback (akun 1203 Piutang Ragu-ragu), tidak lewat bunga.</dd>
+  </dl></div>
+  <p class="meta">Halaman Pemenuhan Syariah memantau kontrol berikut secara otomatis: ta'zir yang masuk pendapatan, saldo Qardhul Hasan, ta'zir pada konsumen yang kesulitan, akad tanpa template DPS, pemisahan tugas, dan dana proyek yang dipakai lintas proyek. Saat ini semuanya "Bersih".</p>
+</section>
+
+<section>
+  <h2>4. Cara kerja per proses</h2>
+
+  <h3>A. Membangun unit: anggaran sampai material terpakai</h3>
+  <ol class="steps">
+    <li><div><b>RAB per unit</b><p>Proyek menyusun Rencana Anggaran Biaya per unit. Contohnya Villa02 di Granada Garden Ville punya 70 baris dengan total Rp 474,7 juta. RAB punya revisi dan status Draft → Menunggu Approval → Menunggu Verifikasi → Terkunci. Persetujuan bawaan langsung ke Accounting.</p></div></li>
+    <li><div><b>Purchase Request (PR)</b><p>Diajukan berdasarkan RAB untuk satu unit, berisi jenis (material/jasa) dan tanggal dibutuhkan. PR disetujui oleh <b>DBO proyek</b> lalu diberikan ke PIC Procurement. Statusnya: Draft → Menunggu Approval → Approve → menunggu PIC → Process → Done.</p></div></li>
+    <li><div><b>Sourcing &amp; komparasi harga</b><p>Procurement mengirim RFQ ke minimal <b>3 vendor</b>. Batas ini hanya bisa diturunkan dengan alasan tertulis yang tercatat di audit trail. Penawaran dibandingkan dan dinegosiasi, lalu satu vendor dipilih. Harga referensi diambil dari AHSP. Harga manual seperti survei atau brosur dianggap kedaluwarsa setelah 6 bulan.</p></div></li>
+    <li><div><b>PO atau SPK</b><p>Barang dibeli dengan Purchase Order, sedangkan jasa atau kontraktor memakai SPK. Penerbitan PO harus disetujui Procurement Director. Syarat bayar dipilih dari 11 TOP, mulai dari CBD, COD dan DP 30–50% sampai tempo 7–60 hari.</p></div></li>
+    <li><div><b>Belanja langsung (pengecualian)</b><p>Barang kecil habis pakai boleh dibeli langsung tanpa PR, dengan batas <b>Rp 1 juta per nota</b> dan <b>Rp 5 juta per bulan per proyek</b>. Pembelian di atas batas itu ditolak sistem dan harus lewat PR.</p></div></li>
+    <li><div><b>Penerimaan barang (LPB)</b><p>Barang dari PO diterima di gudang proyek dan menambah persediaan (akun 1301). Barang yang sudah difaktur tetapi belum datang dicatat sebagai "dalam perjalanan" (1304).</p></div></li>
+    <li><div><b>Pengeluaran material (BPML)</b><p>Material dikeluarkan dari gudang ke unit atau area kerja sesuai permintaan. Sisa material bisa dikembalikan ke gudang.</p></div></li>
+    <li><div><b>Mutasi antar gudang / antar PT</b><p>Barang yang dipindah ke PT lain dalam grup dicatat sebagai piutang dan utang antar perusahaan (1205/2114), jadi tidak dianggap pindah gratis.</p></div></li>
+    <li><div><b>Stock opname &amp; scrap</b><p>Material bisa ditandai untuk opname mingguan, dan hasilnya dituangkan dalam BASO. Material rusak atau sisa potongan dipindah ke gudang scrap lalu dijual. Hasil penjualannya menjadi pendapatan lain (4902).</p></div></li>
+  </ol>
+
+  <h3>B. Kontraktor &amp; pembayaran vendor</h3>
+  <ol class="steps">
+    <li><div><b>Kontrak kerja konstruksi</b><p>Kontrak dengan kontraktor per unit atau lingkup pekerjaan, dibayar per termin sesuai progres. Sebagian nilai ditahan sebagai retensi (akun 2106) selama masa pemeliharaan.</p></div></li>
+    <li><div><b>Tagihan vendor</b><p>Tagihan baru bisa disetujui kalau dokumennya lengkap: faktur vendor, PO atau kontrak, dan bukti penerimaan barang (kontrol 3-way match).</p></div></li>
+    <li><div><b>Pembayaran</b><p>Dibayar dari rekening Kas/Bank yang ditentukan. PPh 23 dan PPh final 4(2) dipotong sesuai jenisnya. Rekening khusus proyek tidak boleh dipakai untuk membiayai proyek lain.</p></div></li>
+  </ol>
+
+  <h3>C. Menjual unit atau kavling ke konsumen</h3>
+  <p class="meta">Siklus status unit: Tidak Dijual → Tersedia → Dipesan → Terjual (Akad) → Serah Terima → Terhuni, atau Diambil Alih. Status konstruksi: Lahan → Siap Bangun → Konstruksi → Selesai 100%.</p>
+  <ol class="steps">
+    <li><div><b>Penahanan unit (NUP)</b><p>Calon pembeli menahan unit untuk jangka waktu tertentu.</p></div></li>
+    <li><div><b>Pemesanan &amp; booking fee</b><p>Konsumen dan sales mencatat pemesanan. Booking fee menjadi titipan (Hamish Jiddiyyah).</p></div></li>
+    <li><div><b>Akad / SPR</b><p>Akad disusun dari template DPS dan memuat harga jual, sisa kewajiban dan tenor. Pada titik ini penjualan diakui (4101) dan uang muka dipindahkan.</p></div></li>
+    <li><div><b>Angsuran</b><p>Cicilan konsumen dicatat per akad ke rekening tujuan.</p></div></li>
+    <li><div><b>Serah terima</b><p>Diawali inspeksi bersama, lalu Berita Acara Serah Terima Kunci (BA STK). Setelah itu berjalan masa retensi, dan biaya perbaikan selama masa itu dicatat di akun 6111.</p></div></li>
+    <li><div><b>Kolektibilitas piutang</b><p>Sistem menghitung hari tunggakan, kelas kolektibilitas dan tindakan yang disarankan.</p></div></li>
+    <li><div><b>Penanganan tunggakan</b><p>Dikelola sebagai kasus dengan tahapan, klasifikasi dan cara penyelesaian. Ditangani peran khusus "Shariah Debt Collection".</p></div></li>
+    <li><div><b>Biaya penagihan &amp; ta'zir</b><p>Biaya riil penagihan dibebankan sebagai ta'widh. Sanksi ta'zir ditetapkan terpisah dan disalurkan ke Dana Qardhul Hasan.</p></div></li>
+  </ol>
+
+  <h3>D. Akuntansi</h3>
+  <p>COA terdiri dari 73 akun. Jurnal dibuat otomatis dari 16+ sumber transaksi, antara lain faktur penjualan, tagihan vendor, penerimaan, pembayaran, penerimaan barang, pengeluaran material, penyesuaian stok, scrap, booking fee, akad dan termin kontraktor. Jurnal manual juga tersedia: umum, penyesuaian, penutup, pembalik dan koreksi. Pendapatan grup berasal dari penjualan properti, sewa, scrap, ta'widh dan pendapatan lain. Beban pokok penjualan dihitung dari persediaan tanah (1601) → properti dalam pembangunan (1602) → properti siap jual (1603).</p>
+
+  <h3>E. SDM &amp; penggajian</h3>
+  <div class="cols">
+    <div class="box"><h3>Kebijakan cuti</h3>
+      <div class="tbl"><table><thead><tr><th>Jenis</th><th class="n">Kuota</th><th>Syarat</th></tr></thead><tbody>
+        <tr><td>Cuti tahunan</td><td class="n">12 hari</td><td>Masa kerja 12 bulan</td></tr>
+        <tr><td>Sakit</td><td class="n">—</td><td>Wajib bukti</td></tr>
+        <tr><td>Melahirkan</td><td class="n">90 hari</td><td>Wajib bukti</td></tr>
+        <tr><td>Haji / umrah</td><td class="n">40 hari</td><td>Masa kerja 12 bulan</td></tr>
+        <tr><td>Cuti besar</td><td class="n">30 hari</td><td>Masa kerja 72 bulan</td></tr>
+        <tr><td>Izin khusus, dinas</td><td class="n">—</td><td>Dibayar</td></tr>
+        <tr><td>Izin tanpa upah</td><td class="n">—</td><td>Tidak dibayar</td></tr>
+      </tbody></table></div>
+    </div>
+    <div class="box"><h3>Komponen gaji</h3>
+      <p class="meta"><b>Pendapatan:</b> gaji pokok, tunjangan jabatan, site, transport, makan, upah harian, lembur, THR.</p>
+      <p class="meta"><b>Potongan:</b> alfa / izin tanpa upah, BPJS Kesehatan, JHT, JP, PPh 21, angsuran kasbon, infak, zakat.</p>
+      <p class="meta"><b>Iuran perusahaan:</b> BPJS Kesehatan, JHT, JP, JKK, JKM.</p>
+      <p class="meta">Upah lembur per jam = 1/173 upah sebulan (PP 35/2021). Alfa dipotong sebesar upah per hari dikali jumlah hari. Laporan pajak memakai bukti potong 1721-A1.</p>
+    </div>
+  </div>
+  <p class="meta">Absensi, cuti dan lembur diajukan lalu disetujui atasan (approver). Penggajian dihitung per periode per PT. Ada juga halaman swalayan karyawan: Data Karyawan Saya dan Slip Gaji Saya.</p>
+</section>
+
+<section>
+  <h2>5. Tata kelola, peran &amp; persetujuan</h2>
+  <p>ERP punya 16 peran bawaan dan 1 peran turunan:</p>
+  <div class="chips">
+    <span class="chip">Direksi / PMO</span><span class="chip g">Dewan Pengawas Syariah</span><span class="chip">Director</span><span class="chip">DBO</span><span class="chip">Procurement Director</span><span class="chip">Requester</span><span class="chip">Procurement</span><span class="chip">Finance &amp; Billing</span><span class="chip">Accounting Officer</span><span class="chip">Site Manager / PMO</span><span class="chip">Logistik Proyek</span><span class="chip">Sales &amp; Marketing</span><span class="chip">Legal Officer</span><span class="chip">HR</span><span class="chip g">Shariah Debt Collection</span><span class="chip">Functional Consultant</span>
+  </div>
+  <div class="tbl"><table><thead><tr><th>Dokumen</th><th>Ditahan sebelum</th><th>Approval saat ini</th></tr></thead><tbody>
+    <tr><td>RAB</td><td>RAB dikunci</td><td>Per proyek: bawaan langsung ke Accounting (92 proyek)</td></tr>
+    <tr><td>Purchase Request</td><td>DBO menyetujui PR</td><td>Per proyek: DBO proyek. Alur bertingkat belum punya level</td></tr>
+    <tr><td>Purchase Order</td><td>PO terbit ke vendor</td><td>1 level: Procurement Director, berlaku untuk semua nilai</td></tr>
+    <tr><td>PO / SPK manual <em>(wajib)</em></td><td>Terbit ke vendor</td><td>1 level: Procurement Director</td></tr>
+    <tr><td>Kontrak kerja, tagihan vendor, pembayaran, faktur penjualan, penerimaan kas, pengeluaran material, mutasi, stock opname</td><td>Disetujui / diproses</td><td>Belum ada level, jadi dokumen berjalan tanpa persetujuan berjenjang</td></tr>
+  </tbody></table></div>
+  <p class="meta">Kontrol tambahan: <b>pemisahan tugas</b> (pembuat dokumen tidak boleh menjadi penyetujunya), lampiran wajib sebelum tagihan disetujui, dan audit trail yang tidak bisa dihapus (3.888 catatan). Setiap pelonggaran aturan wajib disertai alasan tertulis. Ada 8 modul yang bisa dipasang atau disembunyikan: Procurement, Finance, Accounting, Legal, Proyek, Inventory, Sales dan HR. Modul HR saat ini disembunyikan.</p>
+</section>
+
+<section>
+  <h2>6. Temuan dari sisi bisnis</h2>
+  <div class="issues">
+    <div class="issue crit"><h4>635 dari 740 karyawan belum punya PT</h4><p>Hanya 105 karyawan yang tercatat di 23 PT. Akibatnya penggajian per PT, BPJS dan 1721-A1 tidak bisa dipisah per entitas. (Koreksi atas laporan sebelumnya, yang menyebut 740 karyawan tersebar di 24 PT. Kelompok ke-24 itu ternyata "PT Belum Ditentukan".)</p></div>
+    <div class="issue crit"><h4>Semua peran punya hak akses menu yang sama</h4><p>Di Hak Akses Menu, setiap menu memberi akses identik ke 16 peran: 61 menu dengan hak baca-tambah-ubah-hapus penuh dan 16 menu hanya-baca. Artinya Sales bisa mengubah COA, dan Requester bisa membuat pembayaran. Ini bertentangan dengan prinsip pemisahan tugas yang dipegang grup.</p></div>
+    <div class="issue crit"><h4>Sebagian besar dokumen keuangan berjalan tanpa persetujuan</h4><p>Tagihan vendor, pembayaran, faktur, penerimaan kas dan kontrak kerja belum punya level persetujuan. Empat Jabatan Persetujuan (Manager, Direktur, Owner, DBO) juga belum punya anggota.</p></div>
+    <div class="issue warn"><h4>Director kosong di 93 PT, dan akun DBO belum ditautkan</h4><p>Slot Director di semua PT tercatat "Vacant", dan hampir semua DBO ditandai "akun belum ditautkan". Persetujuan PR oleh "DBO Proyek" tidak akan sampai ke orang yang tepat sebelum akun DBO ditautkan.</p></div>
+    <div class="issue warn"><h4>Akun jurnal penggajian belum diatur</h4><p>Pengaturan Penggajian menunjukkan akun beban gaji dan beban BPJS perusahaan "belum diatur", sehingga penggajian belum bisa membentuk jurnal.</p></div>
+    <div class="issue warn"><h4>Verifikasi dua langkah hampir tidak dipakai</h4><p>Hanya 2 dari 750 akun aktif yang memakai MFA, termasuk 0 akun Administrator. Untuk ERP yang memegang data keuangan 93 PT, MFA sebaiknya diwajibkan untuk Administrator, Finance, Accounting dan para direktur.</p></div>
+    <div class="issue info"><h4>Data operasional baru ada di satu proyek</h4><p>Granada Garden Ville punya 2 unit villa, 2 RAB, 3 PR dan 1 komparasi harga dari 4 vendor material (Bogor–Bekasi). Belum ada transaksi di proyek kost, resort maupun memorial park.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>7. Rekomendasi</h2>
+  <ol class="steps">
+    <li><div><b>Tetapkan PT untuk 635 karyawan</b><p>Tanpa ini, payroll, BPJS dan pajak per entitas tidak bisa berjalan.</p></div></li>
+    <li><div><b>Susun matriks akses per peran</b><p>Contohnya Sales hanya untuk modul Sales, Finance tidak boleh mengubah PR, dan DPS hanya-baca dengan akses audit syariah.</p></div></li>
+    <li><div><b>Isi anggota Jabatan Persetujuan dan level alur</b><p>Prioritasnya tagihan vendor, pembayaran dan kontrak kerja, dengan ambang nilai bertingkat (misalnya DBO → Direktur → Owner di atas Rp 100 juta).</p></div></li>
+    <li><div><b>Tautkan akun DBO dan isi Director per PT</b><p>Agar PR dan persetujuan proyek sampai ke orang yang benar.</p></div></li>
+    <li><div><b>Atur akun jurnal penggajian dan wajibkan MFA</b><p>MFA terutama untuk peran yang menyentuh uang.</p></div></li>
+    <li><div><b>Uji satu proyek per lini bisnis</b><p>Satu kost (sewa), satu memorial park (penjualan kavling dengan angsuran) dan satu resort, agar alur sewa dan akad syariah teruji selain alur konstruksi villa.</p></div></li>
+  </ol>
+  <p class="meta">Catatan: klasifikasi lini bisnis disimpulkan dari nama proyek. Detail aturan diambil dari teks penjelasan di halaman pengaturan ERP. Tidak ada data yang diubah selama penyusunan laporan ini.</p>
+</section>
+</div>
+
+</body></html>

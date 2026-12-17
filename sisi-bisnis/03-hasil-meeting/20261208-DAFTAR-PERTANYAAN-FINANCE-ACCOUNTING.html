@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="version" content="0.4">
+<title>Daftar Pertanyaan Konfirmasi Finance &amp; Accounting — ISYKARIMAN GROUP</title>
+<style>
+:root{--bg:#f6f7f9;--panel:#fff;--line:#e3e7ec;--fg:#14202b;--muted:#5d6a76;--accent:#1f6feb;--soft:#eaf2ff;--hi:#c0362c;--hi-soft:#fdecea;--md:#9a6700;--md-soft:#fff6dd;--ok:#1a7f4b;--ok-soft:#e8f6ee;
+--font:'Inter',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;--mono:'JetBrains Mono',Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 var(--font)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+header{padding:36px 0 14px}
+.eyebrow{font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(24px,3.2vw,32px);line-height:1.2;margin:8px 0}
+.lead{color:var(--muted);margin:0;max-width:80ch}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:13px;color:var(--muted)}
+.meta b{color:var(--fg)}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:9px;padding-bottom:9px}
+.bar button,.bar select{font:500 13px var(--font);border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:999px;padding:5px 12px;cursor:pointer}
+.bar button.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.bar .sp{flex:1}
+.prog{font-size:13px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 4px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.stat:hover{border-color:var(--accent)}
+.stat b{display:block;font-size:26px;line-height:1.1}
+.stat span{font-size:12.5px;color:var(--muted)}
+h2{font-size:19px;margin:30px 0 4px}
+h2 small{display:block;font:600 12px var(--mono);color:var(--accent);letter-spacing:.06em}
+.gdesc{color:var(--muted);margin:0 0 10px;font-size:14px}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0;break-inside:avoid}
+.q.done{border-left:4px solid var(--ok)}
+.qh{display:flex;gap:10px;align-items:flex-start}
+.qh .no{flex:none;font:700 13px var(--mono);color:var(--muted);padding-top:2px;min-width:30px}
+.qh .tx{flex:1;font-weight:600}
+.tag{display:inline-block;font:600 11px var(--font);padding:2px 8px;border-radius:999px;white-space:nowrap;margin-left:4px}
+.p1{background:var(--hi-soft);color:var(--hi)}.p2{background:var(--md-soft);color:var(--md)}.p3{background:var(--soft);color:var(--accent)}
+.ctx{margin:6px 0 0 40px;font-size:13.5px;color:var(--muted)}
+.opts{margin:8px 0 0 40px;display:flex;flex-direction:column;gap:4px;font-size:13.5px}
+.opts label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+.foot{margin:8px 0 0 40px;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--muted)}
+.foot code{font:12px var(--mono);background:var(--bg);padding:1px 5px;border-radius:4px}
+textarea{display:block;width:calc(100% - 40px);margin:8px 0 0 40px;min-height:46px;border:1px solid var(--line);border-radius:8px;padding:7px 9px;font:13.5px var(--font);background:var(--bg);color:var(--fg);resize:vertical}
+.explain{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:14px 18px;margin:10px 0}
+.explain table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+.explain th,.explain td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+.explain th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+footer{color:var(--muted);font-size:12.5px;padding:28px 0 46px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:8px 16px;border-radius:999px;font-size:13px;opacity:0;transition:.2s;pointer-events:none}
+.toast.show{opacity:1}
+@media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media print{.bar,.stats,.toast{display:none}body{background:#fff}.q{border-color:#bbb}textarea{min-height:60px;border:1px solid #999;background:#fff}h2{break-after:avoid}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="eyebrow">Lampiran DOC-23 · Bahan meeting lanjutan</div>
+  <h1>Daftar Pertanyaan Konfirmasi untuk Finance &amp; Accounting</h1>
+  <p class="lead">Pertanyaan yang perlu dijawab Finance dan Accounting sebelum rancangan ERP dilanjutkan. Disusun dari hasil diskusi bersama Bu Meta (8 Des 2026) dan perbandingannya dengan rancangan di folder DOC. Jawaban bisa diketik langsung di halaman ini, lalu disalin atau dicetak.</p>
+  <div class="meta"><span><b>Tanggal</b> 8 Desember 2026</span><span><b>Narasumber utama</b> Finance HO (Bu Meta), Accounting HO</span><span><b>Rujukan</b> <code>DOC-23</code> §7 (OQ-FIN)</span></div>
+</header>
+
+<div class="bar"><div class="wrap">
+  <button data-f="all" class="on">Semua</button>
+  <button data-f="1">Prioritas tinggi</button>
+  <button data-f="open">Belum terjawab</button>
+  <select id="who"><option value="">Semua narasumber</option></select>
+  <span class="sp"></span>
+  <span class="prog" id="prog"></span>
+  <button id="copy">Salin jawaban</button>
+  <button id="print">Cetak</button>
+</div></div>
+
+<main class="wrap">
+  <div class="stats" id="stats"></div>
+
+  <div class="explain" id="coa-explain"><b>Daftar akun (COA): ditetapkan 9 Des 2026</b>
+    <p style="margin:6px 0 0;font-size:14px">COA mengikuti DOC: <b>satu daftar kode akun untuk seluruh grup</b> (D-ORG-13). Buku besar, saldo, neraca, dan laba rugi tetap <b>terpisah per PT</b>. Karena itu pertanyaan COA tidak dibahas lagi di meeting.</p>
+  </div>
+
+  <div id="list"></div>
+</main>
+
+<footer class="wrap">Lampiran DOC-23 v0.4 · 9 Desember 2026 · Jawaban yang diketik tersimpan di browser ini saja. Setelah dijawab, hasilnya dicatat ke DOC-23 §7 dan dokumen terkait. Tidak memerlukan internet.</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const G=[
+ {id:'A',t:'Pembayaran (Cash Out)',d:'Masih didiskusikan. Rancangan DOC saat ini: Payment Entry hanya dibuat Accountant, dan faktur pemasok diperiksa Accounting sebelum dibayar. Praktik sekarang: Finance HO memeriksa dan membayar, Accounting mencatat sesudahnya.',q:[
+  ['OQ-FIN-08','Di sistem nanti, siapa yang membuat dan menjalankan pembayaran (Payment Entry)?','Menentukan hak akses, SOP, dan alur harian. Bertentangan dengan rancangan saat ini.',['Finance HO membuat dan membayar; Accounting memeriksa sesudahnya','Accountant membuat dan membayar (sesuai rancangan DOC sekarang)','Finance HO membuat; Accountant memeriksa lalu memposting','Lainnya'],'Finance, Accounting',1,'radio'],
+  ['OQ-FIN-08','Jenis pembayaran mana yang wajib diperiksa Accounting SEBELUM dibayar?','Diskusi mengusulkan workflow berbeda per jenis transaksi.',['Utang vendor dengan PO/faktur','DP/uang muka ke vendor','Pengeluaran operasional rutin','Reimbursement karyawan','Tidak ada, semua diperiksa sesudah bayar'],'Finance, Accounting',1,'check'],
+  ['OQ-FIN-25','Bila Accounting memeriksa sebelum bayar, berapa lama waktu maksimal pemeriksaannya agar pembayaran 11.00–12.00 tetap aman?','Siklus harian ketat; tambahan tahap bisa menggeser jam bayar.',null,'Finance, Accounting',1],
+  ['OQ-FIN-10','Siapa saja yang menyetujui pembayaran, berdasarkan nilai dan jenis? Apakah Pak Bun menyetujui semua pengajuan?','Dipakai untuk menyusun Approval Rule per PT (nominal, jenis, tahap).',null,'Finance, Manajemen',1],
+  ['OQ-FIN-26','Siapa pengganti penyetuju bila Pak Bun berhalangan?','Tanpa pengganti, pembayaran harian berhenti.',null,'Finance, Manajemen',2],
+  ['OQ-FIN-11','Apakah batas pengajuan pukul 10.00 dijadikan aturan sistem (pengajuan setelahnya otomatis masuk siklus berikutnya), atau hanya panduan?','Menentukan apakah sistem perlu memblokir atau hanya mengingatkan.',['Aturan sistem: lewat 10.00 otomatis hari berikutnya','Panduan saja, Finance memutuskan','Lainnya'],'Finance',2,'radio'],
+  ['OQ-FIN-11','Apakah pembayaran akan dijadwalkan per kategori (mis. hari material, hari operasional, hari reimbursement)? Bila ya, hari apa saja?','Usulan dari diskusi, belum diputuskan.',null,'Finance',3],
+  ['OQ-FIN-27','Apa saja kategori pengeluaran di luar PO (operasional, reimbursement, dll.) dan bukti wajib untuk tiap kategori?','Dasar dokumen Payment Request yang belum ada di rancangan.',null,'Finance',2],
+  ['OQ-FIN-28','Siapa yang mengunggah bukti transfer setelah bayar? Apakah dokumen fisik tetap wajib disimpan setelah ada versi digital?','Bu Meta menekankan kelengkapan bukti fisik dan digital.',null,'Finance, Accounting',3]]},
+ {id:'B',t:'Penerimaan (Cash In) dan PPJB',d:'Booking fee dan DP belum pendapatan selama PPJB belum ditandatangani. Akun dan jurnal resminya belum ditetapkan.',q:[
+  ['OQ-FIN-07','Akun apa yang dipakai untuk booking fee, dan apakah berbeda dengan akun DP?','Rancangan DOC baru punya satu akun uang muka pelanggan (2120).',['Satu akun untuk booking fee dan DP','Dua akun terpisah: titipan booking dan uang muka DP','Lainnya'],'Accounting',1,'radio'],
+  ['OQ-FIN-07','Apa pemicu resmi pengakuan penjualan dan jurnalnya: saat PPJB ditandatangani, saat lunas, atau saat serah terima?','Menentukan kapan faktur penjualan boleh dibuat.',['Saat PPJB ditandatangani','Saat pelunasan','Saat serah terima unit','Lainnya'],'Accounting',1,'radio'],
+  ['OQ-FIN-06','Apakah semua jenis PPJB (wisata, makam, lainnya) alurnya sama?','Bila berbeda, sistem perlu alur per jenis.',null,'Sales, Legal, Finance',2],
+  ['OQ-FIN-31','Seperti apa format dan penomoran kuitansi saat ini? Per PT, per cabang, atau satu nomor grup?','Kuitansi belum diatur di rancangan.',null,'Finance',2],
+  ['OQ-FIN-32','Transfer yang pengirimnya belum diketahui: dicatat dulu ke akun penampung atau ditahan? Berapa lama batas waktu identifikasi?','Rancangan belum punya akun penampung penerimaan belum teridentifikasi.',null,'Finance, Accounting',2],
+  ['OQ-FIN-33','Pengelompokan umur piutang yang dipakai (mis. 1–30, 31–60, 61–90, >90 hari)?','Contoh di notulen belum diputuskan.',null,'Finance',3]]},
+ {id:'C',t:'Struktur, entitas, dan akses',d:'Ditetapkan: DBO adalah role (8 Des); DBO mengajukan sebagai staf dan menyetujui sebagai DBO, satu nama dua role (9 Des); PT Gym = PT Sinergi Pratama (GYM).',q:[
+  ['OQ-FIN-34','[DITAHAN] Bila DBO mengajukan sendiri (sebagai staf), siapa yang menyetujui pengajuan itu?','Ditahan (hold) 9 Des 2026; selama ditahan sistem tetap memblokir. Ditetapkan 9 Des 2026: DBO mengajukan dan menyetujui, satu nama dengan dua role. Rancangan saat ini melarang orang yang sama menyetujui pengajuannya sendiri (SOD-01).',['Naik otomatis ke penyetuju lain (mis. atasan DBO)','DBO boleh menyetujui sendiri, ditandai di jejak audit','DBO boleh menyetujui sendiri hanya di bawah batas nominal tertentu','Lainnya'],'Manajemen, Finance',3,'radio'],
+  ['OQ-FIN-02','PT Sinergi Pratama (GYM): Gym ditempatkan sebagai Business Unit sendiri atau sebagai project di bawah BU tertentu?','Menentukan letak Gym di struktur Organisasi › BU › Project.',['BU sendiri (BU Gym)','Project di bawah BU yang sudah ada','Lainnya'],'Manajemen',1,'radio'],
+  ['OQ-FIN-01','Daftar resmi PT yang akan masuk ERP (nama legal, NPWP, rekening)?','Dasar setup Company dan rekening di sistem.',null,'Manajemen, Accounting',1],
+  ['OQ-FIN-05','Cabang dicatat sebagai apa di sistem: label tambahan di transaksi, project, atau tingkat struktur? Bagaimana pembagian tugas Finance HO dan Finance cabang?','±100 cabang, ±40 personel Finance; sebagian memegang hingga 4 cabang.',['Label tambahan (dimensi) di transaksi','Project','Tingkat struktur tersendiri','Lainnya'],'Finance',1,'radio'],
+  ['OQ-FIN-23','Satu PT memakai satu atau beberapa rekening bank?','Dasar setup rekening dan rekonsiliasi.',null,'Finance',2],
+  ['OQ-FIN-03','Bagaimana transaksi antar-PT dicatat saat ini (pinjaman, biaya bersama, transfer kas)?','Rancangan memakai jurnal pasangan antar-PT otomatis.',null,'Accounting',2],
+  ['OQ-FIN-13','Bagaimana struktur transaksi dan laporan PT Export?','Disebut punya PT sendiri dan project bisa melibatkan lebih dari satu PT.',null,'Finance, Export',3]]},
+ {id:'D',t:'Cash flow, anggaran proyek, lahan, aset, dan tutup buku',d:'Kebutuhan baru yang belum ada di rancangan; jawaban menentukan prioritas.',q:[
+  ['OQ-FIN-22','Bagaimana alur jurnal dan tutup buku bulanan yang berjalan sekarang (siapa, kapan, langkahnya)?','Proses Accounting saat ini belum terdokumentasi.',null,'Accounting',1],
+  ['OQ-FIN-21','Apakah manajemen butuh laporan konsolidasi formal (transaksi antar-PT dihapus), atau cukup laporan gabungan manajemen?','Rancangan fase 1: tanpa eliminasi, diberi label laporan manajemen.',['Cukup laporan gabungan manajemen','Perlu konsolidasi formal'],'Manajemen, Accounting',2,'radio'],
+  ['OQ-FIN-14','RAB dikelola per project, per tahap pekerjaan, atau per unit bisnis?','',null,'Finance, Operational',2],
+  ['OQ-FIN-15','Biaya aktual di cost control termasuk tagihan yang sudah diterima tapi belum dibayar?','',['Hanya yang sudah dibayar','Termasuk utang yang belum dibayar'],'Finance, Accounting',2,'radio'],
+  ['OQ-FIN-16','Apa nama dan format resmi laporan progres mingguan Operational (disebut "Proof of S")?','Istilah di notulen belum jelas.',null,'Operational',3],
+  ['OQ-FIN-17','Siapa yang berwenang menyetujui perubahan site plan?','',null,'Operational, Manajemen',2],
+  ['OQ-FIN-18','Bagaimana klasifikasi akuntansi lahan yang dijual dan lahan non-komersial (jalan, fasum, fasos)?','',null,'Accounting',2],
+  ['OQ-FIN-19','Siapa pemilik proses daftar aset dan audit fisik aset?','',['Finance','HR','Operational','Lainnya'],'Finance, HR, Operational',3,'radio'],
+  ['OQ-FIN-20','Kebijakan umur manfaat dan metode penyusutan aset?','',null,'Accounting',3]]},
+ {id:'E',t:'Klarifikasi notulen',d:'',q:[
+  ['OQ-FIN-24','Di notulen tertulis "DPO" sebagai pihak yang perlu menyepakati perubahan kontrol pembayaran. Apakah maksudnya DBO?','',['Ya, DBO','Bukan (sebutkan)'],'Penyusun notulen',3,'radio']]}
+];
+const PL={1:['Tinggi','p1'],2:['Sedang','p2'],3:['Rendah','p3']};
+const KEY='doc23-oq-answers';
+let A={};try{A=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(A))}catch(e){}};
+let filt='all',who='';
+const all=[];G.forEach(g=>g.q.forEach((q,i)=>all.push({g,q,k:g.id+(i+1)})));
+const answered=x=>{const a=A[x.k]||{};return (a.t&&a.t.trim())||(a.o&&a.o.length)};
+const whos=[...new Set(all.flatMap(x=>x.q[4].split(',').map(s=>s.trim())))].sort();
+document.getElementById('who').innerHTML+=whos.map(w=>`<option>${w}</option>`).join('');
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function render(){
+ const vis=x=>(filt==='all'||(filt==='1'&&x.q[5]===1)||(filt==='open'&&!answered(x)))&&(!who||x.q[4].includes(who));
+ let h='';
+ G.forEach(g=>{const items=all.filter(x=>x.g===g&&vis(x));if(!items.length)return;
+  h+=`<h2><small>BAGIAN ${g.id}</small>${g.t}</h2>${g.d?`<p class="gdesc">${g.d}</p>`:''}`;
+  items.forEach(x=>{const [id,tx,ctx,opts,whoq,p,type]=x.q;const a=A[x.k]||{o:[],t:''};
+   h+=`<div class="q ${answered(x)?'done':''}" data-k="${x.k}"><div class="qh"><span class="no">${x.k}</span><span class="tx">${esc(tx)} <span class="tag ${PL[p][1]}">${PL[p][0]}</span></span></div>`+
+   (ctx?`<div class="ctx">${esc(ctx)}</div>`:'')+
+   (opts?`<div class="opts">${opts.map((o,j)=>`<label><input type="${type==='check'?'checkbox':'radio'}" name="o-${x.k}" value="${j}" ${a.o&&a.o.includes(j)?'checked':''}> ${esc(o)}</label>`).join('')}</div>`:'')+
+   `<textarea placeholder="Jawaban / catatan…">${esc(a.t||'')}</textarea><div class="foot"><span>Ditanyakan ke: <b>${esc(whoq)}</b></span><span>Rujukan: <code>${id}</code></span></div></div>`;});});
+ document.getElementById('list').innerHTML=h||'<p class="gdesc">Tidak ada pertanyaan untuk saringan ini.</p>';
+ document.querySelectorAll('.q').forEach(el=>{const k=el.dataset.k;
+  el.querySelectorAll('input').forEach(inp=>inp.onchange=()=>{A[k]=A[k]||{o:[],t:''};A[k].o=[...el.querySelectorAll('input:checked')].map(i=>+i.value);save();el.classList.toggle('done',!!answered({k}));stats();});
+  el.querySelector('textarea').oninput=e=>{A[k]=A[k]||{o:[],t:''};A[k].t=e.target.value;save();el.classList.toggle('done',!!answered({k}));stats();};});
+ stats();
+}
+function stats(){
+ const done=all.filter(answered).length,hi=all.filter(x=>x.q[5]===1),hiD=hi.filter(answered).length;
+ document.getElementById('prog').textContent=`${done} dari ${all.length} terjawab`;
+ const S=[[all.length,'Total pertanyaan','all'],[hi.length,'Prioritas tinggi','1'],[hiD+' / '+hi.length,'Prioritas tinggi terjawab','1'],[all.length-done,'Belum terjawab','open']];
+ document.getElementById('stats').innerHTML=S.map(s=>`<button class="stat" data-f="${s[2]}"><b>${s[0]}</b><span>${s[1]}</span></button>`).join('');
+ document.querySelectorAll('.stat').forEach(b=>b.onclick=()=>setF(b.dataset.f));
+}
+function setF(f){filt=f;document.querySelectorAll('.bar [data-f]').forEach(b=>b.classList.toggle('on',b.dataset.f===f));render();}
+document.querySelectorAll('.bar [data-f]').forEach(b=>b.onclick=()=>setF(b.dataset.f));
+document.getElementById('who').onchange=e=>{who=e.target.value;render();};
+document.getElementById('print').onclick=()=>print();
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800);}
+document.getElementById('copy').onclick=()=>{
+ const lines=['Jawaban konfirmasi Finance & Accounting (lampiran DOC-23)',''];
+ G.forEach(g=>{lines.push(`== ${g.id}. ${g.t}`);all.filter(x=>x.g===g).forEach(x=>{const a=A[x.k]||{};const o=(a.o||[]).map(j=>x.q[3][j]).join('; ');
+  lines.push(`${x.k} [${x.q[0]}] ${x.q[1]}`);lines.push('   Jawaban: '+([o,(a.t||'').trim()].filter(Boolean).join(' — ')||'(belum dijawab)'));});lines.push('');});
+ const txt=lines.join('\n');
+ (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Jawaban disalin')).catch(()=>{const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('Jawaban disalin')}catch(e){toast('Gagal menyalin')}ta.remove();});
+};
+render();
+</script>
+</body>
+</html>

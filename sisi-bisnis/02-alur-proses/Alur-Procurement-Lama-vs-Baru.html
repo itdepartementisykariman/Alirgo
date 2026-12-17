@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Alur Procurement — Sebelumnya vs Terbaru</title>
+<style>
+:root{--font-body:"Segoe UI",Inter,Arial,sans-serif;--font-mono:Consolas,"JetBrains Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;font-family:var(--font-body);color:#111a22}
+.wrap{width:1500px;padding:36px 40px 40px}
+.judul{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:14px}
+.judul h1{margin:0;font-size:26px}
+.judul p{margin:4px 0 0;color:#5a6470;font-size:14px}
+.judul .sum{font-size:12.5px;color:#5a6470;text-align:right}
+
+.bd-kol { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 26px; }
+.bd-kol > section { border: 1px solid #e3e8ef; border-radius: 18px; padding: 18px 18px 22px; background: #fbfcfe; }
+.bd-kol h3 { margin: 0 0 4px; font-size: 18px; }
+.bd-kol .bd-sub { margin: 0 0 16px; font-size: 12.5px; color: #5a6470; }
+.bd-lama { border-top: 6px solid #9aa2b3 !important; }
+.bd-baru { border-top: 6px solid #1557c0 !important; }
+.bd-spk { border-top: 6px solid #0f766e !important; }
+.bd-l { list-style: none; margin: 0; padding: 0; counter-reset: l; }
+.bd-l li { position: relative; margin: 0 0 22px; padding: 9px 12px 9px 40px; border: 1.5px solid #2f6fb3; border-radius: 4px; background: #dff3fd; font-size: 13px; line-height: 1.4; counter-increment: l; }
+.bd-l li::before { content: counter(l); position: absolute; left: 9px; top: 9px; width: 20px; height: 20px; border-radius: 50%; background: #111a22; color: #fff; font: 700 10.5px/20px var(--font-mono); text-align: center; }
+.bd-l li:not(:last-child)::after { content: '▼'; position: absolute; left: 50%; bottom: -19px; transform: translateX(-50%); color: #9aa2b3; font-size: 11px; }
+.bd-l li b { display: block; font-size: 13.5px; }
+.bd-l li small { display: block; color: #5a6470; font-size: 12px; margin-top: 2px; }
+.bd-l li.hapus { background: #f4f4f5; border-color: #a1a1aa; border-style: dashed; color: #71717a; }
+.bd-l li.hapus b { text-decoration: line-through; }
+.bd-l li.ubah { background: #fff7e6; border-color: #d97706; }
+.bd-l li.baru { background: #e3f6e8; border-color: #2f8a4c; }
+.bd-l li.hold { background: #fff; border-color: #a2790d; border-style: dotted; }
+.bd-t { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; font: 700 10px var(--font-mono); vertical-align: 1px; text-decoration: none !important; }
+.bd-t.h { background: #e4e4e7; color: #3f3f46; } .bd-t.u { background: #fde7c2; color: #92400e; }
+.bd-t.n { background: #c9eed4; color: #166534; } .bd-t.k { background: #fff1b8; color: #7a5a00; }
+.bd-leg { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: #5a6470; margin: 0 0 18px; }
+.bd-leg span { display: inline-flex; align-items: center; gap: 6px; }
+.bd-leg i { width: 16px; height: 12px; border-radius: 2px; border: 1.5px solid; }
+.bd-ring { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 30px; }
+.bd-ring div { padding: 14px 16px; border-radius: 14px; background: #f4f6fa; border: 1px solid #e3e8ef; font-size: 13px; color: #5a6470; }
+.bd-ring b { display: block; font-size: 26px; color: #111a22; }
+.bd-tab td, .bd-tab th { font-size: 13.2px; vertical-align: top; }
+.bd-tab td:first-child { font-weight: 600; white-space: nowrap; }
+
+.bd-l li{font-size:14px}.bd-l li b{font-size:14.5px}.bd-l li small{font-size:12.5px}
+.bd-kol h3{font-size:20px}
+.bd-kol>section{background:#fff}
+</style>
+</head>
+<body>
+<div class="wrap" id="cap">
+<div class="judul"><div><h1>Alur Procurement: Sebelumnya vs Terbaru</h1><p>Hasil meeting Procurement 15 Desember 2026 · ERP Isykariman Group</p></div><div class="sum">PO 3 → 2 tingkat · Penyetuju PR: DBO → PM<br>+ jalur SPK · + Voucher Pengeluaran</div></div>
+<div class="bd-leg">
+        <span><i style="background:#dff3fd;border-color:#2f6fb3"></i>Tetap</span>
+        <span><i style="background:#fff7e6;border-color:#d97706"></i>Berubah</span>
+        <span><i style="background:#e3f6e8;border-color:#2f8a4c"></i>Baru</span>
+        <span><i style="background:#f4f4f5;border-color:#a1a1aa;border-style:dashed"></i>Dihapus</span>
+        <span><i style="background:#fff;border-color:#a2790d;border-style:dotted"></i>Hold / Perlu konfirmasi</span>
+      </div>
+<div class="bd-kol">
+        <section class="bd-lama">
+          <h3>Sebelumnya</h3>
+          <p class="bd-sub">Satu jalur untuk barang dan jasa (MR → PO)</p>
+          <ol class="bd-l">
+            <li><b>Pemohon mengajukan Material Request</b><small>PT, project, gudang, item, estimasi nilai</small></li>
+            <li><b>DBO menyetujui MR bila &gt; Rp 500.000</b><small>CFG-PU02; MR oleh DBO sendiri otomatis disetujui</small></li>
+            <li><b>Purchasing membuat PO</b><small>Supplier Quotation opsional (P1); termin Lunas / DP / Tempo</small></li>
+            <li><b>PO disetujui SPV</b><small>PO &lt; Rp 5 jt selesai di SPV (CFG-PU10)</small></li>
+            <li><b>Manager Purchasing</b><small>PO ≥ Rp 5 jt</small></li>
+            <li class="hapus"><b>Dirut Grup (Pak Gun)</b><span class="bd-t h">DIHAPUS</span><small>PO &gt; Rp 50 jt (CFG-PU07)</small></li>
+            <li class="hapus"><b>Bayar DP lewat Payment Entry uang muka</b><span class="bd-t h">DIHAPUS</span><small>D 1160 / K Bank, diverifikasi Accounting</small></li>
+            <li><b>Gudang menerima barang (Purchase Receipt)</b><small>Foto bukti; D 1150 / K 2150</small></li>
+            <li><b>Purchase Invoice + 3-way match</b><small>Accounting: D 2150, D 1140 / K 2110</small></li>
+            <li><b>Finance membayar (Payment Entry)</b><small>Approval PE (FD-09); D 2110 / K Bank</small></li>
+          </ol>
+        </section>
+
+        <section class="bd-baru">
+          <h3>Terbaru · Material</h3>
+          <p class="bd-sub">PR → sourcing → PO per vendor → on-site → voucher</p>
+          <ol class="bd-l">
+            <li class="ubah"><b>User/project mengajukan Purchase Requisition</b><span class="bd-t u">BERUBAH</span><small>Form PR: PIC, PT, proyek, material, qty, satuan, Order By. Format nomor <span class="bd-t k">HOLD</span></small></li>
+            <li class="ubah"><b>PM menyetujui semua PR</b><span class="bd-t u">BERUBAH</span><small>Tanpa ambang nilai; penyetuju ≠ pengaju (OPS-SOD-01)</small></li>
+            <li class="baru"><b>Sourcing: RFQ minimal 3 vendor</b><span class="bd-t n">BARU</span><small>Form Komparasi Harga + evaluasi vendor; negosiasi (CFG-PU11)</small></li>
+            <li class="ubah"><b>PO per vendor, termin CBD / COD / TOP</b><span class="bd-t u">BERUBAH</span><small>Tanpa DP (CFG-PU12); nomor PO mengikuti PR</small></li>
+            <li><b>PO disetujui SPV Procurement</b><small>PO &lt; Rp 5 jt selesai di SPV</small></li>
+            <li class="ubah"><b>Kepala Procurement (GM, Pak Yadi)</b><span class="bd-t u">BERUBAH</span><small>PO ≥ Rp 5 jt; tingkat tertinggi PO</small></li>
+            <li class="baru"><b>Tracking: Di Vendor → Delivery (Surat Jalan)</b><span class="bd-t n">BARU</span><small>Status kirim PO (FR-PU-017)</small></li>
+            <li class="ubah"><b>Material On-Site (Purchase Receipt)</b><span class="bd-t u">BERUBAH</span><small>QC / Admin Logistik; foto ber-watermark; alokasi per unit</small></li>
+            <li><b>Purchase Invoice (tagihan vendor) + 3-way match</b><small>Accounting: D 2150, D 1140 / K 2110</small></li>
+            <li class="baru"><b>Voucher Pengeluaran</b><span class="bd-t n">BARU</span><small>Diketahui Kepala Procurement → verifikasi Accounting → otorisasi Finance. Alokasi lintas PT <span class="bd-t k">KONFIRMASI</span></small></li>
+            <li><b>Finance membayar (Payment Entry)</b><small>D 2110 / K Bank; boleh bertahap</small></li>
+          </ol>
+        </section>
+
+        <section class="bd-spk">
+          <h3>Terbaru · SPK (jalur baru)</h3>
+          <p class="bd-sub">Jasa / kontraktor tidak lagi lewat PO</p>
+          <ol class="bd-l">
+            <li class="baru"><b>PR SPK + RAB, BOQ, DED (dan SPH)</b><span class="bd-t n">BARU</span><small>Disetujui PM. Kontrol overbudget RAB <span class="bd-t k">KONFIRMASI</span></small></li>
+            <li class="baru"><b>Penawaran dan negosiasi kontraktor</b><span class="bd-t n">BARU</span><small>Minimal 3 pembanding untuk vendor baru</small></li>
+            <li class="baru"><b>Verifikasi vendor (offline)</b><span class="bd-t n">BARU</span><small>Hasil verifikasi dicatat di sistem</small></li>
+            <li class="baru"><b>Susun SPK dari template</b><span class="bd-t n">BARU</span><small>Klausul mutlak vs fleksibel</small></li>
+            <li class="baru"><b>Persetujuan Kepala Procurement + Bu Meta</b><span class="bd-t n">BARU</span><small>Semua nilai SPK</small></li>
+            <li class="baru"><b>+ Pak Gun (Dirut) bila ≥ Rp 50 jt</b><span class="bd-t n">BARU</span><small>Penyetuju tambahan, bukan pengganti (CFG-PU07)</small></li>
+            <li class="baru"><b>Tanda tangan basah, scan diunggah</b><span class="bd-t n">BARU</span></li>
+            <li class="baru"><b>Opname Progres (QC + PM) → tagihan termin</b><span class="bd-t n">BARU</span><small>Addendum bila nilai/waktu berubah. Akun DP kontraktor <span class="bd-t k">KONFIRMASI</span></small></li>
+            <li class="baru"><b>Voucher Pengeluaran → Payment Entry</b><span class="bd-t n">BARU</span><small>Sama dengan jalur material</small></li>
+            <li class="baru"><b>BAST menutup SPK</b><span class="bd-t n">BARU</span></li>
+          </ol>
+        </section>
+      </div>
+</div>
+</body>
+</html>

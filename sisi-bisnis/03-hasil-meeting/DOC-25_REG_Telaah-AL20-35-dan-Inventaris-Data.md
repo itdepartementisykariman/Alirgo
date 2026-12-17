@@ -1,0 +1,325 @@
+# Register Telaah Kebutuhan (AL-20 s.d. AL-35) & Inventaris Sumber Data
+
+## ERP ISYKARIMAN GROUP — Subtugas 1.2.1 (Inventaris Master & Verifikasi Kesenjangan Reference PM)
+
+| Atribut | Nilai |
+|---|---|
+| ID dokumen | DOC-25 |
+| Status | **Siap Review (`1.2.1`)** — Cakupan 1.2.1 = **wadah** data (struktur, field, format, template), bukan isi data. Gap wadah ditelaah 16 Des 2026 (§5): sebagian diputuskan, sisanya hold (§6) dan pertanyaan ke atasan (§7). Pengumpulan dataset riil, PIC bisnis, *control total*, dan sign-off Finance masuk tahap migrasi (`2.4.1` / `4.3.1` / `5.3.1` / `6.1.1`) |
+| Versi | 0.11 |
+| Tanggal | 16 Desember 2026 |
+| Pemilik tugas | Konsultan Senior & Konsultan Junior (`Miftahullafid` & `Ahmad Maulana Shibghotulloh`) |
+| Rujukan PM | [01-Katalog-fitur](https://github.com/itdepartementisykariman/ERP_Architectures/blob/main/Reference%20PM/01-Katalog-fitur), [02-alur-dan-aturan](https://github.com/itdepartementisykariman/ERP_Architectures/blob/main/Reference%20PM/02-alur-dan-aturan), [06-backlog-dan-qa](https://github.com/itdepartementisykariman/ERP_Architectures/blob/main/Reference%20PM/06-backlog-dan-qa), [Monitoring Go-Live 29 Maret](https://github.com/itdepartementisykariman/ERP_Architectures/blob/main/Reference%20PM/Monitoring%20Finance%20Accounting%20Go%20Lice%2029%20Maret) (Tugas `1.2.1`, Risiko `R-01`, Keputusan `D-01`/`D-08`) |
+| Rujukan DOC | `DOC-01` s.d. `DOC-24`, `DOC-10_CFG_Configuration-Workbook.md`, `DOC-19_MDC_Master-Data-Catalog.md`, `DOC-18_SRS-OPS_Operations-Modules-Requirements.md`, `DOC-09_FSD_Functional-Specification.md`, `DOC-23_FBR_Finance-Business-Process-Review.md` |
+
+> **Tujuan dokumen:** Memenuhi output subtugas PM: **(1) Register kebutuhan** hasil telaah `AL-20` s.d. `AL-35` terhadap baseline `DOC`, dan **(2) Inventaris sumber data** untuk COA, rekening, mitra, barang, satuan, stok, dan saldo awal lengkap dengan **sumber**, **pemilik data**, serta **status verifikasi**.
+
+---
+
+## 1. Ringkasan Eksekutif
+
+- **Cakupan `AL-20` s.d. `AL-35`:** Dari **15 ID aktif** (`AL-20`–`AL-28`, `AL-30`–`AL-35`; `AL-29` tidak ada di katalog PM):
+  - **9 ID Tercakup Penuh / Mayoritas** di baseline `DOC` (P0/P1).
+  - **3 ID Tercakup Sebagian** (memiliki gap spesifik yang perlu diputuskan lingkupnya: `AL-20`, `AL-21`, `AL-35`).
+  - **3 ID Di Luar Lingkup Baseline `DOC` saat ini** (`AL-26` Produksi/SPKP, `AL-28` Kalkulator Biaya/BEP, `AL-32` Kliring EDC/Settlement).
+- **Inventaris 7 Objek Data:** Struktur skema, aturan validasi, template impor CSV (`SCR-57`, `FD-13`), dan *role* pengelola di sistem **sudah selesai** di `DOC-19` & `DOC-10`. Untuk **pengumpulan dataset riil dari unit non-GFC**, **penetapan nama PIC bisnis**, **angka pembanding (*control total*)**, dan **sign-off verifikasi Finance** (`R-01`), eksekusinya **di-hold** dulu karena masuk ke phase-phase selanjutnya pada Task List (`2.2.1`, `2.4.1`, `4.3.1`, `5.3.1`, `6.1.1`).
+- **Telaah gap wadah (16 Des 2026, §5):** 17 butir ditelaah: 15 diputuskan (format rekening, 1 rekening = 1 PT, NPWP/NITKU, UOM, periode, opname beserta role Manager Accounting, penomoran, cabang, backlog vendor, aging, status COA, kategori non-PO, pemisahan batas PO, dimensi standar sementara, alokasi antar-PT otomatis), 2 masih usulan/menunggu (default per Item Group untuk pengembangan, nilai batas write-off); slot akun §5.2 disetujui (TA-02); 5 butir hold aktif (`HD-04` dibuka 16 Des 2026) (§6); 13 pertanyaan ke atasan `TA-01`–`TA-13` (§7). **Seluruh kode akun di DOC kini berstatus Usulan** sampai workshop COA.
+
+---
+
+## 2. Register Kebutuhan: Telaah `AL-20` s.d. `AL-35` terhadap Baseline `DOC`
+
+Keterangan status:
+- **Tercakup (P0/P1)** = Spesifikasi, ERD, layar (`SCR`), dan aturan sudah ada di `DOC`.
+- **Sebagian** = Inti sudah ada di `DOC`, namun ada fitur turunan di `Reference PM` yang belum masuk atau masih *Perlu konfirmasi*.
+- **Di Luar Lingkup** = Dinyatakan eksplisit di luar lingkup `DOC-18 §2.3` atau belum dibahas di `DOC`.
+
+| ID PM | Rute / Modul PM | Cakupan di `Reference PM` (`01-Katalog-fitur`) | Padanan di `DOC` | Status Verifikasi `DOC` | Kesenjangan / Catatan Keputusan |
+|---|---|---|---|---|---|
+| **AL-20** | `/katalog/produk`, `/varian`, `/kategori`, `/satuan` | Barang/jasa, SKU/barcode, satuan & konversi, kategori, 3 skema stok/BOM, bundel, harga grosir, HPP, stok min, foto, publikasi kanal, varian/modifier | `DOC-19 §4.1–4.5` (`MD-060–064`, `MD-001–003`), `DOC-18 §6.1`, `SCR-40–41`, `SCR-44` | **Sebagian** | Inti Item, UOM, konversi, HPP, stok min, & Price List sudah **P0**; Product Bundle & varian barang di **P2**. **Gap:** skema BOM (*Made-to-Order / Make-to-Stock*), taksonomi kanal omnichannel, bobot/dimensi, pre-order, & modifier **tidak masuk lingkup `DOC-18 §2.3`**. |
+| **AL-21** | `/katalog/bahan`, `/katalog/kategori-bahan` | Bahan baku, SKU, satuan beli, kategori, pemasok utama, harga, ongkir, diskon, *yield/waste*, biaya efektif, stok min & histori | `DOC-19 §4.1` (`MD-060`, `MD-062`), `DOC-18 §2.2` (*Item Supplier* P1, *Landed Cost* P2) | **Sebagian** | Bahan dapat dicatat sebagai Item `STOCK` + *Item Group* + *Item Supplier* (P1). **Gap:** atribut khusus *yield/waste* bahan & biaya efektif produksi belum ada karena manufaktur di luar lingkup (`DOC-18 §2.3`). |
+| **AL-22** | `/stok/saldo`, `/stok/lokasi`, `/stok/mutasi` | Fisik/min, HPP, valuasi, outlet & gudang logistik, kartu stok, filter jenis, penyesuaian cepat, SOP penerimaan | `DOC-18 §5.6–5.7`, `§6.4–6.5`, `§12` (`SCR-53`, `SCR-55`, `FD-38`, `FD-40`), `DOC-19 §4.10` | **Tercakup (P0)** | Kunci saldo `item + gudang + project` (`BR-OPS-004`), rata-rata bergerak, anti stok negatif (`OPS-VAL-017`), kartu stok, & rekonsiliasi `1150` vs GL sudah ditetapkan. |
+| **AL-23** | `/stok/transfer`, `/stok/opname` | Transfer asal/tujuan, bukti kirim/terima, scan; opname tanpa saldo sistem (hitung buta), template Excel, review selisih & posting | `DOC-18 §5.6–5.7` (`SCR-53`, `SCR-54`, `FD-38`, `FD-39`), `Kartu-Alur-Inventory` | **Tercakup (P0/P1)** | Transfer intra-PT (`1190`) **P0**; transfer antar-PT berpasangan `DN ↔ PR` (`1130/2140`) **P1**; opname (`OPS-SOD-05`, tambahan `APPROVER` > `CFG-ST08`) **P0**; hitung buta & pembekuan stok **P1**. |
+| **AL-24** | `/pembelian/pesanan`, `/penerimaan`, `/pemasok` | PO pemasok, termin, DP, item, pajak, terima bertahap, beli langsung, direktori pemasok, impor/ekspor | `DOC-18 §5.3–5.4`, `DOC-19 §4.7`, `DOC-24 §10.4` (`SCR-43`, `SCR-49–52`), `Kartu-Alur-P2P` | **Tercakup (P0/P1)** | MR, PO 3 tingkat (SPV → Manager `≥ 5 jt` → Dirut `> 50 jt`), PR bertahap + foto wajib, & pengeluaran non-PO (barang `≤ CFG-PU02`; jenis biaya tanpa batas, `CFG-PU13` hanya estimasi, B6a) sudah ditetapkan. *(Catatan audit 16 Des 2026: PO kini dua tingkat, SPV → Kepala Procurement `≥ CFG-PU10`, tanpa Dirut sejak 15 Des 2026.)* DP pemasok (`1160`) di **P1**. |
+| **AL-25** | `/pembelian/tagihan`, `/pembelian/retur` | Tagihan, jatuh tempo, pembayaran parsial/penuh, retur dari penerimaan, alasan, status draft/disetujui/selesai | `DOC-18 §5.3`, `§5.5`, `DOC-09 FD-33`, `R-33.7` (`SCR-38`, `SCR-39`), `Kartu-Alur-P2P` | **Tercakup (P0)** | Verifikasi 3 arah (`OPS-SOD-03`), PR Retur → Debit Note (`PI Retur`), serta keputusan terbaru: **PE dibuat `FINANCE_OFFICER` dan diverifikasi Accounting sebelum bayar (`SOD-10`)**. |
+| **AL-26** | `/produksi/perintah-kerja` | SPKP, target hasil, gudang bahan/hasil, jadwal, batch/kedaluwarsa, BOM/alokasi, tenaga kerja/mesin, status WIP, hasil aktual & varians | `DOC-18 §2.3` (*Di luar lingkup*) | **Di Luar Lingkup** | `DOC-18 §2.3` menyatakan **Manufaktur, BoM, dan Work Order di luar lingkup** karena tidak ada proses produksi teridentifikasi di grup. Jika bisnis membutuhkan WIP/SPKP, perlu keputusan perubahan lingkup (`CR`). |
+| **AL-27** | `/data/impor` | Template, unggah, preview, error per baris, commit untuk bahan/produk/BOM/stok awal, COA, saldo awal AR/AP/neraca, SDM | `DOC-09 FD-13`, `DOC-10 §3`, `DOC-19 §9`, `DOC-18 §6.1` (`SCR-14`, `SCR-57`) | **Tercakup (P0)** | Template CSV, mode uji (*dry-run* tanpa simpan), laporan error per baris, & commit atomik tersedia untuk COA, saldo awal (`FD-13`), stok (`Stock Reconciliation Opening`), serta master operasional (`SCR-57`). *(Catatan: impor BOM & SDM di luar lingkup).* |
+| **AL-28** | `/biaya/kalkulator`, `/simulasi`, `/sumber-daya`, `/bep` | Kalkulator mode cepat/BOM, upah, mesin, overhead, target margin, simpan produk, what-if, BEP | Tidak ada di `DOC` | **Di Luar Lingkup** | Belum ada modul kalkulator HPP/simulasi margin/BEP di `DOC-01`–`DOC-24`. Harga jual saat ini memakai `Price List` + `Item Price` (`DOC-19 §4.5`). |
+| **AL-30** | `/keuangan/rekening`, `/buku-kas`, `/beban` | Kas masuk/keluar, transfer, saldo berjalan, pemetaan POS, beban per kategori/cabang/rekening/bukti | `DOC-09 FD-25`, `FD-33`, `DOC-18 §5.4`, `§13`, `DOC-23 §3.2` (`SCR-30`, `SCR-39`, `SCR-52`) | **Tercakup (P0)** | Rekening per PT (`1112.nn`), kas kecil (`1111`), Belanja Langsung, & pemindahan dana antar-project (`1190`) tercakup. **Catatan:** `Payment Request` non-PO (`BREQ-027`) di `DOC-23` masih menunggu persetujuan final. |
+| **AL-31** | `/keuangan/piutang`, `/keuangan/utang` | Pelunasan & aging (belum jatuh tempo, 1–30, >30 hari), saldo awal, ekspor, tautan dokumen | `DOC-09 FD-15`, `FD-33`, `DOC-10 §3.7`, `DOC-23 §3.4` (`SCR-16–19`, `SCR-37–39`) | **Tercakup (P0)** | Subledger AR/AP, pelunasan bertahap, alokasi DP (`2120`/`1160`), & saldo awal AR/AP tersedia. **Catatan:** bucket aging diputuskan 16 Des 2026 (B9, `OQ-FIN-33` ditutup); pemicu pendapatan PPJB (`OQ-FIN-07`/`35`) masih terbuka (TA-21). |
+| **AL-32** | `/keuangan/pencairan`, `/rekening-pencairan`, `/edc`, `/likuiditas` | Kliring/settlement bruto/potongan/neto, rekening pencairan terverifikasi, EDC, selisih payout | Tidak ada di `DOC` (hanya singgung POS Gym `DOC-18 §13` & `DOC-23 §3.8`) | **Di Luar Lingkup** | Modul rekonsiliasi settlement EDC & payout marketplace tidak ada di `DOC-09`/`DOC-18`. Saat ini penerimaan Gym direkonsiliasi Finance HO melawan mutasi bank PT Gym (`DOC-23 §3.8`). |
+| **AL-33** | `/akuntansi/akun`, `/jurnal`, `/buku-besar` | Pohon COA, saldo normal, subakun, impor/ekspor, jurnal otomatis dengan sumber, buku besar per akun/periode & cetak | `DOC-09 FD-04`, `FD-08–12`, `FD-17`, `DOC-06 ERD` (`SCR-04`, `SCR-11–12`, `SCR-16`), `Kartu-Alur-R2R` | **Tercakup (P0)** | **COA Tunggal Grup (`D-ORG-13`)** ditetapkan 9 Des 2026; seluruh jurnal operasional lewat kontrak `FD-17` (*immutable* `MC-06`, koreksi lewat Reversal `FD-11`). |
+| **AL-34** | `/akuntansi/neraca-saldo`, `/neraca`, `/rekonsiliasi` | Saldo awal/mutasi/akhir, neraca aset/utang/ekuitas, impor saldo awal, rekening koran & pencocokan | `DOC-09 FD-13–15`, `FD-26–27` (`SCR-14–19`, `SCR-31–32`), `Kartu-Alur-Treasury` | **Tercakup (P0)** | Neraca Saldo, Neraca, Tutup Periode (`FD-14` checklist blocking), Impor Saldo Awal (`FD-13`), & Rekonsiliasi Bank oleh `GROUP_TREASURY` (`SOD-09`) sudah ditetapkan. |
+| **AL-35** | `/laporan`, `/analitik`, `/kasir`, `/pajak` | Laba rugi, arus kas, aging, valuasi/perputaran stok, HPP, laporan POS; simulasi PPh 21/TER, final UMKM, payroll/BPJS/THR, NPPN | `DOC-09 FD-15`, `FD-31`, `DOC-18 §12` (`SCR-16–19`, `SCR-33`, `SCR-55`), `DOC-18 §2.3` | **Sebagian** | Laba Rugi, Arus Kas, Valuasi Stok, Laba Kotor, & Laporan Berjenjang PT/Project/BU/Grup sudah **P0**. **Gap:** Simulasi PPh 21/TER, UMKM, payroll/BPJS/THR, e-Faktur/Coretax, & laporan kasir POS **di luar lingkup `DOC-18 §2.3`**. |
+
+---
+
+## 3. Inventaris Sumber Data (7 Objek Wajib Tugas `1.2.1`)
+
+Tabel di bawah memetakan 7 objek data yang diminta pada subtugas PM beserta **sumber data yang sudah teridentifikasi vs yang masih kosong**, **pemilik peran di sistem & PIC bisnis**, serta **status verifikasi**.
+
+| No | Objek Data | Sumber Data Teridentifikasi (Di `DOC`) | Sumber Data Belum Terinventarisasi | Pemilik Role Sistem (`DOC`) | PIC Pemilik Data Bisnis (Perlu Diisi) | Target Template / Layar | Status Verifikasi |
+|---|---|---|---|---|---|---|---|
+| **1** | **COA (Chart of Accounts)** | Master COA Tunggal Grup (`DOC-19 §6`, `DOC-10 §2.D.1`, `D-ORG-13` ditetapkan 9 Des 2026) | Daftar akun final hasil workshop COA (`CFG-D`) & konfirmasi akun pendapatan/beban per jenis PT (`QD-022`) | `FIN_ADMIN` (setup `SCR-04`/`SCR-58`) · `CONTROLLER` (persetujuan akun baru) | *Isi nama PIC Accounting HO / Finance Controller* | `DOC-10 §3.1` · `SCR-04` | **Belum Diverifikasi** *(Struktur tunggal ditetapkan; daftar final menunggu sign-off workshop COA)* |
+| **2** | **Rekening Bank & Kas** | GFC: `payment_accounts` (`DOC-19 §9.1`); PT Gym: **PT Sinergi Pratama (GYM)** (`DOC-23 §3.8`) | Daftar lengkap seluruh rekening bank per PT non-GFC, nomor rekening, & batas rekening bersama (`OQ-FIN-23`) | `FIN_ADMIN` (master `SCR-30`) · `GROUP_TREASURY` (rekonsiliasi `SCR-31–32`) | *Isi nama PIC Finance HO / Treasury* | `DOC-10 §3.10` · `SCR-30` | **Belum Diverifikasi** *(Menunggu daftar rekening resmi seluruh PT)* |
+| **3** | **Mitra (Customer & Supplier)** | GFC: `supplier` (`DOC-19 §9.1`) | Daftar Customer & Supplier dari seluruh unit/PT non-GFC (Excel/sistem berjalan), data NPWP/NIK/NITKU (`OQ-OPS-11`), & status kredit | `SALES_MASTER_MANAGER` (Customer) · `PURCHASE_MASTER_MANAGER` (Supplier) · `FIN_ADMIN` (Party Account) | *Isi nama PIC Sales Admin & Purchasing* | `DOC-10 §3.12–3.19` · `SCR-42–43`, `SCR-57` | **Belum Diverifikasi** *(Menunggu pengumpulan daftar unit & dedup NPWP)* |
+| **4** | **Barang / Katalog (Item)** | GFC: `products` — dijual, habis_pakai, aset, pinjaman (`DOC-19 §9.1`) | Daftar barang/jasa dari spreadsheet & sistem unit non-GFC ("unit lain" belum dirinci) beserta pemetaan akun default PT | `ITEM_MANAGER` (master `SCR-40`) · `FIN_ADMIN` (Item Default `SCR-58`) | *Isi nama PIC Gudang / Operasional & Purchasing* | `DOC-10 §3.12–3.19` · `SCR-40`, `SCR-57` | **Belum Diverifikasi** *(Baru GFC yang terpetakan; unit lain belum terinventarisasi)* |
+| **5** | **Satuan (UOM & Konversi)** | Daftar baku dari *Workshop* (`DOC-19 §9` urutan 1) | Daftar aktual UOM & faktor konversi per item/kemasan dari masing-masing unit (termasuk satuan beli vs satuan stok) | `ITEM_MANAGER` (`SCR-41`) | *Isi nama PIC Gudang / Purchasing* | `DOC-10 §3.12–3.19` · `SCR-41`, `SCR-57` | **Belum Diverifikasi** *(Belum ada daftar UOM aktual hasil workshop)* |
+| **6** | **Stok (Gudang & Saldo Fisik)** | GFC: `clubs` → Gudang (`A1-UTAMA`, `A1-PINJAMAN`), `persediaan_produk`, `stock_movements`, `hpp_stok` (`DOC-19 §9.1`) | Daftar gudang & sumber saldo stok unit non-GFC, serta metode/tanggal opname cut-over per PT | `STOCK_MANAGER` (master gudang `SCR-45` & verifikasi hitung opname `SCR-54`; persetujuan oleh `ACCOUNTING_MANAGER`, A10) | *Isi nama PIC Kepala Gudang per PT* | `DOC-10 §3.12–3.19` · `SCR-45`, `SCR-54` | **Belum Diverifikasi** *(Menunggu daftar gudang & jadwal opname cut-over)* |
+| **7** | **Saldo Awal (Neraca, AR, AP, Stok)** | Mekanisme sudah ditetapkan: `FD-13` untuk Neraca/AR/AP (`SCR-14`) & `Stock Reconciliation Opening` (`3900`, `DOC-19 §9`) untuk stok | Sumber data saldo awal per PT (neraca tutup buku terakhir, aging piutang/utang, daftar aset awal P2) + **angka pembanding (*control total*)** | `FIN_ADMIN` (impor `SCR-14`) · `CONTROLLER` (approve `SCR-14` & cek `3900 = 0`) · `STOCK_MANAGER` (stok awal) | *Isi nama PIC Accounting HO & Finance Controller* | `DOC-10 §3.7` · `SCR-14`, `SCR-54` | **Belum Diverifikasi** *(Menunggu cut-off date, dataset saldo awal, & total kendali Finance `R-01`)* |
+
+> Kolom **Sumber Data Belum Terinventarisasi** dan **PIC Pemilik Data Bisnis** adalah pekerjaan tahap migrasi; tidak menjadi syarat selesai `1.2.1`. Syarat selesai `1.2.1` adalah **status wadah** pada tabel §3.1.
+
+### 3.1 Status wadah per objek (16 Desember 2026)
+
+| No | Objek | Status wadah | Gap tersisa | Rujukan |
+|---|---|---|---|---|
+| 1 | COA | **Siap, isi Usulan** | Kode dan nama akun menunggu workshop COA (TA-01); slot akun §5.2 disetujui 16 Des 2026 (TA-02); COA tetap dapat ditambah/diubah Accounting & Finance | DOC-10 §2.D.1, §2.B.1 |
+| 2 | Rekening bank & kas | **Siap** | — (1 rekening = 1 PT; format `1112.nn`) | DOC-10 CFG-D02, CFG-D08 |
+| 3 | Mitra | **Siap, sebagian hold** | Field wajib master vendor (HD-01) | DOC-19 §4.7, OQ-OPS-11 ditutup |
+| 4 | Barang | **Hold** | Format kode material (HD-02) | DOC-19 §4.1 |
+| 5 | Satuan | **Siap** | — (daftar UOM standar awal, dapat ditambah) | DOC-19 §4.3 |
+| 6 | Stok / gudang | **Siap** | Nilai ambang eskalasi opname (TA-07a); role Manager Accounting = `ACCOUNTING_MANAGER` (16 Des 2026) | DOC-18 FR-ST-009, DOC-10 CFG-ST08 |
+| 7 | Saldo awal | **Siap** | — (periode bulanan; wadah diatur Accounting) | DOC-10 CFG-C03, FD-13 |
+
+---
+
+## 4. Daftar Tindak Lanjut (`1.2.1` & Item yang Di-Hold ke Phase Selanjutnya)
+
+1. **Keputusan Lingkup PM (`AL-20..35` — Tugas `1.3.1`):** Konfirmasi kepada PM (`Isnaeni Hidayat`) dan manajemen apakah fitur **Di Luar Lingkup** (`AL-26` Produksi/SPKP, `AL-28` Kalkulator BEP, `AL-32` Settlement EDC, serta simulasi PPh 21/UMKM pada `AL-35`) memang **tetap di luar fase go-live 29 Maret 2027** atau ada yang harus ditarik masuk.
+2. **[HOLD — Phase Selanjutnya] Pengumpulan Dataset Riil Non-GFC & Penetapan PIC Bisnis:** Pengisian kolom **Sumber Data Belum Terinventarisasi** dan **PIC Pemilik Data Bisnis** di Tabel §3 untuk seluruh PT/unit selain GFC (`PT Sinergi Pratama`) ditahan sampai fase penyusunan format/persiapan migrasi (`2.2.1` / `4.3.1` / `6.1.1`).
+3. **[HOLD — Phase Selanjutnya] Verifikasi Finance & Angka Pembanding / *Control Total* (`R-01`):** Persetujuan daftar COA final, daftar rekening per PT, tanggal *cut-off* saldo awal, *control total* (Neraca, AR, AP, Stok), dan sign-off verifikasi Finance ditahan untuk dieksekusi pada tugas `2.4.1`, `4.3.1`, `5.3.1`, dan `6.1.1`.
+4. **Gap wadah:** keputusan di §5, hold di §6, pertanyaan ke atasan di §7, dokumen turunan yang belum diselaraskan di §8.
+
+---
+
+## 5. Telaah Gap Wadah dan Keputusan (16 Desember 2026)
+
+ID lokal dokumen ini: `A1`–`B9` = butir telaah gap wadah, `HD-nn` = butir hold, `TA-nn` = pertanyaan ke atasan.
+
+Penanda: **Diputuskan** = disepakati System Analyst pada telaah 16 Des 2026 (dapat dikoreksi atasan lewat §7). **Usulan** = rancangan yang menunggu persetujuan Finance/Accounting.
+
+### 5.1 Keputusan
+
+| ID | Topik | Keputusan | Status | Dokumen diubah |
+|---|---|---|---|---|
+| A1 | Format kode rekening bank | `1112` akun grup non-posting; akun anak = induk + `.nn` (01–99), satu per rekening | Diputuskan | DOC-10 CFG-D02, §2.D.1 |
+| A2 | Akun default pendapatan/beban | Standar saat ini **satu default per PT**, diisi Accounting sesuai jenis usaha PT. Default per Item Group (Jasa/Proyek/Barang) menjadi usulan pengembangan | Diputuskan (default per PT); Usulan (Item Group) | DOC-10 §2.B.1 |
+| A3 | Write-off | Slot akun Selisih pelunasan, Cadangan kerugian piutang, dan Beban kerugian piutang diperlukan | Slot disetujui 16 Des 2026; kode menunggu workshop COA; batas: TA-04 | DOC-10 §2.B.1, §2.D.1 |
+| A4 | Dimensi akuntansi | Standar usulan: **Cabang** (wajib semua baris), **Project** (bertingkat), **Cost Center**, **Unit Bisnis** (opsional). Nilai dipilih dari master, wajib/opsional diatur per akun, diturunkan otomatis dari dokumen sumber, dikunci sebelum go-live; PT bukan dimensi. **Catatan (16 Des 2026):** dipakai sebagai standar sementara; dimensi baru dapat ditambah tanpa perubahan kode (FR-010), tetapi menghapus dimensi atau mengubahnya menjadi wajib setelah ada transaksi berdampak ke data historis (FR-013), sehingga daftar sebaiknya dikunci sebelum go-live | Diputuskan sebagai standar sementara (16 Des 2026) | DOC-10 CFG-F01, CFG-F03 |
+| A5 | Rekening bank per PT | **1 rekening = 1 PT.** Rekening yang kini dipakai bersama wajib dipisah sebelum go-live (opsi 1). PT boleh punya lebih dari satu rekening | Diputuskan | DOC-10 CFG-D08; DOC-23 OQ-FIN-23 ditutup |
+| A6 | NPWP/NIK/NITKU | Standar DJP (PMK 136/2023): NPWP 16 digit, NIK untuk orang pribadi, NITKU 22 digit per alamat pihak | Diputuskan | DOC-19 §4 (field pajak pihak), OQ-OPS-11 ditutup; DOC-10 template |
+| A9 | Satuan (UOM) | Daftar UOM standar awal; master dapat ditambah kapan saja | Diputuskan | DOC-19 §4.3 |
+| A10 | Approval opname | Petugas gudang menghitung → kepala gudang memverifikasi hitung (tanpa posting) → **Manager Accounting** menyetujui dan memposting. CFG-ST08 menjadi ambang eskalasi ke Controller/Direksi (nilai boleh kosong). Role sistem baru `ACCOUNTING_MANAGER`; kepala gudang memegang `stock_reconciliation.verify` (16 Des 2026, TA-07b) | Diputuskan (nilai ambang: TA-07a) | DOC-18 FR-ST-009, DOC-09 R-39.6, DOC-24, DOC-19, DOC-10 CFG-ST08 |
+| A11 | Periode akuntansi | Wadah pola periode tersedia; default bulanan Jan–Des; Accounting mengatur sebelum tahun buku dibuka | Diputuskan | DOC-10 CFG-C03 |
+| B2 | Alokasi antar-PT pada voucher | Satu layar voucher dengan baris alokasi; sistem memecah menjadi jurnal per PT + pasangan antar-PT 1130/2140 (BR-OPS-001 tetap terpenuhi). PT pembayar = PT yang namanya tertera di invoice/kontrak. **Diputuskan 16 Des 2026 (TA-08): opsi otomatis.** Catatan SA: item persediaan (STOCK) yang dipakai PT lain dipindah lewat transfer antar-PT, bukan alokasi voucher (OPS-VAL-047, usulan) | Diputuskan | DOC-18 BR-OPS-031, FR-PU-021; DOC-24 WFT-08; DOC-20; DOC-22; Kartu P2P; DOC-26 OQ-PRC-01 ditutup |
+| B3 | Penomoran dokumen | Seri unik per PT, berurutan, mengandung tahun, tidak dapat diedit manual; kuitansi per PT, kode cabang boleh menjadi bagian nomor | Diputuskan | DOC-23 OQ-FIN-31 ditutup |
+| B4 | Pemodelan cabang | Cabang = dimensi wajib; menjadi Company hanya bila berbadan hukum sendiri | Diputuskan | DOC-23 OQ-FIN-05 (sebagian) |
+| B6 | Pengeluaran non-PO | Jalur pembayaran ada tiga: lewat PO, reimburse/petty cash, dan recurring/berbasis kontrak (mis. sewa PT). Reimburse, petty cash, dan recurring/kontrak masuk **satu kategori** (Belanja Langsung + Voucher Pengeluaran) dan dibedakan oleh **Jenis Biaya/COA**. Cara bayar (tunai 1111, transfer 1112.nn, uang pribadi 2160) juga hanya membedakan akun, bukan kategori. Usulan master Jenis Biaya (nama, akun beban default, bukti wajib, penanda berbasis kontrak). **Pembayaran rutin** (listrik, air, internet, sewa, setoran pajak, BPJS) juga masuk kategori ini (16 Des 2026, TA-09). Catatan: setoran pajak dan BPJS melunasi utang, sehingga akun default jenis biayanya adalah akun utang pajak/BPJS, bukan beban, dan buktinya kode billing/NTPN atau tagihan BPJS. **Penyetuju (diubah 16 Des 2026, TA-14/K4, menggantikan TA-09b):** staf pengaju → **SPV** → **DBO** (penyetuju DBO dengan scope BU/project dokumen, D-ORG-19) → verifikasi Accounting → otorisasi Finance → Payment Entry; standar sementara mengikuti alur departemen lain. Langkah "penyetuju area cabang" digantikan DBO sehingga scope Cabang tidak diperlukan; role sistem SPV masih terbuka (DOC-24 WF-GAP-10). Voucher Pengeluaran penggantiannya dibuat Finance, termasuk Finance cabang (K3). Jenis biaya berbasis kontrak wajib nomor kontrak + periode dan dicegah dibayar dua kali (OPS-VAL-046); master kontrak di luar go-live (K1), go-live memakai field teks nomor kontrak + periode; sewa dibayar di muka → 1170 (usulan) diamortisasi bulanan otomatis (K2) | Diputuskan (daftar jenis biaya & pajak/BPJS: TA-09) | DOC-18 FR-PU-031, OPS-VAL-046; DOC-23 FIN-G-03, OQ-FIN-27 |
+| B6a | Batas belanja langsung (CFG-PU02) | Parameter dipisah: **CFG-PU02** tetap batas wajib PO untuk barang/material (STOCK/FIXED_ASSET) dan ambang approval MR, nilainya diatur Finance; **CFG-PU13** baru = estimasi pengeluaran non-PO, Rp 500.000 **hanya estimasi, tidak memblokir** (di atas estimasi: peringatan + alasan wajib, OPS-VAL-045). Kewajiban PO barang tetap dijaga (TB-OPS-03) | Diputuskan | DOC-10, DOC-18 (FR-PU-005/012, BR-OPS-016, OPS-VAL-023), DOC-09 R-37.1, DOC-03, DOC-11, DOC-22, DOC-24, DOC-01, DOC-05, DOC-19, Kartu P2P; DOC-26 OQ-PRC-06 ditutup |
+| B7 | Evaluasi vendor & log negosiasi | Go-live: alasan pemilihan vendor + harga awal vs final di komparasi; evaluasi berbobot dan log negosiasi penuh = backlog P2 | Diputuskan | DOC-26 OQ-PRC-16, 17 |
+| B9 | Aging piutang | Bucket aging = parameter yang dapat diatur; default Belum jatuh tempo, 1–30, 31–60, 61–90, > 90 hari | Diputuskan | DOC-23 OQ-FIN-33 ditutup |
+| K1 | Lingkup go-live | Tidak masuk go-live (16 Des 2026): (a) pencatatan dan setoran PPh/BPJS oleh sistem (TA-15): utang PPh/BPJS dicatat Accounting dengan jurnal manual, setorannya tetap lewat kategori non-PO (B6); (b) Master Kontrak (TA-20): go-live memakai field teks nomor kontrak + periode, OPS-VAL-046 tetap berlaku pada kombinasi jenis biaya + nomor kontrak + periode; (c) modul unit properti/PPJB/jadwal angsuran (TA-21): pencatatan sementara ditanyakan di TA-24; (d) register aset tetap dan penyusutan otomatis (TA-23): saldo awal aset tetap diimpor sebagai saldo GL, penyusutan dijurnal manual. Catatan SA: dengan field teks, salah ketik nomor kontrak dapat lolos dari cek bayar ganda; mitigasi format nomor kontrak dan peringatan kemiripan (**Usulan**) | Diputuskan | DOC-18 §2, FR-PU-031, OPS-VAL-046; HD-07, HD-09 |
+| K2 | Amortisasi biaya dibayar di muka | Otomatis lewat jadwal amortisasi di sistem (TA-19; "itu tujuan ERP"). Batas materialitas tidak ditetapkan: semua pembayaran yang dicatat ke 1170 dijadwalkan (**Asumsi**). FR dan entitas jadwal belum ada (§8) | Diputuskan | §8 |
+| K3 | Pembuat Voucher Pengeluaran non-PO | Finance, termasuk Finance cabang yang berada di bawah HO, memakai role `FINANCE_OFFICER` dengan `disbursement_voucher.create` (TA-22). Voucher sumber PO/SPK tetap dibuat staf Procurement. Catatan SA: Finance pembuat voucher juga membuat Payment Entry; OPS-SOD-09 tetap memisahkan pembuat dari verifikator (Accounting) dan pengotorisasi (APPROVER) | Diputuskan | DOC-18 §3.4, DOC-10 CFG-J, DOC-24 WFT-08, DOC-11 SOP-30 |
+| K4 | Penyetuju non-PO jenis biaya | Standar: staf → SPV → DBO, sementara mengikuti alur departemen lain (TA-14); menggantikan "penyetuju area cabang" (TA-09b). DBO memakai role penyetuju DBO dengan scope BU/project dokumen (D-ORG-19), sehingga scope Cabang tidak diperlukan; pengajuan oleh DBO sendiri disetujui otomatis pada langkah DBO. Role sistem SPV dan langkah DBO untuk pengajuan HO tanpa BU/project masih terbuka (TA-14) | Diputuskan (sebagian) | DOC-24 WFT-05, WF-GAP-10, OQ-WF-09; DOC-18 FR-PU-031; DOC-01, 03, 09, 11; Kartu P2P |
+| — | Status COA | Label "Ditetapkan" pada akun di DOC-10 §2.D.1, DOC-16 §4.2, dan DOC-19 §6 diubah menjadi **Usulan**: belum ada COA yang disepakati Accounting; isi mockup hanya contoh | Diputuskan | DOC-10, DOC-16, DOC-19 |
+
+### 5.2 Slot akun usulan (A2, A3, B8, B9)
+
+Nomor mengikuti pola COA usulan dan dapat diubah di workshop COA. **Slot/perannya disetujui 16 Des 2026 (TA-02)**, termasuk B6 (1170). COA tetap dapat ditambah dan diubah oleh Accounting & Finance lewat layar COA tanpa perubahan kode program: akun baru dapat ditambahkan kapan saja (juga setelah go-live) di COA grup dan disalin ke semua PT; nama akun dapat diganti dengan jejak audit; akun yang sudah memiliki transaksi tidak dihapus atau diubah tipe/induknya, melainkan dinonaktifkan dan diganti akun baru dengan jurnal reklasifikasi (FR-008, BR-009). Slot 2121 dan 2165 tetap disiapkan walaupun TA-06 (booking fee dapat dikembalikan, retensi SPK) belum terjawab; bila tidak dipakai, akun cukup dinonaktifkan.
+
+| Usulan kode | Akun | Jenis | Asal | Fungsi |
+|---|---|---|---|---|
+| 1121 | Cadangan kerugian piutang | Kontra aset (mengurangi 1120) | A3 | Piutang yang kemungkinan tidak tertagih (PSAK 71) |
+| 1161 | Uang muka kontraktor | Aset lancar | B8 | DP SPK kontraktor, dipotong di setiap termin (OQ-PRC-10) |
+| 2121 | Titipan booking fee | Liabilitas | B9 | Booking fee sebelum PPJB, dapat dikembalikan |
+| 2122 | Uang muka pelanggan (PPJB) | Liabilitas | B9 | DP dan angsuran setelah PPJB, sebelum pendapatan diakui (PSAK 72) |
+| 2165 | Utang retensi kontraktor | Liabilitas | B8 | Bagian termin SPK yang ditahan sampai masa pemeliharaan selesai |
+| 2170 | Penerimaan belum teridentifikasi | Liabilitas (penampung) | B8 | Uang masuk yang belum diketahui pengirim/tujuannya (OQ-FIN-32) |
+| 5250 | Selisih pelunasan | Beban lain-lain | A3 | Sisa kecil pelunasan di bawah batas write-off (QD-021) |
+| 5260 | Beban kerugian piutang | Beban | A3 | Pasangan pembentukan cadangan 1121 |
+| 1170 | Biaya dibayar di muka | Aset lancar | B6 | Sewa/kontrak dibayar di muka beberapa periode, diamortisasi per bulan |
+
+Alur B9: booking fee → 2121; saat PPJB ditandatangani saldo dipindah ke 2122; DP/angsuran berikutnya → 2122; saat syarat pengakuan pendapatan terpenuhi (OQ-FIN-07) → 4120. Bila batal sebelum PPJB, 2121 dikembalikan atau sebagian menjadi pendapatan lain-lain sesuai kebijakan.
+
+---
+
+## 6. Butir Hold
+
+Hold = wadah atau isi yang sengaja ditunda karena menunggu jawaban di §7. Kolom **Jenis** memakai pemisahan §7: **Data** = isi/nilai/daftar/jadwal yang mengisi wadah; **Keputusan** = kebijakan yang mengubah perilaku atau struktur sistem.
+
+| ID | Butir | Jenis | Menunggu | Ditunda ke |
+|---|---|---|---|---|
+| HD-01 | A7 Field wajib master vendor | Keputusan | TA-10 (OQ-PRC-19) | Setelah konfirmasi Procurement |
+| HD-02 | A8 Format kode material | Data | TA-11 (OQ-PRC-03) | Workshop kode |
+| HD-03 | B5 Daftar PT resmi. Wadah sudah ada (template PT grup CFG-Q07: satu PT berbadan hukum = satu Company; unit tanpa PT = dimensi/cabang) | Data | TA-13 | Phase migrasi |
+| HD-04 | B6 Kategori pengeluaran non-PO (selesai) | — | Dibuka 16 Des 2026 menjadi B6 dan B6a | — |
+| HD-05 | C Pemetaan sumber data (23 Data Link Procurement, sistem unit non-GFC) | Data | TA-13 (OQ-PRC-20) | Persiapan migrasi |
+| HD-06 | B1 Struktur proyek & level kontrol RAB. Hierarki proyek fleksibel (cluster, blok, atau tahap); melebihi RAB = peringatan (TA-12, 16 Des 2026) | Keputusan | TA-12 (OQ-FIN-14) | Setelah keputusan manajemen |
+| HD-07 | Entitas Master Jenis Biaya (FR-PU-031) di DOC-19/DOC-20/DOC-22; Master Kontrak di luar go-live (K1) | Data | TA-09 (daftar jenis biaya) | Setelah TA-09; Master Kontrak pasca go-live |
+| HD-08 | Master Cabang dan Master Unit Bisnis untuk dimensi CFG-F03 | Keputusan, lalu Data | TA-17 | Sebelum dimensi dikunci (pra go-live) |
+| HD-09 | Wadah unit properti, PPJB, dan jadwal angsuran; akun persediaan real estat | Keputusan | Di luar go-live (K1); pencatatan sementara: TA-24 | Pasca go-live |
+| HD-10 | Wadah anggaran/RAB (entitas BUDGET) sebagai sumber peringatan FR-PU-030 | Keputusan | TA-12 | Setelah level kontrol ditetapkan |
+| HD-11 | Model kas kecil per cabang (imprest, plafon, sub-akun per cabang) | Keputusan | TA-18 (di-hold 16 Des 2026) | Setelah pembahasan Finance |
+
+---
+
+## 7. Pertanyaan ke Atasan
+
+Daftar ini disusun ulang setelah audit menyeluruh 16 Des 2026. Nomor TA lama dipertahankan agar rujukan di dokumen lain tetap berlaku; TA-14–TA-23 baru dari audit. Pertanyaan dibagi menjadi **Keputusan** (jawaban mengubah rancangan) dan **Data** (jawaban mengisi wadah yang sudah ada, tidak mengubah rancangan).
+
+### 7.1 Keputusan
+
+Diurutkan per divisi. **Catatan 16 Des 2026:** seluruh kode akun masih Usulan sampai workshop COA dan akun dapat ditambah kapan saja tanpa perubahan program (FR-008), sehingga pertanyaan yang hanya menyangkut akun dipindah ke Data (TA-01, TA-16). Bagian Keputusan hanya memuat hal yang mengubah perilaku atau lingkup sistem.
+
+Keputusan dibagi dua: **7.1.1 Lingkup go-live** (fitur/modul apa yang harus siap saat go-live dan prioritasnya) dan **7.1.2 Alur dan aturan proses** (bagaimana proses berjalan di sistem: urutan, penyetuju, perlakuan, struktur master). Di dalam tiap bagian, butir diurutkan per divisi.
+
+#### 7.1.1 Lingkup go-live
+
+**Terjawab 16 Des 2026 (K1):** TA-15, TA-20, TA-21, dan TA-23 tidak masuk go-live (lihat §5.1 K1 dan §7.3). Turunannya menjadi TA-24 di 7.1.2.
+
+#### 7.1.2 Alur dan aturan proses
+
+##### Finance / Accounting
+
+| ID | Pertanyaan | Ke | Terkait / duplikat |
+|---|---|---|---|
+| TA-06 | Apakah booking fee dapat dikembalikan bila batal? Apakah SPK kontraktor memakai retensi? *Status 16 Des 2026: sedang ditanyakan ke Finance/Accounting.* | Finance / Accounting | B9, §5.2 (slot 2121, 2165) |
+| TA-17 | Unit Bisnis memakai node BU di struktur organisasi (ORG_UNIT) atau master tersendiri? Apakah Master Cabang perlu tingkat Area (untuk laporan; penyetuju area cabang sudah digantikan DBO, K4)? *16 Des 2026: konsep dimensi perlu dijelaskan ulang dari awal oleh SA sebelum dijawab.* | Finance / Accounting | A4, B4, HD-08, CFG-F03, TA-14 |
+| TA-18 | Kas kecil per cabang memakai model imprest (plafon tetap, diisi ulang lewat Voucher Pengeluaran)? *Sub-akun 1111.nn per cabang/pemegang kas dibahas di workshop COA (TA-01).* **Hold 16 Des 2026 (HD-11).** | Finance | B6, DOC-10 1111 |
+| TA-24 | (Baru 16 Des 2026, turunan K1) Selama modul unit/PPJB belum ada, bagaimana penerimaan booking fee, DP, dan angsuran properti dicatat di ERP saat go-live: langsung Payment Entry ke akun titipan/uang muka (2121/2122) per pelanggan, atau tetap di sistem unit lama lalu dijurnal ringkas ke ERP secara berkala? | Finance / Accounting, Sales | K1, TA-21, HD-09 |
+
+##### Finance + HR / Organisasi
+
+| ID | Pertanyaan | Ke | Terkait / duplikat |
+|---|---|---|---|
+| TA-14 | *Sebagian terjawab 16 Des 2026 (K4):* standar penyetuju non-PO jenis biaya = staf → SPV → DBO, sementara mengikuti alur departemen lain. Sisa: (a) di sistem, SPV pengaju dipetakan ke role apa (role penyetuju per departemen seperti alur departemen lain, atau atasan dari master karyawan)? (b) Apakah langkah DBO juga berlaku untuk pengajuan HO yang tidak berada di BU/project? (c) Apakah belanja barang lewat non-PO tetap cukup diketahui Kepala Procurement? | Finance, HR/Organisasi | B6, K4, DOC-24 WF-GAP-10, OQ-WF-09 |
+
+##### Procurement
+
+| ID | Pertanyaan | Ke | Terkait / duplikat |
+|---|---|---|---|
+| TA-10 | Field apa yang wajib di master vendor (kategori, status, rating, termin, lead time, rekening bank)? *Sebagian terjawab 16 Des 2026 (TA-10b): rating vendor diperbarui tim Procurement (fitur evaluasi P2, B7).* | Procurement | HD-01, OQ-PRC-19 |
+
+##### Manajemen / PM
+
+| ID | Pertanyaan | Ke | Terkait / duplikat |
+|---|---|---|---|
+| TA-12 | Di level mana anggaran (RAB) dikontrol: proyek, cluster, blok, atau tahap? Siapa pemilik kontrol dan dari mana angka RAB masuk ke sistem (impor dari tim proyek)? *Sebagian terjawab 16 Des 2026: melebihi RAB cukup peringatan.* Audit: belum ada entitas anggaran sebagai sumber peringatan FR-PU-030 | Manajemen / PM, Finance | HD-06, HD-10, OQ-FIN-14, OQ-PRC-02, DOC-26 X-05 |
+
+### 7.2 Data
+
+#### Finance / Accounting
+
+| ID | Data yang dibutuhkan | Ke | Terkait / duplikat |
+|---|---|---|---|
+| TA-01 | Jadwal workshop COA dan siapa yang menyetujui daftar final. Seluruh kode dan nama akun di DOC masih **Usulan**, termasuk slot yang disetujui TA-02 (yang disetujui hanya fungsinya). Agenda: (1) kode dan nama seluruh akun usulan dan slot §5.2; (2) akun uang muka pelanggan non-properti (TA-16); (3) akun utang PPh/BPJS dan beban gaji (tetap perlu walau PPh/BPJS di luar go-live: utangnya dicatat jurnal manual dan setorannya lewat non-PO, K1); (4) akumulasi dan beban penyusutan (saldo awal aset tetap dan jurnal penyusutan manual, K1); (5) akun persediaan real estat (TA-21; dapat ditunda bersama modul unit/PPJB); (6) sub-akun kas kecil per cabang (TA-18) | Finance / Accounting | Status COA, §5.2, TA-15, TA-16, TA-18, TA-21, TA-23 |
+| TA-04 | Nilai batas selisih pelunasan yang boleh dihapus tanpa approval | Finance / Accounting | A3, QD-021 |
+| TA-05 | Daftar rekening bank yang kini dipakai lebih dari satu PT dan jadwal pemisahannya sebelum go-live | Finance | A5 |
+| TA-07a | Nilai ambang eskalasi selisih opname (Rp dan/atau %) ke Controller/Direksi setelah Manager Accounting | Finance / Accounting | A10, CFG-ST08, DOC-10 butir #35, DOC-01 Q6 |
+| TA-09 | (Diperbarui 16 Des 2026) Daftar jenis biaya non-PO beserta akun default dan bukti wajib per jenis. *Sebagian terjawab: pembayaran rutin, termasuk setoran pajak dan BPJS, lewat kategori non-PO; penyetuju mengikuti alur normal (TA-09b). Pertanyaan penyetuju dipindah ke TA-14, slot Utang BPJS ke TA-15* | Finance / Accounting | B6, HD-07 |
+| TA-16 | Akun uang muka pelanggan non-properti (mis. gym, penjualan barang). Karena 2121/2122 disetujui, 2120 menjadi akun grup; usulan anak akun 2123 Uang muka pelanggan lainnya. Dibahas di workshop COA (TA-01) (dipindah dari Keputusan 16 Des 2026: hanya penambahan akun, alur tidak berubah) | Accounting | §5.2, DOC-10 §2.D.1, DOC-19 §6 |
+
+#### Procurement
+
+| ID | Data yang dibutuhkan | Ke | Terkait / duplikat |
+|---|---|---|---|
+| TA-11 | Format kode material (nomor urut sederhana mis. `MAT-000123` dengan klasifikasi lewat kategori, atau kode bermakna) dan wakil Accounting yang ikut menyepakati | Procurement, Accounting | HD-02, OQ-PRC-03 |
+
+#### Manajemen
+
+| ID | Data yang dibutuhkan | Ke | Terkait / duplikat |
+|---|---|---|---|
+| TA-13 | Daftar resmi PT (nama legal, NPWP, status PKP), daftar cabang beserta kode dan area, serta jadwal pemetaan sumber data (23 spreadsheet Procurement, sistem unit non-GFC) | Manajemen, Finance, Procurement | HD-03, HD-05, HD-08, OQ-FIN-01, OQ-PRC-20 |
+
+### 7.3 Sudah terjawab (16 Des 2026)
+
+| ID | Jawaban | Diterapkan di |
+|---|---|---|
+| TA-02 | Slot akun §5.2 disetujui; COA tetap dapat ditambah/diubah Accounting & Finance | §5.2, DOC-02 FR-008, DOC-10 |
+| TA-03 | Dimensi usulan dipakai sebagai standar sementara | A4 |
+| TA-07b | Role baru `ACCOUNTING_MANAGER` menyetujui dan memposting opname | A10 |
+| TA-08 | Voucher boleh dialokasikan ke beberapa PT dengan jurnal antar-PT otomatis | B2, BR-OPS-031 |
+| TA-09b, TA-10b, TA-12 (sebagian) | Penyetuju non-PO mengikuti alur normal; rating vendor oleh tim Procurement; melebihi RAB = peringatan | B6, TA-10, TA-12 |
+| TA-15, TA-20, TA-21, TA-23 | Tidak masuk go-live: PPh/BPJS oleh sistem, Master Kontrak, unit/PPJB, register aset tetap | §5.1 K1 |
+| TA-19 | Amortisasi biaya dibayar di muka berjalan otomatis | §5.1 K2 |
+| TA-22 | Voucher Pengeluaran non-PO dibuat Finance, termasuk Finance cabang di bawah HO | §5.1 K3, DOC-24 WFT-08 |
+| TA-14 (sebagian) | Standar penyetuju non-PO jenis biaya: staf → SPV → DBO | §5.1 K4, DOC-24 WFT-05 |
+
+### 7.4 Pertanyaan terbuka lain di dokumen (rujukan)
+
+Hasil inventaris audit 16 Des 2026 atas seluruh dokumen. Butir di bawah tidak termasuk wadah 1.2.1, tetapi masih terbuka dan dicatat di sini agar ada satu daftar. Butir yang sama di beberapa dokumen dikelompokkan dalam satu baris.
+
+| Topik | ID di dokumen | Jenis | Pemilik |
+|---|---|---|---|
+| Daftar approver per nilai dan jenis transaksi | OQ-FIN-10 = OQ-WF-04 | Keputusan | Manajemen, Finance |
+| Delegasi penyetuju saat berhalangan | OQ-FIN-26, Q-006 (sisa), WF-GAP-07 | Keputusan | Finance, Manajemen |
+| Konsolidasi formal (eliminasi) vs laporan manajemen | OQ-FIN-21, Q-012 (sisa), GAP-04 | Keputusan | Manajemen |
+| Approval voucher FD-09 disatukan ke modul workflow | OQ-WF-01 | Keputusan | Product Owner, Finance |
+| Dokumen yang masuk baseline workflow | OQ-WF-02 | Keputusan | Product Owner, Finance, Operasional |
+| Persetujuan lewat email tanpa login (rekomendasi: tidak) | OQ-WF-05 | Keputusan | Finance, IT/Security |
+| Pembatalan dokumen yang sudah Submitted | OQ-WF-07 | Keputusan | Finance, Operasional |
+| Override workflow per PT | OQ-WF-08 | Keputusan | Finance grup |
+| MR di bawah CFG-PU02 tetap perlu approval? | WF-GAP-06 | Keputusan | Procurement, Finance |
+| Jadwal bayar per kategori dan batas pengajuan 10.00 | OQ-FIN-11 | Keputusan | Finance |
+| Biaya aktual cost control termasuk AP belum dibayar | OQ-FIN-15 | Keputusan | Finance, Accounting |
+| Penyimpanan bukti transfer dan dokumen fisik | OQ-FIN-28 | Keputusan | Finance, Accounting |
+| Struktur transaksi PT Export | OQ-FIN-13 | Keputusan | Finance, Export |
+| Penyetuju perubahan site plan | OQ-FIN-17 | Keputusan | Operasional, Manajemen |
+| Jurnal penutup akhir tahun (FR belum ada) | GAP-01 | Keputusan | Finance, Product Owner |
+| Yurisdiksi/standar akuntansi dan multi-currency | Q-003, Q-004 | Keputusan | Manajemen, Finance |
+| Peran Bu Meta dan DBO di persetujuan SPK | OQ-PRC-08 | Keputusan | Procurement |
+| PR wajib memuat perkiraan nilai? | OQ-PRC-12 | Keputusan | Procurement, Finance |
+| Arti "Order By" HO vs cabang pada PR/PO | OQ-PRC-13 | Keputusan | Procurement |
+| Pengisi kolom approval Form Komparasi | OQ-PRC-14 | Keputusan | Procurement |
+| Pengecualian 3 penawaran: blokir atau peringatan | OQ-PRC-15 | Keputusan | Procurement |
+| KPI dashboard Procurement sebagai laporan atau target | OQ-PRC-18 | Keputusan | Procurement |
+| Template Form PR diganti ke format nomor meeting | OQ-PRC-11 | Keputusan | Procurement |
+| Kontrol tambahan material alam | OQ-PRC-05 (Hold) | Keputusan | Procurement, Internal Audit |
+| SLA per dokumen dan batas waktu pemeriksaan Accounting | OQ-WF-06 ⊃ OQ-FIN-25 | Data | Finance, Accounting |
+| Batas waktu identifikasi penerimaan belum teridentifikasi (akun 2170 sudah disetujui) | OQ-FIN-32 (sisa) | Data | Finance, Accounting |
+| Mekanisme transaksi antar-PT dan alur closing yang berjalan sekarang | OQ-FIN-03, OQ-FIN-22 | Data (as-is) | Accounting |
+| Klarifikasi nama di notulen ("Skarima", "DPO") | OQ-FIN-24 | Data | Penyusun notulen |
+| Format nomor PO final dan contoh dokumen | OQ-PRC-04 | Data | Procurement |
+| Kolom template Voucher Pengeluaran yang berlaku | OQ-PRC-07 | Data | Finance |
+| Format impor KomPIA (Form PR cabang) | OQ-PRC-09 | Data | Procurement |
+
+---
+
+## 8. Penyelarasan Dokumen Turunan yang Belum Dikerjakan
+
+- **Sudah diselaraskan (16 Des 2026):** Kartu Alur Inventory kartu C (swimlane opname), DOC-11 SOP opname, DOC-22 §D, DOC-12, DOC-01 R-BRD-OPS-07, glosarium Kartu, peta pengetahuan dan peta koneksi repo (dibangun ulang).
+- **Matriks permission opname (A10):** selesai 16 Des 2026: role `ACCOUNTING_MANAGER` dan permission `stock_reconciliation.verify` di DOC-09, DOC-10 (CFG-J), DOC-18 §3, DOC-19, DOC-22; WFT-07 direvisi di DOC-24.
+- **Audit menyeluruh 16 Des 2026 (v0.7), sudah diperbaiki:** teks yang bertentangan dengan keputusan §5 (penyetuju opname, penyetuju belanja langsung, batas Rp 500 rb, OQ-OPS-11 NPWP/NITKU, label COA "Ditetapkan") di DOC-01, 02, 04, 05, 09, 10, 11, 12, 13, 18, 19, 20, 21, 22, 23, 26, Kartu P2P, glosarium Kartu, dan register DOC-14; tabel DOC-22 §B.3 yang rusak (Direct Purchase/Voucher Pengeluaran) dan rujukan FR SPK/Voucher; matriks akses DOC-22 §C; urutan riwayat DOC-21; AC-ST-009c dan AC-PU-031d di DOC-03; catatan slot di DOC-16 §4.2; OQ-PRC-10 ditutup (1161); OQ-FIN-32 sebagian terjawab (2170).
+- **Dikerjakan 16 Des 2026 (v0.8):** DOC-04 RTM baris FR-PU-016–031; DOC-03 US-PU-016–US-PU-030 (Usulan); DOC-22 §C kolom `ACCOUNTING_MGR`, `PURCH_SPV`, `PROJECT_MGR` beserta koreksi sel MR/PO/opname; data role Mockup-Menu-Navigation.html (role `ACCOUNTING_MANAGER`, `FINANCE_OFFICER`, `PURCHASE_SUPERVISOR`, `PROJECT_MANAGER`; izin opname, belanja langsung, dan Payment Entry diselaraskan; diubah manual karena TOOL-07 tidak ada di repo); DOC-06 BANK_ACCOUNT atribut `bank_code`, `bank_branch`, `account_holder_name`.
+- **Belum dikerjakan (temuan audit):**
+  - Amortisasi otomatis (K2): FR di DOC-02 dan entitas jadwal amortisasi di DOC-06 belum ada.
+  - Mitigasi cek bayar ganda dengan nomor kontrak berupa teks (K1) belum dirancang (format nomor, peringatan kemiripan).
+  - ERD-Viewer.html belum dibangun ulang untuk atribut BANK_ACCOUNT baru (perlu Python, `tools/build_erd_viewer.py`).
+  - Mockup: menu Voucher Pengeluaran, SPK, dan BAST belum ada karena layarnya belum dialokasikan (SCR belum ada).
+  - Kartu P2P kartu B (swimlane) dan kolom perbandingan baru menampilkan Kepala Procurement; rute jenis biaya (SPV → DBO, K4) belum digambar.
+  - DOC-20 STOCK_RECONCILIATION belum punya field `verified_by`/`approved_by` (atau dinyatakan disimpan di instance workflow).
+  - DOC-21 §3.9 penomoran lokal belum memuat ID DOC-25 (A1–B9, HD, TA) dan DOC-26 (M-, S-, X-, T-); catatan tabrakan A1 vs kode PT `A1`.
+  - DOC-10 §3 contoh user ACCOUNTING_MANAGER hanya satu (PT-C1a).
+- **Penyetuju SPV pengaju (TA-14):** rute jenis biaya kini SPV → DBO (K4) dan scope Cabang tidak lagi diperlukan; role sistem SPV masih terbuka (DOC-24 WF-GAP-10, OQ-WF-09).
+- **Master Jenis Biaya dan master kontrak (HD-07):** baru berupa usulan di DOC-18 FR-PU-031; entitas di DOC-19/DOC-20 dan layar menyusul setelah TA-09 dan TA-20 terjawab.
+- **DOC-19 §4.4 Item Default:** contoh akun default masih memakai kode usulan; tidak berubah karena default tetap per PT.
+
+---
+
+## Riwayat Versi
+
+| Versi | Tanggal | Perubahan |
+|---|---|---|
+| 0.1 | 14 Desember 2026 | Register telaah AL-20..35 dan inventaris 7 objek data. |
+| 0.2 | 16 Desember 2026 | Cakupan 1.2.1 ditegaskan sebagai wadah; §3.1 status wadah; §5 keputusan gap wadah dan slot akun usulan; §6 hold HD-01–HD-06; §7 pertanyaan ke atasan TA-01–TA-13; §8 penyelarasan tertunda. Dokumen turunan diselaraskan: DOC-09, DOC-10, DOC-16, DOC-18, DOC-19, DOC-23, DOC-24, DOC-26. |
+| 0.3 | 16 Desember 2026 | B6 kategori non-PO (satu kategori, dibedakan Jenis Biaya/COA; kontrol kontrak) dan B6a pemisahan CFG-PU02/CFG-PU13; slot akun 1170; HD-04 dibuka; TA-09 diperbarui. Dokumen turunan: DOC-01, 03, 05, 09, 10, 11, 18, 19, 22, 23, 24, 26, Kartu P2P, glosarium Kartu. |
+| 0.4 | 16 Desember 2026 | TA-02 terjawab (slot §5.2 disetujui; aturan perubahan COA), TA-03 terjawab (dimensi standar sementara + catatan di A4), TA-09 sebagian terjawab (pembayaran rutin termasuk pajak/BPJS masuk non-PO). Dokumen turunan: DOC-02 FR-008, DOC-10, DOC-18 FR-PU-031, DOC-23 OQ-FIN-27. |
+| 0.5 | 16 Desember 2026 | TA-09b (penyetuju non-PO mengikuti alur normal: SPV, lalu area cabang bila dari cabang), TA-12 (melebihi RAB = peringatan), TA-10b (rating vendor oleh tim Procurement) sebagian terjawab. Dokumen turunan: DOC-18 FR-PU-030/031, DOC-24 WF-GAP-10 & OQ-WF-09, DOC-26 OQ-PRC-02/19. |
+| 0.6 | 16 Desember 2026 | TA-07b (role baru ACCOUNTING_MANAGER) dan TA-08 (voucher alokasi antar-PT otomatis) terjawab; A10, B2, §3.1, §8. Dokumen turunan: DOC-09, 10, 11, 12, 18, 19, 20, 22, 24 (WFT-05, WFT-07, WFT-08), 26, Kartu Inventory, Kartu P2P, glosarium. |
+| 0.7 | 16 Desember 2026 | Audit menyeluruh: §6 hold diberi kolom Jenis dan Menunggu, HD-07–HD-10 baru; §7 disusun ulang menjadi Keputusan (7.1), Data (7.2), Sudah terjawab (7.3), dan rujukan pertanyaan terbuka lain di dokumen (7.4) dengan duplikat digabung; TA-14–TA-23 baru; TA-09 dipecah (penyetuju → TA-14, slot BPJS → TA-15); §8 temuan audit; baris AL-24, AL-31, dan inventaris #6 diselaraskan. |
+| 0.8 | 16 Desember 2026 | §8: empat temuan audit dikerjakan (RTM FR-PU-016–031, US-PU-016–030, matriks akses DOC-22 §C, data role Mockup, atribut BANK_ACCOUNT DOC-06). |
+| 0.9 | 16 Desember 2026 | §7.1/§7.2 diurutkan per divisi. Seluruh akun Usulan sampai workshop COA: TA-16 dipindah ke Data; slot akun di TA-15, TA-18, TA-21, TA-23 dipindah ke agenda workshop COA (TA-01); bagian Keputusan hanya lingkup/perilaku sistem. |
+| 0.10 | 16 Desember 2026 | §7.1 dipecah menjadi 7.1.1 Lingkup go-live (TA-15, TA-20, TA-21, TA-23) dan 7.1.2 Alur dan aturan proses (TA-06, TA-10, TA-12, TA-14, TA-17, TA-18, TA-19, TA-22), tetap per divisi. |
+| 0.11 | 16 Desember 2026 | Jawaban atasan: K1 lingkup go-live (TA-15, 20, 21, 23 di luar go-live), K2 amortisasi otomatis (TA-19), K3 pembuat voucher non-PO = Finance (TA-22), K4 penyetuju non-PO staf → SPV → DBO (TA-14 sebagian); TA-06 sedang ditanyakan; TA-17 perlu penjelasan ulang; TA-18 di-hold (HD-11); TA-24 baru; agenda workshop COA disesuaikan; §8 |

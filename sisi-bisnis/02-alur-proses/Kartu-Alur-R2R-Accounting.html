@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kartu Alur ERP Isykariman — Record to Report (Accounting &amp; Tutup Buku)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg: #f7f8fa; --panel: #ffffff; --panel-2: #f0f2f6; --line: #e2e5eb; --line-strong: #c3c9d5;
+  --fg: #111a22; --muted: #5a6470; --faint: #848d99; --accent: #1557c0; --accent-soft: #e7effc;
+  --edge: #9aa2b3; --g-fase2_stok: #15803d;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  --sw-proses: #dff3fd; --sw-proses-garis: #2f6fb3;
+  --sw-putus: #fff1b8; --sw-putus-garis: #a2790d;
+  --sw-ujung: #fbe3d6; --sw-ujung-garis: #c2531a;
+  --sw-oto: #e3f6e8; --sw-oto-garis: #2f8a4c;
+  --lj-ungu: #a77bdc; --lj-hijau: #8fc77a; --lj-biru-tua: #6d8ce8; --lj-oranye: #f59a23;
+  --lj-biru: #3fb6e8; --lj-merah: #f39a9a; --lj-kuning: #e9c23d; --lj-abu: #9aa7b6;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #e6ebf2; color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.6; }
+code { font-family: var(--font-mono); font-size: 0.86em; background: var(--panel-2); padding: 1px 5px; border-radius: 4px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+.gulir { overflow-x: auto; }
+table.data { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.data th { text-align: left; font-weight: 600; color: var(--muted); font-size: 11px; text-transform: uppercase; padding: 9px 10px; border-bottom: 1px solid var(--line); background: var(--panel-2); }
+table.data td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.alur-legenda { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0 0 8px; font-size: 13px; color: var(--muted); }
+.alur-legenda span { display: inline-flex; align-items: center; gap: 7px; }
+.alur-legenda i { width: 24px; height: 14px; border: 1.5px solid var(--sw-proses-garis); background: var(--sw-proses); display: inline-block; }
+.alur-legenda .lg-t { border-color: var(--sw-ujung-garis); background: var(--sw-ujung); border-radius: 999px; }
+.alur-legenda .lg-p { width: 16px; height: 16px; margin-inline: 4px; border-color: var(--sw-putus-garis); background: var(--sw-putus); transform: rotate(45deg); }
+.alur-legenda .lg-o { border: 1.5px dashed var(--sw-oto-garis); background: var(--sw-oto); }
+.alur-legenda .lg-a { width: 26px; height: 0; border: 0; border-top: 2px solid var(--edge); background: none; }
+.alur-legenda .lg-b { width: 26px; height: 0; border: 0; border-top: 2px dashed #d97706; background: none; }
+.tanda { font: 600 11px var(--font-mono); letter-spacing: 0.04em; padding: 2px 9px; border-radius: 999px; }
+.tanda.ok { color: var(--g-fase2_stok); background: color-mix(in srgb, var(--g-fase2_stok) 12%, transparent); }
+.alur-gulir { overflow: visible; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--panel); width: max-content; }
+.alur { position: relative; display: grid; grid-template-columns: 46px repeat(var(--kol), minmax(156px, 1fr)); column-gap: 44px; row-gap: 0; min-width: calc(46px + var(--kol) * 200px); padding: 0 24px 0 0; width: max-content; }
+.alur .lajur { --w: var(--lj-abu); grid-column: 1 / -1; position: relative; min-height: 118px; border-bottom: 1px solid var(--line-strong); background: linear-gradient(to right, var(--w) 46px, var(--line-strong) 46px 47px, transparent 47px); }
+.alur .lajur.akhir { border-bottom: 0; }
+.alur .lajur > span { position: absolute; left: 0; top: 0; bottom: 0; width: 46px; display: flex; align-items: center; justify-content: center; writing-mode: vertical-rl; transform: rotate(180deg); font-size: 13px; font-weight: 700; color: #1b2128; white-space: normal; text-align: center; line-height: 1.15; padding-block: 8px; }
+.alur .lj-hijau { --w: var(--lj-hijau); } .alur .lj-biru-tua { --w: var(--lj-biru-tua); } .alur .lj-merah { --w: var(--lj-merah); } .alur .lj-kuning { --w: var(--lj-kuning); } .alur .lj-abu { --w: var(--lj-abu); }
+.alur .n { position: relative; z-index: 2; align-self: center; justify-self: stretch; margin-block: 16px; padding: 10px 12px; border: 1.5px solid var(--sw-proses-garis); border-radius: 2px; background: var(--sw-proses); font-size: 11.5px; line-height: 1.4; color: var(--muted); text-align: center; display: flex; flex-direction: column; justify-content: center; min-height: 58px; }
+.alur .n b { display: block; color: var(--fg); font-size: 12.6px; font-weight: 600; margin: 0; line-height: 1.3; }
+.alur .n.p { min-height: 104px; padding: 22px 26px; border: 0; background: none; font-size: 10.8px; line-height: 1.3; }
+.alur .n.p::before, .alur .n.p::after { content: ''; position: absolute; z-index: -1; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.alur .n.p::before { inset: 0; background: var(--sw-putus-garis); }
+.alur .n.p::after { inset: 2.2px 3px; background: var(--sw-putus); }
+.alur .n.p b { font-size: 11.8px; }
+.alur .n.s { border-color: var(--sw-ujung-garis); background: var(--sw-ujung); border-radius: 999px; padding: 12px 18px; }
+.alur .n.o { border-style: dashed; border-color: var(--sw-oto-garis); background: var(--sw-oto); }
+.alur .n .no { position: absolute; top: -9px; left: -9px; width: 20px; height: 20px; border-radius: 50%; background: var(--fg); color: var(--panel); font: 700 10.5px/20px var(--font-mono); font-style: normal; text-align: center; z-index: 3; }
+.alur .n.p .no { top: 8px; left: 16px; }
+.alur svg.panah { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; overflow: visible; }
+.alur svg.panah path { fill: none; stroke: var(--edge); stroke-width: 1.7; stroke-linejoin: miter; }
+.alur svg.panah path.balik { stroke: #d97706; stroke-dasharray: 5 4; }
+.alur svg.panah text { font: 600 10.5px var(--font-body); fill: var(--muted); paint-order: stroke; stroke: var(--panel); stroke-width: 4px; }
+.alur svg.panah text.balik { fill: #b45309; }
+.ket-tabel { margin: 0; }
+.ket-tabel td:first-child { width: 42px; text-align: center; font: 700 12px var(--font-mono); }
+.ket-tabel td:first-child span { display: inline-block; min-width: 21px; height: 21px; line-height: 21px; border-radius: 50%; background: var(--fg); color: var(--panel); }
+.ket-tabel td:nth-child(2) { white-space: nowrap; }
+.ket-tabel td:nth-child(2) i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 6px; }
+.ket-tabel td { vertical-align: top; font-size: 13.5px; }
+.ket-tabel code { display: inline-block; margin: 3px 6px 0 0; font-size: 11.5px; }
+.ket-tabel em { display: block; font-style: normal; font: 500 11px var(--font-mono); color: var(--faint); margin-top: 3px; }
+.kartu { background: #fff; border-radius: 28px; overflow: hidden; box-shadow: 0 18px 50px rgba(17,26,34,.16), 0 2px 6px rgba(17,26,34,.08); font-family: var(--font-body); color: var(--fg); }
+.k-kepala { position: relative; padding: 40px 48px 36px; color: #fff; background: linear-gradient(120deg, #123f8c 0%, #1557c0 48%, #0f766e 100%); }
+.k-kepala::after { content: ''; position: absolute; right: -80px; top: -120px; width: 420px; height: 420px; border-radius: 50%; background: rgba(255,255,255,.07); }
+.k-kepala .k-alis { color: rgba(255,255,255,.85); font: 600 14px var(--font-mono); letter-spacing: .12em; text-transform: uppercase; margin: 0 0 14px; }
+.k-judul { display: flex; align-items: center; gap: 20px; margin: 0; }
+.k-huruf { flex: none; width: 66px; height: 66px; border-radius: 18px; background: rgba(255,255,255,.16); border: 1.5px solid rgba(255,255,255,.35); display: grid; place-items: center; font: 700 34px var(--font-body); }
+.k-judul h1 { margin: 0; font-size: 31px; line-height: 1.2; font-weight: 700; color: #fff; }
+.k-meta { display: flex; gap: 12px; align-items: center; margin-top: 18px; font-size: 14px; opacity: .95; }
+.k-meta .tanda { background: #fff !important; font-size: 12.5px; padding: 4px 12px; }
+.k-isi { padding: 34px 48px 40px; }
+.k-label { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font: 700 13px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: #1557c0; }
+.k-label::after { content: ''; flex: 1; height: 1px; background: #dde3ec; }
+.k-atas { display: grid; grid-template-columns: 1.25fr 1fr; gap: 36px; margin-bottom: 34px; }
+.k-pengertian { font-size: 15px; line-height: 1.7; color: #2b3540; margin: 0; }
+.k-bagian { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.k-bagian div { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 12px; background: #f4f6fa; border: 1px solid #e3e8ef; font-size: 13px; line-height: 1.4; color: #5a6470; }
+.k-bagian i { flex: none; width: 14px; height: 38px; border-radius: 4px; }
+.k-bagian b { display: block; color: #111a22; font-size: 14px; }
+.k-simbol { margin-top: 18px; }
+.k-diagram { margin-bottom: 34px; }
+.k-kaki { display: flex; justify-content: space-between; padding: 18px 48px; background: #f4f6fa; border-top: 1px solid #e3e8ef; font-size: 13px; color: #848d99; }
+.k-navbar { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; padding: 12px 24px; background: rgba(255,255,255,.94); backdrop-filter: blur(8px); border-bottom: 1px solid #dde3ec; font-size: 14px; }
+.k-navbar b { margin-right: 8px; }
+.k-navbar a { color: #1557c0; text-decoration: none; padding: 5px 12px; border-radius: 999px; background: #e7effc; font-weight: 600; }
+.k-navbar label { margin-left: auto; display: inline-flex; gap: 6px; align-items: center; color: #5a6470; cursor: pointer; }
+.k-daftar { display: flex; flex-direction: column; align-items: safe center; gap: 48px; padding: 36px 20px 60px; }
+.k-bingkai { scroll-margin-top: 70px; }
+.k-bingkai .kartu { transform-origin: top left; }
+@media print { body { background: #fff; } .k-navbar { display: none; } .k-daftar { padding: 0; gap: 0; } .k-bingkai { break-after: page; } .kartu { box-shadow: none; } }
+</style>
+</head>
+<body>
+
+<nav class="k-navbar">
+  <b>R2R · Record to Report</b>
+  <a href="#kartu-a">A · Jurnal Manual &amp; Reversal</a>
+  <a href="#kartu-b">B · Antar-PT &amp; Alokasi Biaya</a>
+  <a href="#kartu-c">C · Tutup &amp; Reopen Periode</a>
+  <span style="color:#c3c9d5">|</span>
+  <a href="Kartu-Alur-P2P-MR-to-Accounting.html" style="background:#f0f2f6;color:#111a22;">P2P</a>
+  <a href="Kartu-Alur-O2C-Penjualan.html" style="background:#f0f2f6;color:#111a22;">O2C</a>
+  <a href="Kartu-Alur-Inventory-Persediaan.html" style="background:#f0f2f6;color:#111a22;">Inventory</a>
+  <a href="Kartu-Alur-Treasury-Kas-Bank.html" style="background:#f0f2f6;color:#111a22;">Treasury</a>
+  <label><input type="checkbox" id="asli"> Ukuran asli (100%)</label>
+</nav>
+
+<main class="k-daftar">
+
+<!-- ==================== KARTU A: JURNAL MANUAL & REVERSAL ==================== -->
+<div class="k-bingkai" id="kartu-a">
+  <div class="kartu">
+    <header class="k-kepala">
+      <p class="k-alis">ERP ISYKARIMAN GROUP · VOUCHER MANUAL, APPROVAL FD-09 &amp; REVERSAL</p>
+      <div class="k-judul"><div class="k-huruf">A</div><h1>Jurnal Manual: Draft → Approval (FD-09) → Posted GL_ENTRY → Koreksi Reversal (FD-11)</h1></div>
+      <div class="k-meta"><span class="tanda ok">TO-BE DITETAPKAN</span><span>Swimlane 3 peran · Acuan DOC-08 §2.2–2.3, DOC-22 §D.4 &amp; DOC-09 (FD-08–FD-11)</span></div>
+    </header>
+    <div class="k-isi">
+      <div class="k-atas">
+        <section>
+          <p class="k-label">Pengertian</p>
+          <p class="k-pengertian">Siklus hidup jurnal manual (penyesuaian, akrual, koreksi). Setiap voucher wajib <b>seimbang per Project</b> (<code>BR-017</code>) pada periode <code>OPEN</code>. Persetujuan dikontrol <code>SOD-01</code> (tanpa self-approval) dan <code>SOD-02</code> (satu user satu tahap). Setelah <code>POSTED</code>, data <code>GL_ENTRY</code> bersifat <b><i>immutable</i></b> (tidak ada <code>UPDATE/DELETE</code>, <code>MC-06</code>); koreksi wajib melalui <b>Reversal (<code>FD-11</code>)</b> lalu buat voucher koreksi baru.</p>
+          <div class="k-simbol"><p class="k-label">Simbol</p><div class="alur-legenda"><span><i class="lg-t"></i>Mulai / Selesai</span><span><i class="lg-n"></i>Langkah / proses</span><span><i class="lg-p"></i>Keputusan</span><span><i class="lg-o"></i>Otomatis sistem (GL)</span><span><i class="lg-a"></i>Urutan</span><span><i class="lg-b"></i>Dikembalikan</span></div></div>
+        </section>
+        <section>
+          <p class="k-label">Bagian (lajur) &amp; peran</p>
+          <div class="k-bagian">
+            <div><i style="background:#f39a9a"></i><span><b>Accounting</b><code>ACCOUNTANT</code> (buat voucher <code>SCR-11/12</code>, ajukan reversal)</span></div>
+            <div><i style="background:#8fc77a"></i><span><b>Approver</b><code>APPROVER</code> (setujui voucher <code>FD-09</code>; <code>SOD-01/02</code>)</span></div>
+            <div><i style="background:#9aa7b6"></i><span><b>Sistem (GL)</b>Penomoran <code>VN-002</code>, <code>GL_ENTRY</code> &amp; Reversal <code>FD-11</code></span></div>
+          </div>
+        </section>
+      </div>
+      <section class="k-diagram"><p class="k-label">Diagram alur</p><div class="alur-gulir"><div class="alur" style="--kol: 8;" id="alur-a"><svg class="panah" aria-hidden="true"></svg>
+        <div class="lajur lj-merah" style="grid-row:1"><span>Accounting</span></div>
+        <div class="lajur lj-hijau" style="grid-row:2"><span>Approver</span></div>
+        <div class="lajur lj-abu akhir" style="grid-row:3"><span>Sistem (GL)</span></div>
+        <div class="n s" id="a0" style="grid-row:1;grid-column:2" data-ke="a1"><b>Butuh jurnal manual</b></div>
+        <div class="n" id="a1" style="grid-row:1;grid-column:3" data-ke="a2"><i class="no">1</i><b>Buat &amp; submit Voucher</b></div>
+        <div class="n p" id="a2" style="grid-row:2;grid-column:4" data-ke="a3:Ya;a1:Tolak:balik"><i class="no">2</i><b>Approve Voucher (FD-09)?</b></div>
+        <div class="n o" id="a3" style="grid-row:3;grid-column:5" data-ke="a4"><i class="no">3</i><b>Post ke GL_ENTRY</b></div>
+        <div class="n p" id="a4" style="grid-row:1;grid-column:6" data-ke="a5:Ya (salah);a6:Tidak (benar)"><i class="no">4</i><b>Perlu koreksi?</b></div>
+        <div class="n o" id="a5" style="grid-row:3;grid-column:7" data-ke="a5b"><i class="no">5</i><b>Post Reversal (FD-11)</b></div>
+        <div class="n" id="a5b" style="grid-row:1;grid-column:8" data-ke="a6"><i class="no">6</i><b>Buat voucher koreksi baru</b></div>
+        <div class="n s" id="a6" style="grid-row:3;grid-column:9"><b>Tercatat final di GL</b></div>
+      </div></div></section>
+      <section class="k-tabel"><p class="k-label">Langkah &amp; keterangan</p><div class="panel gulir ket-tabel"><table class="data"><thead><tr><th>No</th><th>Lajur</th><th>Langkah</th><th>Keterangan &amp; Kontrol Audit</th></tr></thead><tbody>
+        <tr><td>–</td><td><i style="background:#f39a9a"></i>Accounting</td><td><b>Butuh jurnal manual</b> <small>(mulai)</small></td><td>Transaksi non-operasional (akrual, penyesuaian, penyusutan, dll.).</td></tr>
+        <tr><td><span>1</span></td><td><i style="background:#f39a9a"></i>Accounting</td><td><b>Buat &amp; submit Voucher</b></td><td>Header PT &amp; tanggal pada periode <code>OPEN</code>; baris debit/kredit wajib seimbang per Project (<code>BR-017</code>).<em>SCR-11, SCR-12</em></td></tr>
+        <tr><td><span>2</span></td><td><i style="background:#8fc77a"></i>Approver</td><td><b>Approve Voucher (FD-09)?</b> <small>(keputusan)</small></td><td>Ditolak bila self-approval (<code>SOD-01</code>) atau user sama menyetujui 2 step (<code>SOD-02</code>). Bila ditolak, kembali ke Draft dengan alasan.</td></tr>
+        <tr><td><span>3</span></td><td><i style="background:#9aa7b6"></i>Sistem (GL)</td><td><b>Post ke GL_ENTRY</b> <small>(otomatis)</small></td><td>Nomor resmi <code>JV/{FY}/{#####}</code> diambil saat posting (<code>VN-002</code>). Immutable (<code>MC-06</code>).</td></tr>
+        <tr><td><span>4</span></td><td><i style="background:#f39a9a"></i>Accounting</td><td><b>Perlu koreksi?</b> <small>(keputusan)</small></td><td>Voucher <code>POSTED</code> tidak dapat diubah atau dihapus.</td></tr>
+        <tr><td><span>5</span></td><td><i style="background:#9aa7b6"></i>Sistem (GL)</td><td><b>Post Reversal (FD-11)</b> <small>(otomatis)</small></td><td>Menerbitkan voucher balik penuh <code>RV/{FY}/{#####}</code> tertaut ke voucher asal.</td></tr>
+        <tr><td><span>6</span></td><td><i style="background:#f39a9a"></i>Accounting</td><td><b>Buat voucher koreksi baru</b></td><td>Input ulang voucher yang benar melalui alur approval normal.</td></tr>
+        <tr><td>–</td><td><i style="background:#9aa7b6"></i>Sistem (GL)</td><td><b>Tercatat final di GL</b> <small>(selesai)</small></td><td>Siap masuk laporan dan penutupan periode.</td></tr>
+      </tbody></table></div></section>
+    </div>
+    <footer class="k-kaki"><span>ERP Isykariman Group · Jurnal Manual &amp; Reversal</span><span>Dokumen operasional (PR/PI/DN/SI) masuk otomatis via FD-17 tanpa approval FD-09</span></footer>
+  </div>
+</div>
+
+<!-- ==================== KARTU B: JURNAL ANTAR-PT & ALOKASI BIAYA BERSAMA ==================== -->
+<div class="k-bingkai" id="kartu-b">
+  <div class="kartu">
+    <header class="k-kepala">
+      <p class="k-alis">ERP ISYKARIMAN GROUP · INTERCOMPANY &amp; ALOKASI BIAYA BERSAMA (FD-30 / FD-32)</p>
+      <div class="k-judul"><div class="k-huruf">B</div><h1>Jurnal Antar-PT Berpasangan (1130/2140) &amp; Alokasi Biaya Bersama Project (Umum – PT x)</h1></div>
+      <div class="k-meta"><span class="tanda ok">TO-BE DITETAPKAN</span><span>Swimlane 3 peran · Acuan DOC-08 §2.8, SWL-16, D-ORG-09, D-ORG-18 &amp; SOP-24/26</span></div>
+    </header>
+    <div class="k-isi">
+      <div class="k-atas">
+        <section>
+          <p class="k-label">Pengertian</p>
+          <p class="k-pengertian">Menangani dua skenario lintas-entitas &amp; lintas-project: (1) <b>Jurnal Antar-PT Berpasangan (<code>FR-056</code>, <code>SWL-16</code>)</b> saat satu PT menalangi/membayar untuk PT lain — membentuk <b>2 voucher bertaut otomatis</b> (PT pembayar <code>D 1130</code>, PT tertalang <code>K 2140</code>) dalam 1 transaksi tanpa approval ulang PT lawan (<code>D-ORG-18</code>); dan (2) <b>Alokasi Biaya Bersama (<code>FD-32</code>, <code>SOP-24</code>)</b> memindahkan biaya bulanan dari project penampung <i>"Umum – PT x"</i> ke masing-masing project memakai <code>JOURNAL_TEMPLATE</code> (<code>CFG-Q08</code>).</p>
+          <div class="k-simbol"><p class="k-label">Simbol</p><div class="alur-legenda"><span><i class="lg-t"></i>Mulai / Selesai</span><span><i class="lg-n"></i>Langkah / proses</span><span><i class="lg-p"></i>Keputusan</span><span><i class="lg-o"></i>Otomatis sistem (GL)</span><span><i class="lg-a"></i>Urutan</span></div></div>
+        </section>
+        <section>
+          <p class="k-label">Bagian (lajur) &amp; peran</p>
+          <div class="k-bagian">
+            <div><i style="background:#f39a9a"></i><span><b>Accounting</b><code>ACCOUNTANT</code> (pilih <code>JOURNAL_TEMPLATE</code> di <code>SCR-36</code>)</span></div>
+            <div><i style="background:#8fc77a"></i><span><b>Approver</b><code>APPROVER</code> (setujui voucher di PT asal; tanpa approval PT lawan)</span></div>
+            <div><i style="background:#9aa7b6"></i><span><b>Sistem (GL)</b>Post 2 voucher bertaut (<code>1130/2140</code>) atau alokasi per Project</span></div>
+          </div>
+        </section>
+      </div>
+      <section class="k-diagram"><p class="k-label">Diagram alur</p><div class="alur-gulir"><div class="alur" style="--kol: 7;" id="alur-b"><svg class="panah" aria-hidden="true"></svg>
+        <div class="lajur lj-merah" style="grid-row:1"><span>Accounting</span></div>
+        <div class="lajur lj-hijau" style="grid-row:2"><span>Approver</span></div>
+        <div class="lajur lj-abu akhir" style="grid-row:3"><span>Sistem (GL)</span></div>
+        <div class="n s" id="b0" style="grid-row:1;grid-column:2" data-ke="b1"><b>Transaksi antar-PT / biaya bersama</b></div>
+        <div class="n p" id="b1" style="grid-row:1;grid-column:3" data-ke="b2:Antar-PT (1130/2140);b3:Alokasi biaya bersama"><i class="no">1</i><b>Jenis template?</b></div>
+        <div class="n" id="b2" style="grid-row:1;grid-column:4" data-ke="b4"><i class="no">2</i><b>Input Jurnal Antar-PT</b></div>
+        <div class="n" id="b3" style="grid-row:1;grid-column:5" data-ke="b4"><i class="no">3</i><b>Jalankan Template Alokasi</b></div>
+        <div class="n" id="b4" style="grid-row:2;grid-column:6" data-ke="b5"><i class="no">4</i><b>Approve Voucher (PT Asal)</b></div>
+        <div class="n o" id="b5" style="grid-row:3;grid-column:7" data-ke="b6"><i class="no">5</i><b>Post Pasangan / Alokasi GL</b></div>
+        <div class="n s" id="b6" style="grid-row:3;grid-column:8"><b>Saldo PT &amp; Project seimbang</b></div>
+      </div></div></section>
+      <section class="k-tabel"><p class="k-label">Langkah &amp; keterangan</p><div class="panel gulir ket-tabel"><table class="data"><thead><tr><th>No</th><th>Lajur</th><th>Langkah</th><th>Keterangan &amp; Dampak Akuntansi</th></tr></thead><tbody>
+        <tr><td>–</td><td><i style="background:#f39a9a"></i>Accounting</td><td><b>Transaksi antar-PT / biaya bersama</b> <small>(mulai)</small></td><td>Pembayaran lintas PT oleh PT lain atau pembagian biaya overhead dari project "Umum – PT x".</td></tr>
+        <tr><td><span>1</span></td><td><i style="background:#f39a9a"></i>Accounting</td><td><b>Jenis template?</b> <small>(keputusan)</small></td><td>Memilih <code>JOURNAL_TEMPLATE</code> (<code>SCR-36</code>, <code>CFG-Q08</code>).</td></tr>
+        <tr><td><span>2</span></td><td><i style="background:#f39a9a"></i>Accounting</td><td><b>Input Jurnal Antar-PT</b></td><td>Isi PT asal, PT lawan, akun, dan project masing-masing PT. Satu voucher tidak boleh mencampur rekening dua PT (<code>ACC-VAL-039</code>).</td></tr>
+        <tr><td><span>3</span></td><td><i style="background:#f39a9a"></i>Accounting</td><td><b>Jalankan Template Alokasi</b></td><td>Membagi saldo biaya bulanan dari project <i>"Umum – PT x"</i> ke project aktif berdasarkan rasio/nominal default (<code>SOP-24</code>).</td></tr>
+        <tr><td><span>4</span></td><td><i style="background:#8fc77a"></i>Approver</td><td><b>Approve Voucher (PT Asal)</b></td><td>Persetujuan cukup di PT asal; pasangan di PT lawan terbit otomatis tanpa approval ulang (<code>D-ORG-18</code>).</td></tr>
+        <tr><td><span>5</span></td><td><i style="background:#9aa7b6"></i>Sistem (GL)</td><td><b>Post Pasangan / Alokasi GL</b> <small>(otomatis)</small></td><td><code>Antar-PT: PT Asal D 1130 · K 1112.nn | PT Lawan D Beban/2110 · K 2140</code><code>Alokasi: D Beban (Project Tujuan) · K Beban (Umum – PT x)</code></td></tr>
+        <tr><td>–</td><td><i style="background:#9aa7b6"></i>Sistem (GL)</td><td><b>Saldo PT &amp; Project seimbang</b> <small>(selesai)</small></td><td>Pasangan <code>1130</code> dan <code>2140</code> siap dieliminasi pada laporan konsolidasi grup.</td></tr>
+      </tbody></table></div></section>
+    </div>
+    <footer class="k-kaki"><span>ERP Isykariman Group · Jurnal Antar-PT &amp; Alokasi Biaya Bersama</span><span>Angka di kotak = nomor langkah pada tabel</span></footer>
+  </div>
+</div>
+
+<!-- ==================== KARTU C: TUTUP PERIODE & REOPEN ==================== -->
+<div class="k-bingkai" id="kartu-c">
+  <div class="kartu">
+    <header class="k-kepala">
+      <p class="k-alis">ERP ISYKARIMAN GROUP · CLOSING BULANAN &amp; REOPEN AUDITABLE (FD-14)</p>
+      <div class="k-judul"><div class="k-huruf">C</div><h1>Tutup Periode Bulanan: Checklist Blocking → Kunci CLOSED → Laporan → Reopen Ber-Alasan</h1></div>
+      <div class="k-meta"><span class="tanda ok">TO-BE DITETAPKAN</span><span>Swimlane 3 peran · Acuan DOC-08 §2.5, SWL-08, FD-14 &amp; DOC-18 §13</span></div>
+    </header>
+    <div class="k-isi">
+      <div class="k-atas">
+        <section>
+          <p class="k-label">Pengertian</p>
+          <p class="k-pengertian">Penutupan periode bulanan per PT dikendalikan <b>Checklist Blocking (`FD-14`)</b>: periode tidak dapat ditutup bila masih ada dokumen operasional `Draft`, antrean repost gagal, selisih Persediaan `1150` vs Buku Stok ≠ 0, saldo `2150/2155` mengendap lama, akun saldo awal `3900` ≠ 0, atau rekonsiliasi bank belum ditandatangani (`CL-07`). Periode `CLOSED` hanya dapat dibuka kembali (*reopen*) oleh `CONTROLLER` dengan alasan tercatat di `AUDIT_EVENT`.</p>
+          <div class="k-simbol"><p class="k-label">Simbol</p><div class="alur-legenda"><span><i class="lg-t"></i>Mulai / Selesai</span><span><i class="lg-n"></i>Langkah / proses</span><span><i class="lg-p"></i>Keputusan</span><span><i class="lg-o"></i>Otomatis sistem</span><span><i class="lg-a"></i>Urutan</span><span><i class="lg-b"></i>Tindak lanjut / Reopen</span></div></div>
+        </section>
+        <section>
+          <p class="k-label">Bagian (lajur) &amp; peran</p>
+          <div class="k-bagian">
+            <div><i style="background:#6d8ce8"></i><span><b>Controller</b><code>CONTROLLER</code> (jalankan checklist, tutup &amp; reopen <code>SCR-15</code>)</span></div>
+            <div><i style="background:#f39a9a"></i><span><b>Tim Ops / Treasury</b><code>ACCOUNTANT</code> · <code>STOCK_MGR</code> · <code>GROUP_TREASURY</code> (selesaikan item gagal)</span></div>
+            <div><i style="background:#9aa7b6"></i><span><b>Sistem (GL)</b>Evaluasi checklist otomatis, kunci <code>CLOSED</code>, catat <code>AUDIT_EVENT</code></span></div>
+          </div>
+        </section>
+      </div>
+      <section class="k-diagram"><p class="k-label">Diagram alur</p><div class="alur-gulir"><div class="alur" style="--kol: 8;" id="alur-c"><svg class="panah" aria-hidden="true"></svg>
+        <div class="lajur lj-biru-tua" style="grid-row:1"><span>Controller</span></div>
+        <div class="lajur lj-merah" style="grid-row:2"><span>Tim Ops / Trs</span></div>
+        <div class="lajur lj-abu akhir" style="grid-row:3"><span>Sistem (GL)</span></div>
+        <div class="n s" id="c0" style="grid-row:1;grid-column:2" data-ke="c1"><b>Akhir bulan / closing</b></div>
+        <div class="n" id="c1" style="grid-row:1;grid-column:3" data-ke="c2"><i class="no">1</i><b>Jalankan Checklist Closing</b></div>
+        <div class="n p" id="c2" style="grid-row:3;grid-column:4" data-ke="c3:Lolos 100%;c2x:Ada blocking gagal:balik"><i class="no">2</i><b>Semua blocking lolos?</b></div>
+        <div class="n" id="c2x" style="grid-row:2;grid-column:4" data-ke="c1"><i class="no">3</i><b>Selesaikan selisih / CL-07</b></div>
+        <div class="n" id="c3" style="grid-row:1;grid-column:5" data-ke="c4"><i class="no">4</i><b>Klik Tutup Periode</b></div>
+        <div class="n o" id="c4" style="grid-row:3;grid-column:6" data-ke="c5"><i class="no">5</i><b>Kunci CLOSED &amp; Laporan</b></div>
+        <div class="n p" id="c5" style="grid-row:1;grid-column:7" data-ke="c6:Ya (Reopen ber-alasan):balik;c7:Tidak (final)"><i class="no">6</i><b>Butuh penyesuaian audit?</b></div>
+        <div class="n" id="c6" style="grid-row:1;grid-column:8" data-ke="c1"><i class="no">7</i><b>Reopen + alasan audit</b></div>
+        <div class="n s" id="c7" style="grid-row:3;grid-column:9"><b>Laporan Keuangan Final</b></div>
+      </div></div></section>
+      <section class="k-tabel"><p class="k-label">Langkah &amp; keterangan</p><div class="panel gulir ket-tabel"><table class="data"><thead><tr><th>No</th><th>Lajur</th><th>Langkah</th><th>Keterangan &amp; Kontrol Audit</th></tr></thead><tbody>
+        <tr><td>–</td><td><i style="background:#6d8ce8"></i>Controller</td><td><b>Akhir bulan / closing</b> <small>(mulai)</small></td><td>Jadwal tutup buku bulanan per Company (PT).</td></tr>
+        <tr><td><span>1</span></td><td><i style="background:#6d8ce8"></i>Controller</td><td><b>Jalankan Checklist Closing</b></td><td>Buka layar Period Closing (<code>SCR-15</code>) untuk mengecek seluruh syarat otomatis &amp; manual.</td></tr>
+        <tr><td><span>2</span></td><td><i style="background:#9aa7b6"></i>Sistem (GL)</td><td><b>Semua blocking lolos?</b> <small>(keputusan)</small></td><td>Menahan: dokumen belum selesai, repost gagal, <code>1150</code> ≠ stok (CL-09–CL-11, usulan) dan rekonsiliasi bank (CL-07). Peringatan saja: saldo <code>2150/2155</code> lama (CL-12) dan <code>3900</code> ≠ 0 (CL-05).</td></tr>
+        <tr><td><span>3</span></td><td><i style="background:#f39a9a"></i>Tim Ops / Trs</td><td><b>Selesaikan selisih / CL-07</b></td><td>Accounting/Gudang/Treasury menuntaskan dokumen tertunda atau rekonsiliasi bank, lalu checklist dijalankan ulang.</td></tr>
+        <tr><td><span>4</span></td><td><i style="background:#6d8ce8"></i>Controller</td><td><b>Klik Tutup Periode</b></td><td>Mengonfirmasi penutupan periode PT.</td></tr>
+        <tr><td><span>5</span></td><td><i style="background:#9aa7b6"></i>Sistem (GL)</td><td><b>Kunci CLOSED &amp; Laporan</b> <small>(otomatis)</small></td><td>Periode dikunci (<code>CLOSED</code>); segala posting baru pada periode itu ditolak. Laporan Neraca, Laba Rugi, Arus Kas &amp; Konsolidasi tersedia (<code>SCR-16–19, SCR-33</code>).</td></tr>
+        <tr><td><span>6</span></td><td><i style="background:#6d8ce8"></i>Controller</td><td><b>Butuh penyesuaian audit?</b> <small>(keputusan)</small></td><td>Jika setelah tutup buku ada temuan audit material, hanya <code>CONTROLLER</code> yang dapat membuka kembali periode.</td></tr>
+        <tr><td><span>7</span></td><td><i style="background:#6d8ce8"></i>Controller</td><td><b>Reopen + alasan audit</b></td><td>Wajib mengisi alasan (tercatat di <code>AUDIT_EVENT</code>); setelah jurnal penyesuaian diposting, periode wajib melewati checklist &amp; ditutup ulang.</td></tr>
+        <tr><td>–</td><td><i style="background:#9aa7b6"></i>Sistem (GL)</td><td><b>Laporan Keuangan Final</b> <small>(selesai)</small></td><td>Laporan resmi manajemen &amp; auditor terkunci.</td></tr>
+      </tbody></table></div></section>
+    </div>
+    <footer class="k-kaki"><span>ERP Isykariman Group · Tutup Periode &amp; Reopen Auditable</span><span>Angka di kotak = nomor langkah pada tabel</span></footer>
+  </div>
+</div>
+
+</main>
+<script>
+(() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs = {}) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); return e; };
+  function gambarPanah(alur, idx) {
+    const svg = alur.querySelector('svg.panah'); svg.innerHTML = '';
+    const mkId = 'mk' + idx, mkBId = 'mkb' + idx;
+    const defs = el('defs');
+    const mk = el('marker', { id: mkId, viewBox: '0 0 10 10', refX: '9', refY: '5', markerWidth: '7', markerHeight: '7', orient: 'auto-start-reverse' });
+    mk.appendChild(el('path', { d: 'M0,0 L10,5 L0,10 z', style: 'fill:var(--edge)' }));
+    const mkb = el('marker', { id: mkBId, viewBox: '0 0 10 10', refX: '9', refY: '5', markerWidth: '7', markerHeight: '7', orient: 'auto-start-reverse' });
+    mkb.appendChild(el('path', { d: 'M0,0 L10,5 L0,10 z', style: 'fill:#d97706' }));
+    defs.append(mk, mkb); svg.appendChild(defs);
+    const base = alur.getBoundingClientRect();
+    const box = node => { const r = node.getBoundingClientRect(); return { l: r.left - base.left, r: r.right - base.left, t: r.top - base.top, b: r.bottom - base.top, cx: (r.left + r.right) / 2 - base.left, cy: (r.top + r.bottom) / 2 - base.top, row: parseInt(node.style.gridRow, 10), col: parseInt(node.style.gridColumn, 10) }; };
+    alur.querySelectorAll('.n[data-ke]').forEach(src => {
+      const s = box(src);
+      src.dataset.ke.split(';').filter(Boolean).forEach(spec => {
+        const [tid, label = '', tipe = ''] = spec.split(':');
+        const dst = alur.querySelector('#' + tid); if (!dst) return;
+        const d = box(dst), balik = tipe === 'balik';
+        let pts = [], tx = 0, ty = 0, anchor = 'start';
+        if (src.id === 'a4' && tid === 'a6') { const y0 = Math.min(s.t, box(alur.querySelector('#a5b')).t) - 10; pts = [[s.cx, s.t], [s.cx, y0], [d.cx, y0], [d.cx, d.t]]; tx = s.cx + 8; ty = y0 - 4; }
+        else if (src.id === 'c3' && tid === 'c4') { pts = [[s.r, s.cy], [d.cx, s.cy], [d.cx, d.t]]; }
+        else if (src.id === 'a4' && tid === 'a5') { pts = [[s.cx, s.b], [s.cx, d.cy], [d.l, d.cy]]; tx = s.cx + 7; ty = s.b + 18; }
+        else if (src.id === 'b1' && tid === 'b3') { const ty0 = s.t - 10; pts = [[s.cx, s.t], [s.cx, ty0], [d.cx, ty0], [d.cx, d.t]]; tx = s.cx + 8; ty = ty0 - 4; }
+        else if (src.id === 'b2' && tid === 'b4') { pts = [[s.cx, s.b], [s.cx, d.cy], [d.l, d.cy]]; }
+        else if (src.id === 'b3' && tid === 'b4') { pts = [[s.r, s.cy], [d.cx, s.cy], [d.cx, d.t]]; }
+        else if (src.id === 'c2x' && tid === 'c1') { pts = [[s.cx, s.t], [s.cx, d.cy], [d.r, d.cy]]; }
+        else if (src.id === 'c6' && tid === 'c1') { const ty0 = Math.min(...[...alur.querySelectorAll('.n')].map(n => box(n).t)) - 10; pts = [[s.cx, s.t], [s.cx, ty0], [d.cx, ty0], [d.cx, d.t]]; }
+        else if (src.id === 'c5' && tid === 'c7') { pts = [[s.cx, s.b], [s.cx, d.cy], [d.l, d.cy]]; tx = s.cx + 7; ty = s.b + 18; }
+        else if (s.row === d.row && d.col > s.col) { pts = [[s.r, s.cy], [d.l, d.cy]]; tx = s.r + 8; ty = s.cy - 7; }
+        else if (s.col === d.col && d.row > s.row) { pts = [[s.cx, s.b], [d.cx, d.t]]; tx = s.cx + 7; ty = s.b + 22; }
+        else if (s.col === d.col && d.row < s.row) { pts = [[s.cx, s.t], [d.cx, d.b]]; tx = s.cx + 7; ty = (s.t + d.b) / 2 + 4; }
+        else if (balik && s.col - d.col === 1 && s.row - d.row === 1) { pts = [[s.cx, s.t], [s.cx, d.cy], [d.r, d.cy]]; tx = s.cx + 7; ty = s.t - 8; }
+        else if (balik && d.col < s.col && d.row < s.row) { pts = [[s.l, s.cy], [d.cx, s.cy], [d.cx, d.b]]; tx = s.l - 8; ty = s.cy - 7; anchor = 'end'; }
+        else if (d.col > s.col && d.row > s.row) { if (src.classList.contains('p') || s.row === 1) { pts = [[s.cx, s.b], [s.cx, d.cy], [d.l, d.cy]]; tx = s.cx + 7; ty = s.b + 20; } else { pts = [[s.r, s.cy], [d.cx, s.cy], [d.cx, d.t]]; tx = s.r + 8; ty = s.cy - 7; } }
+        else if (d.col > s.col && d.row < s.row) { if (src.classList.contains('o')) { const mx = (s.r + d.l) / 2; pts = [[s.r, s.cy], [mx, s.cy], [mx, d.cy], [d.l, d.cy]]; tx = s.r + 6; ty = s.cy - 7; } else { pts = [[s.r, s.cy], [d.cx, s.cy], [d.cx, d.b]]; tx = s.r + 8; ty = s.cy - 7; } }
+        if (!pts.length) return;
+        const path = el('path', { d: pts.map((p, i) => (i === 0 ? 'M' : 'L') + p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' '), 'marker-end': `url(#${balik ? mkBId : mkId})` });
+        if (balik) path.setAttribute('class', 'balik');
+        svg.appendChild(path);
+        if (label) { const t = el('text', { x: tx.toFixed(1), y: ty.toFixed(1), 'text-anchor': anchor }); if (balik) t.setAttribute('class', 'balik'); t.textContent = label; svg.appendChild(t); if (s.row === d.row && d.col > s.col && tx + t.getComputedTextLength() > d.l - 2) { t.setAttribute('x', (d.cx - 6).toFixed(1)); t.setAttribute('y', (d.b + 14).toFixed(1)); t.setAttribute('text-anchor', 'end'); } }
+      });
+    });
+  }
+  const asli = document.getElementById('asli');
+  function tataSemua() {
+    document.querySelectorAll('.k-bingkai').forEach(b => { const k = b.querySelector('.kartu'); k.style.transform = ''; b.style.width = ''; b.style.height = ''; });
+    document.querySelectorAll('.k-bingkai').forEach((b, idx) => { const k = b.querySelector('.kartu'), alur = k.querySelector('.alur'); if (!alur) return; k.style.width = (alur.scrollWidth + 98) + 'px'; gambarPanah(alur, idx); });
+    document.querySelectorAll('.k-bingkai').forEach(b => { const k = b.querySelector('.kartu'), w = k.offsetWidth, h = k.offsetHeight, s = asli.checked ? 1 : Math.min(1, (document.documentElement.clientWidth - 40) / w); k.style.transform = s < 1 ? 'scale(' + s + ')' : ''; b.style.width = (w * s) + 'px'; b.style.height = (h * s) + 'px'; });
+  }
+  asli.addEventListener('change', tataSemua); window.addEventListener('resize', tataSemua); window.addEventListener('beforeprint', () => { asli.checked = false; tataSemua(); });
+  (document.fonts?.ready || Promise.resolve()).then(tataSemua); tataSemua();
+})();
+</script>
+<script src="kartu-glosarium.js"></script>
+</body>
+</html>
