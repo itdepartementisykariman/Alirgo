@@ -5,7 +5,7 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Aktif. Diperbarui setiap kali dokumen atau file proyek berubah |
-| Versi | 2.66 |
+| Versi | 2.67 |
 | Tanggal | 17 Desember 2026 |
 | Pemilik | System Analyst / Functional Consultant |
 
@@ -33,7 +33,7 @@
 | DOC-11 | `SOP-dan-Panduan-Pengguna_DOC-11.md` | SOP / User Manual (termasuk SOP-27–SOP-37; SOP-34–37 draft) | 0.12.1 | 17 Des 2026 | Draft | Pengguna Finance, Sales, Purchasing, Gudang |
 | DOC-12 | `Panduan-Engineering_DOC-12.md` | Engineering Handover Guide (pintu masuk developer; §11 butir Perlu konfirmasi/Ditahan) | 0.10.2 | 17 Des 2026 | Draft, siap dibaca developer dengan catatan §11 | Tim Fullstack Engineering |
 | DOC-13 | `Struktur-Organisasi_DOC-13.md` | Catatan Teknis Struktur Organisasi Berjenjang (D-ORG-01–19) | 1.6.3 | 17 Des 2026 | **Disetujui**, diterapkan ke baseline | Product Owner, Finance, Engineering |
-| DOC-14 | `Daftar-Versi-Dokumen_DOC-14.md` | Document Register dan Riwayat Versi (dokumen ini) | 2.66 | 17 Des 2026 | Aktif | Semua |
+| DOC-14 | `Daftar-Versi-Dokumen_DOC-14.md` | Document Register dan Riwayat Versi (dokumen ini) | 2.67 | 17 Des 2026 | Aktif | Semua |
 | DOC-15 | `Analisis-Dashboard-Grup_DOC-15.md` | Analisis Kesenjangan dan Spesifikasi Dashboard Konsol Grup | 1.2.2 | 17 Des 2026 | **Disetujui**, diterapkan ke baseline | Product Owner, Finance, Engineering |
 | DOC-16 | `Penyelarasan-Mockup_DOC-16.md` | Penyelarasan Mockup ISYKARIMAN GROUP dengan Rancangan (COA tunggal lengkap §4.2) | 1.4.4 | 17 Des 2026 | Diterapkan ke baseline. OQ-IKG tertutup | Product Owner, Finance, Engineering |
 | DOC-17 | `Blueprint-dan-Tech-Stack_DOC-17.md` | Solution Blueprint dan Tech Stack (TRD utama) | 0.5.1 | 17 Des 2026 | Draft. T1–T7 ditetapkan sebagai baseline (dapat ditinjau TSE) | Technical Solution Engineer, Tech Lead |
@@ -66,7 +66,7 @@
 | FILE-10 | `Daftar-Pertanyaan-Finance-8-Des-2026.html` | Lembar kerja meeting lanjutan Finance & Accounting: 32 pertanyaan (DOC-23 §7) di bagian A–E per prioritas, jawaban bisa diisi, disalin, dicetak; tanpa internet | 0.4 | 9 Des 2026 | Jawaban tersimpan di browser pengguna saja; hasil dicatat ke DOC-23 |
 | FILE-11 | `Kartu-Alur-P2P-MR-to-Accounting.html` | Kartu alur Procure to Pay (3 kartu): A pengadaan dari Purchase Request (disetujui PM), PO (SPV, Kepala Procurement ≥ CFG-PU10), pengiriman vendor, Material On-Site, PI dengan COA dadakan, Voucher Pengeluaran, PE, bank, tutup buku; B belanja langsung / pengeluaran non-PO (barang ≤ CFG-PU02, jenis biaya tanpa batas) dengan Voucher Pengeluaran; C retur pembelian dan debit note; D perbandingan alur procurement lama vs baru (meeting 15 Des 2026) | — | 17 Des 2026 | Ditulis tangan, tidak diberi nomor versi. Acuan dokumen tertulis di kepala tiap kartu. Memakai `kartu-glosarium.js`. Dirujuk DOC-10 (CFG-PU10–PU12) dan DOC-18 §5.3. |
 | FILE-12 | `Kartu-Alur-O2C-Penjualan.html` | Kartu alur Order to Cash (3 kartu): A penjualan resmi Quotation, SO, DN, SI, PE, bank; B penjualan kounter dan uang muka pelanggan (2120, usulan DOC-23); C retur penjualan dan credit note | — | 17 Des 2026 | Ditulis tangan, tidak diberi nomor versi. Acuan dokumen tertulis di kepala tiap kartu. Memakai `kartu-glosarium.js`. |
-| FILE-13 | `Kartu-Alur-Inventory-Persediaan.html` | Kartu alur persediaan (3 kartu): A pemakaian barang, penerimaan lain, pesan ulang otomatis; B transfer stok antar-project (1190) dan antar-PT berpasangan (P1); C stock opname, saldo awal (3900), repost valuasi mundur | — | 13 Des 2026 | Ditulis tangan, tidak diberi nomor versi. Acuan dokumen tertulis di kepala tiap kartu. Memakai `kartu-glosarium.js`. |
+| FILE-13 | `Kartu-Alur-Inventory-Persediaan.html` | Kartu alur persediaan (3 kartu): A pemakaian barang, penerimaan lain, pesan ulang otomatis; B transfer stok antar-project (1190) dan antar-PT berpasangan (P1); C stock opname, saldo awal (3900), repost valuasi mundur | — | 17 Des 2026 | Ditulis tangan, tidak diberi nomor versi. Acuan dokumen tertulis di kepala tiap kartu. Memakai `kartu-glosarium.js`. |
 | FILE-14 | `Kartu-Alur-R2R-Accounting.html` | Kartu alur Record to Report (3 kartu): A jurnal manual, approval FD-09, reversal; B jurnal antar-PT berpasangan (1130/2140) dan alokasi biaya bersama; C tutup periode bulanan dan reopen (FD-14) | — | 17 Des 2026 | Ditulis tangan, tidak diberi nomor versi. Acuan dokumen tertulis di kepala tiap kartu. Memakai `kartu-glosarium.js`. |
 | FILE-15 | `Kartu-Alur-Treasury-Kas-Bank.html` | Kartu alur treasury (2 kartu): A rekonsiliasi bank terpusat; B pemindahan dana antar-project di rekening bersama (1190) dan rekonsiliasi penerimaan unit/gym (discovery DOC-23) | — | 17 Des 2026 | Ditulis tangan, tidak diberi nomor versi. Acuan dokumen tertulis di kepala tiap kartu. Memakai `kartu-glosarium.js`. |
 | — | `kartu-glosarium.js` | Skrip bersama FILE-11–FILE-15: kamus kode rujukan (arti dan lokasi dokumen) untuk tooltip, serta pembagian kode umum lintas kartu dan kode khusus satu kartu | — | 10 Des 2026 | Tidak diberi versi. Arti dan lokasi kode ditulis manual di dalam skrip. |
@@ -1322,6 +1322,18 @@ Panduan review dibuat karena dokumen kini berada di dua repo: `DOC/` (sumber) da
 | README | — | Tautan ke panduan review |
 | FILE-16, FILE-17 | *generated* | Dibangun ulang dengan TOOL-09 |
 
+### 3.74 17 Desember 2026 — Kartu Alur disamakan dengan keputusan terbaru
+
+Beberapa bagian Kartu Alur masih memakai aturan sebelum 15–17 Des 2026. Tidak ada keputusan baru; isinya mengikuti DOC-25 K6, K7, K11, K15, DOC-26, dan DOC-10 CFG-I01–I14.
+
+| Dokumen | Versi | Perubahan |
+|---|---|---|
+| FILE-11 Kartu P2P | — | Penyetuju Purchase Request dan jenis biaya untuk HO (SPV, lalu Manager departemen); pengantar Kartu A (PO dua tingkat, tanpa DP); Payment Entry dari voucher tidak disetujui ulang; status butir Kartu D |
+| FILE-13 Kartu Inventory | — | Persetujuan permintaan pembelian; selisih 1150 hanya peringatan saat tutup periode |
+| FILE-14 Kartu R2R | — | Daftar pemeriksaan yang menahan (CL-01–CL-04, CL-06, CL-07) dan yang hanya peringatan (CL-05, CL-09–CL-12) |
+| kartu-glosarium.js | — | Arti CFG-PU02, CFG-PU07, FD-14, purchase_order.approve, PURCHASE_MANAGER, GROUP_TREASURY, OPS-SOD-04 |
+| FILE-16, FILE-17 | *generated* | Dibangun ulang dengan TOOL-09 |
+
 ## 4. Arsip versi lama
 
 | Folder | Tanggal | Isi | Alasan |
@@ -1438,3 +1450,4 @@ Versi sebelum 1 Desember 2026 tidak diarsipkan sebagai file terpisah. Isinya han
 | 2.64 | 17 Desember 2026 | §3.71: K18, K19, K21, K22, K23 diputuskan mengikuti standar industri; 15 dokumen, Kartu O2C, ERD dan peta dibangun ulang. |
 | 2.65 | 17 Desember 2026 | §3.72: fitur uang muka pelanggan ditunda, FR-SL-006 tetap P1 (DOC-25 K24); 5 dokumen dan Kartu O2C. |
 | 2.66 | 17 Desember 2026 | §3.73: panduan review (FILE-18); DOC-25 0.14.1. |
+| 2.67 | 17 Desember 2026 | §3.74: Kartu Alur P2P, Inventory, R2R, dan tooltip istilah disamakan dengan keputusan terbaru. |

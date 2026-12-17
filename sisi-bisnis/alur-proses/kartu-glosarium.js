@@ -9,7 +9,7 @@
     'FD-04 R-04.6': { kat: 'Desain Fungsional', arti: 'Aturan COA Tunggal Grup: penambahan akun baru wajib lewat Template COA Grup lalu disebarkan ke semua PT terkait.', lokasi: 'Spesifikasi-Fungsional_DOC-09.md (§FD-04, R-04.6)' },
     'FD-09': { kat: 'Desain Fungsional', arti: 'Aturan alur persetujuan (approval) voucher & Payment Entry sebelum diposting ke buku besar.', lokasi: 'Spesifikasi-Fungsional_DOC-09.md (§FD-09)' },
     'FD-11': { kat: 'Desain Fungsional', arti: 'Mekanisme koreksi jurnal yang sudah Posted melalui jurnal balik penuh (Reversal), tanpa edit/hapus GL.', lokasi: 'Spesifikasi-Fungsional_DOC-09.md (§FD-11)' },
-    'FD-14': { kat: 'Desain Fungsional', arti: 'Checklist tutup periode bulanan (blocking) dan prosedur pembukaan kembali periode (reopen) ber-alasan.', lokasi: 'Spesifikasi-Fungsional_DOC-09.md (§FD-14)' },
+    'FD-14': { kat: 'Desain Fungsional', arti: 'Checklist tutup periode bulanan (sebagian menahan, sebagian peringatan) dan prosedur pembukaan kembali periode (reopen) ber-alasan.', lokasi: 'Spesifikasi-Fungsional_DOC-09.md (§FD-14)' },
     'FD-17': { kat: 'Desain Fungsional', arti: 'Kontrak integrasi otomatis & idempotent yang mengirim jurnal dari modul operasional (PR, PI, DN, SI, PE, Stok) ke GL.', lokasi: 'Spesifikasi-Fungsional_DOC-09.md (§FD-17) & DOC-18 §8' },
     'FD-26': { kat: 'Desain Fungsional', arti: 'Impor rekening koran, pencocokan mutasi bank ke Payment Entry/voucher, dan pembuatan jurnal biaya/bunga bank.', lokasi: 'Spesifikasi-Fungsional_DOC-09.md (§FD-26)' },
     'FD-27': { kat: 'Desain Fungsional', arti: 'Proses finalisasi & tanda tangan rekonsiliasi bank (syarat tidak boleh ada baris UNMATCHED).', lokasi: 'Spesifikasi-Fungsional_DOC-09.md (§FD-27)' },
@@ -42,7 +42,7 @@
     // === Parameter Konfigurasi (CFG) ===
     'CFG-P07': { kat: 'Parameter Konfigurasi', arti: 'Tarif PPN grup (default 11%, dapat diubah tim pajak tanpa ubah kode program).', lokasi: 'Buku-Kerja-Konfigurasi_DOC-10.md (§2.P)' },
     'CFG-PU01': { kat: 'Parameter Konfigurasi', arti: 'Wajib ada Material Request sebelum membuat PO (ditetapkan: Ya untuk PO di atas CFG-PU02).', lokasi: 'Buku-Kerja-Konfigurasi_DOC-10.md (§2.R, CFG-PU01)' },
-    'CFG-PU02': { kat: 'Parameter Konfigurasi', arti: 'Batas nilai wajib PO untuk barang/material dan ambang persetujuan MR (acuan Rp 500.000, diatur Finance). Sejak 16 Des 2026 tidak lagi membatasi pengeluaran non-PO jenis biaya (lihat CFG-PU13).', lokasi: 'Buku-Kerja-Konfigurasi_DOC-10.md (§2.R, CFG-PU02)' },
+    'CFG-PU02': { kat: 'Parameter Konfigurasi', arti: 'Batas nilai wajib PO untuk barang/material (acuan Rp 500.000, diatur Finance). Sejak 16 Des 2026 tidak lagi membatasi pengeluaran non-PO jenis biaya (lihat CFG-PU13).', lokasi: 'Buku-Kerja-Konfigurasi_DOC-10.md (§2.R, CFG-PU02)' },
     'CFG-PU13': { kat: 'Parameter Konfigurasi', arti: 'Estimasi nilai pengeluaran non-PO (reimburse, petty cash, recurring/kontrak). Rp 500.000 hanya estimasi, tidak memblokir; di atas estimasi muncul peringatan dan alasan wajib.', lokasi: 'Buku-Kerja-Konfigurasi_DOC-10.md (§2.R, CFG-PU13)' },
     'OPS-VAL-045': { kat: 'Validasi Sistem', arti: 'Peringatan (bukan blokir): pengeluaran non-PO melebihi estimasi CFG-PU13; alasan wajib diisi.', lokasi: 'DOC-18_SRS-OPS (§9)' },
     'OPS-VAL-046': { kat: 'Validasi Sistem', arti: 'Jenis biaya berbasis kontrak wajib nomor kontrak dan periode; kontrak + periode yang sama tidak boleh dibayar dua kali.', lokasi: 'DOC-18_SRS-OPS (§9)' },
@@ -50,7 +50,7 @@
     'ACCOUNTING_MANAGER': { kat: 'Role Sistem', arti: 'Manager Accounting: menyetujui dan memposting stock opname setelah verifikasi kepala gudang; eskalasi ke APPROVER bila selisih melebihi CFG-ST08.', lokasi: 'DOC-09 §3.1, DOC-24 WFT-07' },
     'CFG-PU04': { kat: 'Parameter Konfigurasi', arti: 'Toleransi kelebihan penerimaan barang (PR) terhadap qty PO (ditetapkan: 0%).', lokasi: 'Buku-Kerja-Konfigurasi_DOC-10.md (§2.R, CFG-PU04)' },
     'CFG-PU06': { kat: 'Parameter Konfigurasi', arti: 'Toleransi selisih harga Purchase Invoice terhadap PO/PR saat 3-Way Match (ditetapkan: 0%).', lokasi: 'Buku-Kerja-Konfigurasi_DOC-10.md (§2.R, CFG-PU06)' },
-    'CFG-PU07': { kat: 'Parameter Konfigurasi', arti: 'Ambang nominal PO yang wajib persetujuan tingkat dua oleh Dirut Grup (Pak Gun) setelah DBO (nominal Rp perlu konfirmasi).', lokasi: 'Buku-Kerja-Konfigurasi_DOC-10.md (§2.R, CFG-PU07) & DOC-24' },
+    'CFG-PU07': { kat: 'Parameter Konfigurasi', arti: 'Ambang nominal SPK yang memerlukan persetujuan tambahan Dirut Grup (Pak Gun): Rp 50.000.000. Sejak 15 Des 2026 tidak berlaku untuk PO.', lokasi: 'Buku-Kerja-Konfigurasi_DOC-10.md (§2.R, CFG-PU07) & DOC-24' },
     'CFG-PU08': { kat: 'Parameter Konfigurasi', arti: 'Pengaturan akrual beban barang non-stok saat penerimaan PR (ditetapkan: Ya → D Beban / K 2150).', lokasi: 'Buku-Kerja-Konfigurasi_DOC-10.md (§2.R, CFG-PU08)' },
     'CFG-Q04': { kat: 'Parameter Konfigurasi', arti: 'Aturan pencocokan otomatis rekening koran: nominal sama + tanggal ± 3 hari + referensi.', lokasi: 'Buku-Kerja-Konfigurasi_DOC-10.md (§2.Q, CFG-Q04)' },
     'CFG-Q05': { kat: 'Parameter Konfigurasi', arti: 'Format file impor rekening koran per bank (CSV per bank; MT940/API menyusul).', lokasi: 'Buku-Kerja-Konfigurasi_DOC-10.md (§2.Q, CFG-Q05)' },
@@ -69,7 +69,7 @@
     'OPS-SOD-01': { kat: 'Kontrol SoD', arti: 'Empat mata MR: penyetuju Material Request tidak boleh sama dengan pengaju MR.', lokasi: 'DOC-18_SRS-OPS (§10) & DOC-22_MAP (§D.2)' },
     'OPS-SOD-02': { kat: 'Kontrol SoD', arti: 'Empat mata PO bertingkat: satu pengguna tidak boleh menyetujui tingkat 1 dan tingkat 2 pada PO yang sama.', lokasi: 'DOC-18_SRS-OPS (§10) & DOC-24_WFL (§10.4)' },
     'OPS-SOD-03': { kat: 'Kontrol SoD', arti: 'Empat mata PI: pemeriksa/verifikator 3-Way Match di Accounting tidak boleh sama dengan penginput draft PI.', lokasi: 'DOC-18_SRS-OPS (§10) & DOC-22_MAP (§D.2)' },
-    'OPS-SOD-04': { kat: 'Kontrol SoD', arti: 'Empat mata Belanja Langsung: Finance penyetuju nota tidak boleh sama dengan staf pembelanja.', lokasi: 'DOC-18_SRS-OPS (§10) & DOC-22_MAP (§D.2)' },
+    'OPS-SOD-04': { kat: 'Kontrol SoD', arti: 'Empat mata Belanja Langsung: penyetuju nota tidak boleh sama dengan staf pembelanja.', lokasi: 'DOC-18_SRS-OPS (§10) & DOC-22_MAP (§D.2)' },
     'OPS-SOD-05': { kat: 'Kontrol SoD', arti: 'Empat mata Stock Opname: penyetuju hasil opname tidak boleh sama dengan petugas penghitung fisik.', lokasi: 'DOC-18_SRS-OPS (§10) & DOC-22_MAP (§D.3)' },
     'OPS-SOD-06': { kat: 'Kontrol SoD', arti: 'Penyetuju harga jual di bawah price list (price.override) harus berbeda dari pembuat Sales Order.', lokasi: 'DOC-18_SRS-OPS (§10) & DOC-22_MAP (§D.1)' },
     'OPS-SOD-07': { kat: 'Kontrol SoD', arti: 'Penyetuju override batas kredit pelanggan (credit_limit.override) harus berbeda dari pembuat SO.', lokasi: 'DOC-18_SRS-OPS (§10) & DOC-22_MAP (§D.1)' },
@@ -94,7 +94,7 @@
 
     // === Permission (Hak Aksi) ===
     'material_request.create': { kat: 'Permission (Hak Aksi)', arti: 'Izin membuat & mengajukan Material Request baru (diberikan ke pemohon unit/Admin Ops/Manager).', lokasi: 'DOC-18_SRS-OPS (§3.1–3.2) & DOC-19 §8.1' },
-    'purchase_order.approve': { kat: 'Permission (Hak Aksi)', arti: 'Izin menyetujui Purchase Order (dipegang DBO / PURCHASE_MANAGER; tingkat 2 Dirut Grup bila > CFG-PU07).', lokasi: 'DOC-18_SRS-OPS (§3.2) & DOC-22_MAP (§E)' },
+    'purchase_order.approve': { kat: 'Permission (Hak Aksi)', arti: 'Izin menyetujui Purchase Order: PURCHASE_SUPERVISOR (tingkat 1) dan PURCHASE_MANAGER (tingkat 2, mulai CFG-PU10).', lokasi: 'DOC-18_SRS-OPS (§3.2) & DOC-22_MAP (§E)' },
     'price.override': { kat: 'Permission (Hak Aksi)', arti: 'Izin sensitif untuk menyetujui harga jual di bawah price list atau diskon melebihi batas standar.', lokasi: 'DOC-18_SRS-OPS (§3.2, baris 116) & DOC-22_MAP (§D.1)' },
     'credit_limit.override': { kat: 'Permission (Hak Aksi)', arti: 'Izin sensitif untuk meloloskan Sales Order yang melampaui batas kredit pelanggan pada PT terkait.', lokasi: 'DOC-18_SRS-OPS (§3.2, baris 117) & DOC-22_MAP (§D.1)' },
     'sales_return.submit': { kat: 'Permission (Hak Aksi)', arti: 'Izin sensitif (Manajer Penjualan) untuk menyetujui DN Retur penjualan dan meminta Credit Note.', lokasi: 'DOC-18_SRS-OPS (§3.2, baris 119)' },
@@ -143,7 +143,7 @@
 
     // === Role & Entitas Sistem ===
     'PURCHASE_USER': { kat: 'Role Pengguna', arti: 'Staf Purchasing — membuat SQ, PO, dan menginput draft Purchase Invoice (scope Company).', lokasi: 'DOC-18_SRS-OPS (§3.1) & DOC-22_MAP (§E.2)' },
-    'PURCHASE_MANAGER': { kat: 'Role Pengguna', arti: 'Manajer Purchasing / DBO — menyetujui MR dan PO tingkat 1 (scope Company).', lokasi: 'DOC-18_SRS-OPS (§3.1) & DOC-22_MAP (§E.2)' },
+    'PURCHASE_MANAGER': { kat: 'Role Pengguna', arti: 'Kepala Procurement — menyetujui PO tingkat 2 (mulai CFG-PU10) dan SPK, serta mengetahui belanja langsung dan Voucher Pengeluaran (scope Company).', lokasi: 'DOC-18_SRS-OPS (§3.1) & DOC-22_MAP (§E.2)' },
     'STOCK_USER': { kat: 'Role Pengguna', arti: 'Staf Gudang — membuat Purchase Receipt, Delivery Note, Stock Entry, dan hitung fisik opname.', lokasi: 'DOC-18_SRS-OPS (§3.1) & DOC-22_MAP (§E.2)' },
     'STOCK_MANAGER': { kat: 'Role Pengguna', arti: 'Kepala Gudang — mengelola gudang, memverifikasi hitung opname (tanpa posting), transfer antar-PT, backdate, & repost.', lokasi: 'DOC-18_SRS-OPS (§3.1) & DOC-22_MAP (§E.2)' },
     'SALES_USER': { kat: 'Role Pengguna', arti: 'Staf Penjualan — membuat Quotation dan Sales Order (scope Company).', lokasi: 'DOC-18_SRS-OPS (§3.1) & DOC-22_MAP (§E.2)' },
@@ -152,7 +152,7 @@
     'APPROVER': { kat: 'Role Pengguna', arti: 'Finance Manager / Approver — mengotorisasi Voucher Pengeluaran, menyetujui voucher FD-09, Payment Entry, eskalasi opname, & override kredit.', lokasi: 'DOC-09_FSD (§3.1) & DOC-22_MAP (§E.2)' },
     'CONTROLLER': { kat: 'Role Pengguna', arti: 'Controller — mengawasi rekonsiliasi 1150 vs GL, approve COA baru, serta menutup/reopen periode.', lokasi: 'DOC-09_FSD (§3.1) & DOC-22_MAP (§E.2)' },
     'FIN_ADMIN': { kat: 'Role Pengguna', arti: 'Finance Administrator — mengelola Template COA Grup, akun default (SCR-58), pajak, & parameter CFG.', lokasi: 'DOC-09_FSD (§3.1) & DOC-22_MAP (§E.2)' },
-    'GROUP_TREASURY': { kat: 'Role Pengguna', arti: 'Treasury Grup (scope Organisasi) — impor rekening koran, rekonsiliasi bank, & pemindahan dana antar-project.', lokasi: 'DOC-09_FSD (§3.1) & DOC-22_MAP (§E.2)' },
+    'GROUP_TREASURY': { kat: 'Role Pengguna', arti: 'Treasury Grup (scope Organisasi) — impor rekening koran, rekonsiliasi bank, dan menyiapkan draft jurnal biaya bank.', lokasi: 'DOC-09_FSD (§3.1) & DOC-22_MAP (§E.2)' },
     'GL_ENTRY': { kat: 'Entitas Data', arti: 'Tabel buku besar (General Ledger) yang bersifat immutable (append-only, tanpa UPDATE/DELETE).', lokasi: 'Model-Data-Accounting_DOC-06.md' },
     'STOCK_LEDGER_ENTRY': { kat: 'Entitas Data', arti: 'Tabel buku stok perpetual yang mencatat setiap mutasi qty & nilai valuasi per Item + Gudang + Project.', lokasi: 'Model-Data-Operasional_DOC-20.md' },
     'AUDIT_EVENT': { kat: 'Entitas Data', arti: 'Log audit permanen untuk seluruh aksi sensitif (approval, override, tutup/reopen periode, perubahan CFG).', lokasi: 'DOC-06_ERD & DOC-22_MAP (§E.1)' },
