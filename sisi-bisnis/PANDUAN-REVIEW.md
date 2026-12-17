@@ -36,20 +36,22 @@ Kirim ke System Analyst dengan format ini. Tidak perlu akun GitHub.
 
 Di akhir, tulis satu hasil untuk tiap modul: **Setuju**, **Setuju dengan catatan**, atau **Perlu perbaikan**, beserta nama dan tanggal. System Analyst memperbaiki dokumennya dan mencatat keputusannya di DOC-25.
 
-## Khusus PM: review tugas 1.2.1
+## Untuk Pak Isnaeni (PM): review tugas 1.2.1
 
-Tugas 1.2.1 adalah inventaris kebutuhan Finance dan sumber master. Hasilnya ada di [DOC-25](hasil-meeting/Keputusan-dan-Pertanyaan-Terbuka_DOC-25.md).
+Pak, mohon bantuannya untuk mereview hasil tugas 1.2.1, yaitu inventaris kebutuhan Finance dan sumber master. Hasilnya sudah kami rangkum di [DOC-25](hasil-meeting/Keputusan-dan-Pertanyaan-Terbuka_DOC-25.md). Bapak cukup melihat bagian berikut:
 
-| Checklist di Work Order | Buka | Yang diperiksa |
+| Checklist di Work Order | Bagian | Kondisinya sekarang |
 |---|---|---|
-| Telaah AL-20 sampai AL-35 | §2 | 15 ID sudah punya status: tercakup, sebagian, atau di luar lingkup. AL-29 tidak ada di katalog PM |
-| Inventaris 7 objek data | §3 dan §3.1 | Tempat datanya sudah siap. Yang masih menunggu format: field wajib vendor dan kode material |
+| Telaah AL-20 sampai AL-35 | §2 | Ke-15 ID sudah punya status: tercakup, sebagian, atau di luar lingkup. AL-29 tidak ada di katalog PM |
+| Inventaris 7 objek data | §3 dan §3.1 | Tempat datanya sudah disiapkan. Yang masih menunggu format: field wajib vendor dan kode material |
 | Sumber dan pemilik | §3 | Role di sistem sudah ada. Nama orang dan sumber data unit lain belum |
 | Verifikasi | §3 | Ketujuh objek masih **Belum Diverifikasi** |
 
-Dua hal yang diputuskan PM:
+Ada dua hal yang kami mohon arahannya, Pak:
 
-1. Apakah 1.2.1 bisa ditutup dengan batas "tempat datanya siap"? Nama pemilik, data, dan verifikasi Finance lalu masuk tahap migrasi (**Usulan**).
-2. Apakah produksi (AL-26), kalkulator biaya (AL-28), dan pencairan/EDC (AL-32) memang tidak ikut go-live Maret? Ini dibawa ke tugas 1.3.1.
+1. Apakah 1.2.1 boleh ditutup dengan batas "tempat datanya siap"? Usulan kami, nama pemilik, pengumpulan data, dan verifikasi Finance dikerjakan di tahap migrasi (**Usulan**).
+2. Apakah produksi (AL-26), kalkulator biaya (AL-28), dan pencairan/EDC (AL-32) memang tidak ikut go-live Maret? Jawaban Bapak akan kami bawa ke tugas 1.3.1.
+
+Jika ada yang perlu diperbaiki, silakan sampaikan ke System Analyst dengan format di atas. Terima kasih, Pak.
 
 > **Usulan:** pembagian modul per divisi dan alur review ini disusun System Analyst dan bisa disesuaikan PM.
