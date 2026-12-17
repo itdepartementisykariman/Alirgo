@@ -53,7 +53,7 @@ _SOP-12_
 3. Pilih laporan (Neraca, Laba Rugi, Neraca Saldo). Kolom menampilkan tingkat di bawah node (Organisasi › BU › Project › sub-project, tanpa subtotal Sub BU); klik nama kolom untuk turun satu tingkat.
 4. Gunakan **Matriks PT × Project** untuk melihat PT yang ikut beberapa project.
 5. Klik angka untuk drill-down sampai jurnal dan, untuk akun bank, sampai mutasi rekening koran.
-6. Saldo sub-project ikut dijumlahkan ke project induknya. Centang **termasuk sub-project** bila ingin melihat project beserta anaknya.
+6. Saldo sub-project selalu ikut dijumlahkan ke project induknya (R-22.8). Untuk melihat satu sub-project saja, pilih node sub-project itu.
 
 **Saldo akun per Project dan PT dari Chart of Accounts**
 
@@ -63,7 +63,7 @@ _SOP-12_
 
 | Item | Isi |
 |---|---|
-| Kontrol | Laporan hanya memuat voucher POSTED dan REVERSED (draft tidak ikut). Filter Company/periode/dimensi tetap terbawa di setiap tingkat drill-down. Laporan yang terlalu besar dialihkan ke ekspor latar belakang (SOP-13). Total Analisis Dimensi tanpa filter nilai harus sama dengan Trial Balance. Perbandingan periode di Laba Rugi tersedia pada fase P1. Pada laporan berjenjang: node di atas scope Anda terkunci; porsi PT di project di luar scope tidak dihitung; laporan Project ke atas berlabel **"laporan manajemen, belum dieliminasi"** karena transaksi antar-PT belum dieliminasi (BR-020). |
+| Kontrol | Laporan hanya memuat voucher POSTED dan REVERSED (draft tidak ikut). Filter Company/periode/dimensi tetap terbawa di setiap tingkat drill-down. Laporan yang terlalu besar dialihkan ke ekspor latar belakang (SOP-13). Total Analisis Dimensi tanpa filter nilai harus sama dengan Trial Balance. Perbandingan periode di Laba Rugi tersedia pada fase P1. Pada laporan berjenjang: node di atas scope Anda terkunci; porsi PT di project di luar scope tidak dihitung; laporan Project ke atas berlabel **"Laporan manajemen, belum dieliminasi antar-PT"** karena transaksi antar-PT belum dieliminasi (BR-020). |
 | Hasil | Informasi saldo yang dapat ditelusuri. |
 | Referensi | FD-15, FD-28, FD-31; FR-028–FR-031, FR-043, FR-044, FR-057; SWL-09, SD-07, SD-09 |
 

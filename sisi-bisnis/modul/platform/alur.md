@@ -30,7 +30,7 @@ _SOP-19_
 |---|---|
 | Tujuan | Mengizinkan operator platform membantu troubleshooting secara terbatas, sementara, dan tercatat. |
 | Pelaksana | Tenant Administrator (`support.approve`) |
-| Frekuensi/pemicu | Saat ada permintaan akses dukungan (notifikasi in-app dan email). |
+| Frekuensi/pemicu | Saat ada permintaan akses dukungan (notifikasi in-app; email belum tersedia, CFG-N04). |
 | Prasyarat | Ada tiket dukungan yang relevan. |
 | Menu | Administration → Support Access (SCR-24) |
 

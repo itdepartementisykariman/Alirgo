@@ -61,7 +61,7 @@ _SOP-29_
 *D. Purchase Invoice (Accounting) dan pembayaran (Finance)*
 
 8. Accountant penginput: dari PR (atau dari PO untuk jasa bila CFG-PU08 = Tidak) klik **Buat Purchase Invoice**, isi nomor dan tanggal faktur pemasok, **unggah foto faktur**, simpan. Status **Menunggu Verifikasi**.
-9. Accountant pemeriksa (bukan penginput): cocokkan PO, PR, dan faktur (qty ≤ diterima belum ditagih; harga dalam toleransi CFG-PU06), lalu klik **Verifikasi dan Submit**. Jurnal D 2150 atau 2155, D 1140 / K 2110; uang muka dialokasikan D 2110 / K 1160.
+9. Accountant pemeriksa (bukan penginput): cocokkan PO, PR, dan faktur (qty ≤ diterima belum ditagih; harga dalam toleransi CFG-PU06), lalu klik **Verifikasi dan Submit**. Jurnal D 2150 atau 2155, D 1140 / K 2110. Uang muka hanya ada pada SPK dan dialokasikan saat PI termin: D 2110 / K 1161 (kode usulan).
 10. Finance membayar sesuai jadwal (boleh bertahap) lewat Payment Entry dari rekening PT pembayar. Tanpa DP, pembayaran boleh dilakukan sebelum barang datang: Accountant membuat PI dari PO tanpa menunggu PR, Finance membayar, dan Staf Gudang membuat PR saat barang datang (2150 menjadi nol). Sebelum Payment Entry, tagihan dibuatkan **Voucher Pengeluaran** (diketahui Kepala Procurement, diverifikasi Accounting, diotorisasi Finance). Material tidak memakai DP (CFG-PU12); DP hanya untuk termin SPK; ajukan approval (SOP-06) dan posting. Rekonsiliasi oleh Treasury Grup. Siklus harian dan verifikasi pengeluaran: SOP-34 (draft).
 
 *E. Retur dan penutupan*
@@ -101,7 +101,7 @@ _SOP-30_
 
 1. Pilih Company, buka **Belanja Langsung → Baru**.
 2. Isi project, gudang (untuk barang stok, mis. `A1-UTAMA`), pemasok, barang, qty, harga, dan PPN bila ada faktur pajak.
-3. Pilih **Sumber dana**: Kas kecil, atau Uang pribadi (isi karyawan penerima penggantian).
+3. Pilih **Sumber dana**: Kas kecil, Transfer (dibayar Finance lewat Voucher Pengeluaran dan Payment Entry), atau Uang pribadi (isi karyawan penerima penggantian).
 4. Unggah **foto nota**, lalu klik **Ajukan**.
 5. Penyetuju (bukan pembelanja) memeriksa nota dan nilai, lalu **Ketahui/Setujui** atau **Kembalikan** dengan alasan: barang → Kepala Procurement; jenis biaya → SPV pengaju, lalu DBO sesuai BU/project.
 6. Setelah disetujui, stok bertambah dan sistem memposting D 1150 atau beban, D 1140 bila ada faktur pajak / K **1111 Kas kecil**, atau K **2160 Utang penggantian karyawan**. Contoh: sabun Rp 300.000 dengan uang pribadi di PT A1 → D 1150 / K 2160.

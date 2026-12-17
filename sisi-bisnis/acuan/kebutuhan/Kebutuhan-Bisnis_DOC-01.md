@@ -5,8 +5,8 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft untuk validasi stakeholder |
-| Versi | 0.8.15 |
-| Tanggal | 16 Desember 2026 |
+| Versi | 0.8.16 |
+| Tanggal | 17 Desember 2026 |
 | Pemilik bisnis | Belum ditetapkan |
 | Sumber kebutuhan | `Kebutuhan-Sistem-Accounting_DOC-02.md`, `Kebutuhan-Modul-Operasional_DOC-18.md` (DOC-18), `Katalog-Master-Data_DOC-19.md` (DOC-19), `Model-Data-Operasional_DOC-20.md` (DOC-20), `Struktur-Organisasi_DOC-13.md`, `Penyelarasan-Mockup_DOC-16.md` |
 | Referensi pola | Konsep umum ERPNext/Odoo; bukan spesifikasi kesetaraan produk |
@@ -146,7 +146,7 @@ Batas kepemilikan yang **belum diputuskan**: budgeting, konsolidasi statutory, P
 |---|---|---|---|
 | **Master data grup** | Item, Item Group, UOM, Customer, Supplier, Price List, Payment Terms, Warehouse, pengaturan akun per PT, impor CSV dengan mode uji, migrasi data GFC | Pembuatan pihak baru sebagai draft yang disetujui pengelola master, Pricing Rule | Varian barang |
 | **Sales** | Sales Order, Delivery Note, Sales Invoice*, Payment Entry penerimaan*, retur penjualan, persetujuan harga di bawah daftar, penjualan jasa | Quotation, cek batas kredit, uang muka pelanggan, penjualan kounter, pemilihan batch | Product Bundle, komisi, target Territory, penjualan antar-PT dengan margin |
-| **Purchase** | Material Request dan persetujuan, Purchase Order dan persetujuan, Purchase Receipt bertahap dengan foto, Purchase Invoice* dengan pencocokan tiga arah, belanja langsung, Payment Entry pembayaran*, retur pembelian | Supplier Quotation, uang muka pemasok, MR otomatis dari pesan ulang, penutupan PO | Landed cost, Supplier Scorecard, blanket order |
+| **Purchase** | Material Request dan persetujuan, Purchase Order dan persetujuan, Purchase Receipt bertahap dengan foto, Purchase Invoice* dengan pencocokan tiga arah, belanja langsung, Payment Entry pembayaran*, retur pembelian, Supplier Quotation (P0 sejak 15 Des 2026) | Uang muka kontraktor (SPK), MR otomatis dari pesan ulang, penutupan PO | Landed cost, Supplier Scorecard, blanket order |
 | **Gudang/Stok** | Gudang per PT, kartu stok, penerimaan lain, pemakaian, transfer dalam PT (sama/beda project), opname dan saldo awal, pencegahan stok negatif | Transfer antar-PT berpasangan, pembekuan dan hitung buta, batch dan kedaluwarsa, pesan ulang otomatis, gudang barang pinjaman | Gudang transit, serial number, putaway, quality inspection |
 | **Inventory** | Valuasi rata-rata bergerak, HPP saat pengiriman, jurnal persediaan otomatis (perpetual), repost transaksi mundur tanggal, saldo dan nilai persediaan, rekonsiliasi persediaan vs GL | FIFO per barang, penyesuaian selisih harga faktur, umur stok, laba kotor | Landed cost dalam valuasi |
 
@@ -452,6 +452,7 @@ BRD dianggap siap untuk persetujuan bisnis ketika:
 | 0.8.13 | 16 Desember 2026 | §3.2 dan §8: belanja langsung menjadi kategori non-PO; batas CFG-PU02 hanya barang/material (DOC-25 §5 B6). |
 | 0.8.14 | 16 Desember 2026 | Penyelarasan hasil audit 16 Des 2026: OQ-OPS-11 ditutup, penyetuju belanja langsung, status COA Usulan. |
 | 0.8.15 | 16 Desember 2026 | Penyetuju jenis biaya non-PO: SPV lalu DBO (jawaban 16 Des 2026, DOC-25 K1–K4) |
+| 0.8.16 | 17 Desember 2026 | Lingkup Purchase: Supplier Quotation P0 dan uang muka hanya untuk SPK (keputusan 15 Des 2026) (DOC-14 §3.68). |
 
 ## 14. Persetujuan
 

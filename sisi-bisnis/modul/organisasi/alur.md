@@ -75,7 +75,7 @@ _SOP-25_
 
 | Item | Isi |
 |---|---|
-| Kontrol | Perubahan tercatat di audit trail dengan nilai sebelum/sesudah. Hierarki tidak boleh membentuk siklus (ACC-VAL-020). Data transaksi historis tidak berubah. |
+| Kontrol | Perubahan tercatat di audit trail dengan nilai sebelum/sesudah. Hierarki tidak boleh membentuk siklus (ACC-VAL-040). Data transaksi historis tidak berubah. |
 | Hasil | Struktur baru berlaku sejak tanggal efektif; laporan historis tetap konsisten. |
 | Referensi | FD-22 (R-22.7–R-22.9), FD-28; FR-040; D-ORG-12, D-ORG-16; `Struktur-Organisasi_DOC-13.md` §3.10; OQ-IKG-01–04, OQ-IKG-10 |
 

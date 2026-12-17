@@ -5,7 +5,7 @@
 | Atribut | Nilai |
 |---|---|
 | Status | **Disetujui dan diterapkan** ke dokumen baseline pada 1 Desember 2026 (lihat `Daftar-Versi-Dokumen_DOC-14.md`) |
-| Versi | 1.6.2 |
+| Versi | 1.6.3 |
 | Tanggal | 17 Desember 2026 |
 | Keputusan | D-ORG-01 sampai D-ORG-09 ditetapkan 1 Desember 2026, D-ORG-10 dan D-ORG-11 ditetapkan 2 Desember 2026, D-ORG-12 sampai D-ORG-15 ditetapkan 3 Desember 2026, D-ORG-16 ditetapkan 5 Desember 2026, D-ORG-17 dan D-ORG-18 ditetapkan 7 Desember 2026, D-ORG-19 ditetapkan 8 Desember 2026 (§1A) |
 | Dokumen terkait | `Penyelarasan-Mockup_DOC-16.md` (COA tunggal §4.2), `Katalog-Master-Data_DOC-19.md` (DOC-19) (D-OPS-01–10), `Kebutuhan-Modul-Operasional_DOC-18.md` (DOC-18) |
@@ -182,7 +182,7 @@ Aturannya:
 Bila PT dalam project yang sama saling bertransaksi (misalnya PT C1a menagih PT C1b), laporan project akan menghitung pendapatan dan beban ganda.
 
 Sesuai **D-ORG-04, tidak ada eliminasi di fase pertama.** Konsekuensi dan mitigasinya:
-- Laporan Project, BU, dan Organisasi diberi label "laporan manajemen, belum dieliminasi" (BR-020).
+- Laporan Project, BU, dan Organisasi diberi label "Laporan manajemen, belum dieliminasi antar-PT" (BR-020).
 - **Penanda dicatat sejak awal (D-ORG-08):** akun antar-perusahaan ditandai (`is_intercompany`), dan baris jurnal ke akun tersebut wajib mengisi `counterparty_company_id` (BR-023). Dengan data ini, eliminasi di fase berikutnya tidak perlu memperbaiki data historis.
 
 **Jurnal antar-PT berpasangan otomatis (D-ORG-15, FR-056):** mengikuti pola *Inter Company Journal Entry* ERPNext.
@@ -215,7 +215,7 @@ Project bisa pindah BU, dan PT bisa keluar atau masuk project. Usulannya:
 ### 3.11 Kinerja
 
 - Semua PT berada di satu schema tenant (D-02), sehingga agregasi lintas Company adalah query biasa, bukan lintas schema.
-- Grain `ACCOUNT_BALANCE` diusulkan menjadi `(company, periode, akun, project)`. Ini menjawab sebagian QD-008 (saldo agregat).
+- Grain `ACCOUNT_BALANCE` ditetapkan `(company, periode, akun, Cost Center, project)` dan diperbarui sinkron saat posting (7 Des 2026, DOC-06 D-03, QD-008 ditutup). Laporan tingkat Organisasi menjumlahkannya per PT, periode, akun, dan project.
 - Tabel bantu `ORG_UNIT_CLOSURE` (ancestor, descendant) dipakai untuk query "semua turunan" yang cepat.
 
 ### 3.12 Siklus PT per project (D-ORG-05)
@@ -475,3 +475,4 @@ Sumber tunggal ID baru yang dipakai saat revisi diterapkan ke dokumen baseline. 
 | 1.6 | 11 Desember 2026 | D-ORG-19: aturan persetujuan atas pengajuan DBO sendiri ditetapkan 11 Des 2026 (OQ-FIN-34 ditutup): langkah persetujuan DBO otomatis disetujui, langkah berikutnya tetap berjalan. |
 | 1.6.1 | 16 Desember 2026 | Label akun tambahan menjadi Usulan (audit 16 Des 2026). |
 | 1.6.2 | 17 Desember 2026 | §4: diagram ERD usulan lama diganti rujukan ke DOC-06 §5.10–§5.11 (audit arsitektur; atributnya bertentangan dengan DOC-06). |
+| 1.6.3 | 17 Desember 2026 | §3.11 grain ACCOUNT_BALANCE sesuai DOC-06 D-03 (DOC-14 §3.68). |

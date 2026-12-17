@@ -44,7 +44,7 @@ Dua catatan untuk tabel nilai di bawah:
 | CFG-F03 | Master referensi per dimensi | Master modul ERP yang diizinkan / Nilai Dimensi Generik | Usulan: master modul, bukan teks bebas (Cabang → Master Cabang, Project → ORG_UNIT, Cost Center → Master Cost Center, Unit Bisnis → Master Unit Bisnis). Konfirmasi Finance (QD-009, GAP-06) | Usulan | Finance + Data Owner |
 | CFG-F04 | Kolom tampilan pencarian nilai | Kode, nama | Kode + nama | Rekomendasi | Finance Administrator |
 | CFG-F05 | Pengaturan per Company: aktif, nilai default | Ya/Tidak, nilai | Aktif, tanpa default | Rekomendasi | Finance Administrator |
-| CFG-F06 | Wajib untuk akun Neraca / Laba Rugi per Company | Ya / Tidak | Neraca Tidak, Laba Rugi sesuai dimensi | Rekomendasi | Finance Controller |
+| CFG-F06 | Wajib untuk akun Neraca / Laba Rugi per Company | Ya / Tidak | Neraca Tidak, Laba Rugi sesuai dimensi. **Tidak berlaku untuk `project`**, yang selalu wajib di Neraca dan Laba Rugi (FR-042); Cabang mengikuti CFG-F01/CFG-F03 | Rekomendasi | Finance Controller |
 | CFG-F07 | Dimension Filter (akun, mode ALLOW/RESTRICT, nilai, wajib) | Daftar | Hanya bila ada kebutuhan kontrol spesifik | Rekomendasi | Finance Controller |
 | CFG-F08 | Batas jumlah dimensi aktif per tenant | Angka | 15 — **Ditetapkan (7 Des 2026, penerapan usulan)** (QD-013) | Ditetapkan 7 Des 2026 | Solution Architect |
 | CFG-F09 | Penyimpanan nilai dimensi | uuid / kode master | uuid — **Ditetapkan (7 Des 2026, penerapan usulan)** (QD-012) | Ditetapkan 7 Des 2026 | Solution Architect |

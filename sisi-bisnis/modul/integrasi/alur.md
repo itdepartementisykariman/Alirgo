@@ -31,7 +31,7 @@ _SOP-14_
 
 | Item | Isi |
 |---|---|
-| Tujuan | Memastikan setiap transaksi dari modul operasional ERP (Sales, Procurement, Inventory, Payroll, dsb.) berhasil diposting atau ditindaklanjuti. |
+| Tujuan | Memastikan setiap transaksi yang masuk lewat integrasi berhasil diposting atau ditindaklanjuti. Status gagal dan **Coba Ulang** hanya muncul untuk sumber luar (API). Dokumen modul ERP yang ditolak Accounting langsung dibatalkan dan tetap Draft, lalu diperbaiki di dokumennya (DOC-09 R-17.7). |
 | Pelaksana | Finance Administrator (`integration.monitor`, `integration.retry`) |
 | Frekuensi/pemicu | Harian; segera saat ada notifikasi pesan gagal melebihi ambang. |
 | Prasyarat | — |

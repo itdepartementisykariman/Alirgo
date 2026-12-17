@@ -44,7 +44,7 @@ _SOP-05_
 | Baris | Akun | Cost Center | Branch | Project | Debit | Kredit |
 |---|---|---|---|---|---|---|
 | 1 | 5120 Beban Sewa | CC-FIN | BR-JKT | PRJ-001 | 15.000.000 | |
-| 2 | 1120 Bank | | BR-JKT | | | 15.000.000 |
+| 2 | 1120 Bank | | BR-JKT | PRJ-001 | | 15.000.000 |
 
 **Langkah**
 

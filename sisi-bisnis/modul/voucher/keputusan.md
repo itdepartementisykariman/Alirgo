@@ -45,7 +45,7 @@ Nomor 5 sampai 7 ditemukan saat menyusun modul ini dan belum ada di DOC-25 §7.
 | Aturan persetujuan dua tingkat di dokumen saling bertentangan | Persetujuan bertingkat baru bisa diuji setelah dirapikan |
 | Tempat menyimpan isian PT lawan pada jurnal antar-PT | Sementara satu voucher hanya untuk satu PT lawan. Bila ada dua PT lawan, buat dua voucher |
 | Selisih pembulatan pada voucher yang memuat beberapa project | Nilainya kecil. Keputusan ini menentukan project mana yang menanggung selisihnya |
-| Contoh jurnal sewa di [alur.md](alur.md) memakai kode akun data uji, dan baris banknya belum diberi project | Ikuti langkahnya, jangan meniru kode akunnya. Semua baris tetap wajib diberi project |
+| Contoh jurnal sewa di [alur.md](alur.md) memakai kode akun data uji | Ikuti langkahnya, jangan meniru kode akunnya |
 
 Rinciannya di [terbuka.md](https://github.com/itdepartementisykariman/Alirgo/blob/functional-architectures/sisi-teknis/modul/voucher/terbuka.md) sisi teknis.
 

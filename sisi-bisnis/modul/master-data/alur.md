@@ -47,7 +47,7 @@ _SOP-27_
 **Langkah B: menambah atau mengubah master**
 
 1. **Barang baru:** Item → Baru. Isi kode (mis. `MNM-0001`), nama, Item Group (node daun), jenis (STOCK / NON_STOCK / FIXED_ASSET), satuan stok, konversi satuan beli/jual, batch/serial bila perlu. FIXED_ASSET wajib Asset Category.
-2. Isi tab **Default per PT**: gudang default, akun pendapatan (4130 barang / 4110 jasa), akun HPP/beban (5120 / 5210), project default. Kosong = mengikuti Item Group, lalu default PT.
+2. Tab **Default per PT** di layar Item hanya baca. Minta `FIN_ADMIN` mengisinya di layar default akun (SCR-58, `finance_default.manage`): gudang default, akun pendapatan (4130 barang / 4110 jasa), akun HPP/beban (5120 / 5210), project default. Kosong = mengikuti Item Group, lalu default PT.
 3. Bila barang hanya untuk PT tertentu, isi **PT yang diizinkan**; kosong = semua PT.
 4. **Pelanggan/pemasok baru:** perhatikan peringatan duplikat nama/NPWP sebelum menyimpan. Isi kelompok, syarat bayar, price list, akun per PT (default 1120 / 2110), batas kredit per PT (P1), dan rekening pemasok. Pihak yang mewakili PT lain dalam grup ditandai **Internal**.
 5. **Gudang baru** (Kepala Gudang PT): kode `<kode PT>-<nama>` (mis. `C1A-UTAMA`), induk gudang grup PT (mis. `C1A-SEMUA`), tipe (Penyimpanan, Barang Rusak, Transit), akun persediaan (default 1150), project default. Project yang boleh memakai gudang mengikuti penugasan PT–Project secara otomatis.

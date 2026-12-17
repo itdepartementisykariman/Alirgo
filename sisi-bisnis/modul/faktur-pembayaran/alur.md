@@ -90,7 +90,7 @@ _SOP-35_
 
 _SOP-36_
 
-> **Status: Draft** (DOC-23 FIN-AS-14, FIN-G-06). Akun penampung untuk penerimaan belum teridentifikasi **belum ada** di COA tunggal; jangan memposting penerimaan ke project atau pelanggan tebakan.
+> **Status: Draft** (DOC-23 FIN-AS-14, FIN-G-06). Akun penampung **2170 Penerimaan belum teridentifikasi** disetujui 16 Des 2026 (DOC-25 TA-02), tetapi kodenya masih usulan sampai workshop COA dan batas waktu identifikasinya masih terbuka (OQ-FIN-32). Sampai keduanya ditetapkan, langkah di bawah tetap berlaku. Jangan memposting penerimaan ke project atau pelanggan tebakan.
 
 **Langkah**
 

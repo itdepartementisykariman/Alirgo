@@ -18,7 +18,7 @@
 | 1 | Sistem apa saja yang mengirim transaksi ke pembukuan saat go-live? Adakah yang di luar ERP, misalnya penggajian? (Q-005, CFG-K01) | Hanya modul ERP sendiri yang disiapkan. Transaksi dari sistem lain dicatat manual | Product Owner |
 | 2 | Apakah sistem gym bisa mengirim data otomatis, atau hanya bisa diekspor ke file? (OQ-FIN-12) | Penerimaan gym tetap diinput ulang dan dicocokkan manual oleh Finance | IT Gym |
 | 3 | Data apa dari tiap modul yang dicocokkan dengan pembukuan, dan berapa selisih yang masih boleh? (GAP-07) | Pencocokan sebelum tutup buku belum bisa dijalankan | Pemilik tiap modul, Controller |
-| 4 | Siapa yang menjalankan pencocokan: Controller saja, atau Accountant juga? Dokumen yang ada berbeda | Sementara hanya Controller | Finance Controller |
+| 4 | Apakah Accountant juga perlu menjalankan pencocokan? Dokumen sudah diseragamkan: hanya Controller | Sementara hanya Controller | Finance Controller |
 | 5 | Bila nilai di pembukuan berbeda dari dokumen asal, apakah selalu diperbaiki lewat dokumen asal? (R-41.9) | Sementara selalu lewat dokumen asal, tidak dengan membalik jurnalnya langsung | Finance, Accounting |
 | 6 | Apakah transaksi yang ditolak karena datanya salah juga menahan tutup buku? Daftar syarat tutup buku belum menyebutnya | Sementara hanya menjadi peringatan. Risikonya, ada transaksi yang terlewat dari pembukuan bulan itu | Finance Controller |
 | 7 | Apakah nilai berstatus *Rekomendasi* di [aturan.md](aturan.md) disetujui, termasuk seberapa sering pencocokan dijalankan? (CFG-K07) | Sistem memakai nilai rekomendasi | Pemilik keputusan di tabel |
@@ -30,7 +30,6 @@ Nomor 4 dan 6 ditemukan saat menyusun modul ini dan belum ada di DOC-25 §7.
 
 | Hal | Dampak ke bisnis |
 |---|---|
-| Transaksi dari modul ERP sendiri yang gagal tidak masuk antrean. Dokumennya tetap draft dan pesan salahnya langsung tampil | Pembuat dokumen memperbaiki saat itu juga. Langkah **Coba Ulang** di [alur.md](alur.md) hanya berlaku untuk sistem luar |
 | Tempat mencatat tindak lanjut pada transaksi yang gagal | Catatan tindak lanjut baru bisa disimpan setelah bagian ini dirancang |
 | Layar untuk mendaftarkan sistem pengirim | Pendaftaran awal dilakukan tim teknis |
 

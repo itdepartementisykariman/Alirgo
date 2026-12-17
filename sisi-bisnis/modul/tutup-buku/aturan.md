@@ -37,7 +37,7 @@
 | CFG-I14 | CL-12 Tidak ada saldo 2150/2155 mengendap lama (batas umur dalam hari) | Aktif, otomatis; Angka | Aktif, tidak blocking — usulan; batas umur **Perlu konfirmasi** | Perlu konfirmasi | Controller |
 | CFG-M01 | Tanggal cut-over / tanggal saldo awal | Tanggal | Hari terakhir sebelum go-live, dalam periode OPEN | Perlu dijawab | Finance Controller + Data Migration Lead |
 | CFG-M02 | Akun penyeimbang Saldo Awal Sementara | Akun ekuitas | 3900 Saldo awal sementara — **Ditetapkan (7 Des 2026, penerapan usulan)**; wajib nol setelah cut-over, termasuk setelah saldo awal stok (§4.5) | Ditetapkan 7 Des 2026 | Finance Controller |
-| CFG-M03 | Granularitas saldo awal | Per akun / per akun + Cost Center / + dimensi | Per akun + Cost Center untuk akun Laba Rugi; per akun untuk Neraca | Rekomendasi | Finance Controller |
+| CFG-M03 | Granularitas saldo awal | Per akun / per akun + Cost Center / + dimensi | Per akun + project untuk Neraca; per akun + project + Cost Center untuk akun Laba Rugi (project wajib di setiap baris dan batch seimbang per project: R-08.5, BR-017). Dimensi wajib lain mengikuti pengaturan PT | Rekomendasi | Finance Controller |
 | CFG-M04 | Cakupan migrasi transaksi historis | Saldo saja / saldo + histori | Saldo saja — **Ditetapkan (7 Des 2026, penerapan usulan)** (Q-016); stok juga hanya saldo per tanggal cut-over (DOC-19 §9.1) | Ditetapkan 7 Des 2026 | Finance Controller |
 | CFG-M05 | Penanggung jawab sign-off rekonsiliasi saldo awal | Nama/peran | Finance Controller | Rekomendasi | Sponsor bisnis |
 

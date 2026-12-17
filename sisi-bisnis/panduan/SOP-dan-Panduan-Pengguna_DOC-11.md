@@ -5,8 +5,8 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft untuk review Finance Process Owner |
-| Versi | 0.10.5 |
-| Tanggal | 16 Desember 2026 |
+| Versi | 0.10.6 |
+| Tanggal | 17 Desember 2026 |
 | Penyusun | Functional Consultant (draft) |
 | Sumber | `Spesifikasi-Fungsional_DOC-09.md`, `Kebutuhan-Sistem-Accounting_DOC-02.md`, `Model-Data-Accounting_DOC-06.md`, `Alur-Proses-Lama-dan-Baru_DOC-05.md`, `Struktur-Organisasi_DOC-13.md`, `Penyelarasan-Mockup_DOC-16.md`, `Kebutuhan-Modul-Operasional_DOC-18.md` (DOC-18), `Katalog-Master-Data_DOC-19.md` (DOC-19), `Model-Data-Operasional_DOC-20.md` (DOC-20), `Buku-Kerja-Konfigurasi_DOC-10.md` |
 | Pembaca | Finance Administrator, Accountant, Approver/Finance Manager, Controller, Auditor, Tenant Administrator, Treasury Grup, Kepala BU, Finance Project, staf dan manajer Penjualan, Purchasing, dan Gudang, pengelola master data |
@@ -263,17 +263,17 @@ Setiap SOP memakai format yang sama: Tujuan, Pelaksana, Frekuensi/pemicu, Prasya
 
 | Item | Isi |
 |---|---|
-| Tujuan | Menambah dimensi analisis baru (seperti tag) dan mengatur kapan dimensi wajib serta nilai mana yang boleh dipakai. |
+| Tujuan | Menambah dimensi analisis baru (seperti tag) dan mengatur kapan dimensi wajib serta nilai mana yang boleh dipakai. Dimensi **Project** sudah bawaan sistem dan selalu wajib; jangan dibuat di sini. |
 | Pelaksana | Finance Administrator (`dimension.manage`) |
-| Frekuensi/pemicu | Saat implementasi; saat ada kebutuhan analisis baru (mis. per Project). |
-| Prasyarat | Master referensi sudah tersedia (mis. master Project di modul Project) atau akan memakai Nilai Dimensi Generik. Daftar master yang boleh dirujuk **(Perlu konfirmasi)**. |
+| Frekuensi/pemicu | Saat implementasi; saat ada kebutuhan analisis baru (mis. per Cabang). |
+| Prasyarat | Master referensi sudah tersedia (mis. Master Cabang) atau akan memakai Nilai Dimensi Generik. Daftar master yang boleh dirujuk **(Perlu konfirmasi)**. |
 | Menu | Settings → Accounting Dimension (SCR-06); Settings → Dimension Filter (SCR-07) |
 
 **A. Menambah dimensi** [Tangkapan layar SCR-06 menyusul]
 
 1. Buka **Settings → Accounting Dimension**, klik **Baru**.
-2. Isi **Label** (mis. Project) dan **Fieldname** (huruf kecil dan garis bawah, mis. `project`). Fieldname tidak dapat diubah setelah disimpan.
-3. Pilih **Master referensi** (mis. project) atau **Nilai Dimensi Generik**.
+2. Isi **Label** (mis. Branch) dan **Fieldname** (huruf kecil dan garis bawah, mis. `branch`). Fieldname tidak dapat diubah setelah disimpan.
+3. Pilih **Master referensi** atau **Nilai Dimensi Generik**.
 4. Pilih **Kolom tampilan pencarian** (default kode + nama).
 5. Klik **Simpan**. **Status provisioning** menjadi PENDING.
 6. Tunggu notifikasi. Bila status PROVISIONED, dimensi siap dipakai. Bila FAILED, baca alasannya lalu klik **Coba lagi** atau hubungi Service Desk dengan correlation ID.
@@ -371,7 +371,7 @@ Setiap SOP memakai format yang sama: Tujuan, Pelaksana, Frekuensi/pemicu, Prasya
 | Baris | Akun | Cost Center | Branch | Project | Debit | Kredit |
 |---|---|---|---|---|---|---|
 | 1 | 5120 Beban Sewa | CC-FIN | BR-JKT | PRJ-001 | 15.000.000 | |
-| 2 | 1120 Bank | | BR-JKT | | | 15.000.000 |
+| 2 | 1120 Bank | | BR-JKT | PRJ-001 | | 15.000.000 |
 
 **Langkah** [Tangkapan layar SCR-12 menyusul]
 
@@ -674,7 +674,7 @@ Setiap SOP memakai format yang sama: Tujuan, Pelaksana, Frekuensi/pemicu, Prasya
 3. Pilih laporan (Neraca, Laba Rugi, Neraca Saldo). Kolom menampilkan tingkat di bawah node (Organisasi › BU › Project › sub-project, tanpa subtotal Sub BU); klik nama kolom untuk turun satu tingkat.
 4. Gunakan **Matriks PT × Project** untuk melihat PT yang ikut beberapa project.
 5. Klik angka untuk drill-down sampai jurnal dan, untuk akun bank, sampai mutasi rekening koran.
-6. Saldo sub-project ikut dijumlahkan ke project induknya. Centang **termasuk sub-project** bila ingin melihat project beserta anaknya.
+6. Saldo sub-project selalu ikut dijumlahkan ke project induknya (R-22.8). Untuk melihat satu sub-project saja, pilih node sub-project itu.
 
 **Saldo akun per Project dan PT dari Chart of Accounts** [Tangkapan layar SCR-04 menyusul]
 
@@ -684,7 +684,7 @@ Setiap SOP memakai format yang sama: Tujuan, Pelaksana, Frekuensi/pemicu, Prasya
 
 | Item | Isi |
 |---|---|
-| Kontrol | Laporan hanya memuat voucher POSTED dan REVERSED (draft tidak ikut). Filter Company/periode/dimensi tetap terbawa di setiap tingkat drill-down. Laporan yang terlalu besar dialihkan ke ekspor latar belakang (SOP-13). Total Analisis Dimensi tanpa filter nilai harus sama dengan Trial Balance. Perbandingan periode di Laba Rugi tersedia pada fase P1. Pada laporan berjenjang: node di atas scope Anda terkunci; porsi PT di project di luar scope tidak dihitung; laporan Project ke atas berlabel **"laporan manajemen, belum dieliminasi"** karena transaksi antar-PT belum dieliminasi (BR-020). |
+| Kontrol | Laporan hanya memuat voucher POSTED dan REVERSED (draft tidak ikut). Filter Company/periode/dimensi tetap terbawa di setiap tingkat drill-down. Laporan yang terlalu besar dialihkan ke ekspor latar belakang (SOP-13). Total Analisis Dimensi tanpa filter nilai harus sama dengan Trial Balance. Perbandingan periode di Laba Rugi tersedia pada fase P1. Pada laporan berjenjang: node di atas scope Anda terkunci; porsi PT di project di luar scope tidak dihitung; laporan Project ke atas berlabel **"Laporan manajemen, belum dieliminasi antar-PT"** karena transaksi antar-PT belum dieliminasi (BR-020). |
 | Hasil | Informasi saldo yang dapat ditelusuri. |
 | Referensi | FD-15, FD-28, FD-31; FR-028–FR-031, FR-043, FR-044, FR-057; SWL-09, SD-07, SD-09 |
 
@@ -736,7 +736,7 @@ Setiap SOP memakai format yang sama: Tujuan, Pelaksana, Frekuensi/pemicu, Prasya
 
 | Item | Isi |
 |---|---|
-| Tujuan | Memastikan setiap transaksi dari modul operasional ERP (Sales, Procurement, Inventory, Payroll, dsb.) berhasil diposting atau ditindaklanjuti. |
+| Tujuan | Memastikan setiap transaksi yang masuk lewat integrasi berhasil diposting atau ditindaklanjuti. Status gagal dan **Coba Ulang** hanya muncul untuk sumber luar (API). Dokumen modul ERP yang ditolak Accounting langsung dibatalkan dan tetap Draft, lalu diperbaiki di dokumennya (DOC-09 R-17.7). |
 | Pelaksana | Finance Administrator (`integration.monitor`, `integration.retry`) |
 | Frekuensi/pemicu | Harian; segera saat ada notifikasi pesan gagal melebihi ambang. |
 | Prasyarat | — |
@@ -980,7 +980,7 @@ gantt
 |---|---|
 | Tujuan | Mengizinkan operator platform membantu troubleshooting secara terbatas, sementara, dan tercatat. |
 | Pelaksana | Tenant Administrator (`support.approve`) |
-| Frekuensi/pemicu | Saat ada permintaan akses dukungan (notifikasi in-app dan email). |
+| Frekuensi/pemicu | Saat ada permintaan akses dukungan (notifikasi in-app; email belum tersedia, CFG-N04). |
 | Prasyarat | Ada tiket dukungan yang relevan. |
 | Menu | Administration → Support Access (SCR-24) |
 
@@ -1177,7 +1177,7 @@ gantt
 
 | Item | Isi |
 |---|---|
-| Kontrol | Perubahan tercatat di audit trail dengan nilai sebelum/sesudah. Hierarki tidak boleh membentuk siklus (ACC-VAL-020). Data transaksi historis tidak berubah. |
+| Kontrol | Perubahan tercatat di audit trail dengan nilai sebelum/sesudah. Hierarki tidak boleh membentuk siklus (ACC-VAL-040). Data transaksi historis tidak berubah. |
 | Hasil | Struktur baru berlaku sejak tanggal efektif; laporan historis tetap konsisten. |
 | Referensi | FD-22 (R-22.7–R-22.9), FD-28; FR-040; D-ORG-12, D-ORG-16; `Struktur-Organisasi_DOC-13.md` §3.10; OQ-IKG-01–04, OQ-IKG-10 |
 
@@ -1254,7 +1254,7 @@ gantt
 **Langkah B: menambah atau mengubah master** [Tangkapan layar SCR-40, SCR-45 menyusul]
 
 1. **Barang baru:** Item → Baru. Isi kode (mis. `MNM-0001`), nama, Item Group (node daun), jenis (STOCK / NON_STOCK / FIXED_ASSET), satuan stok, konversi satuan beli/jual, batch/serial bila perlu. FIXED_ASSET wajib Asset Category.
-2. Isi tab **Default per PT**: gudang default, akun pendapatan (4130 barang / 4110 jasa), akun HPP/beban (5120 / 5210), project default. Kosong = mengikuti Item Group, lalu default PT.
+2. Tab **Default per PT** di layar Item hanya baca. Minta `FIN_ADMIN` mengisinya di layar default akun (SCR-58, `finance_default.manage`): gudang default, akun pendapatan (4130 barang / 4110 jasa), akun HPP/beban (5120 / 5210), project default. Kosong = mengikuti Item Group, lalu default PT.
 3. Bila barang hanya untuk PT tertentu, isi **PT yang diizinkan**; kosong = semua PT.
 4. **Pelanggan/pemasok baru:** perhatikan peringatan duplikat nama/NPWP sebelum menyimpan. Isi kelompok, syarat bayar, price list, akun per PT (default 1120 / 2110), batas kredit per PT (P1), dan rekening pemasok. Pihak yang mewakili PT lain dalam grup ditandai **Internal**.
 5. **Gudang baru** (Kepala Gudang PT): kode `<kode PT>-<nama>` (mis. `C1A-UTAMA`), induk gudang grup PT (mis. `C1A-SEMUA`), tipe (Penyimpanan, Barang Rusak, Transit), akun persediaan (default 1150), project default. Project yang boleh memakai gudang mengikuti penugasan PT–Project secara otomatis.
@@ -1363,7 +1363,7 @@ gantt
 *D. Purchase Invoice (Accounting) dan pembayaran (Finance)*
 
 8. Accountant penginput: dari PR (atau dari PO untuk jasa bila CFG-PU08 = Tidak) klik **Buat Purchase Invoice**, isi nomor dan tanggal faktur pemasok, **unggah foto faktur**, simpan. Status **Menunggu Verifikasi**.
-9. Accountant pemeriksa (bukan penginput): cocokkan PO, PR, dan faktur (qty ≤ diterima belum ditagih; harga dalam toleransi CFG-PU06), lalu klik **Verifikasi dan Submit**. Jurnal D 2150 atau 2155, D 1140 / K 2110; uang muka dialokasikan D 2110 / K 1160.
+9. Accountant pemeriksa (bukan penginput): cocokkan PO, PR, dan faktur (qty ≤ diterima belum ditagih; harga dalam toleransi CFG-PU06), lalu klik **Verifikasi dan Submit**. Jurnal D 2150 atau 2155, D 1140 / K 2110. Uang muka hanya ada pada SPK dan dialokasikan saat PI termin: D 2110 / K 1161 (kode usulan).
 10. Finance membayar sesuai jadwal (boleh bertahap) lewat Payment Entry dari rekening PT pembayar. Tanpa DP, pembayaran boleh dilakukan sebelum barang datang: Accountant membuat PI dari PO tanpa menunggu PR, Finance membayar, dan Staf Gudang membuat PR saat barang datang (2150 menjadi nol). Sebelum Payment Entry, tagihan dibuatkan **Voucher Pengeluaran** (diketahui Kepala Procurement, diverifikasi Accounting, diotorisasi Finance). Material tidak memakai DP (CFG-PU12); DP hanya untuk termin SPK; ajukan approval (SOP-06) dan posting. Rekonsiliasi oleh Treasury Grup. Siklus harian dan verifikasi pengeluaran: SOP-34 (draft).
 
 *E. Retur dan penutupan*
@@ -1403,7 +1403,7 @@ gantt
 
 1. Pilih Company, buka **Belanja Langsung → Baru**.
 2. Isi project, gudang (untuk barang stok, mis. `A1-UTAMA`), pemasok, barang, qty, harga, dan PPN bila ada faktur pajak.
-3. Pilih **Sumber dana**: Kas kecil, atau Uang pribadi (isi karyawan penerima penggantian).
+3. Pilih **Sumber dana**: Kas kecil, Transfer (dibayar Finance lewat Voucher Pengeluaran dan Payment Entry), atau Uang pribadi (isi karyawan penerima penggantian).
 4. Unggah **foto nota**, lalu klik **Ajukan**.
 5. Penyetuju (bukan pembelanja) memeriksa nota dan nilai, lalu **Ketahui/Setujui** atau **Kembalikan** dengan alasan: barang → Kepala Procurement; jenis biaya → SPV pengaju, lalu DBO sesuai BU/project.
 6. Setelah disetujui, stok bertambah dan sistem memposting D 1150 atau beban, D 1140 bila ada faktur pajak / K **1111 Kas kecil**, atau K **2160 Utang penggantian karyawan**. Contoh: sabun Rp 300.000 dengan uang pribadi di PT A1 → D 1150 / K 2160.
@@ -1590,7 +1590,7 @@ gantt
 
 ### SOP-36 Penerimaan yang pengirimnya belum teridentifikasi (DRAFT)
 
-> **Status: Draft** (DOC-23 FIN-AS-14, FIN-G-06). Akun penampung untuk penerimaan belum teridentifikasi **belum ada** di COA tunggal; jangan memposting penerimaan ke project atau pelanggan tebakan.
+> **Status: Draft** (DOC-23 FIN-AS-14, FIN-G-06). Akun penampung **2170 Penerimaan belum teridentifikasi** disetujui 16 Des 2026 (DOC-25 TA-02), tetapi kodenya masih usulan sampai workshop COA dan batas waktu identifikasinya masih terbuka (OQ-FIN-32). Sampai keduanya ditetapkan, langkah di bawah tetap berlaku. Jangan memposting penerimaan ke project atau pelanggan tebakan.
 
 **Langkah**
 
@@ -1625,7 +1625,7 @@ gantt
 | **Finance Controller grup** | — | Setujui project dan PT baru; alokasi biaya bersama; perubahan struktur organisasi; review parameter grup | SOP-23, 24, 25 |
 | **Staf / Manajer Penjualan** | Buat dan submit Sales Order; Sales Manager memproses persetujuan harga/kredit | Tutup SO yang tidak akan dikirim; tinjau SO outstanding | SOP-28 |
 | **Staf / Manajer Purchasing** | Proses MR yang disetujui menjadi PO; Purchasing Manager menyetujui MR dan PO | Tinjau PO outstanding dan saldo diterima belum ditagih; tutup PO | SOP-29, 30 |
-| **Staf / Kepala Gudang** | Submit Delivery Note, Purchase Receipt dengan foto, Stock Entry; pantau kartu stok | Opname terjadwal; persetujuan opname; pantau repost | SOP-28, 29, 31, 32 |
+| **Staf / Kepala Gudang** | Submit Delivery Note, Purchase Receipt dengan foto, Stock Entry; pantau kartu stok | Opname terjadwal; verifikasi hitung opname (disetujui Manager Accounting); pantau repost | SOP-28, 29, 31, 32 |
 | **Pengelola master data** | Tambah/ubah barang, pelanggan, pemasok, harga; tindak lanjuti duplikasi | Review master nonaktif dan pembatasan PT | SOP-27 |
 
 ---
@@ -1676,7 +1676,7 @@ gantt
 | HPP | Harga pokok penjualan; diakui saat barang dikirim (DN), bukan saat faktur |
 | Item Default | Pengaturan per PT pada barang: gudang default, akun pendapatan, akun HPP/beban, project default |
 | Kunci stok | Kombinasi item + gudang + project yang menjadi dasar saldo dan nilai rata-rata bergerak |
-| Material Request (MR) | Permintaan barang oleh pemohon; wajib disetujui (penyetuju ≠ pengaju) bila nilainya di atas CFG-PU02 |
+| Material Request (MR) | Permintaan barang oleh pemohon; selalu wajib disetujui PM (penyetuju ≠ pengaju), berapa pun nilainya (15 Des 2026) |
 | Pencocokan tiga arah | Pemeriksaan qty dan harga Purchase Invoice terhadap Purchase Order dan Purchase Receipt sebelum utang diakui |
 | Price List | Daftar harga jual atau beli tingkat grup; harga di bawah price list memerlukan persetujuan `price.override` |
 | Purchase Receipt (PR) | Dokumen penerimaan barang dari pemasok, boleh bertahap, wajib foto bukti |
@@ -1775,11 +1775,12 @@ Untuk barang/material, batas belanja langsung adalah CFG-PU02 (acuan Rp 500.000)
 | 0.9.4 | 13-12-2026 | SOP-28: langkah refund retur penjualan. | Functional Consultant |
 | 0.9.5 | 14-12-2026 | SOP-10: item checklist CL-09–CL-12. | Functional Consultant |
 | 0.10 | 15-12-2026 | Hasil meeting Procurement (DOC-26): SOP-29 (Purchase Request disetujui PM, 3 penawaran, termin CBD/COD/TOP, PO dua tingkat, status kirim, Material On-Site, Voucher Pengeluaran); SOP-30 belanja langsung diketahui Kepala Procurement dan penggantian lewat Voucher Pengeluaran. SOP SPK belum disusun. | Functional Consultant |
-| 0.10.1 | 16-12-2026 | SOP opname: kepala gudang memverifikasi hitung, Manager Accounting menyetujui dan memposting (DOC-25 §5 A10). |
-| 0.10.2 | 16-12-2026 | SOP-30 belanja langsung: kategori non-PO mencakup reimburse, petty cash, recurring/kontrak; batas hanya untuk barang/material (DOC-25 §5 B6). |
-| 0.10.3 | 16-12-2026 | SOP opname: role ACCOUNTING_MANAGER (DOC-25 TA-07b). |
-| 0.10.4 | 16-12-2026 | Penyelarasan audit 16 Des 2026: SOP-30 rute penyetuju jenis biaya, SOP master format NPWP/NITKU. |
-| 0.10.5 | 16-12-2026 | SOP-30: penyetuju jenis biaya SPV lalu DBO; voucher non-PO dibuat Finance (jawaban 16 Des 2026, DOC-25 K1–K4) |
+| 0.10.1 | 16-12-2026 | SOP opname: kepala gudang memverifikasi hitung, Manager Accounting menyetujui dan memposting (DOC-25 §5 A10). | Functional Consultant |
+| 0.10.2 | 16-12-2026 | SOP-30 belanja langsung: kategori non-PO mencakup reimburse, petty cash, recurring/kontrak; batas hanya untuk barang/material (DOC-25 §5 B6). | Functional Consultant |
+| 0.10.3 | 16-12-2026 | SOP opname: role ACCOUNTING_MANAGER (DOC-25 TA-07b). | Functional Consultant |
+| 0.10.4 | 16-12-2026 | Penyelarasan audit 16 Des 2026: SOP-30 rute penyetuju jenis biaya, SOP master format NPWP/NITKU. | Functional Consultant |
+| 0.10.5 | 16-12-2026 | SOP-30: penyetuju jenis biaya SPV lalu DBO; voucher non-PO dibuat Finance (jawaban 16 Des 2026, DOC-25 K1–K4) | Functional Consultant |
+| 0.10.6 | 17-12-2026 | SOP-03 (project bawaan), contoh SOP-05, SOP-12, SOP-14 (sumber luar), SOP-19, SOP-25, SOP-27 langkah B.2, SOP-30 sumber dana transfer, SOP-36 akun 2170, ringkasan peran dan glosarium (DOC-14 §3.68). | Functional Consultant |
 
 | Peran | Nama | Status | Tanggal |
 |---|---|---|---|

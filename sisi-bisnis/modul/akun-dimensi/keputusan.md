@@ -12,6 +12,7 @@
 | Nomor dokumen memakai seri per PT, berurutan, memuat tahun, dan tidak bisa diubah manual. Kode cabang boleh menjadi bagian nomor kuitansi | 16 Des 2026 | DOC-25 B3 |
 | Semua PT memakai satu daftar akun grup. Tidak ada daftar akun terpisah per PT | 9 Des 2026 | D-ORG-13, DOC-23 FIN-G-13 |
 | Format nomor: jurnal `JV/2026/00001`, saldo awal `OB/2026/001`, jurnal pembalik `RV/2026/00001` dengan seri sendiri | 7 Des 2026 | CFG-G04, CFG-G07 |
+| Nomor Quotation, Sales Order, Purchase Request, dan Purchase Order diberikan saat disimpan, jadi draft yang dibatalkan meninggalkan nomor kosong. Nomor dokumen yang membentuk jurnal diberikan saat diajukan | 7 Des 2026 | QD-OPS-11, CFG-SL05, CFG-PU05 |
 | Paling banyak 15 dimensi aktif | 7 Des 2026 | CFG-F08 |
 | PT tampil sebagai pilihan filter laporan dan terisi otomatis, tidak diketik di baris jurnal | 7 Des 2026 | D-ORG-17 |
 
@@ -26,10 +27,9 @@
 | 5 | Akun apa untuk uang muka pelanggan di luar properti, misalnya gym dan penjualan barang? (TA-16) | Sementara memakai usulan 2123, di bawah 2120. Pengelompokan 2120 tidak bisa diubah lagi setelah ada transaksi | Accounting |
 | 6 | Apakah semua nilai berstatus *Rekomendasi* di [aturan.md](aturan.md) disetujui? Dahulukan yang bertanda 🔒 | Sistem memakai nilai rekomendasi. Yang bertanda 🔒 sulit atau tidak bisa diubah setelah dipakai | Finance Controller |
 | 7 | Siapa yang menyetujui akun baru, dan apakah persetujuannya harus tercatat di sistem? DOC-25 menyebut Controller, sedangkan rancangan layar tidak punya langkah persetujuan | Sementara persetujuan dilakukan di luar sistem, lalu Finance Administrator menambahkan akunnya | Finance Controller |
-| 8 | Nomor Quotation, Sales Order, Purchase Request, dan Purchase Order diberikan saat disimpan atau saat diajukan? Dokumen yang ada berbeda | Sementara saat disimpan. Akibatnya, draft yang dibatalkan meninggalkan nomor kosong. Nomor voucher di buku besar tidak terpengaruh | Finance, Sales, Procurement |
 | 9 | Apakah sebuah dimensi pernah perlu diwajibkan hanya pada periode tertentu? | Sementara cukup tanggal mulai dan tanggal akhir berlakunya aturan | Finance Controller |
 
-Nomor 7 dan 8 ditemukan saat menyusun modul ini. Nomor 4 dan 9 sudah tercatat terbuka di dokumen teknis. Keempatnya belum ada di DOC-25 §7.
+Nomor 7 ditemukan saat menyusun modul ini. Nomor 4 dan 9 sudah tercatat terbuka di dokumen teknis. Ketiganya belum ada di DOC-25 §7. Nomor 8 sudah terjawab dan dipindah ke atas.
 
 ## Sedang ditangani tim teknis
 

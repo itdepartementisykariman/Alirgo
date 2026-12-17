@@ -20,7 +20,7 @@
 | No | Pertanyaan | Bila belum dijawab | Siapa |
 |---|---|---|---|
 | 1 | Unit Bisnis sama dengan BU di struktur organisasi, atau daftar tersendiri? Apakah cabang perlu dikelompokkan per area? (TA-17) | Laporan per cabang dan per unit bisnis belum bisa dirancang. System Analyst perlu menjelaskan ulang konsepnya lebih dulu | Finance, Accounting |
-| 2 | Apakah laporan arus kas dan perkiraan kas harus ada saat go-live? Dokumen yang ada berbeda (BREQ-028) | Tidak dibangun. Arus kas tetap disusun di Excel | Finance, Accounting, Manajemen |
+| 2 | Apakah laporan arus kas dan perkiraan kas harus ada saat go-live? Sekarang baru usulan (BREQ-028) | Tidak dibangun. Arus kas tetap disusun di Excel | Finance, Accounting, Manajemen |
 | 3 | Laporan penjualan, pembelian, dan persetujuan ada di satu layar bersama, atau di menu masing-masing? Di mana laporan umur piutang dan utang dibuka? (GAP-11) | Laporan itu belum bisa dirancang | Product Owner, Finance |
 | 4 | Apakah Kepala BU dan Finance Project boleh membuka isi voucher, atau hanya melihat angka laporan? | Sementara boleh membuka tanpa bisa mengubah. Baris milik project lain disembunyikan | Finance Controller, Manajemen |
 | 5 | Siapa yang memegang peran CFO Grup, dan apakah ia ikut menandatangani rekonsiliasi bank? | Sementara hanya bisa melihat. Tanda tangan tetap di Treasury Grup | Manajemen, Finance Controller |

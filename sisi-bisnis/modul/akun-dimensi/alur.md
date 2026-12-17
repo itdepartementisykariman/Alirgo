@@ -77,17 +77,17 @@ _SOP-03_
 
 | Item | Isi |
 |---|---|
-| Tujuan | Menambah dimensi analisis baru (seperti tag) dan mengatur kapan dimensi wajib serta nilai mana yang boleh dipakai. |
+| Tujuan | Menambah dimensi analisis baru (seperti tag) dan mengatur kapan dimensi wajib serta nilai mana yang boleh dipakai. Dimensi **Project** sudah bawaan sistem dan selalu wajib; jangan dibuat di sini. |
 | Pelaksana | Finance Administrator (`dimension.manage`) |
-| Frekuensi/pemicu | Saat implementasi; saat ada kebutuhan analisis baru (mis. per Project). |
-| Prasyarat | Master referensi sudah tersedia (mis. master Project di modul Project) atau akan memakai Nilai Dimensi Generik. Daftar master yang boleh dirujuk **(Perlu konfirmasi)**. |
+| Frekuensi/pemicu | Saat implementasi; saat ada kebutuhan analisis baru (mis. per Cabang). |
+| Prasyarat | Master referensi sudah tersedia (mis. Master Cabang) atau akan memakai Nilai Dimensi Generik. Daftar master yang boleh dirujuk **(Perlu konfirmasi)**. |
 | Menu | Settings → Accounting Dimension (SCR-06); Settings → Dimension Filter (SCR-07) |
 
 **A. Menambah dimensi**
 
 1. Buka **Settings → Accounting Dimension**, klik **Baru**.
-2. Isi **Label** (mis. Project) dan **Fieldname** (huruf kecil dan garis bawah, mis. `project`). Fieldname tidak dapat diubah setelah disimpan.
-3. Pilih **Master referensi** (mis. project) atau **Nilai Dimensi Generik**.
+2. Isi **Label** (mis. Branch) dan **Fieldname** (huruf kecil dan garis bawah, mis. `branch`). Fieldname tidak dapat diubah setelah disimpan.
+3. Pilih **Master referensi** atau **Nilai Dimensi Generik**.
 4. Pilih **Kolom tampilan pencarian** (default kode + nama).
 5. Klik **Simpan**. **Status provisioning** menjadi PENDING.
 6. Tunggu notifikasi. Bila status PROVISIONED, dimensi siap dipakai. Bila FAILED, baca alasannya lalu klik **Coba lagi** atau hubungi Service Desk dengan correlation ID.

@@ -23,7 +23,7 @@
 | 2 | Kode barang memakai nomor urut (`MAT-000123`) atau kode kelompok (`MNM-0001`)? Siapa wakil Accounting yang ikut menyepakati? (TA-11) | Barang belum bisa dimuat dalam jumlah besar. Kode yang sudah dipakai tidak bisa diganti | Procurement, Accounting |
 | 3 | Kapan 23 spreadsheet Procurement dan data unit selain GFC dipetakan, dan siapa yang bertanggung jawab? (TA-13) | Hanya data GFC yang bisa dipindahkan | Manajemen, Finance, Procurement |
 | 4 | Apa saja jenis biaya yang dibayar tanpa pesanan pembelian, akunnya, dan bukti wajibnya? (TA-09) | Pembayaran rutin seperti listrik dan sewa belum bisa dikelompokkan | Finance, Accounting |
-| 5 | Siapa yang mengisi harga barang: pengelola barang, atau tim penjualan dan pembelian masing-masing? Dokumen yang ada berbeda | Sementara diisi pengelola barang | Kepala Procurement, Sales |
+| 5 | Apakah tim penjualan dan pembelian perlu mengisi harga barang sendiri? Dokumen sudah diseragamkan: harga diisi pengelola barang | Sementara diisi pengelola barang | Kepala Procurement, Sales |
 | 6 | Barang habis pakai dan jasa yang belum punya akun beban sendiri masuk ke akun mana? | Bebannya bisa masuk ke harga pokok penjualan, karena itulah akun default PT. Sementara akun bebannya wajib diisi per barang | Finance Controller |
 | 7 | Siapa yang mengelola daftar alasan selisih stok (hilang, rusak, kedaluwarsa, salah hitung)? | Sementara dikelola Kepala Gudang | Accounting, Kepala Gudang |
 | 8 | Apakah staf penjualan dan pembelian boleh mengajukan pelanggan atau pemasok baru untuk disetujui? (OQ-WF-02) | Sementara hanya pengelola data yang bisa mendaftarkan | Sales, Procurement |
