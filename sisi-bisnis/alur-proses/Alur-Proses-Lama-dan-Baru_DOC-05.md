@@ -3,7 +3,7 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft; As-Is Finance tersedia sebagian dari discovery 8 Des 2026 (§2.6, belum divalidasi); As-Is unit GFC (operasional) tersedia sebagian |
-| Versi | 0.7.4 |
+| Versi | 0.7.5 |
 | Tanggal | 17 Desember 2026 |
 | Sumber | `Kebutuhan-Sistem-Accounting_DOC-02.md`, kebutuhan pengguna, `Struktur-Organisasi_DOC-13.md`, `Penyelarasan-Mockup_DOC-16.md`, `Kebutuhan-Modul-Operasional_DOC-18.md` (DOC-18), `Katalog-Master-Data_DOC-19.md` (DOC-19), `Model-Data-Operasional_DOC-20.md` (DOC-20) |
 
@@ -306,19 +306,17 @@ flowchart TD
     D -- Tidak --> X2["Ditolak: harga atau kredit tanpa persetujuan (OPS-VAL-021, OPS-VAL-022)"]
     D -- Ya --> E["SO Submitted<br/>To Deliver and Bill"]
     C -- Tidak --> E
-    E --> P{"Pelanggan membayar lebih dulu<br/>tanpa DP?"}
-    P -- Ya --> Q["Sales Invoice dari SO sebelum DN<br/>D 1120, K 4130, K 2130<br/>pengakuan pendapatan menunggu konfirmasi Accounting (OQ-FIN-35)"]
-    Q --> R["Payment Entry penerimaan<br/>D 1112.nn, K 1120"]
-    R --> S["Delivery Note menyusul<br/>D 5120 HPP, K 1150"]
-    S --> L
+    E --> P{"Pelanggan membayar<br/>sebelum barang dikirim?"}
+    P -- Ya --> Q["Payment Entry uang muka<br/>D 1112.nn, K 2120, K 2130 bila PT PKP"]
+    Q --> F
     P -- Tidak --> F["Delivery Note dari SO<br/>boleh parsial"]
     F --> G{"Stok cukup per item, gudang, project?"}
     G -- Tidak --> X3["Ditolak: stok tidak cukup (OPS-VAL-017)"]
     G -- Ya --> H["Posting DN otomatis<br/>D 5120 HPP, K 1150 Persediaan"]
     H --> I{"Sales Invoice dari DN?"}
-    I -- "Barang stok tanpa DN, pelanggan belum bayar" --> X4["Ditolak: Delivery Note wajib (OPS-VAL-025); boleh bila dibayar lebih dulu tanpa DP"]
+    I -- "Barang stok tanpa DN" --> X4["Ditolak: Delivery Note wajib (OPS-VAL-025),<br/>juga bila pelanggan sudah membayar"]
     I -- Ya --> J["Posting SI, milik Accounting<br/>D 1120, K 4130, K 2130"]
-    J --> K["Payment Entry penerimaan<br/>approval sesuai tipe voucher<br/>D 1112.nn, K 1120"]
+    J --> K["Alokasi uang muka bila ada<br/>sisanya Payment Entry, approval sesuai tipe voucher<br/>D 1112.nn, K 1120"]
     K --> L["Pencocokan rekening koran<br/>oleh Treasury Grup"]
 ```
 
@@ -496,3 +494,4 @@ Proses To-Be siap menjadi baseline desain ketika:
 | 0.7.2 | 16 Desember 2026 | Penyelarasan audit 16 Des 2026: opname, NPWP/NITKU, belanja langsung. |
 | 0.7.3 | 17 Desember 2026 | Penyetuju belanja langsung per jenis: barang Kepala Procurement, biaya SPV lalu DBO (DOC-14 §3.69). |
 | 0.7.4 | 17 Desember 2026 | Arus kas aktual masuk go-live; catatan OQ-FIN-35 (DOC-14 §3.70). |
+| 0.7.5 | 17 Desember 2026 | §6C.2: pembayaran sebelum barang dikirim menjadi uang muka; jalur faktur sebelum surat jalan dihapus (DOC-14 §3.71). |

@@ -4,6 +4,7 @@
 
 | Keputusan | Tanggal | Rujukan |
 |---|---|---|
+| Biaya bersama dibagi ke project memakai persentase dari Finance, totalnya 100%. Saat go-live dijurnal manual | 17 Des 2026 | DOC-25 K18, SOP-24 |
 | Voucher Pengeluaran diverifikasi Accounting, lalu diotorisasi Finance. Batas nilai dan nama penyetujunya diisi Finance di pengaturan | 17 Des 2026 | DOC-25 K6 |
 | Semua persetujuan memakai satu modul yang alurnya bisa diubah kemudian | 17 Des 2026 | DOC-25 K5 |
 | Pembayaran dari voucher yang sudah diotorisasi tidak diperiksa dan tidak disetujui lagi. Pembayaran tanpa voucher dan tanpa faktur terverifikasi tetap diperiksa Accounting sebagai tahap tersendiri | 17 Des 2026 | DOC-25 K6 |
@@ -32,7 +33,6 @@ Nomor yang tidak ada di tabel sudah dijawab, digabung ke pertanyaan lain, atau d
 Ditanyakan di modul lain, jadi tidak perlu dijawab dua kali:
 
 - Daftar cabang: [Struktur organisasi](../organisasi/keputusan.md#perlu-dijawab) nomor 1
-- Dasar pembagian biaya bersama ke project: [Struktur organisasi](../organisasi/keputusan.md#perlu-dijawab) nomor 8
 - Lama penyimpanan lampiran: [Platform](../platform/keputusan.md#perlu-dijawab) nomor 1
 
 ## Dipakai sebagai usulan

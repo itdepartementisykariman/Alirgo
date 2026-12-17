@@ -4,6 +4,7 @@
 
 | Keputusan | Tanggal | Rujukan |
 |---|---|---|
+| Saat go-live cukup laporan gabungan untuk manajemen, berlabel "belum dieliminasi antar-PT". Transaksi antar-PT masih terhitung di kedua sisi. Laporan konsolidasi resmi menyusul, dan wajib bila ada PT induk yang mengendalikan PT lain | 17 Des 2026 | DOC-25 K23 |
 | Laporan arus kas aktual ada saat go-live. Perkiraan kas menyusul | 17 Des 2026 | DOC-25 K13 |
 | Laporan per Unit Bisnis memakai BU di struktur organisasi | 17 Des 2026 | DOC-25 K14 |
 | Tidak ada jabatan atau role CFO. Laporan tingkat grup dan tanda tangan rekonsiliasi bank dipegang Treasury / Finance Grup (pengganti role ini masih usulan) | 17 Des 2026 | DOC-14 §3.69 |
@@ -20,9 +21,7 @@
 
 ## Perlu dijawab
 
-| No | Pertanyaan | Bila belum dijawab | Siapa |
-|---|---|---|---|
-| 9 | **Setuju dengan usulan ini?** Saat go-live cukup laporan gabungan untuk manajemen. Laporan konsolidasi resmi, yang menghapus transaksi antar-PT, menyusul bila diperlukan (OQ-FIN-21, DOC-25 K23) | Rancangan memakai usulan ini. Pendapatan dan beban antar-PT terhitung dua kali di laporan gabungan | Manajemen |
+Tidak ada yang perlu dijawab sekarang.
 
 Nomor yang tidak ada di tabel sudah dijawab, digabung ke pertanyaan lain, atau dipindah ke usulan di bawah (disaring 17 Des 2026).
 

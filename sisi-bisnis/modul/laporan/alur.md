@@ -118,7 +118,8 @@ _SOP-13_
 | Rekonsiliasi rekening bank. Dashboard hanya menampilkan hasilnya | M11 |
 | Laporan stok dan nilai persediaan | M16 |
 | Laporan penjualan, pembelian, serta umur piutang dan utang | Layarnya belum ditetapkan, lihat [keputusan.md](keputusan.md) |
-| Laporan arus kas dan konsolidasi resmi antar-PT | Belum dijadwalkan, lihat [keputusan.md](keputusan.md) |
+| Laporan arus kas aktual | Masuk go-live, rancangannya belum ditulis ([keputusan.md](keputusan.md)) |
+| Konsolidasi resmi antar-PT | Menyusul setelah go-live ([keputusan.md](keputusan.md)) |
 
 ## Sumber
 

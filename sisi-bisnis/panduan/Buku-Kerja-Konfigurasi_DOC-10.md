@@ -5,7 +5,7 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft untuk workshop konfigurasi |
-| Versi | 0.20 |
+| Versi | 0.20.1 |
 | Tanggal | 17 Desember 2026 |
 | Penyusun | Functional Consultant (draft) |
 | Pembaca | Tim implementasi / functional consultant, Finance Administrator klien, Treasury Grup, pemilik modul Sales/Purchase/Gudang, Data Owner master data |
@@ -62,6 +62,7 @@
 | 0.19.3 | 17-12-2026 | CFG-F06 dan langkah A6 (project bawaan dan selalu wajib), CFG-M03, CFG-PU02, rentang CFG-PU01–PU13, ACC-VAL-040, kategori satuan, tipe gudang LOANABLE, pengelola Item Price, §5.7 (DOC-14 §3.68). | Functional Consultant |
 | 0.19.4 | 17-12-2026 | CFG-PU03 pengecualian hanya CBD; CFG-PU08 tidak berlaku untuk termin SPK; CFG-G03 nilai Payment Entry (DOC-14 §3.69). | Functional Consultant |
 | 0.20 | 17-12-2026 | CFG-B13–B15 baru (total 145); CFG-I11–I14 tidak menahan; CFG-J rekening dan parameter grup ke Finance; CFG-H01, J08, M01, PU11; butir 21, 23, 26 (DOC-14 §3.70). | Functional Consultant |
+| 0.20.1 | 17-12-2026 | CFG-SL02 tanpa pengecualian penjualan; akun 2121 dan ADVANCE_RECEIVED; butir 26 ditutup (DOC-14 §3.71). | Functional Consultant |
 
 ## 1. Ringkasan parameter
 
@@ -145,7 +146,7 @@ Diisi otomatis saat PT diinisiasi (FD-23) dan diubah di SCR-58. Kolom "Nilai kli
 | `STOCK_RECEIVED_NOT_BILLED` | 2150 Barang diterima belum ditagih | Ya bila modul stok aktif | | |
 | `STOCK_ADJUSTMENT` | 5230 Selisih dan penyesuaian persediaan | Ya bila modul stok aktif | | |
 | `ADVANCE_PAID` | 1160 Uang muka pembelian | Ya | | |
-| `ADVANCE_RECEIVED` | 2120 Pendapatan diterima di muka | Ya | | Juga uang muka pelanggan. Usulan 16 Des: dipecah 2121 Titipan booking dan 2122 Uang muka PPJB (DOC-25 §5 B9) |
+| `ADVANCE_RECEIVED` | 2120 Pendapatan diterima di muka | Ya | | Juga uang muka pelanggan, termasuk pelanggan yang membayar penuh sebelum barang dikirim (DOC-25 K22). Usulan 16 Des: dipecah 2121 Titipan booking dan 2122 Uang muka PPJB (DOC-25 §5 B9) |
 | `EMPLOYEE_REIMBURSEMENT` | 2160 Utang penggantian karyawan | Ya bila belanja langsung aktif | | |
 | `RETAINED_EARNINGS` | 3200 Laba ditahan | Ya | | Akun khusus CFG-D07 |
 | `OPENING_BALANCE_TEMP` | 3900 Saldo awal sementara | Ya | | Akun khusus CFG-D07 |
@@ -199,7 +200,7 @@ Isi COA grup seragam (CFG-D01) yang disalin oleh template PT grup (CFG-Q07). Sem
 | 2000 | KEWAJIBAN | Grup | — | Root LIABILITY |
 | 2110 | Utang usaha | Posting | PAYABLE | |
 | 2120 | Pendapatan diterima di muka | Posting | — | Juga uang muka pelanggan (FR-SL-006). *(slot disetujui 16 Des, kode usulan)* rencana menjadi akun grup karena 2121/2122 disetujui; akun uang muka pelanggan non-properti usulan 2123, ditetapkan bersama COA final (DOC-25 TA-16) |
-| 2121 | Titipan booking fee | Posting | — | *(slot disetujui 16 Des, kode usulan)* Booking fee dan DP sebelum PPJB, dicatat per pelanggan (usulan DOC-25 K19). **Asumsi:** booking fee tidak dikembalikan bila batal (TA-06); dipindah ke 2122 saat PPJB ditandatangani (OQ-FIN-07) |
+| 2121 | Titipan booking fee | Posting | — | *(slot disetujui 16 Des, kode usulan)* Booking fee dan DP sebelum PPJB, dicatat per pelanggan (DOC-25 K19). Bila batal, dikembalikan dengan potongan sesuai PP 12/2021; dipindah ke 2122 saat PPJB ditandatangani (OQ-FIN-07) |
 | 2122 | Uang muka pelanggan (PPJB) | Posting | — | *(slot disetujui 16 Des, kode usulan)* DP dan angsuran setelah PPJB, sebelum pendapatan diakui (PSAK 72) |
 | 2130 | Utang pajak (PPN keluaran) | Posting | TAX | PPh dipisah bila modul pajak aktif |
 | 2140 | Utang antar-PT | Posting | PAYABLE, antar-PT | Wajib PT lawan (BR-023) |
@@ -562,7 +563,7 @@ Parameter modul Sales, Purchase, Warehouse/Stock, dan Inventory (DOC-19 §3.6, D
 | ID | Parameter | Opsi | Default/rekomendasi | Nilai klien | Pemilik keputusan | Referensi |
 |---|---|---|---|---|---|---|
 | CFG-SL01 | Sales Order wajib sebelum Delivery Note | Ya / Tidak | Ya — **Ditetapkan (7 Des 2026, penerapan usulan)** | | Sales Manager + Finance Controller | DOC-19 §3.6, FR-SL-007, OPS-VAL-025 |
-| CFG-SL02 | Delivery Note wajib sebelum Sales Invoice untuk barang STOCK | Ya / Tidak | Ya — **Ditetapkan (7 Des 2026, penerapan usulan)**; jasa/NON_STOCK langsung dari SO. **Diperbarui 11 Des 2026:** pengecualian bila pelanggan membayar lebih dulu tanpa DP (SI boleh terbit sebelum DN) | | Finance Controller | FR-SL-009, OPS-VAL-025 |
+| CFG-SL02 | Delivery Note wajib sebelum Sales Invoice untuk barang STOCK | Ya / Tidak | Ya — **Ditetapkan (7 Des 2026, penerapan usulan)**; jasa/NON_STOCK langsung dari SO. **Diperbarui 17 Des 2026 (DOC-25 K22):** berlaku juga bila pelanggan sudah membayar; pengecualian 11 Des 2026 dihapus | | Finance Controller | FR-SL-009, OPS-VAL-025 |
 | CFG-SL03 | Cek batas kredit di Sales Order | Nonaktif / Peringatan / Blokir, per PT | Peringatan; blokir opsional per PT — **Ditetapkan (7 Des 2026, penerapan usulan)** (OQ-OPS-09) | | Finance Controller + Sales Manager | FR-SL-005, OPS-VAL-022, OPS-SOD-07 |
 | CFG-SL04 | Jual di bawah harga price list / diskon di atas batas | Tidak boleh / Boleh dengan persetujuan `price.override` | Tidak tanpa persetujuan `price.override` — **Ditetapkan (7 Des 2026, penerapan usulan)** | | Sales Manager | FR-SL-004, OPS-VAL-021, OPS-SOD-06 |
 | CFG-SL05 | Penomoran Sales Order dan Delivery Note | Pattern dan waktu nomor per seri, per PT | `SO/{FY}/{#####}` saat simpan (ON_SAVE); `DN/{FY}/{#####}` saat submit (ON_POST) — **Ditetapkan (7 Des 2026, penerapan usulan)** (QD-OPS-11) | | Finance Administrator | DOC-19 §7, BR-OPS-027, QD-OPS-11 |
@@ -1389,7 +1390,7 @@ Aturan pemuatan:
 | 23 | ~~Pemegang permission `group_param.manage`~~ — **Diubah 17 Des 2026 (DOC-25 K8)**: departemen Finance, default `FIN_ADMIN` | CFG-J07, CFG-P | FR-052 | Finance Controller grup |
 | 24 | ~~Aturan pencocokan otomatis rekening koran~~ — **Ditutup (7 Des 2026, penerapan usulan)**: nominal + tanggal ± 3 hari + referensi | CFG-Q04 | FR-046 | Treasury Grup |
 | 25 | Format CSV rekening koran per bank yang dipakai | CFG-Q05 | D-ORG-09 | Treasury Grup + Solution Architect |
-| 26 | Dasar alokasi biaya bersama project "Umum – PT x": persentase per project, diisi Finance, dapat diubah tiap bulan (**Usulan** 17 Des 2026, DOC-25 K18) | CFG-Q06 | D-ORG-09, SOP-24 | Finance Controller grup |
+| 26 | Dasar alokasi biaya bersama project "Umum – PT x": persentase per project, diisi Finance, total 100%, dengan tanggal mulai berlaku. **Ditutup (17 Des 2026, DOC-25 K18)**; angkanya diisi Finance | CFG-Q06 | D-ORG-09, SOP-24 | Finance Controller grup |
 | 27 | ~~Nama ganda yang tersisa (H2 di G1 dan E1)~~ — **Ditutup (7 Des 2026)**: akhiran pembeda dipertahankan (OQ-IKG-03). E1 dua project (OQ-IKG-01) dan K1 langsung di BU 6 (OQ-IKG-07) sudah tertutup sebelumnya | CFG-Q01, §5.15 | OQ-IKG-03, OQ-IKG-07, QD-017, QD-018 | Sponsor bisnis |
 | 28 | ~~Kotak "Project" tingkat 5 dan penugasan PT ke sub-project~~ — **Ditutup (7 Des 2026)**: kotak "Project" tingkat 5 = sub-project tanpa PT (OQ-IKG-08); PT ditugaskan ke sub-project bila sudah ada (OQ-IKG-02). Daftar pasangan PT–Project tetap diisi sebagai data di template §3.9 | CFG-Q01, CFG-Q02 | OQ-IKG-02, OQ-IKG-08 | Sponsor bisnis + Finance Controller grup |
 | 29 | ~~Tarif dan dasar pengenaan PPN faktur grup~~ — **Ditutup (7 Des 2026)**: parameter CFG-P07 default 11%; nilai efektif boleh diubah tim pajak tanpa perubahan sistem (OQ-IKG-05) | CFG-P07 | OQ-IKG-05 | Finance Controller grup + tim pajak |

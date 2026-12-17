@@ -4,6 +4,7 @@
 
 | Keputusan | Tanggal | Rujukan |
 |---|---|---|
+| Tiap PT punya project "Umum" untuk biaya bersama. Biayanya dibagi ke project memakai persentase yang diisi Finance. Totalnya harus 100%, dan perubahan punya tanggal mulai berlaku sehingga bulan lalu tidak berubah. Contoh: sewa kantor HO dibagi ke tiga project 50%, 30%, dan 20% | 17 Des 2026 | DOC-25 K18, SOP-24 |
 | Unit Bisnis sama dengan BU di struktur organisasi. Pengelompokan cabang per area menyusul setelah go-live | 17 Des 2026 | DOC-25 K14 |
 | Finance mengubah parameter grup | 17 Des 2026 | DOC-25 K8 |
 | Cabang adalah penanda wajib di setiap transaksi, bukan PT. Cabang menjadi PT hanya bila punya badan hukum sendiri | 16 Des 2026 | DOC-25 B4 |
@@ -19,9 +20,7 @@
 
 ## Perlu dijawab
 
-| No | Pertanyaan | Bila belum dijawab | Siapa |
-|---|---|---|---|
-| 8 | **Setuju dengan usulan ini?** Tiap PT punya project "Umum" untuk biaya bersama. Biayanya dibagi ke project memakai persentase yang diisi Finance dan bisa diubah tiap bulan. Contoh: sewa kantor HO dibagi ke tiga project (CFG-Q06, SOP-24, DOC-25 K18) | Rancangan memakai usulan ini. Pembagiannya dijurnal manual dulu | Finance Controller |
+Tidak ada yang perlu dijawab sekarang.
 
 ### Dikumpulkan setelah fase development
 
@@ -29,7 +28,7 @@ Data dan kebiasaan kerja ini tidak menahan pembangunan sistem (DOC-25 K17).
 
 | No | Yang dibutuhkan | Bila belum ada | Siapa |
 |---|---|---|---|
-| 1 | Apa daftar resmi PT (nama legal, NPWP, status PKP) dan daftar cabang beserta kode dan areanya? (TA-13) | PT dan cabang belum bisa diisi. Nama PT di rancangan sekarang hanya contoh | Manajemen, Finance, Procurement |
+| 1 | Apa daftar resmi PT (nama legal, NPWP, status PKP, dan PT induk bila ada) dan daftar cabang beserta kode dan areanya? (TA-13) | PT dan cabang belum bisa diisi. Nama PT di rancangan sekarang hanya contoh | Manajemen, Finance, Procurement |
 | 3 | Apa daftar final BU, project, dan sub-project, PT mana bekerja di project mana, dan DBO siapa memegangnya? (CFG-Q01, CFG-Q02) | Susunan yang ada baru contoh. Transaksi belum bisa dicatat ke project yang benar, dan permintaan belum bisa diarahkan ke DBO-nya | Manajemen, Finance Controller |
 
 Nomor yang tidak ada di tabel sudah dijawab, digabung ke pertanyaan lain, atau dipindah ke usulan di bawah (disaring 17 Des 2026).

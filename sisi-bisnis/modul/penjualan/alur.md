@@ -25,7 +25,7 @@ flowchart TD
 
 Barang boleh dikirim bertahap, dan faktur mengikuti barang yang sudah dikirim. Jasa tidak punya surat jalan, jadi fakturnya langsung dari pesanan. Batas kredit yang diblokir juga bisa diloloskan Finance Manager.
 
-Langkah di bawah disalin dari SOP. Yang belum final: faktur yang terbit sebelum barang dikirim (langkah 7), siapa yang boleh membatalkan pesanan (langkah 12), dan penjualan kasir gym. Lihat [keputusan.md](keputusan.md#perlu-dijawab).
+Langkah di bawah disalin dari SOP. Yang belum final: penjualan kasir gym dan bentuk cetak dokumennya. Lihat [keputusan.md](keputusan.md#perlu-dijawab).
 
 ## Penjualan
 
@@ -52,7 +52,7 @@ _SOP-28_
 *B. Delivery Note*
 
 6. Staf Gudang: dari SO klik **Buat Delivery Note**, ubah qty bila kirim parsial, pilih batch bila barang ber-batch (saran FEFO).
-7. Klik **Submit**. Bila pelanggan sudah membayar penuh tanpa DP sebelum barang dikirim, Accountant boleh menerbitkan SI dari SO lebih dulu dan DN menyusul; urutan bayar dan barang bebas bila tidak ada DP. Stok berkurang dan sistem memposting D 5120 HPP / K 1150 pada rate valuasi. Contoh: 60 BTL @ Rp 3.200 → Rp 192.000 project C1.
+7. Klik **Submit**. Barang boleh dikirim sebelum atau sesudah pelanggan membayar. Uang yang masuk sebelum barang dikirim dicatat sebagai uang muka, dan Sales Invoice tetap terbit setelah DN (DOC-25 K22). Stok berkurang dan sistem memposting D 5120 HPP / K 1150 pada rate valuasi. Contoh: 60 BTL @ Rp 3.200 → Rp 192.000 project C1.
 
 *C. Faktur (Accounting) dan pembayaran (Finance)*
 
@@ -67,7 +67,7 @@ _SOP-28_
 
 | Item | Isi |
 |---|---|
-| Kontrol | Project ditugaskan ke PT (OPS-VAL-015); gudang milik PT dan mengizinkan project (OPS-VAL-007, OPS-VAL-028). Qty DN ≤ sisa SO + CFG-SL06 (OPS-VAL-018); stok tidak boleh negatif (OPS-VAL-017). DN wajib sebelum SI barang stok (CFG-SL02, OPS-VAL-025), kecuali pelanggan membayar lebih dulu tanpa DP. Pembuat SO tidak dapat menyetujui harga atau kredit SO sendiri (OPS-SOD-06, OPS-SOD-07, ACC-VAL-013). Koreksi dokumen Submitted lewat Cancel (buku stok dan jurnal dibalik) atau retur. |
+| Kontrol | Project ditugaskan ke PT (OPS-VAL-015); gudang milik PT dan mengizinkan project (OPS-VAL-007, OPS-VAL-028). Qty DN ≤ sisa SO + CFG-SL06 (OPS-VAL-018); stok tidak boleh negatif (OPS-VAL-017). DN wajib sebelum SI barang stok (CFG-SL02, OPS-VAL-025), juga bila pelanggan sudah membayar. Uang yang masuk sebelum barang dikirim dicatat sebagai uang muka (DOC-25 K22). Pembuat SO tidak dapat menyetujui harga atau kredit SO sendiri (OPS-SOD-06, OPS-SOD-07, ACC-VAL-013). Koreksi dokumen Submitted lewat Cancel (buku stok dan jurnal dibalik) atau retur. |
 | Hasil | Stok, HPP, piutang, pendapatan, dan kas tercatat per PT dan project; status SO berjalan dari To Deliver and Bill sampai Completed. |
 | Referensi | FD-35, FD-41, FD-33; SCR-46–SCR-48, SCR-37, SCR-39; FR-SL-001–FR-SL-015; BR-OPS-001–BR-OPS-013; CFG-SL01–SL07; Process Flow §6C.2 |
 
@@ -78,7 +78,7 @@ _SOP-28_
 | OPS-VAL-017 | Stok di gudang dan project tidak cukup. Periksa kartu stok, tunggu penerimaan, atau kirim parsial. |
 | OPS-VAL-021 | Harga di bawah price list belum disetujui. Minta Sales Manager lain menyetujui. |
 | OPS-VAL-022 | Batas kredit pelanggan di PT terlampaui (mode blokir). Minta override atau tagih piutang terbuka. |
-| OPS-VAL-025 | Faktur barang stok harus dibuat dari Delivery Note (atau dari Purchase Receipt untuk pembelian). Pengecualian: pelanggan membayar lebih dulu tanpa DP, atau PO bertermin CBD. |
+| OPS-VAL-025 | Faktur barang stok harus dibuat dari Delivery Note (atau dari Purchase Receipt untuk pembelian). Pengecualian: PO bertermin CBD. Bila pelanggan sudah membayar, catat uangnya sebagai uang muka, kirim barang, lalu terbitkan faktur. |
 | OPS-VAL-037 | Posting GL ditolak; baca kode ACC-VAL yang ditampilkan (mis. ACC-VAL-003 periode tertutup). |
 
 ## Yang tidak diurus modul ini
@@ -86,7 +86,7 @@ _SOP-28_
 | Hal | Modul |
 |---|---|
 | Pemeriksaan faktur, uang muka, penerimaan uang, dan pengembalian uang ke pelanggan | [Faktur dan pembayaran](../faktur-pembayaran/alur.md) |
-| Penjualan unit properti, PPJB, dan angsuran | Belum ada modulnya, di luar go-live ([Faktur, pertanyaan 2](../faktur-pembayaran/keputusan.md#perlu-dijawab)) |
+| Penjualan unit properti, PPJB, dan angsuran | Belum ada modulnya, di luar go-live. Penerimaan uangnya dicatat di [Faktur dan pembayaran](../faktur-pembayaran/alur.md) |
 | Pindah barang ke PT lain dalam grup, opname, dan barang rusak di gudang | [Stok](../stok/alur.md) (M13, M16) |
 | Daftar pelanggan, barang, daftar harga, dan batas kredit | [Master data](../master-data/alur.md) (M12) |
 

@@ -4,6 +4,7 @@
 
 | Keputusan | Tanggal | Rujukan |
 |---|---|---|
+| RAB dikontrol per project dan kategori pekerjaan; cluster atau blok tidak wajib. Angkanya diimpor dari RAB tim proyek dan dipantau Finance. Dicek sejak permintaan, PO, dan SPK, dan melebihi RAB hanya diperingatkan | 17 Des 2026 | DOC-25 K21, TA-12 |
 | Bu Meta menyetujui SPK sebagai Manager Finance | 17 Des 2026 | DOC-25 K10 |
 | Bagian biaya PT lain dicatat saat voucher diotorisasi, jadi bebannya masuk bulan yang benar walaupun dibayar bulan berikutnya | 17 Des 2026 | DOC-25 K20 |
 | Pembayaran dari voucher yang sudah diotorisasi tidak diperiksa dan tidak disetujui lagi | 17 Des 2026 | DOC-25 K6 |
@@ -14,7 +15,6 @@
 | Voucher untuk biaya tanpa PO dibuat Finance, termasuk Finance cabang. Voucher untuk PO dan SPK tetap dibuat staf Procurement | 16 Des 2026 | DOC-25 K3 |
 | Biaya tanpa PO disetujui SPV, lalu DBO. Persetujuan area cabang tidak dipakai lagi | 16 Des 2026 | DOC-25 K4 |
 | Reimburse, kas kecil, dan pembayaran rutin atau kontrak masuk satu kategori dan dibedakan jenis biayanya. Nominal tidak dibatasi | 16 Des 2026 | DOC-25 B6, B6a |
-| Melebihi RAB cukup diperingatkan, tidak menahan permintaan, PO, atau SPK | 16 Des 2026 | DOC-25 TA-12 |
 | Uang muka kontraktor memakai akun tersendiri, terpisah dari uang muka pembelian barang | 16 Des 2026 | DOC-25 TA-02, OQ-PRC-10 |
 | Sewa yang dibayar di muka dibebankan per bulan secara otomatis | 16 Des 2026 | DOC-25 K2 |
 | Tidak masuk go-live: daftar kontrak (nomor kontrak diketik), serta pencatatan dan setoran PPh dan BPJS oleh sistem | 16 Des 2026 | DOC-25 K1 |
@@ -33,7 +33,6 @@
 |---|---|---|---|
 | 3 | Kapan DP kontraktor boleh dibayar, berapa batasnya, dan bagaimana dipotong dari termin? Aturan sekarang menolak semua tagihan sebelum ada progres (**ditahan** 17 Des 2026) | SPK yang memakai DP tidak bisa dibayar lewat sistem | Finance, Accounting, Procurement |
 | 4 | Apakah SPK memakai retensi? Bila ya, berapa persen dan kapan dilepas? (TA-06, **masih dikonfirmasi**) | Nilai termin dan penutupan SPK belum bisa dihitung | Finance, Accounting |
-| 13 | **Setuju dengan usulan ini?** RAB dikontrol per project dan kategori pekerjaan; cluster atau blok tidak wajib. Angkanya diimpor dari RAB tim proyek dan dipantau Finance (TA-12, DOC-25 K21) | Rancangan memakai usulan ini | Manajemen, PM |
 | 14 | Mohon template yang dipakai sekarang: SPK, form verifikasi vendor, Opname Progres, dan Voucher Pengeluaran (OQ-PRC-07) | Layar dan cetakan belum bisa dirancang | Procurement, Finance |
 
 Nomor yang tidak ada di tabel sudah dijawab, digabung ke pertanyaan lain, atau dipindah ke usulan di bawah (disaring 17 Des 2026).

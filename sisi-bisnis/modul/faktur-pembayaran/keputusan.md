@@ -4,6 +4,9 @@
 
 | Keputusan | Tanggal | Rujukan |
 |---|---|---|
+| Booking fee, DP, dan angsuran properti dicatat langsung di ERP per pelanggan. Sebelum PPJB menjadi titipan (2121), setelah PPJB menjadi uang muka (2122). Nomor akunnya masih usulan | 17 Des 2026 | DOC-25 K19, SOP-35 |
+| Bila pembelian properti batal, uang **dikembalikan dengan potongan** mengikuti PP 12/2021. Menggantikan anggapan lama bahwa booking fee tidak dikembalikan. Rinciannya di [alur.md](alur.md#bila-pembelian-dibatalkan) | 17 Des 2026 | DOC-25 K19 |
+| Uang yang masuk sebelum barang dikirim dicatat sebagai uang muka. Untuk PT yang PKP, PPN dicatat saat uang diterima | 17 Des 2026 | DOC-25 K22 |
 | Batas selisih pelunasan yang boleh dihapus tanpa persetujuan adalah isian pengaturan (CFG-B13). Nilainya menyusul dari Finance | 17 Des 2026 | DOC-25 K17 |
 | Jam 10.00 hanya pengingat yang bisa diatur. Pengajuan setelahnya tetap diterima, dan pemeriksaan Accounting tidak diberi batas waktu yang mengunci | 17 Des 2026 | DOC-25 K16 |
 | Pembayaran dari Voucher Pengeluaran yang sudah diotorisasi tidak diperiksa dan tidak disetujui lagi | 17 Des 2026 | DOC-25 K6 |
@@ -15,7 +18,7 @@
 | Umur piutang dibagi: belum jatuh tempo, 1–30, 31–60, 61–90, dan lebih dari 90 hari | 16 Des 2026 | DOC-25 B9 |
 | Pembelian barang tanpa DP. DP hanya untuk kontraktor | 15 Des 2026 | DOC-26 M-06, CFG-PU12 |
 | Finance yang membuat pembayaran. Accounting memeriksa semua pengeluaran sebelum dibayar | 12 Des 2026 | OQ-FIN-08, R-33.7 |
-| Tanpa DP, barang boleh datang sebelum atau sesudah dibayar penuh | 11 Des 2026 | BR-OPS-024 |
+| Pembelian barang dibayar setelah barang datang, kecuali termin CBD | 15 Des 2026 | BR-OPS-024, DOC-26 M-06 |
 | Bila DBO mengajukan sendiri, langkah persetujuan DBO disetujui otomatis | 11 Des 2026 | SOD-01, OQ-FIN-34 |
 | Tarif PPN 11% dan bisa diubah tim pajak tanpa mengubah sistem | 7 Des 2026 | CFG-P07 |
 | Faktur penjualan, faktur pembelian, dan pembayaran dikelola Accounting. Faktur langsung masuk jurnal, pembayaran harus disetujui dulu | 7 Des 2026 | D-OPS-07, BR-OPS-012 |
@@ -25,15 +28,12 @@
 
 | No | Pertanyaan | Bila belum dijawab | Siapa |
 |---|---|---|---|
-| 2 | **Setuju dengan usulan ini?** Selama modul properti belum ada, booking fee, DP, dan angsuran dicatat langsung di ERP per pelanggan. Sebelum PPJB dianggap titipan (2121), setelah PPJB menjadi uang muka (2122) (TA-24, DOC-25 K19) | Rancangan memakai usulan ini. Penerimaan properti belum dibangun sampai dikonfirmasi | Finance, Accounting, Sales |
-| 3 | **Setuju dengan anggapan ini?** Booking fee tidak dikembalikan bila pembeli batal (TA-06) | Dianggap tidak dikembalikan. Pengembalian tidak bisa diproses di sistem | Finance, Accounting |
 | 9 | Bila pajak penghasilan dipotong, baik oleh pelanggan dari pembayaran ke kita maupun oleh kita dari tagihan kontraktor, bagaimana sisanya dicatat? Mohon satu contoh perhitungan | Sementara sisa sebesar PPh dikurangi lewat jurnal manual. Sisa faktur kontraktor bisa tampak belum lunas padahal sudah dibayar | Accounting |
 
 Nomor yang tidak ada di tabel sudah dijawab, digabung ke pertanyaan lain, atau dipindah ke usulan di bawah (disaring 17 Des 2026).
 
 Ditanyakan di modul lain, jadi tidak perlu dijawab dua kali:
 
-- Pengakuan pendapatan bila pelanggan membayar sebelum barang dikirim: [Penjualan](../penjualan/keputusan.md#perlu-dijawab) nomor 1
 - PT mana yang PKP: [Struktur organisasi](../organisasi/keputusan.md#perlu-dijawab) nomor 1
 
 ## Dipakai sebagai usulan
@@ -42,6 +42,7 @@ Tidak perlu dijawab. Sistem dibangun dengan cara ini, kecuali ada yang keberatan
 
 | Hal | Yang dipakai |
 |---|---|
+| Pembatalan unit selain rumah, misalnya wisata dan makam | Memakai aturan PP 12/2021 yang sama, sampai Legal menyatakan lain. PP itu hanya mengatur rumah tunggal, rumah deret, dan rumah susun |
 | Pembatalan faktur dan pembayaran yang sudah disahkan | Tidak ada tombol batal. Faktur dikoreksi lewat nota retur, pembayaran lewat jurnal balik |
 | Pelanggan yang membayar tunai | Yang dicatat hanya uang yang masuk lewat rekening bank |
 | Bukti transfer (OQ-FIN-28) | Diunggah Finance |
@@ -51,6 +52,8 @@ Tidak perlu dijawab. Sistem dibangun dengan cara ini, kecuali ada yang keberatan
 
 | Hal | Dampak ke bisnis |
 |---|---|
+| Tempat mencatat PPN atas uang muka | Sampai dirancang, PPN uang muka dijurnal manual oleh Accounting |
+| Kolom potongan pembatalan properti | Sementara ditulis di keterangan pembayaran |
 | Voucher Pengeluaran baru ada setelah tahap SPK | Sementara itu pembayaran pemasok dibuat langsung dari faktur yang sudah diperiksa Accounting |
 | Urutan pembangunan faktur dan rekening bank | Pembayaran baru bisa dipakai setelah daftar rekening per PT selesai |
 | Jurnal pengembalian uang ke pelanggan | Menahan pengembalian uang setelah barang diretur. Potong piutang tetap bisa |

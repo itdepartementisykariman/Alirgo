@@ -26,7 +26,7 @@ flowchart TD
 
 Untuk uang masuk, langkah transfer dilewati karena uangnya sudah ada di rekening. Pembayaran boleh bertahap.
 
-Langkah di bawah disalin dari SOP, dan keempatnya masih **draft**. Yang belum final: penyetuju per nilai, batas jam 10.00, akun untuk booking fee dan DP, dan uang masuk yang belum dikenal. SOP-35 dan SOP-36 ditulis sebelum akun terpisah disetujui 16 Des 2026. Lihat [keputusan.md](keputusan.md#perlu-dijawab).
+Langkah di bawah disalin dari SOP, dan keempatnya masih **draft**. Yang belum final: penyetuju per nilai, nomor akun untuk booking fee, DP, dan uang masuk yang belum dikenal. Lihat [keputusan.md](keputusan.md#perlu-dijawab).
 
 ## Siklus pembayaran harian (DRAFT)
 
@@ -64,7 +64,7 @@ _SOP-34_
 
 _SOP-35_
 
-> **Status: Draft dari discovery Finance 8 Des 2026** (DOC-23 §3.1). Prinsipnya sudah jelas: **booking fee dan DP belum pendapatan selama PPJB belum ditandatangani**. Penerimaan dicatat langsung di ERP per pelanggan: sebelum PPJB ke akun titipan **2121**, setelah PPJB ke uang muka **2122** (**Usulan** 17 Des 2026, DOC-25 K19, menunggu konfirmasi Accounting; kode akun usulan). Pemicu pengakuan pendapatan dan status PPJB di sistem masih menunggu Accounting (OQ-FIN-07, BREQ-026).
+> **Status: Draft dari discovery Finance 8 Des 2026** (DOC-23 §3.1). Prinsipnya sudah jelas: **booking fee dan DP belum pendapatan selama PPJB belum ditandatangani**. Penerimaan dicatat langsung di ERP per pelanggan: sebelum PPJB ke akun titipan **2121**, setelah PPJB ke uang muka **2122** (diputuskan 17 Des 2026, DOC-25 K19; kode akun usulan). Bila pembeli batal, uangnya dikembalikan dengan potongan. Pemicu pengakuan pendapatan dan status PPJB di sistem masih menunggu Accounting (OQ-FIN-07, BREQ-026).
 
 | Item | Isi |
 |---|---|
@@ -85,6 +85,27 @@ _SOP-35_
 |---|---|
 | Belum tersedia | Status booking/PPJB di sistem dan cetak kuitansi (DOC-22 F-08). Sementara status PPJB tetap dipantau di buku piutang yang berjalan. |
 | Referensi | DOC-23 §3.1, FIN-G-05, FIN-G-07; FR-SL-006, BR-OPS-024 |
+
+### Bila pembelian dibatalkan
+
+Dasarnya PP 12/2021 Pasal 22H dan 22L (DOC-25 K19).
+
+| Keadaan | Yang dikembalikan ke pembeli |
+|---|---|
+| Developer lalai memenuhi jadwal | Seluruhnya |
+| Sebelum PPJB, pembeli batal sendiri | Yang diterima dikurangi potongan **paling rendah 20%** dan pajak yang sudah diperhitungkan |
+| Sebelum PPJB, KPR ditolak bank | Yang diterima dikurangi potongan **10%** dan pajak yang sudah diperhitungkan |
+| Setelah PPJB karena kelalaian pembeli, sudah bayar sampai 10% harga | Tidak ada; seluruhnya menjadi hak developer |
+| Setelah PPJB karena kelalaian pembeli, sudah bayar lebih dari 10% harga | Yang diterima dikurangi 10% dari harga transaksi |
+
+1. Minta surat pembatalan tertulis dari pembeli. Pengembalian sebelum PPJB paling lambat **30 hari kalender** sejak surat itu ditandatangani; terlambat dikenai denda 1 per mil per hari.
+2. Finance menetapkan persen potongan sesuai tabel dan perjanjian dengan pembeli, lalu membuat Payment Entry refund. Tulis alasan batal dan potongannya di keterangan.
+3. Accounting memverifikasi (`payment_entry.verify`), lalu pembayaran disetujui dan ditransfer (FSD R-33.7).
+4. Accounting mencatat potongannya: D 2121 atau 2122 / K pendapatan lain-lain (akun ditetapkan di workshop COA).
+
+**Contoh:** booking fee Rp 5.000.000, pembeli batal sendiri sebelum PPJB. Potongan 20% = Rp 1.000.000, dikembalikan Rp 4.000.000 (belum termasuk pajak).
+
+> **Perlu konfirmasi Legal:** PP 12/2021 mengatur rumah tunggal, rumah deret, dan rumah susun. Pastikan aturan yang dipakai untuk unit selain rumah (mis. wisata dan makam), dan samakan klausul pembatalan di formulir booking dan PPJB.
 
 ## Penerimaan yang pengirimnya belum teridentifikasi (DRAFT)
 

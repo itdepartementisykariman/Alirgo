@@ -4,10 +4,11 @@
 
 | Keputusan | Tanggal | Rujukan |
 |---|---|---|
+| Barang boleh dikirim sebelum atau sesudah pelanggan membayar. Uang yang masuk lebih dulu dicatat sebagai uang muka, dan faktur barang terbit setelah barang dikirim. Menggantikan aturan 11 Des 2026 | 17 Des 2026 | DOC-25 K22, BR-OPS-024 |
+| Pendapatan diakui saat barang dikirim. Untuk PT yang PKP, PPN mengikuti saat uang diterima | 17 Des 2026 | DOC-25 K22 |
 | Pesanan yang sudah disetujui dibatalkan lewat pengajuan pembuatnya dengan alasan, lalu disetujui penyetuju terakhir | 17 Des 2026 | DOC-25 K9 |
 | Barang ke PT lain dalam grup dipindahkan senilai harga pokok. Penjualan antar-PT dengan untung tidak masuk go-live | 7 Des 2026 | OQ-OPS-04 |
 | Penjualan unit properti, PPJB, dan jadwal angsuran tidak masuk go-live | 16 Des 2026 | DOC-25 K1 |
-| Tanpa DP, barang boleh dikirim sebelum atau sesudah pelanggan membayar penuh. Dengan DP, urutannya DP, kirim, lalu pelunasan | 11 Des 2026 | BR-OPS-024 |
 | Barang tidak bisa dikirim tanpa pesanan penjualan | 7 Des 2026 | CFG-SL01 |
 | Harga di bawah daftar harga harus disetujui lebih dulu | 7 Des 2026 | CFG-SL04 |
 | Batas kredit berupa peringatan. PT tertentu boleh memilih blokir | 7 Des 2026 | CFG-SL03, OQ-OPS-09 |
@@ -20,14 +21,12 @@
 
 | No | Pertanyaan | Bila belum dijawab | Siapa |
 |---|---|---|---|
-| 1 | **Setuju dengan usulan ini?** Uang yang masuk sebelum barang dikirim dicatat sebagai uang muka. Pendapatan diakui saat barang dikirim, dan PPN mengikuti saat uang diterima (OQ-FIN-35, DOC-25 K22) | Rancangan memakai usulan ini. Faktur barang baru terbit setelah barang dikirim | Accounting |
 | 9 | Seperti apa bentuk cetak penawaran, pesanan, dan surat jalan per PT? (DOC-22 F-08) | Penawaran belum bisa dicetak dari sistem | Product Owner, Finance |
 
 Nomor yang tidak ada di tabel sudah dijawab, digabung ke pertanyaan lain, atau dipindah ke usulan di bawah (disaring 17 Des 2026).
 
 Ditanyakan di modul lain, jadi tidak perlu dijawab dua kali:
 
-- Booking fee, DP, dan angsuran properti selama go-live: [Faktur dan pembayaran](../faktur-pembayaran/keputusan.md#perlu-dijawab) nomor 2
 - Data dari sistem gym: [Integrasi](../integrasi/keputusan.md#perlu-dijawab) nomor 2
 
 ## Dipakai sebagai usulan

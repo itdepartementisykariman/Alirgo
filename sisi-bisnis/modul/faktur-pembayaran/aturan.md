@@ -10,9 +10,10 @@
 | Faktur dan surat jalan langsung masuk jurnal. Uang masuk dan uang keluar harus disetujui dulu | Persetujuan faktur sudah terjadi di pesanannya, sedangkan uang tidak bisa ditarik kembali | BR-OPS-012 |
 | Satu pembayaran boleh melunasi beberapa faktur, dan satu faktur boleh dibayar bertahap. Jumlah yang dipakai tidak boleh melebihi sisa fakturnya | Sisa piutang dan utang selalu benar | R-33.3, OPS-VAL-038 |
 | Pemasok yang sedang ditahan tidak bisa dibayar | Masalah dengan pemasok selesai dulu | OPS-VAL-035 |
-| DP pelanggan dicatat sebagai uang muka, bukan pendapatan, sampai fakturnya terbit | Pendapatan tidak diakui terlalu cepat | FR-SL-006 |
 | Pembayaran baru dianggap cocok dengan bank setelah Treasury Grup mencocokkannya dengan rekening koran | Catatan Finance tidak memeriksa dirinya sendiri | R-33.4 |
-| Faktur barang terbit setelah barangnya dikirim. Untuk pelanggan yang membayar dulu, usulannya uang dicatat sebagai uang muka ([Penjualan, pertanyaan 1](../penjualan/keputusan.md#perlu-dijawab)) | Yang ditagih sama dengan yang dikirim | CFG-SL02, OQ-FIN-35 |
+| Uang pelanggan yang masuk sebelum barang dikirim, sebagian atau penuh, dicatat sebagai uang muka, bukan pendapatan | Pendapatan tidak diakui terlalu cepat | FR-SL-006, DOC-25 K22 |
+| Faktur barang terbit setelah barangnya dikirim, juga bila pelanggan sudah membayar | Yang ditagih sama dengan yang dikirim | CFG-SL02 |
+| Uang pembeli properti yang batal dikembalikan dengan potongan sesuai PP 12/2021 | Mengikuti aturan yang berlaku | DOC-25 K19 |
 
 ## Nilai yang perlu ditetapkan
 
@@ -23,7 +24,7 @@
 | CFG-P07 | Tarif PPN default untuk faktur grup | Persentase + tanggal berlaku | 11% — **Ditetapkan (7 Des 2026, penerapan usulan)** sebagai parameter; nilai efektif dan tanggal berlaku boleh diubah tim pajak tanpa perubahan sistem (OQ-IKG-05) | Ditetapkan 7 Des 2026 | Finance Controller grup + tim pajak |
 | CFG-PU06 | Toleransi selisih harga PI terhadap PO/PR | % ≥ 0 | 0% — **Ditetapkan (7 Des 2026, penerapan usulan)**; selisih dalam toleransi menyesuaikan persediaan, sisa ke 5120 (OQ-OPS-16) | Ditetapkan 7 Des 2026 | Finance Controller |
 | CFG-PU08 | Akrual beban barang non-stok saat penerimaan (D beban / K 2150); tidak berlaku untuk termin SPK (dasar: Opname Progres, FR-PU-011) | Ya / Tidak | Ya, mengikuti GFC — **Ditetapkan (7 Des 2026, penerapan usulan)** (OQ-OPS-15) | Ditetapkan 7 Des 2026 | Finance Controller |
-| CFG-SL02 | Delivery Note wajib sebelum Sales Invoice untuk barang STOCK | Ya / Tidak | Ya — **Ditetapkan (7 Des 2026, penerapan usulan)**; jasa/NON_STOCK langsung dari SO. **Diperbarui 11 Des 2026:** pengecualian bila pelanggan membayar lebih dulu tanpa DP (SI boleh terbit sebelum DN) | Ditetapkan 11 Des 2026 | Finance Controller |
+| CFG-SL02 | Delivery Note wajib sebelum Sales Invoice untuk barang STOCK | Ya / Tidak | Ya — **Ditetapkan (7 Des 2026, penerapan usulan)**; jasa/NON_STOCK langsung dari SO. **Diperbarui 17 Des 2026 (DOC-25 K22):** berlaku juga bila pelanggan sudah membayar; pengecualian 11 Des 2026 dihapus | Ditetapkan 11 Des 2026 | Finance Controller |
 
 ## Pemisahan tugas
 

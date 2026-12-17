@@ -5,7 +5,7 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft hasil discovery. **Belum disetujui**; seluruh usulan perlu divalidasi Finance, Accounting, Operational, Sales, Purchasing, DBO, dan manajemen |
-| Versi | 0.8 |
+| Versi | 0.8.1 |
 | Tanggal | 17 Desember 2026 |
 | ID dokumen | DOC-23 |
 | Pemilik | System Analyst / Functional Consultant |
@@ -194,7 +194,7 @@ Legenda: **Sejalan** = sudah tercakup baseline; **Sebagian** = ada dasar, perlu 
 | FIN-G-02 | Verifikasi Accounting sebelum bayar | Belum berjalan; masih usulan, mungkin hanya untuk AP vendor | Purchase Invoice diverifikasi Accounting dengan pencocokan tiga arah sebelum dibayar (FR-PU-010, OPS-SOD-03) | **Ditetapkan** 12 Des 2026 | Semua pengeluaran diverifikasi Accounting sebelum dibayar; utang pemasok lewat verifikasi PI, selainnya pada Payment Entry. OQ-FIN-08 ||
 | FIN-G-03 | Pengajuan pembayaran non-PO | Payment Request/Voucher untuk operasional, reimbursement, kebutuhan lain, dengan lampiran di satu halaman | Ada Direct Purchase ≤ CFG-PU02 (Rp 500.000) dan Payment Entry; **tidak ada** Payment Request umum. **16 Des 2026:** non-PO = satu kategori (reimburse, petty cash, recurring/kontrak) dibedakan Jenis Biaya/COA, tanpa batas pengunci (DOC-18 FR-PU-031) | **Sebagian terjawab** | BREQ-027; dokumen Payment Request dengan kategori, lampiran, approval, status bayar |
 | FIN-G-04 | Jadwal pembayaran | Siklus harian dengan batas 10.00; usulan hari per kategori | Tidak ada | **Baru** | Parameter batas waktu pengajuan dan kalender bayar per kategori (CFG baru, usulan) |
-| FIN-G-05 | PPJB, booking fee, DP | Booking fee dan DP = titipan sampai PPJB ditandatangani; status booking/PPJB/DP/pelunasan dipantau | Uang muka pelanggan lewat Payment Entry terhadap SO ke 2120 (FR-SL-006, P1). **Tidak ada** PPJB, status booking, atau pemicu pengakuan dari PPJB | **Sebagian** | BREQ-026; usulan 17 Des 2026 (DOC-25 K19): dicatat langsung per pelanggan, sebelum PPJB ke 2121, setelah PPJB ke 2122; menunggu konfirmasi Accounting (OQ-FIN-07) |
+| FIN-G-05 | PPJB, booking fee, DP | Booking fee dan DP = titipan sampai PPJB ditandatangani; status booking/PPJB/DP/pelunasan dipantau | Uang muka pelanggan lewat Payment Entry terhadap SO ke 2120 (FR-SL-006, P1). **Tidak ada** PPJB, status booking, atau pemicu pengakuan dari PPJB | **Sebagian** | BREQ-026; diputuskan 17 Des 2026 (DOC-25 K19): dicatat langsung per pelanggan, sebelum PPJB ke 2121, setelah PPJB ke 2122; bila batal dikembalikan dengan potongan. Pemicu pendapatan masih OQ-FIN-07 |
 | FIN-G-06 | Penerimaan belum teridentifikasi | Transfer tanpa identitas jelas diidentifikasi manual | Rekonsiliasi bank dan jurnal dari mutasi (FD-26/FD-27); **tidak ada** akun penampung penerimaan belum teridentifikasi | **Sebagian** | Usulan akun penampung dan antrean identifikasi bersama Sales Admin |
 | FIN-G-07 | Kuitansi | Finance menerbitkan kuitansi setelah verifikasi | Format cetak/email belum ditetapkan (DOC-22 F-08) | **Baru** | Masukkan kuitansi penerimaan ke F-08 |
 | FIN-G-08 | Cash flow | Forecast (Finance) dan statement (Accounting) terpisah; actual vs forecast | Laporan arus kas aktual masuk go-live (17 Des 2026, DOC-25 K13), FR belum ditulis; forecast menyusul | **Baru** | BREQ-028 |
@@ -249,14 +249,14 @@ Legenda: **Sejalan** = sudah tercakup baseline; **Sebagian** = ada dasar, perlu 
 | OQ-FIN-11 | Jadwal bayar | Pembayaran dijadwalkan per kategori? Batas pengajuan 10.00 menjadi aturan sistem? **Batas jam ditutup 17 Des 2026 (DOC-25 K16):** jam 10.00 hanya pengingat yang dapat diatur (CFG-B15), tidak menolak. Jadwal per kategori tetap menunggu BREQ-027. | Finance |
 | OQ-FIN-12 | Integrasi Gym | Sistem Gym menyediakan API atau hanya ekspor data? | IT Gym |
 | OQ-FIN-13 | Export | Struktur transaksi dan pelaporan PT Export? | Finance, Export |
-| OQ-FIN-14 | RAB | RAB per project, tahap, atau unit bisnis? **Usulan 17 Des 2026 (DOC-25 K21):** project per kategori pekerjaan; menunggu konfirmasi Manajemen/PM. | Finance, Operational |
+| OQ-FIN-14 | RAB | RAB per project, tahap, atau unit bisnis? **Ditutup 17 Des 2026 (DOC-25 K21):** project per kategori pekerjaan; melebihi RAB hanya peringatan. | Finance, Operational |
 | OQ-FIN-15 | Cost control | Biaya aktual termasuk AP yang belum dibayar? | Finance, Accounting |
 | OQ-FIN-16 | Progres | Istilah dan format resmi laporan "Proof of S"? | Operational |
 | OQ-FIN-17 | Site plan | Siapa berwenang menyetujui perubahan site plan? | Operational, Management |
 | OQ-FIN-18 | Lahan | Klasifikasi akuntansi lahan jual vs non-komersial? | Accounting |
 | OQ-FIN-19 | Aset | Pemilik proses register dan audit fisik aset? | Finance, HR, Operational |
 | OQ-FIN-20 | Depresiasi | Kebijakan umur manfaat dan metode depresiasi? | Accounting |
-| OQ-FIN-21 | Laporan | Perlu konsolidasi formal antar-PT (eliminasi) atau cukup laporan manajemen? **Usulan 17 Des 2026 (DOC-25 K23):** saat go-live cukup laporan gabungan manajemen. | Management |
+| OQ-FIN-21 | Laporan | Perlu konsolidasi formal antar-PT (eliminasi) atau cukup laporan manajemen? **Ditutup 17 Des 2026 (DOC-25 K23):** saat go-live cukup laporan gabungan manajemen; konsolidasi resmi menyusul dan wajib bila ada PT induk. | Management |
 | OQ-FIN-22 | Closing | Alur jurnal dan closing bulanan yang berjalan sekarang? | Accounting |
 | OQ-FIN-23 | Rekening | Satu atau beberapa rekening bank per PT? **Ditutup (16 Des 2026):** satu rekening hanya milik satu PT; rekening bersama dipisah sebelum go-live (DOC-25 §5 A5). PT boleh punya lebih dari satu rekening. | Finance |
 | OQ-FIN-24 | Nama | "Skarima" di notulen = ISYKARIMAN GROUP? "DPO" = DBO? | Penyusun notulen |
@@ -269,7 +269,7 @@ Legenda: **Sejalan** = sudah tercakup baseline; **Sebagian** = ada dasar, perlu 
 | OQ-FIN-31 | Cash In | Format dan penomoran kuitansi (per PT, per cabang, atau grup)? **Ditutup (16 Des 2026):** seri per PT, kode cabang boleh menjadi bagian nomor; tidak dapat diedit manual (DOC-25 §5 B3). | Finance |
 | OQ-FIN-32 | Cash In | Penerimaan belum teridentifikasi: akun penampung atau ditahan? Batas waktu identifikasi? **Sebagian terjawab 16 Des 2026:** akun penampung 2170 (slot disetujui, DOC-25 TA-02); **17 Des 2026 (DOC-25 K17):** batas waktu = isian CFG-B14, hanya peringatan; nilainya menyusul dari Finance. | Finance, Accounting |
 | OQ-FIN-33 | Piutang | Pengelompokan umur piutang yang dipakai? **Ditutup (16 Des 2026):** bucket aging berupa parameter yang dapat diatur, default Belum jatuh tempo, 1–30, 31–60, 61–90, > 90 hari (DOC-25 §5 B9). | Finance |
-| OQ-FIN-35 | Penjualan | **Ditahan 11 Des 2026.** Bila pelanggan membayar lebih dulu tanpa DP, SI terbit sebelum DN sehingga pendapatan dan PPN keluaran diakui sebelum barang dikirim. Boleh diakui saat SI terbit, atau pengakuan menunggu DN? **Usulan 17 Des 2026 (DOC-25 K22), menunggu konfirmasi Accounting:** uang muka dulu, pendapatan saat barang dikirim, PPN saat uang diterima. Sementara jalur SI sebelum DN tetap tertulis di DOC-09 R-35.9, DOC-18 FR-SL-009, dan Kartu Alur O2C A. | Finance, Accounting |
+| OQ-FIN-35 | Penjualan | **Ditutup 17 Des 2026 (DOC-25 K22).** Bila pelanggan membayar lebih dulu tanpa DP, SI terbit sebelum DN sehingga pendapatan dan PPN keluaran diakui sebelum barang dikirim. Boleh diakui saat SI terbit, atau pengakuan menunggu DN? **Jawaban:** uang muka dulu, pendapatan saat barang dikirim, PPN saat uang diterima. Jalur SI sebelum DN dihapus dari DOC-09 R-35.9, DOC-18 FR-SL-009, dan Kartu Alur O2C A. | Finance, Accounting |
 | OQ-FIN-34 | Approval | **Ditutup 11 Des 2026.** Bila DBO mengajukan sendiri (voucher atau MR), pengajuan itu otomatis disetujui pada langkah DBO karena masih ada persetujuan berikutnya (Procurement, Accounting, Finance). Pengecualian hanya untuk DBO (SOD-01, OPS-SOD-01). | Management, Finance |
 
 ---
@@ -301,3 +301,4 @@ Legenda: **Sejalan** = sudah tercakup baseline; **Sebagian** = ada dasar, perlu 
 | 0.7.3 | 16 Desember 2026 | FIN-G-03 dan OQ-FIN-27 sebagian terjawab: kategori non-PO (DOC-25 §5 B6). |
 | 0.7.4 | 16 Desember 2026 | Penyelarasan audit 16 Des 2026: OQ-FIN-07 slot 2121/2122 disetujui (TA-02), sisa pemicu pengakuan (DOC-25 TA-21); OQ-FIN-32 sebagian terjawab (2170). |
 | 0.8 | 17 Desember 2026 | OQ-FIN-11 dan OQ-FIN-25 ditutup; OQ-FIN-10, 14, 21, 32, 35 diperbarui; FIN-G-05, FIN-G-08, BREQ-028 (DOC-14 §3.70). |
+| 0.8.1 | 17 Desember 2026 | OQ-FIN-14, OQ-FIN-21, OQ-FIN-35 ditutup; FIN-G-05 (DOC-14 §3.71). |

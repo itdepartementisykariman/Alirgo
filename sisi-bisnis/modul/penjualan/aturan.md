@@ -9,6 +9,7 @@
 | Batas kredit dihitung per PT: piutang yang belum dibayar ditambah pesanan yang belum ditagih. Bila PT memakai mode blokir, harus ada orang lain yang meloloskan | Penjualan baru tidak menambah piutang yang sudah berat | FR-SL-005, OPS-SOD-07 |
 | Barang dikirim berdasarkan pesanan, dan jumlahnya tidak boleh melebihi sisa pesanan | Tidak ada barang keluar tanpa pesanan | CFG-SL01, CFG-SL06 |
 | Barang tidak bisa dikirim bila stok di gudang dan project itu tidak cukup | Stok di sistem sama dengan stok di rak | R-35.6, CFG-ST02 |
+| Faktur barang terbit setelah barang dikirim, juga bila pelanggan sudah membayar. Uang yang masuk lebih dulu menjadi uang muka | Pendapatan diakui saat barang benar-benar diserahkan | CFG-SL02, DOC-25 K22 |
 | Harga pokok dicatat saat barang keluar, bukan saat faktur terbit | Nilai stok selalu cocok dengan barangnya | BR-OPS-006 |
 | Barang kembali selalu merujuk surat jalan asalnya, tidak melebihi yang dikirim, dan dinilai sama seperti saat keluar | Retur tidak bisa dipakai menambah stok atau mengubah nilainya | BR-OPS-023 |
 | Sisa pesanan yang tidak jadi dikirim ditutup dengan alasan. Pesanan yang sudah punya surat jalan atau faktur tidak bisa dibatalkan | Riwayat penjualan tetap utuh | FR-SL-013 |
@@ -21,7 +22,7 @@
 | Kode | Parameter | Pilihan | Nilai | Status | Pemilik keputusan |
 |---|---|---|---|---|---|
 | CFG-SL01 | Sales Order wajib sebelum Delivery Note | Ya / Tidak | Ya — **Ditetapkan (7 Des 2026, penerapan usulan)** | Ditetapkan 7 Des 2026 | Sales Manager + Finance Controller |
-| CFG-SL02 | Delivery Note wajib sebelum Sales Invoice untuk barang STOCK | Ya / Tidak | Ya — **Ditetapkan (7 Des 2026, penerapan usulan)**; jasa/NON_STOCK langsung dari SO. **Diperbarui 11 Des 2026:** pengecualian bila pelanggan membayar lebih dulu tanpa DP (SI boleh terbit sebelum DN) | Ditetapkan 11 Des 2026 | Finance Controller |
+| CFG-SL02 | Delivery Note wajib sebelum Sales Invoice untuk barang STOCK | Ya / Tidak | Ya — **Ditetapkan (7 Des 2026, penerapan usulan)**; jasa/NON_STOCK langsung dari SO. **Diperbarui 17 Des 2026 (DOC-25 K22):** berlaku juga bila pelanggan sudah membayar; pengecualian 11 Des 2026 dihapus | Ditetapkan 11 Des 2026 | Finance Controller |
 | CFG-SL03 | Cek batas kredit di Sales Order | Nonaktif / Peringatan / Blokir, per PT | Peringatan; blokir opsional per PT — **Ditetapkan (7 Des 2026, penerapan usulan)** (OQ-OPS-09) | Ditetapkan 7 Des 2026 | Finance Controller + Sales Manager |
 | CFG-SL04 | Jual di bawah harga price list / diskon di atas batas | Tidak boleh / Boleh dengan persetujuan `price.override` | Tidak tanpa persetujuan `price.override` — **Ditetapkan (7 Des 2026, penerapan usulan)** | Ditetapkan 7 Des 2026 | Sales Manager |
 | CFG-SL05 | Penomoran Sales Order dan Delivery Note | Pattern dan waktu nomor per seri, per PT | `SO/{FY}/{#####}` saat simpan (ON_SAVE); `DN/{FY}/{#####}` saat submit (ON_POST) — **Ditetapkan (7 Des 2026, penerapan usulan)** (QD-OPS-11) | Ditetapkan 7 Des 2026 | Finance Administrator |

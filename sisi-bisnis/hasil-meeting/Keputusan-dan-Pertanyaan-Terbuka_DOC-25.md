@@ -6,7 +6,7 @@
 |---|---|
 | ID dokumen | DOC-25 |
 | Status | **Siap Review (`1.2.1`)** — Cakupan 1.2.1 = **wadah** data (struktur, field, format, template), bukan isi data. Gap wadah ditelaah 16 Des 2026 (§5): sebagian diputuskan, sisanya hold (§6) dan pertanyaan ke atasan (§7). Pengumpulan dataset riil, PIC bisnis, *control total*, dan sign-off Finance masuk tahap migrasi (`2.4.1` / `4.3.1` / `5.3.1` / `6.1.1`) |
-| Versi | 0.12 |
+| Versi | 0.13 |
 | Tanggal | 17 Desember 2026 |
 | Pemilik tugas | Konsultan Senior & Konsultan Junior (`Miftahullafid` & `Ahmad Maulana Shibghotulloh`) |
 | Rujukan PM | [01-Katalog-fitur](https://github.com/itdepartementisykariman/ERP_Architectures/blob/main/Reference%20PM/01-Katalog-fitur), [02-alur-dan-aturan](https://github.com/itdepartementisykariman/ERP_Architectures/blob/main/Reference%20PM/02-alur-dan-aturan), [06-backlog-dan-qa](https://github.com/itdepartementisykariman/ERP_Architectures/blob/main/Reference%20PM/06-backlog-dan-qa), [Monitoring Go-Live 29 Maret](https://github.com/itdepartementisykariman/ERP_Architectures/blob/main/Reference%20PM/Monitoring%20Finance%20Accounting%20Go%20Lice%2029%20Maret) (Tugas `1.2.1`, Risiko `R-01`, Keputusan `D-01`/`D-08`) |
@@ -23,7 +23,7 @@
   - **3 ID Tercakup Sebagian** (memiliki gap spesifik yang perlu diputuskan lingkupnya: `AL-20`, `AL-21`, `AL-35`).
   - **3 ID Di Luar Lingkup Baseline `DOC` saat ini** (`AL-26` Produksi/SPKP, `AL-28` Kalkulator Biaya/BEP, `AL-32` Kliring EDC/Settlement).
 - **Inventaris 7 Objek Data:** Struktur skema, aturan validasi, template impor CSV (`SCR-57`, `FD-13`), dan *role* pengelola di sistem **sudah selesai** di `DOC-19` & `DOC-10`. Untuk **pengumpulan dataset riil dari unit non-GFC**, **penetapan nama PIC bisnis**, **angka pembanding (*control total*)**, dan **sign-off verifikasi Finance** (`R-01`), eksekusinya **di-hold** dulu karena masuk ke phase-phase selanjutnya pada Task List (`2.2.1`, `2.4.1`, `4.3.1`, `5.3.1`, `6.1.1`).
-- **Jawaban 17 Des 2026 (§5.1 K5–K23):** 14 keputusan dan 5 usulan yang menunggu konfirmasi. Pengumpulan data dilakukan setelah fase development (K17).
+- **Jawaban 17 Des 2026 (§5.1 K5–K23):** 19 keputusan; K18, K19, K21, K22, dan K23 mengikuti standar industri. Pengumpulan data dilakukan setelah fase development (K17).
 - **Telaah gap wadah (16 Des 2026, §5):** 17 butir ditelaah: 15 diputuskan (format rekening, 1 rekening = 1 PT, NPWP/NITKU, UOM, periode, opname beserta role Manager Accounting, penomoran, cabang, backlog vendor, aging, status COA, kategori non-PO, pemisahan batas PO, dimensi standar sementara, alokasi antar-PT otomatis), 2 masih usulan/menunggu (default per Item Group untuk pengembangan, nilai batas write-off); slot akun §5.2 disetujui (TA-02); 5 butir hold aktif (`HD-04` dibuka 16 Des 2026) (§6); 13 pertanyaan ke atasan `TA-01`–`TA-13` (§7). **Seluruh kode akun di DOC kini berstatus Usulan** sampai workshop COA.
 
 ---
@@ -137,23 +137,45 @@ Penanda: **Diputuskan** = disepakati System Analyst pada telaah 16 Des 2026 atau
 | K15 | Pembelian | (a) Satu alur untuk semua PO; kolom Order By hanya keterangan (OQ-PRC-13). (b) Purchase Request punya kolom perkiraan harga yang terisi otomatis dari harga beli terakhir, dapat diubah, dan tidak wajib (OQ-PRC-12; kolomnya sudah ada di DOC-20). (c) Syarat 3 penawaran dikecualikan untuk material alam dari warga (DOC-26 M-14). Alasan lain dipilih dari daftar yang dapat ditambah user dan disetujui Kepala Procurement (OQ-PRC-15; jalur pengecualiannya sudah ada di FR-PU-003). Form komparasi tetap lampiran PO (OQ-PRC-14) | **Diputuskan** (17 Des 2026) | DOC-18 FR-PU-001/003, DOC-10 CFG-PU11, DOC-11 SOP-29, DOC-26 |
 | K16 | Jam pengajuan pembayaran | Jam 10.00 hanya **pengingat** yang dapat diatur; pengajuan setelahnya tetap diterima. Tidak ada batas waktu pemeriksaan Accounting yang mengunci. OQ-FIN-25 ditutup; OQ-FIN-11 tersisa jadwal bayar per kategori (BREQ-027) | **Diputuskan** (17 Des 2026) | DOC-10 CFG-B15, DOC-11 SOP-34 |
 | K17 | Wadah dulu, isi menyusul | Fase development hanya membangun wadahnya. **Pengumpulan dan migrasi data dilakukan setelah fase development**, dan penyetujunya ditetapkan saat itu. Semua akun tetap contoh (Usulan); user dapat menambah akun sendiri (FR-008). Catatan SA: akun final perlu dimuat sebelum transaksi pertama, karena akun yang sudah dipakai tidak dapat dipindah induknya. Nilai yang diisi user: batas selisih pelunasan (CFG-B13, TA-04), batas hari penerimaan belum teridentifikasi (CFG-B14, OQ-FIN-32), ambang selisih opname (CFG-ST08, TA-07a). Cut-over berlaku untuk setiap PT: PT lama membawa saldo awal, PT baru mulai dari nol; tanggal dan penanda tangannya ditetapkan menjelang go-live | **Diputuskan** (17 Des 2026) | §7.2, DOC-10 CFG-B13–B15, CFG-M01; DOC-06 ACCOUNTING_POLICY |
-| K18 | Pembagian biaya bersama | Persentase per project yang diisi Finance dan dapat diubah tiap bulan. Contoh: sewa kantor HO dibagi ke tiga project | **Usulan** (17 Des 2026), menunggu konfirmasi Finance Controller | DOC-11 SOP-24, DOC-09 GAP-10 |
-| K19 | Penerimaan properti saat go-live | Booking fee, DP, dan angsuran dicatat langsung di ERP per pelanggan: sebelum PPJB ke akun titipan 2121, setelah PPJB ke uang muka 2122. **Asumsi:** booking fee tidak dikembalikan bila pembeli batal (TA-06) | **Usulan** (17 Des 2026), menunggu konfirmasi Finance / Accounting | TA-24, DOC-11 SOP-35, DOC-10 2121 |
+| K18 | Pembagian biaya bersama | Persentase per project yang diisi Finance. **Totalnya harus 100%** dan tiap perubahan punya **tanggal mulai berlaku**, sehingga bulan yang lalu tidak ikut berubah. Contoh: sewa kantor HO dibagi ke tiga project 50%, 30%, dan 20%. Saat go-live dijurnal manual (SOP-24) | **Diputuskan** (17 Des 2026, standar industri) | DOC-11 SOP-24, DOC-09 GAP-10 |
+| K19 | Penerimaan properti saat go-live | Booking fee, DP, dan angsuran dicatat langsung di ERP per pelanggan: sebelum PPJB ke akun titipan 2121, setelah PPJB ke uang muka 2122. **Bila batal, uang dikembalikan dengan potongan** mengikuti PP 12/2021 (tabel di bawah). Ini menggantikan asumsi sebelumnya bahwa booking fee tidak dikembalikan. Persen potongan diisi Finance pada tiap pembatalan | **Diputuskan** (17 Des 2026, standar industri) | TA-06, TA-24, DOC-11 SOP-35, DOC-10 2121 |
 | K20 | Waktu jurnal alokasi antar-PT | Bagian biaya PT lain dicatat saat **voucher diotorisasi**, sehingga bebannya masuk bulan yang benar walaupun dibayar bulan berikutnya. Menegaskan B2 dan BR-OPS-031; pernyataan "Perlu konfirmasi" di DOC-12 dan DOC-20 dicabut | **Diputuskan** (17 Des 2026) | DOC-12 §6.7, §11; DOC-20 §4.6A |
-| K21 | Kontrol RAB | Dikontrol di tingkat **project per kategori pekerjaan**; cluster atau blok opsional. Angka diimpor dari RAB tim proyek dan dipantau Finance/Accounting. Melebihi RAB tetap hanya peringatan | **Usulan** (17 Des 2026), menunggu konfirmasi Manajemen / PM | TA-12, HD-10, DOC-18 FR-PU-030, DOC-26 X-05 |
-| K22 | Pelanggan membayar sebelum barang dikirim | Uang dicatat sebagai uang muka, pendapatan diakui saat barang dikirim, dan PPN mengikuti saat uang diterima | **Usulan** (17 Des 2026), menunggu konfirmasi Accounting | OQ-FIN-35, DOC-09 R-35.9, DOC-12 §11 |
-| K23 | Konsolidasi | Saat go-live cukup laporan gabungan untuk manajemen (D-ORG-04). Laporan konsolidasi resmi, yang menghapus transaksi antar-PT, menyusul bila diperlukan | **Usulan** (17 Des 2026), menunggu konfirmasi Manajemen | OQ-FIN-21 |
+| K21 | Kontrol RAB | Dikontrol di tingkat **project per kategori pekerjaan**; cluster atau blok opsional. Angka diimpor dari RAB tim proyek dan dipantau Finance/Accounting. Dicek sejak Purchase Request, PO, dan SPK; melebihi RAB tetap hanya peringatan | **Diputuskan** (17 Des 2026, standar industri) | TA-12, HD-10, DOC-18 FR-PU-030, DOC-26 X-05 |
+| K22 | Pelanggan membayar sebelum barang dikirim | Uang dicatat sebagai **uang muka**, pendapatan diakui **saat barang dikirim**, dan untuk PT berstatus PKP PPN dicatat **saat uang diterima**. Faktur (SI) barang stok **selalu** setelah surat jalan (DN), juga bila pelanggan sudah membayar. Menggantikan pengecualian 11 Des 2026 (SI sebelum DN). OQ-FIN-35 ditutup | **Diputuskan** (17 Des 2026, standar industri) | OQ-FIN-35, DOC-09 R-35.9, DOC-12 §11 |
+| K23 | Konsolidasi | Saat go-live cukup laporan gabungan untuk manajemen, berlabel "belum dieliminasi antar-PT" (D-ORG-04, BR-020). Laporan konsolidasi resmi, yang menghapus transaksi antar-PT, menyusul dan **wajib bila ada PT induk yang mengendalikan PT lain**. OQ-FIN-21 ditutup; ada tidaknya PT induk masuk data TA-13 | **Diputuskan** (17 Des 2026, standar industri) | OQ-FIN-21 |
 | — | Status COA | Label "Ditetapkan" pada akun di DOC-10 §2.D.1, DOC-16 §4.2, dan DOC-19 §6 diubah menjadi **Usulan**: belum ada COA yang disepakati Accounting; isi mockup hanya contoh | Diputuskan | DOC-10, DOC-16, DOC-19 |
+
+#### Dasar standar K18–K23
+
+| Keputusan | Standar yang diikuti | Sumber |
+|---|---|---|
+| K18 | Pembagian biaya bersama memakai persentase yang totalnya 100% dan berlaku mulai tanggal tertentu | [ERPNext, Cost Center Allocation](https://docs.frappe.io/erpnext/cost-center-allocation) |
+| K19 | Titipan dan uang muka belum pendapatan. Aturan batal: PP 12/2021 Pasal 22H dan 22L. Permen PUPR 11/PRT/M/2019, yang dulu mengatur hal ini, sudah dicabut oleh PP tersebut | [PP 12/2021](https://peraturan.go.id/files/pp12-2021bt.pdf) |
+| K21 | Anggaran dicek per project sejak permintaan atau PO, dengan pilihan tolak, peringatkan, atau abaikan | [ERPNext, Budgeting](https://docs.frappe.io/erpnext/budgeting) |
+| K22 | PPN terutang saat pembayaran diterima bila uang masuk sebelum barang diserahkan. Pendapatan diakui saat barang diserahkan (PSAK 115, **praktik umum**, belum dicek ke teks standarnya) | [DJP, faktur pajak uang muka](https://pajak.go.id/id/artikel/cara-membuat-faktur-pajak-uang-muka-dan-pelunasan-di-coretax-djp) |
+| K23 | Entitas induk menyajikan laporan konsolidasian dan menghapus transaksi di dalam grup | [PSAK Pocket Guide 2026](https://www.pwc.com/id/en/publications/assurance/psak-pocket-guide-2026.pdf) |
+
+**Pembatalan properti (K19, PP 12/2021):**
+
+| Keadaan | Perlakuan |
+|---|---|
+| Developer lalai | Dikembalikan seluruhnya |
+| Sebelum PPJB, pembeli batal sendiri | Dikembalikan, boleh dipotong paling rendah 20% dari yang diterima ditambah pajak yang sudah diperhitungkan |
+| Sebelum PPJB, KPR ditolak bank | Dikembalikan, boleh dipotong 10% dari yang diterima ditambah pajak yang sudah diperhitungkan |
+| Setelah PPJB, kelalaian pembeli, sudah bayar sampai 10% harga | Seluruhnya menjadi hak developer |
+| Setelah PPJB, kelalaian pembeli, sudah bayar lebih dari 10% harga | Dipotong 10% dari harga transaksi, sisanya dikembalikan |
+
+Pengembalian sebelum PPJB paling lambat 30 hari kalender sejak surat pembatalan ditandatangani. **Perlu konfirmasi Legal:** PP ini mengatur rumah tunggal, rumah deret, dan rumah susun; untuk unit lain (mis. wisata dan makam) aturan yang dipakai perlu dipastikan. Cek juga apakah PP ini sudah diubah setelah 2021, dan klausul di formulir booking serta PPJB disamakan.
 
 ### 5.2 Slot akun usulan (A2, A3, B8, B9)
 
-Nomor mengikuti pola COA usulan dan dapat diubah di workshop COA. **Slot/perannya disetujui 16 Des 2026 (TA-02)**, termasuk B6 (1170). COA tetap dapat ditambah dan diubah oleh Accounting & Finance lewat layar COA tanpa perubahan kode program: akun baru dapat ditambahkan kapan saja (juga setelah go-live) di COA grup dan disalin ke semua PT; nama akun dapat diganti dengan jejak audit; akun yang sudah memiliki transaksi tidak dihapus atau diubah tipe/induknya, melainkan dinonaktifkan dan diganti akun baru dengan jurnal reklasifikasi (FR-008, BR-009). Slot 2121 dan 2165 tetap disiapkan walaupun TA-06 (pengembalian booking fee, retensi SPK) belum dikonfirmasi; bila tidak dipakai, akun cukup dinonaktifkan.
+Nomor mengikuti pola COA usulan dan dapat diubah di workshop COA. **Slot/perannya disetujui 16 Des 2026 (TA-02)**, termasuk B6 (1170). COA tetap dapat ditambah dan diubah oleh Accounting & Finance lewat layar COA tanpa perubahan kode program: akun baru dapat ditambahkan kapan saja (juga setelah go-live) di COA grup dan disalin ke semua PT; nama akun dapat diganti dengan jejak audit; akun yang sudah memiliki transaksi tidak dihapus atau diubah tipe/induknya, melainkan dinonaktifkan dan diganti akun baru dengan jurnal reklasifikasi (FR-008, BR-009). Slot 2165 tetap disiapkan walaupun retensi SPK (TA-06) belum dikonfirmasi; bila tidak dipakai, akun cukup dinonaktifkan.
 
 | Usulan kode | Akun | Jenis | Asal | Fungsi |
 |---|---|---|---|---|
 | 1121 | Cadangan kerugian piutang | Kontra aset (mengurangi 1120) | A3 | Piutang yang kemungkinan tidak tertagih (PSAK 71) |
 | 1161 | Uang muka kontraktor | Aset lancar | B8 | DP SPK kontraktor, dipotong di setiap termin (OQ-PRC-10) |
-| 2121 | Titipan booking fee | Liabilitas | B9 | Booking fee dan DP sebelum PPJB (K19). Asumsi: booking fee tidak dikembalikan bila batal |
+| 2121 | Titipan booking fee | Liabilitas | B9 | Booking fee dan DP sebelum PPJB (K19). Bila batal, dikembalikan dengan potongan |
 | 2122 | Uang muka pelanggan (PPJB) | Liabilitas | B9 | DP dan angsuran setelah PPJB, sebelum pendapatan diakui (PSAK 72) |
 | 2165 | Utang retensi kontraktor | Liabilitas | B8 | Bagian termin SPK yang ditahan sampai masa pemeliharaan selesai |
 | 2170 | Penerimaan belum teridentifikasi | Liabilitas (penampung) | B8 | Uang masuk yang belum diketahui pengirim/tujuannya (OQ-FIN-32) |
@@ -161,7 +183,7 @@ Nomor mengikuti pola COA usulan dan dapat diubah di workshop COA. **Slot/peranny
 | 5260 | Beban kerugian piutang | Beban | A3 | Pasangan pembentukan cadangan 1121 |
 | 1170 | Biaya dibayar di muka | Aset lancar | B6 | Sewa/kontrak dibayar di muka beberapa periode, diamortisasi per bulan |
 
-Alur B9: booking fee → 2121; saat PPJB ditandatangani saldo dipindah ke 2122; DP/angsuran berikutnya → 2122; saat syarat pengakuan pendapatan terpenuhi (OQ-FIN-07) → 4120. Bila batal sebelum PPJB, booking fee **tidak dikembalikan** (Asumsi 17 Des 2026, menunggu konfirmasi Finance/Accounting, TA-06); akun tujuannya ikut ditetapkan Accounting.
+Alur B9: booking fee → 2121; saat PPJB ditandatangani saldo dipindah ke 2122; DP/angsuran berikutnya → 2122; saat syarat pengakuan pendapatan terpenuhi (OQ-FIN-07) → 4120. Bila batal sebelum PPJB, uang **dikembalikan dengan potongan** (K19): D 2121 sebesar seluruh titipan / K bank sebesar yang dikembalikan / K pendapatan lain-lain sebesar potongan. Akun potongannya ditetapkan Accounting di workshop COA (TA-01).
 
 ---
 
@@ -176,11 +198,11 @@ Hold = wadah atau isi yang sengaja ditunda karena menunggu jawaban di §7. Kolom
 | HD-03 | B5 Daftar PT resmi. Wadah sudah ada (template PT grup CFG-Q07: satu PT berbadan hukum = satu Company; unit tanpa PT = dimensi/cabang) | Data | TA-13 | Phase migrasi |
 | HD-04 | B6 Kategori pengeluaran non-PO (selesai) | — | Dibuka 16 Des 2026 menjadi B6 dan B6a | — |
 | HD-05 | C Pemetaan sumber data (23 Data Link Procurement, sistem unit non-GFC) | Data | TA-13 (OQ-PRC-20) | Persiapan migrasi |
-| HD-06 | B1 Struktur proyek & level kontrol RAB. Hierarki proyek fleksibel (cluster, blok, atau tahap); melebihi RAB = peringatan (TA-12, 16 Des 2026) | Keputusan | Konfirmasi usulan K21 (TA-12, OQ-FIN-14) | Setelah konfirmasi Manajemen/PM |
+| HD-06 | B1 Struktur proyek & level kontrol RAB. Hierarki proyek fleksibel (cluster, blok, atau tahap); melebihi RAB = peringatan (TA-12, 16 Des 2026) . **Level kontrol diputuskan 17 Des 2026 (K21)** | — | Ditutup | — |
 | HD-07 | Entitas Master Jenis Biaya (FR-PU-031) di DOC-19/DOC-20/DOC-22; Master Kontrak di luar go-live (K1) | Data | TA-09 (daftar jenis biaya) | Setelah TA-09; Master Kontrak pasca go-live |
 | HD-08 | Master Cabang untuk dimensi CFG-F03. Unit Bisnis memakai node BU (K14), jadi tidak perlu master tersendiri | Data | TA-13 (daftar cabang) | Sebelum dimensi dikunci (pra go-live) |
 | HD-09 | Wadah unit properti, PPJB, dan jadwal angsuran; akun persediaan real estat | Keputusan | Di luar go-live (K1); pencatatan sementara: K19 | Pasca go-live |
-| HD-10 | Wadah anggaran/RAB (entitas BUDGET) sebagai sumber peringatan FR-PU-030 | Keputusan | Konfirmasi usulan K21 | Rancangan entitas dapat dimulai dari K21 |
+| HD-10 | Wadah anggaran/RAB (entitas BUDGET) sebagai sumber peringatan FR-PU-030 | Keputusan | Rancangan entitas oleh System Analyst (K21 diputuskan) | Sebelum M17 |
 | HD-11 | Model kas kecil per cabang (imprest, plafon, sub-akun per cabang) | Keputusan | TA-18 (di-hold 16 Des 2026) | Setelah pembahasan Finance |
 
 ---
@@ -205,33 +227,16 @@ Keputusan dibagi dua: **7.1.1 Lingkup go-live** (fitur/modul apa yang harus siap
 
 | ID | Pertanyaan | Ke | Terkait / duplikat |
 |---|---|---|---|
-| TA-06 | Apakah booking fee dapat dikembalikan bila batal? *17 Des 2026: dipakai asumsi tidak dikembalikan (K19).* Apakah SPK kontraktor memakai retensi, berapa persen, dan kapan dilepas? Kapan DP kontraktor boleh dibayar dan bagaimana dipotong dari termin? *17 Des 2026: retensi masih dikonfirmasi, DP ditahan.* | Finance / Accounting, Procurement | B9, §5.2 (slot 1161, 2121, 2165) |
+| TA-06 | Apakah SPK kontraktor memakai retensi, berapa persen, dan kapan dilepas? Kapan DP kontraktor boleh dibayar dan bagaimana dipotong dari termin? *17 Des 2026: retensi masih dikonfirmasi, DP ditahan. Bagian booking fee sudah dijawab (K19).* | Finance / Accounting, Procurement | §5.2 (slot 1161, 2165) |
 | TA-18 | Kas kecil per cabang memakai model imprest (plafon tetap, diisi ulang lewat Voucher Pengeluaran)? *Sub-akun 1111.nn per cabang/pemegang kas dibahas di workshop COA (TA-01).* **Hold 16 Des 2026 (HD-11).** | Finance | B6, DOC-10 1111 |
-| TA-24 | Konfirmasi usulan K19: penerimaan properti dicatat langsung per pelanggan ke 2121/2122 | Finance / Accounting, Sales | K1, K19, HD-09 |
 
-##### Konfirmasi atas usulan 17 Des 2026
-
-Jawabannya cukup setuju atau koreksi. Rancangan berjalan memakai usulan ini.
-
-| ID | Pertanyaan | Ke | Terkait / duplikat |
-|---|---|---|---|
-| K18 | Setuju biaya bersama dibagi memakai persentase per project yang diisi Finance? | Finance Controller | SOP-24, GAP-10 |
-| K19 | Setuju penerimaan properti dicatat langsung per pelanggan, dan booking fee tidak dikembalikan bila batal? | Finance / Accounting | TA-06, TA-24 |
-| K21 | Setuju RAB dikontrol per project dan kategori pekerjaan? | Manajemen / PM | TA-12 |
-| K22 | Setuju uang yang masuk sebelum barang dikirim dicatat sebagai uang muka, pendapatan saat barang dikirim, dan PPN saat uang diterima? | Accounting | OQ-FIN-35 |
-| K23 | Setuju go-live tanpa laporan konsolidasi resmi? | Manajemen | OQ-FIN-21 |
+*Konfirmasi usulan K18, K19, K21, K22, dan K23 ditutup 17 Des 2026: semuanya mengikuti standar industri (§5.1).*
 
 ##### Procurement
 
 | ID | Pertanyaan | Ke | Terkait / duplikat |
 |---|---|---|---|
 | TA-10 | Field apa yang wajib di master vendor (kategori, status, rating, termin, lead time, rekening bank)? *Sebagian terjawab 16 Des 2026 (TA-10b): rating vendor diperbarui tim Procurement (fitur evaluasi P2, B7).* | Procurement | HD-01, OQ-PRC-19 |
-
-##### Manajemen / PM
-
-| ID | Pertanyaan | Ke | Terkait / duplikat |
-|---|---|---|---|
-| TA-12 | Konfirmasi usulan K21: RAB dikontrol per project dan kategori pekerjaan, angkanya diimpor dari tim proyek. *Melebihi RAB = peringatan (16 Des 2026).* Entitas anggaran belum ada (§8) | Manajemen / PM, Finance | K21, HD-06, HD-10, OQ-FIN-14, OQ-PRC-02, DOC-26 X-05 |
 
 ### 7.2 Data
 
@@ -267,7 +272,7 @@ Jawabannya cukup setuju atau koreksi. Rancangan berjalan memakai usulan ini.
 
 | ID | Data yang dibutuhkan | Ke | Terkait / duplikat |
 |---|---|---|---|
-| TA-13 | Daftar resmi PT (nama legal, NPWP, status PKP), daftar cabang beserta kode dan area, serta jadwal pemetaan sumber data (23 spreadsheet Procurement, sistem unit non-GFC) | Manajemen, Finance, Procurement | HD-03, HD-05, HD-08, OQ-FIN-01, OQ-PRC-20 |
+| TA-13 | Daftar resmi PT (nama legal, NPWP, status PKP, PT induk atau pemegang sahamnya untuk K23), daftar cabang beserta kode dan area, serta jadwal pemetaan sumber data (23 spreadsheet Procurement, sistem unit non-GFC) | Manajemen, Finance, Procurement | HD-03, HD-05, HD-08, OQ-FIN-01, OQ-PRC-20 |
 
 ### 7.3 Sudah terjawab (16–17 Des 2026)
 
@@ -277,7 +282,9 @@ Jawabannya cukup setuju atau koreksi. Rancangan berjalan memakai usulan ini.
 | TA-03 | Dimensi usulan dipakai sebagai standar sementara | A4 |
 | TA-07b | Role baru `ACCOUNTING_MANAGER` menyetujui dan memposting opname | A10 |
 | TA-08 | Voucher boleh dialokasikan ke beberapa PT dengan jurnal antar-PT otomatis | B2, BR-OPS-031 |
-| TA-09b, TA-10b, TA-12 (sebagian) | Penyetuju non-PO mengikuti alur normal; rating vendor oleh tim Procurement; melebihi RAB = peringatan | B6, TA-10, TA-12 |
+| TA-09b, TA-10b | Penyetuju non-PO mengikuti alur normal; rating vendor oleh tim Procurement | B6, TA-10 |
+| TA-12 | RAB dikontrol per project dan kategori pekerjaan, angkanya diimpor dari tim proyek, dan melebihi RAB hanya diperingatkan | §5.1 K21, DOC-18 FR-PU-030 |
+| TA-24, TA-06 (booking fee) | Penerimaan properti dicatat per pelanggan ke 2121/2122; bila batal dikembalikan dengan potongan | §5.1 K19, DOC-11 SOP-35 |
 | TA-15, TA-20, TA-21, TA-23 | Tidak masuk go-live: PPh/BPJS oleh sistem, Master Kontrak, unit/PPJB, register aset tetap | §5.1 K1 |
 | TA-19 | Amortisasi biaya dibayar di muka berjalan otomatis | §5.1 K2 |
 | TA-22 | Voucher Pengeluaran non-PO dibuat Finance, termasuk Finance cabang di bawah HO | §5.1 K3, DOC-24 WFT-08 |
@@ -295,7 +302,7 @@ Hasil inventaris audit 16 Des 2026 atas seluruh dokumen. Butir di bawah tidak te
 | Topik | ID di dokumen | Jenis | Pemilik |
 |---|---|---|---|
 | Delegasi penyetuju saat berhalangan | OQ-FIN-26, Q-006 (sisa), WF-GAP-07 | Keputusan | Finance, Manajemen |
-| Konsolidasi formal setelah go-live (usulan K23: go-live cukup laporan manajemen) | OQ-FIN-21, Q-012 (sisa), GAP-04 | Keputusan | Manajemen |
+| Konsolidasi formal setelah go-live (K23 diputuskan: go-live cukup laporan manajemen). Sisa: kapan laporan konsolidasi resmi dibutuhkan, menurut ada tidaknya PT induk | Q-012 (sisa), GAP-04 | Data | Manajemen |
 | Stock Entry dan impor saldo awal GL: ikut modul workflow atau tidak | OQ-WF-02 | Keputusan | Product Owner, Finance, Operasional |
 | Persetujuan lewat email tanpa login (rekomendasi: tidak) | OQ-WF-05 | Keputusan | Finance, IT/Security |
 | Override workflow per PT | OQ-WF-08 | Keputusan | Finance grup |
@@ -329,6 +336,10 @@ Hasil inventaris audit 16 Des 2026 atas seluruh dokumen. Butir di bawah tidak te
   - `WORKFLOW_*` (DOC-24 §11) belum masuk ERD DOC-06 dan FSD; `APPROVAL_*` dan `DOCUMENT_APPROVAL` masih tergambar di ERD (K5).
   - FR dan rancangan jurnal penutup tahun otomatis (K12) dan laporan arus kas aktual (K13) belum ditulis.
   - Entitas anggaran RAB dan impornya (K21) belum dirancang.
+  - PPN atas uang muka (K22): `PAYMENT_ENTRY` belum punya baris pajak (`DOCUMENT_TAX_LINE` baru untuk dokumen penjualan dan pembelian), dan status PKP belum menjadi kolom di Company. Perlakuan PPN atas titipan booking fee (2121) perlu dipastikan tim pajak.
+  - Uang muka pelanggan (FR-SL-006) masih berprioritas P1, padahal K19 dan K22 membutuhkannya saat go-live. **Usulan:** naikkan ke P0.
+  - Persentase alokasi biaya bersama beserta tanggal berlakunya (K18) belum punya tabel; saat go-live dihitung di luar sistem dan dijurnal manual.
+  - Potongan pembatalan properti (K19) belum punya kolom; saat go-live dicatat di keterangan Payment Entry.
   - Kolom `DEPT_SUPERVISOR` dan `DEPT_MANAGER` belum ada di matriks permission DOC-09 §3.3, DOC-10 CFG-J, DOC-18 §3, dan DOC-22 (K7).
   - Kolom posting di `DISBURSEMENT_VOUCHER` dan akun kredit PT pembayar untuk voucher tanpa Purchase Invoice (K20).
   - Daftar alasan pengecualian 3 penawaran belum punya master (K15).
@@ -364,3 +375,4 @@ Hasil inventaris audit 16 Des 2026 atas seluruh dokumen. Butir di bawah tidak te
 | 0.11 | 16 Desember 2026 | Jawaban atasan: K1 lingkup go-live (TA-15, 20, 21, 23 di luar go-live), K2 amortisasi otomatis (TA-19), K3 pembuat voucher non-PO = Finance (TA-22), K4 penyetuju non-PO staf → SPV → DBO (TA-14 sebagian); TA-06 sedang ditanyakan; TA-17 perlu penjelasan ulang; TA-18 di-hold (HD-11); TA-24 baru; agenda workshop COA disesuaikan; §8 |
 | 0.11.1 | 17 Desember 2026 | AL-35: laporan arus kas belum ada di baseline (sebelumnya tertulis P0) (DOC-14 §3.68). |
 | 0.12 | 17 Desember 2026 | §5.1 K5–K23 dari jawaban 17 Des 2026; §5.2, §6, §7 disusun ulang (konfirmasi usulan, contoh yang dibutuhkan), §8 (DOC-14 §3.70). |
+| 0.13 | 17 Desember 2026 | K18, K19, K21, K22, K23 diputuskan mengikuti standar industri; §5.1 dasar standar dan aturan pembatalan properti; TA-12, TA-24 dan bagian booking fee TA-06 ditutup; §8 (DOC-14 §3.71). |
