@@ -1137,7 +1137,7 @@ Saat dokumen disusun ulang per modul untuk tim developer (repo Alirgo), tercatat
 | DOC-12 | 0.9 → 0.9.1 | Aturan emas 15 (lapisan FIFO bukan append-only); SCR-26 P1; batas mundur tanggal CFG-ST07; urutan lock §6.2; QD-013 dihapus dari §11 karena sudah ditetapkan |
 | DOC-13 | 1.6.2 → 1.6.3 | §3.11 grain ACCOUNT_BALANCE sesuai DOC-06 D-03 |
 | DOC-17 | 0.4 → 0.4.1 | §12 batas transaksi mundur: CFG-ST07 dan periode tertutup, bukan CFG-ST05 |
-| DOC-18 | 0.8.7 → 0.8.8 | Uang muka kontraktor ke 1161 (OQ-PRC-10 ditutup): FR-PU-007, §5.3A, BR-OPS-024, §8; BR-OPS-027 waktu penomoran; OPS-VAL-029 |
+| DOC-18 | 0.8.7 → 0.8.8 | Uang muka kontraktor ke 1161 (OQ-PRC-10 ditutup): FR-PU-007, §5.3A, BR-OPS-024, §8; BR-OPS-027 waktu penomoran; OPS-VAL-029; FR-PU-012 penyetuju per jenis dan sumber dana transfer |
 | DOC-19 | 0.5.5 → 0.5.6 | MD-087 menjadi P0; batas kredit tidak diwarisi dari Customer Group; tipe gudang LOANABLE |
 | DOC-20 | 0.3.3 → 0.3.4 | Komentar kolom UOM_CATEGORY, ITEM_GROUP_DEFAULT, MATERIAL_REQUEST, dan STOCK_RECONCILIATION_ITEM (qty pada jam snapshot); DR-OPS-018 batas mundur; §4.6A klausul mutlak dan rujukan FR. Struktur tabel tidak berubah |
 | DOC-22 | 0.8.7 → 0.8.8 | §D.2 Procure to Pay: MR disetujui PM, PO tanpa DP, uang muka SPK ke 1161 |
