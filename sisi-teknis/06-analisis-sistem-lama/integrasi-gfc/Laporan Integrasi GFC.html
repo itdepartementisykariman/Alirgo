@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laporan Integrasi GFC</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: laporan satu kolom (maks 860px), tiap argumen memakai blok tiga baris Kondisi / Alasan / Rencana seperti lembar kerja audit */
+:root{
+  --bg:#f6f7f5; --paper:#ffffff; --fg:#1b2420; --muted:#5a6660; --line:#d9dfdb;
+  --accent:#17705a; --accent-soft:#e3f1ec;
+  --warn:#9a6200; --warn-soft:#fbf1dc; --bad:#a8322b; --bad-soft:#f8e3e1; --good:#1f7a3a; --good-soft:#e2f3e6;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121715; --paper:#1a211e; --fg:#e4ebe7; --muted:#9aa8a1; --line:#2e3833;
+  --accent:#4fc19d; --accent-soft:#1d3a31;
+  --warn:#e3a94a; --warn-soft:#3a2e17; --bad:#ef8a82; --bad-soft:#3d2321; --good:#6fcf8a; --good-soft:#1c3523; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121715; --paper:#1a211e; --fg:#e4ebe7; --muted:#9aa8a1; --line:#2e3833;
+  --accent:#4fc19d; --accent-soft:#1d3a31;
+  --warn:#e3a94a; --warn-soft:#3a2e17; --bad:#ef8a82; --bad-soft:#3d2321; --good:#6fcf8a; --good-soft:#1c3523; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15.5px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 64px}
+.wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+h1,h2,h3{text-wrap:balance;line-height:1.25;margin:0}
+h1{font-size:1.9rem;font-weight:700}
+h2{font-size:1.35rem;font-weight:600;padding-bottom:8px;border-bottom:2px solid var(--fg)}
+h3{font-size:1.05rem;font-weight:600}
+p{margin:0}
+section{display:flex;flex-direction:column;gap:16px;min-width:0}
+.eyebrow{font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.meta{color:var(--muted);font-size:.9rem;display:flex;flex-wrap:wrap;gap:6px 18px}
+.lead{font-size:1.05rem;max-width:68ch}
+code{font-family:var(--mono);font-size:.85em;background:var(--accent-soft);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+.summary{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--accent);padding:20px 22px;display:flex;flex-direction:column;gap:10px}
+.summary ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.tbl{overflow-x:auto;border:1px solid var(--line);background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{background:var(--accent-soft);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+.pill{display:inline-block;font-family:var(--mono);font-size:.75rem;padding:1px 7px;border-radius:10px;white-space:nowrap}
+.y{background:var(--good-soft);color:var(--good)} .n{background:var(--bad-soft);color:var(--bad)} .w{background:var(--warn-soft);color:var(--warn)}
+.arg{background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column}
+.arg h3{padding:12px 16px;border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:110px 1fr;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:none}
+.row>span{font-family:var(--mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:11px 0 11px 16px}
+.row>div{padding:10px 16px;min-width:0}
+.row.k>span{color:var(--muted)} .row.a>span{color:var(--warn)} .row.r>span{color:var(--accent)}
+.row ul{margin:0;padding-left:18px}
+@media (max-width:560px){.row{grid-template-columns:1fr}.row>span{padding:10px 16px 0}}
+pre.diag{font-family:var(--mono);font-size:.78rem;line-height:1.45;background:var(--paper);border:1px solid var(--line);padding:14px 16px;overflow-x:auto;margin:0}
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.phase{background:var(--paper);border:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.phase .eyebrow{color:var(--muted)}
+.phase.now{border-color:var(--accent);box-shadow:inset 0 3px 0 var(--accent)}
+.phase ul{margin:0;padding-left:18px;font-size:.9rem}
+.note{background:var(--warn-soft);color:var(--fg);padding:12px 16px;border-left:3px solid var(--warn);font-size:.92rem}
+.aud{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.aud div{background:var(--paper);border:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.aud ul{margin:0;padding-left:18px;font-size:.92rem}
+footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:16px}
+</style>
+
+<div class="wrap">
+
+<header style="display:flex;flex-direction:column;gap:10px">
+  <span class="eyebrow">Laporan analisa · Draft untuk diskusi</span>
+  <h1>Integrasi Akuntansi GFC ke Sistem Isyakariman Group</h1>
+  <div class="meta"><span>Disusun oleh: Ahmad Maula S, Jr Functional</span><span>Revisi 5 Desember 2026</span><span>Untuk: Senior, Tim Dev, Accounting (Gym &amp; HO)</span><span>Sumber: ERD GFC V2 (commit c7c1770), Analisis Teknis GFC V1 (5 Des 2026), Peta Arsitektur ERP, Revisi Sistem Grup 2026-12-02</span></div>
+  <p class="note"><strong>Revisi 5 Desember:</strong> ditambah temuan dari analisa teknis GFC V1 yang sedang live (dev.granadafitnesscenter.com). V2 ternyata lanjutan dari database V1, bukan aplikasi baru. Tim GFC dan tim ERP grup adalah satu tim. Perubahan ada di Ringkasan, bagian 1, R-3, pagar pengaman P8–P11, Tahap 3, dan risiko. Rincian kesiapan go-live V2 ada di laporan terpisah <em>Kesiapan Go-Live GFC V2</em>.</p>
+  <p class="lead">Laporan ini saya susun untuk menjawab pertanyaan dari senior: <strong>bagaimana sistem akuntansi Gym (GFC) sebaiknya terhubung ke sistem akuntansi grup, apakah lewat modul baru atau middleware?</strong> Setiap argumen saya tulis dalam tiga bagian: kondisi saat ini, alasan, dan rencana.</p>
+</header>
+
+<div class="summary">
+  <span class="eyebrow">Ringkasan rekomendasi</span>
+  <ol>
+    <li><strong>GFC V2 adalah aktivasi modul akuntansi di atas database V1 yang sudah live</strong> (685 member, sekitar Rp 1,5 M transaksi). Target live tetap, asal pagar pengaman dipenuhi. Buku besar GFC aman dipakai selama Gym masih punya 1 PT.</li>
+    <li>Sebelum live, tambahkan <strong>pagar pengaman</strong>. Yang paling penting: COA di-review Accounting HO, lingkungan produksi dipisah dari dev, fitur impersonate dimatikan, dan jurnal hanya bisa ditulis lewat fungsi database.</li>
+    <li>Setelah ERP grup siap, jurnal GFC <strong>disalin ke ERP</strong> lewat penghubung tipis untuk konsolidasi. Ini jembatan sementara.</li>
+    <li>Target akhirnya: <strong>buku besar Gym pindah ke ERP grup</strong>, sedangkan aplikasi GFC tetap dipakai untuk operasional gym (membership, PT, kelas, gate). Batas waktunya: <strong>sebelum Gym membuka PT kedua</strong>.</li>
+  </ol>
+  <p>Jadi menurut saya jawabannya bukan memilih salah satu antara modular dan middleware. Keduanya dipakai bergantian sesuai tahap.</p>
+</div>
+
+<!-- ============ 1 -->
+<section>
+  <h2>1. Kondisi saat ini</h2>
+  <div class="tbl"><table>
+    <tr><th>Aspek</th><th>Kondisi</th><th>Sumber</th></tr>
+    <tr><td>Peran sistem grup</td><td>Menjadi <strong>pusat</strong>. Gym adalah salah satu Business Unit.</td><td>Arahan senior</td></tr>
+    <tr><td>Status sistem grup</td><td>ERP Isykariman Property sudah berjalan di lingkungan test (93 PT, 92 Project), transaksi keuangan masih kosong. Struktur grup (BU, PT–Project many-to-many, dimensi PT di jurnal) belum ada.</td><td>Gap Analysis ERP, Peta Arsitektur ERP</td></tr>
+    <tr><td>GFC V1</td><td><strong>Sudah live</strong> di dev.granadafitnesscenter.com: "ERP gym mini" dengan 5 aplikasi (admin ~50 modul, portal member, aplikasi PT, kiosk gate face-ID, website). 117 tabel/view, 214 fungsi RPC. Data asli: 685 member, sekitar Rp 1,5 M transaksi.</td><td>Analisis Teknis GFC V1</td></tr>
+    <tr><td>GFC V2</td><td>Mengaktifkan dan melengkapi modul akuntansi, pengadaan, dan stok yang <strong>sudah ada di kode V1 tapi terkunci</strong> (0 jurnal). <strong>Target live ±1 minggu</strong>, di atas database V1.</td><td>ERD GFC, Analisis Teknis V1, info senior</td></tr>
+    <tr><td>Tech stack</td><td>GFC: React + Supabase (PostgreSQL, PostgREST, Auth, Storage, Realtime, Edge Functions). ERP: Vue + PostgreSQL 18 + API Go berprotokol PostgREST. <strong>Sama di level database, berbeda di frontend dan login.</strong></td><td>Analisis Teknis V1, Peta Arsitektur ERP</td></tr>
+    <tr><td>Tim</td><td>Tim GFC dan tim ERP grup adalah <strong>satu tim</strong></td><td>Info senior</td></tr>
+    <tr><td>Struktur Gym</td><td>1 Project, 1 PT. PT baru dibuat saat omzet PT mendekati batas UMKM Rp 4,8 M/tahun. Kalau masih ada ruang, club baru memakai PT lama.</td><td>Arahan senior, K-9</td></tr>
+    <tr><td>Accounting</td><td>Setiap Project punya accounting sendiri. Accounting HO yang mengontrol.</td><td>Arahan senior</td></tr>
+  </table></div>
+</section>
+
+<!-- ============ 2 -->
+<section>
+  <h2>2. Temuan dari analisa ERD GFC V2</h2>
+  <p>Desain grup sebelumnya mengasumsikan Gym masih <em>single entry</em>, sehingga dibuat simulator middleware single → double entry. Setelah saya menelaah ERD V2 (40 tabel), asumsi itu ternyata sudah tidak berlaku. Berikut temuan saya.</p>
+
+  <div class="arg">
+    <h3>T-1 · GFC sudah punya akuntansi double entry yang lengkap</h3>
+    <div class="row k"><span>Kondisi</span><div>Ada <code>akun</code> (COA 6 digit, bertingkat), <code>jurnal</code> + <code>jurnal_baris</code> (debet/kredit), tutup buku bulanan dan tahunan, impor saldo awal, AP (PR → PO → LPB → tagihan → bayar), persediaan &amp; HPP, rekonsiliasi bank, dan aset tetap. Koreksi memakai reversal, sama seperti prinsip grup.</div></div>
+    <div class="row a"><span>Alasan</span><div>Middleware yang mengubah transaksi mentah menjadi jurnal akan menduplikasi logika yang sudah ada di GFC. Aturan jurnal jadi ada di dua tempat dan hasilnya bisa saling bertentangan.</div></div>
+    <div class="row r"><span>Rencana</span><div>Simulator middleware single → double entry <strong>tidak dilanjutkan</strong>. Integrasi dilakukan di level jurnal, bukan di level transaksi.</div></div>
+  </div>
+
+  <div class="arg">
+    <h3>T-2 · GFC hanya punya satu buku untuk semua club, tanpa konsep PT</h3>
+    <div class="row k"><span>Kondisi</span><div>Tidak ada tabel PT atau perusahaan. <code>club_id</code> ada di kepala jurnal dan <strong>boleh kosong</strong>. <code>payment_accounts</code> (rekening bank) tidak terikat ke PT. COA hanya satu untuk semua club.</div></div>
+    <div class="row a"><span>Alasan</span><div>Secara hukum setiap PT wajib punya neraca dan laba rugi sendiri. Dengan 1 PT kondisi ini <strong>masih sah</strong>. Begitu PT kedua lahir, GFC tidak bisa menghasilkan laporan per PT, menangani transaksi antar-PT, atau memantau omzet Rp 4,8 M. Semua kemampuan itu <strong>sudah dirancang di sistem grup</strong> (<code>COMPANY</code>, <code>PROJECT_COMPANY</code>, <code>PT_OMZET_YTD</code>, intercompany).</div></div>
+    <div class="row r"><span>Rencana</span><div>Fitur multi-PT <strong>tidak dibangun di GFC</strong>. Buku besar harus pindah ke grup sebelum PT kedua dibuat.</div></div>
+  </div>
+
+  <div class="arg">
+    <h3>T-3 · Beberapa relasi di GFC belum dijaga Foreign Key (FK)</h3>
+    <div class="row k"><span>Kondisi</span><div><code>jurnal_id</code> di <code>penerimaan_barang</code>, <code>tagihan_supplier</code>, <code>pembayaran_supplier</code>, <code>hpp_stok</code>, dan <code>tutup_tahun</code> tidak punya FK. Begitu pula <code>penerimaan_barang_baris.akun_kode</code> dan <code>hpp_stok.club_id</code>. Temuan ini tercatat di audit dokumen GFC sendiri.</div></div>
+    <div class="row a"><span>Alasan</span><div>Tanpa FK, database bisa menyimpan data "yatim" (merujuk jurnal atau akun yang sudah tidak ada). Data seperti ini akan merusak laporan dan sinkronisasi ke grup.</div></div>
+    <div class="row r"><span>Rencana</span><div>Tambahkan FK sebelum V2 live, sesuai saran di dokumen GFC (<code>ON DELETE SET NULL</code> untuk <code>jurnal_id</code>).</div></div>
+  </div>
+
+  <h3>Peta kemampuan: GFC vs sistem grup</h3>
+  <div class="tbl"><table>
+    <tr><th>Kemampuan</th><th>GFC V2</th><th>Grup (desain)</th></tr>
+    <tr><td>Kasir, membership, F&amp;B</td><td><span class="pill y">Ada</span></td><td><span class="pill n">Tidak</span> bukan perannya</td></tr>
+    <tr><td>Pengadaan (PR → PO → LPB)</td><td><span class="pill y">Ada</span></td><td><span class="pill n">Tidak</span></td></tr>
+    <tr><td>Persediaan &amp; HPP</td><td><span class="pill y">Ada</span></td><td><span class="pill n">Tidak</span></td></tr>
+    <tr><td>Rekonsiliasi mutasi bank</td><td><span class="pill y">Ada</span></td><td><span class="pill w">Sebagian</span> aturan TAG bank</td></tr>
+    <tr><td>Jurnal double entry + reversal</td><td><span class="pill y">Ada</span></td><td><span class="pill y">Ada</span></td></tr>
+    <tr><td>Tutup buku bulanan/tahunan</td><td><span class="pill y">Ada</span> bisa dibuka ulang</td><td><span class="pill y">Ada</span></td></tr>
+    <tr><td>Multi-PT (neraca per PT)</td><td><span class="pill n">Tidak</span></td><td><span class="pill y">Ada</span></td></tr>
+    <tr><td>Project / BU / TAG per baris jurnal</td><td><span class="pill n">Tidak</span> hanya club di kepala jurnal</td><td><span class="pill y">Ada</span></td></tr>
+    <tr><td>Pemantauan omzet Rp 4,8 M per PT</td><td><span class="pill n">Tidak</span></td><td><span class="pill y">Ada</span></td></tr>
+    <tr><td>Intercompany</td><td><span class="pill n">Tidak</span></td><td><span class="pill y">Ada</span> fondasi</td></tr>
+    <tr><td>COA grup + mapping akun per PT</td><td><span class="pill n">Tidak</span></td><td><span class="pill y">Ada</span></td></tr>
+    <tr><td>Kontrol HO (approval DBO, akses per role)</td><td><span class="pill n">Tidak</span></td><td><span class="pill y">Ada</span></td></tr>
+    <tr><td>Anti-dobel saat menerima data dari sistem lain</td><td><span class="pill n">Tidak</span></td><td><span class="pill n">Tidak</span></td></tr>
+    <tr><td>Pendapatan membership diterima di muka + amortisasi</td><td><span class="pill w">Perlu dicek</span></td><td><span class="pill w">Belum</span> masih di daftar tunda</td></tr>
+  </table></div>
+  <p><strong>Kesimpulan:</strong> GFC kuat di operasional, grup kuat di struktur legal dan kontrol. Keduanya saling melengkapi, jadi tidak perlu saling menggantikan.</p>
+</section>
+
+<!-- ============ 3 -->
+<section>
+  <h2>3. Penjelasan istilah: modular dan middleware</h2>
+  <div class="arg">
+    <h3>Modular: fitur Gym menjadi modul di dalam sistem grup</h3>
+    <div class="row k"><span>Artinya</span><div>Satu aplikasi dan satu database. Tabel Gym dibuat di database grup. Saat pembayaran dicatat, jurnal langsung ditulis ke <code>GL_ENTRY</code> grup <strong>dalam satu transaksi database</strong>: kalau satu langkah gagal, semuanya batal. Data master (PT, Project, COA, user) dipakai bersama.</div></div>
+    <div class="row a"><span>Plus</span><div>Satu sumber data tanpa sinkronisasi. Semua aturan grup (TAG, PT, approval) langsung berlaku. Pola yang sama bisa dipakai unit bisnis lain.</div></div>
+    <div class="row r"><span>Minus</span><div>Kode GFC harus dipindah ke codebase grup, jadi butuh tech stack yang sama. Jadwal tim Gym ikut bergantung pada tim grup. Kalau sistem grup bermasalah, Gym ikut terganggu.</div></div>
+  </div>
+  <div class="arg">
+    <h3>Middleware: program ketiga yang menjadi kurir dan penerjemah</h3>
+    <div class="row k"><span>Artinya</span><div>GFC dan grup tetap terpisah, masing-masing dengan database sendiri. Middleware mengambil data dari GFC (lewat API, webhook, atau membaca database), menerjemahkannya (akun GFC → akun grup, club + tanggal → PT), lalu mengirim ke API grup. Middleware juga menyediakan antrian, kirim ulang otomatis, anti-dobel, dan log error.</div></div>
+    <div class="row a"><span>Plus</span><div>Kedua sistem bisa dikembangkan terpisah. Kalau grup sedang down, data menunggu di antrian dan GFC tetap jalan. Cocok kalau tim atau teknologinya berbeda.</div></div>
+    <div class="row r"><span>Minus</span><div>Ada tiga sistem yang harus dirawat. Data di grup tidak langsung sama dengan GFC (ada jeda), sehingga perlu rekonsiliasi rutin.</div></div>
+  </div>
+  <p style="font-size:.92rem;color:var(--muted)"><strong>API</strong> adalah "loket resmi" sebuah sistem. Sistem lain meminta atau mengirim data lewat loket dengan format yang disepakati, tanpa masuk langsung ke database.</p>
+</section>
+
+<!-- ============ 4 -->
+<section>
+  <h2>4. Opsi yang tersedia</h2>
+  <p>Pilihannya tidak hanya dua. Ada lima pola, dibedakan dari <strong>di mana buku besar resmi disimpan</strong>.</p>
+  <div class="tbl"><table>
+    <tr><th>Opsi</th><th>Cara kerja</th><th>Buku besar di</th><th>Penilaian</th></tr>
+    <tr><td><strong>A. Modular penuh</strong></td><td>Operasional GFC dipindah menjadi modul sistem grup. Modul akuntansi GFC dipensiunkan.</td><td>Grup</td><td><span class="pill y">Target akhir</span> butuh stack sama dan grup siap</td></tr>
+    <tr><td><strong>B. Middleware transaksi</strong></td><td>GFC mengirim transaksi mentah, middleware yang menyusun jurnal.</td><td>Grup</td><td><span class="pill n">Tidak disarankan</span> logika jurnal dobel</td></tr>
+    <tr><td><strong>C. Middleware jurnal</strong></td><td>GFC menyimpan buku besar sendiri. Jurnal yang sudah posted disalin ke grup dengan mapping akun dan PT.</td><td>GFC + salinan di grup</td><td><span class="pill w">Jembatan sementara</span> karena V2 sudah live</td></tr>
+    <tr><td><strong>D. Ledger terpusat via API</strong></td><td>GFC tetap aplikasi terpisah, tapi tidak menyimpan buku besar. Setiap jurnal langsung dikirim ke API posting grup.</td><td>Grup</td><td><span class="pill w">Alternatif A</span> kalau stack ternyata berbeda</td></tr>
+    <tr><td><strong>E. Impor saldo bulanan</strong></td><td>Hanya trial balance per bulan yang dikirim.</td><td>GFC, tanpa rincian di grup</td><td><span class="pill w">Darurat</span> tidak bisa ditelusuri ke dokumen sumber</td></tr>
+  </table></div>
+</section>
+
+<!-- ============ 5 -->
+<section>
+  <h2>5. Rekomendasi saya: bertahap C → A</h2>
+<pre class="diag">TAHAP 1 · minggu ini          TAHAP 2 · grup siap              TAHAP 3 · sebelum PT ke-2
+─────────────────────         ─────────────────────            ─────────────────────────
+GFC V2 live apa adanya   ──►  Jurnal GFC disalin ke grup ──►   GFC jadi modul sistem grup
++ pagar pengaman              (Opsi C, middleware jurnal)      (Opsi A)
+Buku besar resmi: GFC         Buku besar resmi: GFC            Buku besar resmi: GRUP
+                              Grup: konsolidasi &amp; laporan     GFC: operasional saja
+                                                               Middleware dimatikan</pre>
+
+  <div class="arg">
+    <h3>R-1 · Jangan tunda V2 karena menunggu sistem grup</h3>
+    <div class="row k"><span>Kondisi</span><div>V2 ditargetkan live 1 minggu lagi, sementara sistem grup masih tahap desain. Gym baru punya 1 PT.</div></div>
+    <div class="row a"><span>Alasan</span><div>Opsi A dan D sama-sama butuh sistem grup yang sudah jadi. Dengan 1 PT, buku besar tunggal di GFC sah secara akuntansi, jadi tidak ada alasan menunda.</div></div>
+    <div class="row r"><span>Rencana</span><div>V2 live sesuai target dengan pagar pengaman di bagian 6.</div></div>
+  </div>
+
+  <div class="arg">
+    <h3>R-2 · Middleware jurnal hanya sebagai jembatan</h3>
+    <div class="row k"><span>Kondisi</span><div>Setelah V2 live, buku besar Gym berada di GFC. Grup butuh angka Gym untuk laporan dan konsolidasi.</div></div>
+    <div class="row a"><span>Alasan</span><div>Menyalin jurnal yang sudah posted adalah cara paling ringan untuk membawa angka Gym ke grup tanpa mengubah alur kerja accounting Gym. Tapi menjalankan dua buku besar dalam jangka panjang berarti biaya rekonsiliasi terus-menerus.</div></div>
+    <div class="row r"><span>Rencana</span><div>Bangun penghubung jurnal saat grup siap. Sejak awal, tetapkan bahwa penghubung ini akan dimatikan di Tahap 3.</div></div>
+  </div>
+
+  <div class="arg">
+    <h3>R-3 · Target akhir: buku besar di ERP, operasional gym tetap di GFC (Opsi D)</h3>
+    <div class="row k"><span>Kondisi</span><div>GFC V1 adalah aplikasi besar (5 aplikasi, ~50 modul) berbasis React + Supabase. ERP berbasis Vue + API Go. Database keduanya PostgreSQL + PostgREST. Satu tim mengerjakan keduanya. Gym akan butuh multi-PT saat buka cabang yang melewati batas omzet.</div></div>
+    <div class="row a"><span>Alasan</span><div>Memindahkan seluruh GFC ke ERP (Opsi A) berarti menulis ulang frontend React ke Vue dan mengganti sistem login, penyimpanan file, Realtime, dan Edge Functions. Itu terlalu mahal untuk modul yang sangat spesifik gym. Yang benar-benar harus terpusat hanya <strong>buku besar</strong>, karena multi-PT, TAG, intercompany, dan kontrol HO ada di ERP. Karena satu tim, kontrak API posting dan konvensi skema bisa disepakati sejak awal.</div></div>
+    <div class="row r"><span>Rencana</span><div>Pindahkan buku besar ke ERP <strong>sebelum PT kedua dibuat</strong>: GFC mengirim jurnal lewat API posting ERP dan berhenti menyimpan buku besar sendiri. Modul yang standar grup (pengadaan, HR/payroll) dievaluasi terpisah untuk ikut ERP. Opsi A tetap terbuka untuk jangka panjang kalau grup ingin satu platform.</div></div>
+  </div>
+</section>
+
+<!-- ============ 6 -->
+<section>
+  <h2>6. Pagar pengaman sebelum V2 live</h2>
+  <p>Perubahan kecil ini jauh lebih murah dilakukan sebelum live daripada sesudahnya. Kalau waktunya tidak cukup, <strong>prioritas mutlaknya P1, P2, dan P6</strong>.</p>
+  <div class="tbl"><table>
+    <tr><th>#</th><th>Pekerjaan</th><th>Kondisi saat ini</th><th>Alasan</th><th>PIC</th><th>Usaha</th></tr>
+    <tr><td>P1</td><td>COA GFC di-review Accounting HO, mengikuti struktur COA grup atau minimal ada tabel mapping</td><td>COA GFC 6 digit dibuat sendiri, belum dicocokkan dengan <code>GROUP_ACCOUNT</code></td><td>Mengganti COA setelah ada transaksi berarti memindah saldo. Ini paling mahal kalau ditunda.</td><td>Accounting HO + Gym</td><td><span class="pill w">Sedang</span></td></tr>
+    <tr><td>P2</td><td>Tambah FK yang belum ada</td><td>7 kolom tanpa FK (temuan T-3)</td><td>Mencegah data yatim yang merusak laporan dan sinkronisasi</td><td>Dev GFC</td><td><span class="pill y">Kecil</span></td></tr>
+    <tr><td>P3</td><td><code>club_id</code> wajib diisi di jurnal, atau buat aturan untuk jurnal pusat</td><td><code>jurnal.club_id</code> boleh kosong</td><td>Club menjadi dasar penentuan PT dan Project saat masuk ke grup</td><td>Dev GFC + Accounting Gym</td><td><span class="pill y">Kecil</span></td></tr>
+    <tr><td>P4</td><td>Buka ulang periode hanya untuk role tertentu, dengan alasan wajib diisi</td><td>Fitur buka ulang tersedia (<code>dibuka_ulang_*</code>)</td><td>Angka yang sudah disalin ke grup tidak boleh berubah diam-diam</td><td>Dev GFC</td><td><span class="pill y">Kecil</span></td></tr>
+    <tr><td>P5</td><td>Pastikan pendapatan membership dicatat di muka lalu diamortisasi per bulan, termasuk aturan refund dan cuti</td><td>Belum terlihat jelas di ERD</td><td>Kalau sumbernya salah, laporan grup ikut salah meski sinkronisasinya benar</td><td>Accounting Gym + Dev GFC</td><td><span class="pill w">Perlu dicek</span></td></tr>
+    <tr><td>P6</td><td>Impor saldo awal dari V1 lewat <code>saldo_awal_impor</code> dan diverifikasi Accounting</td><td>V1 live tanpa buku besar</td><td>Titik awal buku besar harus benar</td><td>Accounting Gym</td><td><span class="pill w">Sedang</span></td></tr>
+    <tr><td>P7</td><td>Jangan menambah fitur multi-PT atau konsolidasi di GFC</td><td>—</td><td>Fitur itu tugas sistem grup. Membangunnya di GFC berarti kerja dobel.</td><td>Senior</td><td>—</td></tr>
+    <tr><td>P8</td><td>Tetapkan lingkungan produksi resmi, pisahkan dari dev dan staging</td><td>dev.granadafitnesscenter.com melayani data asli bercampur data "[DUMMY]"</td><td>Buku besar resmi tidak boleh berjalan di lingkungan uji</td><td>Dev</td><td><span class="pill w">Sedang</span></td></tr>
+    <tr><td>P9</td><td>Matikan impersonate dan fungsi uji di produksi</td><td><code>dev-impersonate</code>, <code>set_test_role</code>, <code>purge_test_member_data</code> ada di skema yang sama</td><td>Jejak audit jurnal tidak bisa dipercaya kalau user bisa menyamar atau data bisa dihapus</td><td>Dev</td><td><span class="pill y">Kecil</span></td></tr>
+    <tr><td>P10</td><td>Tabel akuntansi hanya bisa ditulis lewat fungsi database (RPC)</td><td>Sekitar 160 titik tulis langsung dari browser, keamanan bergantung pada RLS</td><td>Sama dengan aturan ERP grup: frontend tidak boleh menulis jurnal</td><td>Dev</td><td><span class="pill w">Sedang</span></td></tr>
+    <tr><td>P11</td><td>Putuskan titik mulai buku besar dan perlakuan transaksi V1 yang sudah ada</td><td>Sekitar Rp 1,5 M transaksi tanpa jurnal</td><td>Menentukan saldo awal, termasuk pendapatan diterima di muka member aktif</td><td>Accounting HO + Gym</td><td><span class="pill w">Sedang</span></td></tr>
+  </table></div>
+  <p style="font-size:.92rem">Prioritas mutlak diperbarui menjadi <strong>P1, P2, P6, P8, P9, P11</strong>. Rinciannya ada di laporan <em>Kesiapan Go-Live GFC V2</em>.</p>
+</section>
+
+<!-- ============ 7 -->
+<section>
+  <h2>7. Langkah implementasi per tahap</h2>
+  <div class="timeline">
+    <div class="phase now">
+      <span class="eyebrow">Tahap 1 · minggu ini</span>
+      <h3>V2 go-live</h3>
+      <ul>
+        <li>Kerjakan P1–P7</li>
+        <li>Accounting menguji posting, reversal, tutup buku, dan impor saldo awal</li>
+        <li>Go-live. GFC menjadi buku besar resmi Gym.</li>
+      </ul>
+    </div>
+    <div class="phase">
+      <span class="eyebrow">Tahap 2 · saat grup siap</span>
+      <h3>Penghubung jurnal (Opsi C)</h3>
+      <ul>
+        <li>Daftarkan di grup: BU Gym, Project Gym, PT GFC 1, COA beserta mapping</li>
+        <li>Buat tabel mapping <strong>club + tanggal → PT</strong> (<code>valid_from</code>/<code>valid_to</code>)</li>
+        <li>Penghubung mengambil jurnal berstatus posted, menerjemahkan, lalu menulis ke grup dengan <strong>anti-dobel berdasarkan <code>jurnal.id</code></strong></li>
+        <li>Jurnal dengan akun yang belum dipetakan ditahan, tidak ditebak</li>
+        <li>Rekonsiliasi bulanan: total per akun di GFC harus sama dengan di grup</li>
+      </ul>
+    </div>
+    <div class="phase">
+      <span class="eyebrow">Tahap 3 · sebelum PT ke-2</span>
+      <h3>Buku besar pindah ke ERP (Opsi D)</h3>
+      <ul>
+        <li>Tutup buku resmi pindah ke ERP, lalu periode di GFC dikunci</li>
+        <li>Proses posting GFC memanggil API posting ERP</li>
+        <li>Tabel akuntansi GFC dipensiunkan karena datanya sudah ada di ERP</li>
+        <li>Membership, PT, kelas, gate, dan POS tetap di aplikasi GFC</li>
+        <li>Pengadaan dan HR/payroll Gym dievaluasi untuk ikut ERP</li>
+        <li>Penghubung Tahap 2 dimatikan</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="arg">
+    <h3>Aturan mapping club → PT</h3>
+    <div class="row k"><span>Kondisi</span><div>PT ditentukan dari omzet: club baru memakai PT lama kalau masih ada ruang di bawah Rp 4,8 M/tahun. Kalau tidak, dibuat PT baru.</div></div>
+    <div class="row a"><span>Alasan</span><div>Satu club bisa berganti PT dari waktu ke waktu, sehingga mapping tanpa tanggal akan merusak laporan historis.</div></div>
+    <div class="row r"><span>Rencana</span><div>Mapping memakai periode berlaku. Contoh: <em>Cabang B → PT GFC 1 (Mar–Sep 2027), lalu PT GFC 2 (Okt 2027–)</em>. Jurnal tanpa club masuk ke <strong>Pengelola aktif PT</strong> (K-11). Rekening bank dipisah per PT.</div></div>
+  </div>
+
+  <div class="arg">
+    <h3>Pembagian peran COA: Accounting Project vs HO</h3>
+    <div class="row k"><span>Kondisi</span><div>Setiap Project punya accounting sendiri dan HO yang mengontrol. Desain grup sudah memisahkan <code>GROUP_ACCOUNT</code> (COA grup) dari <code>ACCOUNT</code> (akun per PT) yang wajib dipetakan (R-03).</div></div>
+    <div class="row a"><span>Alasan</span><div>COA tidak harus identik 100%, tapi setiap akun wajib punya padanan di COA grup agar laporan konsolidasi bisa dijumlahkan.</div></div>
+    <div class="row r"><span>Rencana</span><div>Accounting Gym mengusulkan akun baru beserta mapping-nya. Accounting HO menyetujui dan mengunci COA grup. Sistem menolak jurnal yang memakai akun yang belum dipetakan.</div></div>
+  </div>
+</section>
+
+<!-- ============ 8 -->
+<section>
+  <h2>8. Risiko dan mitigasi</h2>
+  <div class="tbl"><table>
+    <tr><th>Risiko</th><th>Dampak</th><th>Mitigasi</th></tr>
+    <tr><td>Waktu 1 minggu tidak cukup untuk pengujian oleh Accounting</td><td>Salah jurnal sejak hari pertama</td><td>Fokus pada P1, P2, P6. Uji skenario inti sebelum live.</td></tr>
+    <tr><td>COA GFC tidak cocok dengan COA grup</td><td>Mapping rumit, ada risiko salah klasifikasi</td><td>Review HO sebelum live (P1)</td></tr>
+    <tr><td>Data terkirim dua kali ke grup</td><td>Angka grup menjadi dobel</td><td>Anti-dobel berdasarkan <code>jurnal.id</code> + rekonsiliasi bulanan</td></tr>
+    <tr><td>Periode GFC dibuka ulang setelah disalin</td><td>Laporan grup berbeda dari GFC</td><td>Batasi buka ulang (P4). Koreksi lewat reversal di periode berjalan.</td></tr>
+    <tr><td>PT kedua lahir sebelum Tahap 3 selesai</td><td>GFC tidak bisa membuat neraca per PT</td><td>Jadikan rencana pembukaan cabang sebagai tenggat Tahap 3</td></tr>
+    <tr><td>Frontend dan login GFC berbeda dengan ERP (React/Supabase vs Vue/Go)</td><td>Opsi A mahal dijalankan</td><td>Target akhir memakai Opsi D (API posting). Satu tim menyepakati kontrak API sejak Tahap 2.</td></tr>
+    <tr><td>V2 dipasang di database V1 yang berisi data asli</td><td>Migrasi gagal atau data rusak di sistem yang sedang dipakai</td><td>Uji migrasi di salinan database produksi, backup dan uji restore, rencana rollback</td></tr>
+    <tr><td>Modul ganda GFC dan ERP (pengadaan, HR, stok)</td><td>Aturan grup (3 vendor, approval) tidak berlaku untuk Gym</td><td>Putuskan modul mana milik ERP dan mana milik GFC</td></tr>
+    <tr><td>Pembagian omzet ke banyak PT dipertanyakan pemeriksa pajak</td><td>Risiko pajak</td><td>Konfirmasi ke konsultan pajak. Sistem hanya memantau dan memberi peringatan.</td></tr>
+  </table></div>
+</section>
+
+<!-- ============ 9 -->
+<section>
+  <h2>9. Keputusan yang dibutuhkan</h2>
+  <div class="tbl"><table>
+    <tr><th>#</th><th>Pertanyaan</th><th>Kenapa penting</th><th>Ditanyakan ke</th></tr>
+    <tr><td>1</td><td>Setuju dengan pendekatan bertahap C → A?</td><td>Menentukan arah kerja dev GFC dan dev grup</td><td>Senior</td></tr>
+    <tr><td>2</td><td>Kapan sistem grup ditargetkan siap?</td><td>Menentukan kapan Tahap 2 dimulai</td><td>Senior / tim grup</td></tr>
+    <tr><td>3</td><td>Kapan rencana cabang atau PT kedua Gym?</td><td>Tenggat Tahap 3</td><td>Senior / manajemen Gym</td></tr>
+    <tr><td>4</td><td>Apakah COA grup sudah final?</td><td>Kalau sudah, V2 langsung memakainya sebelum live</td><td>Accounting HO</td></tr>
+    <tr><td>5</td><td>Apakah target 1 minggu sudah termasuk pengujian oleh Accounting?</td><td>Risiko salah jurnal saat live</td><td>Senior / Dev GFC</td></tr>
+    <tr><td>6</td><td>Bagaimana kebijakan pengakuan pendapatan membership?</td><td>Kebenaran laporan laba rugi</td><td>Accounting HO</td></tr>
+  </table></div>
+</section>
+
+<!-- ============ 10 -->
+<section>
+  <h2>10. Poin utama per pihak</h2>
+  <div class="aud">
+    <div>
+      <span class="eyebrow">Senior</span>
+      <ul>
+        <li>V2 tetap live sesuai target</li>
+        <li>Tidak perlu membangun ulang atau membuat middleware berat</li>
+        <li>Grup menjadi satu-satunya buku besar sebelum PT kedua</li>
+        <li>Butuh keputusan: poin 1–3 di bagian 9</li>
+      </ul>
+    </div>
+    <div>
+      <span class="eyebrow">Tim Dev GFC</span>
+      <ul>
+        <li>Minggu ini: FK (P2), <code>club_id</code> wajib (P3), batasi buka ulang (P4), produksi terpisah (P8), impersonate mati (P9), jurnal hanya lewat RPC (P10)</li>
+        <li>Jangan menambah fitur multi-PT atau konsolidasi</li>
+        <li>Pertahankan logika penyusun jurnal, karena itu yang nanti dipakai di grup</li>
+        <li>Tahap 3: GFC mengirim jurnal ke API posting ERP, tabel akuntansi GFC dipensiunkan</li>
+      </ul>
+    </div>
+    <div>
+      <span class="eyebrow">User / Accounting</span>
+      <ul>
+        <li>Accounting Gym tetap bekerja di GFC seperti biasa</li>
+        <li>HO me-review dan menyetujui COA serta mapping-nya</li>
+        <li>Saldo awal dan pengakuan membership harus diverifikasi</li>
+        <li>Koreksi selalu lewat reversal, tidak mengedit jurnal posted</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>Disusun oleh Ahmad Maula S (Jr Functional), berdasarkan dokumen ERD GFC V2, Analisis Teknis GFC V1 (5 Desember 2026), Peta Arsitektur ERP, dan Catatan Revisi Sistem Grup 2026-12-02. Status sistem grup dan target waktu saya ambil dari informasi senior dan masih perlu dikonfirmasi. Laporan ini adalah bahan diskusi; belum ada perubahan apa pun pada sistem.</footer>
+</div>

@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Peta Arsitektur & ERD Akuntansi GFC (Fase 1 & Fase 2)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg: #f7f8fa; --panel: #ffffff; --panel-2: #f0f2f6; --line: #e2e5eb; --line-strong: #c3c9d5;
+  --fg: #111a22; --muted: #5a6470; --faint: #848d99; --accent: #1557c0; --accent-fg: #ffffff; --accent-soft: #e7effc;
+  --edge: #9aa2b3; --warn-bg: #fffbeb; --warn-line: #fcd34d; --warn-fg: #92400e;
+  --g-fase1_inti: #7c3aed; --g-fase1_bank: #0f766e; --g-fase2_pengadaan: #1d4ed8;
+  --g-fase2_stok: #15803d; --g-fase2_ap_ar: #be123c; --g-operasional: #475569;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+}
+:root[data-theme="dark"] {
+  --bg: #0b1014; --panel: #121a21; --panel-2: #19232c; --line: #24303a; --line-strong: #3a4753;
+  --fg: #e7ebee; --muted: #9ba5ae; --faint: #74808a; --accent: #6aaef6; --accent-fg: #0b1014; --accent-soft: #16294a;
+  --edge: #4b5864; --warn-bg: #2a210b; --warn-line: #92400e; --warn-fg: #fcd34d;
+  --g-fase1_inti: #b69cff; --g-fase1_bank: #2dd4bf; --g-fase2_pengadaan: #7aa2ff;
+  --g-fase2_stok: #4ade80; --g-fase2_ap_ar: #fb7185; --g-operasional: #94a3b8;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.6; }
+.gutter { padding-inline: max(20px, 3vw); }
+.lebar { max-width: 1220px; margin: 0 auto; }
+code, .mono { font-family: var(--font-mono); font-size: 0.86em; }
+code { background: var(--panel-2); padding: 1px 5px; border-radius: 4px; }
+header.atas { padding-block: 36px 22px; }
+.baris-atas { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.eyebrow { font: 600 12px/1.4 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin: 0; }
+.tema { font: 500 12.5px var(--font-body); color: var(--muted); background: var(--panel); border: 1px solid var(--line-strong); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+h1 { font-size: clamp(26px, 3.6vw, 36px); line-height: 1.15; margin: 10px 0; font-weight: 700; }
+.lead { color: var(--muted); max-width: 78ch; margin: 0; font-size: 15.5px; }
+.fakta { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 18px 0 0; padding: 0; list-style: none; font-size: 13.5px; color: var(--muted); }
+.fakta b { color: var(--fg); font-weight: 700; margin-right: 4px; }
+nav.bagian { position: sticky; top: 0; z-index: 6; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+nav.bagian .lebar { display: flex; gap: 6px; overflow-x: auto; padding-block: 8px; }
+nav.bagian a { flex: none; padding: 5px 12px; border-radius: 999px; color: var(--muted); text-decoration: none; font-size: 13.5px; font-weight: 500; }
+nav.bagian a:hover { background: var(--panel-2); color: var(--fg); }
+section.bab { padding-block: 40px 8px; }
+.judul-bab { display: flex; gap: 10px; align-items: baseline; margin: 0 0 8px; font-size: 24px; }
+.judul-bab .no { font: 600 13px var(--font-mono); color: var(--faint); }
+.pengantar { color: var(--muted); max-width: 78ch; margin: 0 0 18px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+.gulir { overflow-x: auto; }
+.alat { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin: 0 0 12px; }
+.alat input[type="search"] { font: 14px var(--font-body); color: var(--fg); background: var(--panel); border: 1px solid var(--line-strong); border-radius: 8px; padding: 7px 10px; width: min(280px, 100%); }
+.alat label { display: inline-flex; gap: 6px; align-items: center; font-size: 13.5px; color: var(--muted); cursor: pointer; }
+.tombol { font: 500 13px var(--font-body); color: var(--fg); background: var(--panel); border: 1px solid var(--line-strong); border-radius: 8px; padding: 6px 11px; cursor: pointer; }
+.tombol:hover { background: var(--panel-2); }
+.grup-tombol { display: inline-flex; gap: 6px; align-items: center; }
+.grup-tombol .angka { font: 500 12px var(--font-mono); color: var(--muted); min-width: 44px; text-align: center; }
+.legenda { display: flex; flex-wrap: wrap; gap: 6px 10px; margin: 0 0 12px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 500; border: 1px solid var(--line); color: var(--muted); background: var(--panel); cursor: pointer; }
+.chip i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.legenda button.chip[aria-pressed="true"] { color: var(--accent); background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.papan { position: relative; height: min(76vh, 820px); overflow: auto; border-radius: 12px; border: 1px solid var(--line); background-color: var(--panel); background-image: radial-gradient(color-mix(in srgb, var(--line-strong) 70%, transparent) 1px, transparent 1px); background-size: 22px 22px; cursor: grab; }
+.papan.seret { cursor: grabbing; user-select: none; }
+svg.erd text { font-family: var(--font-mono); }
+.erd .kotak { fill: var(--panel); stroke: var(--line-strong); stroke-width: 1; }
+.erd .t-nama { font-size: 12.5px; font-weight: 600; fill: var(--fg); }
+.erd .t-jumlah { font-size: 10.5px; fill: var(--faint); }
+.erd .k-nama { font-size: 11.5px; fill: var(--fg); }
+.erd .k-nama.boleh-null { fill: var(--muted); }
+.erd .k-tipe { font-size: 10.5px; fill: var(--faint); }
+.erd .k-kunci { font-size: 8.5px; font-weight: 600; }
+.erd .k-kunci.pk { fill: var(--accent); }
+.erd .k-kunci.fk { fill: var(--muted); }
+.erd .baris .latar { fill: transparent; }
+.erd .baris:hover .latar { fill: var(--panel-2); }
+.erd .tabel { cursor: pointer; transition: opacity 0.15s; }
+.erd .tabel.tetangga .kotak { stroke-dasharray: 4 3; }
+.erd .garis { fill: none; stroke: var(--edge); stroke-width: 1.3; transition: stroke-opacity 0.15s; }
+.erd .garis.implisit { stroke-dasharray: 4 4; stroke: #d97706; }
+.erd .garis.sembunyi { display: none; }
+.erd.aktif .tabel { opacity: 0.22; }
+.erd.aktif .tabel.terhubung { opacity: 1; }
+.erd.aktif .garis { stroke-opacity: 0.08; }
+.erd.aktif .garis.terhubung { display: inline; stroke: var(--accent); stroke-opacity: 1; stroke-width: 2; }
+.erd .tabel.pilih .kotak { stroke: var(--accent); stroke-width: 2; }
+.erd .baris.sorot .latar { fill: var(--accent-soft); }
+.erd .pita { font-size: 13px; font-weight: 600; }
+.rinci { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); margin-top: 16px; overflow: hidden; }
+.rinci > div { padding: 18px 20px; min-width: 0; }
+.rinci > div + div { border-left: 1px solid var(--line); }
+.rinci h3 { margin: 6px 0 8px; font: 600 19px var(--font-mono); }
+.rinci ul { margin: 0 0 12px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.lompat { font: 500 12px var(--font-mono); color: var(--fg); background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; cursor: pointer; }
+.lompat:hover { border-color: var(--accent); color: var(--accent); }
+table.data { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.data th { text-align: left; font-weight: 600; color: var(--muted); font-size: 11px; text-transform: uppercase; padding: 9px 10px; border-bottom: 1px solid var(--line); background: var(--panel-2); }
+table.data td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.k-pk { color: var(--accent); font-weight: 700; }
+.kecil { font-size: 12px; color: var(--muted); }
+.katalog-grup { margin-top: 24px; }
+.katalog-grup h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; font-size: 17px; }
+.katalog-grup h3 i { width: 10px; height: 10px; border-radius: 3px; }
+.katalog { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; margin-top: 10px; }
+.kartu { padding: 13px 15px; display: flex; flex-direction: column; gap: 6px; }
+.kartu .nama { font: 600 13.5px var(--font-mono); color: var(--fg); background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+.kartu .nama:hover { color: var(--accent); }
+.kartu p { font-size: 13px; color: var(--muted); margin: 0; }
+.kartu .kaki { font: 11.5px var(--font-mono); color: var(--faint); margin-top: auto; }
+.audit-box { background: var(--warn-bg); border: 1.5px solid var(--warn-line); border-radius: 12px; padding: 18px 22px; color: var(--fg); }
+.audit-box h3 { margin: 0 0 8px; color: var(--warn-fg); font-size: 16px; }
+.audit-box ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; font-size: 13.5px; }
+footer.kaki-halaman { padding-block: 36px 48px; color: var(--faint); font-size: 13px; }
+@media (max-width: 820px) { .rinci { grid-template-columns: 1fr; } .rinci > div + div { border-left: 0; border-top: 1px solid var(--line); } }
+</style>
+</head>
+<body>
+<header class="atas gutter">
+  <div class="lebar">
+    <div class="baris-atas">
+      <p class="eyebrow">Granada Fitness Center · Peta Skema Database Akuntansi (Fase 1 &amp; Fase 2)</p>
+      <button class="tema" type="button" id="ganti-tema">Tema: otomatis</button>
+    </div>
+    <h1>Peta Arsitektur &amp; Relasi Tabel Akuntansi GFC</h1>
+    <p class="lead">Diekstrak langsung dari database PostgreSQL lokal (<code>supabase_db_gym</code>) setelah seluruh migrasi Fase 1 dan Fase 2 (Step 1–7) terpasang. Menampilkan 40 tabel beserta seluruh kolom, kunci asing (FK), relasi implisit (garis oranye putus-putus), serta hasil audit perancangan database.</p>
+    <ul class="fakta" id="fakta"></ul>
+  </div>
+</header>
+
+<nav class="bagian gutter">
+  <div class="lebar">
+    <a href="#erd">Papan ERD Interaktif</a>
+    <a href="#katalog">Katalog 40 Tabel</a>
+    <a href="#audit">Audit Perancangan (Temuan)</a>
+  </div>
+</nav>
+
+<main>
+<section class="bab gutter" id="erd">
+  <div class="lebar">
+    <h2 class="judul-bab"><span class="no">01</span>Papan ERD Interaktif (Fase 1 + Fase 2)</h2>
+    <p class="pengantar">Pilih modul di bawah atau pilih <b>Semua</b>. Garis utuh adalah Foreign Key (FK) resmi di PostgreSQL; garis <span style="color:#d97706;font-weight:600">oranye putus-putus</span> adalah relasi implisit (kolom <code>jurnal_id</code> / <code>akun_kode</code> tanpa FK). Klik tabel mana saja untuk menyorot relasinya dan melihat detail kolomnya di bawah papan.</p>
+    <div class="alat">
+      <input type="search" id="cari-tabel" placeholder="Cari tabel, mis. tagihan_supplier" list="daftar-tabel">
+      <datalist id="daftar-tabel"></datalist>
+      <label><input type="checkbox" id="tampil-tetangga" checked> <span>Tabel terkait di modul lain</span></label>
+      <label><input type="checkbox" id="tampil-implisit" checked> <span>Relasi implisit tanpa FK (<span id="n-implisit">0</span>)</span></label>
+      <span class="grup-tombol">
+        <button class="tombol" type="button" id="z-kecil">−</button>
+        <span class="angka" id="z-angka">100%</span>
+        <button class="tombol" type="button" id="z-besar">+</button>
+        <button class="tombol" type="button" id="z-pas">Pas lebar</button>
+        <button class="tombol" type="button" id="z-lepas">Lepas sorotan</button>
+      </span>
+    </div>
+    <div class="legenda" id="legenda"></div>
+    <div class="papan" id="papan" tabindex="0"></div>
+    <div class="panel rinci" id="rinci"></div>
+  </div>
+</section>
+
+<section class="bab gutter" id="katalog">
+  <div class="lebar">
+    <h2 class="judul-bab"><span class="no">02</span>Katalog Tabel per Modul</h2>
+    <div id="katalog-isi"></div>
+  </div>
+</section>
+
+<section class="bab gutter" id="audit">
+  <div class="lebar">
+    <h2 class="judul-bab"><span class="no">03</span>Audit Perancangan Database (Temuan Teknis)</h2>
+    <p class="pengantar">Hasil pemeriksaan otomatis terhadap struktur tabel Fase 1 &amp; Fase 2 di PostgreSQL lokal untuk memastikan tidak ada celah integritas data sebelum naik ke VPS Dev / Production:</p>
+    <div class="audit-box">
+      <h3>⚠️ Daftar Relasi yang Belum Memakai Foreign Key (FK) Resmi di Database</h3>
+      <ul>
+        <li><code>penerimaan_barang.jurnal_id</code>, <code>tagihan_supplier.jurnal_id</code>, <code>pembayaran_supplier.jurnal_id</code>, <code>hpp_stok.jurnal_id</code>, dan <code>tutup_tahun.jurnal_id</code> saat ini bertipe <code>uuid</code> biasa <b>tanpa Foreign Key ke <code>public.jurnal(id)</code></b> (berbeda dengan <code>expenses.jurnal_id</code> dan <code>pembayaran_jurnal.jurnal_id</code> yang punya FK).</li>
+        <li><code>penerimaan_barang_baris.akun_kode</code> belum memiliki Foreign Key ke <code>public.akun(kode)</code> (berbeda dengan <code>jurnal_baris.akun_kode</code> dan <code>expense_categories.akun_kode</code>).</li>
+        <li><code>hpp_stok.club_id</code> belum memiliki Foreign Key ke <code>public.clubs(id)</code>.</li>
+        <li><code>jurnal.sumber_id</code> bersifat polimorfik (merujuk ke pembayaran, pengeluaran, mutasi bank, LPB, tagihan, atau tutup tahun tergantung kolom <code>sumber</code>), sehingga wajar tidak memakai 1 FK tunggal.</li>
+        <li><b>Dampak &amp; Saran:</b> Jika suatu saat ada data uji direset/dihapus sebagian atau ada salah kode akun, kolom tanpa FK bisa menyimpan ID/kode yatim (*orphan*). Disarankan menambahkan FK <code>REFERENCES public.jurnal(id) ON DELETE SET NULL</code> (dan <code>REFERENCES public.akun(kode)</code>) sebelum rilis ke Production.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="kaki-halaman gutter">
+  <div class="lebar">Diekstrak langsung dari PostgreSQL lokal (<code>supabase_db_gym</code>) pada 2 Desember 2026 (commit <code>c7c1770</code>).</div>
+</footer>
+
+<script>
+const DATA = [{"n":"aturan_bank","g":"fase1_bank","desc":"Aturan kata kunci berita rekening koran untuk saran akun otomatis (ikon petir).","cols":[{"n":"id","t":"uuid","null":false,"pk":true},{"n":"kata_kunci","t":"text","null":false,"pk":false},{"n":"arah","t":"text","null":false,"pk":false},{"n":"akun_kode","t":"text","null":false,"pk":false,"fk":[{"t":"akun","c":"kode","d":"FK database"}]},{"n":"aktif","t":"boolean","null":false,"pk":false},{"n":"dibuat_oleh","t":"uuid","null":true,"pk":false},{"n":"dibuat_at","t":"timestamptz","null":false,"pk":false}]},{"n":"bank_cocok","g":"fase1_bank","desc":"Pasangan baris mutasi bank dengan pembayaran member/invoice.","cols":[{"n":"id","t":"uuid","null":false,"pk":true},{"n":"bank_mutation_id","t":"uuid","null":false,"pk":false,"fk":[{"t":"bank_mutations","c":"id","d":"FK database"}]},{"n":"payment_id","t":"uuid","null":false,"pk":false,"fk":[{"t":"payments","c":"id","d":"FK database"}]},{"n":"nominal","t":"numeric(14,2)","null":false,"pk":false},{"n":"dibuat_at","t":"timestamptz","null":false,"pk":false}]},{"n":"bank_mutations","g":"fase1_bank","desc":"Data mutasi rekening koran bank (BSI) yang diunggah.","cols":[{"n":"id","t":"uuid","null":false,"pk":true},{"n":"payment_account_id","t":"uuid","null":false,"pk":false,"fk":[{"t":"payment_accounts","c":"id","d":"FK database"}]},{"n":"club_id","t":"uuid","null":true,"pk":false,"fk":[{"t":"clubs","c":"id","d":"FK database"}]},{"n":"value_date","t":"date","null":false,"pk":false},{"n":"value_time","t":"time without time zone","null":true,"pk":false},{"n":"direction","t":"text","null":false,"pk":false},{"n":"amount","t":"numeric(14,2)","null":false,"pk":false},{"n":"description","t":"text","null":false,"pk":false},{"n":"bank_ref","t":"text","null":false,"pk":false},{"n":"running_balance","t":"numeric(14,2)","null":true,"pk":false},{"n":"dedup_key","t":"text","null":false,"pk":false},{"n":"channel","t":"text","null":false,"pk":false},{"n":"match_status","t":"text","null":false,"pk":false},{"n":"payment_id","t":"uuid","null":true,"pk":false,"fk":[{"t":"payments","c":"id","d":"FK database"}]},{"n":"match_note","t":"text","null":false,"pk":false},{"n":"matched_by","t":"uuid","null":true,"pk":false},{"n":"matched_at","t":"timestamptz","null":true,"pk":false},{"n":"created_by","t":"uuid","null":true,"pk":false},{"n":"created_at","t":"timestamptz","null":false,"pk":false}]},{"n":"mutasi_beres","g":"fase1_bank","desc":"Status penyelesaian tiap baris mutasi bank (pembayaran, pengeluaran, atau akun langsung).","cols":[{"n":"bank_mutation_id","t":"uuid","null":false,"pk":true,"fk":[{"t":"bank_mutations","c":"id","d":"FK database"}]},{"n":"cara","t":"text","null":false,"pk":false},{"n":"akun_kode","t":"text","null":true,"pk":false,"fk":[{"t":"akun","c":"kode","d":"FK database"}]},{"n":"expense_id","t":"uuid","null":true,"pk":false,"fk":[{"t":"expenses","c":"id","d":"FK database"}]},{"n":"jurnal_id","t":"uuid","null":true,"pk":false,"fk":[{"t":"jurnal","c":"id","d":"FK database"}]},{"n":"selisih","t":"numeric(14,2)","null":false,"pk":false},{"n":"otomatis","t":"boolean","null":false,"pk":false},{"n":"catatan","t":"text","null":true,"pk":false},{"n":"dibuat_oleh","t":"uuid","null":true,"pk":false},{"n":"dibuat_at","t":"timestamptz","null":false,"pk":false}]},{"n":"pembayaran_jurnal","g":"fase1_bank","desc":"Jembatan status penjurnalan tiap pembayaran member.","cols":[{"n":"payment_id","t":"uuid","null":false,"pk":true,"fk":[{"t":"payments","c":"id","d":"FK database"}]},{"n":"jurnal_id","t":"uuid","null":true,"pk":false,"fk":[{"t":"jurnal","c":"id","d":"FK database"}]},{"n":"status","t":"text","null":false,"pk":false},{"n":"catatan","t":"text","null":true,"pk":false},{"n":"sidik","t":"text","null":true,"pk":false},{"n":"versi","t":"integer","null":false,"pk":false},{"n":"diubah_at","t":"timestamptz","null":false,"pk":false}]},{"n":"akun","g":"fase1_inti","desc":"Bagan akun (COA) 6-digit GFC. Akun induk tidak boleh diposting.","cols":[{"n":"kode","t":"text","null":false,"pk":true},{"n":"nama","t":"text","null":false,"pk":false},{"n":"tipe","t":"text","null":false,"pk":false},{"n":"saldo_normal","t":"text","null":false,"pk":false},{"n":"induk_kode","t":"text","null":true,"pk":false,"fk":[{"t":"akun","c":"kode","d":"FK database"}]},{"n":"bisa_diposting","t":"boolean","null":false,"pk":false},{"n":"payment_account_id","t":"uuid","null":true,"pk":false,"fk":[{"t":"payment_accounts","c":"id","d":"FK database"}]},{"n":"aktif","t":"boolean","null":false,"pk":false},{"n":"urutan","t":"integer","null":true,"pk":false},{"n":"dibuat_at","t":"timestamptz","null":false,"pk":false},{"n":"dibuat_oleh","t":"uuid","null":true,"pk":false},{"n":"diubah_at","t":"timestamptz","null":true,"pk":false},{"n":"diubah_oleh","t":"uuid","null":true,"pk":false}]},{"n":"akuntansi_pengaturan","g":"fase1_inti","desc":"Pengaturan akun default (kas kecil, bank bawaan, uang muka, utang, piutang, persediaan, HPP, batas kapitalisasi & wajib PO).","cols":[{"n":"kunci","t":"text","null":false,"pk":true},{"n":"nilai","t":"text","null":false,"pk":false},{"n":"keterangan","t":"text","null":true,"pk":false},{"n":"diubah_at","t":"timestamptz","null":true,"pk":false},{"n":"diubah_oleh","t":"uuid","null":true,"pk":false}]},{"n":"aset_tetap","g":"fase1_inti","desc":"Daftar aset tetap untuk penyusutan bulanan (dengan Nilai Residu di Fase 2).","cols":[{"n":"id","t":"uuid","null":false,"pk":true},{"n":"tanggal_beli","t":"date","null":false,"pk":false},{"n":"ref","t":"text","null":true,"pk":false},{"n":"deskripsi","t":"text","null":false,"pk":false},{"n":"kelompok","t":"text","null":false,"pk":false},{"n":"nilai","t":"numeric(18,2)","null":false,"pk":false},{"n":"umur_bulan","t":"integer","null":false,"pk":false},{"n":"mulai_susut","t":"date","null":false,"pk":false},{"n":"akun_aset","t":"text","null":false,"pk":false,"fk":[{"t":"akun","c":"kode","d":"FK database"}]},{"n":"akun_akumulasi","t":"text","null":false,"pk":false,"fk":[{"t":"akun","c":"kode","d":"FK database"}]},{"n":"akun_beban","t":"text","null":false,"pk":false,"fk":[{"t":"akun","c":"kode","d":"FK database"}]},{"n":"aktif","t":"boolean","null":false,"pk":false},{"n":"sumber","t":"text","null":false,"pk":false},{"n":"catatan","t":"text","null":true,"pk":false},{"n":"dibuat_oleh","t":"uuid","null":true,"pk":false},{"n":"dibuat_at","t":"timestamptz","null":false,"pk":false},{"n":"diubah_at","t":"timestamptz","null":true,"pk":false},{"n":"nilai_residu","t":"numeric(18,2)","null":false,"pk":false},{"n":"residu_mulai_ke","t":"integer","null":true,"pk":false},{"n":"residu_akum_awal","t":"numeric(18,2)","null":true,"pk":false}]},{"n":"jurnal","g":"fase1_inti","desc":"Kepala jurnal umum double-entry (JU-YYMM-0001). Terposting tidak boleh diubah/dihapus, hanya dibalik.","cols":[{"n":"id","t":"uuid","null":false,"pk":true},{"n":"nomor","t":"text","null":true,"pk":false},{"n":"tanggal","t":"date","null":false,"pk":false},{"n":"keterangan","t":"text","null":false,"pk":false},{"n":"club_id","t":"uuid","null":true,"pk":false,"fk":[{"t":"clubs","c":"id","d":"FK database"}]},{"n":"sumber","t":"text","null":false,"pk":false},{"n":"sumber_id","t":"text","null":true,"pk":false},{"n":"ref_bukti","t":"text","null":true,"pk":false},{"n":"status","t":"text","null":false,"pk":false},{"n":"membalik_jurnal_id","t":"uuid","null":true,"pk":false,"fk":[{"t":"jurnal","c":"id","d":"FK database"}]},{"n":"dibalik_oleh_jurnal_id","t":"uuid","null":true,"pk":false,"fk":[{"t":"jurnal","c":"id","d":"FK database"}]},{"n":"lampiran_url","t":"text","null":true,"pk":false},{"n":"dibuat_oleh","t":"uuid","null":true,"pk":false},{"n":"dibuat_at","t":"timestamptz","null":false,"pk":false},{"n":"diubah_at","t":"timestamptz","null":true,"pk":false},{"n":"diposting_oleh","t":"uuid","null":true,"pk":false},{"n":"diposting_at","t":"timestamptz","null":true,"pk":false}]},{"n":"jurnal_baris","g":"fase1_inti","desc":"Baris debet & kredit tiap jurnal.","cols":[{"n":"id","t":"uuid","null":false,"pk":true},{"n":"jurnal_id","t":"uuid","null":false,"pk":false,"fk":[{"t":"jurnal","c":"id","d":"FK database"}]},{"n":"urut","t":"integer","null":false,"pk":false},{"n":"akun_kode","t":"text","null":false,"pk":false,"fk":[{"t":"akun","c":"kode","d":"FK database"}]},{"n":"debet","t":"numeric(18,2)","null":false,"pk":false},{"n":"kredit","t":"numeric(18,2)","null":false,"pk":false},{"n":"keterangan","t":"text","null":true,"pk":false},{"n":"member_id","t":"uuid","null":true,"pk":false},{"n":"payment_id","t":"uuid","null":true,"pk":false,"fk":[{"t":"payments","c":"id","d":"tanpa FK: referensi pembayaran member","implisit":true}]},{"n":"expense_id","t":"uuid","null":true,"pk":false,"fk":[{"t":"expenses","c":"id","d":"tanpa FK: referensi nota pengeluaran","implisit":true}]}]},{"n":"jurnal_nomor","g":"fase1_inti","desc":"Penghitung nomor urut jurnal per bulan.","cols":[{"n":"yymm","t":"text","null":false,"pk":true},{"n":"terakhir","t":"integer","null":false,"pk":false}]},{"n":"periode_akuntansi","g":"fase1_inti","desc":"Status periode bulanan (terbuka / ditutup). Periode tertutup menolak jurnal & nota baru.","cols":[{"n":"bulan","t":"date","null":false,"pk":true},{"n":"status","t":"text","null":false,"pk":false},{"n":"ditutup_oleh","t":"uuid","null":true,"pk":false},{"n":"ditutup_at","t":"timestamptz","null":true,"pk":false},{"n":"dibuka_ulang_oleh","t":"uuid","null":true,"pk":false},{"n":"dibuka_ulang_at","t":"timestamptz","null":true,"pk":false},{"n":"alasan_buka_ulang","t":"text","null":true,"pk":false}]},{"n":"saldo_awal_impor","g":"fase1_inti","desc":"Riwayat impor workbook Excel Saldo Awal beserta daftar koreksi.","cols":[{"n":"id","t":"uuid","null":false,"pk":true},{"n":"per_tanggal","t":"date","null":false,"pk":false},{"n":"status","t":"text","null":false,"pk":false},{"n":"berkas_nama","t":"text","null":true,"pk":false},{"n":"jurnal_id","t":"uuid","null":true,"pk":false,"fk":[{"t":"jurnal","c":"id","d":"FK database"}]},{"n":"ringkasan","t":"jsonb","null":false,"pk":false},{"n":"koreksi","t":"jsonb","null":false,"pk":false},{"n":"lampiran","t":"jsonb","null":false,"pk":false},{"n":"dibuat_oleh","t":"uuid","null":true,"pk":false},{"n":"dibuat_at","t":"timestamptz","null":false,"pk":false},{"n":"diposting_oleh","t":"uuid","null":true,"pk":false},{"n":"diposting_at","t":"timestamptz","null":true,"pk":false},{"n":"dibatalkan_oleh","t":"uuid","null":true,"pk":false},{"n":"dibatalkan_at","t":"timestamptz","null":true,"pk":false},{"n":"alasan_batal","t":"text","null":true,"pk":false}]},{"n":"tutup_buku_langkah","g":"fase1_inti","desc":"Rekam jejak langkah tutup buku bulanan (pengakuan pendapatan & penyusutan).","cols":[{"n":"bulan","t":"date","null":false,"pk":true},{"n":"langkah","t":"text","null":false,"pk":true},{"n":"jurnal_ids","t":"uuid[]","null":false,"pk":false},{"n":"nilai","t":"numeric(18,2)","null":false,"pk":false},{"n":"rincian","t":"jsonb","null":false,"pk":false},{"n":"dibuat_oleh","t":"uuid","null":true,"pk":false},{"n":"dibuat_at","t":"timestamptz","null":false,"pk":false}]},{"n":"tutup_tahun","g":"fase1_inti","desc":"Rekam jejak tutup buku tahunan (memindah laba rugi akhir tahun ke Laba Ditahan 310000).","cols":[{"n":"tahun","t":"integer","null":false,"pk":true},{"n":"jurnal_id","t":"uuid","null":true,"pk":false,"fk":[{"t":"jurnal","c":"id","d":"tanpa FK: referensi jurnal penutup tahun","implisit":true}]},{"n":"laba_bersih","t":"numeric(18,2)","null":false,"pk":false},{"n":"akun_laba_ditahan","t":"text","null":false,"pk":false},{"n":"ditutup_oleh","t":"uuid","null":true,"pk":false},{"n":"ditutup_at","t":"timestamptz","null":false,"pk":false}]},{"n":"pembayaran_supplier","g":"fase2_ap_ar","desc":"Bukti transfer pelunasan Voucher Tagihan / Talangan oleh Finance.","cols":[{"n":"id","t":"uuid","null":false,"pk":true},{"n":"nomor_bayar","t":"text","null":false,"pk":false},{"n":"tagihan_id","t":"uuid","null":false,"pk":false,"fk":[{"t":"tagihan_supplier","c":"id","d":"FK database"}]},{"n":"club_id","t":"uuid","null":false,"pk":false,"fk":[{"t":"clubs","c":"id","d":"FK database"}]},{"n":"tanggal_bayar","t":"date","null":false,"pk":false},{"n":"rekening_sumber_id","t":"uuid","null":true,"pk":false,"fk":[{"t":"payment_accounts","c":"id","d":"FK database"}]},{"n":"akun_bank","t":"text","null":true,"pk":false},{"n":"jumlah","t":"numeric(16,2)","null":false,"pk":false},{"n":"bukti_path","t":"text","null":false,"pk":false},{"n":"catatan","t":"text","null":true,"pk":false},{"n":"status","t":"text","null":false,"pk":false},{"n":"jurnal_id","t":"uuid","null":true,"pk":false,"fk":[{"t":"jurnal","c":"id","d":"tanpa FK: referensi jurnal pelunasan A/P","implisit":true}]},{"n":"dibayar_oleh","t":"uuid","null":false,"pk":false,"fk":[{"t":"staff_users","c":"id","d":"FK database"}]},{"n":"created_at","t":"timestamptz","null":false,"pk":false},{"n":"dibatalkan_oleh","t":"uuid","null":true,"pk":false,"fk":[{"t":"staff_users","c":"id","d":"FK database"}]},{"n":"dibatalkan_at","t":"timestamptz","null":true,"pk":false},{"n":"alasan_batal","t":"text","null":true,"pk":false}]},{"n":"piutang_jurnal","g":"fase2_ap_ar","desc":"Catatan piutang usaha (Sales -> A/R) untuk penjualan corporate/tempo/cicilan.","cols":[{"n":"transaction_id","t":"uuid","null":false,"pk":true,"fk":[{"t":"transactions","c":"id","d":"FK database"}]},{"n":"nilai_dijurnal","t":"numeric(16,2)","null":false,"pk":false},{"n":"versi","t":"integer","null":false,"pk":false},{"n":"status","t":"text","null":false,"pk":false},{"n":"catatan","t":"text","null":true,"pk":false},{"n":"diubah_at","t":"timestamptz","null":false,"pk":false}]},{"n":"tagihan_supplier","g":"fase2_ap_ar","desc":"Voucher Tagihan Supplier & Penggantian Talangan Staf (A/P) 4 lajur SOP.","cols":[{"n":"id","t":"uuid","null":false,"pk":true},{"n":"nomor_voucher","t":"text","null":true,"pk":false},{"n":"jenis","t":"text","null":false,"pk":false},{"n":"club_id","t":"uuid","null":false,"pk":false,"fk":[{"t":"clubs","c":"id","d":"FK database"}]},{"n":"supplier_id","t":"uuid","null":true,"pk":false,"fk":[{"t":"supplier","c":"id","d":"FK database"}]},{"n":"penerima_staf_id","t":"uuid","null":true,"pk":false,"fk":[{"t":"staff_users","c":"id","d":"FK database"}]},{"n":"po_id","t":"uuid","null":true,"pk":false,"fk":[{"t":"pesanan_pembelian","c":"id","d":"FK database"}]},{"n":"nomor_faktur_supplier","t":"text","null":true,"pk":false},{"n":"tanggal_faktur","t":"date","null":false,"pk":false},{"n":"tanggal_jatuh_tempo","t":"date","null":false,"pk":false},{"n":"total","t":"numeric(16,2)","null":false,"pk":false},{"n":"sudah_dibayar","t":"numeric(16,2)","null":false,"pk":false},{"n":"status","t":"text","null":false,"pk":false},{"n":"faktur_path","t":"text","null":true,"pk":false},{"n":"catatan","t":"text","null":true,"pk":false},{"n":"catatan_accounting","t":"text","null":true,"pk":false},{"n":"akun_beban","t":"text","null":true,"pk":false},{"n":"dp_dipotong","t":"numeric(16,2)","null":false,"pk":false},{"n":"jurnal_id","t":"uuid","null":true,"pk":false,"fk":[{"t":"jurnal","c":"id","d":"tanpa FK: referensi jurnal pengakuan utang A/P","implisit":true}]},{"n":"dibuat_oleh","t":"uuid","null":false,"pk":false,"fk":[{"t":"staff_users","c":"id","d":"FK database"}]},{"n":"dikirim_at","t":"timestamptz","null":true,"pk":false},{"n":"diverifikasi_oleh","t":"uuid","null":true,"pk":false,"fk":[{"t":"staff_users","c":"id","d":"FK database"}]},{"n":"diverifikasi_at","t":"timestamptz","null":true,"pk":false},{"n":"dibatalkan_oleh","t":"uuid","null":true,"pk":false,"fk":[{"t":"staff_users","c":"id","d":"FK database"}]},{"n":"dibatalkan_at","t":"timestamptz","null":true,"pk":false},{"n":"alasan_batal","t":"text","null":true,"pk":false},{"n":"created_at","t":"timestamptz","null":false,"pk":false},{"n":"updated_at","t":"timestamptz","null":false,"pk":false}]},{"n":"tagihan_supplier_lpb","g":"fase2_ap_ar","desc":"Tabel penghubung Voucher Tagihan dengan LPB yang ditagihkan.","cols":[{"n":"tagihan_id","t":"uuid","null":false,"pk":true,"fk":[{"t":"tagihan_supplier","c":"id","d":"FK database"}]},{"n":"lpb_id","t":"uuid","null":false,"pk":true,"fk":[{"t":"penerimaan_barang","c":"id","d":"FK database"}]},{"n":"nilai_lpb","t":"numeric(16,2)","null":false,"pk":false}]},{"n":"tagihan_supplier_talangan","g":"fase2_ap_ar","desc":"Tabel penghubung Voucher Reimbursement dengan nota Pengeluaran bertanda talangan staf.","cols":[{"n":"tagihan_id","t":"uuid","null":false,"pk":true,"fk":[{"t":"tagihan_supplier","c":"id","d":"FK database"}]},{"n":"expense_id","t":"uuid","null":false,"pk":true,"fk":[{"t":"expenses","c":"id","d":"FK database"}]},{"n":"jumlah","t":"numeric(16,2)","null":false,"pk":false}]},{"n":"pengajuan_pembelian","g":"fase2_pengadaan","desc":"Pengajuan barang (PR) oleh staf gym untuk disetujui DBO Pimpinan (pengganti WhatsApp).","cols":[{"n":"id","t":"uuid","null":false,"pk":true},{"n":"nomor_pr","t":"text","null":true,"pk":false},{"n":"club_id","t":"uuid","null":false,"pk":false,"fk":[{"t":"clubs","c":"id","d":"FK database"}]},{"n":"tanggal","t":"date","null":false,"pk":false},{"n":"dibutuhkan_tanggal","t":"date","null":true,"pk":false},{"n":"pemohon_id","t":"uuid","null":false,"pk":false,"fk":[{"t":"staff_users","c":"id","d":"FK database"}]},{"n":"alasan","t":"text","null":false,"pk":false},{"n":"estimasi_total","t":"numeric(16,2)","null":false,"pk":false},{"n":"status","t":"text","null":false,"pk":false},{"n":"diajukan_at","t":"timestamptz","null":true,"pk":false},{"n":"disetujui_oleh","t":"uuid","null":true,"pk":false,"fk":[{"t":"staff_users","c":"id","d":"FK database"}]},{"n":"disetujui_at","t":"timestamptz","null":true,"pk":false},{"n":"catatan_dbo","t":"text","null":true,"pk":false},{"n":"alasan_tolak","t":"text","null":true,"pk":false},{"n":"dibatalkan_oleh","t":"uuid","null":true,"pk":false,"fk":[{"t":"staff_users","c":"id","d":"FK database"}]},{"n":"dibatalkan_at","t":"timestamptz","null":true,"pk":false},{"n":"alasan_batal","t":"text","null":true,"pk":false},{"n":"created_at","t":"timestamptz","null":false,"pk":false},{"n":"updated_at","t":"timestamptz","null":false,"pk":false}]},{"n":"pengajuan_pembelian_baris","g":"fase2_pengadaan","desc":"Rincian item barang/jasa pada PR.","cols":[{"n":"id","t":"uuid","null":false,"pk":true},{"n":"pr_id","t":"uuid","null":false,"pk":false,"fk":[{"t":"pengajuan_pembelian","c":"id","d":"FK database"}]},{"n":"urut","t":"integer","null":false,"pk":false},{"n":"produk_id","t":"uuid","null":true,"pk":false,"fk":[{"t":"products","c":"id","d":"FK database"}]},{"n":"nama_barang","t":"text","null":false,"pk":false},{"n":"spesifikasi","t":"text","null":true,"pk":false},{"n":"qty","t":"numeric(14,2)","null":false,"pk":false},{"n":"satuan","t":"text","null":false,"pk":false},{"n":"estimasi_harga","t":"numeric(16,2)","null":false,"pk":false}]},{"n":"pesanan_pembelian","g":"fase2_pengadaan","desc":"Purchase Order (PO) dari Purchasing ke Supplier (Lunas, DP, atau Tempo).","cols":[{"n":"id","t":"uuid","null":false,"pk":true},{"n":"nomor_po","t":"text","null":true,"pk":false},{"n":"pr_id","t":"uuid","null":false,"pk":false,"fk":[{"t":"pengajuan_pembelian","c":"id","d":"FK database"}]},{"n":"supplier_id","t":"uuid","null":false,"pk":false,"fk":[{"t":"supplier","c":"id","d":"FK database"}]},{"n":"club_id","t":"uuid","null":false,"pk":false,"fk":[{"t":"clubs","c":"id","d":"FK database"}]},{"n":"tanggal","t":"date","null":false,"pk":false},{"n":"syarat_bayar","t":"text","null":false,"pk":false},{"n":"dp_persen","t":"numeric(5,2)","null":true,"pk":false},{"n":"jatuh_tempo_hari","t":"integer","null":true,"pk":false},{"n":"total","t":"numeric(16,2)","null":false,"pk":false},{"n":"status","t":"text","null":false,"pk":false},{"n":"catatan","t":"text","null":true,"pk":false},{"n":"dibuat_oleh","t":"uuid","null":false,"pk":false,"fk":[{"t":"staff_users","c":"id","d":"FK database"}]},{"n":"diterbitkan_oleh","t":"uuid","null":true,"pk":false,"fk":[{"t":"staff_users","c":"id","d":"FK database"}]},{"n":"diterbitkan_at","t":"timestamptz","null":true,"pk":false},{"n":"dibatalkan_oleh","t":"uuid","null":true,"pk":false,"fk":[{"t":"staff_users","c":"id","d":"FK database"}]},{"n":"dibatalkan_at","t":"timestamptz","null":true,"pk":false},{"n":"alasan_batal","t":"text","null":true,"pk":false},{"n":"created_at","t":"timestamptz","null":false,"pk":false},{"n":"updated_at","t":"timestamptz","null":false,"pk":false}]},{"n":"pesanan_pembelian_baris","g":"fase2_pengadaan","desc":"Rincian item barang, qty, dan harga final pada PO.","cols":[{"n":"id","t":"uuid","null":false,"pk":true},{"n":"po_id","t":"uuid","null":false,"pk":false,"fk":[{"t":"pesanan_pembelian","c":"id","d":"FK database"}]},{"n":"pr_baris_id","t":"uuid","null":false,"pk":false,"fk":[{"t":"pengajuan_pembelian_baris","c":"id","d":"FK database"}]},{"n":"urut","t":"integer","null":false,"pk":false},{"n":"produk_id","t":"uuid","null":true,"pk":false,"fk":[{"t":"products","c":"id","d":"FK database"}]},{"n":"nama_barang","t":"text","null":false,"pk":false},{"n":"spesifikasi","t":"text","null":true,"pk":false},{"n":"qty_pesan","t":"numeric(14,2)","null":false,"pk":false},{"n":"satuan","t":"text","null":false,"pk":false},{"n":"harga_satuan","t":"numeric(16,2)","null":false,"pk":false},{"n":"subtotal","t":"numeric(16,2)","null":true,"pk":false},{"n":"qty_diterima","t":"numeric(14,2)","null":false,"pk":false}]},{"n":"supplier","g":"fase2_pengadaan","desc":"Master supplier/vendor resmi (kode SUP-001, rekening transfer, NPWP).","cols":[{"n":"id","t":"uuid","null":false,"pk":true},{"n":"kode","t":"text","null":false,"pk":false},{"n":"nama","t":"text","null":false,"pk":false},{"n":"kategori","t":"text","null":true,"pk":false},{"n":"pic_nama","t":"text","null":true,"pk":false},{"n":"telepon","t":"text","null":true,"pk":false},{"n":"email","t":"text","null":true,"pk":false},{"n":"alamat","t":"text","null":true,"pk":false},{"n":"npwp","t":"text","null":true,"pk":false},{"n":"bank_nama","t":"text","null":true,"pk":false},{"n":"bank_rekening","t":"text","null":true,"pk":false},{"n":"bank_atas_nama","t":"text","null":true,"pk":false},{"n":"is_active","t":"boolean","null":false,"pk":false},{"n":"catatan","t":"text","null":true,"pk":false},{"n":"created_at","t":"timestamptz","null":false,"pk":false},{"n":"updated_at","t":"timestamptz","null":false,"pk":false},{"n":"created_by","t":"uuid","null":true,"pk":false},{"n":"updated_by","t":"uuid","null":true,"pk":false}]},{"n":"hpp_stok","g":"fase2_stok","desc":"Catatan perhitungan & jurnal Harga Pokok Penjualan (HPP) saat produk terjual.","cols":[{"n":"stock_movement_id","t":"uuid","null":false,"pk":true,"fk":[{"t":"stock_movements","c":"id","d":"FK database"}]},{"n":"product_id","t":"uuid","null":false,"pk":false,"fk":[{"t":"products","c":"id","d":"FK database"}]},{"n":"club_id","t":"uuid","null":true,"pk":false,"fk":[{"t":"clubs","c":"id","d":"tanpa FK: cabang transaksi","implisit":true}]},{"n":"tanggal","t":"date","null":false,"pk":false},{"n":"jenis","t":"text","null":false,"pk":false},{"n":"arah","t":"text","null":false,"pk":false},{"n":"qty_bernilai","t":"integer","null":true,"pk":false},{"n":"nilai","t":"numeric(18,2)","null":false,"pk":false},{"n":"jurnal_id","t":"uuid","null":true,"pk":false,"fk":[{"t":"jurnal","c":"id","d":"tanpa FK: referensi jurnal HPP","implisit":true}]},{"n":"status","t":"text","null":false,"pk":false},{"n":"catatan","t":"text","null":true,"pk":false},{"n":"diubah_at","t":"timestamptz","null":false,"pk":false}]},{"n":"penerimaan_barang","g":"fase2_stok","desc":"Laporan Penerimaan Barang (LPB) saat barang PO datang ke gym + bukti foto.","cols":[{"n":"id","t":"uuid","null":false,"pk":true},{"n":"nomor_lpb","t":"text","null":false,"pk":false},{"n":"po_id","t":"uuid","null":false,"pk":false,"fk":[{"t":"pesanan_pembelian","c":"id","d":"FK database"}]},{"n":"club_id","t":"uuid","null":false,"pk":false,"fk":[{"t":"clubs","c":"id","d":"FK database"}]},{"n":"tanggal_terima","t":"date","null":false,"pk":false},{"n":"surat_jalan","t":"text","null":true,"pk":false},{"n":"catatan","t":"text","null":true,"pk":false},{"n":"bukti_path","t":"text","null":false,"pk":false},{"n":"total_nilai","t":"numeric(16,2)","null":false,"pk":false},{"n":"status","t":"text","null":false,"pk":false},{"n":"jurnal_id","t":"uuid","null":true,"pk":false,"fk":[{"t":"jurnal","c":"id","d":"tanpa FK: referensi jurnal penerimaan GR/IR","implisit":true}]},{"n":"jurnal_status","t":"text","null":false,"pk":false},{"n":"jurnal_catatan","t":"text","null":true,"pk":false},{"n":"diterima_oleh","t":"uuid","null":false,"pk":false,"fk":[{"t":"staff_users","c":"id","d":"FK database"}]},{"n":"created_at","t":"timestamptz","null":false,"pk":false},{"n":"dibatalkan_oleh","t":"uuid","null":true,"pk":false,"fk":[{"t":"staff_users","c":"id","d":"FK database"}]},{"n":"dibatalkan_at","t":"timestamptz","null":true,"pk":false},{"n":"alasan_batal","t":"text","null":true,"pk":false}]},{"n":"penerimaan_barang_baris","g":"fase2_stok","desc":"Rincian qty diterima pada LPB (mengubah stok & menjurnal GR/IR).","cols":[{"n":"id","t":"uuid","null":false,"pk":true},{"n":"lpb_id","t":"uuid","null":false,"pk":false,"fk":[{"t":"penerimaan_barang","c":"id","d":"FK database"}]},{"n":"po_baris_id","t":"uuid","null":false,"pk":false,"fk":[{"t":"pesanan_pembelian_baris","c":"id","d":"FK database"}]},{"n":"urut","t":"integer","null":false,"pk":false},{"n":"produk_id","t":"uuid","null":true,"pk":false,"fk":[{"t":"products","c":"id","d":"FK database"}]},{"n":"nama_barang","t":"text","null":false,"pk":false},{"n":"qty","t":"numeric(14,2)","null":false,"pk":false},{"n":"satuan","t":"text","null":false,"pk":false},{"n":"isi_per_satuan","t":"integer","null":true,"pk":false},{"n":"qty_stok","t":"integer","null":true,"pk":false},{"n":"harga_satuan","t":"numeric(16,2)","null":false,"pk":false},{"n":"nilai","t":"numeric(16,2)","null":true,"pk":false},{"n":"akun_kode","t":"text","null":true,"pk":false,"fk":[{"t":"akun","c":"kode","d":"tanpa FK: kode akun tujuan beban/aset","implisit":true}]}]},{"n":"persediaan_produk","g":"fase2_stok","desc":"Saldo stok & nilai persediaan per produk Katalog Produk.","cols":[{"n":"product_id","t":"uuid","null":false,"pk":true,"fk":[{"t":"products","c":"id","d":"FK database"}]},{"n":"qty_bernilai","t":"integer","null":false,"pk":false},{"n":"nilai","t":"numeric(18,2)","null":false,"pk":false},{"n":"diubah_at","t":"timestamptz","null":false,"pk":false}]},{"n":"stock_movements","g":"fase2_stok","desc":"Riwayat mutasi keluar/masuk stok produk (LPB, penjualan kasir, opname).","cols":[{"n":"id","t":"uuid","null":false,"pk":true},{"n":"product_id","t":"uuid","null":false,"pk":false,"fk":[{"t":"products","c":"id","d":"FK database"}]},{"n":"club_id","t":"uuid","null":true,"pk":false,"fk":[{"t":"clubs","c":"id","d":"FK database"}]},{"n":"jenis","t":"text","null":false,"pk":false},{"n":"qty","t":"integer","null":false,"pk":false},{"n":"stok_sesudah","t":"integer","null":false,"pk":false},{"n":"ref_transaction_id","t":"uuid","null":true,"pk":false,"fk":[{"t":"transactions","c":"id","d":"FK database"}]},{"n":"keterangan","t":"text","null":false,"pk":false},{"n":"recorded_by","t":"uuid","null":true,"pk":false},{"n":"created_at","t":"timestamptz","null":false,"pk":false},{"n":"penerimaan_id","t":"uuid","null":true,"pk":false,"fk":[{"t":"penerimaan_barang","c":"id","d":"FK database"}]}]},{"n":"assets","g":"operasional","desc":"Inventaris & peralatan fisik operasional gym.","cols":[{"n":"id","t":"uuid","null":false,"pk":true},{"n":"name","t":"text","null":false,"pk":false},{"n":"category","t":"text","null":false,"pk":false},{"n":"quantity","t":"integer","null":false,"pk":false},{"n":"condition","t":"text","null":false,"pk":false},{"n":"location","t":"text","null":true,"pk":false},{"n":"club_id","t":"uuid","null":false,"pk":false,"fk":[{"t":"clubs","c":"id","d":"FK database"}]},{"n":"purchase_date","t":"date","null":true,"pk":false},{"n":"last_maintenance","t":"date","null":true,"pk":false},{"n":"notes","t":"text","null":true,"pk":false},{"n":"created_by","t":"uuid","null":true,"pk":false},{"n":"updated_by","t":"uuid","null":true,"pk":false},{"n":"created_at","t":"timestamptz","null":true,"pk":false},{"n":"updated_at","t":"timestamptz","null":true,"pk":false}]},{"n":"clubs","g":"operasional","desc":"Master cabang GFC (mis. Meikarta).","cols":[{"n":"id","t":"uuid","null":false,"pk":true},{"n":"code","t":"text","null":false,"pk":false},{"n":"name","t":"text","null":false,"pk":false},{"n":"short_name","t":"text","null":false,"pk":false},{"n":"address","t":"text","null":true,"pk":false},{"n":"phone","t":"text","null":true,"pk":false},{"n":"email","t":"text","null":true,"pk":false},{"n":"logo_url","t":"text","null":true,"pk":false},{"n":"is_active","t":"boolean","null":true,"pk":false},{"n":"created_at","t":"timestamptz","null":true,"pk":false},{"n":"updated_at","t":"timestamptz","null":true,"pk":false},{"n":"checkin_lat","t":"double precision","null":true,"pk":false},{"n":"checkin_lng","t":"double precision","null":true,"pk":false},{"n":"checkin_radius_m","t":"integer","null":false,"pk":false},{"n":"maps_url","t":"text","null":true,"pk":false}]},{"n":"expense_categories","g":"operasional","desc":"Kategori pengeluaran kasir beserta pemetaan akun bebannya.","cols":[{"n":"id","t":"uuid","null":false,"pk":true},{"n":"value","t":"text","null":false,"pk":false},{"n":"label","t":"text","null":false,"pk":false},{"n":"is_active","t":"boolean","null":false,"pk":false},{"n":"sort_order","t":"integer","null":false,"pk":false},{"n":"created_at","t":"timestamptz","null":false,"pk":false},{"n":"akun_kode","t":"text","null":true,"pk":false,"fk":[{"t":"akun","c":"kode","d":"FK database"}]}]},{"n":"expenses","g":"operasional","desc":"Catatan pengeluaran harian kasir & talangan staf.","cols":[{"n":"id","t":"uuid","null":false,"pk":true},{"n":"tanggal","t":"date","null":false,"pk":false},{"n":"kategori","t":"text","null":false,"pk":false},{"n":"deskripsi","t":"text","null":false,"pk":false},{"n":"vendor","t":"text","null":true,"pk":false},{"n":"jumlah","t":"numeric","null":false,"pk":false},{"n":"payment_method","t":"text","null":false,"pk":false},{"n":"payment_account_id","t":"uuid","null":true,"pk":false,"fk":[{"t":"payment_accounts","c":"id","d":"FK database"}]},{"n":"proof_url","t":"text","null":true,"pk":false},{"n":"club_id","t":"uuid","null":true,"pk":false,"fk":[{"t":"clubs","c":"id","d":"FK database"}]},{"n":"recorded_by","t":"uuid","null":true,"pk":false},{"n":"created_at","t":"timestamptz","null":false,"pk":false},{"n":"updated_at","t":"timestamptz","null":false,"pk":false},{"n":"akun_kode","t":"text","null":true,"pk":false,"fk":[{"t":"akun","c":"kode","d":"FK database"}]},{"n":"sumber_dana_akun","t":"text","null":true,"pk":false,"fk":[{"t":"akun","c":"kode","d":"FK database"}]},{"n":"jurnal_id","t":"uuid","null":true,"pk":false,"fk":[{"t":"jurnal","c":"id","d":"FK database"}]},{"n":"jurnal_status","t":"text","null":true,"pk":false},{"n":"jurnal_catatan","t":"text","null":true,"pk":false},{"n":"jurnal_sidik","t":"text","null":true,"pk":false},{"n":"supplier_id","t":"uuid","null":true,"pk":false,"fk":[{"t":"supplier","c":"id","d":"FK database"}]},{"n":"is_talangan","t":"boolean","null":false,"pk":false},{"n":"talangan_oleh","t":"uuid","null":true,"pk":false,"fk":[{"t":"staff_users","c":"id","d":"FK database"}]}]},{"n":"fnb_sale_items","g":"operasional","desc":"Rincian item penjualan produk Katalog Produk (F&B/merchandise).","cols":[{"n":"id","t":"uuid","null":false,"pk":true},{"n":"transaction_id","t":"uuid","null":false,"pk":false,"fk":[{"t":"transactions","c":"id","d":"FK database"}]},{"n":"product_id","t":"uuid","null":true,"pk":false,"fk":[{"t":"products","c":"id","d":"FK database"}]},{"n":"product_name","t":"text","null":false,"pk":false},{"n":"qty","t":"integer","null":false,"pk":false},{"n":"price","t":"numeric(12,2)","null":false,"pk":false},{"n":"cost_price","t":"numeric(12,2)","null":false,"pk":false},{"n":"subtotal","t":"numeric(12,2)","null":false,"pk":false},{"n":"club_id","t":"uuid","null":true,"pk":false,"fk":[{"t":"clubs","c":"id","d":"FK database"}]},{"n":"created_at","t":"timestamptz","null":false,"pk":false}]},{"n":"payment_accounts","g":"operasional","desc":"Master rekening tujuan transfer & QRIS cabang.","cols":[{"n":"id","t":"uuid","null":false,"pk":true},{"n":"label","t":"text","null":false,"pk":false},{"n":"method","t":"text","null":false,"pk":false},{"n":"account_number","t":"text","null":false,"pk":false},{"n":"is_active","t":"boolean","null":false,"pk":false},{"n":"sort_order","t":"integer","null":false,"pk":false},{"n":"created_at","t":"timestamptz","null":false,"pk":false}]},{"n":"payments","g":"operasional","desc":"Data pembayaran member & PT (transfer, QRIS, dll).","cols":[{"n":"id","t":"uuid","null":false,"pk":true},{"n":"transaction_id","t":"uuid","null":true,"pk":false,"fk":[{"t":"transactions","c":"id","d":"FK database"}]},{"n":"amount","t":"numeric(12,2)","null":false,"pk":false},{"n":"payment_method","t":"text","null":true,"pk":false},{"n":"payment_date","t":"date","null":true,"pk":false},{"n":"notes","t":"text","null":true,"pk":false},{"n":"recorded_by","t":"uuid","null":true,"pk":false},{"n":"created_at","t":"timestamptz","null":true,"pk":false},{"n":"club_id","t":"uuid","null":false,"pk":false,"fk":[{"t":"clubs","c":"id","d":"FK database"}]},{"n":"updated_at","t":"timestamptz","null":true,"pk":false},{"n":"created_by","t":"uuid","null":true,"pk":false},{"n":"updated_by","t":"uuid","null":true,"pk":false},{"n":"proof_url","t":"text","null":true,"pk":false},{"n":"payment_account_id","t":"uuid","null":true,"pk":false,"fk":[{"t":"payment_accounts","c":"id","d":"FK database"}]},{"n":"jatah_untuk","t":"uuid","null":true,"pk":false},{"n":"alokasi_id","t":"uuid","null":true,"pk":false,"fk":[{"t":"alokasi_dana","c":"id","d":"FK database"}]},{"n":"entry_kind","t":"text","null":false,"pk":false},{"n":"kunci_klien","t":"uuid","null":true,"pk":false}]},{"n":"products","g":"operasional","desc":"Master Katalog Produk jualan (minuman, suplemen, merchandise).","cols":[{"n":"id","t":"uuid","null":false,"pk":true},{"n":"name","t":"text","null":false,"pk":false},{"n":"category","t":"text","null":false,"pk":false},{"n":"sku","t":"text","null":true,"pk":false},{"n":"price","t":"numeric(12,2)","null":false,"pk":false},{"n":"stock","t":"integer","null":false,"pk":false},{"n":"is_active","t":"boolean","null":false,"pk":false},{"n":"club_id","t":"uuid","null":false,"pk":false,"fk":[{"t":"clubs","c":"id","d":"FK database"}]},{"n":"notes","t":"text","null":true,"pk":false},{"n":"created_by","t":"uuid","null":true,"pk":false},{"n":"updated_by","t":"uuid","null":true,"pk":false},{"n":"created_at","t":"timestamptz","null":true,"pk":false},{"n":"updated_at","t":"timestamptz","null":true,"pk":false},{"n":"cost_price","t":"numeric(12,2)","null":false,"pk":false},{"n":"barcode","t":"text","null":false,"pk":false}]},{"n":"staff_users","g":"operasional","desc":"Daftar akun staf & peran (Owner, Developer, DBO, Purchasing, Accounting, Finance, Kasir).","cols":[{"n":"id","t":"uuid","null":false,"pk":true},{"n":"email","t":"text","null":false,"pk":false},{"n":"full_name","t":"text","null":false,"pk":false},{"n":"role","t":"text","null":false,"pk":false},{"n":"is_active","t":"boolean","null":true,"pk":false},{"n":"avatar_url","t":"text","null":true,"pk":false},{"n":"phone","t":"text","null":true,"pk":false},{"n":"created_at","t":"timestamptz","null":true,"pk":false},{"n":"updated_at","t":"timestamptz","null":true,"pk":false},{"n":"club_id","t":"uuid","null":true,"pk":false,"fk":[{"t":"clubs","c":"id","d":"FK database"}]},{"n":"last_seen_at","t":"timestamptz","null":true,"pk":false},{"n":"base_role","t":"text","null":true,"pk":false},{"n":"is_primary_owner","t":"boolean","null":false,"pk":false},{"n":"lacak_lokasi","t":"boolean","null":false,"pk":false},{"n":"absen_bebas_lokasi","t":"boolean","null":false,"pk":false},{"n":"gender","t":"text","null":true,"pk":false},{"n":"akses_semua_gerbang","t":"boolean","null":false,"pk":false}]},{"n":"transactions","g":"operasional","desc":"Buku induk transaksi penjualan paket member, PT, dan produk.","cols":[{"n":"id","t":"uuid","null":false,"pk":true},{"n":"transaction_code","t":"text","null":false,"pk":false},{"n":"member_id","t":"uuid","null":true,"pk":false,"fk":[{"t":"members","c":"id","d":"FK database"}]},{"n":"package_id","t":"uuid","null":true,"pk":false,"fk":[{"t":"packages","c":"id","d":"FK database"}]},{"n":"package_name","t":"text","null":true,"pk":false},{"n":"amount","t":"numeric(12,2)","null":false,"pk":false},{"n":"paid_amount","t":"numeric(12,2)","null":true,"pk":false},{"n":"outstanding","t":"numeric(12,2)","null":true,"pk":false},{"n":"status","t":"text","null":false,"pk":false},{"n":"payment_method","t":"text","null":true,"pk":false},{"n":"notes","t":"text","null":true,"pk":false},{"n":"transaction_date","t":"date","null":true,"pk":false},{"n":"handled_by","t":"uuid","null":true,"pk":false},{"n":"created_at","t":"timestamptz","null":true,"pk":false},{"n":"updated_at","t":"timestamptz","null":true,"pk":false},{"n":"sale_type","t":"text","null":true,"pk":false},{"n":"revenue_category","t":"text","null":true,"pk":false},{"n":"payment_channel","t":"text","null":true,"pk":false},{"n":"payment_ref","t":"text","null":true,"pk":false},{"n":"member_wa","t":"text","null":true,"pk":false},{"n":"member_email","t":"text","null":true,"pk":false},{"n":"discount_amount","t":"numeric(12,2)","null":true,"pk":false},{"n":"start_date","t":"date","null":true,"pk":false},{"n":"expire_date","t":"date","null":true,"pk":false},{"n":"wa_sent","t":"boolean","null":true,"pk":false},{"n":"email_sent","t":"boolean","null":true,"pk":false},{"n":"club_id","t":"uuid","null":false,"pk":false,"fk":[{"t":"clubs","c":"id","d":"FK database"}]},{"n":"created_by","t":"uuid","null":true,"pk":false},{"n":"updated_by","t":"uuid","null":true,"pk":false},{"n":"koreksi_alasan","t":"text","null":true,"pk":false},{"n":"koreksi_by","t":"uuid","null":true,"pk":false},{"n":"koreksi_at","t":"timestamptz","null":true,"pk":false},{"n":"status_sebelum_koreksi","t":"text","null":true,"pk":false},{"n":"mc_asal","t":"uuid","null":true,"pk":false},{"n":"sale_group_id","t":"uuid","null":true,"pk":false,"fk":[{"t":"sale_groups","c":"id","d":"FK database"}]},{"n":"kunci_klien","t":"uuid","null":true,"pk":false}]}];
+const GRUP = {"fase1_inti":{"nama":"Fase 1: Buku Besar & Tutup Buku","ket":"Fondasi double-entry: COA 6-digit, jurnal, periode bulanan/tahunan, saldo awal, dan penyusutan aset tetap."},"fase1_bank":{"nama":"Fase 1: Mutasi Bank & Rekonsiliasi","ket":"Unggah rekening koran BSI, pencocokan otomatis transfer/QRIS, dan aturan kata kunci."},"fase2_pengadaan":{"nama":"Fase 2: Pengadaan (Supplier, PR & PO)","ket":"Master supplier resmi, pengajuan barang (PR), persetujuan DBO, dan Purchase Order (PO)."},"fase2_stok":{"nama":"Fase 2: LPB, Stok Produk & HPP","ket":"Penerimaan barang PO (LPB), mutasi persediaan Katalog Produk, dan jurnal HPP otomatis."},"fase2_ap_ar":{"nama":"Fase 2: Utang (A/P) & Piutang (A/R)","ket":"Voucher tagihan supplier, verifikasi Accounting, pembayaran Finance (termasuk talangan), dan piutang usaha."},"operasional":{"nama":"Operasional Terkait","ket":"Tabel inti gym (cabang, staf, pengeluaran kasir, transaksi member, pembayaran, produk, dan aset)."}};
+const NS = 'http://www.w3.org/2000/svg';
+const $ = (s, el = document) => el.querySelector(s);
+function el(tag, attrs = {}, kids = []) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) { if (k === 'text') e.textContent = v; else if (k === 'html') e.innerHTML = v; else e.setAttribute(k, v); }
+  for (const k of [].concat(kids)) if (k != null) e.append(k);
+  return e;
+}
+function sv(tag, attrs = {}) { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); return e; }
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const warnaGrup = g => 'var(--g-' + g + ')';
+
+const TABEL = Object.fromEntries(DATA.map(t => [t.n, t]));
+const RELASI = [];
+for (const t of DATA) {
+  t.cols.forEach((c, i) => {
+    for (const f of [].concat(c.fk || [])) {
+      if (!TABEL[f.t]) continue;
+      RELASI.push({ dari: t.n, kolom: c.n, baris: i, ke: f.t, keKolom: f.c, hapus: f.d, jenis: f.implisit ? 'implisit' : 'struktur' });
+    }
+  });
+}
+
+$('#ganti-tema').onclick = () => {
+  const cur = document.documentElement.getAttribute('data-theme');
+  const next = cur === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  $('#ganti-tema').textContent = 'Tema: ' + (next === 'dark' ? 'gelap' : 'terang');
+};
+
+{
+  const nKolom = DATA.reduce((a, t) => a + t.cols.length, 0);
+  const nFk = RELASI.filter(r => r.jenis === 'struktur').length;
+  const nImp = RELASI.filter(r => r.jenis === 'implisit').length;
+  $('#fakta').append(...[[DATA.length,'tabel'],[nKolom,'kolom'],[nFk,'kunci asing (FK)'],[nImp,'relasi implisit']].map(([n,l]) => el('li',{html:'<b>'+n+'</b>'+l})));
+  $('#n-implisit').textContent = nImp;
+}
+
+const CH = 6.9, KEPALA = 32, BARIS = 19, BAWAH = 8, JARAK_X = 96, JARAK_Y = 28, TEPI = 40, PITA = 34;
+let kotak = {}, LEBAR_ERD = 0, TINGGI_ERD = 0, saringan = 'semua';
+const relasiTerlihat = () => {
+  const imp = $('#tampil-implisit').checked;
+  return RELASI.filter(r => imp || r.jenis !== 'implisit');
+};
+function urutkan(nama) {
+  const set = new Set(nama), tet = Object.fromEntries(nama.map(n => [n, new Set()]));
+  for (const r of RELASI) {
+    if (!set.has(r.dari) || !set.has(r.ke) || r.dari === r.ke) continue;
+    tet[r.dari].add(r.ke); tet[r.ke].add(r.dari);
+  }
+  const sisa = [...nama].sort((a,b) => tet[b].size - tet[a].size || a.localeCompare(b));
+  const hasil = [], sudah = new Set();
+  const kun = n => { if (sudah.has(n)) return; sudah.add(n); hasil.push(n); [...tet[n]].sort((a,b)=>tet[b].size-tet[a].size).forEach(kun); };
+  sisa.forEach(kun); return hasil;
+}
+function lebarTabel(n) {
+  const t = TABEL[n];
+  const isi = Math.max(...t.cols.map(c => 34 + c.n.length*CH + 18 + (c.t.length+(c.null?1:0))*CH + 12));
+  return Math.max(220, Math.ceil(isi), Math.ceil(24 + n.length*7.7 + 40));
+}
+const tinggiTabel = n => KEPALA + TABEL[n].cols.length * BARIS + BAWAH;
+function susun() {
+  kotak = {};
+  let pita;
+  if (saringan === 'semua') {
+    pita = Object.keys(GRUP).map(g => ({ g, judul: GRUP[g].nama, nama: DATA.filter(t => t.g === g).map(t => t.n) })).filter(p => p.nama.length);
+  } else {
+    const inti = DATA.filter(t => t.g === saringan).map(t => t.n);
+    pita = [{ g: saringan, judul: GRUP[saringan].nama, nama: inti }];
+    if ($('#tampil-tetangga').checked) {
+      const set = new Set(inti), luar = new Set();
+      for (const r of relasiTerlihat()) { if (set.has(r.dari) && !set.has(r.ke)) luar.add(r.ke); if (set.has(r.ke) && !set.has(r.dari)) luar.add(r.dari); }
+      if (luar.size) pita.push({ g: null, judul: 'Terkait di modul lain', nama: [...luar], luar: true });
+    }
+  }
+  const label = []; let x = TEPI, ki = 0, tinggi = 0;
+  for (const p of pita) {
+    const urut = urutkan(p.nama);
+    const total = urut.reduce((a,n) => a + tinggiTabel(n) + JARAK_Y, 0);
+    const target = Math.max(900, Math.max(...urut.map(tinggiTabel)), Math.sqrt(total * 1400));
+    const kolom = [[]]; let h = 0;
+    for (const n of urut) {
+      const tt = tinggiTabel(n) + JARAK_Y;
+      if (h + tt > target && kolom[kolom.length-1].length) { kolom.push([]); h = 0; }
+      kolom[kolom.length-1].push(n); h += tt;
+    }
+    label.push({ x, judul: p.judul + ' · ' + p.nama.length, warna: p.g ? warnaGrup(p.g) : 'var(--muted)' });
+    for (const kol of kolom) {
+      const lebar = Math.max(...kol.map(lebarTabel));
+      let y = TEPI + PITA;
+      for (const n of kol) { const tg = tinggiTabel(n); kotak[n] = { x, y, w: lebar, h: tg, kol: ki, luar: !!p.luar }; y += tg + JARAK_Y; }
+      tinggi = Math.max(tinggi, y); x += lebar + JARAK_X; ki++;
+    }
+    x += 36;
+  }
+  LEBAR_ERD = x + TEPI - JARAK_X; TINGGI_ERD = tinggi + TEPI; return label;
+}
+const tengahBaris = (n, i) => kotak[n].y + KEPALA + 4 + i * BARIS + BARIS / 2;
+function jalurRelasi(r) {
+  const s = kotak[r.dari], t = kotak[r.ke];
+  const ti = Math.max(0, TABEL[r.ke].cols.findIndex(c => c.n === r.keKolom));
+  const sy = tengahBaris(r.dari, r.baris), ty = tengahBaris(r.ke, ti);
+  let sx, tx, ds, dt, d;
+  if (s.kol === t.kol) { sx = s.x+s.w; tx = t.x+t.w; ds = 1; dt = 1; const o = 34 + Math.min(70, Math.abs(ty-sy)*0.12); d = `M${sx},${sy} C${sx+o},${sy} ${tx+o},${ty} ${tx},${ty}`; }
+  else if (t.x > s.x) { sx = s.x+s.w; tx = t.x; ds = 1; dt = -1; const c = Math.max(46,(tx-sx)*0.45); d = `M${sx},${sy} C${sx+c},${sy} ${tx-c},${ty} ${tx},${ty}`; }
+  else { sx = s.x; tx = t.x+t.w; ds = -1; dt = 1; const c = Math.max(46,(sx-tx)*0.45); d = `M${sx},${sy} C${sx-c},${sy} ${tx+c},${ty} ${tx},${ty}`; }
+  const px = sx + 10*ds, bx = tx + 7*dt;
+  d += ` M${px},${sy} L${sx},${sy-5} M${px},${sy} L${sx},${sy+5} M${bx},${ty-5} L${bx},${ty+5}`;
+  return d;
+}
+
+const papan = $('#papan'), svg = sv('svg', { class: 'erd' });
+const lapisBawah = sv('g'), lapisTabel = sv('g'), lapisAtas = sv('g');
+svg.append(lapisBawah, lapisTabel, lapisAtas); papan.append(svg);
+let elGaris = [], garisData = [], elTabel = {}, skala = 1, dipilih = null;
+
+function gambarPapan() {
+  const label = susun();
+  lapisBawah.replaceChildren(); lapisTabel.replaceChildren(); lapisAtas.replaceChildren(); elTabel = {};
+  svg.setAttribute('viewBox', `0 0 ${LEBAR_ERD} ${TINGGI_ERD}`);
+  svg.setAttribute('width', Math.round(LEBAR_ERD*skala)); svg.setAttribute('height', Math.round(TINGGI_ERD*skala));
+  for (const p of label) { const t = sv('text',{class:'pita',x:p.x,y:TEPI+10,style:'fill:'+p.warna}); t.textContent=p.judul; lapisTabel.append(t); }
+  garisData = RELASI.filter(r => kotak[r.dari] && kotak[r.ke]);
+  elGaris = garisData.map(r => {
+    const p = sv('path', { class: 'garis ' + r.jenis, d: jalurRelasi(r) });
+    const j = sv('title'); j.textContent = `${r.dari}.${r.kolom} → ${r.ke}.${r.keKolom} (${r.hapus})`; p.append(j);
+    lapisBawah.append(p); return p;
+  });
+  for (const nama of Object.keys(kotak)) {
+    const t = TABEL[nama], b = kotak[nama];
+    const g = sv('g', { class: 'tabel' + (b.luar ? ' tetangga' : ''), transform: `translate(${b.x},${b.y})`, tabindex: '0' });
+    g.append(sv('rect', { class: 'kotak', width: b.w, height: b.h, rx: 8 }));
+    g.append(sv('path', { d: `M0,8 a8,8 0 0 1 8,-8 h${b.w-16} a8,8 0 0 1 8,8 v${KEPALA-8} h-${b.w} z`, style: `fill:color-mix(in srgb, ${warnaGrup(t.g)} 15%, var(--panel))` }));
+    const tn = sv('text', { class: 't-nama', x: 12, y: 21 }); tn.textContent = t.n; g.append(tn);
+    const jm = sv('text', { class: 't-jumlah', x: b.w-12, y: 21, 'text-anchor': 'end' }); jm.textContent = t.cols.length; g.append(jm);
+    t.cols.forEach((c, i) => {
+      const y = KEPALA + 4 + i*BARIS, r = sv('g', { class: 'baris' }); r.dataset.k = c.n;
+      r.append(sv('rect', { class: 'latar', x: 1, y, width: b.w-2, height: BARIS }));
+      const fks = [].concat(c.fk || []);
+      if (c.pk || fks.length) {
+        const k = sv('text', { class: 'k-kunci ' + (c.pk ? 'pk' : 'fk'), x: 10, y: y+13 });
+        k.textContent = c.pk ? 'PK' : (fks.every(f => f.implisit) ? 'ref' : 'FK'); r.append(k);
+      }
+      const n = sv('text', { class: 'k-nama' + (c.null ? ' boleh-null' : ''), x: 34, y: y+13.5 }); n.textContent = c.n; r.append(n);
+      const tp = sv('text', { class: 'k-tipe', x: b.w-12, y: y+13.5, 'text-anchor': 'end' }); tp.textContent = c.t + (c.null ? '?' : ''); r.append(tp);
+      g.append(r);
+    });
+    g.addEventListener('click', () => { if (!papan.dataset.terseret) pilih(nama); });
+    g.addEventListener('mouseenter', () => sorot(nama));
+    g.addEventListener('mouseleave', () => sorot(dipilih && kotak[dipilih] ? dipilih : null));
+    lapisTabel.append(g); elTabel[nama] = g;
+  }
+  terapkanSaringGaris(); sorot(dipilih && kotak[dipilih] ? dipilih : null);
+  document.querySelectorAll('#legenda button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.g === saringan)));
+}
+function aturSkala(z) {
+  const lama = skala; skala = Math.min(1.6, Math.max(0.15, z));
+  const cx = papan.scrollLeft + papan.clientWidth/2, cy = papan.scrollTop + papan.clientHeight/2;
+  svg.setAttribute('width', Math.round(LEBAR_ERD*skala)); svg.setAttribute('height', Math.round(TINGGI_ERD*skala));
+  papan.scrollLeft = (cx/lama)*skala - papan.clientWidth/2; papan.scrollTop = (cy/lama)*skala - papan.clientHeight/2;
+  $('#z-angka').textContent = Math.round(skala*100) + '%';
+}
+const skalaPas = () => Math.max(0.15, Math.min(1, (papan.clientWidth - 16) / LEBAR_ERD));
+$('#z-kecil').onclick = () => aturSkala(skala / 1.2);
+$('#z-besar').onclick = () => aturSkala(skala * 1.2);
+$('#z-pas').onclick = () => { aturSkala(skalaPas()); papan.scrollLeft = 0; papan.scrollTop = 0; };
+function terapkanSaringGaris() {
+  const imp = $('#tampil-implisit').checked;
+  elGaris.forEach((p, i) => p.classList.toggle('sembunyi', garisData[i].jenis === 'implisit' && !imp));
+}
+const gantiSaring = g => { saringan = g; gambarPapan(); aturSkala(skalaPas()); papan.scrollLeft = 0; papan.scrollTop = 0; };
+$('#tampil-implisit').onchange = () => { saringan === 'semua' ? terapkanSaringGaris() : gambarPapan(); };
+$('#tampil-tetangga').onchange = () => gantiSaring(saringan);
+function sorot(nama) {
+  svg.querySelectorAll('.terhubung, .pilih, .sorot').forEach(e => e.classList.remove('terhubung','pilih','sorot'));
+  elGaris.forEach(p => lapisBawah.append(p));
+  if (!nama || !elTabel[nama]) { svg.classList.remove('aktif'); return; }
+  svg.classList.add('aktif'); elTabel[nama].classList.add('terhubung');
+  if (nama === dipilih) elTabel[nama].classList.add('pilih');
+  garisData.forEach((r, i) => {
+    if (r.dari !== nama && r.ke !== nama) return;
+    const p = elGaris[i]; p.classList.add('terhubung'); lapisAtas.append(p);
+    elTabel[r.dari]?.classList.add('terhubung'); elTabel[r.ke]?.classList.add('terhubung');
+    elTabel[r.dari]?.querySelector(`.baris[data-k="${r.kolom}"]`)?.classList.add('sorot');
+    elTabel[r.ke]?.querySelector(`.baris[data-k="${r.keKolom}"]`)?.classList.add('sorot');
+  });
+}
+function pilih(nama, { gulir = false, ke = null } = {}) {
+  if (!TABEL[nama]) return;
+  dipilih = nama;
+  if (!kotak[nama]) { saringan = TABEL[nama].g; gambarPapan(); aturSkala(Math.max(skala, 0.7)); }
+  sorot(nama); tulisRinci(nama);
+  if (gulir) { const b = kotak[nama]; papan.scrollTo({ left: (b.x+b.w/2)*skala - papan.clientWidth/2, top: Math.max(0, b.y*skala - 40), behavior: 'smooth' }); }
+  if (ke) document.getElementById(ke)?.scrollIntoView({ behavior: 'smooth' });
+}
+$('#z-lepas').onclick = () => { dipilih = null; sorot(null); };
+{
+  let awal = null;
+  papan.addEventListener('pointerdown', e => { if (e.button === 0) awal = { x: e.clientX, y: e.clientY, l: papan.scrollLeft, t: papan.scrollTop, gerak: false }; });
+  window.addEventListener('pointermove', e => { if (!awal) return; const dx = e.clientX-awal.x, dy = e.clientY-awal.y; if (!awal.gerak && Math.hypot(dx,dy)<4) return; awal.gerak = true; papan.classList.add('seret'); papan.scrollLeft = awal.l-dx; papan.scrollTop = awal.t-dy; });
+  window.addEventListener('pointerup', () => { if (awal?.gerak) { papan.dataset.terseret = '1'; setTimeout(()=>delete papan.dataset.terseret,0); } awal = null; papan.classList.remove('seret'); });
+}
+{
+  const leg = $('#legenda');
+  const tombol = (g, html) => { const b = el('button', { class: 'chip', type: 'button', html, 'aria-pressed': String(g===saringan) }); b.dataset.g = g; b.onclick = () => gantiSaring(g); leg.append(b); };
+  tombol('semua', 'Semua · ' + DATA.length);
+  for (const [k, g] of Object.entries(GRUP)) tombol(k, `<i style="background:${warnaGrup(k)}"></i>${esc(g.nama)} · ${DATA.filter(t=>t.g===k).length}`);
+  const dl = $('#daftar-tabel'); DATA.map(t=>t.n).sort().forEach(n => dl.append(el('option',{value:n})));
+  const cari = $('#cari-tabel');
+  const coba = () => { const q = cari.value.trim().toLowerCase(); if (!q) return; const k = TABEL[q] ? q : DATA.map(t=>t.n).find(n=>n.includes(q)); if (k) pilih(k,{gulir:true}); };
+  cari.addEventListener('change', coba); cari.addEventListener('keydown', e => { if (e.key === 'Enter') coba(); });
+}
+function tombolTabel(nama, cat) { const b = el('button', { class: 'lompat', type: 'button', html: esc(nama) + (cat ? ' <small class="kecil">' + esc(cat) + '</small>' : '') }); b.onclick = () => pilih(nama, { gulir: true, ke: 'erd' }); return el('li', {}, b); }
+function tulisRinci(nama) {
+  const t = TABEL[nama], keluar = RELASI.filter(r=>r.dari===nama), masuk = RELASI.filter(r=>r.ke===nama&&r.dari!==nama);
+  const kiri = el('div');
+  kiri.append(
+    el('div',{html:`<span class="chip"><i style="background:${warnaGrup(t.g)}"></i>${esc(GRUP[t.g].nama)}</span> <span class="chip">${t.cols.length} kolom</span>`}),
+    el('h3',{text:t.n}), el('p',{class:'kecil',text:t.desc}),
+    el('h4',{text:'Merujuk ke ('+keluar.length+')'}),
+    keluar.length ? el('ul',{},keluar.map(r=>tombolTabel(r.ke,r.kolom+(r.jenis==='implisit'?' (tanpa FK)':'')))) : el('p',{class:'kecil',text:'Tidak merujuk tabel lain.'}),
+    el('h4',{text:'Dirujuk oleh ('+masuk.length+')'}),
+    masuk.length ? el('ul',{},masuk.map(r=>tombolTabel(r.dari,r.kolom+(r.jenis==='implisit'?' (tanpa FK)':'')))) : el('p',{class:'kecil',text:'Tidak dirujuk tabel lain.'})
+  );
+  const kanan = el('div',{class:'gulir'}), tb = el('table',{class:'data'});
+  tb.innerHTML = '<thead><tr><th>Kolom</th><th>Tipe</th><th>Null</th><th>Rujukan</th></tr></thead>';
+  const body = el('tbody');
+  t.cols.forEach(c => {
+    const tr = el('tr'), fks = [].concat(c.fk||[]);
+    tr.innerHTML = `<td>${c.pk?'<span class="k-pk">◆ </span>':''}${esc(c.n)}</td><td class="mono">${esc(c.t)}</td><td>${c.null?'ya':'<b>tidak</b>'}</td><td class="mono">${fks.map(f=>'→ '+esc(f.t)+'.'+esc(f.c)+(f.implisit?' <span class="kecil">(tanpa FK)</span>':'')).join('<br>')}</td>`;
+    body.append(tr);
+  });
+  tb.append(body); kanan.append(tb); $('#rinci').replaceChildren(kiri, kanan);
+}
+{
+  const w = $('#katalog-isi');
+  for (const [k, g] of Object.entries(GRUP)) {
+    const daftar = DATA.filter(t => t.g === k), blok = el('div', { class: 'katalog-grup' });
+    blok.append(el('h3', { html: `<i style="background:${warnaGrup(k)}"></i>${esc(g.nama)} <span class="kecil">(${daftar.length} tabel)</span>` }), el('p', { class: 'kecil', text: g.ket }));
+    const grid = el('div', { class: 'katalog' });
+    for (const t of daftar) {
+      const b = el('button', { class: 'nama', type: 'button', text: t.n }); b.onclick = () => pilih(t.n, { gulir: true, ke: 'erd' });
+      grid.append(el('div', { class: 'panel kartu' }, [b, el('p', { text: t.desc }), el('div', { class: 'kaki', text: t.cols.length + ' kolom' })]));
+    }
+    blok.append(grid); w.append(blok);
+  }
+}
+gambarPapan(); aturSkala(skalaPas()); tulisRinci('tagihan_supplier');
+</script>
+</body>
+</html>

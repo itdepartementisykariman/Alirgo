@@ -1,0 +1,290 @@
+<title>Gap Analysis ERP Isykariman</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: laporan satu kolom (maks 920px); tabel gap dengan pita status per baris, sumber bukti (Skema / Tampilan) sebagai chip kecil */
+:root{
+  --bg:#f6f7f5; --paper:#ffffff; --fg:#1b2420; --muted:#5a6660; --line:#d9dfdb;
+  --accent:#17705a; --accent-soft:#e3f1ec;
+  --warn:#9a6200; --warn-soft:#fbf1dc; --bad:#a8322b; --bad-soft:#f8e3e1; --good:#1f7a3a; --good-soft:#e2f3e6; --vio:#6a3d9a; --vio-soft:#efe6f7; --info:#3a5f8a; --info-soft:#e6edf6;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121715; --paper:#1a211e; --fg:#e4ebe7; --muted:#9aa8a1; --line:#2e3833;
+  --accent:#4fc19d; --accent-soft:#1d3a31;
+  --warn:#e3a94a; --warn-soft:#3a2e17; --bad:#ef8a82; --bad-soft:#3d2321; --good:#6fcf8a; --good-soft:#1c3523; --vio:#c39ae8; --vio-soft:#2e2140; --info:#8fb3dc; --info-soft:#1c2a3a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121715; --paper:#1a211e; --fg:#e4ebe7; --muted:#9aa8a1; --line:#2e3833;
+  --accent:#4fc19d; --accent-soft:#1d3a31;
+  --warn:#e3a94a; --warn-soft:#3a2e17; --bad:#ef8a82; --bad-soft:#3d2321; --good:#6fcf8a; --good-soft:#1c3523; --vio:#c39ae8; --vio-soft:#2e2140; --info:#8fb3dc; --info-soft:#1c2a3a; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 64px}
+.wrap{max-width:920px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+h1,h2,h3{text-wrap:balance;line-height:1.25;margin:0}
+h1{font-size:1.9rem;font-weight:700}
+h2{font-size:1.3rem;font-weight:600;padding-bottom:8px;border-bottom:2px solid var(--fg)}
+h3{font-size:1.02rem;font-weight:600}
+p{margin:0;max-width:72ch}
+section{display:flex;flex-direction:column;gap:14px;min-width:0}
+.eyebrow{font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.meta{color:var(--muted);font-size:.9rem;display:flex;flex-wrap:wrap;gap:6px 18px}
+code{font-family:var(--mono);font-size:.82em;background:var(--accent-soft);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+.summary{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--accent);padding:18px 22px;display:flex;flex-direction:column;gap:10px}
+.summary ol,.summary ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.count{background:var(--paper);border:1px solid var(--line);padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.count b{font-size:1.6rem;font-variant-numeric:tabular-nums;line-height:1.1}
+.count span{font-size:.82rem;color:var(--muted)}
+.count.y b{color:var(--good)} .count.w b{color:var(--warn)} .count.n b{color:var(--bad)} .count.x b{color:var(--vio)}
+.tbl{overflow-x:auto;border:1px solid var(--line);background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{background:var(--accent-soft);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td:first-child{font-weight:600;white-space:nowrap}
+.pill{display:inline-block;font-family:var(--mono);font-size:.72rem;padding:1px 8px;border-radius:10px;white-space:nowrap}
+.y{background:var(--good-soft);color:var(--good)} .n{background:var(--bad-soft);color:var(--bad)} .w{background:var(--warn-soft);color:var(--warn)} .x{background:var(--vio-soft);color:var(--vio)}
+.src{display:inline-block;font-family:var(--mono);font-size:.68rem;padding:0 6px;border-radius:3px;margin-right:4px;vertical-align:1px}
+.s-db{background:var(--info-soft);color:var(--info)} .s-ui{background:var(--accent-soft);color:var(--accent)} .s-dg{background:var(--warn-soft);color:var(--warn)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:.85rem;color:var(--muted)}
+.card{background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column}
+.card h3{padding:12px 16px;border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:110px 1fr;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:none}
+.row>span{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:11px 0 11px 16px}
+.row>div{padding:10px 16px;min-width:0}
+.row.a>span{color:var(--warn)} .row.r>span{color:var(--accent)}
+@media (max-width:560px){.row{grid-template-columns:1fr}.row>span{padding:10px 16px 0}}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;counter-reset:s;background:var(--paper);border:1px solid var(--line)}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.steps li:last-child{border-bottom:none}
+.steps li::before{content:counter(s);font-family:var(--mono);font-size:.8rem;width:28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}
+.steps b{display:block}
+.steps p{color:var(--muted);font-size:.9rem}
+.note{background:var(--warn-soft);padding:12px 16px;border-left:3px solid var(--warn);font-size:.92rem}
+footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:16px}
+</style>
+
+<div class="wrap">
+
+<header style="display:flex;flex-direction:column;gap:10px">
+  <span class="eyebrow">Gap analysis · versi gabungan</span>
+  <h1>ERP Isykariman vs Rancangan Sistem Akuntansi Grup</h1>
+  <div class="meta"><span>Disusun oleh: Ahmad Maula S, Jr Functional</span><span>3 Desember 2026 · Diperbarui 5 Desember 2026 (struktur tanpa Sub BU)</span><span>Untuk: Senior, Tim Dev ERP, Accounting HO</span></div>
+  <p>Laporan ini menggabungkan dua sumber: <strong>pemeriksaan tampilan ERP</strong> di test-erp.isykarimangroup.com (read-only, sebagai Administrator) dan <strong>dokumen Peta Arsitektur ERP</strong> yang berisi skema database hasil 264 migrasi (kode per 7 November 2026). Pembandingnya adalah rancangan sistem akuntansi grup revisi 2026-12-02 (K-1 s/d K-11), dengan pembaruan struktur organisasi 2026-12-05.</p>
+</header>
+
+<div class="note"><strong>Pembaruan 5 Des 2026: hierarki Grup › BU › Project tanpa Sub BU; DBO &amp; DBO Muda adalah peran.</strong> Sub BU dihapus dari rancangan. Project selalu langsung di bawah BU. DBO (ketua BU) dan DBO Muda (wakil ketua BU) adalah peran di dalam satu BU, bukan level struktur: Project dalam BU dibagi penanggung jawabnya (contoh: 5 Project, 3 dipegang DBO, 2 dipegang DBO Muda). DBO bisa mengakses semua Project di BU-nya; DBO Muda hanya Project yang dipegangnya. PT bersama hanya boleh dipakai Project dalam BU yang sama. Butir K-2, K-6, K-7, ORG_UNIT, UNIT_ASSIGNMENT, kolom dimensi jurnal, TAG-04, approval, hak akses, filter laporan, dan urutan pengerjaan di bawah sudah disesuaikan.</div>
+
+<div class="summary">
+  <span class="eyebrow">Ringkasan</span>
+  <ul>
+    <li><strong>Fondasi teknis sudah sejalan.</strong> PostgreSQL 18, logika bisnis di fungsi dan RLS database, API berprotokol PostgREST. Rancangan cukup ditambahkan sebagai migrasi SQL di atas skema yang ada. Stack-nya juga satu keluarga dengan GFC (Supabase).</li>
+    <li><strong>Masalah utamanya di model data.</strong> PT diperlakukan sebagai induk Project (1 PT → banyak Project), DBO melekat di PT, dan BU belum ada (rancangan baru: Grup › BU › Project, DBO dan DBO Muda sebagai peran di BU).</li>
+    <li><strong>Buku besar belum punya dimensi PT.</strong> Jurnal tidak menyimpan PT, Project boleh kosong, dan 11 laporan keuangan hanya bisa difilter tanggal. Akibatnya ERP belum bisa menghasilkan buku per PT maupun per Project, padahal itu inti rancangan.</li>
+    <li><strong>Banyak kontrol yang sudah bagus dan harus dipertahankan:</strong> kontrol syariah, pemisahan tugas, 3-way match, rekening khusus proyek, dan audit trail.</li>
+  </ul>
+</div>
+
+<section>
+  <h2>1. Hasil penilaian</h2>
+  <div class="counts">
+    <div class="count y"><b>5</b><span>Sudah ada</span></div>
+    <div class="count w"><b>15</b><span>Sebagian</span></div>
+    <div class="count n"><b>17</b><span>Belum ada</span></div>
+    <div class="count x"><b>4</b><span>Bertentangan dengan rancangan</span></div>
+  </div>
+  <p style="font-size:.9rem;color:var(--muted)">Dari 41 butir rancangan: 11 keputusan, 12 struktur data, 8 kode validasi, 7 aturan proses, dan 3 tahap integrasi GFC. Angka di kartu dihitung langsung dari pita status di tabel bagian 3.</p>
+  <div class="legend">
+    <span><span class="src s-db">SKEMA</span>dari dokumen arsitektur (struktur database)</span>
+    <span><span class="src s-ui">TAMPILAN</span>dilihat langsung di form/halaman ERP</span>
+    <span><span class="src s-dg">DUGAAN</span>disimpulkan, belum terbukti</span>
+  </div>
+</section>
+
+<section>
+  <h2>2. Koreksi dan temuan baru dari penggabungan sumber</h2>
+
+  <div class="card">
+    <h3>Kolom Project di baris jurnal: ada di database, tidak tampil di form</h3>
+    <div class="row"><span>Kondisi</span><div><span class="src s-db">SKEMA</span><code>journal_entry_lines.project_id</code> ada dan boleh kosong. <span class="src s-ui">TAMPILAN</span>Form jurnal hanya punya Project di header, dengan opsi "— tanpa proyek —". Baris hanya berisi Akun, Keterangan, Posisi, dan Nilai.</div></div>
+    <div class="row a"><span>Arti</span><div>Kemungkinan besar Project di header disalin ke setiap baris <span class="src s-dg">DUGAAN</span>. Pondasi TAG per baris (K-3) <strong>sudah tersedia di database</strong>. Yang kurang: kolom wajib (NOT NULL), tampil di form, dan diisi oleh semua fungsi posting otomatis.</div></div>
+    <div class="row r"><span>Dampak</span><div>Pekerjaan K-3 dan ACC-VAL-TAG-01 lebih ringan dari perkiraan awal: tidak perlu kolom baru, cukup aturan wajib, perubahan form, dan pengecekan semua sumber jurnal otomatis (16+ menurut pemeriksaan awal; lihat catatan jumlah sumber jurnal di 3.5).</div></div>
+  </div>
+
+  <div class="card">
+    <h3>Relasi PT–Project: strukturnya 1:N, datanya 1:1</h3>
+    <div class="row"><span>Kondisi</span><div><span class="src s-db">SKEMA</span><code>projects.branch_office_id</code> satu FK. <span class="src s-ui">TAMPILAN</span>Form Project punya satu pilihan "Perusahaan *". Form PT menulis "Idealnya satu perusahaan memegang satu proyek". Data saat ini: setiap PT dipakai tepat satu Project, kecuali PT semu "(PT Belum Ditentukan)" yang menampung 635 karyawan.</div></div>
+    <div class="row a"><span>Arti</span><div>ERP sudah mengizinkan satu PT dipakai banyak Project, tapi belum mengizinkan satu Project memakai banyak PT, dan belum mengenal pemilik/pengelola aktif.</div></div>
+    <div class="row r"><span>Dampak</span><div>Migrasi ke many-to-many bisa dimulai dengan menjadikan relasi lama sebagai baris "pemilik + aktif" di tabel relasi baru.</div></div>
+  </div>
+
+  <div class="card">
+    <h3>Intercompany: PT lawan tersimpan di dokumen mutasi, bukan di jurnal</h3>
+    <div class="row"><span>Kondisi</span><div><span class="src s-db">SKEMA</span><code>stock_transfers</code> punya <code>from_company_id</code>, <code>to_company_id</code>, <code>is_intercompany</code>, serta tautan ke jurnal kirim dan jurnal terima. Akun IC (1205/2114) diatur di <code>accounting_settings</code>. <span class="src s-ui">TAMPILAN</span>Form mutasi hanya memilih gudang asal dan tujuan. Form jurnal tidak punya kolom PT lawan.</div></div>
+    <div class="row r"><span>Dampak</span><div>Untuk mutasi barang, PT lawan bisa ditelusuri dari dokumennya. Untuk transaksi IC lain (pinjaman, biaya bersama), tetap dibutuhkan <code>ic_partner_company_id</code> di baris jurnal.</div></div>
+  </div>
+
+  <div class="card">
+    <h3>Batasan integrasi dari dokumen arsitektur</h3>
+    <div class="row"><span>Kondisi</span><div><span class="src s-db">SKEMA</span>Satu-satunya pintu masuk adalah HTTP bergaya PostgREST dengan token akun, dan semua RLS tetap berlaku. Belum ada kunci API tanpa sesi, webhook keluar, atau sesi tanpa batas 12 jam. <code>journal_entries.source_id</code> merujuk ke <code>ap_invoices</code>. Dokumen menyebut tiga cara integrasi: berdampingan, satu database skema terpisah, atau modul di dalam ERP ("paling sesuai dengan pola yang ada").</div></div>
+    <div class="row r"><span>Dampak</span><div>Penghubung GFC Tahap 2 butuh akun dan peran integrasi, sumber jurnal baru, dan fungsi posting baru yang menyimpan ID jurnal GFC sebagai kunci anti-dobel, karena <code>source_id</code> yang sekarang tidak bisa dipakai.</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>3. Tabel gap per butir rancangan</h2>
+
+  <h3>3.1 Keputusan utama</h3>
+  <div class="tbl"><table>
+    <tr><th>Butir</th><th>Kondisi di ERP</th><th>Status</th><th>Usulan</th></tr>
+    <tr><td>K-1 Platform</td><td><span class="src s-db">SKEMA</span>PostgreSQL 18, API Go berprotokol PostgREST, Vue 3, logika di fungsi SQL + RLS</td><td><span class="pill y">Sudah ada</span></td><td>Rancangan ditulis sebagai migrasi SQL</td></tr>
+    <tr><td>K-2 Hierarki, PT bukan level</td><td>Tidak ada BU. PT menjadi induk Project. DBO melekat di PT. Departemen hanya untuk HR.</td><td><span class="pill x">Bertentangan</span></td><td>Tabel <code>org_unit</code> Grup › BU › Project (tanpa Sub BU). DBO dan DBO Muda dipindah dari PT menjadi peran di BU, dengan penanggung jawab per Project. Relasi PT–Project baru.</td></tr>
+    <tr><td>K-3 TAG Project per baris</td><td><span class="src s-db">SKEMA</span>kolom ada di baris, boleh kosong. <span class="src s-ui">TAMPILAN</span>hanya di header, opsional.</td><td><span class="pill w">Sebagian</span></td><td>Tampilkan per baris (default dari header), jadikan wajib</td></tr>
+    <tr><td>K-4 Fondasi IC</td><td>Akun IC + PT asal/tujuan di mutasi barang. Tidak ada PT lawan di jurnal dan tidak ada konsolidasi.</td><td><span class="pill w">Sebagian</span></td><td><code>ic_partner_company_id</code> di baris, tandai akun IC</td></tr>
+    <tr><td>K-5 Satu Project pemilik</td><td>Data 1:1, tapi tanpa penanda pemilik. Ada PT semu tanpa Project.</td><td><span class="pill w">Sebagian</span></td><td>Relasi lama menjadi <code>is_owner</code>. Hapus PT semu.</td></tr>
+    <tr><td>K-6 Approval ke penanggung jawab Project</td><td>PR disetujui "DBO Proyek" yang diambil dari PT. Akun DBO hampir semua belum ditautkan.</td><td><span class="pill w">Sebagian</span></td><td>Approver = penanggung jawab Project (DBO atau DBO Muda) dari <code>unit_assignment</code>. <em>Asumsi, perlu konfirmasi.</em></td></tr>
+    <tr><td>K-7 Batas nominal sebagai parameter</td><td>Mesin approval mendukung level dengan "berlaku mulai nilai Rp X" (<code>min_amount</code>). Peran DBO Muda belum ada.</td><td><span class="pill w">Sebagian</span></td><td>Project yang dipegang DBO Muda: disetujui DBO Muda sampai batas parameter, di atasnya naik ke DBO BU. Project yang dipegang DBO: langsung DBO.</td></tr>
+    <tr><td>K-8 Project CLOSED tolak posting</td><td>Status hanya Aktif/Nonaktif. Pemblokiran posting ke Project nonaktif belum terbukti <span class="src s-dg">DUGAAN</span>.</td><td><span class="pill w">Sebagian</span></td><td>Status ACTIVE/CLOSED + <code>valid_to</code> + aturan TAG-06</td></tr>
+    <tr><td>K-9 Omzet PT &lt; Rp 4,8 M</td><td>Tidak ada field pajak atau omzet</td><td><span class="pill n">Belum ada</span></td><td><code>pt_omzet_ytd</code> + panel kapasitas</td></tr>
+    <tr><td>K-10 Project wajib punya PT</td><td>"Perusahaan *" wajib di form Project</td><td><span class="pill y">Sudah ada</span></td><td>Pertahankan setelah M:N. Larang memilih PT semu.</td></tr>
+    <tr><td>K-11 Pemilik, pengelola aktif, DORMANT</td><td>PT hanya Aktif/Nonaktif</td><td><span class="pill n">Belum ada</span></td><td>Kolom pemilik, pengelola aktif, status PT</td></tr>
+  </table></div>
+
+  <h3>3.2 Struktur data</h3>
+  <div class="tbl"><table>
+    <tr><th>Butir</th><th>Kondisi di ERP</th><th>Status</th><th>Usulan</th></tr>
+    <tr><td>ORG_UNIT</td><td>Project datar tanpa induk dan tanpa masa berlaku</td><td><span class="pill n">Belum ada</span></td><td>Tabel baru, tipe cukup GROUP / BU / PROJECT (tanpa SUB_BU). Project selalu langsung di bawah BU.</td></tr>
+    <tr><td>UNIT_ASSIGNMENT</td><td>Penugasan tersebar: Requester per Project, Director/DBO di PT, PIC di Project, atasan di data karyawan, PIC Procurement per cabang</td><td><span class="pill w">Sebagian</span></td><td>Satukan, jadikan dasar RLS. Penanggung jawab Project disimpan dengan peran DBO / DBO_MUDA pada level Project.</td></tr>
+    <tr><td>PROJECT_COMPANY</td><td>Satu FK di Project, tanpa pemilik/aktif/masa berlaku</td><td><span class="pill x">Bertentangan</span></td><td>Tabel relasi baru, migrasi FK lama</td></tr>
+    <tr><td>COMPANY (kolom baru)</td><td>Nama, alias, DBO, Director, catatan, aktif. Tanpa NPWP, rezim pajak, status, ambang omzet.</td><td><span class="pill n">Belum ada</span></td><td>Tambah kolom rancangan</td></tr>
+    <tr><td>PT_OMZET_YTD</td><td>Tidak ada</td><td><span class="pill n">Belum ada</span></td><td>View/tabel dari baris jurnal pendapatan</td></tr>
+    <tr><td>GROUP_ACCOUNT</td><td><span class="src s-db">SKEMA</span>satu COA global bertingkat (73 akun) tanpa kolom PT</td><td><span class="pill w">Sebagian</span></td><td>Jadikan COA grup</td></tr>
+    <tr><td>ACCOUNT per PT + mapping</td><td>Semua PT memakai daftar yang sama</td><td><span class="pill n">Belum ada</span></td><td><strong>Usul diubah:</strong> tidak perlu COA per PT (lihat keputusan D-1)</td></tr>
+    <tr><td>Baris jurnal: project_id wajib</td><td>Ada di skema, boleh kosong, tidak tampil di form</td><td><span class="pill w">Sebagian</span></td><td>NOT NULL + tampil per baris</td></tr>
+    <tr><td>Baris jurnal: bu_id</td><td>Tidak ada</td><td><span class="pill n">Belum ada</span></td><td>Diisi trigger dari Project → BU saat posting. Kolom <code>sub_bu_id</code> yang dulu direncanakan dihapus (tidak ada Sub BU).</td></tr>
+    <tr><td>Baris jurnal: ic_partner_company_id</td><td>Tidak ada</td><td><span class="pill n">Belum ada</span></td><td>Kolom baru, wajib untuk akun IC</td></tr>
+    <tr><td>Baris jurnal: PT (tersirat)</td><td>Tidak disimpan. Diturunkan dari Project. Jurnal tanpa Project berarti tanpa PT.</td><td><span class="pill x">Bertentangan</span></td><td><code>company_id</code> wajib, divalidasi ke relasi PT–Project (TAG-02)</td></tr>
+    <tr><td>BANK_ACCOUNT.default_project_id</td><td><span class="src s-db">SKEMA</span><code>cash_accounts.project_id</code>: rekening khusus proyek menolak transaksi Project lain</td><td><span class="pill y">Sudah ada</span></td><td>Tambah PT pemilik rekening</td></tr>
+  </table></div>
+
+  <h3>3.3 Kode validasi</h3>
+  <div class="tbl"><table>
+    <tr><th>Kode</th><th>Kondisi di ERP</th><th>Status</th><th>Usulan</th></tr>
+    <tr><td>TAG-01 Baris tanpa Project</td><td>Jurnal boleh "tanpa proyek"</td><td><span class="pill x">Bertentangan</span></td><td>NOT NULL di baris. Isi dulu jurnal lama yang kosong.</td></tr>
+    <tr><td>TAG-02 Project tidak terhubung ke PT</td><td>PT tidak ada di jurnal</td><td><span class="pill n">Belum ada</span></td><td>Cek ke relasi PT–Project per tanggal posting</td></tr>
+    <tr><td>TAG-03 PT tanpa pemilik</td><td>Ada PT semu tanpa Project</td><td><span class="pill n">Belum ada</span></td><td>Validasi + pembersihan data</td></tr>
+    <tr><td>TAG-04 Project beda BU</td><td>Tidak ada BU</td><td><span class="pill n">Belum ada</span></td><td>Validasi saat menghubungkan Project–PT: PT bersama hanya untuk Project dalam BU yang sama</td></tr>
+    <tr><td>TAG-05 Project tanpa PT</td><td>PT wajib di form Project</td><td><span class="pill y">Sudah ada</span></td><td>Pindahkan ke level database setelah M:N</td></tr>
+    <tr><td>TAG-06 Posting ke Project CLOSED</td><td>Belum bisa diuji <span class="src s-dg">DUGAAN</span>: tidak ada</td><td><span class="pill n">Belum ada</span></td><td>Trigger posting</td></tr>
+    <tr><td>IC-01 Akun IC tanpa partner</td><td>Tidak ada kolom partner</td><td><span class="pill n">Belum ada</span></td><td>Constraint baru</td></tr>
+    <tr><td>TAX-01 PT berstatus PENUH</td><td>Tidak ada status omzet</td><td><span class="pill n">Belum ada</span></td><td>Validasi saat menghubungkan Project–PT</td></tr>
+  </table></div>
+
+  <h3>3.4 Aturan proses</h3>
+  <div class="tbl"><table>
+    <tr><th>Aturan</th><th>Kondisi di ERP</th><th>Status</th><th>Usulan</th></tr>
+    <tr><td>Approval hierarki + nominal</td><td>Per jenis dokumen × level (peran/pengguna + ambang). Routing per Project hanya untuk RAB/PR. Hanya PO yang punya level aktif.</td><td><span class="pill w">Sebagian</span></td><td>Jenis approver baru "penanggung jawab Project" (DBO / DBO Muda), naik ke DBO BU bila di atas batas nominal (asumsi)</td></tr>
+    <tr><td>Pembuat tidak boleh menyetujui</td><td>Sakelar pemisahan tugas aktif dan dipantau</td><td><span class="pill y">Sudah ada</span></td><td>Pertahankan</td></tr>
+    <tr><td>Laporan dari baris ber-TAG</td><td>11 laporan hanya filter tanggal</td><td><span class="pill n">Belum ada</span></td><td>Filter PT, Project, BU, dan penanggung jawab (DBO / DBO Muda)</td></tr>
+    <tr><td>Hak akses data per unit</td><td>Mesin RLS ada. Hanya Requester yang dibatasi ke satu Project. 16 peran punya hak menu identik.</td><td><span class="pill w">Sebagian</span></td><td>RLS berbasis <code>unit_assignment</code>: DBO melihat semua Project di BU-nya, DBO Muda hanya Project yang ditugaskan</td></tr>
+    <tr><td>Koreksi lewat reversal</td><td><span class="src s-db">SKEMA</span><code>reversal_of_id</code>, jurnal hanya lewat fungsi database. Kunci jurnal posted belum terbukti.</td><td><span class="pill w">Sebagian</span></td><td>Pastikan ubah/hapus jurnal posted ditolak database</td></tr>
+    <tr><td>Penutupan Project</td><td>Hanya toggle nonaktif</td><td><span class="pill n">Belum ada</span></td><td>Alur penutupan + persetujuan DBO + audit</td></tr>
+    <tr><td>Periode akuntansi</td><td><span class="src s-db">SKEMA</span><code>fiscal_periods</code> global, tanpa PT</td><td><span class="pill w">Sebagian</span></td><td>Lihat keputusan D-2</td></tr>
+  </table></div>
+
+  <h3>3.5 Integrasi GFC</h3>
+  <div class="tbl"><table>
+    <tr><th>Tahap</th><th>Kondisi di ERP</th><th>Status</th><th>Usulan</th></tr>
+    <tr><td>Tahap 1: GFC V2 live</td><td>Di luar ERP. Project dan PT Granada Fitness Center sudah terdaftar (1:1), DBO belum ditautkan, tanpa karyawan dan akun khusus gym.</td><td><span class="pill w">Sebagian</span></td><td>Master Project dan PT siap dirujuk saat mapping. Tautkan DBO dan tetapkan BU-nya.</td></tr>
+    <tr><td>Tahap 2: salin jurnal GFC</td><td>Belum ada sumber jurnal eksternal. <em>Catatan jumlah:</em> pemeriksaan menghitung 22 sumber jurnal, sedangkan bagian lain menyebut 16+ sumber jurnal otomatis dari modul; sumber belum memastikan apakah 22 = otomatis + manual/penyesuaian (Peta Arsitektur juga mendaftar 26 titik pembuat jurnal). Tidak ada tabel mapping. Tidak ada akun pendapatan membership. Integrasi wajib lewat akun dan sesi.</td><td><span class="pill n">Belum ada</span></td><td>Sumber jurnal <code>gfc</code>, mapping akun, mapping club + tanggal → PT/Project, fungsi posting dengan anti-dobel</td></tr>
+    <tr><td>Tahap 3: GFC jadi modul ERP</td><td><span class="src s-db">SKEMA</span>stack sejalan. Pola "modul di dalam ERP" sudah terdokumentasi (<code>app_modules</code>, peran, halaman, fungsi).</td><td><span class="pill w">Sebagian</span></td><td>Samakan konvensi skema dan fungsi sejak Tahap 2</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>4. Keputusan desain yang dibutuhkan</h2>
+
+  <div class="card">
+    <h3>D-1 · COA: satu COA grup, tanpa akun per PT</h3>
+    <div class="row"><span>Kondisi</span><div>ERP memakai satu COA global untuk semua PT. Rancangan R-03 memisahkan COA grup dan akun per PT dengan mapping wajib.</div></div>
+    <div class="row a"><span>Alasan</span><div>Dengan 93 PT, COA per PT berarti 93 daftar akun dan mapping yang harus dirawat. Satu COA + kolom PT di baris jurnal sudah otomatis "ter-mapping" untuk konsolidasi. Cara ini sejalan dengan ERP dan lebih mudah dikontrol Accounting HO.</div></div>
+    <div class="row r"><span>Usulan</span><div><strong>Ubah rancangan:</strong> satu COA grup dikelola HO. Akun khusus PT hanya dibuat kalau benar-benar dibutuhkan. Rancangan R-03 direvisi.</div></div>
+  </div>
+
+  <div class="card">
+    <h3>D-2 · Periode akuntansi: global atau per PT</h3>
+    <div class="row"><span>Kondisi</span><div>ERP: periode global. Semua PT tutup buku bersamaan.</div></div>
+    <div class="row a"><span>Alasan</span><div>Global lebih sederhana dan cocok kalau HO menutup buku semua PT di tanggal yang sama. Periode per PT diperlukan kalau ada PT yang sering terlambat sehingga menahan PT lain.</div></div>
+    <div class="row r"><span>Usulan</span><div>Mulai dengan <strong>periode global</strong>. Evaluasi setelah 3 bulan berjalan. Keputusan ada di Accounting HO.</div></div>
+  </div>
+
+  <div class="card">
+    <h3>D-3 · PT disimpan eksplisit di setiap baris jurnal</h3>
+    <div class="row"><span>Kondisi</span><div>PT diturunkan dari Project. Setelah many-to-many, satu Project bisa punya beberapa PT, sehingga PT tidak bisa lagi diturunkan.</div></div>
+    <div class="row r"><span>Usulan</span><div>Tambah <code>company_id</code> wajib di baris jurnal, divalidasi ke relasi PT–Project pada tanggal posting. Ini prasyarat untuk laporan per PT, omzet, pajak, dan IC.</div></div>
+  </div>
+
+  <div class="card">
+    <h3>D-4 · Approval mengikuti penanggung jawab Project</h3>
+    <div class="row"><span>Kondisi</span><div>Approver PR diambil dari akun DBO di PT. Mesin approval sudah mendukung level dan ambang nilai.</div></div>
+    <div class="row r"><span>Usulan</span><div>Tambah jenis approver "penanggung jawab Project" (DBO atau DBO Muda, dari <code>unit_assignment</code>) di mesin yang sudah ada. Di atas batas nominal DBO Muda (parameter K-7), naik ke DBO BU. <em>Asumsi, perlu konfirmasi.</em> Tidak perlu membuat mesin approval baru.</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>5. Risiko terbesar</h2>
+  <div class="tbl"><table>
+    <tr><th>Risiko</th><th>Dampak</th><th>Mitigasi</th></tr>
+    <tr><td>Buku besar tanpa dimensi PT</td><td>Omzet, pajak, dan IC per PT tidak bisa dihitung. Semua perubahan lain bergantung di sini.</td><td>Kerjakan D-3 lebih dulu dari fitur lain</td></tr>
+    <tr><td>FK Project → PT diganti M:N</td><td>Mengenai PR (nama PT), approval, gudang, mutasi antar PT, penggajian <span class="src s-dg">DUGAAN</span></td><td>Inventaris semua fungsi yang membaca <code>branch_office_id</code> sebelum migrasi</td></tr>
+    <tr><td>Project/PT wajib di semua sumber jurnal otomatis (16+)</td><td>Satu fungsi terlewat bisa memblokir transaksi operasional</td><td>Uji SQL per sumber jurnal di CI sebelum NOT NULL diaktifkan</td></tr>
+    <tr><td>Hak akses data belum ada</td><td>Semua peran bisa melihat dan mengubah data semua PT</td><td>RLS di database, bukan hanya di menu</td></tr>
+    <tr><td>Data master belum siap</td><td>635 karyawan di PT semu, DBO/Director kosong. Validasi baru langsung gagal dan approval tidak punya tujuan.</td><td>Pembersihan data sebagai langkah pertama</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>6. Urutan pengerjaan yang disarankan</h2>
+  <ol class="steps">
+    <li><div><b>Bersihkan data master</b><p>Tetapkan PT untuk 635 karyawan, hapus PT semu, tautkan akun DBO dan Director, susun matriks akses per peran.</p></div></li>
+    <li><div><b>Putuskan D-1 s/d D-4</b><p>Bersama senior dan Accounting HO, lalu revisi rancangan (terutama R-03).</p></div></li>
+    <li><div><b>Struktur organisasi</b><p><code>org_unit</code> (Grup › BU › Project, tanpa Sub BU) + <code>unit_assignment</code>. Isi BU, pindahkan DBO dari PT ke BU, tetapkan penanggung jawab tiap Project (DBO atau DBO Muda).</p></div></li>
+    <li><div><b>Relasi PT–Project dan kolom PT</b><p>Tabel relasi baru (FK lama menjadi pemilik + aktif). Tambah status, rezim pajak, dan ambang omzet di PT.</p></div></li>
+    <li><div><b>Dimensi di baris jurnal</b><p><code>company_id</code> dan <code>project_id</code> wajib, <code>bu_id</code> dari trigger (tanpa <code>sub_bu_id</code>), <code>ic_partner_company_id</code>. Ubah semua fungsi posting otomatis, lalu aktifkan TAG-01 s/d 06 dan IC-01.</p></div></li>
+    <li><div><b>Laporan dan omzet</b><p>Filter PT, Project, BU, dan penanggung jawab (DBO / DBO Muda) di 11 laporan. Tambah <code>pt_omzet_ytd</code> dan TAX-01.</p></div></li>
+    <li><div><b>Akses dan approval</b><p>RLS dari <code>unit_assignment</code> (DBO: semua Project di BU-nya; DBO Muda: Project yang dipegang). Routing approval ke penanggung jawab Project, DBO Muda → DBO di atas parameter nominal.</p></div></li>
+    <li><div><b>Penutupan Project dan status DORMANT</b></div></li>
+    <li><div><b>Penghubung GFC Tahap 2</b><p>Setelah langkah 5 selesai, karena jurnal GFC butuh PT dan Project per baris. Sumber jurnal <code>gfc</code>, mapping akun, mapping club + tanggal → PT/Project, akun integrasi, dan fungsi posting dengan anti-dobel.</p></div></li>
+  </ol>
+  <p class="note">GFC V2 tetap live sesuai target, terpisah dari urutan ini. Selama Gym masih 1 PT, buku besar GFC aman. Yang perlu dijaga: rencana PT kedua Gym jangan mendahului langkah 4–5 di ERP.</p>
+</section>
+
+<section>
+  <h2>7. Yang di ERP tapi tidak ada di rancangan, dan harus dipertahankan</h2>
+  <div class="tbl"><table>
+    <tr><th>Kontrol</th><th>Isi</th></tr>
+    <tr><td>Kontrol syariah</td><td>Ta'zir masuk Dana Qardhul Hasan (bukan pendapatan dan tidak dihitung sebagai omzet), tidak dikenakan ke konsumen yang kesulitan, akad wajib memakai template DPS, booking fee sebagai titipan</td></tr>
+    <tr><td>Pemisahan tugas + 3-way match</td><td>Pembuat tidak boleh menyetujui. Tagihan wajib lengkap dengan faktur, PO/kontrak, dan bukti terima.</td></tr>
+    <tr><td>Rekening khusus proyek</td><td>Menolak transaksi lintas Project, lebih ketat dari rancangan</td></tr>
+    <tr><td>Belanja langsung</td><td>Rp 1 juta per nota, Rp 5 juta per bulan per proyek, ditolak database</td></tr>
+    <tr><td>Pengadaan</td><td>Minimal 3 vendor per RFQ, harga AHSP berlaku 6 bulan</td></tr>
+    <tr><td>Audit trail</td><td>Tidak bisa dihapus. Setiap pelonggaran kontrol wajib disertai alasan tertulis.</td></tr>
+    <tr><td>Jurnal otomatis</td><td>16+ sumber transaksi otomatis, jurnal manual Draft → posted</td></tr>
+    <tr><td>Penggajian</td><td>BPJS, PPh 21 TER, lembur 1/173, kasbon qardh, zakat/infak</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>8. Batasan analisa</h2>
+  <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;max-width:72ch">
+    <li>Lingkungan test belum punya transaksi keuangan. Perilaku jurnal posted, posting ke Project nonaktif atau periode tertutup, dan jurnal intercompany <strong>belum bisa dibuktikan</strong>.</li>
+    <li>Pemeriksaan tampilan bersifat read-only, jadi validasi di sisi server tidak teruji. Hanya diperiksa sebagai Administrator.</li>
+    <li>Dokumen arsitektur memotret kode per 7 November 2026. Bisa ada perubahan sejak itu.</li>
+    <li>Pemeriksa tampilan tidak punya akses database atau kode sumber. Pemeriksaan skema hanya membaca dokumen arsitektur, bukan database yang berjalan.</li>
+  </ul>
+</section>
+
+<footer>Disusun oleh Ahmad Maula S (Jr Functional), menggabungkan hasil pemeriksaan tampilan ERP (3 Desember 2026) dan dokumen Peta Arsitektur ERP (commit b02828d, 7 November 2026), dibandingkan dengan rancangan sistem akuntansi grup revisi 2026-12-02 dan pembaruan struktur 2026-12-05 (Sub BU dihapus). Laporan ini adalah bahan diskusi; belum ada perubahan apa pun pada sistem.</footer>
+</div>
