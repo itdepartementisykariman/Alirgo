@@ -999,4 +999,4 @@ Kolom **Desain fungsional** merujuk alokasi ID FSD (FD-34–FD-41, SCR-40–SCR-
 | 0.8.5 | 16 Desember 2026 | Penyelarasan audit 16 Des 2026: jumlah FR/validasi, OQ-OPS-11 ditutup, catatan matriks dan kartu, COA usulan, pemetaan FR-PU-031. |
 | 0.8.6 | 16 Desember 2026 | FR-PU-031 penyetuju SPV → DBO dan pembuat voucher Finance; amortisasi otomatis; OPS-VAL-046 field teks; PPh/BPJS di luar go-live; §3.4 FINANCE_OFFICER membuat voucher non-PO (jawaban 16 Des 2026, DOC-25 K1–K4) |
 | 0.8.7 | 17 Desember 2026 | Audit arsitektur: `direct_purchase.approve` untuk APPROVER pada langkah DBO non-PO (K4); format kunci idempotensi §8 disatukan dengan DOC-20 DR-OPS-020. |
-| 0.8.8 | 17 Desember 2026 | Uang muka kontraktor ke 1161 (OQ-PRC-10 ditutup): FR-PU-007, §5.3A, BR-OPS-024, §8; BR-OPS-027 waktu penomoran; OPS-VAL-029 (DOC-14 §3.68). |
+| 0.8.8 | 17 Desember 2026 | Uang muka kontraktor ke 1161 (OQ-PRC-10 ditutup): FR-PU-007, §5.3A, BR-OPS-024, §8; BR-OPS-027 waktu penomoran; OPS-VAL-029; FR-PU-012 penyetuju per jenis dan sumber dana transfer (DOC-14 §3.68). |
