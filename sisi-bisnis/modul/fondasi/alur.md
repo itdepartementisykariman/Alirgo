@@ -67,10 +67,10 @@ Menu: **Administration → Users & Roles**
 
 | Hal | Modul |
 |---|---|
-| Daftar akun (COA), Cost Center, nomor voucher | M2 |
-| Tutup buku dan buka kembali periode | M7 |
-| Struktur BU dan Project, PT baru dari template | M9 |
+| Daftar akun (COA), Cost Center, nomor voucher | [akun-dimensi](../akun-dimensi/alur.md) |
+| Tutup buku dan buka kembali periode | [tutup-buku](../tutup-buku/alur.md) |
+| Struktur BU dan Project, PT baru dari template | [organisasi](../organisasi/alur.md) |
 
 ## Sumber
 
-[DOC-11](../../05-panduan/DOC-11_SOP_User-Manual.md) SOP-01 dan SOP-18, berisi langkah lengkap beserta arti pesan kesalahan. Rancangan layarnya ada di [spesifikasi teknis M1](https://github.com/itdepartementisykariman/Alirgo/blob/functional-architectures/sisi-teknis/modul/fondasi/spec.md).
+[DOC-11](../../panduan/SOP-dan-Panduan-Pengguna_DOC-11.md) SOP-01 dan SOP-18, berisi langkah lengkap beserta arti pesan kesalahan. Rancangan layarnya ada di [spesifikasi teknis M1](https://github.com/itdepartementisykariman/Alirgo/blob/functional-architectures/sisi-teknis/modul/fondasi/spec.md).

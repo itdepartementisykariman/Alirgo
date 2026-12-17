@@ -23,9 +23,8 @@
 | 4 | Siapa memegang role apa, di PT mana? (CFG-J03) | User belum bisa dibuatkan akses | Tenant Administrator dengan kepala tiap divisi |
 | 5 | Apakah Cost Center untuk selisih pembulatan selalu wajib diisi, atau hanya bila akunnya mewajibkan? Dokumen yang ada berbeda | Sementara dianggap selalu wajib | Finance Controller |
 | 6 | Siapa yang boleh menonaktifkan PT, kapan, dan apakah bisa diaktifkan lagi? | Tombol nonaktifkan PT tidak dibuat dulu | Finance Controller, Manajemen |
-| 7 | Apakah tahun buku perlu ditutup tersendiri, atau cukup menutup 12 periodenya? | Sementara cukup status per periode | Finance Controller |
 
-Nomor 5 sampai 7 ditemukan saat menyusun modul ini dan belum ada di DOC-25 §7.
+Nomor 5 dan 6 ditemukan saat menyusun modul ini dan belum ada di DOC-25 §7.
 
 ## Sedang ditangani tim teknis
 
@@ -41,4 +40,4 @@ Bila sebuah pertanyaan sudah dijawab, pindahkan ke tabel **Sudah diputuskan** be
 
 ## Sumber
 
-[DOC-25](../../03-hasil-meeting/DOC-25_REG_Telaah-AL20-35-dan-Inventaris-Data.md) §5 dan §7, [DOC-10](../../04-aturan-konfigurasi/DOC-10_CFG_Configuration-Workbook.md) §2.
+[DOC-25](../../hasil-meeting/Keputusan-dan-Pertanyaan-Terbuka_DOC-25.md) §5 dan §7, [DOC-10](../../panduan/Buku-Kerja-Konfigurasi_DOC-10.md) §2.

@@ -24,7 +24,7 @@ Aturan yang dijalankan sistem, dan nilai yang perlu ditetapkan bisnis sebelum di
 - [ ] Cost Center default sudah diisi
 - [ ] Semua akun default yang wajib sudah diisi (kas, bank, piutang, utang, pendapatan, beban, dan lainnya)
 
-Daftar lengkap akun default ada di [DOC-10 §2.B.1](../../04-aturan-konfigurasi/DOC-10_CFG_Configuration-Workbook.md).
+Daftar lengkap akun default ada di [DOC-10 §2.B.1](../../panduan/Buku-Kerja-Konfigurasi_DOC-10.md).
 
 ## Nilai yang perlu ditetapkan
 
@@ -56,12 +56,16 @@ Tanda 🔒 berarti sulit atau tidak bisa diubah setelah dipakai, jadi pastikan b
 | CFG-B07 | Apakah jenis voucher baru otomatis butuh persetujuan? | Ya | Rekomendasi | Finance Controller |
 | CFG-B08 | Bolehkah memakai tanggal mundur selama periodenya masih terbuka? | Boleh, dengan peringatan | Ditetapkan 7 Des 2026 | Finance Controller |
 | CFG-B09 | Haruskah tutup buku berurutan per bulan? | Ya | Rekomendasi | Finance Controller |
+| CFG-B10 | Kebijakan PT mulai berlaku kapan? | Tanggal go-live | Rekomendasi | Finance Administrator |
+| CFG-B11 | Cost Center apa yang dipakai bila tidak dipilih? | Cost Center utama PT, dibuat dari template | Rekomendasi | Finance Administrator |
+| CFG-B12 | Akun bawaan untuk bank, piutang, utang, dan keperluan lain | Terisi otomatis dari daftar akun grup | Rekomendasi | Finance Controller |
 
 ### Tahun buku
 
 | Kode | Pertanyaan | Nilai | Status | Pemilik keputusan |
 |---|---|---|---|---|
 | CFG-C01 🔒 | Tahun buku mulai kapan? | 1 Januari | Rekomendasi | Finance Controller |
+| CFG-C02 | Seperti apa kode tahun buku? | Empat angka tahun, misalnya `2027`, bila mengikuti tahun kalender | Rekomendasi | Finance Administrator |
 | CFG-C03 | Periodenya bulanan atau pola lain? | Bulanan, Januari–Desember. Accounting mengaturnya sebelum tahun buku dibuka | Ditetapkan 16 Des 2026 | Finance Controller |
 | CFG-C04 | Tahun buku mana yang disiapkan saat go-live? | Tahun berjalan dan tahun berikutnya | Rekomendasi | Finance Administrator |
 | CFG-C05 | Bagaimana periode sebelum go-live? | Tertutup, kecuali periode saldo awal | Rekomendasi | Controller |
@@ -71,6 +75,7 @@ Tanda 🔒 berarti sulit atau tidak bisa diubah setelah dipakai, jadi pastikan b
 | Kode | Pertanyaan | Nilai | Status | Pemilik keputusan |
 |---|---|---|---|---|
 | CFG-J01 | Role apa yang dipakai? | Role bawaan sistem | Rekomendasi | Tenant Administrator |
+| CFG-J02 | Role mana boleh melakukan apa? | Daftar hak bawaan di DOC-09 §3.3 | Rekomendasi | Finance Controller, Security |
 | CFG-J03 | Siapa memegang role apa, di PT mana? | Belum diisi ([keputusan 4](keputusan.md#perlu-dijawab)) | Menunggu | Tenant Administrator |
 | CFG-J05 | Seberapa sering akses ditinjau? | Setiap kuartal | Ditetapkan 7 Des 2026 | Tenant Administrator |
 | CFG-J06 | Apakah akses punya masa berlaku? | Tanpa batas, kecuali user sementara | Rekomendasi | Tenant Administrator |
@@ -91,8 +96,8 @@ Tanda 🔒 berarti sulit atau tidak bisa diubah setelah dipakai, jadi pastikan b
 | Finance Administrator + Accountant | Peringatan | Mengubah akun default lalu memposting sendiri |
 | Akun integrasi + hak menyetujui, tutup buku, atau mengubah master | Ditolak | Persetujuan tanpa manusia |
 
-Kombinasi untuk pembelian, gudang, dan penjualan ada di [DOC-10 §2.J](../../04-aturan-konfigurasi/DOC-10_CFG_Configuration-Workbook.md), parameter CFG-J04.
+Kombinasi untuk pembelian, gudang, dan penjualan ada di [DOC-10 §2.J](../../panduan/Buku-Kerja-Konfigurasi_DOC-10.md), parameter CFG-J04.
 
 ## Sumber
 
-[DOC-10](../../04-aturan-konfigurasi/DOC-10_CFG_Configuration-Workbook.md) §2.A–2.C dan §2.J, [DOC-25](../../03-hasil-meeting/DOC-25_REG_Telaah-AL20-35-dan-Inventaris-Data.md) §5, serta [DOC-09](https://github.com/itdepartementisykariman/Alirgo/blob/functional-architectures/sisi-teknis/04-spesifikasi-sistem/DOC-09_FSD_Functional-Specification.md) §3 dan §5.
+[DOC-10](../../panduan/Buku-Kerja-Konfigurasi_DOC-10.md) §2.A–2.C dan §2.J, [DOC-25](../../hasil-meeting/Keputusan-dan-Pertanyaan-Terbuka_DOC-25.md) §5, serta [DOC-09](https://github.com/itdepartementisykariman/Alirgo/blob/functional-architectures/sisi-teknis/acuan/spesifikasi/Spesifikasi-Fungsional_DOC-09.md) §3 dan §5.

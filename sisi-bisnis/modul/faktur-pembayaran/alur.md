@@ -1,0 +1,124 @@
+# Faktur dan pembayaran (M14, M15): alur
+
+Modul ini mengurus tagihan dan uangnya: faktur ke pelanggan, faktur dari pemasok, uang masuk, dan uang keluar. Setiap pembayaran menunjuk faktur yang dilunasi, sehingga sisa piutang dan utang per PT selalu terlihat. Tidak ada uang keluar sebelum diperiksa Accounting dan disetujui.
+
+| | |
+|---|---|
+| Dipakai oleh | Accountant, Finance/Kasir, Finance Manager sebagai penyetuju, Staf dan SPV Procurement yang memasukkan faktur pemasok, serta Treasury Grup untuk pencocokan bank |
+| Kapan | Setiap barang atau jasa ditagih, setiap faktur pemasok datang, dan setiap uang masuk atau keluar. Pembayaran berjalan dalam siklus harian |
+| File lain | [aturan.md](aturan.md) · [keputusan.md](keputusan.md) |
+
+## Alur singkat
+
+```mermaid
+flowchart TD
+    A["Accountant<br/>Terbitkan faktur ke pelanggan"] --> B["Finance<br/>Catat uang masuk dan pilih fakturnya"]
+    C["Procurement atau Accountant<br/>Masukkan faktur pemasok dan fotonya"] --> D["Accountant lain<br/>Cocokkan dan sahkan faktur"]
+    D --> E["Finance<br/>Buat pembayaran"]
+    E --> F{"Semua dari faktur<br/>yang sudah disahkan?"}
+    F -->|Tidak| G["Accounting<br/>Periksa pembayarannya"]
+    G --> H["Finance Manager<br/>Setujui"]
+    F -->|Ya| H
+    B --> H
+    H --> I["Finance transfer dan unggah bukti.<br/>Accounting mencatat di jurnal"]
+    I --> J["Treasury Grup<br/>Cocokkan dengan rekening koran"]
+```
+
+Untuk uang masuk, langkah transfer dilewati karena uangnya sudah ada di rekening. Pembayaran boleh bertahap.
+
+Langkah di bawah disalin dari SOP, dan keempatnya masih **draft**. Yang belum final: penyetuju per nilai, batas jam 10.00, kapan pembayaran dicatat di jurnal, akun untuk booking fee dan DP, dan uang masuk yang belum dikenal. SOP-35 dan SOP-36 ditulis sebelum akun terpisah disetujui 16 Des 2026. Lihat [keputusan.md](keputusan.md#perlu-dijawab).
+
+## Siklus pembayaran harian (DRAFT)
+
+_SOP-34_
+
+> **Status: Draft dari discovery Finance 8 Des 2026** (DOC-23 §3.2). Jam di bawah adalah **praktik berjalan**, belum menjadi aturan sistem (OQ-FIN-11). Pembuat Payment Entry: **Finance** (`FINANCE_OFFICER`, ditetapkan 12 Des 2026, OQ-FIN-08; nama role Perlu konfirmasi).
+
+| Item | Isi |
+|---|---|
+| Tujuan | Memproses pengajuan pembayaran dari cabang, Purchasing, dan departemen dalam satu siklus harian yang terdokumentasi lengkap. |
+| Pelaksana | Pengaju (cabang/store, Purchasing, departemen); Finance HO (merangkum, memeriksa kelengkapan, membayar); Approver sesuai Approval Rule (praktik berjalan: Pak Bun); Accounting (mencatat dan memverifikasi dokumen). |
+| Frekuensi/pemicu | Setiap hari kerja. |
+| Prasyarat | Dokumen dasar sudah ada di sistem: Purchase Invoice terverifikasi (utang vendor, SOP-29), Belanja Langsung (SOP-30), atau dokumen lain yang disepakati. Rekening pembayar milik PT yang sama. |
+| Menu | Home → Approval Inbox (SCR-13); Accounting → Payment Entry (SCR-39) |
+
+**Langkah**
+
+| Waktu (praktik berjalan) | Langkah |
+|---|---|
+| Sebelum 10.00 | 1. Pengaju melengkapi dokumen dasar di sistem dan **mengunggah semua lampiran** (voucher, PO, invoice, bukti pendukung) pada dokumen yang sama. Pengajuan setelah batas masuk siklus berikutnya (**Perlu konfirmasi**). |
+| ±10.30 | 2. Finance HO memeriksa kelengkapan lampiran dan merangkum daftar bayar hari itu. Dokumen tidak lengkap dikembalikan dengan alasan. Untuk yang lengkap, Finance (`FINANCE_OFFICER`) membuat Payment Entry dari dokumen dasar, memilih rekening PT pembayar, lalu mengajukannya. |
+| Sebelum approval | 3. **Accounting memverifikasi semua pengeluaran:** utang pemasok sudah terverifikasi di Purchase Invoice; selainnya Accounting memverifikasi Payment Entry (`payment_entry.verify`). Batas waktu pemeriksaan belum ditetapkan (OQ-FIN-25). |
+| ±30 menit | 4. Approver membuka **Approval Inbox**, menyetujui atau menolak **dengan alasan**. Pengaju tidak boleh menyetujui pengajuannya sendiri (SOD-01), kecuali DBO: pengajuan DBO otomatis disetujui pada langkah DBO. |
+| 11.00–12.00 | 5. Finance mentransfer hanya pengeluaran yang sudah diverifikasi dan disetujui. |
+| Setelah bayar | 6. Unggah bukti transfer ke Payment Entry. Accounting mencatat (posting). Rekonsiliasi bank oleh Treasury Grup (SOP-21). |
+
+| Item | Isi |
+|---|---|
+| Kontrol | Satu Payment Entry hanya untuk satu PT; rekening PT lain ditolak (ACC-VAL-039). Approval tidak boleh menambah tahap yang tidak perlu karena siklus harian ketat. |
+| Hasil | Setiap pembayaran punya dokumen dasar, lampiran, keputusan approval beralasan, dan bukti bayar di satu tempat. |
+| Belum tersedia | Payment Request umum untuk pengeluaran non-PO (operasional, reimbursement) dan jadwal bayar per kategori: usulan BREQ-027, belum di baseline. Sementara gunakan dokumen yang ada (Purchase Invoice, Belanja Langsung). |
+| Referensi | DOC-23 §3.2, FIN-G-01–04; FD-09; SOP-06, SOP-21, SOP-29, SOP-30 |
+
+## Penerimaan booking fee dan DP sebelum PPJB (DRAFT)
+
+_SOP-35_
+
+> **Status: Draft dari discovery Finance 8 Des 2026** (DOC-23 §3.1). Prinsipnya sudah jelas: **booking fee dan DP belum pendapatan selama PPJB belum ditandatangani**. Akun titipan vs uang muka, pemicu pengakuan, dan status PPJB di sistem **menunggu keputusan Accounting** (OQ-FIN-07, BREQ-026).
+
+| Item | Isi |
+|---|---|
+| Tujuan | Mencatat penerimaan pelanggan sebelum PPJB tanpa mengakuinya sebagai pendapatan. |
+| Pelaksana | Finance HO (verifikasi dan pencatatan penerimaan); Sales Admin (identifikasi pelanggan); Accounting (pengakuan setelah PPJB). |
+| Frekuensi/pemicu | Setiap penerimaan booking fee, DP, atau angsuran. |
+| Prasyarat | Pelanggan terdaftar (SOP-27); Sales Order atau dokumen penjualan tersedia. |
+| Menu | Accounting → Payment Entry (SCR-39) |
+
+**Langkah (interim, memakai fitur baseline)**
+
+1. Cocokkan bukti transfer dengan mutasi bank. Bila pengirim tidak jelas, ikuti SOP-36.
+2. Buat **Payment Entry penerimaan uang muka** terhadap dokumen penjualan pelanggan. Sistem mencatat D Bank / K **2120** (FR-SL-006). Jangan membuat Sales Invoice sebelum PPJB ditandatangani.
+3. Catat di keterangan: jenis penerimaan (booking fee / DP / angsuran), nomor unit/blok, dan status PPJB.
+4. Setelah PPJB ditandatangani, Accounting memproses penjualan sesuai kebijakan yang disepakati, dan uang muka dialokasikan ke faktur.
+
+| Item | Isi |
+|---|---|
+| Belum tersedia | Status booking/PPJB di sistem, pemisahan akun titipan booking vs uang muka DP, dan cetak kuitansi (DOC-22 F-08). Sementara status PPJB tetap dipantau di buku piutang yang berjalan. |
+| Referensi | DOC-23 §3.1, FIN-G-05, FIN-G-07; FR-SL-006, BR-OPS-024 |
+
+## Penerimaan yang pengirimnya belum teridentifikasi (DRAFT)
+
+_SOP-36_
+
+> **Status: Draft** (DOC-23 FIN-AS-14, FIN-G-06). Akun penampung untuk penerimaan belum teridentifikasi **belum ada** di COA tunggal; jangan memposting penerimaan ke project atau pelanggan tebakan.
+
+**Langkah**
+
+1. Pada **Cash & Bank → Bank Statement & Matching** (SOP-21), biarkan mutasi masuk yang belum dikenali berstatus **UNMATCHED**.
+2. Kirim rincian mutasi (tanggal, nominal, berita transfer) ke Sales Admin untuk diidentifikasi dari invoice atau data transaksi.
+3. Setelah pelanggan dan project jelas, catat penerimaan (SOP-35 atau Payment Entry piutang) lalu **Cocokkan** dengan baris rekening koran.
+4. Mutasi yang belum teridentifikasi menahan tanda tangan rekonsiliasi (ACC-VAL-038). Laporkan ke Finance HO sebelum tutup buku.
+
+## Transaksi pribadi di lokasi unit bisnis (KEBIJAKAN, DRAFT)
+
+_SOP-37_
+
+> Dari discovery Finance (FIN-AS-83). Perlu disahkan sebagai kebijakan tertulis.
+
+1. Transaksi dicatat untuk PT yang **secara ekonomi** bertransaksi, bukan berdasarkan lokasi. Penjualan pribadi di lokasi Gym (mis. vitamin, dana masuk rekening pribadi) **bukan** pendapatan PT Gym dan tidak dicatat di buku PT.
+2. Hanya dana yang masuk ke rekening PT yang dicatat sebagai penerimaan PT. Satu voucher hanya untuk satu PT (D-ORG-15).
+3. Temuan transaksi pribadi yang tercampur dilaporkan ke Finance HO.
+
+## Yang tidak diurus modul ini
+
+| Hal | Modul |
+|---|---|
+| Pesanan pelanggan, pengiriman, dan barang kembali | [Penjualan](../penjualan/alur.md) (M15) |
+| Pesanan ke pemasok, penerimaan barang, dan belanja langsung | [Pembelian](../pembelian/alur.md) (M14) |
+| Pembayaran kontraktor, Voucher Pengeluaran, dan biaya tanpa PO seperti sewa, listrik, dan setoran pajak | [SPK dan Voucher Pengeluaran](../spk-pengeluaran/alur.md) (M17) |
+| Daftar rekening, impor rekening koran, dan rekonsiliasi | [Bank](../bank/alur.md) (M11) |
+| Pencatatan PPh dan BPJS | Jurnal manual oleh Accounting, di [Voucher](../voucher/alur.md) |
+
+## Sumber
+
+[DOC-11](../../panduan/SOP-dan-Panduan-Pengguna_DOC-11.md) SOP-34, SOP-35, SOP-36, SOP-37. Rancangan layarnya ada di [spesifikasi teknis](https://github.com/itdepartementisykariman/Alirgo/blob/functional-architectures/sisi-teknis/modul/faktur-pembayaran/spec.md).

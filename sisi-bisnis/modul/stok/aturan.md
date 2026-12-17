@@ -1,0 +1,41 @@
+# Stok, opname, dan valuasi (M13, M16): aturan
+
+## Aturan yang selalu berlaku
+
+| Aturan | Kenapa | Kode |
+|---|---|---|
+| Stok dan nilainya dipisah per barang, gudang, dan project | Biaya satu project tidak terbawa ke project lain | BR-OPS-004 |
+| Barang keluar dinilai dengan harga rata-rata yang berjalan | Nilai stok tidak bergantung pada barang mana yang diambil lebih dulu | CFG-ST01, BR-OPS-005 |
+| Stok tidak boleh minus pada tanggal mana pun | Barang yang tidak ada tidak bisa dikeluarkan | CFG-ST02, BR-OPS-007 |
+| Setiap mutasi yang bernilai langsung membentuk jurnal. Bila jurnalnya ditolak, mutasinya juga batal | Nilai stok di gudang selalu sama dengan neraca | CFG-ST03, BR-OPS-011 |
+| Hasil opname melewati tiga orang: petugas gudang menghitung, Kepala Gudang memeriksa, Manager Accounting menyetujui | Yang menghitung tidak bisa mengesahkan hitungannya sendiri | OPS-SOD-05, FR-ST-009 |
+| Setiap selisih opname wajib diberi alasan | Barang hilang, rusak, dan salah hitung bisa dibedakan | OPS-VAL-032 |
+| Barang pindah antar-PT dicatat sebagai piutang dan utang antar-PT senilai harga pokok, langsung di kedua PT | Pembukuan kedua PT selalu cocok | D-OPS-09, D-ORG-18 |
+| Barang pindah antar-project dalam satu PT dicatat lewat rekening antar-project | Pembukuan tiap project tetap seimbang | BR-OPS-018 |
+| Transaksi bertanggal mundur lebih dari 7 hari hanya bisa dilakukan Kepala Gudang | Nilai stok yang sudah dilaporkan tidak mudah berubah | CFG-ST07, BR-OPS-021 |
+| Catatan stok tidak pernah dihapus. Kesalahan dibatalkan dengan catatan balik | Bisa diperiksa auditor | BR-OPS-013 |
+
+## Nilai yang perlu ditetapkan
+
+**Status:** *Ditetapkan* berarti sudah diputuskan. *Rekomendasi* berarti nilai awal yang diusulkan dan masih menunggu persetujuan pemilik keputusan. *Sebagian ditetapkan* berarti baru sebagian isinya yang diputuskan. Tanda 🔒 berarti sulit atau tidak bisa diubah setelah dipakai.
+
+| Kode | Parameter | Pilihan | Nilai | Status | Pemilik keputusan |
+|---|---|---|---|---|---|
+| CFG-ST01 🔒 | Metode valuasi default | MOVING_AVERAGE / FIFO per barang | Rata-rata bergerak; FIFO boleh per barang sebelum transaksi pertama (P1) — **Ditetapkan (7 Des 2026, penerapan usulan)** (OQ-OPS-01). Kunci saldo dan valuasi = item + gudang + project (BR-OPS-004) | Ditetapkan 7 Des 2026 | Finance Controller |
+| CFG-ST02 | Izinkan stok negatif | Ya / Tidak | Tidak — **Ditetapkan (7 Des 2026, penerapan usulan)** (OQ-OPS-06) | Ditetapkan 7 Des 2026 | Finance Controller |
+| CFG-ST03 🔒 | Persediaan perpetual (jurnal GL setiap mutasi bernilai) | Ya / Tidak | Ya — **Ditetapkan (7 Des 2026, penerapan usulan)** (D-OPS-05) | Ditetapkan 7 Des 2026 | Finance Controller |
+| CFG-ST04 | Batas kapitalisasi barang FIXED_ASSET per unit | Nominal (Rp) | **Rp 500.000 — Ditetapkan (7 Des 2026, penerapan usulan)**, mengikuti praktik GFC; boleh diubah klien. ≥ batas: D 1210 / K 2155; < batas: beban | Ditetapkan 7 Des 2026 | Finance Controller |
+| CFG-ST05 | Frekuensi opname dan pembekuan transaksi saat opname | Frekuensi per gudang; pembekuan Ya / Tidak per opname | Pembekuan dapat diaktifkan per opname (P1, FR-ST-010); frekuensi opname — **Perlu konfirmasi** (tidak ada nilai usulan) | Perlu konfirmasi | Kepala Gudang + Controller |
+| CFG-ST06 | Lacak batch dan serial | Batch Ya / Tidak; serial Ya / Tidak; kedaluwarsa Blokir / Peringatan | Batch mulai P1, serial P2, baris per serial (OQ-OPS-03, QD-OPS-09) — **Ditetapkan (7 Des 2026, penerapan usulan)**; batch kedaluwarsa memblokir pengeluaran | Ditetapkan 7 Des 2026 | Kepala Gudang |
+| CFG-ST07 | Batas hari transaksi stok mundur tanggal tanpa `stock.backdate` | Hari | 7 hari; pemegang `stock.backdate` = `STOCK_MANAGER` — **Ditetapkan (7 Des 2026, penerapan usulan)** (OQ-OPS-22) | Ditetapkan 7 Des 2026 | Finance Controller |
+| CFG-ST08 | Ambang nilai selisih opname yang butuh persetujuan `APPROVER` tambahan | Nominal (Rp) dan/atau % | Wadah parameter, boleh kosong. Penyetuju opname tingkat pertama = **Manager Accounting** (diputuskan 16 Des 2026, DOC-25 §5 A10); ambang ini untuk eskalasi ke Controller/Direksi; nilai **Perlu konfirmasi** | Sebagian ditetapkan | Controller |
+
+## Pemisahan tugas
+
+| Kode | Aturan |
+|---|---|
+| OPS-SOD-05 | Penghitung/pembuat Stock Reconciliation tidak dapat memverifikasi atau menyetujuinya; verifikator (kepala gudang) dan penyetuju (Manager Accounting) harus orang berbeda (16 Des 2026) |
+
+## Sumber
+
+[DOC-10](../../panduan/Buku-Kerja-Konfigurasi_DOC-10.md) §2 dan [DOC-09](https://github.com/itdepartementisykariman/Alirgo/blob/functional-architectures/sisi-teknis/acuan/spesifikasi/Spesifikasi-Fungsional_DOC-09.md) §5.

@@ -1,15 +1,28 @@
 # Sisi Bisnis
 
-Dokumen bisnis Alirgo: kebutuhan, alur proses, hasil meeting, aturan, dan panduan. Dokumen teknis (ERD, database, diagram, spesifikasi) ada di branch [`functional-architectures`](https://github.com/itdepartementisykariman/Alirgo/tree/functional-architectures/sisi-teknis).
+Dokumen bisnis Alirgo untuk Finance, Accounting, Manajemen, dan kepala divisi. Dokumen teknis (ERD, spesifikasi, arsitektur) ada di branch [`functional-architectures`](https://github.com/itdepartementisykariman/Alirgo/tree/functional-architectures/sisi-teknis).
 
 ## Per modul
 
-Mulai dari modul yang ingin dibaca. Dokumen sedang dipindah satu per satu dari format per jenis (`DOC-xx`) ke format per modul.
+Mulai dari modul yang berhubungan dengan pekerjaan Anda. Kolom terakhir menunjukkan berapa pertanyaan yang masih menunggu jawaban bisnis.
 
-| Modul | Milestone | Buka |
+| Modul | Buka | Perlu dijawab |
 |---|---|---|
-| Fondasi: pembulatan, PT, tahun buku, dan akses user | M1 | [alur](modul/fondasi/alur.md) · [aturan](modul/fondasi/aturan.md) · [keputusan](modul/fondasi/keputusan.md) |
-| Modul lain | M0, M2–M17 | Belum dipindah, pakai dokumen acuan di bawah |
+| Platform: audit, bahasa, dan akses dukungan | [alur](modul/platform/alur.md) · [aturan](modul/platform/aturan.md) · [keputusan](modul/platform/keputusan.md) | 8 |
+| Fondasi: login, setup awal, PT, tahun buku, dan akses user | [alur](modul/fondasi/alur.md) · [aturan](modul/fondasi/aturan.md) · [keputusan](modul/fondasi/keputusan.md) | 6 |
+| Akun, Cost Center, dimensi, dan penomoran | [alur](modul/akun-dimensi/alur.md) · [aturan](modul/akun-dimensi/aturan.md) · [keputusan](modul/akun-dimensi/keputusan.md) | 9 |
+| Struktur organisasi dan PT baru | [alur](modul/organisasi/alur.md) · [aturan](modul/organisasi/aturan.md) · [keputusan](modul/organisasi/keputusan.md) | 9 |
+| Voucher, persetujuan, dan posting | [alur](modul/voucher/alur.md) · [aturan](modul/voucher/aturan.md) · [keputusan](modul/voucher/keputusan.md) | 13 |
+| Laporan dan dashboard | [alur](modul/laporan/alur.md) · [aturan](modul/laporan/aturan.md) · [keputusan](modul/laporan/keputusan.md) | 10 |
+| Saldo awal dan tutup buku | [alur](modul/tutup-buku/alur.md) · [aturan](modul/tutup-buku/aturan.md) · [keputusan](modul/tutup-buku/keputusan.md) | 10 |
+| Integrasi dan rekonsiliasi transaksi | [alur](modul/integrasi/alur.md) · [aturan](modul/integrasi/aturan.md) · [keputusan](modul/integrasi/keputusan.md) | 8 |
+| Rekening bank dan rekonsiliasi | [alur](modul/bank/alur.md) · [aturan](modul/bank/aturan.md) · [keputusan](modul/bank/keputusan.md) | 12 |
+| Master data operasional | [alur](modul/master-data/alur.md) · [aturan](modul/master-data/aturan.md) · [keputusan](modul/master-data/keputusan.md) | 8 |
+| Stok, opname, dan valuasi | [alur](modul/stok/alur.md) · [aturan](modul/stok/aturan.md) · [keputusan](modul/stok/keputusan.md) | 8 |
+| Pembelian | [alur](modul/pembelian/alur.md) · [aturan](modul/pembelian/aturan.md) · [keputusan](modul/pembelian/keputusan.md) | 14 |
+| Penjualan | [alur](modul/penjualan/alur.md) · [aturan](modul/penjualan/aturan.md) · [keputusan](modul/penjualan/keputusan.md) | 9 |
+| Faktur dan pembayaran | [alur](modul/faktur-pembayaran/alur.md) · [aturan](modul/faktur-pembayaran/aturan.md) · [keputusan](modul/faktur-pembayaran/keputusan.md) | 13 |
+| SPK dan Voucher Pengeluaran | [alur](modul/spk-pengeluaran/alur.md) · [aturan](modul/spk-pengeluaran/aturan.md) · [keputusan](modul/spk-pengeluaran/keputusan.md) | 15 |
 
 | File | Menjawab |
 |---|---|
@@ -17,21 +30,18 @@ Mulai dari modul yang ingin dibaca. Dokumen sedang dipindah satu per satu dari f
 | `aturan.md` | Aturan yang dijalankan sistem dan nilai yang perlu ditetapkan |
 | `keputusan.md` | Apa yang sudah diputuskan dan apa yang masih perlu dijawab |
 
-## Dokumen acuan (`DOC-xx`)
+Satu pertanyaan bisa muncul di beberapa modul bila jawabannya memengaruhi semuanya.
+
+## Isi folder
 
 | Folder | Isi |
 |---|---|
-| [01-kebutuhan-bisnis](01-kebutuhan-bisnis) | DOC-01 BRD, DOC-13 struktur organisasi, profil bisnis |
-| [02-alur-proses](02-alur-proses) | DOC-05 alur As-Is dan To-Be, lima Kartu Alur, perbandingan alur procurement lama dan baru, kartu alur GFC |
-| [03-hasil-meeting](03-hasil-meeting) | DOC-23 review Finance, DOC-25 keputusan dan pertanyaan terbuka, DOC-26 notulen Procurement, daftar pertanyaan Finance |
-| [04-aturan-konfigurasi](04-aturan-konfigurasi) | DOC-10 parameter, aturan, dan panduan setup |
-| [05-panduan](05-panduan) | DOC-11 SOP dan user manual, DOC-14 register versi dokumen, DOC-21 glosarium |
-| [06-ringkasan-awam](06-ringkasan-awam) | Ringkasan PDF untuk pembaca non-teknis; dapat tertinggal dari dokumen utama |
-| [07-bahan-procurement](07-bahan-procurement) | Flow chart dan form dari tim Procurement |
-| [08-rencana-kerja](08-rencana-kerja) | Task list ALIRGO_ERP |
+| [modul](modul) | Satu folder per modul, seperti tabel di atas |
+| [alur-proses](alur-proses) | Alur lama dan baru, lima Kartu Alur, perbandingan alur procurement, kartu alur GFC |
+| [hasil-meeting](hasil-meeting) | Review proses Finance, notulen Procurement, daftar keputusan dan pertanyaan terbuka |
+| [panduan](panduan) | SOP dan panduan pengguna, buku kerja konfigurasi, glosarium, daftar versi dokumen |
+| [ringkasan-awam](ringkasan-awam) | Ringkasan PDF per 9 Desember 2026. Sebagian keputusan sesudah tanggal itu belum masuk, jadi pakai `keputusan.md` untuk yang terbaru |
+| [acuan](acuan/README.md) | Kebutuhan bisnis, struktur organisasi, bahan dari tim Procurement, dan daftar asal dokumen |
+| [rencana-kerja](rencana-kerja) | Daftar tugas Alirgo |
 
-Keputusan terbaru lintas modul ada di [DOC-25](03-hasil-meeting/DOC-25_REG_Telaah-AL20-35-dan-Inventaris-Data.md) §5.1 dan pertanyaan terbuka di §7. File HTML perlu diunduh dulu, lalu dibuka di browser; Kartu Alur memerlukan `kartu-glosarium.js` di folder yang sama.
-
-## Sumber
-
-Folder `01` sampai `08` disalin dari repositori ERP_Architectures, commit `25d9262` (17 Des 2026), ditambah Alur-Procurement-Lama-vs-Baru yang belum di-commit di sana. Isinya tidak diubah, kecuali tautan antar-dokumen yang disesuaikan dengan folder baru. Folder `modul` disusun dari dokumen-dokumen itu.
+Keputusan terbaru lintas modul ada di [Keputusan dan Pertanyaan Terbuka](hasil-meeting/Keputusan-dan-Pertanyaan-Terbuka_DOC-25.md) §5.1 dan §7. File HTML perlu diunduh dulu, lalu dibuka di browser. Kartu Alur memerlukan `kartu-glosarium.js` di folder yang sama.

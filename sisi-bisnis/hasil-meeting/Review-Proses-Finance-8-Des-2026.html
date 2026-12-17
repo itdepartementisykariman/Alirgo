@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="version" content="0.4">
+<title>Finance &amp; Accounting Business Process Review — ISYKARIMAN GROUP</title>
+<style>
+:root{--bg:#f6f7f9;--panel:#fff;--line:#e3e7ec;--fg:#14202b;--muted:#5d6a76;--accent:#1f6feb;--accent-soft:#eaf2ff;
+--ok:#1a7f4b;--ok-soft:#e8f6ee;--part:#9a6700;--part-soft:#fff6dd;--new:#6639ba;--new-soft:#f1ebfc;--bad:#c0362c;--bad-soft:#fdecea;
+--l1:#eef4ff;--l2:#f3f9f1;--l3:#fff7ea;--l4:#f6f0ff;--l5:#eef8fa;--l6:#fdf0f3;
+--font:'Inter',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;--mono:'JetBrains Mono',Consolas,monospace}
+[data-theme=dark]{--bg:#0d1217;--panel:#141b22;--line:#26313b;--fg:#e6ebef;--muted:#98a4af;--accent:#6aa8ff;--accent-soft:#16253b;
+--ok:#4ccf8a;--ok-soft:#12291d;--part:#e3b341;--part-soft:#2a2410;--new:#b79cff;--new-soft:#221a36;--bad:#ff7b72;--bad-soft:#331816;
+--l1:#14202f;--l2:#13221a;--l3:#2a2213;--l4:#1f1a2e;--l5:#132429;--l6:#2c1820;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 var(--font)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+header{padding:40px 0 18px}
+.eyebrow{font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(26px,3.4vw,36px);line-height:1.15;margin:8px 0 10px}
+.lead{color:var(--muted);max-width:80ch;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:14px;font-size:13px;color:var(--muted)}
+.meta b{color:var(--fg)}
+.warn{margin-top:16px;background:var(--part-soft);border:1px solid color-mix(in srgb,var(--part) 35%,transparent);border-radius:10px;padding:10px 14px;font-size:14px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px;align-items:center}
+nav a{flex:none;padding:5px 12px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:500}
+nav a:hover{background:var(--panel);color:var(--fg)}
+nav button{margin-left:auto;flex:none;font:500 12.5px var(--font);color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
+section{padding:34px 0 6px}
+h2{font-size:22px;margin:0 0 4px}
+h2 small{font:600 12px var(--mono);color:var(--accent);display:block;letter-spacing:.06em;margin-bottom:2px}
+h3{font-size:16px;margin:22px 0 8px}
+.sub{color:var(--muted);margin:0 0 16px;max-width:85ch}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:12px 0}
+.grid{display:grid;gap:12px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;transition:.15s;text-align:left;font:inherit;color:inherit}
+.kpi:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.06)}
+.kpi b{display:block;font-size:28px;line-height:1.1}
+.kpi span{font-size:13px;color:var(--muted)}
+.kpi i{display:block;font-style:normal;font-size:11.5px;color:var(--accent);margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font:600 11px var(--font);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 60%,var(--panel))}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.tag{display:inline-block;font:600 11px var(--font);padding:2px 9px;border-radius:999px;white-space:nowrap}
+.t-ok{background:var(--ok-soft);color:var(--ok)}.t-set{background:var(--accent-soft);color:var(--accent)}.t-hold{background:var(--bg);color:var(--muted);border:1px solid var(--line)}.t-part{background:var(--part-soft);color:var(--part)}.t-new{background:var(--new-soft);color:var(--new)}.t-bad{background:var(--bad-soft);color:var(--bad)}
+code{font:12.5px var(--mono);background:var(--bg);padding:1px 5px;border-radius:4px}
+/* swimlane */
+.swim{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
+.lane{display:grid;grid-template-columns:150px 1fr;min-height:74px;border-bottom:1px solid var(--line)}
+.lane:last-child{border-bottom:0}
+.lane .ln{display:flex;align-items:center;padding:8px 12px;font:600 12.5px var(--font);border-right:1px solid var(--line)}
+.lane .lc{display:grid;align-items:center;padding:10px 6px;column-gap:28px}
+.step{position:relative;z-index:2;background:var(--panel);border:1.5px solid var(--accent);border-radius:9px;padding:7px 9px;font-size:12.5px;line-height:1.35;cursor:pointer;transition:.15s}
+.step:hover{box-shadow:0 0 0 3px var(--accent-soft)}
+.step.dec{border-style:dashed;border-color:var(--part)}
+.step.end{border-color:var(--ok)}
+.step.pain{border-color:var(--bad)}
+.step small{display:block;color:var(--muted);font-size:11px}
+svg.arrows{position:absolute;inset:0;pointer-events:none;z-index:1}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted);margin:8px 0 0}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-2px;border:1.5px solid var(--accent)}
+.legend .lg-dec::before{border-style:dashed;border-color:var(--part)}.legend .lg-end::before{border-color:var(--ok)}.legend .lg-pain::before{border-color:var(--bad)}
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative;margin:18px 0 6px}
+.tl::before{content:"";position:absolute;left:4%;right:4%;top:23px;height:3px;background:linear-gradient(90deg,var(--accent),var(--ok) 70%,var(--bad))}
+.tl div{position:relative;text-align:center;padding:0 6px;font-size:13px}
+.tl div b{display:inline-block;background:var(--panel);border:2px solid var(--accent);border-radius:999px;padding:4px 10px;font:600 12.5px var(--mono);position:relative;z-index:1}
+.tl div.late b{border-color:var(--bad);color:var(--bad)}
+.tl div p{margin:8px 0 0;color:var(--muted)}
+/* dims */
+.dims{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.dim{border-radius:10px;padding:10px;font-size:12.5px;border:1px solid var(--line)}
+.dim b{display:block;font-size:13.5px}
+.flowh{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.flowh .nd{flex:1;min-width:130px;background:var(--panel);border:1.5px solid var(--accent);border-radius:10px;padding:9px 10px;font-size:13px}
+.flowh .nd b{display:block}
+.flowh .ar{align-self:center;color:var(--muted);font-size:18px}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.filters button{font:500 12.5px var(--font);border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:999px;padding:4px 12px;cursor:pointer}
+.filters button.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.road{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.road .ph{border-radius:12px;padding:14px;border:1px solid var(--line);background:var(--panel)}
+.road .ph h4{margin:0 0 6px;font-size:14px}
+.road ul{margin:0;padding-left:18px;font-size:13px}
+dialog{border:1px solid var(--line);border-radius:14px;padding:0;max-width:640px;width:92vw;background:var(--panel);color:var(--fg)}
+dialog::backdrop{background:rgba(10,15,20,.45)}
+dialog .dh{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+dialog .dh h4{margin:0;font-size:16px}
+dialog .db{padding:14px 18px;max-height:65vh;overflow:auto;font-size:14px}
+dialog button.x{border:0;background:none;font-size:20px;cursor:pointer;color:var(--muted)}
+footer{color:var(--muted);font-size:12.5px;padding:30px 0 50px}
+@media(max-width:820px){.dims{grid-template-columns:repeat(2,1fr)}.cols2,.road{grid-template-columns:1fr}.lane{grid-template-columns:96px 1fr}}
+@media print{nav,.kpi i,#themeBtn{display:none}body{background:#fff}.card,.swim{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="eyebrow">DOC-23 · Discovery Finance · Versi 0.4</div>
+  <h1>Finance &amp; Accounting Business Process Review</h1>
+  <p class="lead">Kondisi proses Finance dan Accounting saat ini (As-Is), masalahnya, kebutuhan ERP, dan perbandingannya dengan rancangan baseline di folder DOC. Disusun dari diskusi bersama Bu Meta (Finance).</p>
+  <div class="meta"><span><b>Tanggal</b> 8 Desember 2026</span><span><b>Status</b> Draft discovery, belum disetujui</span><span><b>Sumber resmi</b> <code>Review-Proses-Finance_DOC-23.md</code></span></div>
+  <div class="warn"><b>Bukan keputusan.</b> Semua usulan di sini perlu divalidasi Finance, Accounting, Operational, Sales, Purchasing, DBO, dan manajemen. Perbedaan dengan baseline tidak mengubah keputusan yang sudah ditetapkan sampai disetujui.</div>
+</header>
+
+<nav><div class="wrap">
+  <a href="#ringkas">Ringkasan</a><a href="#struktur">Struktur</a><a href="#cashin">Cash In</a><a href="#cashout">Cash Out</a><a href="#cashflow">Cash Flow</a><a href="#proyek">RAB &amp; Lahan</a><a href="#aset">Aset</a><a href="#gym">Gym</a><a href="#gap">Kesenjangan</a><a href="#breq">Kebutuhan</a><a href="#oq">Pertanyaan</a><a href="#roadmap">Tahapan</a>
+  <button id="themeBtn" type="button">Tema gelap</button>
+</div></nav>
+
+<main class="wrap">
+
+<section id="ringkas">
+  <h2><small>01</small>Ringkasan</h2>
+  <p class="sub">Arah yang dibahas, satu ERP terpusat dan multi-company dengan laporan per PT, <b>sejalan</b> dengan baseline DOC. Kebutuhan baru terbesar ada di Cash In (PPJB dan deposit), Cash Out (pengajuan dan jadwal bayar), cash flow, RAB, stok lahan, dan aset tetap. Klik kartu untuk melihat rinciannya.</p>
+  <div class="grid g4" id="kpis"></div>
+  <div class="card">
+    <h3 style="margin-top:0">Kondisi saat ini</h3>
+    <div class="grid g4" style="font-size:13.5px">
+      <div><b>Excel</b><br><span style="color:var(--muted)">Buku piutang, rekonsiliasi, cost control</span></div>
+      <div><b>WhatsApp</b><br><span style="color:var(--muted)">Perubahan site plan dan data operasional</span></div>
+      <div><b>Dokumen fisik</b><br><span style="color:var(--muted)">Voucher dan lampiran pembayaran</span></div>
+      <div><b>Input manual</b><br><span style="color:var(--muted)">±100 cabang, ±40 personel Finance</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="struktur">
+  <h2><small>02</small>Struktur dan dimensi organisasi</h2>
+  <p class="sub">Notulen meminta enam dimensi dibedakan. PT, BU, cabang, dan project <b>bukan</b> satu kategori: satu PT bisa punya banyak cabang/project, dan satu project bisa melibatkan beberapa PT.</p>
+  <div class="dims">
+    <div class="dim" style="background:var(--l1)"><b>Legal Entity / PT</b>Pisah buku dan laporan per badan hukum<br><span class="tag t-ok">Sejalan · D-ORG-01</span></div>
+    <div class="dim" style="background:var(--l2)"><b>Business Unit</b>Jenis bisnis: Gym, Export<br><span class="tag t-ok">Ada · BU</span></div>
+    <div class="dim" style="background:var(--l3)"><b>Branch</b>Lokasi cabang (±100)<br><span class="tag t-part">Sebagian · FIN-G-15</span></div>
+    <div class="dim" style="background:var(--l4)"><b>Project</b>Aktivitas dan anggaran<br><span class="tag t-ok">Ada · dimensi wajib</span></div>
+    <div class="dim" style="background:var(--l5)"><b>Site</b>Lokasi operasional<br><span class="tag t-part">Sebagian · dimensi dinamis</span></div>
+    <div class="dim" style="background:var(--l6)"><b>Department</b>Kelompok aktivitas<br><span class="tag t-part">Sebagian · Cost Center</span></div>
+  </div>
+  <div class="cols2" style="margin-top:12px">
+    <div class="card"><h3 style="margin-top:0">Struktur yang disebut di diskusi</h3>
+      <div class="flowh"><div class="nd"><b>Head Office</b>Finance &amp; Accounting HO</div><div class="ar">→</div><div class="nd"><b>DBO</b>sebagian cabang</div><div class="ar">→</div><div class="nd"><b>Cabang / Unit</b>Project / Site</div></div>
+      <p style="font-size:13px;color:var(--muted);margin:10px 0 0">Sebagian cabang langsung di bawah HO. Bisnis baru diuji pasar ±3 bulan sebelum menjadi cabang/project mandiri.</p></div>
+    <div class="card"><h3 style="margin-top:0">Baseline DOC</h3>
+      <div class="flowh"><div class="nd"><b>Organisasi</b></div><div class="ar">→</div><div class="nd"><b>BU</b></div><div class="ar">→</div><div class="nd"><b>Project</b>› sub-project</div></div>
+      <p style="font-size:13px;color:var(--muted);margin:10px 0 0">Tingkat DBO/Sub BU dihapus (D-ORG-16). PT ditugaskan ke project, banyak-ke-banyak. <span class="tag t-set">Ditetapkan: DBO adalah role (D-ORG-19)</span> <span class="tag t-part">Terbuka: model cabang</span></p></div>
+  </div>
+</section>
+
+<section id="cashin">
+  <h2><small>03</small>Cash In — penerimaan dana</h2>
+  <p class="sub">Booking fee dan DP <b>belum pendapatan</b> selama PPJB belum ditandatangani. Saat ini buku piutang dan rekonsiliasi dikerjakan di Excel. Klik kotak untuk catatan.</p>
+  <div class="swim" id="swimIn"></div>
+  <div class="legend"><span>Langkah</span><span class="lg-dec">Keputusan</span><span class="lg-pain">Titik masalah</span><span class="lg-end">Hasil</span></div>
+  <div class="card">
+    <h3 style="margin-top:0">Perlakuan penerimaan</h3>
+    <table><tr><th>Kondisi</th><th>Perlakuan (As-Is)</th><th>Baseline DOC</th></tr>
+    <tr><td>Booking fee, belum PPJB</td><td>Titipan / deposit pelanggan</td><td rowspan="2">Uang muka pelanggan via Payment Entry terhadap SO ke akun 2120 (FR-SL-006). Status PPJB belum ada. <span class="tag t-part">Sebagian</span></td></tr>
+    <tr><td>DP dibayar, belum PPJB</td><td>Uang muka pelanggan</td></tr>
+    <tr><td>PPJB ditandatangani</td><td>Diproses sebagai penjualan</td><td>Pemicu pengakuan dari PPJB belum ada <span class="tag t-new">Baru</span></td></tr></table>
+    <p style="font-size:13px;color:var(--muted);margin:8px 0 0">Akun dan jurnal resmi perlu dikonfirmasi Accounting (OQ-FIN-07).</p>
+  </div>
+</section>
+
+<section id="cashout">
+  <h2><small>04</small>Cash Out — pengeluaran dana</h2>
+  <p class="sub">Proses berjalan: <b>Finance</b> memeriksa dan membayar, lalu Accounting mencatat. Accounting bukan pemeriksa pertama. Ini berbeda dengan rancangan DOC yang menetapkan Payment Entry hanya oleh Accountant.</p>
+  <h3>Siklus bayar harian</h3>
+  <div class="tl">
+    <div><b>&lt; 10.00</b><p>Cabang/store kirim pengajuan</p></div>
+    <div><b>±10.30</b><p>Finance kumpulkan &amp; rangkum</p></div>
+    <div><b>+30 mnt</b><p>Pemeriksaan &amp; approval Pak Bun</p></div>
+    <div><b>11.00–12.00</b><p>Finance membayar</p></div>
+    <div class="late"><b>s.d. 13.00</b><p>Mundur bila pengajuan terlambat</p></div>
+  </div>
+  <div class="swim" id="swimOut" style="margin-top:18px"></div>
+  <div class="cols2" style="margin-top:12px">
+    <div class="card"><h3 style="margin-top:0">Usulan dari diskusi</h3><ul style="margin:0;padding-left:18px;font-size:14px">
+      <li>Voucher dan semua lampiran tampil di <b>satu halaman</b>.</li><li>Draft belum dianggap diajukan; requester tidak bisa menyetujui sendiri.</li>
+      <li>Approve/reject <b>dengan alasan</b> yang tercatat.</li><li>Workflow dibedakan per jenis: utang vendor, operasional, reimbursement.</li>
+      <li>Jadwal bayar per kategori (belum final).</li></ul></div>
+    <div class="card"><h3 style="margin-top:0">Yang perlu diputuskan</h3>
+      <p style="margin:0 0 8px;font-size:14px"><span class="tag t-bad">FIN-G-01</span> Siapa membuat Payment Entry: Finance (As-Is) atau Accountant (DOC-22 F-04)?</p>
+      <p style="margin:0 0 8px;font-size:14px"><span class="tag t-bad">FIN-G-02</span> Verifikasi Accounting sebelum bayar: hanya untuk utang vendor, atau semua?</p>
+      <p style="margin:0;font-size:14px"><span class="tag t-new">FIN-G-03</span> Payment Request untuk pengeluaran non-PO belum ada di DOC.</p></div>
+  </div>
+</section>
+
+<section id="cashflow">
+  <h2><small>05</small>Dua jenis cash flow</h2>
+  <p class="sub">Keduanya harus ada di ERP, tetapi <b>tidak disatukan</b> menjadi satu proses.</p>
+  <div class="cols2">
+    <div class="card" style="border-top:4px solid var(--accent)"><h3 style="margin-top:0">Finance — Forecast</h3>
+      <div class="flowh"><div class="nd"><b>Awal bulan</b>Proyeksi IT, HR, HO, cabang, project</div><div class="ar">+</div><div class="nd"><b>Pemasukan</b>Sales, unit bisnis, penjualan unit</div><div class="ar">→</div><div class="nd"><b>Surplus / defisit</b>Lampiran rapat bulanan</div></div>
+      <p style="font-size:13px;color:var(--muted);margin:10px 0 0">Data proyeksi · masa depan · perencanaan likuiditas</p></div>
+    <div class="card" style="border-top:4px solid var(--ok)"><h3 style="margin-top:0">Accounting — Statement</h3>
+      <div class="flowh"><div class="nd"><b>Transaksi aktual</b>Buku besar</div><div class="ar">→</div><div class="nd"><b>Metode</b>Langsung / tidak langsung</div><div class="ar">→</div><div class="nd"><b>Laporan arus kas</b>Per PT, cabang, unit</div></div>
+      <p style="font-size:13px;color:var(--muted);margin:10px 0 0">Data aktual · periode lampau · pelaporan keuangan</p></div>
+  </div>
+  <p style="font-size:13.5px"><span class="tag t-new">FIN-G-08</span> Baseline DOC belum punya forecast maupun laporan arus kas. Dibandingkan dengan forecast: <b>actual vs forecast</b> dan posisi kas.</p>
+</section>
+
+<section id="proyek">
+  <h2><small>06</small>RAB, cost control, dan stok lahan</h2>
+  <h3>Cost control</h3>
+  <div class="flowh"><div class="nd"><b>RAB</b>Finance + Operational</div><div class="ar">→</div><div class="nd"><b>Progres mingguan</b>"Proof of S" (istilah perlu konfirmasi)</div><div class="ar">→</div><div class="nd"><b>Input Cost Control</b>Finance</div><div class="ar">→</div><div class="nd"><b>Budget vs Actual</b>Varians</div><div class="ar">→</div><div class="nd" style="border-color:var(--ok)"><b>Laporan</b>Pendukung Accounting</div></div>
+  <h3>Aliran informasi perubahan site plan</h3>
+  <div class="swim" id="swimLand"></div>
+  <div class="cols2" style="margin-top:12px">
+    <div class="card"><h3 style="margin-top:0">Contoh perubahan</h3><ul style="margin:0;padding-left:18px;font-size:14px"><li>Kavling 100 m² dipecah menjadi 2 × 50 m²: luas sama, jumlah unit berubah.</li><li>Erosi, laut, atau tebing mengurangi lahan jual di project wisata.</li><li>Pelebaran jalan mengurangi lahan komersial, menambah fasilitas.</li></ul></div>
+    <div class="card"><h3 style="margin-top:0">Tidak semua tanah dijual</h3><ul style="margin:0;padding-left:18px;font-size:14px"><li>Jalan, fasum, fasos, lapangan, kebutuhan operasional.</li><li>Perlu dibedakan: lahan persediaan (dijual) vs lahan aset/penggunaan lain.</li><li>Klasifikasi akuntansi final: <b>Perlu konfirmasi</b> Accounting.</li></ul></div>
+  </div>
+</section>
+
+<section id="aset">
+  <h2><small>07</small>Aset tetap</h2>
+  <p class="sub">Perusahaan sulit menjawab: aset masih ada? di cabang mana? siapa pemegangnya? masih berfungsi? Baseline DOC hanya mencatat pengakuan awal aset; depresiasi dan modul aset penuh ada di P2.</p>
+  <div class="flowh">
+    <div class="nd"><b>1. Pengadaan</b>Purchasing</div><div class="ar">→</div><div class="nd"><b>2. Register</b>Asset ID, tag QR</div><div class="ar">→</div><div class="nd"><b>3. Penempatan</b>Cabang, departemen, pemegang</div><div class="ar">→</div><div class="nd"><b>4. Depresiasi</b>Parameter Accounting, jurnal bulanan</div><div class="ar">→</div><div class="nd"><b>5. Audit fisik</b>6 / 12 bulan</div><div class="ar">→</div><div class="nd" style="border-color:var(--ok)"><b>6. Mutasi / disposal</b>Lokasi, kondisi, status</div>
+  </div>
+  <div class="card"><table><tr><th>Departemen</th><th>Peran yang diusulkan (perlu konfirmasi)</th></tr>
+  <tr><td>Purchasing</td><td>Pengadaan aset</td></tr><tr><td>Finance</td><td>Administrasi dan monitoring data aset</td></tr><tr><td>Accounting</td><td>Klasifikasi, valuasi, depresiasi, jurnal</td></tr><tr><td>Operational</td><td>Penggunaan dan pemeliharaan</td></tr><tr><td>HR</td><td>Penugasan ke karyawan dan serah terima</td></tr></table></div>
+</section>
+
+<section id="gym">
+  <h2><small>08</small>Gym dan kendali Finance terpusat</h2>
+  <p class="sub">Gym sudah mandiri dalam <b>pendanaan dan operasional</b> dengan PT sendiri, <b>PT Sinergi Pratama (GYM)</b>, tetapi Finance dan Accounting tetap di HO.</p>
+  <div class="swim" id="swimGym"></div>
+  <div class="card"><b>Prinsip kepemilikan transaksi.</b> Penjualan pribadi di lokasi Gym (mis. vitamin, dana ke rekening pribadi) bukan pendapatan PT Gym, seperti warung independen di depan Indomaret bukan pendapatan Indomaret. ERP mencatat berdasarkan entitas yang bertransaksi, bukan lokasi. <span class="tag t-ok">Sejalan · satu voucher satu PT</span></div>
+</section>
+
+<section id="gap">
+  <h2><small>09</small>Kesenjangan terhadap baseline DOC</h2>
+  <p class="sub">22 butir. Saring menurut status. Klik baris untuk rincian dan usulan tindak lanjut.</p>
+  <div class="filters" id="gapFilters"></div>
+  <div class="card" style="padding:0;overflow:auto"><table id="gapTable"></table></div>
+</section>
+
+<section id="breq">
+  <h2><small>10</small>Usulan kebutuhan bisnis (belum masuk baseline)</h2>
+  <div class="card" style="padding:0;overflow:auto"><table id="breqTable"></table></div>
+</section>
+
+<section id="oq">
+  <h2><small>11</small>Pertanyaan terbuka</h2>
+  <p class="sub">Yang paling mendesak ditandai merah: memengaruhi keputusan yang baru ditetapkan atau model struktur.</p>
+  <div class="card" style="padding:0;overflow:auto"><table id="oqTable"></table></div>
+</section>
+
+<section id="roadmap">
+  <h2><small>12</small>Usulan tahapan dari notulen</h2>
+  <p class="sub">Rekomendasi awal, bukan timeline yang disetujui.</p>
+  <div class="road">
+    <div class="ph" style="border-top:4px solid var(--accent)"><h4>Fase 1 · Fondasi &amp; kontrol</h4><ul><li>Master &amp; multi-company</li><li>Role &amp; permission</li><li>Cash In, deposit, AR</li><li>Cash Out &amp; approval</li><li>Dokumen &amp; rekonsiliasi bank</li></ul></div>
+    <div class="ph" style="border-top:4px solid var(--ok)"><h4>Fase 2 · Perencanaan &amp; project</h4><ul><li>Cash flow forecast</li><li>Budget departemen</li><li>RAB &amp; cost control</li><li>Actual vs budget</li></ul></div>
+    <div class="ph" style="border-top:4px solid var(--part)"><h4>Fase 3 · Aset &amp; inventory</h4><ul><li>Register &amp; tag aset</li><li>Transfer &amp; depresiasi</li><li>Audit fisik</li><li>Stok lahan/unit &amp; site plan</li></ul></div>
+    <div class="ph" style="border-top:4px solid var(--new)"><h4>Fase 4 · Integrasi &amp; laporan</h4><ul><li>Integrasi Gym &amp; Export</li><li>Laporan multi-entitas</li><li>Dashboard manajemen</li><li>Monitoring lintas cabang</li></ul></div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">Daftar pertanyaan untuk meeting lanjutan: <code>Daftar-Pertanyaan-Finance-8-Des-2026.html</code>. DOC-23 v0.2 · 8 Desember 2026 · Ringkasan bergambar dari <code>Review-Proses-Finance_DOC-23.md</code>. Bila berbeda, dokumen .md yang berlaku. Tidak memerlukan internet.</footer>
+
+<dialog id="dlg"><div class="dh"><h4 id="dlgT"></h4><button class="x" type="button" aria-label="Tutup">×</button></div><div class="db" id="dlgB"></div></dialog>
+
+<script>
+const ST={set:['Ditetapkan','t-set'],hold:['Ditahan','t-hold'],ok:['Sejalan','t-ok'],part:['Sebagian','t-part'],new:['Baru','t-new'],bad:['Bertentangan','t-bad']};
+const tag=s=>`<span class="tag ${ST[s][1]}">${ST[s][0]}</span>`;
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const dlg=document.getElementById('dlg');
+function openDlg(t,html){document.getElementById('dlgT').textContent=t;document.getElementById('dlgB').innerHTML=html;dlg.showModal();}
+dlg.querySelector('.x').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
+
+const GAP=[
+['FIN-G-01','Pelaku pembayaran','Finance memeriksa dan membayar; Accounting mencatat setelahnya','Payment Entry default hanya ACCOUNTANT (DOC-22 F-04, FSD §3.3)','bad','Putuskan pembuat Payment Entry. Opsi A: role Finance/Kasir HO membuat PE, Accounting verifikasi setelah bayar. Opsi B: tetap Accountant (perubahan proses). OQ-FIN-08'],
+['FIN-G-02','Verifikasi Accounting sebelum bayar','Belum berjalan; usulan, mungkin hanya utang vendor','Purchase Invoice diverifikasi Accounting dengan pencocokan tiga arah (FR-PU-010, OPS-SOD-03)','bad','Pertahankan untuk AP vendor; jenis lain dibedakan per kategori (BREQ-027)'],
+['FIN-G-03','Pengajuan bayar non-PO','Payment Request/Voucher untuk operasional, reimbursement, dengan lampiran di satu halaman','Hanya Direct Purchase ≤ Rp 500.000 dan Payment Entry','new','BREQ-027: dokumen Payment Request dengan kategori, lampiran, approval, status bayar'],
+['FIN-G-04','Jadwal pembayaran','Siklus harian, batas pengajuan 10.00; usulan hari per kategori','Tidak ada','new','Parameter batas waktu dan kalender bayar per kategori'],
+['FIN-G-05','PPJB, booking fee, DP','Titipan sampai PPJB ditandatangani; status booking/PPJB/DP/pelunasan','Uang muka pelanggan ke 2120 (FR-SL-006); tanpa PPJB dan status booking','part','BREQ-026; akun titipan vs uang muka perlu konfirmasi (OQ-FIN-07)'],
+['FIN-G-06','Penerimaan tanpa identitas','Diidentifikasi manual bersama Sales Admin','Rekonsiliasi dan jurnal dari mutasi (FD-26/FD-27); tanpa akun penampung','part','Usulan akun penampung dan antrean identifikasi'],
+['FIN-G-07','Kuitansi','Diterbitkan Finance setelah verifikasi','Format cetak/email belum ditetapkan (DOC-22 F-08)','new','Masukkan kuitansi penerimaan ke F-08'],
+['FIN-G-08','Cash flow','Forecast (Finance) dan statement (Accounting) terpisah','Tidak ada','new','BREQ-028'],
+['FIN-G-09','Aging piutang','Bucket belum diputuskan','RPT-OPS-09 umur piutang dan utang (P0)','ok','Bucket jadi parameter; tambah nomor PPJB/unit bila BREQ-026 disetujui'],
+['FIN-G-10','RAB dan cost control','Per project/tahap, progres mingguan, budget vs actual','Budgeting belum diputuskan masuk lingkup (BRD §5.2)','new','BREQ-029'],
+['FIN-G-11','Stok lahan/unit','Master unit, versi site plan, lahan jual vs non-jual','Inventory hanya barang (Item)','new','BREQ-030 dan workflow perubahan dari Surveyor/Operational'],
+['FIN-G-12','Aset tetap','Register, tag, transfer, audit fisik, depresiasi','Pengakuan awal 1210/2155; modul aset penuh P2','part','BREQ-031; pertimbangkan naik prioritas'],
+['FIN-G-13','COA','"Separate COA bila diperlukan"','COA tunggal grup (D-ORG-13)','set','Ditetapkan 9 Des 2026: COA tunggal sesuai DOC; buku dan laporan tetap terpisah per PT'],
+['FIN-G-14','DBO','HO › DBO › Cabang; DBO view-only','Tingkat DBO/Sub BU dihapus (D-ORG-16)','set','Ditetapkan: DBO adalah role, struktur mengikuti DOC (D-ORG-19). DBO mengajukan (staf) dan menyetujui (DBO), satu nama dua role. Persetujuan atas pengajuan sendiri ditahan (OQ-FIN-34); sistem tetap memblokir'],
+['FIN-G-15','Cabang, site, departemen','Dimensi terpisah dari project','Cabang GFC → project + gudang; dimensi dinamis dan Cost Center tersedia','part','Tetapkan sebagai dimensi atau node struktur. OQ-FIN-05'],
+['FIN-G-16','Akses Finance cabang','Finance cabang memegang 1–4 cabang','Hak transaksi per Company (BR-019)','part','Scope per cabang untuk Payment Request (BREQ-032)'],
+['FIN-G-17','Gym','PT Sinergi Pratama (GYM), dikonfirmasi; unit mandiri; penerimaan direkonsiliasi HO','Contoh dokumen: Project A1 / PT A1 (nama contoh); POS ringkasan harian (OQ-OPS-20)','part','Nama PT selesai. Sisa: posisi Gym BU atau project (OQ-FIN-02), mekanisme integrasi (OQ-FIN-12)'],
+['FIN-G-18','Transaksi pribadi di lokasi unit','Bukan pendapatan PT','Satu voucher satu PT (D-ORG-15)','ok','Kebijakan tertulis + SOP'],
+['FIN-G-19','Laporan gabungan vs konsolidasi','Perlu dibedakan','Label laporan manajemen, tanpa eliminasi fase 1 (BR-020, D-ORG-04)','ok','—'],
+['FIN-G-20','Satu platform multi-company','ERP terpusat, laporan per PT','D-ORG-01, D-ORG-10, A-ORG-01','ok','—'],
+['FIN-G-21','Approval dengan alasan','Requester ≠ approver, alasan tercatat','FD-09, SOD-01, Approval Inbox','ok','Tambah Payment Request ke Approval Inbox bila disetujui'],
+['FIN-G-22','Rekonsiliasi bank terpusat','Finance HO merekonsiliasi','GROUP_TREASURY tingkat Organisasi (D-ORG-03)','ok','Petakan Finance HO ke GROUP_TREASURY']];
+
+const BREQ=[
+['BREQ-026','Must','Cash In dan deposit pelanggan: status booking, PPJB, DP, pelunasan; titipan sampai PPJB; verifikasi dan kuitansi; identifikasi penerimaan'],
+['BREQ-027','Must','Cash Out terkendali: Payment Request per kategori, lampiran satu halaman, approval beralasan, status dan jadwal bayar'],
+['BREQ-028','Should','Cash flow: forecast bulanan, posisi kas, actual vs forecast, laporan arus kas aktual'],
+['BREQ-029','Should','RAB dan cost control: anggaran per project/tahap, progres mingguan, budget vs actual'],
+['BREQ-030','Should','Stok lahan dan unit: master unit, versi site plan, lahan jual vs non-jual, approval perubahan'],
+['BREQ-031','Should','Aset tetap: register, tag, lokasi, pemegang, audit fisik, depresiasi, disposal'],
+['BREQ-032','Should','Dimensi cabang/site/departemen dan akses Finance cabang per cabang'],
+['BREQ-033','Should','Integrasi penerimaan unit bisnis (Gym) tanpa input ulang, terekonsiliasi dengan bank']];
+
+const OQ=[
+['OQ-FIN-08','Siapa membuat Payment Entry? Jenis bayar mana yang wajib diverifikasi Accounting sebelum bayar?','Finance, Accounting, DBO',1],
+['OQ-FIN-02','PT Gym = PT Sinergi Pratama (GYM) sudah dikonfirmasi. Sisa: Gym = BU sendiri atau project?','Management',1],
+['OQ-FIN-34','[Ditahan] Bila DBO mengajukan sendiri, siapa yang menyetujui? Selama ditahan, sistem memblokir.','Management, Finance',0],
+['OQ-FIN-05','Cabang dimodelkan sebagai dimensi, project, atau node struktur?','Finance',1],
+['OQ-FIN-07','Pemicu dan jurnal resmi pengakuan pendapatan; akun titipan vs uang muka?','Accounting',1],
+['OQ-FIN-01','Daftar resmi PT yang masuk ERP?','Management, Accounting',0],
+['OQ-FIN-03','Mekanisme transaksi antar-PT yang berjalan sekarang?','Accounting',0],
+['OQ-FIN-06','Semua jenis PPJB beralur sama?','Sales, Legal, Finance',0],
+['OQ-FIN-10','Daftar approver per nilai dan jenis transaksi?','Management, Finance',0],
+['OQ-FIN-11','Pembayaran dijadwalkan per kategori? Batas 10.00 jadi aturan sistem?','Finance',0],
+['OQ-FIN-12','Sistem Gym menyediakan API atau hanya ekspor?','IT Gym',0],
+['OQ-FIN-13','Struktur transaksi dan laporan PT Export?','Finance, Export',0],
+['OQ-FIN-14','RAB per project, tahap, atau unit bisnis?','Finance, Operational',0],
+['OQ-FIN-15','Biaya aktual termasuk AP yang belum dibayar?','Finance, Accounting',0],
+['OQ-FIN-16','Istilah dan format resmi laporan "Proof of S"?','Operational',0],
+['OQ-FIN-17','Siapa berwenang menyetujui perubahan site plan?','Operational, Management',0],
+['OQ-FIN-18','Klasifikasi akuntansi lahan jual vs non-komersial?','Accounting',0],
+['OQ-FIN-19','Pemilik proses register dan audit fisik aset?','Finance, HR, Operational',0],
+['OQ-FIN-20','Kebijakan umur manfaat dan metode depresiasi?','Accounting',0],
+['OQ-FIN-21','Perlu konsolidasi formal (eliminasi) atau cukup laporan manajemen?','Management',0],
+['OQ-FIN-22','Alur jurnal dan closing bulanan yang berjalan sekarang?','Accounting',0],
+['OQ-FIN-23','Satu atau beberapa rekening bank per PT?','Finance',0],
+['OQ-FIN-24','"Skarima" = ISYKARIMAN GROUP? "DPO" = DBO?','Penyusun notulen',0]];
+
+// KPI cards
+const cnt=s=>GAP.filter(g=>g[4]===s).length;
+const KPI=[
+ ['12','Masalah bisnis','Rekonsiliasi manual, data tidak terintegrasi, dokumen tersebar, approval belum digital, dan lainnya.',()=>'<ol>'+['Cash In: rekonsiliasi manual','Data Sales–Finance tidak terintegrasi','Dokumen bayar tidak terpusat','Approval belum digital penuh','Forecast vs realisasi terpisah','Piutang di Excel','Progres lapangan manual','Site plan terlambat diperbarui','Aset sulit ditelusuri','Proses unit bisnis berbeda','Finance memegang banyak cabang','Data Gym belum terintegrasi'].map(x=>`<li>${x}</li>`).join('')+'</ol>'],
+ [String(cnt('ok')),'Butir sejalan baseline','Sudah tercakup rancangan DOC.',()=>list('ok')],
+ [String(cnt('part')+cnt('new')),'Butir sebagian / baru','Perlu ditambahkan ke rancangan.',()=>list('part')+list('new')],
+ [String(cnt('bad')),'Butir bertentangan','Perlu keputusan sebelum lanjut.',()=>list('bad')],
+ ['8','Usulan BREQ','BREQ-026 s.d. BREQ-033, status usulan.',()=>'<table>'+BREQ.map(b=>`<tr><td><b>${b[0]}</b></td><td>${b[1]}</td><td>${esc(b[2])}</td></tr>`).join('')+'</table>'],
+ ['33','Pertanyaan terbuka','Lengkapnya di file daftar pertanyaan.',()=>'<ul>'+OQ.filter(o=>o[3]).map(o=>`<li><b>${o[0]}</b> ${esc(o[1])}</li>`).join('')+'</ul>']];
+function list(s){return GAP.filter(g=>g[4]===s).map(g=>`<p style="margin:0 0 8px">${tag(s)} <b>${g[0]}</b> ${esc(g[1])}</p>`).join('');}
+document.getElementById('kpis').innerHTML=KPI.map((k,i)=>`<button class="kpi" data-i="${i}"><b>${k[0]}</b><span>${k[1]}</span><i>Lihat rincian →</i></button>`).join('');
+document.querySelectorAll('.kpi').forEach(b=>b.onclick=()=>{const k=KPI[b.dataset.i];openDlg(k[1],`<p style="color:var(--muted);margin-top:0">${k[2]}</p>`+k[3]());});
+
+// gap table + filters
+let gf='all';
+function renderGap(){
+ document.getElementById('gapFilters').innerHTML=[['all','Semua ('+GAP.length+')'],...Object.keys(ST).map(k=>[k,ST[k][0]+' ('+cnt(k)+')'])].map(([k,l])=>`<button class="${gf===k?'on':''}" data-k="${k}">${l}</button>`).join('');
+ document.querySelectorAll('#gapFilters button').forEach(b=>b.onclick=()=>{gf=b.dataset.k;renderGap();});
+ const rows=GAP.filter(g=>gf==='all'||g[4]===gf);
+ document.getElementById('gapTable').innerHTML='<tr><th>ID</th><th>Topik</th><th>Hasil diskusi</th><th>Baseline DOC</th><th>Status</th></tr>'+rows.map(g=>`<tr data-id="${g[0]}" style="cursor:pointer"><td><b>${g[0]}</b></td><td>${esc(g[1])}</td><td>${esc(g[2])}</td><td>${esc(g[3])}</td><td>${tag(g[4])}</td></tr>`).join('');
+ document.querySelectorAll('#gapTable tr[data-id]').forEach(r=>r.onclick=()=>{const g=GAP.find(x=>x[0]===r.dataset.id);openDlg(g[0]+' · '+g[1],`<p>${tag(g[4])}</p><p><b>Hasil diskusi</b><br>${esc(g[2])}</p><p><b>Baseline DOC</b><br>${esc(g[3])}</p><p><b>Usulan tindak lanjut</b><br>${esc(g[5])}</p>`);});
+}
+renderGap();
+document.getElementById('breqTable').innerHTML='<tr><th>ID</th><th>Prioritas awal</th><th>Kebutuhan</th></tr>'+BREQ.map(b=>`<tr><td><b>${b[0]}</b></td><td>${b[1]}</td><td>${esc(b[2])}</td></tr>`).join('');
+document.getElementById('oqTable').innerHTML='<tr><th>ID</th><th>Pertanyaan</th><th>Pemilik jawaban</th></tr>'+OQ.map(o=>`<tr><td><b>${o[0]}</b>${o[3]?' <span class="tag t-bad">Mendesak</span>':''}</td><td>${esc(o[1])}</td><td>${esc(o[2])}</td></tr>`).join('');
+
+// swimlanes: lanes, steps [lane, col, text, sub, cls, note], edges [from,to,label]
+const SW={
+ swimIn:{cols:6,lanes:['Sales / Legal','Pelanggan','Finance','Sales Admin','Accounting'],
+  steps:[[0,0,'Siapkan PPJB','harga, termin, diskon','','PPJB disiapkan Sales atau Legal.'],
+  [2,1,'Periksa PPJB','ketentuan finansial','','Finance memeriksa harga jual, termin, ketentuan bayar, diskon, dan kesesuaian dengan kesepakatan.'],
+  [1,2,'Bayar','booking / DP / angsuran','','Booking fee contoh Rp 2–5 juta.'],
+  [2,3,'Cek bukti + mutasi','pengirim jelas?','dec pain','Transfer tanpa identitas jelas (mis. Rp 50 juta) harus diidentifikasi dulu. Rekonsiliasi masih manual di Excel.'],
+  [3,3,'Identifikasi pelanggan','dari invoice','','Sales Admin membantu dari invoice atau data transaksi.'],
+  [2,4,'Buku piutang + kuitansi','Excel','pain','Sheet pelanggan (status booking/PPJB) dan sheet pembayaran (verifikasi). Kuitansi diterbitkan setelah verifikasi.'],
+  [4,5,'Catat','titipan atau penjualan','end','Sebelum PPJB: titipan/uang muka. Setelah PPJB: diproses sebagai penjualan. Jurnal resmi perlu konfirmasi Accounting.']],
+  edges:[[0,1],[1,2],[2,3],[3,4,'tidak jelas'],[4,3],[3,5,'jelas'],[5,6]]},
+ swimOut:{cols:5,lanes:['Cabang / Purchasing / Dept','Finance HO','Approver (Pak Bun)','Accounting'],
+  steps:[[0,0,'Ajukan pembayaran','voucher, PO, invoice','','Batas pengiriman sebelum 10.00.'],
+  [1,1,'Periksa & rangkum','±10.30','','Finance mengumpulkan dan merangkum semua pengajuan.'],
+  [2,2,'Approve / reject','±30 menit','dec','Keputusan dengan alasan perlu tercatat (usulan).'],
+  [1,3,'Bayar','11.00–12.00','','Bisa mundur sampai 12.30–13.00 bila pengajuan terlambat.'],
+  [3,4,'Catat','dari dokumen / buku bank','end pain','Accounting kadang hanya mencatat dari buku bank/rekonsiliasi Excel; kelengkapan voucher belum konsisten.']],
+  edges:[[0,1],[1,2],[2,3,'setuju'],[2,0,'tolak'],[3,4]]},
+ swimLand:{cols:5,lanes:['Lapangan','Sales','Finance / Accounting'],
+  steps:[[0,0,'Surveyor','kondisi lapangan','',''],[0,1,'Operational','ubah / konfirmasi site plan','',''],
+  [1,2,'Marcom / Admin Sales','terima informasi','pain','Penyampaian lewat WhatsApp; konsistensi antar-cabang berbeda.'],
+  [2,3,'Finance','perbarui data unit','',''],[2,4,'Accounting','pencatatan','end','']],
+  edges:[[0,1],[1,2],[2,3,'WhatsApp'],[3,4]]},
+ swimGym:{cols:4,lanes:['Gym','Bank','Finance HO','Accounting HO'],
+  steps:[[0,0,'Admin Gym','input penerimaan di sistem Gym','',''],[1,0,'Mutasi rekening','PT Gym','',''],
+  [2,1,'Rekonsiliasi','sistem Gym vs bank','dec pain','Dilakukan manual; belum terintegrasi (FIN-P-12).'],
+  [3,2,'Catat buku PT Gym','','end',''],[2,3,'Pengajuan bayar & beli Gym','lewat proses HO','','Pengajuan pembayaran dan pembelian Gym mengikuti Finance HO.']],
+  edges:[[0,2],[1,2],[2,3,'cocok']]}
+};
+function drawSwim(id){
+ const d=SW[id],el=document.getElementById(id);
+ el.innerHTML=d.lanes.map((l,i)=>`<div class="lane" style="background:var(--l${i%6+1})"><div class="ln">${l}</div><div class="lc" style="grid-template-columns:repeat(${d.cols},1fr)">`+
+  d.steps.map((s,j)=>s[0]===i?`<div class="step ${s[4]}" data-j="${j}" style="grid-column:${s[1]+1}">${s[2]}${s[3]?`<small>${s[3]}</small>`:''}</div>`:'').join('')+`</div></div>`).join('')+'<svg class="arrows"></svg>';
+ el.querySelectorAll('.step').forEach(n=>n.onclick=()=>{const s=d.steps[n.dataset.j];openDlg(s[2],`<p>${esc(s[3]||'')}</p><p>${esc(s[5]||'Tidak ada catatan tambahan.')}</p>`);});
+ const svg=el.querySelector('svg'),box=el.getBoundingClientRect(),ns='http://www.w3.org/2000/svg';
+ svg.setAttribute('width',box.width);svg.setAttribute('height',box.height);
+ const col=getComputedStyle(document.body).getPropertyValue('--muted');
+ svg.innerHTML=`<defs><marker id="ah-${id}" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="${col}"/></marker></defs>`;
+ const R=j=>{const r=el.querySelector(`.step[data-j="${j}"]`).getBoundingClientRect();return{l:r.left-box.left,r:r.right-box.left,t:r.top-box.top,b:r.bottom-box.top,cx:(r.left+r.right)/2-box.left,cy:(r.top+r.bottom)/2-box.top};};
+ d.edges.forEach(([a,b,lab])=>{const A=R(a),B=R(b);let p,lx,ly;
+  if(Math.abs(A.cx-B.cx)<4){const down=B.cy>A.cy;const y1=down?A.b:A.t,y2=down?B.t:B.b;const x=A.cx+14;p=`M${x},${y1} L${x},${y2}`;lx=x+4;ly=(y1+y2)/2;}
+  else if(B.cx>A.cx){const mx=(A.r+B.l)/2;p=`M${A.r},${A.cy} L${mx},${A.cy} L${mx},${B.cy} L${B.l},${B.cy}`;
+   if(Math.abs(A.cy-B.cy)<4){lx=A.r+3;ly=A.cy-6;}else{lx=mx+4;ly=(A.cy+B.cy)/2;}}
+  else{const y=Math.max(A.b,B.b)+10;p=`M${A.cx},${A.b} L${A.cx},${y} L${B.cx},${y} L${B.cx},${B.b}`;lx=(A.cx+B.cx)/2;ly=y-4;}
+  const pa=document.createElementNS(ns,'path');pa.setAttribute('d',p);pa.setAttribute('fill','none');pa.setAttribute('stroke',col);pa.setAttribute('stroke-width','1.5');pa.setAttribute('marker-end',`url(#ah-${id})`);svg.appendChild(pa);
+  if(lab){const t=document.createElementNS(ns,'text');t.setAttribute('x',lx);t.setAttribute('y',ly);t.setAttribute('font-size','11');t.setAttribute('fill',col);t.textContent=lab;svg.appendChild(t);}});
+}
+const drawAll=()=>Object.keys(SW).forEach(drawSwim);
+drawAll();addEventListener('resize',drawAll);addEventListener('beforeprint',drawAll);
+const tb=document.getElementById('themeBtn');
+function setTheme(t){document.documentElement.dataset.theme=t;tb.textContent=t==='dark'?'Tema terang':'Tema gelap';try{localStorage.setItem('doc23-theme',t)}catch(e){}requestAnimationFrame(drawAll);}
+try{if(localStorage.getItem('doc23-theme')==='dark')setTheme('dark')}catch(e){}
+tb.onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+</script>
+</body>
+</html>
