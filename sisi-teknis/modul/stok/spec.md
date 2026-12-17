@@ -162,13 +162,13 @@ _FD-39_
 
 | ID | Aturan |
 |---|---|
-| R-39.1 | Verifikator (`stock_reconciliation.verify`) dan penyetuju (`stock_reconciliation.approve`) opname harus orang berbeda, dan keduanya bukan penghitung/pembuat (OPS-SOD-05, ACC-VAL-013). |
+| R-39.1 | Verifikator (`stock_reconciliation.verify`) dan penyetuju (`stock_reconciliation.approve`) opname harus orang berbeda, dan keduanya bukan penghitung (OPS-SOD-05, ACC-VAL-013). Membuat jadwal opname tidak dihitung sebagai menghitung (**Usulan**, Perlu konfirmasi System Analyst). |
 | R-39.2 | Baris dengan selisih qty wajib memilih alasan dari STOCK_ADJUSTMENT_REASON; qty hitung ≥ 0 (OPS-VAL-032). [⚠11](terbuka.md#3-pertentangan-antar-dokumen) |
 | R-39.3 | Selisih dibukukan ke 5230 Selisih dan penyesuaian persediaan, atau ke akun yang terkait alasan bila diatur (BR-OPS-020). Nilai selisih memakai rate valuasi kunci item + gudang + project pada jam snapshot. |
 | R-39.4 | Selama gudang dibekukan (CFG-ST05), DN, PR, Stock Entry, dan dokumen stok lain ke gudang tersebut ditolak (OPS-VAL-032). Pembekuan dibuka otomatis saat opname disetujui atau dibatalkan. |
 | R-39.5 | **Asumsi (perlu konfirmasi Stock Manager):** bila pembekuan tidak aktif, transaksi stok yang tercatat setelah jam snapshot tetapi sebelum persetujuan diperhitungkan sistem (selisih dihitung terhadap qty pada jam snapshot) agar selisih tidak ganda. [⚠22](terbuka.md#4-yang-belum-ada-di-dokumen) |
 | R-39.6 | Ambang nilai selisih yang butuh persetujuan `APPROVER` tambahan (CFG-ST08) **Perlu konfirmasi** (belum ada nilai default); sampai ditetapkan, cukup satu penyetuju. `APPROVER` memegang `stock_reconciliation.approve` hanya untuk tingkat tambahan itu. **Diputuskan 16 Des 2026:** penyetuju tingkat pertama = **Manager Accounting**; kepala gudang (`STOCK_MANAGER`) memverifikasi hitung tanpa posting; CFG-ST08 menjadi ambang eskalasi. Role = `ACCOUNTING_MANAGER`; kepala gudang memegang `stock_reconciliation.verify` (DOC-25 TA-07b, DOC-24 WFT-07). [⚠2](terbuka.md#1-keputusan-yang-memblokir) |
-| R-39.7 | Saldo awal persediaan hanya lewat Stock Reconciliation jenis Opening dengan jurnal D 1150 / K 3900; impor saldo awal GL (FD-13) tidak boleh memuat akun 1150 (BR-OPS-028). Saldo 3900 wajib nol setelah cut-over dan menjadi item checklist tutup periode pertama. |
+| R-39.7 | Saldo awal persediaan hanya lewat Stock Reconciliation jenis Opening dengan jurnal D 1150 / K 3900; impor saldo awal GL (FD-13) tidak boleh memuat akun 1150 (BR-OPS-028). Saldo 3900 wajib nol setelah cut-over dan diperiksa CL-05 pada tutup periode pertama (peringatan, tidak menahan). |
 | R-39.8 | **Asumsi:** Opening hanya diizinkan untuk kunci item + gudang + project yang belum memiliki transaksi stok; koreksi setelah ada transaksi memakai opname biasa. [⚠22](terbuka.md#4-yang-belum-ada-di-dokumen) |
 | R-39.9 | Opname yang sudah disetujui tidak dapat diubah (OPS-VAL-027); koreksi lewat opname baru atau Cancel dalam periode terbuka (BR-OPS-013). |
 
@@ -401,7 +401,7 @@ Belum punya kriteria uji di DOC-03: FR-ST-008, FR-ST-015. [⚠21](terbuka.md#4-y
 | BR-OPS-026 | Status dokumen: `docstatus` Draft / Submitted / Cancelled; status turunan dihitung sistem (tabel di bawah). [⚠12](terbuka.md#3-pertentangan-antar-dokumen) |
 | BR-OPS-028 | Saldo awal persediaan hanya lewat Stock Reconciliation Opening (D 1150 / K 3900); impor saldo awal GL (FD-13) tidak boleh berisi akun persediaan; saldo 3900 wajib nol setelah cut-over. |
 | BR-OPS-031 | **Diputuskan 16 Des 2026 (DOC-25 TA-08, OQ-PRC-01 ditutup):** Voucher Pengeluaran adalah pengecualian BR-OPS-001. Satu voucher boleh memuat alokasi ke beberapa PT/sumber dana; jurnal tetap dibuat per PT. Saat diotorisasi, layanan domain memecah voucher per PT dari baris alokasi: PT pembayar (PT yang tertera di invoice/kontrak) mencatat seluruh utang/pembayaran ke vendor; porsi PT lain dipindahkan dengan pasangan jurnal antar-PT otomatis (FR-056, D-ORG-18): di PT pembayar D 1130 Piutang antar-PT (PT lawan) / K akun porsi, di PT lain D akun porsi / K 2140 Utang antar-PT (PT pembayar). Pelunasan antar-PT lewat Payment Entry antar-PT. Alokasi ke PT lain hanya untuk beban/jasa/non-stok; barang STOCK yang dipakai PT lain dipindah lewat transfer antar-PT (FR-ST-007), bukan jurnal (OPS-VAL-047, **Usulan**). |
-| OPS-SOD-05 | Penghitung/pembuat Stock Reconciliation tidak dapat memverifikasi atau menyetujuinya; verifikator (kepala gudang) dan penyetuju (Manager Accounting) harus orang berbeda (16 Des 2026). |
+| OPS-SOD-05 | Penghitung (pengisi qty hitung) tidak dapat memverifikasi atau menyetujui Stock Reconciliation; kepala gudang yang hanya membuat jadwal opname (SOP-32) tetap boleh memverifikasi (**Usulan**, Perlu konfirmasi System Analyst); verifikator (kepala gudang) dan penyetuju (Manager Accounting) harus orang berbeda (16 Des 2026). |
 
 **Parameter.** Nilai di bawah adalah default; jangan ditulis langsung di kode.
 

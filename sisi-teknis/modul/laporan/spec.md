@@ -145,7 +145,6 @@ _FD-29_
 | Role | Pohon dimulai dari | Tab Laporan | Tab Rekonsiliasi | Tab Buku Besar |
 |---|---|---|---|---|
 | `GROUP_TREASURY` | Organisasi | Semua node | Impor, cocokkan, buat jurnal dari mutasi, ajukan, tandatangani (sesuai CFG-P01–P03) | Semua |
-| CFO Grup (scope Organisasi) [⚠10](terbuka.md#3-pertentangan-antar-dokumen) | Organisasi | Semua node | Lihat; dapat menandatangani bila ditunjuk sebagai penanda tangan (SOD-09) | Semua |
 | `BU_HEAD` [⚠9](terbuka.md#3-pertentangan-antar-dokumen) | BU sendiri | BU dan turunannya | Lihat saja; mutasi project di luar BU disamarkan | Turunan BU |
 | `PROJECT_FINANCE` [⚠9](terbuka.md#3-pertentangan-antar-dokumen) | Project sendiri (bila beberapa scope: setiap project dalam scope sebagai akar) | Project, sub-project, dan porsi PT di dalamnya | Lihat saja | Porsi PT di project dalam scope |
 | Finance PT (scope Company) | PT sendiri | Toggle porsi atau PT utuh | Lihat hasil rekonsiliasi PT sendiri | Seluruh buku PT |

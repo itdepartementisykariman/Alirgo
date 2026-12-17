@@ -41,7 +41,7 @@ Nomor yang tidak ada di tabel sudah dikoreksi di dokumen acuan pada 17 Des 2026 
 
 | No | Topik | Dokumen A | Dokumen B | Default sementara |
 |---|---|---|---|---|
-| 8 | Siapa membuat dokumen opname | FD-39 langkah 1 dan SOP-32 langkah 1: kepala gudang yang membuat | OPS-SOD-05 di DOC-18: pembuat tidak dapat memverifikasi, padahal verifikatornya kepala gudang. DOC-24 WFT-07: penghitung yang mengajukan | Larangan berlaku untuk orang yang mengisi qty hitung. Pembuat jadwal dicatat terpisah dan boleh memverifikasi |
+| 8 | Kepala gudang yang membuat jadwal opname | Sudah seragam (17 Des 2026): penghitung tidak boleh memverifikasi atau menyetujui (DOC-25 A10, OPS-SOD-05) | Belum ada jawaban: bolehkah kepala gudang yang membuat jadwal (SOP-32) ikut memverifikasi. Di OPS-SOD-05 ditulis sebagai **Usulan** | Boleh, selama bukan ia yang mengisi qty hitung. Simpan pembuat jadwal dan penghitung terpisah |
 | 11 | Letak alasan selisih | R-39.2 dan SOP-32 langkah 4: per baris | DOC-20: alasan dan akun selisih hanya di header `STOCK_RECONCILIATION` | Tambah alasan per baris. Akun mengikuti alasan baris |
 | 12 | Status dokumen | DOC-20: `DRAFT`, `SUBMITTED`, `CANCELLED` | DOC-18 BR-OPS-026: ada "Menunggu Persetujuan", juga untuk Stock Entry. DOC-24 WFT-07 dan AC-ST-009c: Pending Verification, Pending Approval, Pending Level 2 Approval, Approved | Status dokumen sesuai DOC-20, status persetujuan disimpan terpisah (butir 1). Stock Entry tanpa persetujuan sampai OQ-WF-02 dijawab |
 | 14 | Yang boleh diubah repost | R-40.6: repost tidak mengubah SLE nilai | DR-OPS-014, DR-OPS-018, D-OPS-DM-10: kolom turunan SLE ditulis ulang oleh job repost | Kolom fakta tetap, kolom turunan ditulis ulang. GL lama tidak diubah (BR-OPS-022) |

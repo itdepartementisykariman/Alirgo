@@ -5,7 +5,7 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft usulan untuk review Product Owner, Finance, dan Engineering. **Belum disetujui**; butir bertanda **Usulan** atau **Perlu konfirmasi** belum boleh dibangun sebagai aturan final. Sampai OQ-WF-01 diputuskan, tabel WORKFLOW_* (§11) dan template WFT (§10) juga belum boleh dibangun sebagai rancangan final (lihat catatan untuk Engineering di bawah dan DOC-12 §11) |
-| Versi | 0.6.1 |
+| Versi | 0.6.2 |
 | Tanggal | 17 Desember 2026 |
 | Penyusun | Business Analyst / Functional Consultant |
 | Sumber | [DOC-09 FSD](../acuan/spesifikasi/Spesifikasi-Fungsional_DOC-09.md) (FD-09, §3.1–§3.4, §6–§8); [DOC-18](../acuan/spesifikasi/Kebutuhan-Modul-Operasional_DOC-18.md) (§7, §10); [DOC-06 ERD](../acuan/erd/Model-Data-Accounting_DOC-06.md) (SA-4, §7.1); [DOC-20](../acuan/erd/Model-Data-Operasional_DOC-20.md) (DOCUMENT_APPROVAL, DR-OPS-006); [DOC-10 Workbook](https://github.com/itdepartementisykariman/Alirgo/blob/amal-business-proses/sisi-bisnis/panduan/Buku-Kerja-Konfigurasi_DOC-10.md) (CFG-H, CFG-PU, CFG-SL); [DOC-22](../acuan/spesifikasi/Peta-Menu-dan-Hak-Akses_DOC-22.md) (F-05); [DOC-23](https://github.com/itdepartementisykariman/Alirgo/blob/amal-business-proses/sisi-bisnis/hasil-meeting/Review-Proses-Finance_DOC-23.md); [DOC-17](Blueprint-dan-Tech-Stack_DOC-17.md) (K8, T5); [DOC-25](https://github.com/itdepartementisykariman/Alirgo/blob/amal-business-proses/sisi-bisnis/hasil-meeting/Keputusan-dan-Pertanyaan-Terbuka_DOC-25.md) (§5.1 A10, B6, K1–K4); [DOC-26](https://github.com/itdepartementisykariman/Alirgo/blob/amal-business-proses/sisi-bisnis/hasil-meeting/Notulen-Procurement-15-Des-2026_DOC-26.md) (§6) |
@@ -499,7 +499,7 @@ Petugas gudang menghitung → kepala gudang memverifikasi tanpa posting → Mana
 
 ### 10.9 WFT-08 Voucher Pengeluaran (baru 16 Des 2026, usulan)
 
-Dasar: FR-PU-021, BR-OPS-031 (diputuskan 16 Des 2026, DOC-25 TA-08), OPS-SOD-09. Voucher bersumber PO/SPK melewati "diketahui" Kepala Procurement. Voucher pengganti Belanja Langsung/non-PO yang sudah Approved di WFT-05 langsung ke verifikasi Accounting (**Usulan**). State baru: **Pending Acknowledgement** (Menunggu Diketahui). Aksi baru: Acknowledge, Authorize.
+Dasar: FR-PU-021, BR-OPS-031 (diputuskan 16 Des 2026, DOC-25 TA-08), OPS-SOD-09. Voucher bersumber PO/SPK melewati "diketahui" Kepala Procurement. Voucher pengganti Belanja Langsung/non-PO yang sudah Approved di WFT-05 langsung ke verifikasi Accounting, karena sudah disetujui di Belanja Langsung (DOC-25 K3, K4). State baru: **Pending Acknowledgement** (Menunggu Diketahui). Aksi baru: Acknowledge, Authorize.
 
 | Dari | Aksi | Ke | Role / permission | Syarat |
 |---|---|---|---|---|
@@ -908,3 +908,4 @@ Kode yang dipakai ulang: ACC-VAL-013 (SoD) dan ACC-VAL-022 (alasan wajib). Error
 | 0.5.2 | 16 Desember 2026 | WFT-05 jenis biaya: SPV lalu DBO (scope BU/project, D-ORG-19), menggantikan area cabang; WF-GAP-10 dan OQ-WF-09 dipersempit ke role SPV; WFT-08 pembuat voucher non-PO = Finance (jawaban 16 Des 2026, DOC-25 K1–K4) |
 | 0.6 | 17 Desember 2026 | Telaah arsitektur sebelum rilis ke tim developer: catatan Engineering bahwa WORKFLOW_* dan WFT belum boleh dibangun final sebelum OQ-WF-01, dan WF-GAP-11 (Voucher Pengeluaran, SPK, opname, non-PO dua tingkat belum punya wadah persetujuan; DOC-12 §11); §10.0 katalog state dan aksi beserta aturan penamaan state docstatus 1 (WFT-07 kini Approved); §11.1 `actor_kind`, `allowed_permission_code`, `reason_required`, scope GROUP, `actor_type` AUTO, relasi ERD dilengkapi, DR-WF-07; WFT-05 langkah DBO = APPROVER scope PROJECT/BU dan syarat `direct_purchase.approve` (DOC-18 §3.3); Cancel dari Draft/Rejected pada WFT-05, WFT-06, WFT-08 dan siklus generik; WFT-07 penyetuju tingkat 2 APPROVER (Controller/Direksi) berbeda dari semua pelaku sebelumnya; §6 aktor (BU_HEAD bukan penyetuju); FR-WF-004/010/011/012/013/015/019, D-WF-04/07, WF-GAP-02, WF-VAL-006/009, A-WF-02 diselaraskan; A-WF-04, OQ-WF-10 (SPK paralel), OQ-WF-11 (verifikasi ganda Payment Entry; rujukan OQ-PRC-07 dikoreksi) baru |
 | 0.6.1 | 17 Desember 2026 | D-WF-09: nomor dokumen mengikuti seri (QD-OPS-11) (DOC-14 §3.68). |
+| 0.6.2 | 17 Desember 2026 | WFT-08: voucher non-PO langsung ke verifikasi Accounting (DOC-25 K3, K4) (DOC-14 §3.69). |

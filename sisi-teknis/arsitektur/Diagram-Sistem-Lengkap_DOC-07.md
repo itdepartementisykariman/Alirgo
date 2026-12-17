@@ -5,7 +5,7 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft untuk review stakeholder dan tim implementasi |
-| Versi | 0.6.1 |
+| Versi | 0.6.2 |
 | Tanggal | 17 Desember 2026 |
 | Sumber | `Kebutuhan-Sistem-Accounting_DOC-02.md`, `User-Story-dan-Kriteria-Uji_DOC-03.md`, `Alur-Proses-Lama-dan-Baru_DOC-05.md`, `Model-Data-Accounting_DOC-06.md`, `Spesifikasi-Fungsional_DOC-09.md` (FSD), `Struktur-Organisasi_DOC-13.md`, `Penyelarasan-Mockup_DOC-16.md`, `Blueprint-dan-Tech-Stack_DOC-17.md` (bab 5), `Kebutuhan-Modul-Operasional_DOC-18.md` dan `Usulan-Modul-Workflow_DOC-24.md` (Payment Entry, Voucher Pengeluaran). Versi terkini setiap dokumen dibaca di `Daftar-Versi-Dokumen_DOC-14.md` §1 |
 | Versi ringkas | `Diagram-Sistem-Ringkas_DOC-08.md` (Use Case, Activity, Sequence, Class). **Baca versi ringkas terlebih dahulu.** |
@@ -303,7 +303,7 @@ flowchart LR
     AG["Aktor: Admin Grup / Finance Admin"]
     TG["Aktor: Treasury Grup<br/>GROUP_TREASURY"]
     FP["Aktor: Finance PT"]
-    RV["Aktor: Kepala BU / Finance Project /<br/>CFO Grup"]
+    RV["Aktor: Kepala BU / Finance Project /<br/>Treasury / Finance Grup"]
 
     subgraph B3["Modul Accounting - struktur berjenjang dan bank"]
         UC24(["UC-24 Kelola struktur Organisasi, BU, Project, sub-project"])
@@ -373,7 +373,7 @@ Struktur (v0.5, D-ORG-12 dan D-ORG-16): Organisasi › BU › Project › sub-pr
 | UC-27 | Finance PT, Treasury Grup | US-045, US-050 | FR-045, FR-050 |
 | UC-28 | Treasury Grup, Finance PT | US-046 | FR-046 |
 | UC-29 | Treasury Grup | US-047, US-051 | FR-047, FR-051 |
-| UC-30 | Kepala BU, Finance Project, CFO Grup, Finance PT | US-043, US-044, US-048 | FR-043, FR-044, FR-048 |
+| UC-30 | Kepala BU, Finance Project, Treasury / Finance Grup, Finance PT | US-043, US-044, US-048 | FR-043, FR-044, FR-048 |
 | UC-31 | Finance PT (Accountant PT asal), Sistem | US-056 | FR-056 |
 | UC-32 | Finance PT, Admin Grup | US-058 | FR-058 |
 | UC-33 | Finance Officer / Kasir (`FINANCE_OFFICER`) | US-059, US-SL-011, US-PU-013 | FR-059, FR-SL-011, FR-PU-013 |
@@ -1713,3 +1713,4 @@ flowchart LR
 | 0.5.3 | 11 Desember 2026 | Catatan SoD (Approval Inbox): pengecualian DBO ditetapkan 11 Des 2026, OQ-FIN-34 ditutup. Diagram tidak berubah (DOC-14 §3.31). |
 | 0.6 | 17 Desember 2026 | Pemeriksaan arsitektur sebelum rilis ke tim developer. Header: baris Cakupan (DOC-07 = modul Accounting; alur procurement, operasional, dan approval dokumen di DOC-18 §5.3/§5.3A/§5.4 dan DOC-24 §10; keputusan 12–16 Des 2026 baru sebagian digambar), nomor versi dihapus dari baris Sumber. **CMP-01** digambar ulang mengikuti DOC-17 §4.1/§4.3: IAM OIDC (Keycloak T4), modul Platform, Organisasi, Accounting core (setup/master, voucher, approval FD-09, posting engine, periode), AR/AP, Bank, Laporan, modul operasional, Approval Inbox, workflow engine (**usulan** DOC-24), Integration Inbox hanya untuk sumber eksternal, outbox notifikasi, job queue T5 berbasis PostgreSQL, read replica, object storage; tabel komponen diperbarui. **DEP-01**: Identity Provider (hosting Perlu konfirmasi) dan worker job queue T5. Aktor **Finance Officer** di CTX-01 dan UCD-02; UC-33 (buat dan ajukan Payment Entry) dan UC-34 (verifikasi Payment Entry pengeluaran, R-33.7) di UCD-02 dan matriks §2.4; garis Approver–UC-15; Controller menyetujui UC-10 di UCD-01 dan matriks. **SWL-02**: lane Finance Officer, cabang verifikasi Accountant (Pending Verification, SOD-10), voucher modul operasional tidak lagi melewati Submit Accountant, posting otomatis setelah approval (FDD-01). **SD-02**: pembuat (Accountant/Finance Officer) dan blok verifikasi. **SWL-06**: tanggal reversal default FDD-05, pengguna boleh mengganti, periode CLOSED ditolak (R-11.1, R-11.6). **SWL-16**: jalur pasangan antar-PT dari alokasi Voucher Pengeluaran multi-PT (BR-OPS-031; dokumen pemosting Perlu konfirmasi). **SWL-17** baru: Voucher Pengeluaran (WFT-08, usulan). Catatan SWL-05 dan SD-03: integrasi in-process sinkron untuk modul operasional di monolith (FD-41, DOC-17 §6.1). Nama role FINANCE_OFFICER ditetapkan (DOC-25 K3); verifikasi ganda Payment Entry dirujuk ke DOC-24 OQ-WF-11. |
 | 0.6.1 | 17 Desember 2026 | SWL-01 pemosting; SWL-08 dan SD-04 mengikuti FD-14 (CL-07–CL-12, pengecualian hanya item manual, periode berurutan); label laporan manajemen (DOC-14 §3.68). |
+| 0.6.2 | 17 Desember 2026 | Aktor UC-30: CFO Grup diganti Treasury / Finance Grup (DOC-14 §3.69). |

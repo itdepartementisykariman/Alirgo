@@ -35,13 +35,11 @@ Diagram DOC-12 §9 tidak punya panah dari M11 ke M7 atau dari M11 ke M10. **Sara
 
 ## 3. Pertentangan antar-dokumen
 
-Nomor yang tidak ada di tabel sudah dikoreksi di dokumen acuan pada 17 Des 2026 (DOC-14 §3.68).
+Nomor yang tidak ada di tabel sudah dikoreksi di dokumen acuan pada 17 Des 2026 (DOC-14 §3.68 dan §3.69).
 
 | No | Topik | Dokumen A | Dokumen B | Default sementara |
 |---|---|---|---|---|
 | 7 | Pemegang hak | DOC-09 §3.3, DOC-22 §E.4: `bank_account.manage` di `FIN_ADMIN`, `bank.internal_transfer` di `ACCOUNTANT` | DOC-10 §2.J: keduanya di `GROUP_TREASURY`, dan `bank_account.manage` juga di `FIN_ADMIN`. DOC-11 SOP-22: `GROUP_TREASURY`. DOC-07 SWL-15: pemindahan dana diajukan Finance PT | Ikut DOC-09 §3.3 lewat seed yang mudah diubah. Masih terbuka di DOC-22 F-09 dan DOC-09 GAP-12 |
-| 8 | Penanda tangan rekonsiliasi | DOC-09 FD-27, DOC-06 §5.11: satu tanda tangan oleh `GROUP_TREASURY` | DOC-17 §4.3 dan §6: dua tingkat, Treasury dan CFO. [Kartu Treasury](https://github.com/itdepartementisykariman/Alirgo/blob/amal-business-proses/sisi-bisnis/alur-proses/Kartu-Alur-Treasury-Kas-Bank.html): `GROUP_TREASURY` atau `CONTROLLER` | Satu tanda tangan oleh `GROUP_TREASURY` yang bukan penyiap. Tabelnya hanya punya satu kolom `signed_by` |
-| 9 | Penyusun jurnal biaya dan bunga bank | DOC-09 R-26.1–R-26.3, DOC-11 SOP-21: `GROUP_TREASURY` menyusun draft, Finance PT memposting | [Kartu Treasury](https://github.com/itdepartementisykariman/Alirgo/blob/amal-business-proses/sisi-bisnis/alur-proses/Kartu-Alur-Treasury-Kas-Bank.html): `ACCOUNTANT` yang membuat jurnalnya | Ikut DOC-09 |
 | 10 | Project pemakai rekening | DOC-09 FD-25, DOC-10 §3.10, AC-045b: tiap rekening punya daftar project sendiri | DOC-06 §5.11, DR-023: semua project yang ditugaskan ke PT pemilik. Tidak ada tabel rekening–project | Tambah tabel penghubung rekening dan project. Isi awalnya semua project PT itu. Minta System Analyst memperbarui ERD |
 | 11 | Kunci pencocokan otomatis | CFG-Q04 (7 Des 2026): nominal sama, ± 3 hari, referensi bila ada. R-29.3 dan AC-055a: tanpa referensi | AC-046a: referensi ikut dicocokkan. DOC-11 SOP-21: ditambah kode project | Nominal, rekening, dan ± 3 hari wajib sama. Referensi dan kode project hanya untuk memilih di antara beberapa kandidat. Bila tetap lebih dari satu, biarkan `UNMATCHED` dan tampilkan kandidatnya |
 | 12 | Satu jurnal untuk beberapa mutasi | R-26.5: satu baris jurnal hanya satu kali dicocokkan | R-29.4, AC-055c, DOC-06 §5.11: boleh N:1 bila total kedua sisi sama | Boleh N:1 dalam satu kali konfirmasi. Setelah itu baris jurnalnya tidak bisa dicocokkan lagi |

@@ -71,7 +71,7 @@ _FD-13_
 |---|---|
 | R-13.1 | Tanggal saldo awal harus berada di periode OPEN; disarankan tanggal terakhir sebelum go-live. |
 | R-13.2 | Batch dengan satu baris invalid atau tidak seimbang tidak dapat diajukan; tidak ada partial commit. |
-| R-13.3 | Untuk menyeimbangkan saldo awal yang berasal dari beberapa sumber, dipakai akun ekuitas sementara 3900 Saldo awal sementara yang wajib bernilai nol setelah cut-over selesai (**Ditetapkan (7 Des 2026, penerapan usulan)**; COA tambahan dapat diubah di workshop COA). [⚠5](terbuka.md#2-ketergantungan-antar-milestone) [⚠7](terbuka.md#3-pertentangan-antar-dokumen) |
+| R-13.3 | Untuk menyeimbangkan saldo awal yang berasal dari beberapa sumber, dipakai akun ekuitas sementara 3900 Saldo awal sementara yang wajib bernilai nol setelah cut-over selesai; CL-05 memeriksanya sebagai peringatan dan tidak menahan penutupan periode (**Ditetapkan (7 Des 2026, penerapan usulan)**; COA tambahan dapat diubah di workshop COA). [⚠5](terbuka.md#2-ketergantungan-antar-milestone) |
 | R-13.4 | Lebih dari satu impor POSTED per Company diperbolehkan dengan alasan; semua tercatat di audit. [⚠13](terbuka.md#4-yang-belum-ada-di-dokumen) |
 
 ## B. Tutup dan reopen periode (SCR-10, SCR-15)
@@ -88,7 +88,7 @@ _FD-14_
 | CL-02 | Tidak ada pesan integrasi RECEIVED/PENDING_APPROVAL/TECHNICAL_FAILURE untuk periode [⚠4](terbuka.md#2-ketergantungan-antar-milestone) | Otomatis | Ya |
 | CL-03 | Trial Balance periode seimbang | Otomatis | Ya |
 | CL-04 | Rekonsiliasi integrasi periode telah dijalankan tanpa item MISSING [⚠4](terbuka.md#2-ketergantungan-antar-milestone) | Otomatis | Ya |
-| CL-05 | Akun Saldo Awal Sementara bernilai nol (periode go-live) | Otomatis | Tidak [⚠5](terbuka.md#2-ketergantungan-antar-milestone) [⚠7](terbuka.md#3-pertentangan-antar-dokumen) |
+| CL-05 | Akun Saldo Awal Sementara bernilai nol (periode go-live) | Otomatis | Tidak [⚠5](terbuka.md#2-ketergantungan-antar-milestone) |
 | CL-06 | Jurnal penyesuaian/akrual telah direview | Manual | Ya |
 | CL-07 | Rekonsiliasi semua rekening bank Company untuk periode sudah berstatus SIGNED di sistem (FD-27). *Direvisi v0.2: sebelumnya manual di luar sistem.* [⚠4](terbuka.md#2-ketergantungan-antar-milestone) | Otomatis | Ya |
 | CL-08 | Tidak ada saldo project negatif di rekening bersama tanpa penjelasan (ACC-WARN-002) [⚠4](terbuka.md#2-ketergantungan-antar-milestone) [⚠16](terbuka.md#4-yang-belum-ada-di-dokumen) | Otomatis | Tidak |

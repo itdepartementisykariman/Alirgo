@@ -5,8 +5,8 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Disetujui untuk diterapkan (arahan stakeholder 3 Desember 2026: "sesuaikan dengan rancangan dokumen kita") |
-| Versi | 1.4.3 |
-| Tanggal | 16 Desember 2026 |
+| Versi | 1.4.4 |
+| Tanggal | 17 Desember 2026 |
 | Acuan | `reference/isykariman_group_frappe_erp_accounting_single_coa_suite.html` (mockup kedua dari stakeholder, disimpan tanpa perubahan). Struktur organisasi: **`reference/isykariman_org_structure_v3.png`** (bagan terkini, 5 Desember 2026: revisi stakeholder D-ORG-16 dan PT–Project many-to-many), diturunkan dari `reference/isykariman_org_structure_v2.png` (bagan asli stakeholder, 3 Desember 2026, disimpan tanpa perubahan) |
 | Hasil penerapan | `Mockup-Organisasi-dan-Accounting.html` v0.8 dan dokumen baseline (lihat `Daftar-Versi-Dokumen_DOC-14.md` §3.6–§3.10) |
 | Dokumen terkait | `Struktur-Organisasi_DOC-13.md` (D-ORG-17, D-ORG-18), `Katalog-Master-Data_DOC-19.md` (DOC-19) (D-OPS-01–10), `Kebutuhan-Modul-Operasional_DOC-18.md` (DOC-18) |
@@ -19,7 +19,7 @@
 
 | Kelompok | Isi |
 |---|---|
-| **Diadopsi** | Nama organisasi ISYKARIMAN GROUP (IKG). Struktur terbaru (D-ORG-16): **Organisasi → BU → Project → sub-project**, tanpa tingkat Sub BU; pengelompokan setara Sub BU ditulis di nama project. COA tunggal grup dengan kode akun dari mockup. Penjelajah COA (tree/tabel + slicer dimensi). Alur AR/AP gaya ERP. Form jurnal manual dengan template cepat. Pilihan role (CFO, Head BU, Manager Project). |
+| **Diadopsi** | Nama organisasi ISYKARIMAN GROUP (IKG). Struktur terbaru (D-ORG-16): **Organisasi → BU → Project → sub-project**, tanpa tingkat Sub BU; pengelompokan setara Sub BU ditulis di nama project. COA tunggal grup dengan kode akun dari mockup. Penjelajah COA (tree/tabel + slicer dimensi). Alur AR/AP gaya ERP. Form jurnal manual dengan template cepat. Pilihan role (Head BU, Manager Project); role CFO di mockup tidak dipakai karena jabatannya tidak ada (17 Des 2026). |
 | **Dikoreksi** | Satu Company "IKG" dengan PT sebagai dimensi → **PT tetap Company**, COA tunggal dipakai bersama semua PT. Jurnal yang mencampur beberapa PT dalam satu voucher → **jurnal antar-PT berpasangan otomatis** (pola *Inter Company Journal Entry* ERPNext). Rincian lain di §3. |
 | **Ditetapkan 7 Desember 2026** | D-ORG-17: PT tetap Company dan juga tampil sebagai dimensi laporan/filter yang terisi otomatis. D-ORG-18: voucher pasangan antar-PT diposting otomatis tanpa approval PT lawan. D-OPS-01–10 untuk modul operasional (DOC-19). COA tunggal ditambah 11 akun operasional (§4.2). |
 | **Pertanyaan (§5)** | Semua OQ-IKG tertutup: 01 dan 04 oleh bagan (REF-03), 09 oleh konfirmasi PT–Project many-to-many, 07 oleh D-ORG-16, serta 02, 03, 05, 06, 08, 10, dan 11 oleh penerapan usulan 7 Desember 2026. Nilai akhirnya sama dengan usulan yang sudah dipakai mockup v0.8, sehingga mockup tidak perlu diubah. |
@@ -234,3 +234,4 @@ Semua pertanyaan di tabel ini sudah tertutup per 7 Desember 2026.
 | 1.4.1 | 10 Desember 2026 | Nomor versi dihapus dari rujukan ke dokumen lain (baris Dokumen terkait); versi terkini dibaca di DOC-14 §1 sesuai aturan rujukan DOC-21 §4. Isi tidak berubah. |
 | 1.4.2 | 16 Desember 2026 | §4.2: label akun "Ditetapkan" diubah menjadi **Usulan** (isi COA belum disepakati Accounting; DOC-25 §5). |
 | 1.4.3 | 16 Desember 2026 | §4.2: catatan slot akun yang disetujui 16 Des 2026 (audit 16 Des 2026). |
+| 1.4.4 | 17 Desember 2026 | Catatan: role CFO di mockup tidak dipakai (DOC-14 §3.69). |

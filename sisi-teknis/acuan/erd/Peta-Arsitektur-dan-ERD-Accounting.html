@@ -304,7 +304,7 @@ footer.kaki-halaman { padding-block: 36px 48px; color: var(--faint); font-size: 
       <div class="lajur" style="grid-row:1">Treasury Grup<small>GROUP_TREASURY</small></div>
       <div class="lajur" style="grid-row:2">Sistem<small>otomatis</small></div>
       <div class="lajur" style="grid-row:3">Finance PT<small>ACCOUNTANT di PT pemilik rekening</small></div>
-      <div class="lajur" style="grid-row:4">Penandatangan grup<small>mis. CFO</small></div>
+      <div class="lajur" style="grid-row:4">Penandatangan grup<small>Treasury Grup, bukan penyiap</small></div>
       <div class="n" id="e1" style="grid-row:1;grid-column:2" data-ke="e2"><b>Impor rekening koran</b>CSV per rekening PT</div>
       <div class="n o" id="e2" style="grid-row:2;grid-column:3" data-ke="e3"><b>Pencocokan otomatis</b>nominal, tanggal ± toleransi, referensi, kode project; 1:N</div>
       <div class="n p" id="e3" style="grid-row:2;grid-column:4" data-ke="e7:Semua cocok;e4:Ada sisa"><b>Semua baris cocok?</b></div>
@@ -340,7 +340,7 @@ footer.kaki-halaman { padding-block: 36px 48px; color: var(--faint); font-size: 
       <tr><td><b>Sales/Purchase Invoice</b></td><td>ACCOUNTANT (milik Accounting, D-OPS-07)</td><td>Mengikuti aturan approval tipe voucher</td><td>ACCOUNTANT / sistem</td><td>PT dan project diwariskan dari header dokumen.</td></tr>
       <tr><td><b>Payment Entry</b></td><td>ACCOUNTANT (<code>payment_entry.create/submit</code>, DOC-22 F-04) <span class="tanda usul">PERLU KONFIRMASI</span></td><td>APPROVER lewat Approval Inbox (<code>voucher.approve</code>)</td><td>ACCOUNTANT / sistem</td><td>OQ-FIN-08: As-Is Finance HO yang membayar; jenis pembayaran yang wajib diverifikasi Accounting sebelum bayar belum diputuskan. Rekening pembayar milik PT yang sama.</td></tr>
       <tr><td><b>Jurnal dari rekening koran</b></td><td>GROUP_TREASURY</td><td>—</td><td>Finance PT (CFG-P01 = PREPARE) atau Treasury (PREPARE_POST)</td><td>SOD-08 bila CFG-P02 = Tidak.</td></tr>
-      <tr><td><b>Rekonsiliasi bank</b></td><td>GROUP_TREASURY</td><td>Penandatangan grup (mis. CFO)</td><td>—</td><td>SOD-09 bila CFG-P03 = Tidak; ditolak bila ada mutasi tertunda (ACC-VAL-038).</td></tr>
+      <tr><td><b>Rekonsiliasi bank</b></td><td>GROUP_TREASURY</td><td>Treasury Grup, orang lain dari penyiap</td><td>—</td><td>SOD-09 bila CFG-P03 = Tidak; ditolak bila ada mutasi tertunda (ACC-VAL-038).</td></tr>
       <tr><td><b>Impor saldo awal</b></td><td>FIN_ADMIN</td><td>Pengguna lain yang berwenang</td><td>Sistem (voucher OPENING)</td><td>SOD-03 pengaju ≠ penyetuju.</td></tr>
       <tr><td><b>Tutup / reopen periode</b></td><td>CONTROLLER</td><td>Pemegang <code>period.close</code> / <code>period.reopen</code></td><td>—</td><td>Reopen wajib alasan (ACC-VAL-022); SOD-06 sesi dukungan tidak bisa close/reopen.</td></tr>
       <tr><td><b>Material Request / Purchase Order</b></td><td>PURCHASE_USER / pemohon unit</td><td>Pemegang <code>material_request.approve</code> / <code>purchase_order.approve</code> per PT (default PURCHASE_MANAGER; Kepala BU boleh diberi)</td><td>— (dokumen non-GL)</td><td>OPS-SOD-01/02 penyetuju ≠ pemohon; PO wajib di atas CFG-PU02.</td></tr>

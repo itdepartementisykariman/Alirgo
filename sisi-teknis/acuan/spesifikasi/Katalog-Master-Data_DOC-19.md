@@ -5,7 +5,7 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Ditetapkan (7 Des 2026, penerapan usulan); kode akun §6 berstatus Usulan (16 Des 2026); OQ-OPS-11 ditutup 16 Des 2026 |
-| Versi | 0.5.6 |
+| Versi | 0.5.7 |
 | Tanggal | 17 Desember 2026 |
 | Pemilik | System Analyst / Functional Consultant |
 | Pembaca | Product Owner, Finance, tim Sales/Purchasing/Gudang, Engineering, Data Owner |
@@ -147,7 +147,7 @@ Nilai di bawah adalah **default yang ditetapkan (7 Des 2026)**; nilai efektif pe
 | Kelompok | Padanan | Isi utama (default ditetapkan) |
 |---|---|---|
 | **CFG-SL** Pengaturan penjualan | Selling Settings / Sales Settings | CFG-SL01 Sales Order wajib sebelum Delivery Note (Ya) · CFG-SL02 Delivery Note wajib sebelum Sales Invoice untuk barang stok (Ya, kecuali pelanggan bayar dulu tanpa DP) · CFG-SL03 cek batas kredit di Sales Order (Peringatan; blokir opsional per PT) · CFG-SL04 boleh jual di bawah harga price list (Tidak tanpa approval `price.override`) · CFG-SL05 penomoran SO/DN · CFG-SL06 toleransi lebih kirim terhadap SO (0%) · CFG-SL07 Sales Invoice dengan update stok / penjualan kounter (Tidak; Ya untuk PT unit gym bila POS terintegrasi) |
-| **CFG-PU** Pengaturan pembelian | Buying Settings / Purchase Settings | CFG-PU01 Material Request wajib sebelum PO (Ya, di atas batas CFG-PU02) · CFG-PU02 batas nilai wajib PO barang/material (acuan Rp 500.000, diatur Finance) · CFG-PU13 estimasi pengeluaran non-PO (Rp 500.000, tidak memblokir; 16 Des 2026) · CFG-PU03 Purchase Receipt wajib sebelum Purchase Invoice barang stok (Ya, kecuali PO tanpa DP dibayar lebih dulu) · CFG-PU04 toleransi lebih terima (0%) · CFG-PU05 penomoran MR/PO/PR · CFG-PU06 toleransi selisih harga PI terhadap PO/PR (0%) · CFG-PU07 ambang persetujuan **SPK** tingkat Dirut Grup (Rp 50.000.000; SPK ≥ nilai ini mendapat persetujuan tambahan Pak Gun; diubah 15 Des 2026) · CFG-PU10 ambang persetujuan PO tingkat Kepala Procurement (Rp 5.000.000; di bawahnya selesai di SPV; tingkat tertinggi PO) · CFG-PU11 minimal 3 penawaran untuk vendor baru · CFG-PU12 termin material CBD/COD/TOP tanpa DP · CFG-PU08 akrual beban barang non-stok saat penerimaan, D beban / K 2150 (Ya, mengikuti GFC) · CFG-PU09 pembuat PO boleh men-submit PR untuk PO yang sama (Ya; OPS-SOD-08 nonaktif) |
+| **CFG-PU** Pengaturan pembelian | Buying Settings / Purchase Settings | CFG-PU01 Material Request wajib sebelum PO (Ya, di atas batas CFG-PU02) · CFG-PU02 batas nilai wajib PO barang/material (acuan Rp 500.000, diatur Finance) · CFG-PU13 estimasi pengeluaran non-PO (Rp 500.000, tidak memblokir; 16 Des 2026) · CFG-PU03 Purchase Receipt wajib sebelum Purchase Invoice barang stok (Ya, kecuali PO bertermin CBD) · CFG-PU04 toleransi lebih terima (0%) · CFG-PU05 penomoran MR/PO/PR · CFG-PU06 toleransi selisih harga PI terhadap PO/PR (0%) · CFG-PU07 ambang persetujuan **SPK** tingkat Dirut Grup (Rp 50.000.000; SPK ≥ nilai ini mendapat persetujuan tambahan Pak Gun; diubah 15 Des 2026) · CFG-PU10 ambang persetujuan PO tingkat Kepala Procurement (Rp 5.000.000; di bawahnya selesai di SPV; tingkat tertinggi PO) · CFG-PU11 minimal 3 penawaran untuk vendor baru · CFG-PU12 termin material CBD/COD/TOP tanpa DP · CFG-PU08 akrual beban barang non-stok saat penerimaan, D beban / K 2150 (Ya, mengikuti GFC) · CFG-PU09 pembuat PO boleh men-submit PR untuk PO yang sama (Ya; OPS-SOD-08 nonaktif) |
 | **CFG-ST** Pengaturan stok | Stock Settings / Inventory Settings | CFG-ST01 metode valuasi default (Moving Average, kunci item + gudang + project) · CFG-ST02 izinkan stok negatif (Tidak) · CFG-ST03 persediaan perpetual (Ya) · CFG-ST04 batas kapitalisasi barang jenis aset (Rp 500.000, mengikuti praktik GFC) · CFG-ST05 frekuensi opname dan pembekuan transaksi saat opname · CFG-ST06 lacak batch/serial aktif · CFG-ST07 batas hari transaksi stok mundur tanggal tanpa `stock.backdate` (7 hari) · CFG-ST08 ambang nilai selisih opname yang butuh persetujuan `APPROVER` tambahan (**Perlu konfirmasi**: belum ada nilai default) |
 
 ---
@@ -436,7 +436,7 @@ Permission berikut didefinisikan di DOC-18 §3.2 dan ditetapkan resmi; matriks r
 | `material_request.create` / `material_request.approve` | Ajukan / setujui Purchase Request (MR) | Tidak / Ya | pemohon / PROJECT_MANAGER (diubah 15 Des 2026) |
 | `supplier_quotation.manage` | Kelola Supplier Quotation | Tidak | PURCHASE_USER, PURCHASE_MANAGER |
 | `purchase_order.create` / `purchase_order.approve` | Buat dan submit / setujui PO | Tidak / Ya | PURCHASE_USER / PURCHASE_SUPERVISOR (tingkat 1), PURCHASE_MANAGER (tingkat 2, ≥ CFG-PU10); GROUP_DIRECTOR tidak lagi (15 Des 2026) |
-| `purchase_receipt.submit` | Submit Purchase Receipt dan retur | Tidak | PURCHASE_USER, STOCK_USER, STOCK_MANAGER |
+| `purchase_receipt.submit` | Submit Purchase Receipt dan retur | Tidak | PURCHASE_USER, PURCHASE_SUPERVISOR, STOCK_USER, STOCK_MANAGER, QC, LOGISTICS_ADMIN (DOC-18 §3.3–§3.4) |
 | `purchase_invoice.create` / `purchase_invoice.verify` | Input faktur / verifikasi dan submit faktur (Accounting) | Tidak / Ya | PURCHASE_USER, ACCOUNTANT / ACCOUNTANT |
 | `direct_purchase.create` / `direct_purchase.approve` | Ajukan / mengetahui belanja langsung | Tidak / Ya | staf / PURCHASE_MANAGER (barang), APPROVER pada langkah DBO jenis biaya (DOC-25 K4) (diubah 15 Des 2026; dana diotorisasi APPROVER lewat Voucher Pengeluaran) |
 | `po.dispatch_status`, `material_onsite.upload`, `vendor_verification.manage`, `spk.create`, `spk.approve`, `spk.clause_override`, `progress_opname.submit`, `disbursement_voucher.create/.acknowledge/.verify/.authorize` | Permission procurement baru (usulan 15 Des 2026) | lihat DOC-18 §3.2 | pemegang default di DOC-18 §3.4 |
@@ -539,3 +539,4 @@ OQ-OPS-13–22 (DOC-18 §14.3) juga ditutup pada tanggal yang sama; lihat DOC-18
 | 0.5.4 | 16 Desember 2026 | Penyelarasan audit 16 Des 2026: pemetaan GFC clubs ke dimensi Cabang, catatan uang muka pelanggan. |
 | 0.5.5 | 17 Desember 2026 | `direct_purchase.approve`: APPROVER pada langkah DBO non-PO jenis biaya (DOC-25 K4). |
 | 0.5.6 | 17 Desember 2026 | MD-087 menjadi P0; batas kredit tidak diwarisi dari Customer Group; tipe gudang LOANABLE (DOC-14 §3.68). |
+| 0.5.7 | 17 Desember 2026 | CFG-PU03 hanya CBD; pemegang `purchase_receipt.submit` mengikuti DOC-18 §3.3–§3.4 (DOC-14 §3.69). |

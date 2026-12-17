@@ -16,8 +16,8 @@
 |---|---|---|
 | Sales Invoice dari DN, SI jasa dari SO, dan credit note (SCR-37) | Siap dibangun | M15. Akun pendapatan memakai default ([terbuka 13](terbuka.md#3-pertentangan-antar-dokumen)) |
 | SI barang stok sebelum DN | **Ditahan** | [terbuka 1](terbuka.md#1-keputusan-yang-memblokir) |
-| Purchase Invoice dan verifikasinya (SCR-38) | Siap dibangun | M14. Tambahkan kolom verifikasi dan lampiran dulu ([terbuka 17](terbuka.md#4-yang-belum-ada-di-dokumen)). PI sebelum PR hanya untuk CBD ([terbuka 12](terbuka.md#3-pertentangan-antar-dokumen)) |
-| Payment Entry pembayaran dari PI terverifikasi (SCR-39) | **Sebagian** | Form, alokasi, dan verifikasi siap. Daftar penyetujunya menunggu [terbuka 3](terbuka.md#1-keputusan-yang-memblokir). Tempat persetujuan dan waktu posting memakai default ([terbuka 9](terbuka.md#3-pertentangan-antar-dokumen), [10](terbuka.md#3-pertentangan-antar-dokumen)) |
+| Purchase Invoice dan verifikasinya (SCR-38) | Siap dibangun | M14. Tambahkan kolom verifikasi dan lampiran dulu ([terbuka 17](terbuka.md#4-yang-belum-ada-di-dokumen)). PI sebelum PR hanya untuk termin CBD (DOC-26 M-06) |
+| Payment Entry pembayaran dari PI terverifikasi (SCR-39) | **Sebagian** | Form, alokasi, dan verifikasi siap. Daftar penyetujunya menunggu [terbuka 3](terbuka.md#1-keputusan-yang-memblokir). Tempat persetujuan memakai default ([terbuka 9](terbuka.md#3-pertentangan-antar-dokumen)). Diposting Accounting setelah disetujui dan uang berpindah (FDD-01, SOP-34) |
 | Payment Entry penerimaan atas SI (SCR-39) | **Sebagian** | Sama seperti di atas. Uang tunai belum diatur ([terbuka 16](terbuka.md#4-yang-belum-ada-di-dokumen)) |
 | Uang muka pelanggan selain properti (P1) | **Sebagian** | Akun dan cara alokasi memakai default ([terbuka 8](terbuka.md#3-pertentangan-antar-dokumen), [14](terbuka.md#4-yang-belum-ada-di-dokumen)) |
 | Payment Entry dari Voucher Pengeluaran | **Ditahan** | Menunggu M17 ([terbuka 5](terbuka.md#1-keputusan-yang-memblokir), [7](terbuka.md#2-ketergantungan-antar-milestone)) |
@@ -33,8 +33,8 @@
 | Kode | Prioritas | Kebutuhan |
 |---|---|---|
 | FR-059 | P0 | Alur dokumen AR/AP pola ERPNext/Odoo (D-ORG-14): Sales Invoice, Purchase Invoice, dan Payment Entry memposting jurnal berpasangan lengkap, dengan PT dan project diwariskan dari header dokumen. Kepemilikan: SI, PI, dan PE milik **Accounting** (D-OPS-07, Ditetapkan (7 Des 2026, penerapan usulan)); Purchase Receipt (modul Purchase/Stok) mengkredit akun penampung **2150** (aset: 2155), dan PI atas PR mendebit akun penampung tersebut (D-OPS-06). PPN dari parameter CFG-P07 (default 11%). Rincian alur operasional di §6.8 dan DOC-18. |
-| FR-PU-010 | P0 | PURCHASE_INVOICE (Accounting) dari PR/PO dengan foto faktur, pencocokan tiga arah (qty PI ≤ qty diterima belum ditagih, atau ≤ sisa PO belum ditagih bila PO tanpa DP dibayar lebih dulu sehingga PI terbit sebelum PR; rate dalam toleransi CFG-PU06), diverifikasi `purchase_invoice.verify` oleh pemeriksa ≠ penginput (OPS-SOD-03). [⚠12](terbuka.md#3-pertentangan-antar-dokumen) [⚠17](terbuka.md#4-yang-belum-ada-di-dokumen) |
-| FR-PU-011 | P0 | PI untuk jasa/NON_STOCK dari PO tanpa PR bila CFG-PU08 = Tidak, atau dari PR bila CFG-PU08 = Ya. |
+| FR-PU-010 | P0 | PURCHASE_INVOICE (Accounting) dari PR/PO dengan foto faktur, pencocokan tiga arah (qty PI ≤ qty diterima belum ditagih, atau ≤ sisa PO belum ditagih bila PO bertermin CBD sehingga PI terbit sebelum PR; rate dalam toleransi CFG-PU06), diverifikasi `purchase_invoice.verify` oleh pemeriksa ≠ penginput (OPS-SOD-03). [⚠17](terbuka.md#4-yang-belum-ada-di-dokumen) |
+| FR-PU-011 | P0 | PI untuk jasa/NON_STOCK dari PO tanpa PR bila CFG-PU08 = Tidak, atau dari PR bila CFG-PU08 = Ya. Faktur termin SPK tidak memakai PO atau PR: dasarnya Opname Progres (DOC-26 S-09, FR-PU-026), sehingga tidak terkena CFG-PU08. |
 | FR-PU-013 | P0 | PAYMENT_ENTRY pembayaran (dibuat Finance **dari Voucher Pengeluaran yang sudah diotorisasi**, FR-PU-021; semua pengeluaran diverifikasi Accounting sebelum dibayar, FSD R-33.7) bertahap sesuai PAYMENT_SCHEDULE, dari rekening PT pembayar; pemasok `on_hold` jenis pembayaran diblokir; rekonsiliasi lewat Treasury (FD-33 R-33.4). [⚠3](terbuka.md#1-keputusan-yang-memblokir) [⚠7](terbuka.md#2-ketergantungan-antar-milestone) |
 | FR-SL-006 | P1 | Uang muka pelanggan: PAYMENT_ENTRY terhadap SO dicatat ke 2120, lalu dialokasikan saat Sales Invoice. [⚠8](terbuka.md#3-pertentangan-antar-dokumen) [⚠14](terbuka.md#4-yang-belum-ada-di-dokumen) |
 | FR-SL-009 | P0 | SALES_INVOICE (Accounting) dibuat dari DN atau SO, boleh tagih parsial; barang STOCK wajib lewat DN bila CFG-SL02 = Ya, kecuali pelanggan membayar lebih dulu tanpa DP (SI boleh terbit dari SO sebelum DN, DN menyusul; 11 Des 2026); jasa/NON_STOCK langsung dari SO. [⚠1](terbuka.md#1-keputusan-yang-memblokir) |
@@ -72,12 +72,12 @@ _FD-33_
 | Dokumen | Layar | Jurnal |
 |---|---|---|
 | Sales Invoice | SCR-37 | Dr 1120 Piutang usaha / Cr 4130 Pendapatan penjualan barang, 4110 Pendapatan jasa & operasional, atau 4120 Pendapatan kontrak & termin proyek (akun dari Item Default) / Cr 2130 PPN keluaran [⚠13](terbuka.md#3-pertentangan-antar-dokumen) |
-| Payment Entry penerimaan | SCR-39 | Dr 1112.nn Bank PT / Cr 1120 Piutang usaha [⚠10](terbuka.md#3-pertentangan-antar-dokumen) [⚠16](terbuka.md#4-yang-belum-ada-di-dokumen) |
+| Payment Entry penerimaan | SCR-39 | Dr 1112.nn Bank PT / Cr 1120 Piutang usaha [⚠16](terbuka.md#4-yang-belum-ada-di-dokumen) |
 | Purchase Receipt barang STOCK (modul Pembelian/Stok) | SCR-51 | Dr 1150 Persediaan barang / Cr 2150 Barang diterima belum ditagih (D-OPS-06) |
 | Purchase Receipt aset tetap | SCR-51 | Dr 1210 Aset tetap / Cr 2155 Aset diterima belum ditagih (bukan 2150; D-OPS-06) |
 | Purchase Invoice atas PR barang / aset | SCR-38 | Dr 2150 (barang) atau 2155 (aset) / Dr 1140 PPN masukan / Cr 2110 Utang usaha |
 | Purchase Invoice tanpa PR (jasa/beban) | SCR-38 | Dr 5110 atau 5210 Beban / Dr 1140 PPN masukan / Cr 2110 Utang usaha |
-| Payment Entry pembayaran | SCR-39 | Dr 2110 Utang usaha / Cr 1112.nn Bank PT [⚠10](terbuka.md#3-pertentangan-antar-dokumen) |
+| Payment Entry pembayaran | SCR-39 | Dr 2110 Utang usaha / Cr 1112.nn Bank PT |
 
 | ID | Aturan |
 |---|---|
@@ -103,7 +103,7 @@ Pesan selalu tampil sebagai kode + teks, lewat kunci terjemahan. Tanda — berar
 | ACC-VAL-035 | Baris bank tanpa rekening, atau project tidak terdaftar di rekening | "Baris {n}: pilih rekening bank milik {PT}, dan pastikan {project} terdaftar sebagai pemakai rekening tersebut." |
 | ACC-VAL-039 | Voucher memuat akun atau rekening milik PT lain | "Baris {n}: {akun/rekening} milik {PT lain}. Satu voucher hanya untuk {PT}. Gunakan akun antar-PT (1130/2140) dan isi pasangan di PT lawan." |
 | OPS-VAL-020 | Qty tagih melebihi qty diterima belum ditagih, atau rate di luar toleransi CFG-PU06 | — |
-| OPS-VAL-025 | Dokumen pendahulu wajib tidak ada: SI barang stok tanpa DN (CFG-SL02) kecuali pelanggan membayar lebih dulu tanpa DP, PI barang stok tanpa PR (CFG-PU03) kecuali PO tanpa DP dibayar lebih dulu, DN tanpa SO (CFG-SL01) | — [⚠1](terbuka.md#1-keputusan-yang-memblokir) [⚠12](terbuka.md#3-pertentangan-antar-dokumen) |
+| OPS-VAL-025 | Dokumen pendahulu wajib tidak ada: SI barang stok tanpa DN (CFG-SL02) kecuali pelanggan membayar lebih dulu tanpa DP, PI barang stok tanpa PR (CFG-PU03) kecuali PO bertermin CBD, DN tanpa SO (CFG-SL01) | — [⚠1](terbuka.md#1-keputusan-yang-memblokir) |
 | OPS-VAL-035 | Pemasok `on_hold` untuk PO atau pembayaran | — |
 | OPS-VAL-036 | Lampiran wajib tidak ada (foto bukti PR, foto faktur PI, foto nota belanja langsung) | — [⚠17](terbuka.md#4-yang-belum-ada-di-dokumen) |
 | OPS-VAL-038 | Alokasi Payment Entry melebihi outstanding faktur atau sisa uang muka | — |
@@ -133,10 +133,10 @@ Pesan selalu tampil sebagai kode + teks, lewat kunci terjemahan. Tanda — berar
 | AC-SL-011a | FR-SL-011, P0 | Given dua SI Rp 3.000.000 dan Rp 2.000.000, when PE Rp 4.000.000 dialokasikan berurutan, then SI pertama Paid dan kedua Partly Paid sisa Rp 1.000.000. |
 | AC-SL-011b | FR-SL-011, P0 | Given rekening penerima milik PT lain atau tidak terdaftar untuk project, when PE disubmit, then ditolak (ACC-VAL-035); PE mengikuti approval tipe voucher (BR-OPS-012) dan alokasi melebihi outstanding ditolak (OPS-VAL-038). [⚠9](terbuka.md#3-pertentangan-antar-dokumen) |
 | AC-PU-010a | FR-PU-010, P0 | Given PR 60 PCS @ Rp 50.000 dan CFG-PU06 = 0%, when PI 60 PCS @ Rp 52.000, then ditolak (OPS-VAL-020); when sesuai, then GL D 2150 Rp 3.000.000, D 1140 / K 2110. |
-| AC-PU-010c | FR-PU-010, P0 | Given PO tanpa DP yang akan dibayar lebih dulu, when PI terbit dari PO sebelum PR, then diterima (qty PI ≤ sisa PO), PE melunasi utang (D 2110 / K bank), dan saat PR menyusul 2150 menjadi nol (11 Des 2026). PO ber-DP tidak ada lagi sejak 15 Des 2026 (AC-PU-004a). [⚠12](terbuka.md#3-pertentangan-antar-dokumen) |
+| AC-PU-010c | FR-PU-010, P0 | Given PO bertermin CBD, when PI terbit dari PO sebelum PR, then diterima (qty PI ≤ sisa PO), PE melunasi utang (D 2110 / K bank), dan saat PR menyusul 2150 menjadi nol; given PO bertermin COD atau TOP yang barangnya belum datang, when PI dibuat tanpa PR, then ditolak (OPS-VAL-025) (DOC-26 M-06). |
 | AC-PU-010b | FR-PU-010, P0 | Given penginput PI mencoba memverifikasinya, then ditolak (ACC-VAL-013, OPS-SOD-03); given foto faktur tidak ada, then ditolak (OPS-VAL-036). [⚠17](terbuka.md#4-yang-belum-ada-di-dokumen) |
 | AC-PU-011a | FR-PU-011, P0 | Given jasa servis AC dengan PO dan CFG-PU08 = Tidak, when PI dibuat, then GL D 5210 / D 1140 / K 2110 dengan project dari PO. |
-| AC-PU-011b | FR-PU-011, P0 | Given CFG-PU08 = Ya, when PI non-stok dibuat tanpa PR, then ditolak (OPS-VAL-025). |
+| AC-PU-011b | FR-PU-011, P0 | Given CFG-PU08 = Ya, when PI non-stok dari PO dibuat tanpa PR, then ditolak (OPS-VAL-025); given faktur termin SPK dengan Opname Progres yang disetujui, then diterima tanpa PR (FR-PU-011). |
 | AC-PU-013a | FR-PU-013, P0 | Given PI Rp 3.330.000, when dibayar Rp 2.000.000, then status Partly Paid; when PE kedua Rp 1.330.000, then Paid. |
 | AC-PU-013b | FR-PU-013, P0 | Given pemasok `on_hold` jenis pembayaran, when PE disubmit, then ditolak (OPS-VAL-035); PE tidak mengubah status rekonsiliasi bank (BR-OPS-029). |
 | AC-PU-013c | FR-PU-013, P0 | Given pengeluaran tanpa PI terverifikasi (uang muka, penggantian, refund), when belum diverifikasi Accounting, then tidak dapat disetujui atau diposting; given verifikator = pembuat PE, then ditolak (ACC-VAL-013, SOD-10) (12 Des 2026). [⚠9](terbuka.md#3-pertentangan-antar-dokumen) [⚠14](terbuka.md#4-yang-belum-ada-di-dokumen) [⚠19](terbuka.md#4-yang-belum-ada-di-dokumen) |

@@ -5,8 +5,8 @@
 | Atribut | Nilai |
 |---|---|
 | Status | **Disetujui dan diterapkan** ke dokumen baseline dan mockup v0.4 pada 2 Desember 2026 (§0) |
-| Versi | 1.2.1 |
-| Tanggal | 10 Desember 2026 |
+| Versi | 1.2.2 |
+| Tanggal | 17 Desember 2026 |
 | Acuan desain | `reference/user_mockup_frappe_erp_accounting_project_pt_traceability_dashboard.html` (mockup dari stakeholder, disimpan tanpa perubahan) |
 | Dokumen terkait | `Struktur-Organisasi_DOC-13.md`, `Spesifikasi-Fungsional_DOC-09.md` (FD-22–FD-28), `Mockup-Organisasi-dan-Accounting.html` |
 
@@ -134,7 +134,7 @@ Tingkat: **Tinggi** = bertentangan dengan keputusan atau aturan akuntansi. **Sed
 
 | Role | Pohon dimulai dari | Tab 1 Laporan | Tab 2 Rekonsiliasi | Tab 3 GL |
 |---|---|---|---|---|
-| CFO Grup / Treasury Grup (Organisasi) | Organisasi | Semua node | **Treasury Grup:** impor, cocokkan, buat jurnal dari mutasi, ajukan, tandatangani (sesuai CFG-P01–P03). CFO: lihat | Semua |
+| Treasury / Finance Grup (Organisasi) | Organisasi | Semua node | Impor, cocokkan, buat jurnal dari mutasi, ajukan, tandatangani (sesuai CFG-P01–P03) | Semua |
 | Kepala BU | BU sendiri | BU dan turunannya | Lihat saja. Mutasi project di luar BU disamarkan | Turunan BU |
 | Manajer / Finance Project | Project sendiri; bila punya beberapa scope project (pengganti Controller Sub BU, D-ORG-16), setiap project tampil sebagai akar terpisah | Project (termasuk sub-project) dan porsi PT di dalamnya | Lihat saja | Porsi PT di project dalam scope |
 | Finance PT | PT sendiri (semua project PT) | Toggle porsi atau PT utuh | Lihat hasil rekonsiliasi PT sendiri | Seluruh buku PT |
@@ -198,3 +198,4 @@ Bila sebagian PT dalam node belum menutup periodenya, header menampilkan "x dari
 | 1.1 | 3 Desember 2026 | Catatan bahwa mockup kedua (ISYKARIMAN GROUP) diselaraskan di `Penyelarasan-Mockup_DOC-16.md` v1.0 (D-ORG-12–15, OQ-IKG-01–06). Istilah BDO diganti Sub BU. Spesifikasi SCR-35 tidak berubah. |
 | 1.2 | 5 Desember 2026 | Catatan v1.2: tingkat Sub BU dan role `SUB_BU_CONTROLLER` dihapus (D-ORG-16). Tujuan sistem, kesesuaian konsep §1–§2, tata letak §4.1 (pohon, kolom laporan, dimensi GL), perilaku per role §4.2, dan FR-053 disesuaikan. |
 | 1.2.1 | 10 Desember 2026 | Nomor versi dihapus dari rujukan ke dokumen lain (baris Dokumen terkait, termasuk versi mockup); versi terkini dibaca di DOC-14 §1 sesuai aturan rujukan DOC-21 §4. Isi tidak berubah. |
+| 1.2.2 | 17 Desember 2026 | §4.2: CFO Grup digabung ke Treasury / Finance Grup (DOC-14 §3.69). |

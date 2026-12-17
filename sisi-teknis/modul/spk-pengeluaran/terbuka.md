@@ -33,15 +33,13 @@ Selama M17 belum ada, pembayaran M14 berjalan tanpa Voucher Pengeluaran. Saat M1
 
 ## 3. Pertentangan antar-dokumen
 
-Nomor yang tidak ada di tabel sudah dikoreksi di dokumen acuan pada 17 Des 2026 (DOC-14 §3.68).
+Nomor yang tidak ada di tabel sudah dikoreksi di dokumen acuan pada 17 Des 2026 (DOC-14 §3.68 dan §3.69).
 
 | No | Topik | Dokumen A | Dokumen B | Default sementara |
 |---|---|---|---|---|
-| 12 | Faktur termin SPK tanpa penerimaan | DOC-18 §5.3A: faktur jasa langsung dari tagihan, D 5110 / K 2110 | FR-PU-011 dan AC-PU-011b: bila CFG-PU08 = Ya (default, 7 Des 2026), faktur non-stok tanpa PR ditolak. Keduanya juga mengacu ke PO, sedangkan SPK tidak punya PO | Faktur termin merujuk Opname Progres dan dikecualikan dari CFG-PU08. `PURCHASE_INVOICE_ITEM` perlu rujukan ke opname |
+| 12 | Rujukan faktur termin SPK ke opname | Sudah seragam (17 Des 2026): faktur termin berdasar Opname Progres dan tidak terkena CFG-PU08 (DOC-26 S-09, FR-PU-011) | Belum ada jawaban: `PURCHASE_INVOICE_ITEM` belum punya rujukan ke Opname Progres | Tambahkan kolom rujukan ke opname di `PURCHASE_INVOICE_ITEM` |
 | 13 | Peran akun default untuk uang muka kontraktor | Sudah seragam (17 Des 2026): akun terpisah 1161, kodenya menunggu workshop COA (FR-PU-007, OQ-PRC-10) | Belum ada jawaban: `COMPANY_DEFAULT_ACCOUNT` hanya punya satu peran `ADVANCE_PAID`, yang menunjuk 1160 | Tambah peran khusus, jangan menulis kode akun di program. Tanyakan juga apakah 1160 masih dipakai |
 | 14 | Jurnal biaya yang dibayar lewat transfer | Sudah seragam (17 Des 2026): sumber dana: kas kecil, transfer, atau uang pribadi (FD-37, SOP-30) | Belum ada jawaban: AC-PU-031a membentuk K 1112.nn saat disetujui, padahal uang baru keluar setelah voucher diotorisasi dan Payment Entry dibuat (R-37.5) | Kredit bank hanya dibentuk Payment Entry, supaya tidak tercatat dua kali. Akun lawan sebelum dibayar minta ditetapkan Accounting |
-| 15 | Voucher penggantian non-PO: perlu diketahui Kepala Procurement? | DOC-24 WFT-08, DOC-07, SOP-30 langkah 7 (16 Des 2026, **Usulan**): tidak, langsung ke Accounting | FR-PU-021, DOC-18 §10.2, Kartu P2P kartu B: ya, untuk semua voucher | Tanpa langkah itu. Pengajuannya sudah disetujui SPV dan DBO, atau Kepala Procurement untuk barang |
-| 16 | Kapan 3 pembanding wajib untuk SPK | CFG-PU11, OPS-VAL-040: bila vendor belum terdaftar | DOC-18 §5.3A: bila cabang tidak merekomendasikan vendor | Ikuti CFG-PU11. Rekomendasi cabang tidak menghapus syarat pembanding, karena negosiasi oleh pusat dibuat untuk mencegah kolusi (DOC-26 S-02) |
 | 18 | Nama status Voucher Pengeluaran | DOC-18 (BR-OPS-026): Menunggu Otorisasi, Diotorisasi, Dibayar Sebagian, Dibayar | DOC-24 WFT-08: Pending Approval, Approved, tanpa status bayar | Persetujuan memakai nama DOC-24. Status bayar turunan dari Payment Entry |
 
 ## 4. Yang belum ada di dokumen

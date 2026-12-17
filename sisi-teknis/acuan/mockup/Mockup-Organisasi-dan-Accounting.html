@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ISYKARIMAN GROUP Accounting</title>
-<!-- Versi 0.8 · 5 Desember 2026 · Riwayat: Daftar-Versi-Dokumen_DOC-14.md · Spesifikasi: FSD FD-29–FD-33, Penyelarasan-Mockup_DOC-16.md · Struktur: reference/isykariman_org_structure_v2.png -->
-<meta name="version" content="0.8">
+<!-- Versi 0.8.1 · 17 Desember 2026 · Riwayat: Daftar-Versi-Dokumen_DOC-14.md · Spesifikasi: FSD FD-29–FD-33, Penyelarasan-Mockup_DOC-16.md · Struktur: reference/isykariman_org_structure_v2.png -->
+<meta name="version" content="0.8.1">
 <style>
 :root{
   --bg:#f4f6f9; --surface:#ffffff; --surface-2:#f0f3f7; --text:#1b2330; --muted:#5d6878; --border:#dde2e9;
@@ -168,7 +168,7 @@ tr.selrow td{background:var(--accent-soft)}
 </style>
 </head>
 <body>
-<div class="banner">MOCKUP KONSEP v0.8 · ISYKARIMAN GROUP · Monolith custom dengan perilaku core accounting mengikuti ERPNext/Odoo · Data simulasi Januari–November 2026, bukan data riil.</div>
+<div class="banner">MOCKUP KONSEP v0.8.1 · ISYKARIMAN GROUP · Monolith custom dengan perilaku core accounting mengikuti ERPNext/Odoo · Data simulasi Januari–November 2026, bukan data riil.</div>
 <header class="top">
   <div class="hrow">
     <div class="brand"><div class="logo">IKG</div><div>
@@ -269,7 +269,7 @@ tr.selrow td{background:var(--accent-soft)}
   const ROOT = { ASSET: 'Asset', LIAB: 'Liability', EQUITY: 'Equity', INCOME: 'Income', EXPENSE: 'Expense' };
 
   const USERS = [
-    { id: 'U1', name: 'CFO Grup', role: 'CFO', scope: { kind: 'ORG', id: 'IKG' }, label: 'Organisasi · baca semua, penanda tangan kedua' },
+    { id: 'U1', name: 'Treasury Grup (penanda tangan)', role: 'TREASURY_SIGNER', scope: { kind: 'ORG', id: 'IKG' }, label: 'Organisasi · baca semua, penanda tangan rekonsiliasi' },
     { id: 'U6', name: 'Treasury Grup', role: 'TREASURY', scope: { kind: 'ORG', id: 'IKG' }, label: 'Organisasi · rekonsiliasi semua rekening' },
     { id: 'U7', name: 'Accountant Grup (shared service)', role: 'ACCOUNTANT', scope: { kind: 'ORG', id: 'IKG' }, label: 'Membuat jurnal dan dokumen untuk semua PT' },
     { id: 'U2', name: 'Head of BU 1', role: 'BU_HEAD', scope: { kind: 'BU', id: 'BU1' }, label: 'BU 1 (langsung ke Project A1)' },
@@ -791,7 +791,7 @@ tr.selrow td{background:var(--accent-soft)}
       const sg = s.sign, ready = s.unCount === 0 && s.drafts === 0;
       h += '<div><b>Rekonsiliasi bank ' + MONTHS[m - 1] + ' 2026</b><table style="margin-top:6px"><tbody><tr><td>Saldo menurut buku</td><td class="n">' + rp(s.book) + '</td></tr><tr><td>− Jurnal bank belum muncul di rekening koran</td><td class="n">' + rp(-s.outGL) + '</td></tr><tr><td>+ Mutasi rekening koran belum dicatat</td><td class="n">' + rp(s.unStmt) + '</td></tr><tr class="tot"><td>Saldo menurut rekening koran (hitungan)</td><td class="n">' + rp(s.expected) + '</td></tr><tr><td class="muted">Saldo rekening koran aktual</td><td class="n muted">' + rp(s.stmt) + '</td></tr></tbody></table><p class="note">' + (Math.abs(s.expected - s.stmt) < 1 ? '✓ Selisih terjelaskan seluruhnya.' : 'Ada selisih yang belum terjelaskan.') + '</p><div class="flex">';
       if (sg.status === 'SIGNED') h += '<span class="pill p-ok">Ditandatangani ' + esc(sg.by) + '</span>';
-      else if (sg.status === 'SUBMITTED') { if (user.role === 'CFO' || (isTreasury() && PARAMS.samePreparerSigner)) h += '<button class="btn" data-act="sign" data-arg="' + a.id + '">Tandatangani</button>'; h += '<span class="muted" style="font-size:12px">Diajukan ' + esc(sg.prep) + '. ' + (PARAMS.samePreparerSigner ? 'Penyiap boleh menandatangani.' : 'Penanda tangan harus orang lain (SOD-09).') + '</span>'; }
+      else if (sg.status === 'SUBMITTED') { if (user.role === 'TREASURY_SIGNER' || (isTreasury() && PARAMS.samePreparerSigner)) h += '<button class="btn" data-act="sign" data-arg="' + a.id + '">Tandatangani</button>'; h += '<span class="muted" style="font-size:12px">Diajukan ' + esc(sg.prep) + '. ' + (PARAMS.samePreparerSigner ? 'Penyiap boleh menandatangani.' : 'Penanda tangan harus orang lain (SOD-09).') + '</span>'; }
       else if (isTreasury()) h += '<button class="btn" data-act="submit" data-arg="' + a.id + '"' + (ready ? '' : ' disabled') + '>Ajukan untuk tanda tangan</button>' + (ready ? '' : '<span class="muted" style="font-size:12px">masih ada ' + (s.unCount + s.drafts) + ' item</span>');
       else h += '<span class="pill p-mute">Penanggung jawab: Treasury Grup</span>';
       h += '</div></div>';
@@ -889,7 +889,7 @@ tr.selrow td{background:var(--accent-soft)}
 
   // ================= 3. Alur AR & AP =================
   function canPost(pt) { return user.role === 'ACCOUNTANT' || (user.role === 'FINANCE_PT' && user.scope.pt === pt); }
-  function postablePts() { return PTS.filter(function (p) { return canPost(p.id) || user.role === 'CFO' || user.scope.kind === 'ORG'; }).map(function (p) { return p.id; }); }
+  function postablePts() { return PTS.filter(function (p) { return canPost(p.id) || user.role === 'TREASURY_SIGNER' || user.scope.kind === 'ORG'; }).map(function (p) { return p.id; }); }
   function arapPlan() {
     const a = state.arap, dpp = Math.round(a.dpp || 0), ppn = Math.round(dpp * PARAMS.ppnRate / 100), total = dpp + ppn, bank = PTBY[a.pt].banks[0], revAcc = a.pt === 'PT-A1' ? '4110' : '4120';
     if (a.mode === 'AR') return { dpp: dpp, ppn: ppn, total: total, bank: bank, docs: [
@@ -1056,7 +1056,7 @@ tr.selrow td{background:var(--accent-soft)}
   // ================= 5. Pengaturan =================
   function vAkses() {
     let h = '<div class="callout"><b>Aturan berjenjang:</b> pengguna melihat node tempat ia ditugaskan beserta seluruh turunannya, termasuk sub-project. Node di atasnya terkunci (🔒).</div><div class="card"><h3>Simulasi pengguna</h3><div class="tblwrap"><table><thead><tr><th>Pengguna</th><th>Ditugaskan di</th><th>Dapat melihat</th><th>Dapat melakukan</th></tr></thead><tbody>';
-    [['CFO Grup', 'Organisasi', 'Semua tingkat dan PT', 'Menandatangani rekonsiliasi (penanda tangan kedua, SOD-09)'],
+    [['Treasury Grup (penanda tangan)', 'Organisasi', 'Semua tingkat dan PT', 'Menandatangani rekonsiliasi yang disiapkan orang lain (SOD-09)'],
      ['Treasury Grup', 'Organisasi', 'Semua tingkat dan PT', 'Rekonsiliasi semua rekening (CFG-P01–P03)'],
      ['Accountant Grup (shared service)', 'Organisasi', 'Semua tingkat dan PT', 'Membuat voucher dan dokumen AR/AP untuk PT mana pun. Setiap voucher tetap untuk satu PT'],
      ['Head of BU 1', 'Bisnis Unit 1', 'Project A1 (GYM) beserta porsi PT A1, PT B1a, PT B1b di project itu', 'Lihat saja'],
@@ -1072,7 +1072,7 @@ tr.selrow td{background:var(--accent-soft)}
     function chk(p, label, help) { return '<tr><td class="wrap"><label><input type="checkbox" data-param="' + p + '"' + (PARAMS[p] ? ' checked' : '') + dis + '> ' + label + '</label></td><td class="wrap muted">' + help + '</td></tr>'; }
     let h = '<div class="callout">Parameter grup diatur sekali di tingkat Organisasi dan berlaku untuk semua PT.' + (can ? '' : ' <b>Anda hanya dapat melihat.</b>') + '</div><div class="card"><h3>Rekonsiliasi bank dan pemisahan tugas <span class="muted" style="font-weight:400;font-size:12px">CFG-P01–P03, CFG-Q04</span></h3><div class="tblwrap"><table><tbody>';
     h += '<tr><td class="wrap"><b>Jurnal dari baris rekening koran</b><br><label><input type="radio" name="jeMode" value="PREPARE" data-param="jeMode"' + (PARAMS.jeMode === 'PREPARE' ? ' checked' : '') + dis + '> Treasury menyiapkan draft, Finance PT memposting</label><br><label><input type="radio" name="jeMode" value="PREPARE_POST" data-param="jeMode"' + (PARAMS.jeMode === 'PREPARE_POST' ? ' checked' : '') + dis + '> Treasury menyiapkan dan memposting</label></td><td class="wrap muted">Jurnal tetap tercatat di buku PT bersangkutan.</td></tr>';
-    h += chk('sameMakerPoster', 'Pembuat dan pemosting jurnal rekening koran boleh sama', 'Tidak dicentang: SOD-08 aktif.') + chk('samePreparerSigner', 'Penyiap dan penanda tangan rekonsiliasi boleh sama', 'Tidak dicentang: SOD-09 aktif (penanda tangan: CFO Grup).');
+    h += chk('sameMakerPoster', 'Pembuat dan pemosting jurnal rekening koran boleh sama', 'Tidak dicentang: SOD-08 aktif.') + chk('samePreparerSigner', 'Penyiap dan penanda tangan rekonsiliasi boleh sama', 'Tidak dicentang: SOD-09 aktif (penanda tangan: orang lain di Treasury Grup).');
     h += '<tr><td class="wrap"><b>Toleransi tanggal pencocokan otomatis</b><br>± <input type="number" data-param="tolDays" value="' + PARAMS.tolDays + '" style="width:70px"' + dis + '> hari</td><td class="wrap muted">Nominal harus sama persis.</td></tr></tbody></table></div></div>';
     h += '<div class="card"><h3>Saldo project dan antar-PT <span class="muted" style="font-weight:400;font-size:12px">CFG-P04–P06</span></h3><div class="tblwrap"><table><tbody><tr><td class="wrap"><b>Batas peringatan "mendekati negatif"</b><br>Rp <input type="text" data-param="warnAt" value="' + nf.format(PARAMS.warnAt / 1e6) + '" style="width:90px"' + dis + '> juta</td><td class="wrap muted">ACC-WARN-001 di bawah batas, ACC-WARN-002 bila negatif.</td></tr>' + chk('blockNegative', 'Blokir posting yang membuat saldo project negatif', 'Default: peringatan saja.') + chk('icTag', 'Penanda transaksi antar-PT wajib', 'ACC-VAL-036.') + '</tbody></table></div></div>';
     h += '<div class="card"><h3>Pajak (dari modul pajak, sementara parameter mockup)</h3><div class="tblwrap"><table><tbody><tr><td class="wrap"><b>Tarif PPN</b><br><input type="number" data-param="ppnRate" value="' + PARAMS.ppnRate + '" style="width:70px"' + dis + '> %</td><td class="wrap muted">Default 11%. Tarif dan DPP mengikuti regulasi yang berlaku. Perlu konfirmasi tim pajak (OQ-IKG-05).</td></tr></tbody></table></div></div>';

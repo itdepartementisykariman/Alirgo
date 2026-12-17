@@ -18,7 +18,7 @@
 | A. Kas kecil per cabang | **Ditahan** | Menunggu TA-18 ([terbuka 3](terbuka.md#1-keputusan-yang-memblokir)) |
 | B. Pembaca file CSV per bank | **Ditahan** | Belum ada contoh file ([terbuka 1](terbuka.md#1-keputusan-yang-memblokir)) |
 | B. Rekening koran, pencocokan, dan jurnal dari rekening koran | **Sebagian** | Bisa dibangun dengan data uji. Alur draft jurnalnya belum lengkap ([terbuka 16](terbuka.md#4-yang-belum-ada-di-dokumen)) |
-| C. Rekonsiliasi bank dan tanda tangan | Siap dibangun | Siapa penanda tangannya belum seragam ([terbuka 8](terbuka.md#3-pertentangan-antar-dokumen)) |
+| C. Rekonsiliasi bank dan tanda tangan | Siap dibangun | Satu tanda tangan Treasury Grup, bukan penyiapnya (SOD-09) |
 
 **Di luar modul ini:** pembayaran dan penerimaan lewat Payment Entry (M14 dan M15, [faktur-pembayaran](../faktur-pembayaran/spec.md)); posting, approval, dan reversal jurnal (M3 dan M4, [voucher](../voucher/spec.md)); kartu rekening di dashboard grup (M10, [laporan](../laporan/spec.md)); CL-07 dan CL-08 di checklist tutup buku (M7, [tutup-buku](../tutup-buku/spec.md)); nilai CFG-P01–P05 di SCR-29 dan penugasan PT–Project (M9, [organisasi](../organisasi/spec.md)); Mode of Payment (M12, [master-data](../master-data/spec.md)); Voucher Pengeluaran (M17, [spk-pengeluaran](../spk-pengeluaran/spec.md)). API bank dan MT940 di luar fase pertama.
 
@@ -45,7 +45,7 @@
 | `bank_account.manage` | Kelola rekening bank PT dan project pemakainya | `FIN_ADMIN` [⚠7](terbuka.md#3-pertentangan-antar-dokumen) |
 | `bank.statement.import` | Mengimpor rekening koran | `GROUP_TREASURY` |
 | `bank.reconcile` | Mencocokkan mutasi, membuat jurnal dari baris rekening koran, menyiapkan rekonsiliasi | `GROUP_TREASURY` |
-| `bank.reconciliation.sign` | Menandatangani rekonsiliasi bank | `GROUP_TREASURY` [⚠8](terbuka.md#3-pertentangan-antar-dokumen) |
+| `bank.reconciliation.sign` | Menandatangani rekonsiliasi bank | `GROUP_TREASURY` |
 | `bank.internal_transfer` | Mencatat pemindahan dana antar-project dalam satu rekening | `ACCOUNTANT` [⚠7](terbuka.md#3-pertentangan-antar-dokumen) |
 
 Server memeriksa **permission**, bukan nama role.
@@ -96,7 +96,7 @@ _FD-26_
 
 | Aturan | Deskripsi |
 |---|---|
-| R-26.1 | Impor, pencocokan, dan jurnal dari rekening koran dilakukan oleh `GROUP_TREASURY` di scope Organisasi untuk semua rekening semua PT (D-ORG-03). [⚠9](terbuka.md#3-pertentangan-antar-dokumen) |
+| R-26.1 | Impor, pencocokan, dan jurnal dari rekening koran dilakukan oleh `GROUP_TREASURY` di scope Organisasi untuk semua rekening semua PT (D-ORG-03). |
 | R-26.2 | **Jurnal dari baris rekening koran** dibuat di buku PT pemilik rekening dengan project wajib. Untuk rekening bersama, sistem mengusulkan alokasi pro-rata saldo project atau project default (R-BANK-04). |
 | R-26.3 | CFG-P01 = `PREPARE`: jurnal dibuat sebagai draft dan diposting oleh Finance PT mengikuti approval PT. CFG-P01 = `PREPARE_POST`: Treasury Grup dapat memposting langsung. [⚠16](terbuka.md#4-yang-belum-ada-di-dokumen) |
 | R-26.4 | Bila CFG-P02 = Tidak, pembuat draft tidak dapat memposting jurnal yang sama (SOD-08, ACC-VAL-013). |
@@ -116,7 +116,7 @@ _FD-27_
 |---|---|
 | R-27.1 | Saldo buku ± item rekonsiliasi harus sama dengan saldo rekening koran aktual; selisih tidak nol menahan tanda tangan. [⚠13](terbuka.md#3-pertentangan-antar-dokumen) |
 | R-27.2 | Tanda tangan ditolak bila masih ada baris UNMATCHED tanpa tindakan atau mutasi tanpa project (ACC-VAL-038). [⚠14](terbuka.md#3-pertentangan-antar-dokumen) |
-| R-27.3 | Bila CFG-P03 = Tidak, penanda tangan harus berbeda dari penyiap (SOD-09, ACC-VAL-013). [⚠8](terbuka.md#3-pertentangan-antar-dokumen) |
+| R-27.3 | Bila CFG-P03 = Tidak, penanda tangan harus berbeda dari penyiap (SOD-09, ACC-VAL-013). |
 | R-27.4 | Status DRAFT → SIGNED; rekonsiliasi SIGNED dapat dibuka kembali oleh pemegang `bank.reconciliation.sign` dengan alasan selama periode PT masih OPEN. |
 | R-27.5 | Finance PT dan pengguna scope ORG_UNIT dapat melihat hasil rekonsiliasi sesuai scope, tetapi tidak menandatanganinya. |
 | R-27.6 | Status SIGNED semua rekening Company menjadi syarat CL-07 (FD-14). [⚠5](terbuka.md#2-ketergantungan-antar-milestone) |

@@ -24,7 +24,7 @@
 | SI barang stok sebelum DN | **Ditahan** | [terbuka 1](terbuka.md#1-keputusan-yang-memblokir) dan [7](terbuka.md#3-pertentangan-antar-dokumen) |
 | SI dengan update stok, kasir gym (P1) | **Ditahan** | [terbuka 5](terbuka.md#1-keputusan-yang-memblokir) dan [14](terbuka.md#4-yang-belum-ada-di-dokumen) |
 | Penjualan unit properti | **Ditahan** | Modulnya di luar go-live ([terbuka 3](terbuka.md#1-keputusan-yang-memblokir)) |
-| Penjualan antar-PT dengan margin (FR-SL-015) | Tidak dibangun | P2, di luar baseline ([terbuka 8](terbuka.md#3-pertentangan-antar-dokumen)) |
+| Penjualan antar-PT dengan margin (FR-SL-015) | Tidak dibangun | P2, di luar baseline (OQ-OPS-04) |
 
 **Di luar modul ini:** Sales Invoice, credit note, uang muka, dan penerimaan uang ([faktur-pembayaran](../faktur-pembayaran/spec.md)); transfer barang antar-PT senilai harga pokok dan valuasi ([stok](../stok/spec.md)); pelanggan, price list, pricing rule, batas kredit, dan layar parameter SCR-56 ([master-data](../master-data/spec.md)); laporan laba kotor dan piutang ([laporan](../laporan/spec.md)). FR-SL-006, 009, 010, dan 011 tetap dicantumkan di sini karena alurnya satu, tetapi dibangun di faktur-pembayaran.
 
@@ -46,7 +46,7 @@
 | FR-SL-012 | P0 | Retur penjualan: DN retur merujuk DN asal (stok masuk pada rate keluar asal), SI retur (credit note) merujuk SI asal; gudang tujuan boleh tipe DAMAGED. [⚠12](terbuka.md#3-pertentangan-antar-dokumen) [⚠15](terbuka.md#4-yang-belum-ada-di-dokumen) |
 | FR-SL-013 | P0 | Penutupan dan pembatalan SO: Close menghentikan sisa qty; Cancel hanya bila tidak ada DN/SI aktif. [⚠2](terbuka.md#1-keputusan-yang-memblokir) |
 | FR-SL-014 | P1 | Pemilihan batch saat DN dengan saran FEFO (kedaluwarsa terdekat lebih dulu); batch kedaluwarsa diblokir sesuai CFG-ST06. |
-| FR-SL-015 | P2 | Penjualan antar-PT dengan margin melalui pelanggan internal (`represents_company`) yang otomatis membentuk Purchase Receipt/Invoice di PT lawan. OQ-OPS-04 ditutup (7 Des 2026) dengan baseline senilai harga pokok; fitur margin tetap P2 dan di luar baseline. [⚠8](terbuka.md#3-pertentangan-antar-dokumen) |
+| FR-SL-015 | P2 | Penjualan antar-PT dengan margin melalui pelanggan internal (`represents_company`) yang otomatis membentuk Purchase Receipt/Invoice di PT lawan. OQ-OPS-04 ditutup (7 Des 2026) dengan baseline senilai harga pokok; fitur margin tetap P2 dan di luar baseline. |
 
 ## Layar dan hak akses
 
@@ -126,7 +126,7 @@ _FD-35_
 | R-35.9 | Sales Invoice barang STOCK wajib melalui DN bila CFG-SL02 = Ya (OPS-VAL-025); jasa/NON_STOCK dapat ditagih langsung dari SO. Uang muka pelanggan dicatat ke 2120 dan dialokasikan saat SI (FD-33). **Urutan bayar dan barang (11 Des 2026):** tanpa DP, barang boleh dikirim sebelum atau sesudah pembayaran penuh; bila pelanggan membayar lebih dulu, SI boleh terbit dari SO sebelum DN (pengecualian CFG-SL02), PE melunasi piutang langsung (D bank / K 1120), dan DN menyusul membentuk HPP. Dengan DP: DP, kirim, lalu pelunasan. **Ditahan (11 Des 2026), OQ-FIN-35:** pengakuan pendapatan dan PPN keluaran saat SI terbit sebelum barang dikirim. [⚠1](terbuka.md#1-keputusan-yang-memblokir) [⚠7](terbuka.md#3-pertentangan-antar-dokumen) |
 | R-35.10 | Retur wajib merujuk dokumen asal; qty retur ≤ qty asal − retur sebelumnya; nilai memakai rate dokumen asal (BR-OPS-023, OPS-VAL-034). DN asal berstatus Return Issued. [⚠15](terbuka.md#4-yang-belum-ada-di-dokumen) |
 | R-35.11 | SO dapat di-Close (sisa qty dihentikan, alasan wajib) kapan saja; Cancel hanya bila tidak ada DN/SI aktif (OPS-VAL-026). DN Submitted tidak dapat diubah (OPS-VAL-027); koreksi lewat Cancel + Amend dalam periode terbuka atau lewat retur. [⚠2](terbuka.md#1-keputusan-yang-memblokir) |
-| R-35.12 | Penjualan antar-PT dengan margin (FR-SL-015) di luar baseline (P2); pengiriman barang ke PT lain dalam grup memakai FD-38 senilai harga pokok. [⚠8](terbuka.md#3-pertentangan-antar-dokumen) |
+| R-35.12 | Penjualan antar-PT dengan margin (FR-SL-015) di luar baseline (P2); pengiriman barang ke PT lain dalam grup memakai FD-38 senilai harga pokok. |
 
 **Validasi:** OPS-VAL-014–018, 021, 022, 025–028, 030, 034, 037; ACC-VAL-013, ACC-VAL-033.
 
@@ -151,7 +151,7 @@ Pesan selalu tampil sebagai kode + teks, lewat kunci terjemahan. Tanda — berar
 | OPS-VAL-018 | Qty kirim melebihi sisa SO + CFG-SL06 | — |
 | OPS-VAL-021 | Harga di bawah price list / diskon di atas batas tanpa persetujuan `price.override` | — |
 | OPS-VAL-022 | Batas kredit pelanggan di PT terlampaui (blokir bila CFG-SL03 = Blokir, peringatan bila tidak) | — |
-| OPS-VAL-025 | Dokumen pendahulu wajib tidak ada: SI barang stok tanpa DN (CFG-SL02) kecuali pelanggan membayar lebih dulu tanpa DP, PI barang stok tanpa PR (CFG-PU03) kecuali PO tanpa DP dibayar lebih dulu, DN tanpa SO (CFG-SL01) | — |
+| OPS-VAL-025 | Dokumen pendahulu wajib tidak ada: SI barang stok tanpa DN (CFG-SL02) kecuali pelanggan membayar lebih dulu tanpa DP, PI barang stok tanpa PR (CFG-PU03) kecuali PO bertermin CBD, DN tanpa SO (CFG-SL01) | — |
 | OPS-VAL-026 | Dokumen tidak dapat dibatalkan karena ada dokumen turunan aktif | — |
 | OPS-VAL-027 | Dokumen Submitted/Cancelled tidak dapat diubah; gunakan Cancel + Amend atau dokumen retur | — |
 | OPS-VAL-028 | Gudang bukan node daun, nonaktif, atau project dokumen tidak diizinkan di gudang (MD-086) | — |
@@ -194,7 +194,7 @@ Pesan selalu tampil sebagai kode + teks, lewat kunci terjemahan. Tanda — berar
 | AC-SL-014a | FR-SL-014, P1 | Given batch B-01 kedaluwarsa 31 Des dan B-02 31 Jan, when DN dibuat 10 Des, then sistem menyarankan B-01. |
 | AC-SL-014b | FR-SL-014, P1 | Given batch kedaluwarsa dan CFG-ST06 = Blokir, when dipilih di DN, then ditolak (OPS-VAL-030). |
 
-Belum punya kriteria uji di DOC-03: FR-SL-015. [⚠8](terbuka.md#3-pertentangan-antar-dokumen)
+Belum punya kriteria uji di DOC-03: FR-SL-015.
 
 ## Aturan yang dirujuk
 

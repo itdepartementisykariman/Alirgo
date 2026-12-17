@@ -3,7 +3,7 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft untuk review Product Owner dan Finance |
-| Versi | 0.12 |
+| Versi | 0.12.1 |
 | Tanggal | 17 Desember 2026 |
 | Sumber | `Kebutuhan-Sistem-Accounting_DOC-02.md` (FRD induk), `Kebutuhan-Modul-Operasional_DOC-18.md` (DOC-18, FR-MD/SL/PU/ST/IN), `Katalog-Master-Data_DOC-19.md` (DOC-19), `Model-Data-Operasional_DOC-20.md` (DOC-20) |
 
@@ -290,7 +290,7 @@
 - **AC-042b:** Given voucher dua project yang tidak seimbang per project, when disubmit, then ditolak (ACC-VAL-034) dengan petunjuk memakai akun Rekening antar-project.
 
 ### US-043 — Melihat laporan per tingkat organisasi (FR-043, P0)
-**Sebagai** CFO Grup, **saya ingin** melihat Neraca, Laba Rugi, Neraca Saldo, dan Buku Besar per Organisasi, BU, Project (termasuk sub-project), PT, dan porsi PT di satu project, **agar** kinerja setiap tingkat dapat dianalisis.
+**Sebagai** Treasury / Finance Grup, **saya ingin** melihat Neraca, Laba Rugi, Neraca Saldo, dan Buku Besar per Organisasi, BU, Project (termasuk sub-project), PT, dan porsi PT di satu project, **agar** kinerja setiap tingkat dapat dianalisis.
 
 - **AC-043a:** Given laporan sebuah BU, when dibandingkan dengan jumlah laporan project di bawahnya, then totalnya sama.
 - **AC-043b:** Given laporan node mana pun, when Neraca dijalankan, then Neraca seimbang dan setiap angka dapat di-drill sampai jurnal.
@@ -355,7 +355,7 @@
 - **AC-052c:** Given pengguna di luar scope Organisasi, when mencoba mengubah parameter, then ditolak (ACC-VAL-014).
 
 ### US-053 — Memantau grup lewat Dashboard Konsol Grup (FR-053, P0)
-**Sebagai** pemangku kebijakan Accounting (CFO Grup, Kepala BU, Finance Project (termasuk pengawas beberapa project), Finance PT), **saya ingin** satu dashboard berisi pohon organisasi, KPI, laporan keuangan per tingkat, rekonsiliasi bank, dan Buku Besar sesuai scope saya, **agar** kondisi keuangan setiap tingkat dapat dipantau dan ditelusuri sampai rekening koran.
+**Sebagai** pemangku kebijakan Accounting (Treasury / Finance Grup, Kepala BU, Finance Project (termasuk pengawas beberapa project), Finance PT), **saya ingin** satu dashboard berisi pohon organisasi, KPI, laporan keuangan per tingkat, rekonsiliasi bank, dan Buku Besar sesuai scope saya, **agar** kondisi keuangan setiap tingkat dapat dipantau dan ditelusuri sampai rekening koran.
 
 - **AC-053a:** Given pengguna scope BU 2, when membuka SCR-35, then pohon dimulai dari BU 2, node di atasnya tampil terkunci, dan total setiap kolom anak sama dengan total node.
 - **AC-053b:** Given pengguna selain Treasury Grup, when membuka tab rekonsiliasi, then tombol impor, cocokkan, buat jurnal, ajukan, dan tanda tangan tidak tersedia, dan pemanggilan langsung lewat API ditolak (ACC-VAL-014).
@@ -364,7 +364,7 @@
 - **AC-053e:** Given mutasi rekening bersama milik project di luar scope, when ditampilkan, then mutasi disamarkan.
 
 ### US-054 — Membaca KPI dan periode dengan benar (FR-054, P0)
-**Sebagai** CFO Grup, **saya ingin** KPI dan laporan mengikuti aturan periode yang benar beserta pembanding, **agar** angka dashboard dapat dipercaya untuk keputusan.
+**Sebagai** Treasury / Finance Grup, **saya ingin** KPI dan laporan mengikuti aturan periode yang benar beserta pembanding, **agar** angka dashboard dapat dipercaya untuk keputusan.
 
 - **AC-054a:** Given periode YTD Januari–November, when Neraca dijalankan, then nilainya sama dengan Neraca per 30 November (saldo per tanggal), bukan penjumlahan Neraca bulanan.
 - **AC-054b:** Given periode November, when KPI Pendapatan ditampilkan, then KPI menampilkan nilai November dan selisih terhadap Oktober (periode sebelumnya dengan panjang sama).
@@ -646,14 +646,14 @@ Jumlah: 63 cerita dengan AC (45 P0, 18 P1) + 3 cerita P2 tanpa AC.
 **Sebagai** accountant pemeriksa, **saya ingin** PI dicocokkan tiga arah dengan PO dan PR lalu diverifikasi oleh selain penginput, **agar** utang hanya diakui atas barang yang benar diterima.
 
 - **AC-PU-010a:** Given PR 60 PCS @ Rp 50.000 dan CFG-PU06 = 0%, when PI 60 PCS @ Rp 52.000, then ditolak (OPS-VAL-020); when sesuai, then GL D 2150 Rp 3.000.000, D 1140 / K 2110.
-- **AC-PU-010c:** Given PO tanpa DP yang akan dibayar lebih dulu, when PI terbit dari PO sebelum PR, then diterima (qty PI ≤ sisa PO), PE melunasi utang (D 2110 / K bank), dan saat PR menyusul 2150 menjadi nol (11 Des 2026). PO ber-DP tidak ada lagi sejak 15 Des 2026 (AC-PU-004a).
+- **AC-PU-010c:** Given PO bertermin CBD, when PI terbit dari PO sebelum PR, then diterima (qty PI ≤ sisa PO), PE melunasi utang (D 2110 / K bank), dan saat PR menyusul 2150 menjadi nol; given PO bertermin COD atau TOP yang barangnya belum datang, when PI dibuat tanpa PR, then ditolak (OPS-VAL-025) (DOC-26 M-06).
 - **AC-PU-010b:** Given penginput PI mencoba memverifikasinya, then ditolak (ACC-VAL-013, OPS-SOD-03); given foto faktur tidak ada, then ditolak (OPS-VAL-036).
 
 #### US-PU-011 — Menagih jasa dan barang non-stok (FR-PU-011, P0)
 **Sebagai** accountant, **saya ingin** PI jasa dibuat dari PO tanpa PR bila CFG-PU08 = Tidak, **agar** beban jasa tercatat tanpa dokumen penerimaan semu.
 
 - **AC-PU-011a:** Given jasa servis AC dengan PO dan CFG-PU08 = Tidak, when PI dibuat, then GL D 5210 / D 1140 / K 2110 dengan project dari PO.
-- **AC-PU-011b:** Given CFG-PU08 = Ya, when PI non-stok dibuat tanpa PR, then ditolak (OPS-VAL-025).
+- **AC-PU-011b:** Given CFG-PU08 = Ya, when PI non-stok dari PO dibuat tanpa PR, then ditolak (OPS-VAL-025); given faktur termin SPK dengan Opname Progres yang disetujui, then diterima tanpa PR (FR-PU-011).
 
 #### US-PU-012 — Mencatat belanja langsung (FR-PU-012, P0)
 **Sebagai** staf unit, **saya ingin** mencatat belanja kecil dengan kas kecil atau uang pribadi beserta foto nota, **agar** pengeluaran kecil tetap terkendali tanpa PO.
@@ -1004,3 +1004,4 @@ Sumber: SRS §6.9 (FR-060–FR-065), FSD FD-42. Nama resmi layar memakai bahasa 
 | 0.11.1 | 16 Desember 2026 | AC-PU-031d: penyetuju jenis biaya SPV lalu DBO (jawaban 16 Des 2026, DOC-25 K1–K4) |
 | 0.11.2 | 17 Desember 2026 | Story parameter grup: rentang CFG-P01–P07 (sesuai DOC-10). |
 | 0.12 | 17 Desember 2026 | AC pembelian mengikuti keputusan 15–16 Des 2026 (AC-PU-001a, 002b–c, 004a, 005b, 006a/c/d, 007a–b, 010c; US-PU-003 P0); AC-SL-002b nomor saat simpan; AC-038a; AC-043c teks label (DOC-14 §3.68). |
+| 0.12.1 | 17 Desember 2026 | CFO Grup diganti Treasury / Finance Grup (US-043, 053, 054); AC-PU-010c hanya CBD; AC-PU-011b faktur termin SPK (DOC-14 §3.69). |

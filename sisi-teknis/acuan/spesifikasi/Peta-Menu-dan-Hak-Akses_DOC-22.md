@@ -6,7 +6,7 @@
 |---|---|
 | ID dokumen | DOC-22 |
 | Status | Draft. Usulan v0.1 **ditetapkan 8 Des 2026** dan diterapkan ke FSD v0.7, DOC-18 v0.3, DOC-19 v0.3, Workbook v0.6, SOP v0.6. Butir terbuka: F-09 (GAP-12), F-10 (GAP-11), F-08 |
-| Versi | 0.8.8 |
+| Versi | 0.8.9 |
 | Tanggal | 17 Desember 2026 |
 | Pemilik | System Analyst |
 | Pembaca | Product Owner, UI/UX Designer, Finance, Engineering Lead, QA |
@@ -174,7 +174,7 @@ Kolom **Acuan**: O = Odoo, E = ERPNext, A = Accurate. P0 = rilis pertama, P1 = s
 | Material Request (SCR-49) | Purchase Request material atau SPK per PT, project, gudang; jenis Pembelian/Transfer; disetujui PM (diubah 15 Des 2026); MR otomatis dari pesan ulang (P1) | SCR-49, FD-36, OPS-SOD-01 | E Material Request, A Permintaan Pembelian |
 | Purchase Order (SCR-50) | Bandingkan penawaran (P0; minimal 3 untuk vendor baru, CFG-PU11); PO per vendor dengan termin CBD/COD/TOP tanpa DP (CFG-PU12); persetujuan SPV, lalu Kepala Procurement bila ≥ CFG-PU10 = Rp 5.000.000 (tanpa tingkat Dirut sejak 15 Des 2026); status kirim Di Vendor/Delivery/On-Site; blokir pemasok `on_hold` | SCR-50, FD-36, OPS-SOD-02 | O RFQ/PO, E Purchase Order, A Pesanan Pembelian |
 | Purchase Receipt (SCR-51) | Terima bertahap, foto bukti wajib, toleransi CFG-PU04; barang STOCK → 2150, aset → 2155; retur merujuk PR asal | SCR-51, FD-36 | O Receipt, E Purchase Receipt, A Penerimaan Barang |
-| Direct Purchase (SCR-52) | Pengeluaran non-PO (barang kecil ≤ CFG-PU02, reimburse, petty cash, recurring/kontrak) per Jenis Biaya, kas kecil/transfer/uang pribadi, foto nota wajib, diketahui Kepala Procurement, penggantian lewat Voucher Pengeluaran (diubah 15 Des 2026), stok langsung bertambah | SCR-52, FD-37, OPS-SOD-04 | Padanan GFC; mirip A Faktur Pembelian tunai |
+| Direct Purchase (SCR-52) | Pengeluaran non-PO (barang kecil ≤ CFG-PU02, reimburse, petty cash, recurring/kontrak) per Jenis Biaya, kas kecil/transfer/uang pribadi, foto nota wajib; barang diketahui Kepala Procurement, jenis biaya disetujui SPV lalu DBO; penggantian lewat Voucher Pengeluaran (diubah 15–16 Des 2026), stok langsung bertambah | SCR-52, FD-37, OPS-SOD-04 | Padanan GFC; mirip A Faktur Pembelian tunai |
 | SPK / Kontrak Jasa (usulan, SCR belum ada) | PR SPK dengan RAB/BOQ/DED, verifikasi vendor, template SPK, persetujuan Kepala Procurement + Bu Meta (+ Pak Gun ≥ CFG-PU07), scan tanda tangan, Opname Progres, Addendum, BAST | DOC-18 §5.3A, FR-PU-022–029 | DOC-26 |
 | Voucher Pengeluaran (usulan, SCR belum ada) | Dokumen internal Finance per tagihan dengan alokasi per PT (jurnal per PT dan pasangan antar-PT otomatis saat otorisasi, 16 Des 2026, DOC-25 TA-08, DOC-24 WFT-08) dan per unit: diketahui Kepala Procurement, verifikasi Accounting, otorisasi Finance, lalu Payment Entry | DOC-18 FR-PU-021, BR-OPS-031 | DOC-26 |
 | Purchase Invoice (SCR-38, shortcut) | Input oleh Purchasing atau Accounting; verifikasi tiga arah PO–PR–faktur oleh pemeriksa ≠ penginput | SCR-38, FD-33, OPS-SOD-03 | O Vendor Bill, E Purchase Invoice, A Faktur Pembelian |
@@ -203,7 +203,7 @@ Kolom **Acuan**: O = Odoo, E = ERPNext, A = Accurate. P0 = rilis pertama, P1 = s
 | Journal Template (SCR-36) | Jurnal berulang/standar | SCR-36, FD-32 | O Recurring (modul), A Jurnal berulang |
 | Sales Invoice / Purchase Invoice / Payment Entry (SCR-37–39) | Dokumen milik Accounting (D-OPS-07), alokasi pembayaran, uang muka, status pelunasan | SCR-37–39, FD-33 | O Invoices/Bills/Payments, E SI/PI/PE |
 | Opening Balance Import (SCR-14) | Unggah, validasi, persetujuan pihak berbeda (SOD-03) | SCR-14, FD-13 | E Opening Invoice/Journal, A Saldo Awal |
-| Period Closing (SCR-15) | Checklist blocking (termasuk dokumen operasional Draft, repost gagal, selisih persediaan vs GL, saldo 3900), close/reopen dengan alasan | SCR-15, FD-14 | E Period Closing Voucher, O Lock Dates |
+| Period Closing (SCR-15) | Checklist tutup buku (termasuk dokumen operasional Draft, repost gagal, selisih persediaan vs GL; saldo 3900 dan 2150/2155 lama hanya peringatan), close/reopen dengan alasan | SCR-15, FD-14 | E Period Closing Voucher, O Lock Dates |
 
 ### B.6 Cash & Bank (Kas & Bank)
 
@@ -290,11 +290,11 @@ flowchart LR
 | Penjualan | Persediaan | Delivery Note mengurangi stok per item + gudang + project | Stok tidak boleh negatif (OPS-VAL-017), kunci baris STOCK_BALANCE | FD-35, NFR-OPS-01 |
 | Pembelian | Persediaan | Purchase Receipt menambah stok; belanja langsung menambah stok | Qty ≤ sisa PO + toleransi (OPS-VAL-019) | FD-36, FD-37 |
 | Persediaan | Pembelian | Pesan ulang otomatis membuat MR Draft | Tidak membuat MR ganda untuk item + gudang | DOC-18 §5.7 |
-| Penjualan / Pembelian | Keuangan | DN/SO → Sales Invoice; PR/PO → Purchase Invoice | Dokumen pendahulu wajib (OPS-VAL-025), kecuali dibayar lebih dulu tanpa DP (11 Des 2026); faktur milik Accounting | FD-33, D-OPS-07 |
+| Penjualan / Pembelian | Keuangan | DN/SO → Sales Invoice; PR/PO → Purchase Invoice | Dokumen pendahulu wajib (OPS-VAL-025), kecuali penjualan yang dibayar lebih dulu tanpa DP dan PO bertermin CBD; faktur milik Accounting | FD-33, D-OPS-07 |
 | Penjualan, Pembelian, Persediaan | Keuangan (lewat Integrasi) | Jurnal perpetual setiap dokumen bernilai | Satu transaksi DB dengan buku stok, idempotent, seimbang per project; tanpa approval voucher kecuali PE (BR-OPS-012) | FD-17, FD-41, DOC-18 §8 |
 | Keuangan | Kas & Bank | Payment Entry mengubah saldo rekening 1112.nn | Rekening milik PT dan terdaftar untuk project (ACC-VAL-035/039); status Reconciled hanya dari rekonsiliasi bank | FD-33 R-33.4 |
 | Kas & Bank | Keuangan | Jurnal dari baris rekening koran (biaya bank, bunga) | SOD-08 | FD-26 |
-| Persediaan / Pembelian | Keuangan (Tutup Periode) | Item checklist: dokumen Draft, repost gagal, selisih persediaan vs GL, saldo 2150/2155 lama, 3900 ≠ 0 | Checklist blocking | FD-14, DOC-18 §13 |
+| Persediaan / Pembelian | Keuangan (Tutup Periode) | Item checklist: dokumen Draft, repost gagal, selisih persediaan vs GL, saldo 2150/2155 lama, 3900 ≠ 0 | Menahan atau peringatan menurut FD-14; 3900 (CL-05) dan 2150/2155 lama (CL-12) hanya peringatan | FD-14, DOC-18 §13 |
 | Administrasi | Semua | Role, scope Company/ORG_UNIT, SoD, audit | Dicek di server per aksi (NFR-002) | FD-19, FD-21 |
 | Semua | Laporan | GL, buku stok, status dokumen | Filter scope di server (NFR-017) | FD-15, FD-28 |
 
@@ -634,3 +634,4 @@ Sudah diterapkan ke FSD §3.2/§3.3, DOC-18 §3.3, DOC-19 §8, dan Workbook CFG-
 | 0.8.6 | 16 Desember 2026 | Catatan §C: penyetuju jenis biaya SPV lalu DBO (DOC-25 K4). |
 | 0.8.7 | 17 Desember 2026 | Matriks §E: `direct_purchase.approve` untuk APPROVER pada langkah DBO non-PO jenis biaya (DOC-25 K4). |
 | 0.8.8 | 17 Desember 2026 | §D.2 Procure to Pay: MR disetujui PM, PO tanpa DP, uang muka SPK ke 1161 (DOC-14 §3.68). |
+| 0.8.9 | 17 Desember 2026 | Belanja langsung per jenis; dokumen pendahulu; 3900 dan 2150/2155 lama hanya peringatan (DOC-14 §3.69). |
