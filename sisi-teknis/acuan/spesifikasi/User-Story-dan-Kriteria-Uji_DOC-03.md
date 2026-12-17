@@ -3,7 +3,7 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft untuk review Product Owner dan Finance |
-| Versi | 0.11.2 |
+| Versi | 0.12 |
 | Tanggal | 17 Desember 2026 |
 | Sumber | `Kebutuhan-Sistem-Accounting_DOC-02.md` (FRD induk), `Kebutuhan-Modul-Operasional_DOC-18.md` (DOC-18, FR-MD/SL/PU/ST/IN), `Katalog-Master-Data_DOC-19.md` (DOC-19), `Model-Data-Operasional_DOC-20.md` (DOC-20) |
 
@@ -108,7 +108,7 @@
 ### US-038 — Menambah Accounting Dimension tanpa rilis aplikasi (FR-038, P0)
 **Sebagai** finance administrator, **saya ingin** mendefinisikan dimensi baru yang merujuk ke master yang sudah ada, **agar** dimensi langsung dapat diisi pada transaksi dan dipakai sebagai filter laporan tanpa menunggu pengembangan.
 
-- **AC-038a:** Given dimensi baru dengan label, `fieldname` valid, dan master referensi (mis. Project), when disimpan, then kolom dimensi tersedia pada baris voucher, GL, dan impor saldo awal, serta status provisioning menjadi berhasil.
+- **AC-038a:** Given dimensi baru dengan label, `fieldname` valid, dan master referensi (mis. Cabang), when disimpan, then kolom dimensi tersedia pada baris voucher, GL, dan impor saldo awal, serta status provisioning menjadi berhasil.
 - **AC-038b:** Given `fieldname` sudah dipakai, termasuk nama kolom inti yang dicadangkan, atau tidak sesuai format, when dimensi disimpan, then sistem menolak tanpa perubahan skema.
 - **AC-038c:** Given provisioning kolom gagal di tengah proses, when proses berakhir, then tidak ada kolom yang tertambah sebagian dan status kegagalan beserta alasannya tercatat.
 - **AC-038d:** Given dimensi sudah dipakai pada transaksi, when administrator mencoba menghapusnya, then sistem hanya mengizinkan penonaktifan; nilai historis tetap tampil dan dapat difilter.
@@ -294,7 +294,7 @@
 
 - **AC-043a:** Given laporan sebuah BU, when dibandingkan dengan jumlah laporan project di bawahnya, then totalnya sama.
 - **AC-043b:** Given laporan node mana pun, when Neraca dijalankan, then Neraca seimbang dan setiap angka dapat di-drill sampai jurnal.
-- **AC-043c:** Given laporan Project ke atas, when ditampilkan atau diekspor, then diberi label "laporan manajemen, belum dieliminasi".
+- **AC-043c:** Given laporan Project ke atas, when ditampilkan atau diekspor, then diberi label "Laporan manajemen, belum dieliminasi antar-PT".
 
 ### US-044 — Membatasi akses laporan ke tingkat sendiri dan di bawahnya (FR-044, P0)
 **Sebagai** Kepala Bisnis Unit, **saya ingin** hanya melihat BU saya dan seluruh turunannya, **agar** data tingkat lain tetap terlindungi.
@@ -434,11 +434,11 @@ Sumber FR dan kriteria rinci: DOC-18 §6. Contoh memakai PT C1a di "Sub BU 2.1 -
 |---|---|---|---|
 | MD | US-MD-001–007 | US-MD-008–009 | — |
 | SL | US-SL-002–004, 007–009, 011–013 | US-SL-001, 005, 006, 010, 014 | US-SL-015 Penjualan antar-PT dengan margin (FR-SL-015; menunggu bila opsi jual-beli dipilih, default OQ-OPS-04 = harga pokok) |
-| PU | US-PU-001, 002, 004–006, 008–014 | US-PU-003, 007, 015 | — |
+| PU | US-PU-001–006, 008–014 | US-PU-007, 015 | — |
 | ST | US-ST-001–006, 009, 011 | US-ST-007, 010, 012–014 | US-ST-008 Transfer dua langkah via gudang transit (FR-ST-008); US-ST-015 Nomor seri (FR-ST-015) |
 | IN | US-IN-001, 003–006, 008, 009, 012 | US-IN-002, 007, 010, 011 | — |
 
-Jumlah: 63 cerita dengan AC (44 P0, 19 P1) + 3 cerita P2 tanpa AC.
+Jumlah: 63 cerita dengan AC (45 P0, 18 P1) + 3 cerita P2 tanpa AC.
 
 ### I.2 Master data dan impor (US-MD)
 
@@ -508,7 +508,7 @@ Jumlah: 63 cerita dengan AC (44 P0, 19 P1) + 3 cerita P2 tanpa AC.
 **Sebagai** staf penjualan, **saya ingin** membuat SO dengan header PT, project, gudang, dan price list, **agar** harga, pajak, dan jadwal bayar terisi otomatis.
 
 - **AC-SL-002a:** Given PT C1a, project "Sub BU 2.1 - Project C1", gudang `C1A-UTAMA`, when SO 100 BTL `MNM-0001` dibuat, then harga Rp 5.000, PPN dari CFG-P07, total dan PAYMENT_SCHEDULE sesuai Payment Terms pelanggan.
-- **AC-SL-002b:** Given SO di-submit, then nomor diambil dari seri SO PT C1a dan status To Deliver and Bill.
+- **AC-SL-002b:** Given SO di-submit, then status To Deliver and Bill; nomornya sudah diambil dari seri SO PT C1a saat SO pertama kali disimpan (`ON_SAVE`, CFG-SL05).
 
 #### US-SL-003 — Validasi header dokumen penjualan (FR-SL-003, P0)
 **Sebagai** Finance Controller, **saya ingin** project, gudang, dan pihak divalidasi terhadap PT dokumen, **agar** stok dan GL tidak tercatat ke PT atau project yang salah.
@@ -588,47 +588,47 @@ Jumlah: 63 cerita dengan AC (44 P0, 19 P1) + 3 cerita P2 tanpa AC.
 #### US-PU-001 — Mengajukan Material Request (FR-PU-001, P0)
 **Sebagai** pemohon (Admin Ops/Supervisor), **saya ingin** mengajukan MR dengan PT, project, gudang tujuan, dan alasan, **agar** kebutuhan barang tercatat sebelum dibeli.
 
-- **AC-PU-001a:** Given Supervisor PT A1 mengajukan MR 10 botol pembersih untuk "Project A1 (GYM)", when disimpan, then status Draft; when diajukan, then nomor `MR/2026/#####` dari seri PT A1.
+- **AC-PU-001a:** Given Supervisor PT A1 mengajukan MR 10 botol pembersih untuk "Project A1 (GYM)", when disimpan, then status Draft dan nomor diambil dari seri MR PT A1 (`ON_SAVE`, QD-OPS-11) dengan pola CFG-PU05 (format final **Perlu konfirmasi**, OQ-PRC-04).
 - **AC-PU-001b:** Given MR tanpa project atau gudang tujuan, when disimpan, then ditolak (OPS-VAL-015/OPS-VAL-028).
 
 #### US-PU-002 — Menyetujui Material Request (FR-PU-002, P0)
-**Sebagai** penyetuju pengadaan, **saya ingin** menyetujui MR di atas CFG-PU02 yang diajukan orang lain, **agar** pengadaan terkendali seperti praktik DBO GFC.
+**Sebagai** penyetuju pengadaan, **saya ingin** menyetujui setiap MR yang diajukan orang lain, berapa pun nilainya, **agar** pengadaan terkendali (15 Des 2026, DOC-26 M-01).
 
 - **AC-PU-002a:** Given MR Rp 2.000.000 diajukan Manajer X (bukan DBO) yang juga memegang `material_request.approve`, when X menyetujui, then ditolak (ACC-VAL-013, OPS-SOD-01).
-- **AC-PU-002c:** Given MR Rp 2.000.000 diajukan DBO yang memegang role penyetuju DBO pada project itu (OQ-FIN-34, 11 Des 2026), when MR di-submit, then langkah persetujuan DBO otomatis disetujui dan riwayat approval menandainya sebagai persetujuan otomatis; MR tetap menunggu langkah berikutnya sebelum siap dipesan.
-- **AC-PU-002b:** Given penyetuju lain (default: Kepala BU atau pemegang `material_request.approve` di PT, OQ-OPS-10), when menyetujui, then status Pending (siap dipesan) dan DOCUMENT_APPROVAL tercatat.
+- **AC-PU-002c:** Given MR Rp 2.000.000 diajukan DBO yang memegang role penyetuju DBO pada project itu (OQ-FIN-34, 11 Des 2026), when MR di-submit, then langkah persetujuan DBO otomatis disetujui dan riwayat approval menandainya sebagai persetujuan otomatis; MR tetap menunggu langkah berikutnya sebelum siap dipesan. *(Hanya berlaku bila alur MR memuat langkah DBO. Sejak 15 Des 2026 alur MR hanya berisi langkah PM, sehingga MR dari DBO tetap menunggu PM.)*
+- **AC-PU-002b:** Given PM project (`PROJECT_MANAGER`, pemegang `material_request.approve`) selain pengaju, when menyetujui MR berapa pun nilainya (FR-PU-002, 15 Des 2026), then status Pending (siap dipesan) dan DOCUMENT_APPROVAL tercatat.
 
-#### US-PU-003 — Membandingkan penawaran pemasok (FR-PU-003, P1)
+#### US-PU-003 — Membandingkan penawaran pemasok (FR-PU-003, P0)
 **Sebagai** staf purchasing, **saya ingin** meminta penawaran beberapa pemasok dari satu MR dan membandingkannya, **agar** harga terbaik dipilih.
 
 - **AC-PU-003a:** Given 3 Supplier Quotation untuk MR yang sama, when pembanding dibuka, then harga dan lead time per item per pemasok tampil.
 - **AC-PU-003b:** Given pemenang dipilih, when dikonversi, then PO terbentuk merujuk SQ dan MR.
 
 #### US-PU-004 — Membuat Purchase Order (FR-PU-004, P0)
-**Sebagai** staf purchasing, **saya ingin** membuat PO dengan Payment Terms Lunas/DP/Tempo, **agar** kewajiban bayar terjadwal.
+**Sebagai** staf purchasing, **saya ingin** membuat PO dengan Payment Terms CBD/COD/TOP, **agar** kewajiban bayar terjadwal.
 
-- **AC-PU-004a:** Given PO PT A1 ke `SUP-00007` dengan Payment Terms DP30-NET30, when di-submit, then PAYMENT_SCHEDULE berisi DP 30% dan pelunasan 70% jatuh tempo 30 hari setelah faktur.
+- **AC-PU-004a:** Given PO PT A1 ke `SUP-00007` dengan Payment Terms TOP 30 hari, when di-submit, then PAYMENT_SCHEDULE jatuh tempo 30 hari setelah faktur; given Payment Terms ber-DP pada PO material, then ditolak (OPS-VAL-041, CFG-PU12).
 - **AC-PU-004b:** Given PO dibuat dari MR, then PT, project, dan gudang diwarisi dari MR dan qty MR yang dipesan diperbarui.
 
 #### US-PU-005 — Mewajibkan PO dan MR di atas batas (FR-PU-005, P0)
 **Sebagai** Finance Controller, **saya ingin** pembelian di atas CFG-PU02 wajib PO dan MR, **agar** tidak ada pembelian besar tanpa permintaan.
 
 - **AC-PU-005a:** Given PO Rp 3.000.000 tanpa MR dan CFG-PU01 = Ya, when submit, then ditolak (OPS-VAL-024).
-- **AC-PU-005b:** Given PI Rp 800.000 tanpa PO (CFG-PU02 = Rp 500.000), when submit, then ditolak (OPS-VAL-023).
+- **AC-PU-005b:** Given PI barang/material (STOCK atau FIXED_ASSET) Rp 800.000 tanpa PO (CFG-PU02 = Rp 500.000), when submit, then ditolak (OPS-VAL-023). Pengeluaran jenis biaya mengikuti AC-PU-012b dan US-PU-031.
 
 #### US-PU-006 — Menyetujui Purchase Order (FR-PU-006, P0)
-**Sebagai** SPV, Manager, atau Dirut Grup Purchasing, **saya ingin** menyetujui PO yang dibuat Staf Purchasing secara bertingkat (SPV; Manager di atas CFG-PU10; Dirut Grup di atas CFG-PU07), **agar** komitmen pembelian terkendali.
+**Sebagai** SPV Procurement atau Kepala Procurement, **saya ingin** menyetujui PO yang dibuat Staf Purchasing secara bertingkat (SPV; Kepala Procurement bila ≥ CFG-PU10; tanpa tingkat Dirut sejak 15 Des 2026), **agar** komitmen pembelian terkendali.
 
-- **AC-PU-006a:** Given PO Rp 4.000.000 (di bawah CFG-PU10 = Rp 5.000.000), when SPV menyetujui, then PO Submitted (To Receive and Bill) tanpa persetujuan Manager.
-- **AC-PU-006c:** Given PO Rp 8.000.000, when SPV menyetujui, then status tetap Menunggu Persetujuan sampai Manager Purchasing (pengguna lain) menyetujui.
-- **AC-PU-006d:** Given PO Rp 60.000.000 (di atas CFG-PU07 = Rp 50.000.000), when Manager menyetujui, then status tetap Menunggu Persetujuan sampai Dirut Grup menyetujui; given PO Rp 50.000.000 tepat atau di bawahnya, then PO berhenti di Manager (nilai tepat Rp 50.000.000 = **Asumsi**).
+- **AC-PU-006a:** Given PO Rp 4.000.000 (di bawah CFG-PU10 = Rp 5.000.000), when SPV menyetujui, then PO Submitted (To Receive and Bill) tanpa persetujuan Kepala Procurement.
+- **AC-PU-006c:** Given PO Rp 8.000.000, atau tepat Rp 5.000.000, when SPV menyetujui, then status tetap Menunggu Persetujuan sampai Kepala Procurement (pengguna lain) menyetujui.
+- **AC-PU-006d:** Given PO Rp 60.000.000, when Kepala Procurement menyetujui, then PO Submitted tanpa persetujuan Dirut (15 Des 2026, DOC-26 M-05; CFG-PU07 hanya berlaku untuk SPK).
 - **AC-PU-006b:** Given pemasok `on_hold` untuk PO, when PO di-submit, then ditolak (OPS-VAL-035); given pembuat PO menyetujui sendiri, then ditolak (ACC-VAL-013, OPS-SOD-02).
 
-#### US-PU-007 — Membayar uang muka pemasok (FR-PU-007, P1)
-**Sebagai** accountant, **saya ingin** uang muka ke pemasok dicatat ke 1160 dan dialokasikan saat PI, **agar** utang bersih benar.
+#### US-PU-007 — Membayar uang muka kontraktor (FR-PU-007, P1)
+**Sebagai** accountant, **saya ingin** uang muka SPK ke kontraktor dicatat ke 1161 dan dialokasikan saat PI termin, **agar** utang bersih benar. (PO material tidak memakai DP; kode 1161 masih usulan sampai workshop COA.)
 
-- **AC-PU-007a:** Given PE DP Rp 900.000 terhadap PO, when diposting setelah approval tipe voucher, then D 1160 / K 1112.nn.
-- **AC-PU-007b:** Given PI Rp 3.330.000 dari PO itu, when DP dialokasikan, then GL D 2110 / K 1160 Rp 900.000.
+- **AC-PU-007a:** Given PE DP Rp 900.000 terhadap SPK, when diposting setelah approval tipe voucher, then D 1161 / K 1112.nn.
+- **AC-PU-007b:** Given PI termin Rp 3.330.000 dari SPK itu, when DP dialokasikan, then GL D 2110 / K 1161 Rp 900.000.
 
 #### US-PU-008 — Menerima barang bertahap (FR-PU-008, P0)
 **Sebagai** staf gudang, **saya ingin** mencatat Purchase Receipt bertahap dengan foto bukti, **agar** stok dan kewajiban diterima-belum-ditagih tercatat.
@@ -646,7 +646,7 @@ Jumlah: 63 cerita dengan AC (44 P0, 19 P1) + 3 cerita P2 tanpa AC.
 **Sebagai** accountant pemeriksa, **saya ingin** PI dicocokkan tiga arah dengan PO dan PR lalu diverifikasi oleh selain penginput, **agar** utang hanya diakui atas barang yang benar diterima.
 
 - **AC-PU-010a:** Given PR 60 PCS @ Rp 50.000 dan CFG-PU06 = 0%, when PI 60 PCS @ Rp 52.000, then ditolak (OPS-VAL-020); when sesuai, then GL D 2150 Rp 3.000.000, D 1140 / K 2110.
-- **AC-PU-010c:** Given PO tanpa DP yang akan dibayar lebih dulu, when PI terbit dari PO sebelum PR, then diterima (qty PI ≤ sisa PO), PE melunasi utang (D 2110 / K bank), dan saat PR menyusul 2150 menjadi nol; given PO dengan DP, then PI sebelum PR tetap ditolak (OPS-VAL-025) (11 Des 2026).
+- **AC-PU-010c:** Given PO tanpa DP yang akan dibayar lebih dulu, when PI terbit dari PO sebelum PR, then diterima (qty PI ≤ sisa PO), PE melunasi utang (D 2110 / K bank), dan saat PR menyusul 2150 menjadi nol (11 Des 2026). PO ber-DP tidak ada lagi sejak 15 Des 2026 (AC-PU-004a).
 - **AC-PU-010b:** Given penginput PI mencoba memverifikasinya, then ditolak (ACC-VAL-013, OPS-SOD-03); given foto faktur tidak ada, then ditolak (OPS-VAL-036).
 
 #### US-PU-011 — Menagih jasa dan barang non-stok (FR-PU-011, P0)
@@ -1003,3 +1003,4 @@ Sumber: SRS §6.9 (FR-060–FR-065), FSD FD-42. Nama resmi layar memakai bahasa 
 | 0.11 | 16 Desember 2026 | US-PU-016–US-PU-030 (tracking cabang, foto watermark, pemasok perorangan, HSP, penomoran, Voucher Pengeluaran, PR SPK, verifikasi vendor, SPK, termin, addendum, BAST, laporan SPK, peringatan RAB) ditulis sebagai Usulan dari DOC-18 (DOC-25 §8). |
 | 0.11.1 | 16 Desember 2026 | AC-PU-031d: penyetuju jenis biaya SPV lalu DBO (jawaban 16 Des 2026, DOC-25 K1–K4) |
 | 0.11.2 | 17 Desember 2026 | Story parameter grup: rentang CFG-P01–P07 (sesuai DOC-10). |
+| 0.12 | 17 Desember 2026 | AC pembelian mengikuti keputusan 15–16 Des 2026 (AC-PU-001a, 002b–c, 004a, 005b, 006a/c/d, 007a–b, 010c; US-PU-003 P0); AC-SL-002b nomor saat simpan; AC-038a; AC-043c teks label (DOC-14 §3.68). |

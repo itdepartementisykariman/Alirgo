@@ -16,7 +16,7 @@
 |---|---|---|
 | A. Pencatatan voucher | **Sebagian** | Form dan validasi dasar bisa dibangun. Kolom Cabang ditahan ([terbuka 4](terbuka.md#1-keputusan-yang-memblokir)). Dua field belum punya kolom ([terbuka 20](terbuka.md#4-yang-belum-ada-di-dokumen)). Baris bank diuji penuh setelah M11 ([terbuka 7](terbuka.md#2-ketergantungan-antar-milestone)) |
 | B. Workflow approval | **Ditahan** | Menunggu model persetujuan dan daftar penyetuju ([terbuka 1–3](terbuka.md#1-keputusan-yang-memblokir)). Aturan DBO dan aturan dua tingkat juga perlu dipastikan ([terbuka 9, 11](terbuka.md#3-pertentangan-antar-dokumen)) |
-| C. Posting (dari SCR-12) | Siap dibangun | Ikuti urutan kunci DOC-17 §6.1, bukan urutan di FD-10 ([terbuka 12](terbuka.md#3-pertentangan-antar-dokumen)). Round-off untuk voucher lebih dari satu project belum pasti ([terbuka 13](terbuka.md#3-pertentangan-antar-dokumen)) |
+| C. Posting (dari SCR-12) | Siap dibangun | Ikuti urutan kunci DOC-17 §6.1. Round-off untuk voucher lebih dari satu project belum pasti ([terbuka 13](terbuka.md#3-pertentangan-antar-dokumen)) |
 | D. Koreksi dan reversal | **Sebagian** | Reversal voucher manual bisa dibangun. Reversal voucher dokumen operasional belum pasti ([terbuka 14](terbuka.md#3-pertentangan-antar-dokumen)) |
 | E. Lampiran dan komentar | Siap dibangun | Kolom tanda "tidak berlaku" belum ada ([terbuka 25](terbuka.md#4-yang-belum-ada-di-dokumen)) |
 | F. Jurnal antar-PT berpasangan | **Sebagian** | Belum punya milestone ([terbuka 8](terbuka.md#2-ketergantungan-antar-milestone)). Isian sisi PT lawan belum punya tempat simpan ([terbuka 21, 22](terbuka.md#4-yang-belum-ada-di-dokumen)) |
@@ -67,7 +67,7 @@
 | `voucher.submit` | Mengajukan voucher | `ACCOUNTANT` |
 | `voucher.cancel_any` | Membatalkan draft milik pengguna lain | `FIN_ADMIN` |
 | `voucher.approve` | Approve/reject voucher | `APPROVER` |
-| `voucher.post` | Memposting voucher APPROVED | `ACCOUNTANT`, `APPROVER`, `GROUP_TREASURY` [⚠16](terbuka.md#3-pertentangan-antar-dokumen) |
+| `voucher.post` | Memposting voucher APPROVED | `ACCOUNTANT`, `APPROVER`; `GROUP_TREASURY` hanya bila CFG-P01 = `PREPARE_POST` |
 | `voucher.reverse` | Membuat reversal/koreksi voucher POSTED | `ACCOUNTANT` |
 | `master.manage` | Kelola COA dan Cost Center | `FIN_ADMIN` |
 
@@ -126,7 +126,7 @@ _FD-08_
 | Saat | Validasi |
 |---|---|
 | Simpan draft | Format field, header wajib, minimal satu baris, pembulatan nominal. Draft boleh belum seimbang. |
-| Validasi / Submit | Seluruh aturan: fiscal year, periode OPEN, akun, Cost Center, dimensi wajib, nilai dimensi, filter, keseimbangan (ACC-VAL-002–012, 016). Semua error ditampilkan sekaligus. [⚠19](terbuka.md#3-pertentangan-antar-dokumen) |
+| Validasi / Submit | Seluruh aturan: fiscal year, periode OPEN, akun, Cost Center, dimensi wajib, nilai dimensi, filter, keseimbangan (ACC-VAL-002–012, 016), aturan approval tersedia (ACC-VAL-030), PT aktif (ACC-VAL-032), penugasan project, seimbang per project, rekening bank, dan PT lawan (ACC-VAL-033–036, 039). Semua error ditampilkan sekaligus. |
 | Posting | Validasi ulang seluruh aturan pada saat posting (master/periode dapat berubah sejak submit) + permission dan SoD. |
 
 | Aturan | Deskripsi |
@@ -189,11 +189,11 @@ _FD-10_
 
 **Urutan proses (satu transaksi atomik):**
 
-1. Kunci periode posting dan pastikan OPEN. [⚠12](terbuka.md#3-pertentangan-antar-dokumen)
+1. Kunci voucher (pastikan masih APPROVED dan `row_version` cocok), lalu kunci periode posting dan pastikan OPEN. Urutan kunci mengikuti DOC-17 §6.1: voucher → `ACCOUNTING_PERIOD` → `NUMBERING_SEQUENCE` → `ACCOUNT_BALANCE`.
 2. Validasi ulang seluruh aturan FD-08 + permission `voucher.post` + SOD-06.
 3. Terapkan round-off otomatis bila selisih ≤ batas dan origin diizinkan; selain itu tolak (ACC-VAL-016). [⚠13](terbuka.md#3-pertentangan-antar-dokumen)
 4. Ambil nomor dari series default sesuai tanggal posting. [⚠17](terbuka.md#3-pertentangan-antar-dokumen)
-5. Buat posting batch dan GL entry (salin akun, Cost Center, dimensi, tanggal, periode).
+5. Buat posting batch dan GL entry (salin akun, Cost Center, dimensi, tanggal, periode), lalu perbarui `ACCOUNT_BALANCE`.
 6. Ubah status ke POSTED; catat riwayat dan audit.
 7. Commit; tampilkan nomor voucher dan tautan **Lihat GL**.
 

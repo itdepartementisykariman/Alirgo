@@ -27,18 +27,16 @@ Semua yang belum pasti di modul ini. Butir yang harus dijawab Finance dan Manaje
 
 ## 3. Pertentangan antar-dokumen
 
+Nomor yang tidak ada di tabel sudah dikoreksi di dokumen acuan pada 17 Des 2026 (DOC-14 §3.68).
+
 | No | Topik | Dokumen A | Dokumen B | Default sementara |
 |---|---|---|---|---|
-| 6 | Nasib transaksi modul ERP yang gagal | FD-17, FD-18, SOP-14, SWL-10, AC-035a: pesan tersimpan sebagai TECHNICAL_FAILURE atau VALIDATION_FAILED, lalu dicoba ulang | FD-41 langkah 4, R-41.4, DOC-12 §6.4, DOC-17 §6.1 (17 Des 2026): satu transaksi DB. Bila gagal, semuanya dibatalkan dan dokumen tetap Draft. Tidak ada antrean | Ikuti DOC-17 §6.1. Untuk modul ERP, `INTEGRATION_MESSAGE` hanya jejak yang berstatus POSTED. Status gagal dan **Coba Ulang** hanya untuk sumber luar |
 | 7 | Faktur dan Payment Entry lewat `INTEGRATION_MESSAGE` atau tidak | R-41.1 dan DOC-18 §8: semua dokumen bernilai lewat kontrak FD-17 | DOC-20 D-OPS-DM-02 (7 Des 2026): SI, PI, PE membentuk voucher in-process tanpa pesan. Hanya DN, PR, SE, SR yang lewat pesan | Catat semuanya di `INTEGRATION_MESSAGE`, supaya SCR-22 lengkap. Tabel SI, PI, dan PE di DOC-20 sudah punya `integration_message_id` |
-| 8 | Isi kunci idempotensi | R-41.1, DR-OPS-020, DOC-12 §6.4, DOC-17 §6.1: `<document_type>:<document_id>:<EVENT>:<posting_version>`, memakai uuid (**Usulan standar SA**, 17 Des 2026) | Contoh kriteria penerimaan FD-41: `DN:DN/2026/00012:SUBMIT:1`, memakai nomor dan singkatan. Voucher repost memakai `(document, recalc_version)` (DR-OPS-018) | Format uuid. Untuk repost, pakai kunci DR-OPS-018 sampai penyatuannya dikonfirmasi |
+| 8 | Kunci idempotensi voucher repost | Sudah seragam (17 Des 2026): format `<document_type>:<document_id>:<EVENT>:<posting_version>` dengan uuid (R-41.1, DR-OPS-020) | Belum ada jawaban: voucher repost memakai `(document, recalc_version)` (DR-OPS-018); penyatuannya **Perlu konfirmasi** (DOC-17 §6.1) | Untuk repost, pakai kunci DR-OPS-018 sampai penyatuannya dikonfirmasi |
 | 9 | Tipe voucher dan kode sumber | CFG-K04: satu tipe voucher per sistem sumber. CFG-K01 dan `SOURCE_SYSTEM`: kodenya PROCUREMENT | Satu modul mengirim beberapa jenis dokumen, dan Cancel memakai tipe REVERSAL. FD-07 menulis PURCHASE | Izinkan daftar tipe per sumber, minimal tipe modulnya dan REVERSAL. Kode sumber mengikuti CFG-K01 |
 | 10 | Atas nama siapa voucher dibuat | CFG-K02: satu service account per sistem sumber, dibatasi PT (CFG-K03) | FD-41: pembuat voucher adalah pengguna yang men-submit dokumen. Pengguna itu, misalnya staf gudang, tidak punya `voucher.post` yang diperiksa FD-10 langkah 2 | Modul ERP: `created_by` = pengguna, pemeriksaan `voucher.post` dilewati karena posting adalah proses sistem. Sumber luar: service account |
-| 11 | Siapa menjalankan rekonsiliasi | DOC-09 §3.3 dan SOP-15: `integration.reconcile` hanya `CONTROLLER` | FD-41: `ACCOUNTANT` atau `CONTROLLER` | `CONTROLLER`. Permission bisa ditambahkan ke role lain |
 | 12 | Memperbaiki AMOUNT_MISMATCH | SOP-15: koreksi lewat SOP-08, yaitu reversal voucher | R-41.9: voucher dokumen operasional hanya dikoreksi lewat dokumen sumbernya (**Asumsi**) | Lewat dokumen sumber. SOP-08 hanya untuk sumber luar |
-| 13 | Dimensi Cabang di payload | FD-17: hanya `dimensions.project` yang wajib | DOC-25 A4 dan B4 (16 Des 2026), DOC-17 §3.1: Cabang wajib di semua baris | Validasi dimensi wajib dari metadata, jangan ditulis di kode. Kolom Cabang menunggu TA-17 |
 | 14 | Pesan yang menahan tutup buku | CL-02: RECEIVED, PENDING_APPROVAL, TECHNICAL_FAILURE | SOP-14 dan CFG-I02: pesan yang belum selesai atau gagal. VALIDATION_FAILED dan QUARANTINED tidak disebut di CL-02 | Tiga status di CL-02 menahan. Dua lainnya ditampilkan sebagai peringatan |
-| 15 | Kanal notifikasi pesan gagal | DOC-09 §7: in-app dan email | FDD-06 dan CFG-N04: in-app dulu, email **Perlu konfirmasi** (GAP-05) | In-app saja |
 
 ## 4. Yang belum ada di dokumen
 

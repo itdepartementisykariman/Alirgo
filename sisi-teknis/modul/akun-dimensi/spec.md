@@ -84,7 +84,7 @@ _FD-04_
 
 | Aturan | Deskripsi |
 |---|---|
-| R-04.1 | Akun yang sudah memiliki transaksi tidak dapat diubah Grup/Posting, root type, atau dipindah ke induk dengan root type berbeda. [⚠7](terbuka.md#3-pertentangan-antar-dokumen) [⚠20](terbuka.md#4-yang-belum-ada-di-dokumen) |
+| R-04.1 | Akun yang sudah memiliki transaksi tidak dapat diubah Grup/Posting, root type, atau induknya (FR-008; ditegaskan 16 Des 2026, DOC-25 §5.2). Bila perlu dipindah: nonaktifkan, buat akun baru, lalu jurnal reklasifikasi. [⚠7](terbuka.md#3-pertentangan-antar-dokumen) [⚠20](terbuka.md#4-yang-belum-ada-di-dokumen) |
 | R-04.2 | Akun grup tidak dapat dinonaktifkan bila masih memiliki akun anak aktif. [⚠20](terbuka.md#4-yang-belum-ada-di-dokumen) |
 | R-04.3 | Menonaktifkan akun tidak menghapus histori; akun nonaktif ditolak pada transaksi baru (ACC-VAL-005) dan tetap tampil di laporan historis. |
 | R-04.4 | Tidak ada fungsi hapus untuk akun yang sudah direferensikan; akun tanpa referensi dapat dihapus oleh `master.manage`. [⚠7](terbuka.md#3-pertentangan-antar-dokumen) |
@@ -118,7 +118,7 @@ _FD-06_
 
 | Field | Tipe | Wajib | Aturan |
 |---|---|---|---|
-| Label | Teks | Ya | Mis. "Project" [⚠8](terbuka.md#3-pertentangan-antar-dokumen) |
+| Label | Teks | Ya | Mis. "Branch". `project` sudah bawaan sistem dan tidak dibuat di sini (FR-042) |
 | Fieldname | Teks snake_case | Ya | Unik, immutable, bukan kata cadangan (ACC-VAL-024) [⚠1](terbuka.md#1-keputusan-yang-memblokir) |
 | Master referensi | Pilihan dari daftar master yang diizinkan (mis. project, branch, department) atau "Nilai Dimensi Generik" | Ya | Daftar master **Perlu konfirmasi** (QD-009) [⚠2](terbuka.md#1-keputusan-yang-memblokir) |
 | Kolom tampilan pencarian | Pilihan kolom master (kode, nama) | Ya | Default kode + nama |
@@ -134,14 +134,14 @@ _FD-06_
 | Aturan | Deskripsi |
 |---|---|
 | R-06.1 | Simpan definisi baru memicu provisioning kolom di latar belakang; dimensi baru tampil di voucher dan laporan setelah status PROVISIONED. [⚠5](terbuka.md#2-ketergantungan-antar-milestone) |
-| R-06.2 | Provisioning gagal tidak meninggalkan perubahan sebagian; status FAILED beserta alasan tampil dan tercatat di audit. [⚠11](terbuka.md#3-pertentangan-antar-dokumen) |
+| R-06.2 | Provisioning gagal tidak meninggalkan perubahan sebagian; status FAILED beserta alasan tampil dan tercatat di audit. |
 | R-06.3 | Dimensi yang pernah dipakai hanya dapat dinonaktifkan; nilai historis tetap tampil dan dapat difilter. |
-| R-06.4 | Urutan evaluasi kewajiban saat submit/posting: (1) pengaturan Company sesuai report type akun, (2) filter dengan `wajib = Ya` untuk akun tersebut. Bila salah satu mewajibkan, nilai wajib diisi (ACC-VAL-010). [⚠8](terbuka.md#3-pertentangan-antar-dokumen) |
+| R-06.4 | Urutan evaluasi kewajiban saat submit/posting: (1) pengaturan Company sesuai report type akun, (2) filter dengan `wajib = Ya` untuk akun tersebut. Bila salah satu mewajibkan, nilai wajib diisi (ACC-VAL-010). |
 | R-06.5 | Validasi nilai: harus ada di master, aktif, berlaku pada tanggal posting, dan dalam scope Company (ACC-VAL-011). |
 | R-06.6 | Validasi filter: ALLOW menolak nilai di luar daftar; RESTRICT menolak nilai di dalam daftar (ACC-VAL-012). |
 | R-06.7 | Dua filter aktif untuk dimensi + akun + periode yang sama dengan mode berlawanan ditolak saat disimpan (ACC-VAL-027). |
 | R-06.8 | Perubahan pengaturan dan filter berlaku sesuai tanggal efektif; voucher POSTED tidak divalidasi ulang. |
-| R-06.9 | Jumlah dimensi aktif dibatasi parameter CFG (usulan 15). [⚠10](terbuka.md#3-pertentangan-antar-dokumen) [⚠20](terbuka.md#4-yang-belum-ada-di-dokumen) |
+| R-06.9 | Jumlah dimensi aktif dibatasi parameter CFG-F08: maksimum 15 (ditetapkan 7 Des 2026). [⚠20](terbuka.md#4-yang-belum-ada-di-dokumen) |
 
 ## D. Tipe voucher dan series penomoran (SCR-08)
 
@@ -237,7 +237,7 @@ Pesan selalu tampil sebagai kode + teks, lewat kunci terjemahan. Tanda — berar
 | AC-012b | FR-012, P1 | Given kombinasi tidak diizinkan, when voucher divalidasi, then sistem menolak sebelum posting dan memberi alasan. |
 | AC-013a | FR-013, P1 | Given aturan baru memiliki tanggal efektif, when transaksi sebelum tanggal tersebut dibuka, then nilai historis tetap seperti semula. |
 | AC-013b | FR-013, P1 | Given migrasi historis diminta, when proses belum disetujui/berotorisasi, then sistem tidak mengubah data historis. |
-| AC-038a | FR-038, P0 | Given dimensi baru dengan label, `fieldname` valid, dan master referensi (mis. Project), when disimpan, then kolom dimensi tersedia pada baris voucher, GL, dan impor saldo awal, serta status provisioning menjadi berhasil. [⚠8](terbuka.md#3-pertentangan-antar-dokumen) |
+| AC-038a | FR-038, P0 | Given dimensi baru dengan label, `fieldname` valid, dan master referensi (mis. Cabang), when disimpan, then kolom dimensi tersedia pada baris voucher, GL, dan impor saldo awal, serta status provisioning menjadi berhasil. |
 | AC-038b | FR-038, P0 | Given `fieldname` sudah dipakai, termasuk nama kolom inti yang dicadangkan, atau tidak sesuai format, when dimensi disimpan, then sistem menolak tanpa perubahan skema. |
 | AC-038c | FR-038, P0 | Given provisioning kolom gagal di tengah proses, when proses berakhir, then tidak ada kolom yang tertambah sebagian dan status kegagalan beserta alasannya tercatat. |
 | AC-038d | FR-038, P0 | Given dimensi sudah dipakai pada transaksi, when administrator mencoba menghapusnya, then sistem hanya mengizinkan penonaktifan; nilai historis tetap tampil dan dapat difilter. |
@@ -260,7 +260,7 @@ Pesan selalu tampil sebagai kode + teks, lewat kunci terjemahan. Tanda — berar
 | BR-003 | Akun grup hanya digunakan untuk struktur/pelaporan; transaksi hanya boleh dibukukan ke akun posting yang aktif. |
 | BR-008 | Cost Center dan Accounting Dimensions adalah atribut analitis yang berbeda dari akun COA. [⚠9](terbuka.md#3-pertentangan-antar-dokumen) Kewajiban dan validitas masing-masing dikonfigurasi; jangan mengasumsikan semua akun memakai semua dimensi. |
 | BR-009 | Penonaktifan master mencegah penggunaan baru sesuai aturan, tetapi tidak menghapus label maupun referensi dari transaksi historis. |
-| BR-010 | Nomor voucher unik per Company dan dihasilkan dari series per tipe voucher dengan periode reset yang dikonfigurasi (pola ERPNext Naming Series dan Odoo sequence). Nomor diberikan saat posting di dalam transaksi posting sehingga tidak ada celah; draft yang dibatalkan tidak pernah bernomor (FR-039; ERD §9). Default pattern per tipe voucher perlu dikonfirmasi Finance. [⚠10](terbuka.md#3-pertentangan-antar-dokumen) |
+| BR-010 | Nomor voucher unik per Company dan dihasilkan dari series per tipe voucher dengan periode reset yang dikonfigurasi (pola ERPNext Naming Series dan Odoo sequence). Nomor diberikan saat posting di dalam transaksi posting sehingga tidak ada celah; draft yang dibatalkan tidak pernah bernomor (FR-039; ERD §9). Default pattern per tipe voucher ditetapkan 7 Des 2026 (CFG-G04). |
 | BR-014 | Nilai dimensi dan Cost Center harus memenuhi scope Company/tenant serta tanggal efektif jika aturan validitas berbasis tanggal diberlakukan. |
 | BR-015 | Setiap Accounting Dimension disimpan sebagai satu kolom key pada baris transaksi dan GL yang mereferensikan record pada master yang telah didefinisikan (pola ERPNext). Satu baris hanya memiliki satu nilai per dimensi; filter laporan memilih nilai dari master tersebut. |
 | BR-020 | Laporan Project ke atas diberi label "laporan manajemen" sampai eliminasi antar-PT tersedia. |

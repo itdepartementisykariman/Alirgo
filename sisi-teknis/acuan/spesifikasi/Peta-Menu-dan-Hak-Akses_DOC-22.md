@@ -6,7 +6,7 @@
 |---|---|
 | ID dokumen | DOC-22 |
 | Status | Draft. Usulan v0.1 **ditetapkan 8 Des 2026** dan diterapkan ke FSD v0.7, DOC-18 v0.3, DOC-19 v0.3, Workbook v0.6, SOP v0.6. Butir terbuka: F-09 (GAP-12), F-10 (GAP-11), F-08 |
-| Versi | 0.8.7 |
+| Versi | 0.8.8 |
 | Tanggal | 17 Desember 2026 |
 | Pemilik | System Analyst |
 | Pembaca | Product Owner, UI/UX Designer, Finance, Engineering Lead, QA |
@@ -178,7 +178,7 @@ Kolom **Acuan**: O = Odoo, E = ERPNext, A = Accurate. P0 = rilis pertama, P1 = s
 | SPK / Kontrak Jasa (usulan, SCR belum ada) | PR SPK dengan RAB/BOQ/DED, verifikasi vendor, template SPK, persetujuan Kepala Procurement + Bu Meta (+ Pak Gun ≥ CFG-PU07), scan tanda tangan, Opname Progres, Addendum, BAST | DOC-18 §5.3A, FR-PU-022–029 | DOC-26 |
 | Voucher Pengeluaran (usulan, SCR belum ada) | Dokumen internal Finance per tagihan dengan alokasi per PT (jurnal per PT dan pasangan antar-PT otomatis saat otorisasi, 16 Des 2026, DOC-25 TA-08, DOC-24 WFT-08) dan per unit: diketahui Kepala Procurement, verifikasi Accounting, otorisasi Finance, lalu Payment Entry | DOC-18 FR-PU-021, BR-OPS-031 | DOC-26 |
 | Purchase Invoice (SCR-38, shortcut) | Input oleh Purchasing atau Accounting; verifikasi tiga arah PO–PR–faktur oleh pemeriksa ≠ penginput | SCR-38, FD-33, OPS-SOD-03 | O Vendor Bill, E Purchase Invoice, A Faktur Pembelian |
-| Payment Entry (SCR-39, shortcut) | Payment Entry pembayaran bertahap, uang muka pemasok, penggantian karyawan | SCR-39 | O Register Payment, A Pembayaran Pembelian |
+| Payment Entry (SCR-39, shortcut) | Payment Entry pembayaran bertahap, uang muka kontraktor (SPK), penggantian karyawan | SCR-39 | O Register Payment, A Pembayaran Pembelian |
 | Supplier (SCR-43) | Supplier, Supplier Group, Item Supplier, status `on_hold`, Party Account | SCR-43, FD-34 | O Vendors, E Supplier, A Pemasok |
 | Price List & Item Price (SCR-44, buying) | Harga beli per pemasok/item | SCR-44 | E Buying Price List |
 
@@ -329,13 +329,11 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    MR["Material Request<br/>persetujuan > CFG-PU02"] --> SQ["Supplier Quotation (P1)"]
+    MR["Material Request<br/>disetujui PM"] --> SQ["Supplier Quotation"]
     MR --> PO["Purchase Order<br/>persetujuan"]
     SQ --> PO
-    PO --> DP["PE uang muka (DP)"]
     PO --> PR["Purchase Receipt<br/>stok masuk"]
     PR --> PI["Purchase Invoice<br/>verifikasi 3 arah"]
-    DP -. alokasi .-> PI
     PI --> PE["Payment Entry<br/>pembayaran"]
     PE --> RB["Rekonsiliasi bank"]
 ```
@@ -343,9 +341,9 @@ flowchart LR
 | Langkah | Diwariskan | Efek stok | Efek GL | Kontrol utama |
 |---|---|---|---|---|
 | MR → PO | Item, qty, gudang, project | — | — | MR wajib bila PO > CFG-PU02 (OPS-VAL-024); OPS-SOD-01 |
-| PO → PE uang muka | Pemasok, nilai DP | — | D 1160 · K 1112.nn | Approval PE (FD-09) |
+| SPK → PE uang muka | Kontraktor, nilai DP | — | D 1161 · K 1112.nn (kode usulan) | Approval PE (FD-09); PO material tanpa DP (OPS-VAL-041) |
 | PO → PR | Sisa qty belum diterima | Masuk | Stok: D 1150 · K 2150; aset: D 1210 · K 2155 | Foto bukti wajib; qty ≤ sisa PO + CFG-PU04; OPS-SOD-08 bila aktif |
-| PR → PI | Qty diterima belum ditagih, rate PO | — | D 2150/2155 · D 1140 · K 2110; alokasi DP: D 2110 · K 1160 | Verifikasi ≠ penginput (OPS-SOD-03); toleransi rate CFG-PU06 |
+| PR → PI | Qty diterima belum ditagih, rate PO | — | D 2150/2155 · D 1140 · K 2110; PI termin SPK, alokasi DP: D 2110 · K 1161 | Verifikasi ≠ penginput (OPS-SOD-03); toleransi rate CFG-PU06 |
 | PI → PE | Outstanding | — | D 2110 · K 1112.nn | Pemasok `on_hold` ditolak (OPS-VAL-035) |
 | Belanja langsung (jalur pendek) | — | Masuk | D 1150/beban · D 1140 · K 1111, 1112.nn, atau 2160 | Barang ≤ CFG-PU02; jenis biaya tanpa batas (peringatan CFG-PU13); penyetuju ≠ pembelanja (OPS-SOD-04) |
 
@@ -635,3 +633,4 @@ Sudah diterapkan ke FSD §3.2/§3.3, DOC-18 §3.3, DOC-19 §8, dan Workbook CFG-
 | 0.8.5 | 16 Desember 2026 | §C matriks akses: kolom ACCOUNTING_MGR, PURCH_SPV, PROJECT_MGR; sel MR (PM), PO (SPV), opname (eskalasi APPROVER) dikoreksi (DOC-25 §8). |
 | 0.8.6 | 16 Desember 2026 | Catatan §C: penyetuju jenis biaya SPV lalu DBO (DOC-25 K4). |
 | 0.8.7 | 17 Desember 2026 | Matriks §E: `direct_purchase.approve` untuk APPROVER pada langkah DBO non-PO jenis biaya (DOC-25 K4). |
+| 0.8.8 | 17 Desember 2026 | §D.2 Procure to Pay: MR disetujui PM, PO tanpa DP, uang muka SPK ke 1161 (DOC-14 §3.68). |

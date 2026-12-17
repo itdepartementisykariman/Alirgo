@@ -6,7 +6,7 @@
 |---|---|
 | ID dokumen | DOC-20 |
 | Status | Ditetapkan (7 Des 2026, penerapan usulan) sebagai model data logis baseline |
-| Versi | 0.3.3 |
+| Versi | 0.3.4 |
 | Tanggal | 17 Desember 2026 |
 | Tingkat model | Logis; target PostgreSQL (T2 Solution Blueprint, ditetapkan), satu database bersama dengan schema per tenant (D-02 ERD Accounting) — desain fisik (DDL) disusun tim engineering pada tahap berikutnya (§10) |
 | Pemilik | System Analyst / Data Architect |
@@ -31,6 +31,7 @@
 | 0.3.1 | 16-12-2026 | DISBURSEMENT_VOUCHER_ALLOCATION: alokasi lintas PT diputuskan (DOC-25 TA-08). |
 | 0.3.2 | 16-12-2026 | OQ-OPS-11 ditutup (audit 16 Des 2026). |
 | 0.3.3 | 17-12-2026 | Audit arsitektur: PURCHASE_ORDER approval selalu wajib (SPV, Kepala Procurement ≥ CFG-PU10); DOCUMENT_APPROVAL dan DISBURSEMENT_VOUCHER ditandai Perlu konfirmasi (model persetujuan, dokumen pembentuk jurnal antar-PT); §4.6A belum boleh dibangun dan tanpa kolom tenant (MT-03); DR-OPS-020 format kunci idempotensi disatukan. |
+| 0.3.4 | 17-12-2026 | Komentar kolom UOM_CATEGORY, ITEM_GROUP_DEFAULT, MATERIAL_REQUEST, dan STOCK_RECONCILIATION_ITEM (qty pada jam snapshot); DR-OPS-018 batas mundur; §4.6A klausul mutlak dan rujukan FR. Struktur tabel tidak berubah (DOC-14 §3.68). |
 
 > ERD ini menurunkan katalog master DOC-19 dan kebutuhan modul DOC-18 menjadi entitas, atribut, kunci, kardinalitas, dan kendala integritas. Sejak v0.2 seluruh keputusan D-OPS (DOC-19), D-OPS-DM, dan QD-OPS di dokumen ini **ditetapkan (7 Des 2026, penerapan usulan)**. Format NPWP/NITKU ditetapkan 16 Des 2026 (standar DJP, OQ-OPS-11 ditutup). Entitas milik ERD Accounting (COMPANY, ACCOUNT, ORG_UNIT, APP_USER, VOUCHER, INTEGRATION_MESSAGE, ATTACHMENT, NUMBERING_SERIES, BANK_ACCOUNT, COST_CENTER, CURRENCY) **tidak didefinisikan ulang**; di diagram mereka hanya muncul sebagai ujung relasi.
 
@@ -66,7 +67,7 @@ Seluruh konvensi **MT-01–MT-08** dan **MC-01–MC-10** pada `Model-Data-Accoun
 | MC-05, D-OPS-10 | Master tidak dihapus fisik; FK `ON DELETE RESTRICT` | Master memakai `disabled` (boolean) sesuai DOC-19. |
 | MC-06 | Entitas append-only tidak dapat di-UPDATE/DELETE oleh role aplikasi | STOCK_LEDGER_ENTRY (dengan pengecualian kolom turunan, D-OPS-DM-10). |
 | MC-07 | Kolom audit standar (`created_at`, `created_by`, `updated_at`, `updated_by`, `row_version`) tidak digambar ulang pada master | Pada dokumen transaksi `created_by` dan `submitted_by` tetap digambar karena dipakai aturan bisnis (pemisahan tugas, approval). |
-| MC-08 | Status sebagai kode enumerasi teks | `status` dokumen: `DRAFT|SUBMITTED|CANCELLED`. |
+| MC-08 | Status sebagai kode enumerasi teks | `status` dokumen: `DRAFT`, `SUBMITTED`, `CANCELLED`. |
 
 ### 1.3 Konvensi tambahan modul operasional
 
@@ -93,7 +94,7 @@ Penomoran melanjutkan ERD Accounting (SA-0–SA-11 sudah dipakai). Kolom **FR DO
 | SA-14 | Harga, syarat bayar, dan pajak | PRICE_LIST, ITEM_PRICE, PRICING_RULE, PAYMENT_TERMS_TEMPLATE, PAYMENT_TERMS_LINE, MODE_OF_PAYMENT, MODE_OF_PAYMENT_ACCOUNT, TAX_TEMPLATE, TAX_TEMPLATE_LINE, ITEM_TAX_TEMPLATE | 10 | Grup + anak per PT | MD-004–008, MD-029–030, MD-043, MD-064; OPS-VAL-009; CFG-P07 | FR-MD-008, FR-SL-002, FR-SL-004, FR-PU-004 (FD-34, FD-35, FD-36) |
 | SA-15 | Gudang dan master stok | WAREHOUSE, WAREHOUSE_TYPE, STOCK_ENTRY_TYPE, STOCK_ADJUSTMENT_REASON, ITEM_REORDER | 5 | Per PT (gudang) + grup | MD-069, MD-080–082, MD-086–087; D-OPS-03; OPS-VAL-007, 012; CFG-ST | FR-ST-001, FR-ST-003–004, FR-ST-009, FR-ST-013–014 (FD-34, FD-38) |
 | SA-16 | Transaksi penjualan | QUOTATION, QUOTATION_ITEM, SALES_ORDER, SALES_ORDER_ITEM, DELIVERY_NOTE, DELIVERY_NOTE_ITEM | 6 | Per PT | D-OPS-05, D-OPS-07–09; CFG-SL01–SL07; FR-033–FR-035 (integrasi GL) | FR-SL-001–004, FR-SL-007–008, FR-SL-012–015, FR-ST-007 (sisi asal antar-PT), FR-IN-003 (FD-35, FD-38, FD-41) |
-| SA-17 | Transaksi pembelian | MATERIAL_REQUEST, MATERIAL_REQUEST_ITEM, SUPPLIER_QUOTATION, SUPPLIER_QUOTATION_ITEM, PURCHASE_ORDER, PURCHASE_ORDER_ITEM, PURCHASE_RECEIPT, PURCHASE_RECEIPT_ITEM, DOCUMENT_APPROVAL | 9 | Per PT | D-OPS-05–09; CFG-PU01–PU10; OQ-OPS-10 (ditutup) | FR-PU-001–006, FR-PU-008–009, FR-PU-014–015, FR-ST-007 (sisi tujuan antar-PT), FR-ST-013 (FD-36, FD-38, FD-41) |
+| SA-17 | Transaksi pembelian | MATERIAL_REQUEST, MATERIAL_REQUEST_ITEM, SUPPLIER_QUOTATION, SUPPLIER_QUOTATION_ITEM, PURCHASE_ORDER, PURCHASE_ORDER_ITEM, PURCHASE_RECEIPT, PURCHASE_RECEIPT_ITEM, DOCUMENT_APPROVAL | 9 | Per PT | D-OPS-05–09; CFG-PU01–PU13; OQ-OPS-10 (ditutup) | FR-PU-001–006, FR-PU-008–009, FR-PU-014–015, FR-ST-007 (sisi tujuan antar-PT), FR-ST-013 (FD-36, FD-38, FD-41) |
 | SA-18 | Pembayaran dan dokumen Accounting (SI/PI/PE, milik Accounting, D-OPS-07) | SALES_INVOICE, SALES_INVOICE_ITEM, PURCHASE_INVOICE, PURCHASE_INVOICE_ITEM, PAYMENT_ENTRY, PAYMENT_ENTRY_REFERENCE, PAYMENT_SCHEDULE, DOCUMENT_TAX_LINE | 8 | Per PT | FR-059, FD-33, FD-30 (antar-PT), D-OPS-06, D-OPS-07; OQ-IKG-05, OQ-IKG-06 (ditutup) | FR-SL-006, FR-SL-009–011, FR-PU-007, FR-PU-010–013, FR-IN-007 (FD-33, FD-35, FD-36, FD-37) |
 | SA-19 | Buku stok dan valuasi | STOCK_ENTRY, STOCK_ENTRY_ITEM, STOCK_RECONCILIATION, STOCK_RECONCILIATION_ITEM, STOCK_LEDGER_ENTRY, STOCK_BALANCE, STOCK_VALUATION_LAYER, STOCK_REPOST_REQUEST | 8 | Per PT | D-OPS-04, D-OPS-05; BR-OPS-004 (kunci item + gudang + project); CFG-ST01–ST08; MD-082, MD-087 | FR-MD-006, FR-ST-002–011, FR-IN-001–002, FR-IN-004–006, FR-IN-008–011 (FD-38, FD-39, FD-40, FD-41) |
 | | **Total entitas kanonik** | | **72** | | | |
@@ -189,7 +190,7 @@ Kode akun 1111, 1150, 1160, 2150, 2155, 2160, 3900, 4130, 5120, 5230, 5240 **dit
 erDiagram
     UOM_CATEGORY {
         uuid uom_category_id PK
-        string code UK "BERAT, VOLUME, UNIT, WAKTU"
+        string code UK "daftar kategori di DOC-19 4.3"
         string name
         boolean disabled
     }
@@ -225,7 +226,7 @@ erDiagram
         uuid default_warehouse_id FK "WAREHOUSE, FK komposit company"
         uuid income_account_id FK "ACCOUNT, FK komposit company"
         uuid expense_account_id FK "ACCOUNT beban atau HPP"
-        uuid stock_account_id FK "ACCOUNT persediaan, override gudang"
+        uuid stock_account_id FK "ACCOUNT persediaan, dipakai bila gudang tidak punya akun"
     }
     BRAND {
         uuid brand_id PK
@@ -1025,7 +1026,7 @@ erDiagram
         string material_request_type "PURCHASE|TRANSFER|ISSUE"
         uuid warehouse_id FK "gudang tujuan default"
         boolean is_auto_reorder "dibuat dari ITEM_REORDER"
-        decimal estimated_total "untuk ambang approval CFG-PU02"
+        decimal estimated_total "perkiraan nilai, bukan ambang approval"
         string status "DRAFT|SUBMITTED|CANCELLED"
         string approval_status "NOT_REQUIRED|PENDING|APPROVED|REJECTED"
         string fulfilment_status "PENDING|PARTIALLY_ORDERED|ORDERED|TRANSFERRED|ISSUED|STOPPED"
@@ -1301,10 +1302,10 @@ erDiagram
 
 | Entitas | Arti | Atribut kunci (usulan) | Aturan |
 |---|---|---|---|
-| VENDOR_VERIFICATION | Hasil verifikasi vendor/kontraktor secara offline | `supplier_id`, `verified_by`, `verified_at`, `result`, lampiran | Wajib sebelum SPK (FR-PU-022) |
-| SERVICE_CONTRACT | SPK jasa/kontraktor | `material_request_id`, `supplier_id`, `template_code`, `contract_value`, `scope`, `start_date`, `end_date`, `signed_scan_attachment_id`, `status` | Persetujuan Kepala Procurement + SPK_APPROVER; + GROUP_DIRECTOR bila `contract_value` ≥ CFG-PU07 (BR-OPS-033). Klausul mutlak tidak dapat diubah tanpa `spk.clause_override` |
+| VENDOR_VERIFICATION | Hasil verifikasi vendor/kontraktor secara offline | `supplier_id`, `verified_by`, `verified_at`, `result`, lampiran | Wajib sebelum SPK (FR-PU-023) |
+| SERVICE_CONTRACT | SPK jasa/kontraktor | `material_request_id`, `supplier_id`, `template_code`, `contract_value`, `scope`, `start_date`, `end_date`, `signed_scan_attachment_id`, `status` | Persetujuan Kepala Procurement + SPK_APPROVER; + GROUP_DIRECTOR bila `contract_value` ≥ CFG-PU07 (BR-OPS-033). Klausul mutlak tidak dapat diubah siapa pun; `spk.clause_override` hanya untuk klausul fleksibel (DOC-26 S-04, FR-PU-024) |
 | SERVICE_CONTRACT_ADDENDUM | Perubahan nilai/waktu/lingkup SPK | `service_contract_id`, `addendum_no`, `value_delta`, `reason` | Mengikuti persetujuan SPK berdasarkan nilai baru |
-| PROGRESS_OPNAME | Opname progres untuk termin | `service_contract_id`, `period`, `progress_pct`, `amount`, `qc_by`, `pm_by` | Disetujui QC dan PM; dasar tagihan termin (FR-PU-025) |
+| PROGRESS_OPNAME | Opname progres untuk termin | `service_contract_id`, `period`, `progress_pct`, `amount`, `qc_by`, `pm_by` | Disetujui QC dan PM; dasar tagihan termin (FR-PU-026) |
 | HANDOVER_CERTIFICATE | BAST penutup SPK | `service_contract_id`, `handover_date`, lampiran | SPK selesai setelah BAST |
 | DISBURSEMENT_VOUCHER | Voucher Pengeluaran: dokumen internal Finance per tagihan | `source_type` (PI / belanja langsung / termin), `source_id`, `amount`, `acknowledged_by`, `verified_by`, `authorized_by`, `status` | Tiga langkah SoD (OPS-SOD-09). Voucher dengan satu PT tidak membentuk GL (Payment Entry yang membentuk GL). Untuk alokasi lintas PT, dokumen yang membentuk jurnal per PT dan pasangan antar-PT (otorisasi voucher atau Payment Entry) **Perlu konfirmasi** (DOC-12 §11); bila voucher yang memposting, entitas ini perlu kolom posting (`voucher_id`, `integration_message_id`, `posting_version`) |
 | DISBURSEMENT_VOUCHER_ALLOCATION | Alokasi per unit/blok/PT | `disbursement_voucher_id`, `company_id`, `project_id`, `unit_code`, `amount` | Total alokasi = `amount`; alokasi lintas PT diizinkan sebagai pengecualian BR-OPS-001 (BR-OPS-031, diputuskan 16 Des 2026); jurnal per PT dan pasangan antar-PT dibentuk saat otorisasi; item STOCK tidak boleh dialokasikan ke PT lain (OPS-VAL-047, usulan) |
@@ -1679,7 +1680,7 @@ erDiagram
         uuid serial_no_id FK
         decimal qty "qty hitung fisik, satuan stok"
         decimal valuation_rate "rate baru atau rate saldo awal"
-        decimal current_qty "qty buku saat posting, turunan"
+        decimal current_qty "qty buku pada jam snapshot opname"
         decimal current_valuation_rate "turunan"
         decimal quantity_difference
         decimal amount_difference
@@ -1809,7 +1810,7 @@ erDiagram
 | STOCK_ENTRY | Mutasi stok internal satu PT: penerimaan lain, pemakaian, transfer antar-gudang, transfer via gudang transit, transfer antar-project. | Semua gudang milik PT dokumen; perpindahan antar-PT ditolak dan diarahkan ke DN ↔ PR (DR-OPS-034, D-OPS-09). `target_project_id` diisi bila transfer antar-project (termasuk transfer project dalam gudang yang sama, BR-OPS-004 DOC-18); keduanya harus ditugaskan ke PT (DR-OPS-004) dan voucher seimbang per project lewat akun INTER_PROJECT 1190 (DR-021 Accounting). Jenis "Transfer antar-PT" di STOCK_ENTRY_TYPE hanya pintasan UI yang membentuk pasangan DN ↔ PR (QD-OPS-04). |
 | STOCK_ENTRY_ITEM | Baris mutasi dengan gudang asal dan/atau tujuan sesuai `purpose`. | MATERIAL_ISSUE: hanya asal; MATERIAL_RECEIPT: hanya tujuan; MATERIAL_TRANSFER: keduanya; kunci asal `(gudang asal, project_id)` ≠ kunci tujuan `(gudang tujuan, target_project_id atau project_id)` (CHECK), sehingga gudang sama diizinkan bila project berbeda. `account_id` wajib untuk ISSUE/RECEIPT. Rate transfer = rate valuasi kunci asal (item + gudang asal + project asal). |
 | STOCK_RECONCILIATION | Opname fisik atau input saldo awal stok cut-over (DOC-19 §9 urutan 8). | Project header menentukan kunci saldo yang dihitung. `purpose = OPENING_STOCK` hanya sebelum ada SLE lain untuk kunci item + gudang + project, membentuk Dr 1150 / Cr 3900 Saldo awal sementara (FD-13; impor saldo awal GL tidak memuat 1150, BR-OPS-028); `STOCK_RECONCILIATION` wajib alasan. Pembekuan transaksi selama opname mengikuti CFG-ST05. |
-| STOCK_RECONCILIATION_ITEM | Qty hitung fisik dan rate per item + gudang (+ project header), dirinci per batch bila dilacak. | `current_qty`/`current_valuation_rate` diambil saat posting (bukan saat draft) dan disimpan sebagai bukti. SLE yang dibentuk berisi `qty_change = qty − current_qty`. |
+| STOCK_RECONCILIATION_ITEM | Qty hitung fisik dan rate per item + gudang (+ project header), dirinci per batch bila dilacak. | `current_qty`/`current_valuation_rate` diambil pada **jam snapshot opname** (FR-ST-009, R-39.3) dan disimpan sebagai bukti; mutasi sesudah jam itu tidak mengubah selisih (R-39.5, **Asumsi**). SLE yang dibentuk berisi `qty_change = qty − current_qty`. |
 | STOCK_LEDGER_ENTRY | **Buku stok, sumber kebenaran** qty dan nilai persediaan (D-OPS-DM-01). Satu baris per baris dokumen × gudang (× batch/serial bila dilacak). | Append-only: baris tidak dihapus dan kolom fakta tidak diubah; pembatalan menambah baris pembalik `is_cancelled = true` + `reverses_stock_ledger_entry_id` (DR-OPS-014). Kolom turunan (`valuation_rate`, `stock_value_difference` baris keluar, `qty_after`, `value_after`) hanya ditulis ulang oleh job repost (D-OPS-DM-10). `qty_after`, `value_after`, dan `valuation_rate` dihitung per kunci **item + gudang + project** (BR-OPS-004); batch/serial hanya rincian. `qty_after ≥ 0` bila CFG-ST02 = Tidak (DR-OPS-016). Hanya ITEM `item_kind = STOCK`. |
 | STOCK_BALANCE | Saldo per **item + gudang + project** (setara ERPNext *Bin* dengan dimensi project): qty aktual, dipesan pelanggan, dipesan ke pemasok, diminta. | UK `(item_id, warehouse_id, project_id)`; `project_id` FK ORG_UNIT tipe PROJECT yang ditugaskan ke PT gudang. Turunan: `actual_qty` dan `stock_value` = agregat SLE per kunci, diperbarui dalam transaksi yang sama dengan insert SLE (DR-OPS-015). Baris dikunci `SELECT … FOR UPDATE` saat posting (§6.2). Saldo per gudang = Σ baris semua project gudang itu. Dapat dibangun ulang penuh dari SLE dan dokumen terbuka. |
 | STOCK_VALUATION_LAYER | Antrean lapisan FIFO per item + gudang + project (opsional, hanya ITEM `valuation_method = FIFO`). | Dibentuk oleh SLE masuk; dikonsumsi oleh SLE keluar pada kunci yang sama dalam urutan `posting_datetime`. `batch_id` hanya rincian. Bukan append-only (`remaining_qty` berubah) tetapi seluruhnya dapat dibangun ulang dari SLE oleh repost. |
@@ -1840,7 +1841,7 @@ Aturan DR-001–DR-027 ERD Accounting tetap berlaku untuk VOUCHER yang dibentuk 
 | DR-OPS-015 | `STOCK_BALANCE.actual_qty = Σ SLE.qty_change` dan `stock_value = Σ SLE.stock_value_difference` per kunci `(item_id, warehouse_id, project_id)`; `reserved/ordered/requested_qty` = sisa terbuka SO/PO/MR SUBMITTED. | Diperbarui di transaksi posting yang sama; job rekonsiliasi harian membandingkan dengan `last_sle_seq`. | D-OPS-DM-01 |
 | DR-OPS-016 | Bila CFG-ST02 = Tidak, `qty_after ≥ 0` per kunci item + gudang + project di setiap titik waktu, termasuk setelah transaksi mundur tanggal (semua SLE sesudahnya pada kunci yang sama tetap ≥ 0); stok project lain di gudang yang sama tidak dapat dipakai tanpa transfer project. | Validasi saat posting dengan lock STOCK_BALANCE kunci terkait; untuk mundur tanggal cek `MIN(qty_after)` SLE sesudahnya + `qty_change`. | CFG-ST02, OQ-OPS-06 |
 | DR-OPS-017 | Valuasi rata-rata bergerak dihitung per kunci item + gudang + project (BR-OPS-004): baris masuk `valuation_rate_baru = (value_before + qty_in × incoming_rate) / (qty_before + qty_in)`; baris keluar memakai `valuation_rate` saat itu, `stock_value_difference = qty_change × valuation_rate`. FIFO memakai STOCK_VALUATION_LAYER pada kunci yang sama. Transfer project mengeluarkan dari kunci asal pada rate kunci asal dan memasukkan ke kunci tujuan pada rate yang sama. Metode per item dikunci setelah transaksi. | Library valuasi tunggal dipakai posting dan repost; pembulatan rate skala 9, nilai skala 6. | D-OPS-04, CFG-ST01 |
-| DR-OPS-018 | Transaksi atau pembatalan dengan `posting_datetime` lebih awal dari SLE terakhir pada kunci item + gudang + project membuat STOCK_REPOST_REQUEST untuk kunci itu; job asinkron menghitung ulang kolom turunan SLE sesudahnya dan memposting voucher penyesuaian GL (selisih HPP/persediaan) dengan idempotency key per `(document, recalc_version)`. Laporan nilai stok menandai kunci item + gudang + project yang repost-nya belum selesai. Mundur tanggal sebelum tanggal pembekuan stok (CFG-ST05) atau ke periode CLOSED ditolak. | Antrean + lock per item + gudang + project; retry dengan backoff; status FAILED masuk monitor integrasi. | D-OPS-DM-10, DR-008 |
+| DR-OPS-018 | Transaksi atau pembatalan dengan `posting_datetime` lebih awal dari SLE terakhir pada kunci item + gudang + project membuat STOCK_REPOST_REQUEST untuk kunci itu; job asinkron menghitung ulang kolom turunan SLE sesudahnya dan memposting voucher penyesuaian GL (selisih HPP/persediaan) dengan idempotency key per `(document, recalc_version)`. Laporan nilai stok menandai kunci item + gudang + project yang repost-nya belum selesai. Mundur lebih dari CFG-ST07 hari tanpa `stock.backdate` (OPS-VAL-031), ke gudang yang sedang dibekukan karena opname (CFG-ST05, OPS-VAL-032), atau ke periode CLOSED ditolak. | Antrean + lock per item + gudang + project; retry dengan backoff; status FAILED masuk monitor integrasi. | D-OPS-DM-10, DR-008 |
 | DR-OPS-019 | Persediaan perpetual: per PT per akun persediaan per project, Σ `stock_value_difference` SLE (gudang dengan `stock_account_id` tersebut, `project_id` sama) = saldo GL akun itu pada project tersebut, setelah repost selesai. | Butir checklist tutup periode otomatis (CLOSE_CHECKLIST_ITEM `AUTOMATED`); selisih memblokir close. | D-OPS-05 |
 | DR-OPS-020 | Posting GL idempotent: idempotency key = `<document_type>:<document_id>:<EVENT>:<posting_version>` dengan `document_id` = uuid dan `EVENT` = `SUBMIT`, `CANCEL`, atau `AUTHORIZE` (format disatukan 17 Des 2026 dengan FSD R-41.1, **Usulan standar SA**); `CANCEL` (pembatalan → voucher reversal dengan `reversal_of_voucher_id`). `voucher_id` diisi dalam transaksi yang sama saat VOUCHER POSTED (in-process untuk SI/PI/PE) atau saat INTEGRATION_MESSAGE POSTED (DN/PR/SE/SR). Dokumen tidak berstatus SUBMITTED final sebelum GL POSTED (R-17.5). | Unique `POSTING_BATCH (company_id, idempotency_key)` dan `INTEGRATION_MESSAGE (source_system_id, idempotency_key)`. | FD-17 R-17.1–R-17.5, DR-011 |
 | DR-OPS-021 | VOUCHER dari dokumen operasional: satu PT, `project` dari header di setiap baris, seimbang per project (transfer antar-project lewat INTER_PROJECT). | Validasi posting Accounting (ACC-VAL-034). | DR-021, D-ORG-15 |

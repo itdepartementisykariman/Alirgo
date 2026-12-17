@@ -19,7 +19,7 @@
 | A. Pemasok (SCR-43) | **Sebagian** | Field wajib dan NIK pemasok perorangan ([terbuka 1](terbuka.md#1-keputusan-yang-memblokir), [terbuka 16](terbuka.md#4-yang-belum-ada-di-dokumen)) |
 | A. Daftar harga (SCR-44) | Siap dibangun | Pricing Rule P1. Harga per kota menyusul ([terbuka 18](terbuka.md#4-yang-belum-ada-di-dokumen)) |
 | A. Gudang (SCR-45) | Siap dibangun | Ditambah master alasan penyesuaian ([terbuka 11](terbuka.md#3-pertentangan-antar-dokumen)) |
-| A. Pengaturan operasional (SCR-56) | Siap dibangun | Tampilkan juga CFG-PU11–CFG-PU13 ([terbuka 13](terbuka.md#3-pertentangan-antar-dokumen)) |
+| A. Pengaturan operasional (SCR-56) | Siap dibangun | Termasuk CFG-PU11–CFG-PU13 |
 | A. Impor master (SCR-57) | **Sebagian** | Mesin impor dan pemetaan GFC siap. Sumber selain GFC **ditahan** ([terbuka 3](terbuka.md#1-keputusan-yang-memblokir)) |
 | A. Akun default dan pengaturan keuangan (SCR-58) | **Sebagian** | Tab Company Accounts dibutuhkan sebelum M3 ([terbuka 5](terbuka.md#2-ketergantungan-antar-milestone)). Akun per Item Group bertentangan ([terbuka 7](terbuka.md#3-pertentangan-antar-dokumen)) |
 | Master Jenis Biaya | **Ditahan** | Belum dimodelkan, dibangun di M17 ([terbuka 4](terbuka.md#1-keputusan-yang-memblokir)) |
@@ -58,7 +58,7 @@
 |---|---|---|
 | `ops_settings.manage` | Mengubah parameter modul operasional CFG-SL/PU/ST | `FIN_ADMIN` |
 | `master_data.view` | Membaca master data operasional (Item, pihak, price list, gudang) yang diizinkan untuk PT dalam scope | `ITEM_MANAGER`, `SALES_MASTER_MANAGER`, `PURCHASE_MASTER_MANAGER`, `STOCK_MANAGER`, `FIN_ADMIN`, `SALES_USER`, `PURCHASE_USER`, `Role operasional lain`, `ACCOUNTANT`, `APPROVER`, `CONTROLLER`, `AUDITOR` |
-| `item.manage` | Kelola Item, Item Group, Brand, UOM, Item Price, Batch | `ITEM_MANAGER` [⚠9](terbuka.md#3-pertentangan-antar-dokumen) |
+| `item.manage` | Kelola Item, Item Group, Brand, UOM, Item Price, Batch | `ITEM_MANAGER` |
 | `customer.manage` | Kelola Customer, Customer Group, Territory, Sales Person; menyetujui draft pelanggan | `SALES_MASTER_MANAGER` |
 | `customer.draft` | Membuat pelanggan baru berstatus draft (bila CFG mengizinkan) | `SALES_USER` [⚠17](terbuka.md#4-yang-belum-ada-di-dokumen) |
 | `sales_price.manage` | Kelola Price List jual dan Pricing Rule | `SALES_MASTER_MANAGER` |
@@ -90,7 +90,7 @@ _FD-34_
 | SCR-43 Supplier | Supplier, Supplier Group, rekening pemasok, `on_hold`; tab Party Account (baca; diubah di SCR-58) | `supplier.manage` (default `PURCHASE_MASTER_MANAGER`); draft: `supplier.draft` (default `PURCHASE_USER`) | Grup; anak per PT [⚠1](terbuka.md#1-keputusan-yang-memblokir) |
 | SCR-44 Price List & Item Price | Price List jual/beli, Item Price (per UOM, masa berlaku, harga khusus pihak), Pricing Rule (P1) | Item Price: `item.manage`; jual + Pricing Rule: `sales_price.manage`; beli: `purchase_price.manage` | Grup |
 | SCR-45 Warehouse | Pohon gudang per PT, Warehouse Type, akun persediaan, project default/diizinkan, Stock Entry Type, Item Reorder | `warehouse.manage` (default `STOCK_MANAGER`) | Company |
-| SCR-56 Operations Settings | Parameter CFG-SL01–SL07, CFG-PU01–PU10, CFG-ST01–ST08 per PT (nilai default DOC-19 §3.6) | `ops_settings.manage` (default `FIN_ADMIN`) | Company [⚠13](terbuka.md#3-pertentangan-antar-dokumen) |
+| SCR-56 Operations Settings | Parameter CFG-SL01–SL07, CFG-PU01–PU13, CFG-ST01–ST08 per PT (nilai default DOC-19 §3.6) | `ops_settings.manage` (default `FIN_ADMIN`) | Company |
 | SCR-57 Master Data Import | Unggah CSV per jenis master, mode uji, laporan error, simpan | Permission kelola master sesuai jenis yang diimpor | Sesuai master |
 | SCR-58 Default Accounts & Finance Settings | Satu layar per PT untuk akun default PT per peran dan Cost Center default (tab **Company Accounts**, v0.9, R-03.6; peran kosong ditandai), Item Default dan Item Group Default (akun pendapatan, HPP/beban, persediaan), Party Account pelanggan/pemasok, Mode of Payment, template pajak, Payment Terms; daftar Item/pihak tanpa akun yang dapat ditentukan | `finance_default.manage` (default `FIN_ADMIN`) | Company [⚠5](terbuka.md#2-ketergantungan-antar-milestone) |
 
@@ -112,7 +112,7 @@ Semua role pemegang `master_data.view` dapat melihat master yang diizinkan untuk
 |---|---|
 | R-34.1 | Master tingkat grup (Item, Item Group, Brand, UOM, Customer, Supplier, kelompok, Price List, Item Price, Payment Terms, template pajak) tidak memiliki `company_id`; pembatasan ke PT tertentu lewat daftar PT diizinkan (MASTER_COMPANY_RESTRICTION). Tanpa pembatasan = berlaku untuk semua PT (D-OPS-01). |
 | R-34.2 | Master yang dibatasi ke PT tertentu tidak dapat dipakai dokumen PT lain (OPS-VAL-014). Contoh: Customer `CUST-00045` hanya untuk PT A1; Sales Order PT C1a yang memilihnya ditolak. |
-| R-34.3 | Pengaturan per PT disimpan sebagai baris anak (D-OPS-02): Item Default (gudang, akun pendapatan, akun HPP/beban, project default), Party Account (akun piutang/utang; `party_type` + tepat satu `customer_id`/`supplier_id`), dan Credit Limit pelanggan. Kosong = default kelompok, lalu akun default PT (COMPANY_DEFAULT_ACCOUNT, R-03.6). [⚠8](terbuka.md#3-pertentangan-antar-dokumen) |
+| R-34.3 | Pengaturan per PT disimpan sebagai baris anak (D-OPS-02): Item Default (gudang, akun pendapatan, akun HPP/beban, project default), Party Account (akun piutang/utang; `party_type` + tepat satu `customer_id`/`supplier_id`), dan Credit Limit pelanggan. Kosong = default kelompok, lalu akun default PT (COMPANY_DEFAULT_ACCOUNT, R-03.6). Credit Limit dikecualikan: hanya per pelanggan per PT, tanpa default kelompok (QD-OPS-16, 7 Des 2026). [⚠8](terbuka.md#3-pertentangan-antar-dokumen) |
 | R-34.4 | Pengambilan default bertingkat saat transaksi: akun dan gudang dari Item Default (PT) → Item Group Default (PT) → akun default PT (COMPANY_DEFAULT_ACCOUNT, R-03.6; untuk piutang/utang: Party Account → akun default PT); syarat bayar dan price list dari pihak → kelompok pihak (FR-MD-003). Tidak ada akun di semua tingkat menolak submit dokumen (OPS-VAL-033). [⚠7](terbuka.md#3-pertentangan-antar-dokumen) [⚠8](terbuka.md#3-pertentangan-antar-dokumen) |
 | R-34.5 | Akun di Item Default dan Party Account harus akun posting dengan tipe sesuai (Income, COGS/Expense, Stock, Receivable, Payable) (OPS-VAL-006). Akun antar-PT 1130/2140 hanya untuk pihak internal. |
 | R-34.6 | Kode master unik di tenant (OPS-VAL-001); barcode unik (OPS-VAL-010). Customer dan Supplier dengan nama mirip atau NPWP sama memunculkan peringatan duplikat yang dapat dilanjutkan dengan konfirmasi (OPS-VAL-011). Format NPWP 16 digit/NITKU 22 digit (OQ-OPS-11 ditutup 16 Des 2026). [⚠2](terbuka.md#1-keputusan-yang-memblokir) [⚠16](terbuka.md#4-yang-belum-ada-di-dokumen) |
@@ -124,7 +124,7 @@ Semua role pemegang `master_data.view` dapat melihat master yang diizinkan untuk
 | R-34.12 | Item Price tidak boleh tumpang tindih masa berlakunya untuk kombinasi item + price list + UOM + pihak yang sama (OPS-VAL-009). Resolusi harga (P1): Pricing Rule → Item Price khusus pihak → price list pihak → price list default PT (FR-MD-008). |
 | R-34.13 | Customer/Supplier baru yang dibuat pengguna transaksi berstatus draft bila parameter mengizinkan, dan tidak dapat dipakai pada dokumen yang di-submit sebelum disetujui pengelola master (FR-MD-009). [⚠17](terbuka.md#4-yang-belum-ada-di-dokumen) |
 | R-34.14 | Setiap perubahan master dan parameter CFG-SL/PU/ST tercatat di audit trail dengan nilai sebelum dan sesudah (FR-MD-001). Perubahan parameter berlaku untuk dokumen yang di-submit setelahnya, tidak mengubah dokumen yang sudah Submitted. |
-| R-34.15 | Pengaturan akun per PT (akun default PT, Item Default, Item Group Default, Party Account) hanya dapat diubah di SCR-58 oleh pemegang `finance_default.manage`; tab di SCR-40–SCR-43 menampilkannya read-only beserta tautan ke SCR-58, sehingga pengelola master barang/pihak tidak dapat mengubah akun GL (ditetapkan 8 Des 2026, DOC-22 F-07). [⚠10](terbuka.md#3-pertentangan-antar-dokumen) |
+| R-34.15 | Pengaturan akun per PT (akun default PT, Item Default, Item Group Default, Party Account) hanya dapat diubah di SCR-58 oleh pemegang `finance_default.manage`; tab di SCR-40–SCR-43 menampilkannya read-only beserta tautan ke SCR-58, sehingga pengelola master barang/pihak tidak dapat mengubah akun GL (ditetapkan 8 Des 2026, DOC-22 F-07). |
 
 **Validasi:** OPS-VAL-001–014; ACC-VAL-014 untuk aksi tanpa hak. **Jurnal GL:** tidak ada; master hanya menyediakan akun untuk FD-35–FD-41.
 
@@ -170,7 +170,7 @@ Pesan selalu tampil sebagai kode + teks, lewat kunci terjemahan. Tanda — berar
 | AC-MD-004b | FR-MD-004, P0 | Given master tanpa pembatasan PT, when dipakai PT mana pun dalam tenant, then diterima. |
 | AC-MD-005a | FR-MD-005, P0 | Given berkas 500 Item dengan 3 baris UOM tidak dikenal, when mode uji dijalankan, then laporan menampilkan 3 error dengan nomor baris dan tidak ada data tersimpan. |
 | AC-MD-005b | FR-MD-005, P0 | Given berkas valid, when impor dijalankan, then semua baris tersimpan dalam satu transaksi dan AUDIT_EVENT mencatat berkas, pelaku, dan jumlah baris; bila satu baris gagal saat simpan, then tidak ada baris yang tersimpan. |
-| AC-MD-007a | FR-MD-007, P0 | Given produk GFC berjenis "pinjaman", when dimigrasi, then menjadi Item STOCK dengan saldo di gudang barang pinjaman PT A1 (mis. `A1-PINJAMAN`). [⚠6](terbuka.md#2-ketergantungan-antar-milestone) [⚠15](terbuka.md#3-pertentangan-antar-dokumen) |
+| AC-MD-007a | FR-MD-007, P0 | Given produk GFC berjenis "pinjaman", when dimigrasi, then menjadi Item STOCK dengan saldo di gudang barang pinjaman PT A1 (mis. `A1-PINJAMAN`). [⚠6](terbuka.md#2-ketergantungan-antar-milestone) |
 | AC-MD-007b | FR-MD-007, P0 | Given dua pemasok GFC dengan NPWP sama, when pemetaan dijalankan, then laporan duplikasi menandai keduanya untuk diputuskan sebelum impor. |
 | AC-MD-008a | FR-MD-008, P1 | Given Item Price `JUAL-UMUM` Rp 5.000/BTL dan Pricing Rule diskon 10% untuk Customer Group "Member", when SO pelanggan Member 1 DUS (24 BTL), then harga 24 × Rp 4.500 = Rp 108.000. |
 | AC-MD-008b | FR-MD-008, P1 | Given Item Price dengan tanggal berlaku sudah lewat, when dokumen dibuat, then harga itu tidak dipakai dan sistem jatuh ke tingkat berikutnya. |

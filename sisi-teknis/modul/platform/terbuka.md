@@ -32,13 +32,13 @@ Pilihan schema atau database per tenant (ADR-001) dan IAM dicatat di [Fondasi](.
 
 ## 3. Pertentangan antar-dokumen
 
+Nomor yang tidak ada di tabel sudah dikoreksi di dokumen acuan pada 17 Des 2026 (DOC-14 §3.68).
+
 | No | Topik | Dokumen A | Dokumen B | Default sementara |
 |---|---|---|---|---|
 | 6 | Tempat mengatur bahasa default tenant | DOC-09 FD-42 dan DOC-10 §2.A (CFG-A07): di Setup Wizard (SCR-01), dapat diubah di SCR-23 | DOC-09 FD-02: langkah wizard tidak punya field bahasa, dan SCR-01 dipegang `FIN_ADMIN`. R-19.5: hanya `TENANT_ADMIN`, di SCR-23 | Hanya di SCR-23. Tenant baru dibuat dengan `id-ID` |
 | 7 | Pemegang `audit.view` | DOC-09 §3.3, DOC-22 §E.4: termasuk `GROUP_TREASURY` | DOC-10 §2.J: tanpa `GROUP_TREASURY`. DOC-11 SOP-20: pelaksananya Auditor dan Controller | Ikuti DOC-09, dapat diubah lewat role |
 | 8 | Kapan sesi dukungan mulai | DOC-09 FD-20: disetujui, lalu sesi langsung aktif | DOC-06 §5.1 dan DOC-07 SWL-12: `APPROVED` dulu, lalu operator memulai sesi dan status menjadi `ACTIVE` | Ikuti DOC-06. Durasi dihitung sejak `started_at`. Sesi `APPROVED` yang belum dimulai bisa dibatalkan Tenant Administrator |
-| 9 | Notifikasi permintaan akses lewat email | DOC-09 §7 dan DOC-11 SOP-19: in-app dan email | FDD-06, CFG-N04, GAP-05: baseline in-app, kanal email **Perlu konfirmasi** | In-app dulu. Siapkan teksnya sebagai kunci terjemahan agar email tinggal ditambah |
-| 10 | Teks ACC-VAL-014 | DOC-09 R-42.4: "tidak memiliki hak untuk aksi ini" | DOC-09 §6: "tidak memiliki izin untuk aksi ini" | Pakai katalog pesan §6 |
 
 ## 4. Yang belum ada di dokumen
 

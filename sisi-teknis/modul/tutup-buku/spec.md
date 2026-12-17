@@ -60,7 +60,7 @@ _FD-13_
 |---|---|---|
 | account_code | Ya | Kode akun Posting [⚠13](terbuka.md#4-yang-belum-ada-di-dokumen) [⚠14](terbuka.md#4-yang-belum-ada-di-dokumen) [⚠15](terbuka.md#4-yang-belum-ada-di-dokumen) |
 | cost_center_code | Sesuai akun | |
-| `<fieldname>_code` per dimensi aktif | Sesuai aturan | Kode nilai master [⚠10](terbuka.md#3-pertentangan-antar-dokumen) |
+| `<fieldname>_code` per dimensi aktif | Sesuai aturan | Kode nilai master |
 | debit | Salah satu | ≥ 0 |
 | credit | Salah satu | ≥ 0 |
 | description | Tidak | |
@@ -70,7 +70,7 @@ _FD-13_
 | Aturan | Deskripsi |
 |---|---|
 | R-13.1 | Tanggal saldo awal harus berada di periode OPEN; disarankan tanggal terakhir sebelum go-live. |
-| R-13.2 | Batch dengan satu baris invalid atau tidak seimbang tidak dapat diajukan; tidak ada partial commit. [⚠10](terbuka.md#3-pertentangan-antar-dokumen) |
+| R-13.2 | Batch dengan satu baris invalid atau tidak seimbang tidak dapat diajukan; tidak ada partial commit. |
 | R-13.3 | Untuk menyeimbangkan saldo awal yang berasal dari beberapa sumber, dipakai akun ekuitas sementara 3900 Saldo awal sementara yang wajib bernilai nol setelah cut-over selesai (**Ditetapkan (7 Des 2026, penerapan usulan)**; COA tambahan dapat diubah di workshop COA). [⚠5](terbuka.md#2-ketergantungan-antar-milestone) [⚠7](terbuka.md#3-pertentangan-antar-dokumen) |
 | R-13.4 | Lebih dari satu impor POSTED per Company diperbolehkan dengan alasan; semua tercatat di audit. [⚠13](terbuka.md#4-yang-belum-ada-di-dokumen) |
 

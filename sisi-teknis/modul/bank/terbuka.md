@@ -35,9 +35,10 @@ Diagram DOC-12 §9 tidak punya panah dari M11 ke M7 atau dari M11 ke M10. **Sara
 
 ## 3. Pertentangan antar-dokumen
 
+Nomor yang tidak ada di tabel sudah dikoreksi di dokumen acuan pada 17 Des 2026 (DOC-14 §3.68).
+
 | No | Topik | Dokumen A | Dokumen B | Default sementara |
 |---|---|---|---|---|
-| 6 | Nomor rekening unik di mana | DOC-09 FD-25: unik per Company | DOC-06 §5.11: unik per bank. DOC-25 A5 (16 Des 2026): 1 rekening = 1 PT | Unik per bank dan nomor rekening untuk seluruh grup |
 | 7 | Pemegang hak | DOC-09 §3.3, DOC-22 §E.4: `bank_account.manage` di `FIN_ADMIN`, `bank.internal_transfer` di `ACCOUNTANT` | DOC-10 §2.J: keduanya di `GROUP_TREASURY`, dan `bank_account.manage` juga di `FIN_ADMIN`. DOC-11 SOP-22: `GROUP_TREASURY`. DOC-07 SWL-15: pemindahan dana diajukan Finance PT | Ikut DOC-09 §3.3 lewat seed yang mudah diubah. Masih terbuka di DOC-22 F-09 dan DOC-09 GAP-12 |
 | 8 | Penanda tangan rekonsiliasi | DOC-09 FD-27, DOC-06 §5.11: satu tanda tangan oleh `GROUP_TREASURY` | DOC-17 §4.3 dan §6: dua tingkat, Treasury dan CFO. [Kartu Treasury](https://github.com/itdepartementisykariman/Alirgo/blob/amal-business-proses/sisi-bisnis/alur-proses/Kartu-Alur-Treasury-Kas-Bank.html): `GROUP_TREASURY` atau `CONTROLLER` | Satu tanda tangan oleh `GROUP_TREASURY` yang bukan penyiap. Tabelnya hanya punya satu kolom `signed_by` |
 | 9 | Penyusun jurnal biaya dan bunga bank | DOC-09 R-26.1–R-26.3, DOC-11 SOP-21: `GROUP_TREASURY` menyusun draft, Finance PT memposting | [Kartu Treasury](https://github.com/itdepartementisykariman/Alirgo/blob/amal-business-proses/sisi-bisnis/alur-proses/Kartu-Alur-Treasury-Kas-Bank.html): `ACCOUNTANT` yang membuat jurnalnya | Ikut DOC-09 |
@@ -45,7 +46,7 @@ Diagram DOC-12 §9 tidak punya panah dari M11 ke M7 atau dari M11 ke M10. **Sara
 | 11 | Kunci pencocokan otomatis | CFG-Q04 (7 Des 2026): nominal sama, ± 3 hari, referensi bila ada. R-29.3 dan AC-055a: tanpa referensi | AC-046a: referensi ikut dicocokkan. DOC-11 SOP-21: ditambah kode project | Nominal, rekening, dan ± 3 hari wajib sama. Referensi dan kode project hanya untuk memilih di antara beberapa kandidat. Bila tetap lebih dari satu, biarkan `UNMATCHED` dan tampilkan kandidatnya |
 | 12 | Satu jurnal untuk beberapa mutasi | R-26.5: satu baris jurnal hanya satu kali dicocokkan | R-29.4, AC-055c, DOC-06 §5.11: boleh N:1 bila total kedua sisi sama | Boleh N:1 dalam satu kali konfirmasi. Setelah itu baris jurnalnya tidak bisa dicocokkan lagi |
 | 13 | Rumus rekonsiliasi | DOC-11 SOP-21 langkah 5: saldo buku + item dalam perjalanan − mutasi belum dicatat | DOC-09 R-27.1: saldo buku ± item rekonsiliasi. DOC-06: nominal masuk positif, keluar negatif | Saldo buku − `outstanding_book` + `outstanding_bank` = saldo rekening koran, dengan nominal bertanda |
-| 14 | Penerimaan yang belum dikenali | DOC-11 SOP-36 (draft): tidak ada akun penampung, biarkan `UNMATCHED` | DOC-25 §5.2, TA-02 (16 Des 2026): akun penampung 2170 disetujui, kodenya masih usulan. Batas waktunya terbuka (OQ-FIN-32) | Sediakan jurnal ke 2170. Project yang dipakai mengikuti project default rekening; bila kosong, pengguna wajib memilih |
+| 14 | Penerimaan yang belum dikenali | Sudah seragam (17 Des 2026): akun penampung 2170 disetujui, kodenya masih usulan (SOP-36, DOC-25 TA-02) | Belum ada jawaban: batas waktu identifikasi (OQ-FIN-32) dan project yang dipakai | Biarkan `UNMATCHED` sampai kode 2170 final. Setelah itu sediakan jurnal ke 2170 dengan project default rekening; bila kosong, pengguna wajib memilih |
 
 ## 4. Yang belum ada di dokumen
 

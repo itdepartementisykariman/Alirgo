@@ -3,8 +3,8 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft |
-| Versi | 0.8.6 |
-| Tanggal | 16 Desember 2026 |
+| Versi | 0.8.7 |
+| Tanggal | 17 Desember 2026 |
 
 ## 1. Tujuan dan aturan pemetaan
 
@@ -132,11 +132,11 @@ Baru v0.7. FR dan kriteria rinci di DOC-18 §6; story di User Stories §I; entit
 | FR-SL-015 | P2 | BREQ-020 / BIZ-008 | US-SL-015 (tanpa AC) | SALES_ORDER, PURCHASE_RECEIPT, CUSTOMER (`represents_company_id`) | FD-35 (P2) | Ditetapkan bila opsi jual-beli dipilih | Pending scope |
 | FR-PU-001 | P0 | BREQ-021 / BIZ-008 | US-PU-001 / AC-PU-001a–b | MATERIAL_REQUEST, MATERIAL_REQUEST_ITEM | FD-36 / SCR-49 | Nomor seri PT A1; OPS-VAL-015/028 | Not assessed |
 | FR-PU-002 | P0 | BREQ-021 / BIZ-008 | US-PU-002 / AC-PU-002a–c | MATERIAL_REQUEST, DOCUMENT_APPROVAL | FD-36 / SCR-49 | OPS-SOD-01 (ACC-VAL-013) | Not assessed |
-| FR-PU-003 | P1 | BREQ-021 / BIZ-008 | US-PU-003 / AC-PU-003a–b | SUPPLIER_QUOTATION, SUPPLIER_QUOTATION_ITEM | FD-36 / SCR-50 | Pembanding dan konversi ke PO | Not assessed |
-| FR-PU-004 | P0 | BREQ-021 / BIZ-008 | US-PU-004 / AC-PU-004a–b | PURCHASE_ORDER, PURCHASE_ORDER_ITEM, PAYMENT_SCHEDULE | FD-36 / SCR-50 | DP 30% / pelunasan 70% | Not assessed |
+| FR-PU-003 | P0 | BREQ-021 / BIZ-008 | US-PU-003 / AC-PU-003a–b | SUPPLIER_QUOTATION, SUPPLIER_QUOTATION_ITEM | FD-36 / SCR-50 | Pembanding dan konversi ke PO | Not assessed |
+| FR-PU-004 | P0 | BREQ-021 / BIZ-008 | US-PU-004 / AC-PU-004a–b | PURCHASE_ORDER, PURCHASE_ORDER_ITEM, PAYMENT_SCHEDULE | FD-36 / SCR-50 | CBD/COD/TOP tanpa DP; OPS-VAL-041 | Not assessed |
 | FR-PU-005 | P0 | BREQ-021 / BIZ-008 | US-PU-005 / AC-PU-005a–b | PURCHASE_ORDER, MATERIAL_REQUEST | FD-36 / SCR-50, SCR-56 | OPS-VAL-024, OPS-VAL-023 | Not assessed |
-| FR-PU-006 | P0 | BREQ-021 / BIZ-008 | US-PU-006 / AC-PU-006a–d | PURCHASE_ORDER, DOCUMENT_APPROVAL, SUPPLIER (`on_hold`) | FD-36 / SCR-50 | Tiga tingkat CFG-PU10, CFG-PU07; OPS-SOD-02; OPS-VAL-035 | Not assessed |
-| FR-PU-007 | P1 | BREQ-021, BREQ-024 / BIZ-008 | US-PU-007 / AC-PU-007a–b | PAYMENT_ENTRY, PAYMENT_ENTRY_REFERENCE | FD-33 / SCR-37–SCR-39 | D 1160 / K bank; alokasi D 2110 / K 1160 | Not assessed |
+| FR-PU-006 | P0 | BREQ-021 / BIZ-008 | US-PU-006 / AC-PU-006a–d | PURCHASE_ORDER, DOCUMENT_APPROVAL, SUPPLIER (`on_hold`) | FD-36 / SCR-50 | Dua tingkat, CFG-PU10; OPS-SOD-02; OPS-VAL-035 | Not assessed |
+| FR-PU-007 | P1 | BREQ-021, BREQ-024 / BIZ-008 | US-PU-007 / AC-PU-007a–b | PAYMENT_ENTRY, PAYMENT_ENTRY_REFERENCE | FD-33 / SCR-37–SCR-39 | DP SPK: D 1161 / K bank; alokasi D 2110 / K 1161 | Not assessed |
 | FR-PU-008 | P0 | BREQ-021, BREQ-022, BREQ-024 / BIZ-008 | US-PU-008 / AC-PU-008a–b | PURCHASE_RECEIPT, PURCHASE_RECEIPT_ITEM, ATTACHMENT, STOCK_LEDGER_ENTRY | FD-36, FD-41 / SCR-51 | D 1150 / K 2150; OPS-VAL-036, OPS-VAL-019 | Not assessed |
 | FR-PU-009 | P0 | BREQ-021, BREQ-024 / BIZ-008 | US-PU-009 / AC-PU-009a–b | PURCHASE_RECEIPT_ITEM, ITEM (`item_kind`) | FD-36, FD-41 / SCR-51 | D 1210 / K 2155; di bawah ambang D beban / K 2150 | Not assessed |
 | FR-PU-010 | P0 | BREQ-021, BREQ-024 / BIZ-008 | US-PU-010 / AC-PU-010a–c | PURCHASE_INVOICE, PURCHASE_INVOICE_ITEM, ATTACHMENT | FD-33, FD-41 / SCR-37–SCR-39 | Tiga arah OPS-VAL-020; OPS-SOD-03; D 2150 / D 1140 / K 2110 | Not assessed |
@@ -303,7 +303,7 @@ Rincian per entitas terdapat pada `Model-Data-Accounting_DOC-06.md` §13. Ringka
 | Model holding/grup di atas Tenant/Company | FR-001–FR-005, FR-040–FR-044 | Product + Architecture | **Decided (D-ORG-01, D-ORG-09):** satu tenant; PT = Company; BU/Project struktur manajemen (tingkat Sub BU dihapus, D-ORG-16) |
 | Yurisdiksi/standar akuntansi/tax | FR-006, FR-014–FR-016, FR-028–FR-029; NFR-012, NFR-015 | Finance + Legal/Tax | Open |
 | Multi-currency/kurs/FX | FR-006, FR-014–FR-016, FR-026, FR-028–FR-029 | Finance Controller | Open |
-| Presisi dan pembulatan | FR-015, FR-037; BR-004 | Finance Controller | **Decided (QD-003):** parameter initial setup; nilai batas round-off otomatis pending |
+| Presisi dan pembulatan | FR-015, FR-037; BR-004 | Finance Controller | **Decided (QD-003):** parameter initial setup; batas round-off otomatis ditetapkan 7 Des 2026 (CFG-A05: 1 unit terkecil × jumlah baris) |
 | Cakupan AR/AP, tax, assets, banking, consolidation | FR-014, FR-033–FR-036, FR-045–FR-048 | Product + Module Owners | **Partially decided:** rekonsiliasi bank masuk (D-ORG-03); tanpa eliminasi fase 1, penanda antar-PT sejak awal (D-ORG-04, D-ORG-08); AR/AP, tax, assets open |
 | COA per Company atau grup | FR-007–FR-008, FR-043, FR-049, FR-057 | Finance Controller | **Decided (D-ORG-09, D-ORG-13):** COA tunggal grup dipakai semua PT; satu akun GL per rekening bank di bawah 1112 |
 | Kepemilikan dokumen AR/AP (SI/PI/PE) | FR-059, FR-SL-009, FR-SL-011, FR-PU-010, FR-PU-013 | Product + Finance | **Decided (D-ORG-14, D-OPS-07; 7 Des 2026, penerapan usulan):** alur pola ERPNext/Odoo; SI/PI/PE milik Accounting (OQ-IKG-06 ditutup); Purchase Receipt → 2150 (aset 2155); tarif PPN = CFG-P07 default 11%, nilai efektif diubah tim pajak tanpa perubahan sistem (OQ-IKG-05 ditutup) |
@@ -356,6 +356,7 @@ Requirement dianggap siap diuji jika:
 | 0.8.4 | 13 Desember 2026 | RTM FR-PU-013: AC-PU-013a–c dan verifikasi Accounting sebelum bayar. |
 | 0.8.5 | 16 Desember 2026 | OQ-OPS-11 ditutup (audit 16 Des 2026). |
 | 0.8.6 | 16 Desember 2026 | §3A: baris FR-PU-016–FR-PU-031 (US-PU-016–031); cakupan alur pembelian; status COA tambahan menjadi Usulan (DOC-25 §8). |
+| 0.8.7 | 17 Desember 2026 | RTM FR-PU-003, 004, 006, 007 dan batas round-off mengikuti keputusan terbaru (DOC-14 §3.68). |
 
 ## 10. Approval dan baseline
 

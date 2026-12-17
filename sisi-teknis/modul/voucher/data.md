@@ -279,7 +279,7 @@ erDiagram
 | DR-011 | `idempotency_key` unik per Company (POSTING_BATCH) dan per source system (INTEGRATION_MESSAGE). | Unique index. |
 | DR-013 | VOUCHER/VOUCHER_LINE tidak dapat diubah bila status ≠ DRAFT. | Validasi service + trigger guard. |
 | DR-014 | Reversal satu Company dengan voucher asal; maksimal satu reversal penuh POSTED per voucher asal. | Partial unique index. |
-| DR-018 | Self-approval ditolak bila tidak diizinkan policy. | Validasi service UI/API. [⚠9](terbuka.md#3-pertentangan-antar-dokumen) |
+| DR-018 | Self-approval ditolak bila tidak diizinkan policy. Pengecualian: langkah persetujuan DBO disetujui otomatis bila pengajunya DBO (SOD-01, D-ORG-19, 11 Des 2026). | Validasi service UI/API. [⚠9](terbuka.md#3-pertentangan-antar-dokumen) |
 | DR-021 | Setiap voucher dan POSTING_BATCH seimbang **per project**: untuk setiap nilai `project`, Σ debit = Σ kredit. Selisih antar-project hanya melalui akun `system_role = INTER_PROJECT`, yang saldonya nol per Company per periode. | Validasi di transaksi posting (ACC-VAL-034); cek saldo INTER_PROJECT pada checklist tutup periode. [⚠13](terbuka.md#3-pertentangan-antar-dokumen) |
 | DR-022 | `project` pada setiap baris VOUCHER_LINE/GL_ENTRY wajib diisi, bertipe PROJECT, dan ditugaskan ke Company voucher pada `posting_date` menurut PT_PROJECT_ASSIGNMENT. | FK ke ORG_UNIT + validasi service + DIMENSION_FILTER otomatis (ACC-VAL-033, ACC-VAL-010). |
 | DR-024 | Bila GROUP_PARAMETER `intercompany_tag_required = true`, baris ke akun `is_intercompany = true` wajib mengisi `counterparty_company_id`, yang harus Company lain dalam tenant yang sama. | CHECK `counterparty_company_id <> company_id` + validasi service (ACC-VAL-036). |

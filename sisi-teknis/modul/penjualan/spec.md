@@ -15,7 +15,7 @@
 | Bagian | Status | Catatan |
 |---|---|---|
 | Quotation (SCR-46, P1) | **Sebagian** | Form dan status siap. Cetak PDF menunggu format ([terbuka 17](terbuka.md#4-yang-belum-ada-di-dokumen)). Calon pelanggan: [terbuka 16](terbuka.md#4-yang-belum-ada-di-dokumen) |
-| Sales Order: isi, harga, pajak, batas kredit (SCR-47) | Siap dibangun | Status dan waktu nomor memakai default ([terbuka 9](terbuka.md#3-pertentangan-antar-dokumen), [10](terbuka.md#3-pertentangan-antar-dokumen)) |
+| Sales Order: isi, harga, pajak, batas kredit (SCR-47) | Siap dibangun | Status memakai default ([terbuka 9](terbuka.md#3-pertentangan-antar-dokumen)). Nomor diambil saat disimpan (CFG-SL05) |
 | Sales Order: persetujuan harga dan kredit | **Sebagian** | Aturannya jelas, tempat menyimpannya belum ([terbuka 4](terbuka.md#1-keputusan-yang-memblokir)) |
 | Delivery Note dan HPP (SCR-48) | Siap dibangun | Setelah M13 |
 | Retur penjualan | Siap dibangun | Pelaku dan sisa SO memakai default ([terbuka 12](terbuka.md#3-pertentangan-antar-dokumen), [15](terbuka.md#4-yang-belum-ada-di-dokumen)) |
@@ -167,7 +167,7 @@ Pesan selalu tampil sebagai kode + teks, lewat kunci terjemahan. Tanda — berar
 | AC-SL-001a | FR-SL-001, P1 | Given Quotation berlaku s.d. 15 Des 2026, when dibuka 16 Des, then status Expired dan konversi ke SO membutuhkan perpanjangan masa berlaku. [⚠17](terbuka.md#4-yang-belum-ada-di-dokumen) |
 | AC-SL-001b | FR-SL-001, P1 | Given Quotation Open, when dikonversi ke SO, then status Ordered dan SO merujuk Quotation. |
 | AC-SL-002a | FR-SL-002, P0 | Given PT C1a, project "Sub BU 2.1 - Project C1", gudang `C1A-UTAMA`, when SO 100 BTL `MNM-0001` dibuat, then harga Rp 5.000, PPN dari CFG-P07, total dan PAYMENT_SCHEDULE sesuai Payment Terms pelanggan. |
-| AC-SL-002b | FR-SL-002, P0 | Given SO di-submit, then nomor diambil dari seri SO PT C1a dan status To Deliver and Bill. [⚠10](terbuka.md#3-pertentangan-antar-dokumen) |
+| AC-SL-002b | FR-SL-002, P0 | Given SO di-submit, then status To Deliver and Bill; nomornya sudah diambil dari seri SO PT C1a saat SO pertama kali disimpan (`ON_SAVE`, CFG-SL05). |
 | AC-SL-003a | FR-SL-003, P0 | Given SO PT C1a memilih gudang `C1B-UTAMA` milik PT C1b, when disimpan, then ditolak (OPS-VAL-007). |
 | AC-SL-003b | FR-SL-003, P0 | Given SO PT C1a memilih project "Sub BU 3.2 - Project E2" yang tidak ditugaskan ke PT C1a, when disimpan, then ditolak (OPS-VAL-015). |
 | AC-SL-004a | FR-SL-004, P0 | Given rate Rp 4.200 < Rp 5.000, when `SALES_USER` submit, then SO berstatus Menunggu Persetujuan Harga; when `SALES_MANAGER` lain menyetujui, then SO Submitted dan DOCUMENT_APPROVAL tercatat. [⚠9](terbuka.md#3-pertentangan-antar-dokumen) |

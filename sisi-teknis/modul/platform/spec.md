@@ -85,7 +85,7 @@ _FD-42_
 | R-42.1 | Semua teks antarmuka memakai **kunci terjemahan**, tidak ada teks yang ditulis langsung di kode. Pola kunci: `menu.<menu>`, `screen.<SCR>.title`, `field.<entity>.<field>`, `status.<STATUS>`, `msg.<kode pesan>`, `notif.<event>`. |
 | R-42.2 | Yang diterjemahkan: menu, judul layar, label field, tombol, tab, status, pesan validasi dan peringatan (ACC-VAL, ACC-WARN, OPS-VAL), notifikasi in-app dan email, judul kolom laporan dan ekspor, teks bantuan, serta baris keterangan pada template impor. |
 | R-42.3 | Yang **tidak** diterjemahkan: kode (akun, Item, dokumen, SCR, ACC-VAL, permission), nilai status di API dan database, nama kolom template impor, isi yang diketik pengguna (deskripsi voucher, catatan), dan nilai pembukuan (BR-024). API memakai kode dan nama field bahasa Inggris untuk semua bahasa. |
-| R-42.4 | Pesan selalu menampilkan **kode + teks** (mis. `ACC-VAL-014 — Anda tidak memiliki hak untuk aksi ini` / `ACC-VAL-014 — You are not permitted to perform this action`) agar dukungan lintas bahasa memakai kode yang sama. [⚠10](terbuka.md#3-pertentangan-antar-dokumen) |
+| R-42.4 | Pesan selalu menampilkan **kode + teks** (mis. `ACC-VAL-014 — Anda tidak memiliki izin untuk aksi ini` / `ACC-VAL-014 — You are not permitted to perform this action`) agar dukungan lintas bahasa memakai kode yang sama. |
 | R-42.5 | AUDIT_EVENT, riwayat status, dan log menyimpan **kode pesan dan parameternya**, bukan teks terjemahan; teks dirender dalam bahasa pembaca saat ditampilkan. [⚠11](terbuka.md#4-yang-belum-ada-di-dokumen) |
 | R-42.6 | Kunci tanpa terjemahan `id-ID` ditampilkan dalam `en-US` dan dicatat sebagai *missing translation* di log; rilis ditahan bila cakupan terjemahan kunci P0 < 100% (NFR-019). |
 | R-42.7 | Format angka, tanggal, dan pemisah desimal mengikuti locale pengguna untuk tampilan dan input; nilai disimpan netral sesuai presisi setup (NFR-015). Mengganti bahasa tidak mengubah angka yang tersimpan. |
@@ -105,7 +105,7 @@ _FD-42_
 
 | Kejadian | Penerima | Kanal |
 |---|---|---|
-| Permintaan akses dukungan | TENANT_ADMIN | In-app + email [⚠9](terbuka.md#3-pertentangan-antar-dokumen) |
+| Permintaan akses dukungan | TENANT_ADMIN | In-app (email menunggu GAP-05, CFG-N04) |
 
 ## Pesan
 
@@ -113,7 +113,7 @@ Pesan selalu tampil sebagai kode + teks, lewat kunci terjemahan. Tanda — berar
 
 | Kode | Kondisi | Teks pesan |
 |---|---|---|
-| ACC-VAL-014 | Tidak memiliki izin | "Anda tidak memiliki izin untuk aksi ini." [⚠10](terbuka.md#3-pertentangan-antar-dokumen) [⚠17](terbuka.md#4-yang-belum-ada-di-dokumen) |
+| ACC-VAL-014 | Tidak memiliki izin | "Anda tidak memiliki izin untuk aksi ini." [⚠17](terbuka.md#4-yang-belum-ada-di-dokumen) |
 | ACC-VAL-041 | Bahasa tidak didukung | "Bahasa {locale} tidak aktif. Pilih salah satu: {daftar}." / "Language {locale} is not enabled. Choose one of: {list}." |
 
 ## Kriteria uji

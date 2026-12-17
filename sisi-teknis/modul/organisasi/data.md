@@ -18,7 +18,7 @@ erDiagram
         string code UK "unik per tenant"
         string name
         boolean is_pool "project penampung biaya bersama"
-        string status "ACTIVE|CLOSED"
+        string status "ACTIVE|INACTIVE"
         date valid_from
         date valid_to
     }

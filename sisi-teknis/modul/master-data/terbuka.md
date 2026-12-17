@@ -33,17 +33,15 @@ Semua yang belum pasti di modul ini. Butir yang harus dijawab Procurement, Finan
 
 ## 3. Pertentangan antar-dokumen
 
+Nomor yang tidak ada di tabel sudah dikoreksi di dokumen acuan pada 17 Des 2026 (DOC-14 §3.68).
+
 | No | Topik | Dokumen A | Dokumen B | Default sementara |
 |---|---|---|---|---|
 | 7 | Akun default per Item Group | FR-MD-003, R-34.3, R-34.4, DOC-19 §4.2, `ITEM_GROUP_DEFAULT` di DOC-20, AC-MD-003a: menjadi tingkat kedua pencarian akun, P0 | DOC-25 A2 dan DOC-10 §2.B.1 (16 Des 2026): satu default per PT; per Item Group adalah usulan pengembangan. QD-022 masih **Perlu konfirmasi** di DOC-06 | Bangun urutan lengkap sesuai FR-MD-003, kosongkan Item Group Default saat go-live. Akun beban wajib diisi di Item Default untuk NON_STOCK, karena `DEFAULT_EXPENSE` per PT adalah HPP (contoh 5120, DOC-06 §5.2.1) |
-| 8 | Default dari kelompok pihak | R-34.3 dan DOC-19 §4.8: akun piutang/utang dan batas kredit diwarisi dari Customer Group dan Supplier Group | Akun: R-34.4 dan DOC-06 §5.2.1 langsung dari Party Account ke default PT. Batas kredit: QD-OPS-16 ditutup 7 Des 2026, per pelanggan saja | Akun: pihak → kelompok → PT, sesuai `PARTY_ACCOUNT` di DOC-20. Batas kredit: per pelanggan per PT |
-| 9 | Pengelola Item Price | FD-34, DOC-19 §8, SOP-27: `item.manage` (`ITEM_MANAGER`) | DOC-10 §4.5 langkah C9: `SALES_MASTER_MANAGER` dan `PURCHASE_MASTER_MANAGER` | `item.manage`, sesuai FD-34 |
-| 10 | Tempat mengubah Item Default | R-34.15 (8 Des 2026): hanya di SCR-58 oleh `finance_default.manage`; tab di SCR-40 hanya baca | SOP-27 langkah B.2: diisi di tab **Default per PT** di layar Item. DOC-19 §8 hanya menyebut akun, sehingga gudang dan project default tidak jelas milik siapa | R-34.15 untuk seluruh baris Item Default |
-| 11 | Alasan penyesuaian stok (`STOCK_ADJUSTMENT_REASON`) | DOC-19 MD-087: P1 | FR-ST-003 dan FR-ST-009: alasan wajib, P0. Master ini juga tidak punya layar, permission, dan template impor; `warehouse.manage` tidak menyebutnya | Bangun di M12, di SCR-45 dengan `warehouse.manage`. Nilai awal sesuai DOC-20: `HILANG`, `RUSAK`, `KEDALUWARSA`, `SALAH_HITUNG` |
-| 12 | Kategori satuan | DOC-19 §4.3 (A9, 16 Des 2026): Jumlah, Berat, Volume, Panjang/luas, Proyek/jasa | DOC-20 `UOM_CATEGORY` dan DOC-10 §3.12: BERAT, VOLUME, UNIT, WAKTU. Kategori ini P1 di MD-002, padahal dipakai OPS-VAL-004 | Daftar DOC-19, dibangun di M12. Pisahkan panjang dan luas, karena OPS-VAL-004 akan mengizinkan konversi M ke M2 bila satu kategori |
-| 13 | Parameter di SCR-56 | FD-34 dan DOC-10 §4.5 langkah C2: CFG-PU01–CFG-PU10 | DOC-10 §2.R juga punya CFG-PU11, CFG-PU12 (15 Des 2026), dan CFG-PU13 (16 Des 2026) | Tampilkan semua parameter di DOC-10 §2.R |
+| 8 | Akun default dari kelompok pihak | R-34.3 dan DOC-19 §4.8: akun piutang/utang diwarisi dari Customer Group dan Supplier Group | R-34.4 dan DOC-06 §5.2.1: langsung dari Party Account ke default PT | Pihak → kelompok → PT, sesuai `PARTY_ACCOUNT` di DOC-20. Batas kredit sudah jelas: hanya per pelanggan per PT (QD-OPS-16) |
+| 11 | Pengelolaan alasan penyesuaian stok (`STOCK_ADJUSTMENT_REASON`) | Sudah seragam (17 Des 2026): prioritas P0 (MD-087, FR-ST-003, FR-ST-009) | Belum ada jawaban: master ini tidak punya layar, permission, dan template impor; `warehouse.manage` tidak menyebutnya | Bangun di M12, di SCR-45 dengan `warehouse.manage`. Nilai awal sesuai DOC-20: `HILANG`, `RUSAK`, `KEDALUWARSA`, `SALAH_HITUNG` |
+| 12 | Kategori satuan | Sudah seragam (17 Des 2026): daftar kategori mengikuti DOC-19 §4.3: Jumlah, Berat, Volume, Panjang/luas, Proyek/jasa | Belum ada jawaban: MD-002 masih P1, padahal dipakai OPS-VAL-004 (P0). Panjang dan luas menjadi satu kategori, sehingga M bisa dikonversi ke M2 | Bangun di M12, dan pisahkan panjang dan luas |
 | 14 | Asset Category untuk FIXED_ASSET | R-34.9, OPS-VAL-008, SOP-27: wajib | DOC-19 MD-072: P2, tabelnya belum ada di DOC-20. Register aset tidak ikut go-live (K1, 16 Des 2026) | Jangan diwajibkan sampai modul aset dibangun |
-| 15 | Tipe gudang barang pinjaman | DOC-19 §4.10 dan DOC-10 §3.14: `STORAGE`, `TRANSIT`, `DAMAGED`, `CONSIGNMENT` | DOC-20 `WAREHOUSE_TYPE`: ditambah `LOANABLE` (OQ-OPS-08) | Lima tipe sesuai DOC-20 |
 
 ## 4. Yang belum ada di dokumen
 

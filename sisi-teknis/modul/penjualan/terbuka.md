@@ -27,12 +27,13 @@ Semua yang belum pasti di modul ini. Butir yang harus dijawab Finance, Accountin
 
 ## 3. Pertentangan antar-dokumen
 
+Nomor yang tidak ada di tabel sudah dikoreksi di dokumen acuan pada 17 Des 2026 (DOC-14 §3.68).
+
 | No | Topik | Dokumen A | Dokumen B | Default sementara |
 |---|---|---|---|---|
 | 7 | Jalur bayar dulu: apa buktinya pelanggan sudah membayar | DOC-12 §10: SI tanpa DN yang belum dibayar ditolak OPS-VAL-025. Jadi uang harus masuk lebih dulu | R-35.9, BR-OPS-024: SI terbit dulu, lalu Payment Entry melunasi 1120 tanpa akun uang muka. Uang yang masuk sebelum SI hanya bisa dicatat terhadap SO, dan itu menjadi uang muka (FR-SL-006) | Matikan jalur ini: SI barang stok selalu wajib DN (CFG-SL02). Uang yang masuk lebih dulu dicatat sebagai uang muka terhadap SO. Jangan jalankan AC-SL-009c sampai nomor 1 dijawab |
 | 8 | Penjualan ke PT sendiri (pelanggan internal) | FR-SL-015, R-35.12: margin antar-PT di luar baseline (P2), barang dikirim lewat FD-38 senilai harga pokok (OQ-OPS-04, 7 Des 2026) | DOC-20 §4: SO ke pelanggan internal menjadi transaksi antar-PT, dan DR-OPS-036 mewajibkan pasangannya. FR-SL-015 belum punya kriteria uji | Tolak SO dan SI ke pelanggan dengan `represents_company_id` terisi, dan arahkan ke transfer FD-38. Kode pesannya belum ada (nomor 17) |
 | 9 | Status dan hasil cek SO | DOC-09 FD-35, DOC-18 §7: satu status Menunggu Persetujuan. DOC-20: `order_status` tidak punya nilai itu, dan `credit_check_result` = `PASSED`, `WARNED`, `BYPASSED`, `BLOCKED`. AC-SL-005a: SO yang melewati batas ditolak | DOC-24 WFT-06 dan AC-SL-004a: dua status, Menunggu Persetujuan Harga dan Menunggu Persetujuan Kredit; hasil cek `OK`, `WARNED`, `BLOCKED`. SOP-28: SO menunggu override | Dua status seperti WFT-06, dokumen tetap `DRAFT` sampai langkah terakhir. Nilai hasil cek memakai DOC-20 |
-| 10 | Kapan nomor SO diberikan | CFG-SL05, QD-OPS-11 (7 Des 2026): saat simpan (`ON_SAVE`) | BR-OPS-027, AC-SL-002b, DOC-24 D-WF-09: saat submit | Ikuti CFG-SL05, sehingga nomor SO boleh berlubang. DN tetap saat submit di semua dokumen |
 | 11 | Prioritas batas kredit | FR-SL-005: P1 | DOC-12 §9: menjadi syarat selesai M15 | Bangun di M15 dengan mode Peringatan dan Blokir |
 | 12 | Siapa yang men-submit DN retur | DOC-09 FD-35, SOP-28: `SALES_MANAGER` | Matriks DOC-09 §3.3: `SALES_MANAGER` dan `STOCK_MANAGER`. Kartu O2C bagian C: lajur Gudang, `STOCK_USER` | Ikuti permission `sales_return.submit`. `STOCK_USER` tidak men-submit retur |
 

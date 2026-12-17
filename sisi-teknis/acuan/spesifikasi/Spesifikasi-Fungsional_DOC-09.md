@@ -5,7 +5,7 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft untuk review Product Owner, Finance, dan Engineering |
-| Versi | 0.18.6 |
+| Versi | 0.19 |
 | Tanggal | 17 Desember 2026 |
 | Penyusun | Functional Consultant (draft) |
 | Sumber | `Kebutuhan-Bisnis_DOC-01.md`, `Kebutuhan-Sistem-Accounting_DOC-02.md`, `User-Story-dan-Kriteria-Uji_DOC-03.md`, `Alur-Proses-Lama-dan-Baru_DOC-05.md`, `Model-Data-Accounting_DOC-06.md`, `Diagram-Sistem-Lengkap_DOC-07.md`, `Struktur-Organisasi_DOC-13.md`, `Penyelarasan-Mockup_DOC-16.md`, `Kebutuhan-Modul-Operasional_DOC-18.md` (DOC-18), `Katalog-Master-Data_DOC-19.md` (DOC-19), `Model-Data-Operasional_DOC-20.md` (DOC-20) |
@@ -94,7 +94,7 @@ Keputusan stakeholder yang sudah ditetapkan:
 | D-ORG-01 | PT = badan hukum (Company) dengan rekening dan pajak sendiri; BU/Project = unit manajemen (tingkat Sub BU dihapus oleh D-ORG-16) | Project dimensi wajib; laporan berjenjang lintas PT (FD-22, FD-28) |
 | D-ORG-02 | Rekening bank boleh dipakai beberapa project dengan pencatatan per project | Skema rekening bersama, pemindahan dana antar-project (FD-25) |
 | D-ORG-03 | Rekonsiliasi semua rekening di tingkat Organisasi | Role `GROUP_TREASURY` (FD-26, FD-27) |
-| D-ORG-04 | Tanpa eliminasi antar-PT di fase pertama | Laporan Project ke atas berlabel "laporan manajemen, belum dieliminasi" (FD-28) |
+| D-ORG-04 | Tanpa eliminasi antar-PT di fase pertama | Laporan Project ke atas berlabel "Laporan manajemen, belum dieliminasi antar-PT" (FD-28) |
 | D-ORG-05 | PT dipilih bebas per project baru | Inisiasi PT dari template dan penugasan PT–Project (FD-22, FD-23) |
 | D-ORG-06 | Pemisahan tugas rekonsiliasi sebagai parameter | CFG-P01–P03, SOD-08, SOD-09 (FD-24) |
 | D-ORG-07 | Peringatan saldo project mendekati negatif | ACC-WARN-001/002, blokir opsional CFG-P05 (FD-25) |
@@ -352,7 +352,7 @@ Role operasional tidak memerlukan `ops_document.view` untuk dokumen modulnya sen
 | OPS-SOD-02 | Pembuat PO tidak dapat menyetujui PO yang sama; satu user tidak menyetujui dua tingkat pada PO yang sama (SPV, Kepala Procurement; diubah 15 Des 2026). | Blokir, ACC-VAL-013 | DOC-18 FR-PU-006 |
 | OPS-SOD-03 | Penginput Purchase Invoice tidak dapat memverifikasi PI yang sama. | Blokir, ACC-VAL-013 | DOC-18 FR-PU-010 |
 | OPS-SOD-04 | Pembuat belanja langsung tidak dapat menyetujuinya. | Blokir, ACC-VAL-013 | DOC-18 FR-PU-012 |
-| OPS-SOD-05 | Penghitung/pembuat Stock Reconciliation tidak dapat menyetujuinya. | Blokir, ACC-VAL-013 | DOC-18 FR-ST-009 |
+| OPS-SOD-05 | Penghitung/pembuat Stock Reconciliation tidak dapat memverifikasi atau menyetujuinya; verifikator (kepala gudang) dan penyetuju (Manager Accounting) harus orang berbeda (16 Des 2026). | Blokir, ACC-VAL-013 | DOC-18 FR-ST-009 |
 | OPS-SOD-06 | Pembuat SO tidak dapat menyetujui harga di bawah price list pada SO tersebut. | Blokir, ACC-VAL-013 | DOC-18 FR-SL-004 |
 | OPS-SOD-07 | Pembuat SO tidak dapat meng-override batas kredit pada SO tersebut. | Blokir, ACC-VAL-013 | DOC-18 FR-SL-005 |
 | OPS-SOD-08 | Pembuat PO tidak dapat men-submit PR untuk PO yang sama; aktif bila CFG-PU09 = Tidak. | Blokir, ACC-VAL-013 | DOC-18 FR-PU-008 |
@@ -621,7 +621,7 @@ Menu yang tidak diizinkan tidak ditampilkan; akses langsung melalui URL/API teta
 |---|---|
 | R-03.1 | Company hanya dapat diaktifkan bila: initial setup COMPLETED, minimal satu fiscal year dengan periode, akun round-off terisi, setiap tipe voucher aktif memiliki series default, dan (v0.9) semua peran akun default wajib serta Cost Center default terisi (DOC-06 DR-029). Tombol **Aktifkan** menampilkan checklist yang belum terpenuhi, termasuk nama peran akun default yang kosong (ACC-VAL-042). |
 | R-03.2 | Fiscal year: kode, tanggal mulai, tanggal akhir; tidak boleh tumpang tindih dalam Company (ACC-VAL-002). |
-| R-03.3 | Tombol **Buat Periode** menghasilkan periode bulanan otomatis untuk rentang fiscal year; periode baru berstatus OPEN. Pembuatan periode non-bulanan **Perlu konfirmasi**. |
+| R-03.3 | Tombol **Buat Periode** menghasilkan periode bulanan otomatis untuk rentang fiscal year; periode baru berstatus OPEN. Default bulanan; pola periode lain tersedia dan diatur Accounting sebelum tahun buku dibuka (diputuskan 16 Des 2026, CFG-C03, DOC-25 A11). Layar untuk pola lain belum dirancang. |
 | R-03.4 | Rentang periode tidak dapat diubah bila sudah ada voucher di dalamnya. |
 | R-03.5 | Pada organisasi berjenjang, Company PT baru dibuat melalui **Inisiasi PT dari Template** (FD-23, SCR-34) agar COA grup, kebijakan, tipe voucher, series, aturan approval, dan checklist seragam. Pembuatan manual lewat layar ini tetap tersedia untuk kasus khusus dan tercatat sebagai penyimpangan dari template. |
 | R-03.6 | (v0.9) Akun default per Company (pola ERPNext *Company → Accounts*) disimpan per peran di COMPANY_DEFAULT_ACCOUNT (DOC-06 §5.2.1, D-16 usulan). Saat Company dibuat dari template atau Setup Wizard, sistem mengisi setiap peran non-reserved dengan akun COA grup yang dipetakan template (lewat `group_account_code`). Akun yang ditunjuk harus akun posting aktif milik Company yang sama dan memenuhi syarat akun peran (ACC-VAL-043). Peran reserved (selisih kurs, landed cost, aset tetap, penggajian) tidak dibuat; peran Write Off **Perlu konfirmasi** (DOC-06 QD-021). Default pendapatan/beban per jenis PT **Perlu konfirmasi** (QD-022). |
@@ -650,7 +650,7 @@ Menu yang tidak diizinkan tidak ditampilkan; akses langsung melalui URL/API teta
 
 | Aturan | Deskripsi |
 |---|---|
-| R-04.1 | Akun yang sudah memiliki transaksi tidak dapat diubah Grup/Posting, root type, atau dipindah ke induk dengan root type berbeda. |
+| R-04.1 | Akun yang sudah memiliki transaksi tidak dapat diubah Grup/Posting, root type, atau induknya (FR-008; ditegaskan 16 Des 2026, DOC-25 §5.2). Bila perlu dipindah: nonaktifkan, buat akun baru, lalu jurnal reklasifikasi. |
 | R-04.2 | Akun grup tidak dapat dinonaktifkan bila masih memiliki akun anak aktif. |
 | R-04.3 | Menonaktifkan akun tidak menghapus histori; akun nonaktif ditolak pada transaksi baru (ACC-VAL-005) dan tetap tampil di laporan historis. |
 | R-04.4 | Tidak ada fungsi hapus untuk akun yang sudah direferensikan; akun tanpa referensi dapat dihapus oleh `master.manage`. |
@@ -680,7 +680,7 @@ Field: kode (unik per Company), nama, induk (Grup), Grup/Posting, berlaku dari/s
 
 | Field | Tipe | Wajib | Aturan |
 |---|---|---|---|
-| Label | Teks | Ya | Mis. "Project" |
+| Label | Teks | Ya | Mis. "Branch". `project` sudah bawaan sistem dan tidak dibuat di sini (FR-042) |
 | Fieldname | Teks snake_case | Ya | Unik, immutable, bukan kata cadangan (ACC-VAL-024) |
 | Master referensi | Pilihan dari daftar master yang diizinkan (mis. project, branch, department) atau "Nilai Dimensi Generik" | Ya | Daftar master **Perlu konfirmasi** (QD-009) |
 | Kolom tampilan pencarian | Pilihan kolom master (kode, nama) | Ya | Default kode + nama |
@@ -703,7 +703,7 @@ Field: kode (unik per Company), nama, induk (Grup), Grup/Posting, berlaku dari/s
 | R-06.6 | Validasi filter: ALLOW menolak nilai di luar daftar; RESTRICT menolak nilai di dalam daftar (ACC-VAL-012). |
 | R-06.7 | Dua filter aktif untuk dimensi + akun + periode yang sama dengan mode berlawanan ditolak saat disimpan (ACC-VAL-027). |
 | R-06.8 | Perubahan pengaturan dan filter berlaku sesuai tanggal efektif; voucher POSTED tidak divalidasi ulang. |
-| R-06.9 | Jumlah dimensi aktif dibatasi parameter CFG (usulan 15). |
+| R-06.9 | Jumlah dimensi aktif dibatasi parameter CFG-F08: maksimum 15 (ditetapkan 7 Des 2026). |
 
 ### FD-07 Tipe voucher dan series penomoran (SCR-08)
 
@@ -777,7 +777,7 @@ Field: kode (unik per Company), nama, induk (Grup), Grup/Posting, berlaku dari/s
 | Saat | Validasi |
 |---|---|
 | Simpan draft | Format field, header wajib, minimal satu baris, pembulatan nominal. Draft boleh belum seimbang. |
-| Validasi / Submit | Seluruh aturan: fiscal year, periode OPEN, akun, Cost Center, dimensi wajib, nilai dimensi, filter, keseimbangan (ACC-VAL-002–012, 016). Semua error ditampilkan sekaligus. |
+| Validasi / Submit | Seluruh aturan: fiscal year, periode OPEN, akun, Cost Center, dimensi wajib, nilai dimensi, filter, keseimbangan (ACC-VAL-002–012, 016), aturan approval tersedia (ACC-VAL-030), PT aktif (ACC-VAL-032), penugasan project, seimbang per project, rekening bank, dan PT lawan (ACC-VAL-033–036, 039). Semua error ditampilkan sekaligus. |
 | Posting | Validasi ulang seluruh aturan pada saat posting (master/periode dapat berubah sejak submit) + permission dan SoD. |
 
 | Aturan | Deskripsi |
@@ -836,11 +836,11 @@ Kolom: jenis, nomor/draft ref, PT, project, tanggal, deskripsi, nilai, pembuat, 
 
 **Urutan proses (satu transaksi atomik):**
 
-1. Kunci periode posting dan pastikan OPEN.
+1. Kunci voucher (pastikan masih APPROVED dan `row_version` cocok), lalu kunci periode posting dan pastikan OPEN. Urutan kunci mengikuti DOC-17 §6.1: voucher → `ACCOUNTING_PERIOD` → `NUMBERING_SEQUENCE` → `ACCOUNT_BALANCE`.
 2. Validasi ulang seluruh aturan FD-08 + permission `voucher.post` + SOD-06.
 3. Terapkan round-off otomatis bila selisih ≤ batas dan origin diizinkan; selain itu tolak (ACC-VAL-016).
 4. Ambil nomor dari series default sesuai tanggal posting.
-5. Buat posting batch dan GL entry (salin akun, Cost Center, dimensi, tanggal, periode).
+5. Buat posting batch dan GL entry (salin akun, Cost Center, dimensi, tanggal, periode), lalu perbarui `ACCOUNT_BALANCE`.
 6. Ubah status ke POSTED; catat riwayat dan audit.
 7. Commit; tampilkan nomor voucher dan tautan **Lihat GL**.
 
@@ -937,7 +937,7 @@ CL-09–CL-12 berlaku bila modul operasional go-live (DOC-18 §13, item ditetapk
 
 **Referensi:** FR-028–FR-031, BR-013, SD-07.
 
-**Filter bersama:** Company aktif, rentang tanggal atau periode, akun (termasuk turunan), Cost Center (termasuk turunan), dimensi (pemilih tag, multi-nilai, termasuk turunan), tipe voucher, status = POSTED (tetap).
+**Filter bersama:** Company aktif, rentang tanggal atau periode, akun (termasuk turunan), Cost Center (termasuk turunan), dimensi (pemilih tag, multi-nilai, termasuk turunan), tipe voucher, status = POSTED dan REVERSED (tetap; R-10.4).
 
 | Laporan | Kolom/isi | Catatan |
 |---|---|---|
@@ -990,7 +990,7 @@ CL-09–CL-12 berlaku bila modul operasional go-live (DOC-18 §13, item ditetapk
 | voucher_type | Ya | Tipe voucher yang diizinkan untuk source system |
 | document_date, posting_date | Ya | |
 | description | Ya | |
-| lines[]: account_code, cost_center_code, dimensions{fieldname: kode nilai}, debit, credit, description, source_line_ref | Ya (min. 2 baris) | Kode diterjemahkan ke key oleh Accounting. `dimensions.project` **wajib** di setiap baris (R-08.5) |
+| lines[]: account_code, cost_center_code, dimensions{fieldname: kode nilai}, debit, credit, description, source_line_ref | Ya (min. 2 baris) | Kode diterjemahkan ke key oleh Accounting. `dimensions.project` **wajib** di setiap baris (R-08.5); dimensi wajib lain mengikuti pengaturan dimensi PT (R-06.4), mis. Cabang (DOC-25 A4; sumber nilainya menunggu TA-17) |
 | lines[].bank_account_no | Bila akun bank | Rekening milik Company (R-08.7) |
 | lines[].counterparty_company_code | Bila akun antar-perusahaan dan CFG-P06 = Ya | PT lawan transaksi (R-08.8) |
 
@@ -1004,12 +1004,13 @@ CL-09–CL-12 berlaku bila modul operasional go-live (DOC-18 §13, item ditetapk
 | R-17.4 | Nominal dibulatkan memakai library pembulatan bersama sebelum validasi (RP-006 ERD). |
 | R-17.5 | Respons tidak pernah menyatakan POSTED sebelum commit GL selesai. |
 | R-17.6 | Transaksi dari modul operasional ERP tunduk pada validasi project, rekening bank, dan PT lawan yang sama dengan voucher manual (R-08.5–R-08.8). |
+| R-17.7 | **Jalur in-process (17 Des 2026, DOC-17 §6.1).** Modul ERP memanggil kontrak ini secara sinkron di transaksi DB yang sama (R-41.4). Bila ditolak atau gagal, seluruh transaksi dibatalkan dan dokumen tetap pada status sebelumnya; tidak ada pesan gagal yang tersimpan atau dicoba ulang. Karena itu status VALIDATION_FAILED, TECHNICAL_FAILURE, dan QUARANTINED serta R-17.2 dan R-17.3 hanya berlaku untuk **sumber luar** (API). |
 
 ### FD-18 Monitor integrasi dan rekonsiliasi (SCR-21, SCR-22)
 
 **Referensi:** FR-034–FR-036, SWL-10.
 
-**Integration Monitor (SCR-21):** filter source system, status, rentang tanggal terima, correlation ID, source document ID. Detail: payload ringkas (tanpa data sensitif), riwayat percobaan, error, tautan voucher. Aksi: **Coba Ulang** (hanya TECHNICAL_FAILURE, permission `integration.retry`), **Tandai Ditindaklanjuti** (catatan) untuk QUARANTINED/VALIDATION_FAILED.
+**Integration Monitor (SCR-21):** filter source system, status, rentang tanggal terima, correlation ID, source document ID. Detail: payload ringkas (tanpa data sensitif), riwayat percobaan, error, tautan voucher. Aksi: **Coba Ulang** (hanya TECHNICAL_FAILURE, permission `integration.retry`), **Tandai Ditindaklanjuti** (catatan) untuk QUARANTINED/VALIDATION_FAILED. Status gagal dan kedua aksi ini hanya muncul untuk sumber luar; transaksi modul ERP yang gagal dibatalkan seluruhnya (R-17.7).
 
 **Integration Reconciliation (SCR-22):** pilih source system dan rentang tanggal → **Jalankan** → ringkasan jumlah POSTED, PENDING, REJECTED, FAILED, MISSING, AMOUNT_MISMATCH → daftar item pengecualian dengan correlation ID dan catatan tindak lanjut. Hasil dapat diekspor. Daftar dokumen sumber untuk pembanding disediakan oleh modul operasional ERP melalui kontrak yang disepakati (**Perlu konfirmasi** per modul).
 
@@ -1019,7 +1020,7 @@ CL-09–CL-12 berlaku bila modul operasional go-live (DOC-18 §13, item ditetapk
 
 | Aturan | Deskripsi |
 |---|---|
-| R-19.1 | Identitas user berasal dari platform IAM; layar ini mengatur role, scope (Tenant/Company), masa berlaku, dan status. |
+| R-19.1 | Identitas user berasal dari platform IAM; layar ini mengatur role, scope (Tenant, Company, atau ORG_UNIT), masa berlaku, dan status. |
 | R-19.2 | Kombinasi role yang melanggar SOD-05 ditolak; kombinasi yang memerlukan pengawasan (SOD-07) menampilkan peringatan. |
 | R-19.3 | Setiap perubahan tercatat dengan nilai sebelum/sesudah. |
 | R-19.4 | Laporan "Hak akses per user" dapat diekspor untuk review akses berkala. |
@@ -1064,7 +1065,7 @@ Filter: rentang waktu, pelaku (user/service/operator), tipe objek, ID/nomor obje
 | R-22.6 | Setiap perubahan struktur dan penugasan tercatat di audit trail. |
 | R-22.7 | Aturan induk yang sah (D-ORG-12, D-ORG-16): BU → induk ORG; PROJECT → induk BU atau PROJECT (sub-project). Kombinasi lain ditolak (ACC-VAL-040), mis. BU di bawah Project atau Project langsung di bawah ORG. Satu node hanya punya satu induk pada satu tanggal. Sub-project tidak wajib punya PT sendiri; PT ditugaskan ke sub-project bila sudah ada (OQ-IKG-02 ditutup, **Ditetapkan (7 Des 2026, penerapan usulan)**). |
 | R-22.8 | Penugasan PT berlaku di Project dan sub-project mana pun. Saldo sub-project ikut digulung (rollup) ke project induk dan ke atasnya di laporan berjenjang (FD-28) dan dashboard (FD-29). |
-| R-22.9 | Satu Project hanya punya satu induk. Project yang di bagan bergaris ke dua kelompok ditempatkan langsung di BU dengan nama gabungan, mis. "Sub BU 6.1/6.2 - Project K1" (OQ-IKG-07 ditutup oleh D-ORG-16). Nama node ganda memakai akhiran pembeda (OQ-IKG-03 ditutup); kotak "Project" tingkat 5 dimuat sebagai sub-project tanpa PT (OQ-IKG-08 ditutup); penugasan tingkat 5 dibaca dari bagan (OQ-IKG-09); daftar final dimuat lewat CFG-O sebelum migrasi. BU atau project tanpa PT diizinkan dan tampil dengan laporan kosong. |
+| R-22.9 | Satu Project hanya punya satu induk. Project yang di bagan bergaris ke dua kelompok ditempatkan langsung di BU dengan nama gabungan, mis. "Sub BU 6.1/6.2 - Project K1" (OQ-IKG-07 ditutup oleh D-ORG-16). Nama node ganda memakai akhiran pembeda (OQ-IKG-03 ditutup); kotak "Project" tingkat 5 dimuat sebagai sub-project tanpa PT (OQ-IKG-08 ditutup); penugasan tingkat 5 dibaca dari bagan (OQ-IKG-09); daftar final dimuat lewat CFG-Q01 dan CFG-Q02 sebelum migrasi. BU atau project tanpa PT diizinkan dan tampil dengan laporan kosong. |
 
 ### FD-23 Inisiasi PT dari template (SCR-34)
 
@@ -1074,7 +1075,7 @@ Wizard dijalankan saat project baru membutuhkan PT yang belum ada di sistem.
 
 | Langkah | Isi |
 |---|---|
-| 1. Identitas | Kode Company, nama legal, singkatan, NPWP (**Perlu konfirmasi** format), mata uang dasar |
+| 1. Identitas | Kode Company, nama legal, singkatan, NPWP (16 digit, standar DJP; DOC-25 A6, 16 Des 2026), mata uang dasar |
 | 2. Template | Pilih template PT grup: COA grup, akun default per peran dan Cost Center default (v0.9, R-03.6), kebijakan, tipe voucher dan series, aturan approval, checklist tutup buku, pengaturan dimensi. Ringkasan akun default tampil untuk diperiksa |
 | 3. Kalender | Fiscal year dan periode (default mengikuti kalender grup) |
 | 4. Rekening bank | Minimal satu rekening (FD-25), boleh ditambah kemudian. Akun GL rekening pertama menjadi akun default `DEFAULT_BANK` (R-23.5) |
@@ -1116,7 +1117,7 @@ Wizard dijalankan saat project baru membutuhkan PT yang belum ada di sistem.
 | Field rekening | Tipe | Wajib | Aturan |
 |---|---|---|---|
 | Company (PT) | Lookup | Ya | Rekening dimiliki satu PT |
-| Bank, nomor rekening | Teks | Ya | Unik per Company |
+| Bank, nomor rekening | Teks | Ya | Unik per bank di seluruh grup, karena satu rekening hanya dimiliki satu PT (DOC-25 A5, 16 Des 2026) |
 | Mata uang | ISO 4217 | Ya | Sama dengan mata uang dasar Company (AD-004) |
 | Akun GL | Lookup akun posting tipe BANK | Ya | Milik Company yang sama |
 | Project pemakai | Daftar (turunan penugasan PT–Project) | Ya | Satu atau lebih; rekening dengan > 1 project ditandai "bersama" |
@@ -1393,7 +1394,7 @@ Bagian ini menerjemahkan `Kebutuhan-Modul-Operasional_DOC-18.md` (DOC-18), `Kata
 | SCR-43 Supplier | Supplier, Supplier Group, rekening pemasok, `on_hold`; tab Party Account (baca; diubah di SCR-58) | `supplier.manage` (default `PURCHASE_MASTER_MANAGER`); draft: `supplier.draft` (default `PURCHASE_USER`) | Grup; anak per PT |
 | SCR-44 Price List & Item Price | Price List jual/beli, Item Price (per UOM, masa berlaku, harga khusus pihak), Pricing Rule (P1) | Item Price: `item.manage`; jual + Pricing Rule: `sales_price.manage`; beli: `purchase_price.manage` | Grup |
 | SCR-45 Warehouse | Pohon gudang per PT, Warehouse Type, akun persediaan, project default/diizinkan, Stock Entry Type, Item Reorder | `warehouse.manage` (default `STOCK_MANAGER`) | Company |
-| SCR-56 Operations Settings | Parameter CFG-SL01–SL07, CFG-PU01–PU10, CFG-ST01–ST08 per PT (nilai default DOC-19 §3.6) | `ops_settings.manage` (default `FIN_ADMIN`) | Company |
+| SCR-56 Operations Settings | Parameter CFG-SL01–SL07, CFG-PU01–PU13, CFG-ST01–ST08 per PT (nilai default DOC-19 §3.6) | `ops_settings.manage` (default `FIN_ADMIN`) | Company |
 | SCR-57 Master Data Import | Unggah CSV per jenis master, mode uji, laporan error, simpan | Permission kelola master sesuai jenis yang diimpor | Sesuai master |
 | SCR-58 Default Accounts & Finance Settings | Satu layar per PT untuk akun default PT per peran dan Cost Center default (tab **Company Accounts**, v0.9, R-03.6; peran kosong ditandai), Item Default dan Item Group Default (akun pendapatan, HPP/beban, persediaan), Party Account pelanggan/pemasok, Mode of Payment, template pajak, Payment Terms; daftar Item/pihak tanpa akun yang dapat ditentukan | `finance_default.manage` (default `FIN_ADMIN`) | Company |
 
@@ -1415,7 +1416,7 @@ Semua role pemegang `master_data.view` dapat melihat master yang diizinkan untuk
 |---|---|
 | R-34.1 | Master tingkat grup (Item, Item Group, Brand, UOM, Customer, Supplier, kelompok, Price List, Item Price, Payment Terms, template pajak) tidak memiliki `company_id`; pembatasan ke PT tertentu lewat daftar PT diizinkan (MASTER_COMPANY_RESTRICTION). Tanpa pembatasan = berlaku untuk semua PT (D-OPS-01). |
 | R-34.2 | Master yang dibatasi ke PT tertentu tidak dapat dipakai dokumen PT lain (OPS-VAL-014). Contoh: Customer `CUST-00045` hanya untuk PT A1; Sales Order PT C1a yang memilihnya ditolak. |
-| R-34.3 | Pengaturan per PT disimpan sebagai baris anak (D-OPS-02): Item Default (gudang, akun pendapatan, akun HPP/beban, project default), Party Account (akun piutang/utang; `party_type` + tepat satu `customer_id`/`supplier_id`), dan Credit Limit pelanggan. Kosong = default kelompok, lalu akun default PT (COMPANY_DEFAULT_ACCOUNT, R-03.6). |
+| R-34.3 | Pengaturan per PT disimpan sebagai baris anak (D-OPS-02): Item Default (gudang, akun pendapatan, akun HPP/beban, project default), Party Account (akun piutang/utang; `party_type` + tepat satu `customer_id`/`supplier_id`), dan Credit Limit pelanggan. Kosong = default kelompok, lalu akun default PT (COMPANY_DEFAULT_ACCOUNT, R-03.6). Credit Limit dikecualikan: hanya per pelanggan per PT, tanpa default kelompok (QD-OPS-16, 7 Des 2026). |
 | R-34.4 | Pengambilan default bertingkat saat transaksi: akun dan gudang dari Item Default (PT) → Item Group Default (PT) → akun default PT (COMPANY_DEFAULT_ACCOUNT, R-03.6; untuk piutang/utang: Party Account → akun default PT); syarat bayar dan price list dari pihak → kelompok pihak (FR-MD-003). Tidak ada akun di semua tingkat menolak submit dokumen (OPS-VAL-033). |
 | R-34.5 | Akun di Item Default dan Party Account harus akun posting dengan tipe sesuai (Income, COGS/Expense, Stock, Receivable, Payable) (OPS-VAL-006). Akun antar-PT 1130/2140 hanya untuk pihak internal. |
 | R-34.6 | Kode master unik di tenant (OPS-VAL-001); barcode unik (OPS-VAL-010). Customer dan Supplier dengan nama mirip atau NPWP sama memunculkan peringatan duplikat yang dapat dilanjutkan dengan konfirmasi (OPS-VAL-011). Format NPWP 16 digit/NITKU 22 digit (OQ-OPS-11 ditutup 16 Des 2026). |
@@ -1502,7 +1503,7 @@ Semua role pemegang `master_data.view` dapat melihat master yang diizinkan untuk
 | Layar | Aktor | Permission |
 |---|---|---|
 | SCR-49 Material Request | Pemohon (supervisor/staf); `PROJECT_MANAGER` menyetujui (R-36.2, 15 Des 2026) | `material_request.create`, `material_request.approve` |
-| SCR-50 Purchase Order (termasuk Supplier Quotation P1) | `PURCHASE_USER` (buat, submit); `PURCHASE_SUPERVISOR` dan `PURCHASE_MANAGER` (setujui bertingkat; Dirut tidak lagi, 15 Des 2026) | `supplier_quotation.manage`, `purchase_order.create`, `purchase_order.approve` |
+| SCR-50 Purchase Order (termasuk Supplier Quotation, P0 sejak 15 Des 2026) | `PURCHASE_USER` (buat, submit); `PURCHASE_SUPERVISOR` dan `PURCHASE_MANAGER` (setujui bertingkat; Dirut tidak lagi, 15 Des 2026) | `supplier_quotation.manage`, `purchase_order.create`, `purchase_order.approve` |
 | SCR-51 Purchase Receipt (termasuk retur pembelian) | `STOCK_USER` | `purchase_receipt.submit` |
 | SCR-38 Purchase Invoice (FD-33) | `PURCHASE_USER` atau `ACCOUNTANT` input; `ACCOUNTANT` lain verifikasi | `purchase_invoice.create`, `purchase_invoice.verify` |
 
@@ -1510,9 +1511,9 @@ Semua role pemegang `master_data.view` dapat melihat master yang diizinkan untuk
 
 | Langkah | Perilaku sistem |
 |---|---|
-| 1 | Pemohon membuat Material Request (jenis Pembelian atau Transfer) dengan header PT, project, gudang tujuan, tanggal dibutuhkan, alasan, dan lampiran. Nomor dari seri PT diambil saat submit. |
+| 1 | Pemohon membuat Material Request (jenis Pembelian atau Transfer) dengan header PT, project, gudang tujuan, tanggal dibutuhkan, alasan, dan lampiran. Nomor dari seri PT diambil saat disimpan (`ON_SAVE`, QD-OPS-11). |
 | 2 | Semua MR masuk Menunggu Persetujuan tanpa ambang nilai (diubah 15 Des 2026, R-36.2); PM pemegang `material_request.approve` selain pemohon menyetujui → status Pending (siap dipesan). |
-| 3 | (P1) Purchasing meminta Supplier Quotation ke beberapa pemasok; tabel pembanding menampilkan harga dan lead time per item; pemenang dikonversi ke PO. |
+| 3 | Purchasing meminta Supplier Quotation ke beberapa pemasok; tabel pembanding menampilkan harga dan lead time per item; pemenang dikonversi ke PO. |
 | 4 | Purchase Order dibuat dari MR, SQ, atau manual dengan Payment Terms material CBD/COD/TOP tanpa DP (CFG-PU12), gudang, dan tanggal terima; satu PO per vendor; harga dari Buying Price List/Item Supplier. PO di-submit lalu disetujui SPV; tingkat Kepala Procurement bila nilai ≥ CFG-PU10 (diubah 15 Des 2026). |
 | 5 | Purchase Receipt dibuat dari PO secara bertahap dengan foto bukti; stok dan jurnal penerimaan dibentuk saat submit. |
 | 6 | Purchase Invoice (Accounting) dibuat dari PR/PO dengan foto faktur, diinput lalu diverifikasi pemeriksa ≠ penginput dengan pencocokan tiga arah PO–PR–PI; jurnal dibentuk setelah verifikasi (FD-33). Pembayaran lewat Payment Entry (FD-33). |
@@ -1544,9 +1545,9 @@ Semua role pemegang `master_data.view` dapat melihat master yang diizinkan untuk
 | R-36.6 | Qty PR ≤ sisa PO + toleransi CFG-PU04 (default 0%; OPS-VAL-019). Foto bukti penerimaan wajib (OPS-VAL-036). Barang ber-batch wajib nomor batch (OPS-VAL-030). |
 | R-36.7 | Arah jurnal PR mengikuti `item_kind` (BR-OPS-014): STOCK → 1150/2150; FIXED_ASSET ≥ CFG-ST04 (default Rp 500.000) → 1210/2155; FIXED_ASSET < CFG-ST04 dan NON_STOCK → beban Item Default dengan K 2150 bila CFG-PU08 = Ya. PR aset membentuk daftar aset untuk modul aset P2. |
 | R-36.8 | Pembuat PO boleh men-submit PR untuk PO yang sama selama CFG-PU09 = Ya (default); bila CFG-PU09 = Tidak, OPS-SOD-08 aktif (ACC-VAL-013). |
-| R-36.9 | PI barang STOCK wajib merujuk PR bila CFG-PU03 = Ya (OPS-VAL-025). Pencocokan tiga arah: qty PI ≤ qty diterima belum ditagih dan rate PI dalam toleransi CFG-PU06 (default 0%) terhadap PO/PR (BR-OPS-009, OPS-VAL-020). **Urutan bayar dan barang (11 Des 2026):** tanpa DP, barang boleh datang sebelum atau sesudah pembayaran penuh; bila Finance membayar lebih dulu, PI boleh terbit dari PO sebelum PR (pengecualian CFG-PU03; qty PI ≤ sisa PO belum ditagih), posting D 2150 (aset 2155) / D 1140 / K 2110, PE melunasi utang langsung (D 2110 / K bank), dan PR yang menyusul menutup 2150 (D persediaan / K 2150). PO dengan DP tetap: DP, barang datang, pelunasan. Foto faktur wajib (OPS-VAL-036). |
+| R-36.9 | PI barang STOCK wajib merujuk PR bila CFG-PU03 = Ya (OPS-VAL-025). Pencocokan tiga arah: qty PI ≤ qty diterima belum ditagih dan rate PI dalam toleransi CFG-PU06 (default 0%) terhadap PO/PR (BR-OPS-009, OPS-VAL-020). **Urutan bayar dan barang (11 Des 2026):** tanpa DP, barang boleh datang sebelum atau sesudah pembayaran penuh; bila Finance membayar lebih dulu, PI boleh terbit dari PO sebelum PR (pengecualian CFG-PU03; qty PI ≤ sisa PO belum ditagih), posting D 2150 (aset 2155) / D 1140 / K 2110, PE melunasi utang langsung (D 2110 / K bank), dan PR yang menyusul menutup 2150 (D persediaan / K 2150). PO material tidak memakai DP sejak 15 Des 2026 (CFG-PU12, OPS-VAL-041). Foto faktur wajib (OPS-VAL-036). |
 | R-36.10 | PI berstatus Menunggu Verifikasi sampai pemegang `purchase_invoice.verify` selain penginput memverifikasi (OPS-SOD-03, ACC-VAL-013); jurnal dibentuk saat verifikasi/submit. Akun COA terisi otomatis dari default bertingkat (`FR-MD-003` / `SCR-58`); bila muncul biaya/COA dadakan (mis. *fee bea cukai*) yang belum ada di COA Tunggal Grup, PI ditahan di status `Draft` sampai `CONTROLLER` menyetujui dan `FIN_ADMIN` menambahkannya ke Template COA Grup (`FD-04 R-04.6`). PI jasa/NON_STOCK dibuat dari PO tanpa PR bila CFG-PU08 = Tidak, atau dari PR bila CFG-PU08 = Ya. |
-| R-36.11 | Saldo 2150/2155 per PR menjadi nol setelah ditagih penuh (D-OPS-06, R-33.8); laporan "diterima belum ditagih" per PO tersedia di FD-40. Uang muka pemasok dicatat ke 1160 dan dialokasikan saat PI (FD-33). |
+| R-36.11 | Saldo 2150/2155 per PR menjadi nol setelah ditagih penuh (D-OPS-06, R-33.8); laporan "diterima belum ditagih" per PO tersedia di FD-40. Uang muka kontraktor (SPK) dicatat ke 1161 (kode usulan) dan dialokasikan saat PI termin (FD-33, OQ-PRC-10). |
 | R-36.12 | Retur wajib merujuk dokumen asal dengan qty ≤ qty asal − retur sebelumnya dan rate dokumen asal (BR-OPS-023, OPS-VAL-034); stok keluar tunduk pada OPS-VAL-017. |
 | R-36.13 | Close PO/MR wajib alasan dan memperbarui status turunan; Cancel hanya bila tidak ada dokumen turunan aktif (OPS-VAL-026). |
 
@@ -1562,7 +1563,7 @@ Semua role pemegang `master_data.view` dapat melihat master yang diizinkan untuk
 
 **Layar dan aktor:** SCR-52 Belanja Langsung adalah Purchase Invoice jenis Belanja Langsung dengan update stok. Pembelanja (staf mana pun yang memegang `direct_purchase.create`) mengajukan; Kepala Procurement (`PURCHASE_MANAGER`) memegang `direct_purchase.approve` sebagai pihak yang "mengetahui" (diubah 15 Des 2026). Penggantian uang pribadi atau isi ulang kas kecil lewat Voucher Pengeluaran (verifikasi Accounting, otorisasi `APPROVER`), lalu dibayar `FINANCE_OFFICER` lewat Payment Entry (SCR-39).
 
-**Field utama:** PT, project, gudang (untuk barang STOCK), pemasok/toko (boleh pemasok umum), tanggal nota, baris barang/jasa (qty, rate, PPN bila ada faktur pajak), **sumber dana** (Kas kecil / Uang pribadi), karyawan pembelanja (untuk uang pribadi), lampiran foto nota.
+**Field utama:** PT, project, gudang (untuk barang STOCK), pemasok/toko (boleh pemasok umum), tanggal nota, baris barang/jasa (qty, rate, PPN bila ada faktur pajak), **sumber dana** (Kas kecil / Transfer / Uang pribadi; DOC-25 B6), karyawan pembelanja (untuk uang pribadi), lampiran foto nota.
 
 **Alur:**
 
@@ -1570,7 +1571,7 @@ Semua role pemegang `master_data.view` dapat melihat master yang diizinkan untuk
 |---|---|
 | 1 | Pembelanja membuat draft Belanja Langsung, memilih sumber dana, dan melampirkan foto nota. |
 | 2 | Saat diajukan, sistem memeriksa kelengkapan lampiran; barang/material wajib ≤ CFG-PU02 (OPS-VAL-023); jenis biaya tanpa batas, peringatan bila melebihi estimasi CFG-PU13 (OPS-VAL-045); jenis biaya berbasis kontrak wajib nomor kontrak dan periode (OPS-VAL-046). |
-| 3 | Kepala Procurement (pemegang `direct_purchase.approve`, bukan pembelanja) mengetahui atau mengembalikan dengan alasan. |
+| 3 | Penyetuju menurut jenisnya, selalu bukan pembelanja, menyetujui atau mengembalikan dengan alasan: **barang/material** → Kepala Procurement (`direct_purchase.approve`); **jenis biaya** → SPV pengaju, lalu DBO sesuai BU/project (DOC-25 K4, DOC-24 WFT-05; role SPV menunggu TA-14). |
 | 4 | Saat disetujui, buku stok dan voucher GL dibentuk dalam satu transaksi (FD-41); dokumen berstatus Paid (kas kecil) atau Unpaid terhadap karyawan (uang pribadi). |
 | 5 | Untuk uang pribadi, tagihan penggantian muncul di daftar Payment Entry; Finance melunasinya lewat Payment Entry yang mengikuti approval FD-09. |
 
@@ -1590,7 +1591,7 @@ Semua role pemegang `master_data.view` dapat melihat master yang diizinkan untuk
 | R-37.2 | Foto nota wajib sebelum diajukan (BR-OPS-017, OPS-VAL-036). |
 | R-37.3 | Penyetuju wajib memegang `direct_purchase.approve` dan bukan pembelanja (OPS-SOD-04, ACC-VAL-013). Penolakan wajib alasan (ACC-VAL-022). |
 | R-37.4 | Jurnal dan buku stok dibentuk saat disetujui, bukan saat draft diajukan; voucher diposting otomatis tanpa approval FD-09 (BR-OPS-012). Draft yang ditolak tidak membentuk SLE maupun voucher. |
-| R-37.5 | Sumber dana kas kecil mengkredit 1111 Kas kecil milik PT dokumen; sumber dana uang pribadi mengkredit 2160 Utang penggantian karyawan dengan karyawan sebagai rincian penagih. |
+| R-37.5 | Sumber dana kas kecil mengkredit 1111 Kas kecil milik PT dokumen; sumber dana uang pribadi mengkredit 2160 Utang penggantian karyawan dengan karyawan sebagai rincian penagih. Sumber dana transfer: bank 1112.nn hanya dikredit oleh Payment Entry setelah Voucher Pengeluaran diotorisasi; akun lawan sebelum dibayar **Perlu konfirmasi** Accounting. |
 | R-37.6 | Utang 2160 hanya dilunasi lewat Payment Entry yang merujuk Belanja Langsung; Payment Entry mengikuti approval tipe voucher FD-09 dan aturan rekening FD-33 (R-33.5). Alokasi tidak boleh melebihi outstanding (OPS-VAL-038). |
 | R-37.7 | Header, gudang, dan barang tunduk pada aturan umum: OPS-VAL-014, 015, 028; barang STOCK menambah saldo kunci item + gudang + project. |
 
@@ -1673,12 +1674,12 @@ Semua role pemegang `master_data.view` dapat melihat master yang diizinkan untuk
 
 | ID | Aturan |
 |---|---|
-| R-39.1 | Penyetuju opname wajib memegang `stock_reconciliation.approve` dan bukan penghitung/pembuat (OPS-SOD-05, ACC-VAL-013). |
+| R-39.1 | Verifikator (`stock_reconciliation.verify`) dan penyetuju (`stock_reconciliation.approve`) opname harus orang berbeda, dan keduanya bukan penghitung/pembuat (OPS-SOD-05, ACC-VAL-013). |
 | R-39.2 | Baris dengan selisih qty wajib memilih alasan dari STOCK_ADJUSTMENT_REASON; qty hitung ≥ 0 (OPS-VAL-032). |
 | R-39.3 | Selisih dibukukan ke 5230 Selisih dan penyesuaian persediaan, atau ke akun yang terkait alasan bila diatur (BR-OPS-020). Nilai selisih memakai rate valuasi kunci item + gudang + project pada jam snapshot. |
 | R-39.4 | Selama gudang dibekukan (CFG-ST05), DN, PR, Stock Entry, dan dokumen stok lain ke gudang tersebut ditolak (OPS-VAL-032). Pembekuan dibuka otomatis saat opname disetujui atau dibatalkan. |
 | R-39.5 | **Asumsi (perlu konfirmasi Stock Manager):** bila pembekuan tidak aktif, transaksi stok yang tercatat setelah jam snapshot tetapi sebelum persetujuan diperhitungkan sistem (selisih dihitung terhadap qty pada jam snapshot) agar selisih tidak ganda. |
-| R-39.6 | Ambang nilai selisih yang butuh persetujuan `APPROVER` tambahan (CFG-ST08) **Perlu konfirmasi** (belum ada nilai default); sampai ditetapkan, cukup satu penyetuju. `APPROVER` memegang `stock_reconciliation.approve` hanya untuk tingkat tambahan itu; tingkat pertama tetap `STOCK_MANAGER`. **Diputuskan 16 Des 2026:** tingkat pertama dipindah ke **Manager Accounting**; kepala gudang (`STOCK_MANAGER`) memverifikasi hitung tanpa posting; CFG-ST08 menjadi ambang eskalasi. Role = `ACCOUNTING_MANAGER`; kepala gudang memegang `stock_reconciliation.verify` (DOC-25 TA-07b, DOC-24 WFT-07). |
+| R-39.6 | Ambang nilai selisih yang butuh persetujuan `APPROVER` tambahan (CFG-ST08) **Perlu konfirmasi** (belum ada nilai default); sampai ditetapkan, cukup satu penyetuju. `APPROVER` memegang `stock_reconciliation.approve` hanya untuk tingkat tambahan itu. **Diputuskan 16 Des 2026:** penyetuju tingkat pertama = **Manager Accounting**; kepala gudang (`STOCK_MANAGER`) memverifikasi hitung tanpa posting; CFG-ST08 menjadi ambang eskalasi. Role = `ACCOUNTING_MANAGER`; kepala gudang memegang `stock_reconciliation.verify` (DOC-25 TA-07b, DOC-24 WFT-07). |
 | R-39.7 | Saldo awal persediaan hanya lewat Stock Reconciliation jenis Opening dengan jurnal D 1150 / K 3900; impor saldo awal GL (FD-13) tidak boleh memuat akun 1150 (BR-OPS-028). Saldo 3900 wajib nol setelah cut-over dan menjadi item checklist tutup periode pertama. |
 | R-39.8 | **Asumsi:** Opening hanya diizinkan untuk kunci item + gudang + project yang belum memiliki transaksi stok; koreksi setelah ada transaksi memakai opname biasa. |
 | R-39.9 | Opname yang sudah disetujui tidak dapat diubah (OPS-VAL-027); koreksi lewat opname baru atau Cancel dalam periode terbuka (BR-OPS-013). |
@@ -1746,7 +1747,7 @@ Contoh rata-rata bergerak: saldo (MNM-0001, C1A-UTAMA, C1) 100 @ Rp 3.000; masuk
 
 **Tujuan:** memastikan setiap dokumen operasional bernilai membentuk voucher GL yang benar, seimbang per project, dan idempotent dalam transaksi yang sama dengan buku stok, sehingga saldo persediaan, penampung 2150/2155, piutang, dan utang di GL selalu sama dengan modul operasional.
 
-**Layar dan aktor:** tidak ada layar baru. Pratinjau jurnal tampil di tab "Jurnal" setiap dokumen (SCR-37–SCR-39, SCR-48, SCR-51–SCR-54) dan identik dengan hasil posting (koreksi K-06). Pesan integrasi dipantau di Integration Monitor (SCR-21) dan direkonsiliasi di SCR-22 oleh `ACCOUNTANT`/`CONTROLLER`; posting berjalan sebagai proses sistem dengan pembuat voucher = pengguna yang men-submit/menyetujui dokumen. Parameter yang memengaruhi jurnal (CFG-SL07, CFG-PU08, CFG-ST03, CFG-ST04) diatur di SCR-56 (FD-34).
+**Layar dan aktor:** tidak ada layar baru. Pratinjau jurnal tampil di tab "Jurnal" setiap dokumen (SCR-37–SCR-39, SCR-48, SCR-51–SCR-54) dan identik dengan hasil posting (koreksi K-06). Pesan integrasi dipantau di Integration Monitor (SCR-21) dan direkonsiliasi di SCR-22 oleh `CONTROLLER` (`integration.reconcile`, §3.3); posting berjalan sebagai proses sistem dengan pembuat voucher = pengguna yang men-submit/menyetujui dokumen. Parameter yang memengaruhi jurnal (CFG-SL07, CFG-PU08, CFG-ST03, CFG-ST04) diatur di SCR-56 (FD-34).
 
 **Alur posting:**
 
@@ -1773,7 +1774,7 @@ Contoh rata-rata bergerak: saldo (MNM-0001, C1A-UTAMA, C1) 100 @ Rp 3.000; masuk
 | PR retur | Submit | D 2150 · K 1150 (rate PR asal) | FD-36 |
 | Purchase Invoice atas PR / tanpa PR / retur | Verifikasi-submit | D 2150 atau 2155 (atau beban) · D 1140 · K 2110; retur D 2110 · K 2150 · K 1140 | FD-33, FD-36 |
 | PI Belanja Langsung | Disetujui | D 1150/beban · D 1140 · K 1111 atau K 2160 | FD-37 |
-| Payment Entry terima / bayar / penggantian / uang muka | Submit + approval FD-09 | D 1112.nn · K 1120; D 2110 · K 1112.nn; D 2160 · K 1112.nn; 2120 / 1160 | FD-33, FD-37 |
+| Payment Entry terima / bayar / penggantian / uang muka | Submit + approval FD-09 | D 1112.nn · K 1120; D 2110 · K 1112.nn; D 2160 · K 1112.nn; uang muka pelanggan 2120 / kontraktor 1161 | FD-33, FD-37 |
 | Stock Entry penerimaan lain / pemakaian | Submit | D 1150 · K akun lawan (default 5230); D beban · K 1150 | FD-38 |
 | Transfer intra-PT beda project | Submit | Project asal D 1190 · K 1150; project tujuan D 1150 · K 1190 | FD-38 |
 | Transfer antar-PT (pasangan DN ↔ PR) | Submit | PT asal D 1130 · K 1150; PT tujuan D 1150 · K 2140 | FD-38, FD-30 |
@@ -1797,7 +1798,7 @@ Contoh rata-rata bergerak: saldo (MNM-0001, C1A-UTAMA, C1) 100 @ Rp 3.000; masuk
 
 **Validasi:** OPS-VAL-026, 033, 037; seluruh validasi voucher ACC-VAL (antara lain 003, 005, 033, 034, 039) diterapkan pada payload.
 
-**Kriteria penerimaan (contoh):** Given periode Desember PT C1a ditutup, when DN bertanggal 5 Des di-submit, then ditolak dengan ACC-VAL-003 lewat OPS-VAL-037 dan tidak ada SLE tersimpan. Given DN `DN/2026/00012` sudah POSTED, when pesan SUBMIT dengan key `DN:DN/2026/00012:SUBMIT:1` dikirim ulang, then voucher yang sama dikembalikan tanpa voucher baru.
+**Kriteria penerimaan (contoh):** Given periode Desember PT C1a ditutup, when DN bertanggal 5 Des di-submit, then ditolak dengan ACC-VAL-003 lewat OPS-VAL-037 dan tidak ada SLE tersimpan. Given DN `DN/2026/00012` sudah POSTED, when pesan SUBMIT dengan key `DELIVERY_NOTE:<uuid>:SUBMIT:1` dikirim ulang, then voucher yang sama dikembalikan tanpa voucher baru.
 
 ## Desain fungsional lintas modul
 
@@ -1819,7 +1820,7 @@ Contoh rata-rata bergerak: saldo (MNM-0001, C1A-UTAMA, C1) 100 @ Rp 3.000; masuk
 | R-42.1 | Semua teks antarmuka memakai **kunci terjemahan**, tidak ada teks yang ditulis langsung di kode. Pola kunci: `menu.<menu>`, `screen.<SCR>.title`, `field.<entity>.<field>`, `status.<STATUS>`, `msg.<kode pesan>`, `notif.<event>`. |
 | R-42.2 | Yang diterjemahkan: menu, judul layar, label field, tombol, tab, status, pesan validasi dan peringatan (ACC-VAL, ACC-WARN, OPS-VAL), notifikasi in-app dan email, judul kolom laporan dan ekspor, teks bantuan, serta baris keterangan pada template impor. |
 | R-42.3 | Yang **tidak** diterjemahkan: kode (akun, Item, dokumen, SCR, ACC-VAL, permission), nilai status di API dan database, nama kolom template impor, isi yang diketik pengguna (deskripsi voucher, catatan), dan nilai pembukuan (BR-024). API memakai kode dan nama field bahasa Inggris untuk semua bahasa. |
-| R-42.4 | Pesan selalu menampilkan **kode + teks** (mis. `ACC-VAL-014 — Anda tidak memiliki hak untuk aksi ini` / `ACC-VAL-014 — You are not permitted to perform this action`) agar dukungan lintas bahasa memakai kode yang sama. |
+| R-42.4 | Pesan selalu menampilkan **kode + teks** (mis. `ACC-VAL-014 — Anda tidak memiliki izin untuk aksi ini` / `ACC-VAL-014 — You are not permitted to perform this action`) agar dukungan lintas bahasa memakai kode yang sama. |
 | R-42.5 | AUDIT_EVENT, riwayat status, dan log menyimpan **kode pesan dan parameternya**, bukan teks terjemahan; teks dirender dalam bahasa pembaca saat ditampilkan. |
 | R-42.6 | Kunci tanpa terjemahan `id-ID` ditampilkan dalam `en-US` dan dicatat sebagai *missing translation* di log; rilis ditahan bila cakupan terjemahan kunci P0 < 100% (NFR-019). |
 | R-42.7 | Format angka, tanggal, dan pemisah desimal mengikuti locale pengguna untuk tampilan dan input; nilai disimpan netral sesuai presisi setup (NFR-015). Mengganti bahasa tidak mengubah angka yang tersimpan. |
@@ -1914,11 +1915,11 @@ Contoh rata-rata bergerak: saldo (MNM-0001, C1A-UTAMA, C1) 100 @ Rp 3.000; masuk
 | Voucher APPROVED menunggu posting | Pembuat dan pemegang `voucher.post` | In-app |
 | Posting gagal teknis | Pengguna yang memposting | In-app + correlation ID |
 | Provisioning dimensi selesai/gagal | Pembuat dimensi | In-app |
-| Pesan integrasi TECHNICAL_FAILURE/QUARANTINED melebihi ambang | FIN_ADMIN, CONTROLLER | In-app + email |
+| Pesan integrasi TECHNICAL_FAILURE/QUARANTINED melebihi ambang | FIN_ADMIN, CONTROLLER | In-app (email menunggu GAP-05, CFG-N04) |
 | Periode ditutup/dibuka kembali | ACCOUNTANT, APPROVER, CONTROLLER Company | In-app |
 | Ekspor selesai | Peminta | In-app |
-| Permintaan akses dukungan | TENANT_ADMIN | In-app + email |
-| Saldo project mendekati negatif / negatif (ACC-WARN-001/002) | GROUP_TREASURY, Finance PT terkait, PROJECT_FINANCE project terkait | In-app (email untuk negatif) |
+| Permintaan akses dukungan | TENANT_ADMIN | In-app (email menunggu GAP-05, CFG-N04) |
+| Saldo project mendekati negatif / negatif (ACC-WARN-001/002) | GROUP_TREASURY, Finance PT terkait, PROJECT_FINANCE project terkait | In-app (email untuk saldo negatif menunggu GAP-05, CFG-N04) |
 | Rekonsiliasi siap ditandatangani | Pemegang `bank.reconciliation.sign` selain penyiap (bila SOD-09 aktif) | In-app |
 | Draft jurnal dari rekening koran menunggu posting (CFG-P01 = `PREPARE`) | Finance PT terkait | In-app |
 | PT baru diinisiasi / ditugaskan ke project | FIN_ADMIN, GROUP_TREASURY, PROJECT_FINANCE project terkait | In-app |
@@ -2159,6 +2160,7 @@ Kode area `UAT-OPS` (modul operasional) adalah usulan untuk `UAT-Test-Scripts.md
 | 0.18.4 | 16 Desember 2026 | Penyelarasan audit 16 Des 2026: penyetuju belanja langsung, stock_reconciliation.verify di SCR-54/FD-39, OQ-OPS-11 ditutup. |
 | 0.18.5 | 16 Desember 2026 | Penyetuju jenis biaya non-PO: SPV lalu DBO; Finance membuat voucher (jawaban 16 Des 2026, DOC-25 K1–K4) |
 | 0.18.6 | 17 Desember 2026 | Audit arsitektur: SCR-49 dan FD-36 langkah 2 (MR disetujui PM tanpa ambang); izin Approval Inbox dilengkapi (verifikasi opname, verifikasi Payment Entry, usulan Voucher Pengeluaran dan SPK); format kunci idempotensi R-41.1 disatukan dengan DOC-20. Rentang parameter grup CFG-P01–P07. |
+| 0.19 | 17 Desember 2026 | Penyelarasan dengan keputusan terbaru: R-03.3, R-04.1, FD-08 submit, FD-10 urutan kunci, FD-15 status, FD-17 (R-17.7 baru) dan FD-18 jalur in-process, R-19.1, R-22.9, FD-23 NPWP, FD-25 keunikan rekening, FD-34, FD-36, FD-37 penyetuju per jenis dan sumber dana transfer, OPS-SOD-05, R-39.1, R-39.6, FD-41, R-42.4, §7 kanal notifikasi (DOC-14 §3.68). |
 
 ## 13. Persetujuan
 

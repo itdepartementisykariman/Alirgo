@@ -28,16 +28,15 @@ M9 dikerjakan sebelum M3 (DOC-12 §9), tetapi kriteria selesainya meminta PT bar
 
 ## 3. Pertentangan antar-dokumen
 
+Nomor yang tidak ada di tabel sudah dikoreksi di dokumen acuan pada 17 Des 2026 (DOC-14 §3.68).
+
 | No | Topik | Dokumen A | Dokumen B | Default sementara |
 |---|---|---|---|---|
-| 4 | Status node | DOC-09 FD-22, DOC-10 §3.8, DOC-11 SOP-25: `ACTIVE`, `INACTIVE` | DOC-06 §5.10: `ACTIVE`, `CLOSED` | `ACTIVE`, `INACTIVE` |
 | 5 | Pemegang `group_param.manage` | DOC-09 §3.3, DOC-22 §E.4: `FIN_ADMIN` | DOC-10 §2.J dan §7.2 no. 23: `GROUP_TREASURY`, ditutup 7 Des 2026 sebagai penerapan usulan. DOC-10 §4.2 A4 menambahkan Finance Controller grup | `FIN_ADMIN` lewat seed yang mudah diubah. Masih terbuka di DOC-22 F-09 dan DOC-09 GAP-12 |
 | 6 | Cakupan wizard | DOC-09 FD-23: enam langkah termasuk kalender, rekening, dan penugasan. PT langsung `ACTIVE` bila lengkap | DOC-11 SOP-23, DOC-10 §4.3 B1–B7: SCR-34 hanya menyalin template dan menghasilkan `DRAFT`. Sisanya di layar masing-masing, aktivasi di SCR-02 | Wizard selesai dengan status `DRAFT`. Langkah 3–6 membuka layar yang sama, bukan form kedua |
 | 7 | Rekening atau penugasan dulu | DOC-09 FD-23, DOC-11 SOP-23, DOC-10 §4.3 B5–B6: rekening dulu, lalu penugasan | DOC-09 FD-25, DOC-10 §3.10: project pemakai rekening harus sudah ditugaskan ke PT itu | Penugasan dulu, atau simpan keduanya dalam satu transaksi |
-| 8 | Pesan bila struktur membentuk siklus | DOC-10 §4.2 A3, DOC-11 SOP-25: ACC-VAL-020. Teksnya tentang akun dan Cost Center | DOC-06 DR-026: ACC-VAL-040 | ACC-VAL-040 |
-| 9 | Hak DBO | DOC-13 D-ORG-19 (8 Des 2026), DOC-25 K4 (16 Des 2026): DBO menyetujui dengan scope BU atau project yang dipegangnya | BR-019, DOC-06 §5.1: scope `ORG_UNIT` hanya memberi hak baca laporan. FD-09 hanya mengenal scope Company (DOC-24 WF-GAP-09) | Simpan scope `ORG_UNIT` untuk DBO di M9. Jalur persetujuannya menunggu OQ-WF-01 |
+| 9 | Cara sistem memberi hak setuju ke DBO | Sudah seragam (17 Des 2026): DBO menyetujui dokumen BU atau project yang dipegangnya (BR-019, D-ORG-19) | Belum ada jawaban: FD-09 hanya mengenal scope Company (DOC-24 WF-GAP-09) | Simpan scope `ORG_UNIT` untuk DBO di M9. Jalur persetujuannya menunggu OQ-WF-01 |
 | 10 | Tempat menyimpan CFG-P07 | DOC-09 FD-24, FR-052: CFG-P07 termasuk parameter grup, dengan tanggal berlaku | DOC-06 §5.10: `GROUP_PARAMETER` tidak punya kolom untuk tarif PPN. DOC-10 §4.2 A4 hanya menyebut CFG-P01–P06 | Tabel tarif tersendiri dengan `valid_from`. Minta System Analyst memperbarui ERD |
-| 11 | Rujukan yang sudah usang | DOC-09 FD-23: format NPWP **Perlu konfirmasi**. R-22.9: daftar final dimuat lewat CFG-O | DOC-25 A6 (16 Des 2026): NPWP 16 digit. DOC-10 §2.Q: daftar struktur di CFG-Q01 dan CFG-Q02, sedangkan CFG-O adalah akses dukungan platform | NPWP 16 digit. Muat struktur dari CFG-Q01 dan CFG-Q02 |
 
 ## 4. Yang belum ada di dokumen
 

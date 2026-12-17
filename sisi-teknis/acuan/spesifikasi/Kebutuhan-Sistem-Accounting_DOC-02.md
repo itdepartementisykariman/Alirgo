@@ -5,7 +5,7 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft untuk validasi stakeholder |
-| Versi | 0.8.6 |
+| Versi | 0.8.7 |
 | Tanggal | 17 Desember 2026 |
 | Bahasa | Indonesia |
 | Referensi pola | Perilaku core accounting mengikuti **ERPNext/Odoo sebagai acuan standar industri**, bukan sebagai platform (D-ORG-10): Company, Chart of Accounts, Fiscal Year, Cost Center, Accounting Dimensions, General Ledger, period closing, rekonsiliasi bank; penomoran voucher mengacu ERPNext/Odoo. Aplikasi dibangun sebagai monolith custom (D-02). |
@@ -30,6 +30,7 @@
 | 0.8.4 | 16-12-2026 | FR-008: aturan penambahan dan perubahan akun setelah go-live (DOC-25 TA-02). |
 | 0.8.5 | 16-12-2026 | Q-005: format NPWP/NITKU ditetapkan (audit 16 Des 2026). |
 | 0.8.6 | 17-12-2026 | FR-052: rentang parameter grup CFG-P01–P07 (P07 tarif PPN, sesuai DOC-10). |
+| 0.8.7 | 17-12-2026 | Indeks FR-PU-003 (P0), 004, 006 (dua tingkat), 007 (1161); BR-010 dan Q-010 (pattern ditetapkan); BR-019 pengecualian DBO (DOC-14 §3.68). |
 
 > Dokumen ini adalah baseline kebutuhan, bukan pernyataan kepatuhan terhadap standar akuntansi atau implementasi ERPNext. Yurisdiksi, standar akuntansi, kebijakan perusahaan, dan keputusan arsitektur yang belum diketahui ditandai sebagai **Asumsi** atau **Pertanyaan terbuka**.
 
@@ -361,16 +362,16 @@ Prioritas mengikuti DOC-18 (P0 go-live operasional, P1 segera setelah go-live, P
 |---|---|---|
 | FR-PU-001 | P0 | Material Request (pembelian/transfer) |
 | FR-PU-002 | P0 | Persetujuan MR oleh selain pengaju |
-| FR-PU-003 | P1 | Supplier Quotation dan pembanding |
-| FR-PU-004 | P0 | Purchase Order dengan Payment Terms dan pajak |
+| FR-PU-003 | P0 | Supplier Quotation dan pembanding (P0 sejak 15 Des 2026) |
+| FR-PU-004 | P0 | Purchase Order dengan Payment Terms (CBD/COD/TOP, tanpa DP) dan pajak |
 | FR-PU-005 | P0 | Kewajiban PO dan MR di atas CFG-PU02 |
-| FR-PU-006 | P0 | Persetujuan PO bertingkat (SPV; Manager di atas CFG-PU10; Dirut Grup di atas CFG-PU07) |
-| FR-PU-007 | P1 | Uang muka pemasok (1160) dan alokasinya |
+| FR-PU-006 | P0 | Persetujuan PO dua tingkat (SPV Procurement; Kepala Procurement bila ≥ CFG-PU10), tanpa tingkat Dirut (15 Des 2026) |
+| FR-PU-007 | P1 | Uang muka kontraktor untuk SPK (1161, kode usulan) dan alokasinya; PO material tanpa DP |
 | FR-PU-008 | P0 | Purchase Receipt bertahap dengan foto (D 1150 / K 2150) |
 | FR-PU-009 | P0 | Penerimaan barang FIXED_ASSET ke 1210 (penampung 2155) |
 | FR-PU-010 | P0 | Purchase Invoice (Accounting) dengan pencocokan tiga arah dan verifikasi |
 | FR-PU-011 | P0 | PI jasa/non-stok |
-| FR-PU-012 | P0 | Belanja langsung (kas kecil 1111 atau uang pribadi 2160) |
+| FR-PU-012 | P0 | Belanja langsung (kas kecil 1111, transfer, atau uang pribadi 2160) |
 | FR-PU-013 | P0 | Payment Entry pembayaran bertahap |
 | FR-PU-014 | P0 | Retur pembelian (PR retur, debit note) |
 | FR-PU-015 | P1 | Penutupan PO dan MR |
@@ -412,7 +413,7 @@ Prioritas mengikuti DOC-18 (P0 go-live operasional, P1 segera setelah go-live, P
 | FR-IN-011 | P1 | Umur stok dan barang lambat bergerak |
 | FR-IN-012 | P0 | Presisi qty dan nilai |
 
-Jumlah: 66 FR (MD 9, SL 15, PU 15, ST 15, IN 12) — 44 P0, 19 P1, 3 P2.
+Jumlah: 66 FR (MD 9, SL 15, PU 15, ST 15, IN 12) — 45 P0, 18 P1, 3 P2.
 
 ### 6.9 Bahasa antarmuka dan lokalisasi (multi-bahasa)
 
@@ -440,7 +441,7 @@ Ditetapkan 8 Des 2026 (BREQ-025). Bahasa sumber dan nama resmi semua menu, layar
 | BR-007 | Periode tertutup memblokir posting baru ke periode tersebut. Reopen memerlukan izin khusus, alasan, dan audit trail. |
 | BR-008 | Cost Center dan Accounting Dimensions adalah atribut analitis yang berbeda dari akun COA. Kewajiban dan validitas masing-masing dikonfigurasi; jangan mengasumsikan semua akun memakai semua dimensi. |
 | BR-009 | Penonaktifan master mencegah penggunaan baru sesuai aturan, tetapi tidak menghapus label maupun referensi dari transaksi historis. |
-| BR-010 | Nomor voucher unik per Company dan dihasilkan dari series per tipe voucher dengan periode reset yang dikonfigurasi (pola ERPNext Naming Series dan Odoo sequence). Nomor diberikan saat posting di dalam transaksi posting sehingga tidak ada celah; draft yang dibatalkan tidak pernah bernomor (FR-039; ERD §9). Default pattern per tipe voucher perlu dikonfirmasi Finance. |
+| BR-010 | Nomor voucher unik per Company dan dihasilkan dari series per tipe voucher dengan periode reset yang dikonfigurasi (pola ERPNext Naming Series dan Odoo sequence). Nomor diberikan saat posting di dalam transaksi posting sehingga tidak ada celah; draft yang dibatalkan tidak pernah bernomor (FR-039; ERD §9). Default pattern per tipe voucher ditetapkan 7 Des 2026 (CFG-G04). |
 | BR-011 | Self-approval, limit persetujuan, dan pemisahan tugas mengikuti kebijakan organisasi; jika diaktifkan, aturan diterapkan konsisten pada UI dan API. |
 | BR-012 | Setiap proses otomatis harus memiliki identitas service, source reference, correlation ID, dan jejak hasil yang dapat diaudit. |
 | BR-013 | Saldo laporan dihitung hanya dari posting efektif; draft/rejected/cancelled tidak ikut saldo GL. Reversal tercermin sesuai tanggal posting reversal yang sah. |
@@ -449,7 +450,7 @@ Ditetapkan 8 Des 2026 (BREQ-025). Bahasa sumber dan nama resmi semua menu, layar
 | BR-016 | Data bisnis setiap tenant disimpan pada schema database tersendiri dalam satu database bersama. Konteks schema ditentukan server untuk setiap transaksi; permintaan atau job tanpa konteks tenant yang sah ditolak. |
 | BR-017 | Setiap voucher harus seimbang **per project**. Selisih antar-project hanya boleh lewat akun Rekening antar-project yang saldonya nol di tingkat PT. |
 | BR-018 | PT hanya boleh memakai project yang ditugaskan kepadanya pada tanggal posting. |
-| BR-019 | Scope ORG_UNIT memberi hak baca laporan saja. Hak transaksi tetap per Company. Pengecualian: rekonsiliasi bank di scope Organisasi (BR-021). |
+| BR-019 | Scope ORG_UNIT memberi hak baca laporan saja. Hak transaksi tetap per Company. Pengecualian: (a) rekonsiliasi bank di scope Organisasi (BR-021); (b) langkah persetujuan DBO atas BU atau project yang dipegangnya (D-ORG-19). Mekanisme sistem untuk (b) menunggu OQ-WF-01. |
 | BR-020 | Laporan Project ke atas diberi label "laporan manajemen" sampai eliminasi antar-PT tersedia. |
 | BR-021 | Rekonsiliasi semua rekening bank semua PT dilakukan dan ditandatangani oleh role di scope Organisasi. |
 | BR-022 | Setiap baris jurnal akun bank wajib memilih rekening dan project yang terdaftar untuk rekening itu. |
@@ -537,7 +538,7 @@ Respons Accounting setidaknya memuat:
 |---|---|---|
 | Tenant/Identity/Access Management | Platform | Identitas tenant, pengguna, role, Company scope, autentikasi layanan |
 | Sales dan Billing | Sales (Quotation, SO, DN); SI dan PE milik Accounting (D-OPS-07) | Pendapatan, HPP saat DN, piutang, PPN CFG-P07, project dari header (DOC-18 §8) |
-| Procurement dan AP | Purchase (MR, PO, PR); PI dan PE milik Accounting (D-OPS-07) | Penerimaan ke 2150/2155, pencocokan tiga arah, utang, uang muka 1160, belanja langsung (DOC-18 §8) |
+| Procurement dan AP | Purchase (MR, PO, PR); PI dan PE milik Accounting (D-OPS-07) | Penerimaan ke 2150/2155, pencocokan tiga arah, utang, uang muka kontraktor 1161 (kode usulan), belanja langsung (DOC-18 §8) |
 | Inventory dan Gudang | Gudang/Stok dan Inventory (core monolith yang sama, D-ORG-10) | Valuasi rata-rata bergerak per item + gudang + project, HPP, penyesuaian 5230, repost, rekonsiliasi persediaan vs GL (DOC-18 §8, FR-IN-008) |
 | Payroll | Payroll | Ringkasan jurnal payroll, komponen biaya, kewajiban, dimensi |
 | Fixed Assets | Fixed Assets/Accounting | Akuisisi, depresiasi, disposal, akun dan periode |
@@ -597,7 +598,7 @@ Respons Accounting setidaknya memuat:
 | Q-007 | **Terjawab (FDD-12, R-05.4, BR-015):** kewajiban Cost Center ditentukan per akun (REQUIRED / OPTIONAL / NOT_ALLOWED); akun Laba Rugi default wajib, akun neraca default opsional. Satu baris memiliki satu Cost Center (kolom tetap `cost_center_id`) dan satu nilai per dimensi. Pertanyaan semula: apakah Cost Center wajib untuk seluruh akun, akun tertentu, atau transaksi tertentu? Apakah setiap baris hanya boleh memiliki satu Cost Center? | Menentukan validasi posting dan model alokasi. |
 | Q-008 | **Sebagian terjawab (D-01):** nilai dimensi berasal dari master yang telah didefinisikan dan satu baris memiliki satu nilai per dimensi (BR-015). Sisa: daftar dimensi awal, master yang boleh dirujuk, dan batas jumlah dimensi aktif. | Menentukan model konfigurasi, referential integrity, dan pelaporan. |
 | Q-009 | **Terjawab (D-ORG-09):** COA grup seragam untuk semua PT, dengan akun lokal yang wajib dipetakan ke akun grup. PT baru disalin dari template grup (FR-049). | Menentukan provisioning, governance, dan konsolidasi. |
-| Q-010 | **Terjawab (QD-005):** pola ERPNext/Odoo — series per Company + tipe voucher, reset per fiscal year/bulan, nomor diberikan saat posting tanpa celah (BR-010, FR-039). Sisa: default pattern per tipe voucher dan series untuk reversal. | Menentukan numbering service dan audit. |
+| Q-010 | **Terjawab (QD-005):** pola ERPNext/Odoo — series per Company + tipe voucher, reset per fiscal year/bulan, nomor diberikan saat posting tanpa celah (BR-010, FR-039). Default pattern per tipe voucher, termasuk reversal (`RV`), ditetapkan 7 Des 2026 (CFG-G04). | Menentukan numbering service dan audit. |
 | Q-011 | Apakah transaksi bertanggal mundur diperbolehkan? Siapa yang dapat mengubah tanggal posting, dan bagaimana backdating setelah tutup buku? | Menentukan kontrol periode dan audit. |
 | Q-012 | **Sebagian terjawab:** laporan manajemen multi-Company dibutuhkan (FR-043). Eliminasi tidak di fase pertama (D-ORG-04), penanda antar-PT dicatat sejak awal (FR-048). Sisa: kapan eliminasi dan currency translation dibutuhkan. | Menentukan struktur grup dan proses closing tambahan. |
 | Q-013 | Berapa target tenant, Company per tenant, transaksi harian, puncak posting, ukuran GL, dan SLA? | Menentukan kapasitas, performa, strategi partitioning, dan target NFR final. |

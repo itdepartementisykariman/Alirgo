@@ -2,7 +2,7 @@
 
 Tabel yang dibuat di M14: permintaan (`MATERIAL_REQUEST`), penawaran, pesanan, penerimaan, dan langkah persetujuannya. Belanja langsung tidak punya tabel sendiri. Dokumen itu adalah `PURCHASE_INVOICE` dengan `is_direct_purchase = true`, di [faktur-pembayaran](../faktur-pembayaran/data.md).
 
-Yang bisa berubah: bentuk `DOCUMENT_APPROVAL` ([terbuka 1](terbuka.md#1-keputusan-yang-memblokir)), nilai `material_request_type` dan arti `estimated_total` ([terbuka 6](terbuka.md#3-pertentangan-antar-dokumen), [12](terbuka.md#3-pertentangan-antar-dokumen)). Kolom status kirim PO dan kota pada harga belum ada ([terbuka 4](terbuka.md#2-ketergantungan-antar-milestone)).
+Yang bisa berubah: bentuk `DOCUMENT_APPROVAL` ([terbuka 1](terbuka.md#1-keputusan-yang-memblokir)), dan nilai `material_request_type` ([terbuka 12](terbuka.md#3-pertentangan-antar-dokumen)). Kolom status kirim PO dan kota pada harga belum ada ([terbuka 4](terbuka.md#2-ketergantungan-antar-milestone)).
 
 Kolom audit standar (`created_at`, `created_by`, `updated_at`, `updated_by`, `row_version`) ada di semua tabel yang dapat diubah dan tidak digambar.
 
@@ -21,7 +21,7 @@ erDiagram
         string material_request_type "PURCHASE|TRANSFER|ISSUE"
         uuid warehouse_id FK "gudang tujuan default"
         boolean is_auto_reorder "dibuat dari ITEM_REORDER"
-        decimal estimated_total "untuk ambang approval CFG-PU02"
+        decimal estimated_total "perkiraan nilai, bukan ambang approval"
         string status "DRAFT|SUBMITTED|CANCELLED"
         string approval_status "NOT_REQUIRED|PENDING|APPROVED|REJECTED"
         string fulfilment_status "PENDING|PARTIALLY_ORDERED|ORDERED|TRANSFERRED|ISSUED|STOPPED"

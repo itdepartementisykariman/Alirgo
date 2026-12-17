@@ -61,7 +61,7 @@ _FD-25_
 | Field rekening | Tipe | Wajib | Aturan |
 |---|---|---|---|
 | Company (PT) | Lookup | Ya | Rekening dimiliki satu PT |
-| Bank, nomor rekening | Teks | Ya | Unik per Company [⚠6](terbuka.md#3-pertentangan-antar-dokumen) |
+| Bank, nomor rekening | Teks | Ya | Unik per bank di seluruh grup, karena satu rekening hanya dimiliki satu PT (DOC-25 A5, 16 Des 2026) |
 | Mata uang | ISO 4217 | Ya | Sama dengan mata uang dasar Company (AD-004) |
 | Akun GL | Lookup akun posting tipe BANK | Ya | Milik Company yang sama [⚠15](terbuka.md#4-yang-belum-ada-di-dokumen) |
 | Project pemakai | Daftar (turunan penugasan PT–Project) | Ya | Satu atau lebih; rekening dengan > 1 project ditandai "bersama" [⚠10](terbuka.md#3-pertentangan-antar-dokumen) |
@@ -137,7 +137,7 @@ _FD-27_
 
 | Kejadian | Penerima | Kanal |
 |---|---|---|
-| Saldo project mendekati negatif / negatif (ACC-WARN-001/002) | GROUP_TREASURY, Finance PT terkait, PROJECT_FINANCE project terkait | In-app (email untuk negatif) |
+| Saldo project mendekati negatif / negatif (ACC-WARN-001/002) | GROUP_TREASURY, Finance PT terkait, PROJECT_FINANCE project terkait | In-app (email untuk saldo negatif menunggu GAP-05, CFG-N04) |
 | Rekonsiliasi siap ditandatangani | Pemegang `bank.reconciliation.sign` selain penyiap (bila SOD-09 aktif) | In-app |
 | Draft jurnal dari rekening koran menunggu posting (CFG-P01 = `PREPARE`) | Finance PT terkait | In-app |
 | Impor rekening koran selesai | Pengimpor | In-app |

@@ -19,7 +19,7 @@
 | C. Laporan berjenjang dan scope baca | **Sebagian** | Neraca, Laba Rugi, Neraca Saldo, Buku Besar, dan matriks siap. "Bank & Rekening Koran" menunggu M11 ([terbuka 3](terbuka.md#2-ketergantungan-antar-milestone)). Hak membuka voucher belum pasti ([terbuka 9](terbuka.md#3-pertentangan-antar-dokumen)) |
 | D. Dashboard Konsol Grup | **Sebagian** | Tab 1, Tab 3, dan KPI laba rugi siap. Tab 2 dan KPI bank menunggu M11 ([terbuka 3](terbuka.md#2-ketergantungan-antar-milestone)) |
 
-**Di luar modul ini:** saldo akun di layar COA, SCR-04 ([akun-dimensi](../akun-dimensi/spec.md), FD-31); rekonsiliasi dan mesin pencocokan rekening koran ([bank](../bank/spec.md), M11); laporan stok dan nilai persediaan, SCR-55 ([stok](../stok/spec.md), M16); tutup buku ([tutup-buku](../tutup-buku/spec.md), M7). Laporan penjualan dan pembelian belum punya layar ([terbuka 2](terbuka.md#1-keputusan-yang-memblokir)). Definisi laporan kustom, SCR-26, adalah P1 ([terbuka 7](terbuka.md#3-pertentangan-antar-dokumen)). Laporan arus kas ([terbuka 11](terbuka.md#3-pertentangan-antar-dokumen)) dan konsolidasi dengan eliminasi (OQ-FIN-21) tidak dibangun.
+**Di luar modul ini:** saldo akun di layar COA, SCR-04 ([akun-dimensi](../akun-dimensi/spec.md), FD-31); rekonsiliasi dan mesin pencocokan rekening koran ([bank](../bank/spec.md), M11); laporan stok dan nilai persediaan, SCR-55 ([stok](../stok/spec.md), M16); tutup buku ([tutup-buku](../tutup-buku/spec.md), M7). Laporan penjualan dan pembelian belum punya layar ([terbuka 2](terbuka.md#1-keputusan-yang-memblokir)). Definisi laporan kustom, SCR-26, adalah P1 (FDD-08). Laporan arus kas (BREQ-028, masih usulan) dan konsolidasi dengan eliminasi (OQ-FIN-21) tidak dibangun.
 
 ## Kebutuhan
 
@@ -63,14 +63,14 @@ _FD-15_
 
 **Referensi:** FR-028–FR-031, BR-013, SD-07.
 
-**Filter bersama:** Company aktif, rentang tanggal atau periode, akun (termasuk turunan), Cost Center (termasuk turunan), dimensi (pemilih tag, multi-nilai, termasuk turunan), tipe voucher, status = POSTED (tetap). [⚠1](terbuka.md#1-keputusan-yang-memblokir) [⚠4](terbuka.md#3-pertentangan-antar-dokumen) [⚠5](terbuka.md#3-pertentangan-antar-dokumen)
+**Filter bersama:** Company aktif, rentang tanggal atau periode, akun (termasuk turunan), Cost Center (termasuk turunan), dimensi (pemilih tag, multi-nilai, termasuk turunan), tipe voucher, status = POSTED dan REVERSED (tetap; R-10.4). [⚠1](terbuka.md#1-keputusan-yang-memblokir) [⚠5](terbuka.md#3-pertentangan-antar-dokumen)
 
 | Laporan | Kolom/isi | Catatan |
 |---|---|---|
 | General Ledger (SCR-16) | Per akun: saldo awal; baris tanggal posting, nomor voucher, tipe, deskripsi, Cost Center, dimensi, debit, kredit, saldo berjalan; saldo akhir | Klik nomor voucher → Voucher form |
 | Trial Balance (SCR-17) | Akun (hierarki), saldo awal D/K, mutasi D/K, saldo akhir D/K; total | Opsi tampilkan saldo nol, tingkat hierarki; total debit = total kredit |
-| Laba Rugi (SCR-18) | Hierarki akun INCOME/EXPENSE, nilai periode, laba/rugi bersih [⚠7](terbuka.md#3-pertentangan-antar-dokumen) [⚠18](terbuka.md#4-yang-belum-ada-di-dokumen) | Perbandingan periode sebelumnya P1 |
-| Neraca (SCR-18) | Hierarki ASSET/LIABILITY/EQUITY per tanggal, termasuk laba berjalan tahun ini [⚠7](terbuka.md#3-pertentangan-antar-dokumen) [⚠18](terbuka.md#4-yang-belum-ada-di-dokumen) | Aset = Liabilitas + Ekuitas + laba berjalan |
+| Laba Rugi (SCR-18) | Hierarki akun INCOME/EXPENSE, nilai periode, laba/rugi bersih [⚠18](terbuka.md#4-yang-belum-ada-di-dokumen) | Perbandingan periode sebelumnya P1 |
+| Neraca (SCR-18) | Hierarki ASSET/LIABILITY/EQUITY per tanggal, termasuk laba berjalan tahun ini [⚠18](terbuka.md#4-yang-belum-ada-di-dokumen) | Aset = Liabilitas + Ekuitas + laba berjalan |
 | Dimension Analysis (SCR-19) | Pivot: baris = nilai dimensi/Cost Center; kolom = akun atau kelompok akun; nilai = mutasi [⚠1](terbuka.md#1-keputusan-yang-memblokir) [⚠3](terbuka.md#2-ketergantungan-antar-milestone) | Total dapat direkonsiliasi ke Trial Balance tanpa filter (AC-031b) |
 
 **Rantai drill-down:** angka laporan → daftar GL entry (filter sama) → Voucher form → dokumen sumber (bila user memiliki izin di modul operasional ERP; bila tidak, hanya referensi sumber yang tampil).
@@ -105,7 +105,7 @@ _FD-28_
 | Node | Isi laporan |
 |---|---|
 | Organisasi / BU | Gabungan semua PT, filter `project ∈ turunan(node)`; tidak ada subtotal Sub BU (D-ORG-16) [⚠16](terbuka.md#4-yang-belum-ada-di-dokumen) |
-| Project | Gabungan semua PT yang ditugaskan, filter `project ∈ {node beserta sub-project-nya}` (R-22.8) [⚠6](terbuka.md#3-pertentangan-antar-dokumen) [⚠15](terbuka.md#4-yang-belum-ada-di-dokumen) |
+| Project | Gabungan semua PT yang ditugaskan, filter `project ∈ {node beserta sub-project-nya}` (R-22.8) [⚠15](terbuka.md#4-yang-belum-ada-di-dokumen) |
 | PT utuh | Buku besar Company, semua project (laporan statutory PT) |
 | Porsi PT di satu project | GL Company, filter `project = X` |
 
@@ -116,7 +116,7 @@ _FD-28_
 | R-28.1 | Total node = jumlah anak-anaknya; Neraca setiap node seimbang (konsekuensi BR-017). [⚠15](terbuka.md#4-yang-belum-ada-di-dokumen) |
 | R-28.2 | Scope baca ORG_UNIT berlaku untuk layar, drill-down, ekspor, dan job; data di luar scope tidak dihitung dan tidak dapat diakses langsung (NFR-017, ACC-VAL-014). [⚠9](terbuka.md#3-pertentangan-antar-dokumen) [⚠16](terbuka.md#4-yang-belum-ada-di-dokumen) |
 | R-28.3 | Data PT yang ikut project di luar scope hanya dihitung sebatas porsi project dalam scope; layar menampilkan keterangan bahwa sebagian project PT berada di luar scope. |
-| R-28.4 | Laporan tingkat Project ke atas berlabel "Laporan manajemen, belum dieliminasi antar-PT" (BR-020); nilai antar-PT dapat difilter memakai penanda PT lawan (FR-048). [⚠12](terbuka.md#3-pertentangan-antar-dokumen) |
+| R-28.4 | Laporan tingkat Project ke atas berlabel "Laporan manajemen, belum dieliminasi antar-PT" (BR-020); nilai antar-PT dapat difilter memakai penanda PT lawan (FR-048). |
 | R-28.5 | Laporan menampilkan status kelengkapan: jumlah PT terkait yang periodenya sudah CLOSED dan rekonsiliasinya SIGNED. [⚠3](terbuka.md#2-ketergantungan-antar-milestone) |
 | R-28.6 | Finance PT (scope Company) melihat seluruh project PT-nya, tetapi tidak melihat laporan gabungan Project/BU (D-ORG-09). |
 | R-28.7 | Laporan tingkat Organisasi untuk seluruh PT memakai saldo agregat per (Company, periode, akun, project) agar memenuhi NFR-018; bila melebihi batas interaktif, dialihkan ke ekspor (R-15.2). [⚠8](terbuka.md#3-pertentangan-antar-dokumen) |
@@ -211,7 +211,7 @@ Pesan selalu tampil sebagai kode + teks, lewat kunci terjemahan. Tanda — berar
 |---|---|---|
 | AC-028a | FR-028, P0 | Given filter Company/periode/account/dimensi valid, when laporan dijalankan, then hasil hanya memuat baris dalam scope dan filter tersebut. |
 | AC-028b | FR-028, P0 | Given Trial Balance mencakup akun dan periode yang sama, when total debit/kredit dibandingkan, then hasil seimbang sesuai aturan. |
-| AC-029a | FR-029, P0 | Given pemetaan COA valid, when laporan dijalankan, then saldo akun dikelompokkan ke baris laporan yang telah disetujui. [⚠7](terbuka.md#3-pertentangan-antar-dokumen) |
+| AC-029a | FR-029, P0 | Given pemetaan COA valid, when laporan dijalankan, then saldo akun dikelompokkan ke baris laporan yang telah disetujui. |
 | AC-029b | FR-029, P0 | Given nilai baris laporan dipilih, when ditelusuri, then sumber saldo dapat direkonsiliasi ke GL entries. |
 | AC-030a | FR-030, P0 | Given nilai agregat dipilih, when drill-down dilakukan, then filter Company/periode dan akses tetap dipertahankan pada setiap tingkat. |
 | AC-030b | FR-030, P0 | Given tidak ada akses terhadap dokumen sumber, when drill-down melewati batas izin, then detail sensitif disembunyikan atau akses ditolak. [⚠9](terbuka.md#3-pertentangan-antar-dokumen) |
@@ -221,7 +221,7 @@ Pesan selalu tampil sebagai kode + teks, lewat kunci terjemahan. Tanda — berar
 | AC-032b | FR-032, P1 | Given pengguna tidak berwenang terhadap suatu Company, when export dibuat, then data Company tersebut tidak ada pada file. |
 | AC-043a | FR-043, P0 | Given laporan sebuah BU, when dibandingkan dengan jumlah laporan project di bawahnya, then totalnya sama. |
 | AC-043b | FR-043, P0 | Given laporan node mana pun, when Neraca dijalankan, then Neraca seimbang dan setiap angka dapat di-drill sampai jurnal. |
-| AC-043c | FR-043, P0 | Given laporan Project ke atas, when ditampilkan atau diekspor, then diberi label "laporan manajemen, belum dieliminasi". [⚠12](terbuka.md#3-pertentangan-antar-dokumen) |
+| AC-043c | FR-043, P0 | Given laporan Project ke atas, when ditampilkan atau diekspor, then diberi label "Laporan manajemen, belum dieliminasi antar-PT". |
 | AC-044a | FR-044, P0 | Given pengguna scope BU 2, when meminta laporan BU 3 atau Organisasi lewat UI, API, atau ekspor, then akses ditolak. |
 | AC-044b | FR-044, P0 | Given PT di BU 2 juga ikut project di BU 3, when Kepala BU 2 membuka PT tersebut, then porsi project BU 3 tidak dihitung dan mutasi rekening korannya disamarkan. |
 | AC-053a | FR-053, P0 | Given pengguna scope BU 2, when membuka SCR-35, then pohon dimulai dari BU 2, node di atasnya tampil terkunci, dan total setiap kolom anak sama dengan total node. |
@@ -245,7 +245,7 @@ Pesan selalu tampil sebagai kode + teks, lewat kunci terjemahan. Tanda — berar
 | BR-013 | Saldo laporan dihitung hanya dari posting efektif; draft/rejected/cancelled tidak ikut saldo GL. Reversal tercermin sesuai tanggal posting reversal yang sah. |
 | BR-014 | Nilai dimensi dan Cost Center harus memenuhi scope Company/tenant serta tanggal efektif jika aturan validitas berbasis tanggal diberlakukan. |
 | BR-017 | Setiap voucher harus seimbang **per project**. Selisih antar-project hanya boleh lewat akun Rekening antar-project yang saldonya nol di tingkat PT. |
-| BR-019 | Scope ORG_UNIT memberi hak baca laporan saja. Hak transaksi tetap per Company. Pengecualian: rekonsiliasi bank di scope Organisasi (BR-021). |
+| BR-019 | Scope ORG_UNIT memberi hak baca laporan saja. Hak transaksi tetap per Company. Pengecualian: (a) rekonsiliasi bank di scope Organisasi (BR-021); (b) langkah persetujuan DBO atas BU atau project yang dipegangnya (D-ORG-19). Mekanisme sistem untuk (b) menunggu OQ-WF-01. |
 | BR-020 | Laporan Project ke atas diberi label "laporan manajemen" sampai eliminasi antar-PT tersedia. |
 | BR-021 | Rekonsiliasi semua rekening bank semua PT dilakukan dan ditandatangani oleh role di scope Organisasi. |
 | SOD-09 | Penyiap rekonsiliasi bank tidak dapat menandatangani rekonsiliasi yang sama. Aktif bila CFG-P03 = Tidak. |

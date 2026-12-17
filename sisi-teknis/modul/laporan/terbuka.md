@@ -34,17 +34,14 @@ Graf DOC-12 §9 tidak mewajibkan M6 sebelum M5, atau M7 dan M11 sebelum M10.
 
 ## 3. Pertentangan antar-dokumen
 
+Nomor yang tidak ada di tabel sudah dikoreksi di dokumen acuan pada 17 Des 2026 (DOC-14 §3.68).
+
 | No | Topik | Dokumen A | Dokumen B | Default sementara |
 |---|---|---|---|---|
-| 4 | Status voucher yang dihitung | DOC-09 FD-15: status = `POSTED` (tetap) | DOC-09 R-10.4 dan DOC-11 SOP-12: `POSTED` dan `REVERSED` | Keduanya dihitung. Bila hanya `POSTED`, voucher yang sudah dibalik hilang dari laporan sedangkan pembaliknya tetap masuk, sehingga saldonya salah |
 | 5 | Layar yang punya pemilih node | DOC-09 §4.2: SCR-16–SCR-19 dan SCR-33 | DOC-09 FDD-10: SCR-33. FD-15: filter Company aktif | Pemilih node di SCR-33 dan SCR-35. SCR-16–SCR-19 memakai Company aktif, tetapi menerima filter node saat dibuka lewat drill-down, karena Kepala BU tidak punya scope Company |
-| 6 | Saldo sub-project | DOC-09 R-22.8 dan FD-28: selalu ikut project induk | DOC-11 SOP-12: pengguna mencentang "termasuk sub-project" | Selalu ikut. Pilihan centang hanya di penjelajah COA (FD-31) |
-| 7 | Susunan Laba Rugi dan Neraca | DOC-09 FDD-08 (ditetapkan 7 Des 2026): dari hierarki COA. Definisi Laporan kustom (SCR-26) P1 | DOC-06 §14.2 QD-011: masih Open. AC-029a: "baris laporan yang telah disetujui". DOC-12 §5 memasukkan SCR-26 ke FD-15, padahal SCR-26 belum punya FD | Hierarki COA. Dari tabel di [data.md](data.md), buat `REPORT_EXPORT_JOB` saja. Tiga tabel definisi laporan ditunda ke P1 |
-| 8 | Saldo ringkasan dan waktu data | DOC-09 R-28.7 dan DOC-13 §3.11: grain tanpa Cost Center. R-29.9: laporan besar memakai snapshot berkala | DOC-06 D-03 dan DOC-17 §5.3: grain dengan Cost Center, diperbarui saat posting (7 Des 2026). Tidak ada tabel snapshot | Ikuti DOC-06. Tanpa snapshot. "Data per" berisi waktu data dibaca |
+| 8 | Snapshot untuk laporan besar | R-29.9, D-ORG-11, Q-015: laporan besar boleh dari snapshot berkala | DOC-06 dan DOC-17 §5.3: tidak ada tabel snapshot. Saldo ringkasan diperbarui saat posting, dengan grain termasuk Cost Center | Tanpa snapshot. "Data per" berisi waktu data dibaca |
 | 9 | Kepala BU dan Finance Project membuka voucher | DOC-09 §3.3 dan DOC-22 §E.4: punya `voucher.view` | BR-019: scope ini hanya hak baca laporan. Tabel role DOC-10 §2.J: hanya `report.view` dan `report.export` | Boleh membuka voucher, hanya baca. Baris project di luar scope disembunyikan dan diberi keterangan (AC-030b) |
 | 10 | Role CFO Grup | DOC-09 FD-29: ada, dan dapat menandatangani rekonsiliasi bila ditunjuk. DOC-15 §4.2: hanya melihat | DOC-09 §3.1 dan CFG-J07: tidak ada role ini. `bank.reconciliation.sign` hanya milik `GROUP_TREASURY` | Pakai `BU_HEAD` dengan scope node Organisasi, hanya baca, tanpa tanda tangan |
-| 11 | Laporan arus kas | DOC-25 §2 AL-35: arus kas sudah P0 | DOC-23 FIN-G-08: tidak ada laporan arus kas. DOC-01 BREQ-028: Should, masih usulan. FD-15 tidak memuatnya | Tidak dibangun sampai ada keputusan |
-| 12 | Teks label laporan manajemen | DOC-09 R-28.4 dan R-29.8, AC-053c: "Laporan manajemen, belum dieliminasi antar-PT" | DOC-03 AC-043c dan DOC-11 SOP-12: "laporan manajemen, belum dieliminasi" | Teks R-28.4 |
 
 ## 4. Yang belum ada di dokumen
 

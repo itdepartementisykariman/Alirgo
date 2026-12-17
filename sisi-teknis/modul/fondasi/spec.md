@@ -66,7 +66,7 @@ Dijalankan sekali per tenant, berlaku untuk semua Company di tenant itu.
 | | Presisi kurs | 0–9 | 9 | CFG-A02 |
 | 2. Pembulatan | Metode pembulatan | `HALF_UP`, `HALF_EVEN` | `HALF_UP` | CFG-A03 |
 | | Toleransi keseimbangan | ≥ 0 | 0 | CFG-A04 |
-| 3. Round-off | Batas round-off otomatis [⚠8](terbuka.md#3-pertentangan-antar-dokumen) | ≥ 0 | 1 unit terkecil × jumlah baris | CFG-A05 |
+| 3. Round-off | Batas round-off otomatis | ≥ 0 | 1 unit terkecil × jumlah baris | CFG-A05 |
 | | Origin yang boleh round-off otomatis | `INTEGRATION`, `SYSTEM`, `IMPORT`, `MANUAL` | `INTEGRATION`, `SYSTEM` | CFG-A06 |
 | 4. Ringkasan | Peringatan penguncian dan tombol **Selesaikan Setup** | | | |
 
@@ -102,7 +102,7 @@ stateDiagram-v2
 | Cost Center round-off [⚠7](terbuka.md#3-pertentangan-antar-dokumen) | Lookup Cost Center | Bila akun round-off mewajibkan | |
 | Cost Center default | Lookup Cost Center | Sebelum aktif | Cost Center posting milik Company |
 | Akun default per peran | Read-only | Peran wajib: sebelum aktif | Diubah di SCR-58, bukan di sini |
-| Status [⚠6](terbuka.md#3-pertentangan-antar-dokumen) | `DRAFT`, `ACTIVE`, `INACTIVE` | Ya | Company baru berstatus `DRAFT` |
+| Status | `DRAFT`, `ACTIVE`, `INACTIVE` | Ya | Company baru berstatus `DRAFT` |
 
 **Kebijakan** (berlaku sejak tanggal efektif, riwayatnya disimpan):
 
@@ -135,7 +135,7 @@ stateDiagram-v2
 | Kode | Aturan |
 |---|---|
 | R-03.2 | Isi kode, tanggal mulai, dan tanggal akhir. Fiscal year dalam satu Company tidak boleh tumpang tindih (ACC-VAL-002). |
-| R-03.3 | **Buat Periode** membuat periode bulanan untuk seluruh rentang fiscal year. Periode baru berstatus `OPEN`. Periode non-bulanan tidak dibangun di M1 [⚠10](terbuka.md#3-pertentangan-antar-dokumen). |
+| R-03.3 | **Buat Periode** membuat periode bulanan untuk seluruh rentang fiscal year. Periode baru berstatus `OPEN`. Pola lain sudah disetujui, tetapi layarnya belum dirancang, jadi tidak dibangun di M1 [⚠10](terbuka.md#3-pertentangan-antar-dokumen). |
 | R-03.4 | Rentang periode tidak dapat diubah bila sudah ada voucher di dalamnya. |
 
 | Parameter | Default |
@@ -151,7 +151,7 @@ Validasi tanggal posting terhadap periode (FR-024) dipakai semua modul, jadi bua
 
 | Kode | Aturan |
 |---|---|
-| R-19.1 | Identitas user berasal dari IAM. Layar ini mengatur role, scope, masa berlaku, dan status. Scope: `TENANT`, `COMPANY`, atau `ORG_UNIT` [⚠12](terbuka.md#3-pertentangan-antar-dokumen). |
+| R-19.1 | Identitas user berasal dari IAM. Layar ini mengatur role, scope, masa berlaku, dan status. Scope: `TENANT`, `COMPANY`, atau `ORG_UNIT`. |
 | R-19.2 | Kombinasi yang melanggar SOD-05 ditolak. Kombinasi yang perlu diawasi (SOD-07) menampilkan peringatan. |
 | R-19.3 | Setiap perubahan tercatat dengan nilai sebelum dan sesudah. |
 | R-19.4 | Laporan **Hak akses per user** dapat diekspor untuk review akses berkala. |

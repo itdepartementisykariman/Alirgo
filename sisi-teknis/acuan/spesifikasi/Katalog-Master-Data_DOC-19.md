@@ -5,7 +5,7 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Ditetapkan (7 Des 2026, penerapan usulan); kode akun §6 berstatus Usulan (16 Des 2026); OQ-OPS-11 ditutup 16 Des 2026 |
-| Versi | 0.5.5 |
+| Versi | 0.5.6 |
 | Tanggal | 17 Desember 2026 |
 | Pemilik | System Analyst / Functional Consultant |
 | Pembaca | Product Owner, Finance, tim Sales/Purchasing/Gudang, Engineering, Data Owner |
@@ -138,7 +138,7 @@ Kolom **Tingkat**: P = Platform, G = Grup, PT = per Company. Kolom **Prioritas**
 | MD-084 | Quality Inspection Template | Stock/Purchase | G | Quality Inspection Template | Quality Control Point (modul QC) | P2 | Parameter pemeriksaan mutu saat terima/kirim |
 | MD-085 | Driver & Vehicle | Stock | G | Driver, Vehicle | Fleet | P2 | Pengemudi dan kendaraan untuk Delivery Trip |
 | MD-086 | Gudang project (penanda) | Stock | PT | (custom) | (custom) | P0 | Daftar project yang boleh memakai gudang; diturunkan dari penugasan PT–Project (mirip R-BANK-02) |
-| MD-087 | Alasan penyesuaian stok | Stock | G | — (pakai remarks) | Scrap reason / Inventory adjustment reason | P1 | Alasan opname/penyesuaian (hilang, rusak, kedaluwarsa, salah hitung) dengan akun beban terkait |
+| MD-087 | Alasan penyesuaian stok | Stock | G | — (pakai remarks) | Scrap reason / Inventory adjustment reason | P0 | Alasan opname/penyesuaian (hilang, rusak, kedaluwarsa, salah hitung) dengan akun beban terkait |
 
 ### 3.6 Parameter modul (konfigurasi, bukan master)
 
@@ -286,7 +286,7 @@ Semuanya pohon (parent_id + is_group), node grup tidak dapat dipilih di dokumen.
 
 | Master | Default yang diwarisi |
 |---|---|
-| Customer Group | price list, payment terms, akun piutang per PT, credit limit per PT |
+| Customer Group | price list, payment terms, akun piutang per PT (batas kredit hanya per pelanggan per PT, tidak diwarisi; QD-OPS-16) |
 | Supplier Group | payment terms, akun utang per PT |
 | Territory | (tidak ada default akuntansi); target penjualan P2 |
 | Sales Person | atasan (parent), persen komisi (P2), pengguna aplikasi terkait |
@@ -310,7 +310,7 @@ Semuanya pohon (parent_id + is_group), node grup tidak dapat dipilih di dokumen.
 | warehouse_name | teks | W | | warehouse_name | name |
 | company_id | FK COMPANY | W | **Dikunci** setelah ada mutasi stok (D-OPS-03) | company | company_id |
 | parent_id / is_group | | W | Gudang grup tidak menyimpan stok; stok hanya di node daun | parent_warehouse, is_group | location_id (parent), usage = view |
-| warehouse_type_id | FK MD-081 | W | STORAGE / TRANSIT / DAMAGED / CONSIGNMENT | warehouse_type | usage (internal, transit, inventory) |
+| warehouse_type_id | FK MD-081 | W | STORAGE / TRANSIT / DAMAGED / CONSIGNMENT / LOANABLE (barang pinjaman, OQ-OPS-08) | warehouse_type | usage (internal, transit, inventory) |
 | stock_account_id | FK ACCOUNT | | Akun persediaan; default 1150 (dapat dipecah per gudang) | account | property_stock_valuation_account_id (kategori) |
 | default_project_id | FK ORG_UNIT | | Project default untuk dokumen dari gudang ini | — (custom) | — |
 | allowed_project_ids | turunan | | Project yang ditugaskan ke PT pemilik (MD-086) | — | — |
@@ -538,3 +538,4 @@ OQ-OPS-13–22 (DOC-18 §14.3) juga ditutup pada tanggal yang sama; lihat DOC-18
 | 0.5.3 | 16 Desember 2026 | §8 permission opname: ACCOUNTING_MANAGER dan stock_reconciliation.verify (DOC-25 TA-07b). |
 | 0.5.4 | 16 Desember 2026 | Penyelarasan audit 16 Des 2026: pemetaan GFC clubs ke dimensi Cabang, catatan uang muka pelanggan. |
 | 0.5.5 | 17 Desember 2026 | `direct_purchase.approve`: APPROVER pada langkah DBO non-PO jenis biaya (DOC-25 K4). |
+| 0.5.6 | 17 Desember 2026 | MD-087 menjadi P0; batas kredit tidak diwarisi dari Customer Group; tipe gudang LOANABLE (DOC-14 §3.68). |

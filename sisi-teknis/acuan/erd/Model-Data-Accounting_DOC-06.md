@@ -5,7 +5,7 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft untuk review Architecture, Finance, dan Engineering |
-| Versi | 0.8.3 |
+| Versi | 0.8.4 |
 | Tanggal | 17 Desember 2026 |
 | Tingkat model | Logis; target DBMS PostgreSQL — **Ditetapkan (7 Des 2026, penerapan usulan)**, Solution Blueprint T2 |
 | Sumber | `Kebutuhan-Sistem-Accounting_DOC-02.md` (§4, §7, §8), `Kebutuhan-Bisnis_DOC-01.md`, `Alur-Proses-Lama-dan-Baru_DOC-05.md`, `User-Story-dan-Kriteria-Uji_DOC-03.md`, `Matriks-Keterlacakan_DOC-04.md`, `Struktur-Organisasi_DOC-13.md` (struktur organisasi berjenjang, rekening bank, rekonsiliasi) |
@@ -29,6 +29,7 @@
 | 0.8.1 | 10-12-2026 | Nomor versi dihapus dari rujukan ke dokumen lain (baris Sumber); versi terkini dibaca di DOC-14 §1 sesuai aturan rujukan DOC-21 §4. Isi dan blok `erDiagram` tidak berubah dari 0.8. |
 | 0.8.2 | 16-12-2026 | BANK_ACCOUNT: atribut `bank_code`, `bank_branch`, dan `account_holder_name` (usulan; audit DOC-25 §8, keputusan A5 satu rekening = satu PT). |
 | 0.8.3 | 17-12-2026 | Audit arsitektur: nama PK yang bentrok diganti (MC-11: CLOSE_CHECKLIST_TEMPLATE/ITEM, JOURNAL_TEMPLATE, USER_ROLE_ASSIGNMENT, PT_PROJECT_ASSIGNMENT, VOUCHER_STATUS_HISTORY, ORG_UNIT_PARENT_HISTORY, PLATFORM_AUDIT_EVENT, PERIOD_STATUS_EVENT) beserta FK-nya; MC-12 kolom dimensi `project` vs `project_id`; tabel area subjek melengkapi COMPANY_DEFAULT_ACCOUNT, ORG_UNIT_PARENT_HISTORY, JOURNAL_TEMPLATE, JOURNAL_TEMPLATE_LINE. GROUP_PARAMETER: CFG-P01–P07. |
+| 0.8.4 | 17-12-2026 | Status COMPANY (+DRAFT) dan ORG_UNIT (ACTIVE/INACTIVE); indeks dimensi di luar transaksi; D-01b, QD-005, QD-011, QD-013, dan batas round-off ditutup sesuai keputusan 7 Des 2026; DR-018 dan scope ORG_UNIT memuat pengecualian DBO; `setup.manage`; RP-003 diperbaiki agar tabel terbaca (DOC-14 §3.68). |
 
 > ERD ini menurunkan model data konseptual pada spesifikasi sistem §8 menjadi entitas, atribut, kunci, kardinalitas, dan kendala integritas. Keputusan yang masih terbuka ditandai **Perlu konfirmasi**. Kolom yang bergantung pada keputusan terbuka (misalnya multi-currency) dimodelkan sebagai *nullable/reserved*.
 
@@ -310,7 +311,7 @@ Catatan:
 - **Bahasa (v0.7, FR-060–FR-065, FSD FD-42):** `TENANT.default_locale` dan `APP_USER.preferred_locale` menentukan bahasa antarmuka. Teks antarmuka (menu, layar, pesan) **tidak** disimpan di database; katalog terjemahan dirilis bersama aplikasi (R-42.11). TRANSLATION (P1) hanya untuk nama alternatif data master; tanpa FK fisik ke record karena polimorfik, divalidasi service. Unik per (`entity_type`, `record_id`, `field_name`, `locale_code`). AUDIT_EVENT menyimpan kode pesan dan parameter, bukan teks (R-42.5).
 - Service account modul operasional ERP dimodelkan sebagai APP_USER `is_service_account = true` sehingga scope Company memakai mekanisme yang sama (BR-012).
 - Pemisahan tugas (FR-018) ditegakkan melalui permission per aksi (`voucher.create`, `voucher.approve`, `voucher.post`, `period.close`, `period.reopen`, `setup.change_precision`) dan aturan self-approval pada ACCOUNTING_POLICY. SOD-08 dan SOD-09 (v0.3) diaktifkan oleh GROUP_PARAMETER (§5.10).
-- **Scope ORG_UNIT (v0.3, FR-044, BR-019):** memberi hak **baca laporan** atas baris GL semua PT yang `project ∈ turunan(org_unit_id)` menurut ORG_UNIT_CLOSURE. Hak transaksi tetap per scope COMPANY. Pengecualian: role `GROUP_TREASURY` pada node Organisasi memegang permission rekonsiliasi bank untuk semua PT (BR-021). Filter baris diterapkan di server untuk layar, API, ekspor, dan job (NFR-017).
+- **Scope ORG_UNIT (v0.3, FR-044, BR-019):** memberi hak **baca laporan** atas baris GL semua PT yang `project ∈ turunan(org_unit_id)` menurut ORG_UNIT_CLOSURE. Hak transaksi tetap per scope COMPANY. Pengecualian: role `GROUP_TREASURY` pada node Organisasi memegang permission rekonsiliasi bank untuk semua PT (BR-021), dan DBO menyetujui dokumen BU/project yang dipegangnya (D-ORG-19; mekanismenya menunggu OQ-WF-01). Filter baris diterapkan di server untuk layar, API, ekspor, dan job (NFR-017).
 
 ### 5.2 SA-2 Initial setup, Company, kalender, dan penutupan periode
 
@@ -339,7 +340,7 @@ erDiagram
         uuid round_off_cost_center_id FK
         uuid default_cost_center_id FK "Cost Center utama, pola ERPNext Main, v0.8"
         string abbreviation "token {COMPANY} pada nomor voucher"
-        string status "ACTIVE|INACTIVE"
+        string status "DRAFT|ACTIVE|INACTIVE"
         string tax_id "NPWP, PT badan hukum (v0.3)"
         string template_code "template PT grup asal inisiasi, FR-049, v0.3"
         timestamptz initiated_at "v0.3"
@@ -620,10 +621,11 @@ flowchart TD
     A[Admin membuat DIMENSION_DEFINITION<br/>label, fieldname, reference_entity] --> B{fieldname valid?<br/>snake_case, tidak reserved, unik}
     B -- Tidak --> X[Tolak konfigurasi]
     B -- Ya --> C[Job provisioning per schema tenant]
-    C --> D[Dalam satu transaksi DDL:<br/>ALTER TABLE ADD COLUMN fieldname uuid NULL<br/>+ FK ke master + indeks<br/>untuk setiap DIMENSION_COLUMN_TARGET]
+    C --> D[Dalam satu transaksi DDL:<br/>ALTER TABLE ADD COLUMN fieldname uuid NULL<br/>+ FK ke master<br/>untuk setiap DIMENSION_COLUMN_TARGET]
     D --> E{Berhasil?}
     E -- Tidak --> F[Rollback, column_status = FAILED, audit]
-    E -- Ya --> G[column_status = PROVISIONED, audit]
+    E -- Ya --> G0[Di luar transaksi:<br/>CREATE INDEX CONCURRENTLY per kolom baru]
+    G0 --> G[column_status = PROVISIONED, audit]
     G --> H[Admin mengatur DIMENSION_COMPANY_SETTING dan DIMENSION_FILTER]
     H --> I[Dimensi tampil pada form voucher, filter laporan, dan API]
     I --> J{Dimensi tidak dipakai lagi?}
@@ -643,7 +645,7 @@ flowchart TD
 | ID | Keputusan turunan | Rekomendasi | Status |
 |---|---|---|---|
 | D-01a | Nilai yang disimpan pada kolom dimensi: `id` surrogate (uuid) atau kode bisnis master. | **uuid** (key unik immutable) agar rename kode di master tidak merusak histori; kode/nama ditampilkan melalui join. | **Ditetapkan (7 Des 2026, penerapan usulan)** (QD-012) |
-| D-01b | Batas jumlah dimensi aktif per tenant. | Parameter, usulan maksimum 15–20 kolom, untuk menjaga ukuran baris dan jumlah indeks GL_ENTRY. | **Perlu konfirmasi** |
+| D-01b | Batas jumlah dimensi aktif per tenant. | Parameter, maksimum **15** dimensi aktif (CFG-F08), untuk menjaga ukuran baris dan jumlah indeks GL_ENTRY. | **Ditetapkan (7 Des 2026)** |
 | D-01c | Penghapusan dimensi. | Tidak ada DROP COLUMN setelah dimensi pernah dipakai; hanya `is_enabled = false`. DROP hanya bila kolom masih kosong di semua tabel target. | Usulan |
 | D-01d | `fieldname` reserved. | Tolak nama kolom yang sudah ada/inti: `account_id`, `cost_center_id`, `company_id`, `debit`, `credit`, `posting_date`, dll. | Usulan |
 
@@ -1101,7 +1103,7 @@ erDiagram
     REPORT_EXPORT_JOB |o--o| ATTACHMENT : "file hasil"
 ```
 
-- GL dan Trial Balance dihitung langsung dari GL_ENTRY/ACCOUNT_BALANCE; REPORT_DEFINITION untuk P&L/Balance Sheet. Bila mapping cukup dari `root_type`/`report_type` COA (pola ERPNext), REPORT_DEFINITION dapat ditunda ke P1 (QD-011).
+- GL dan Trial Balance dihitung langsung dari GL_ENTRY/ACCOUNT_BALANCE; REPORT_DEFINITION untuk P&L/Balance Sheet. Susunan P&L/Balance Sheet baseline diambil dari hierarki COA (`root_type`/`report_type`, pola ERPNext); REPORT_DEFINITION untuk laporan kustom ditunda ke P1 (QD-011 ditutup, FDD-08).
 - `filter_snapshot` menyimpan filter dimensi sebagai pasangan `fieldname` + daftar key, bukan teks bebas.
 - Job ekspor menyimpan `tenant_id` pada payload antrean dan menjalankan `SET LOCAL search_path` dari registry tenant, bukan dari input (MT-03, MT-04).
 
@@ -1143,7 +1145,7 @@ erDiagram
         string code UK "unik per tenant"
         string name
         boolean is_pool "project penampung biaya bersama"
-        string status "ACTIVE|CLOSED"
+        string status "ACTIVE|INACTIVE"
         date valid_from
         date valid_to
     }
@@ -1408,7 +1410,7 @@ stateDiagram-v2
 ```mermaid
 stateDiagram-v2
     [*] --> DRAFT: tenant diprovisioning
-    DRAFT --> COMPLETED: setup wizard selesai (role setup.admin)
+    DRAFT --> COMPLETED: setup wizard selesai (permission setup.manage)
     COMPLETED --> LOCKED: posting voucher pertama di tenant
     LOCKED --> LOCKED: perubahan terkontrol (hanya naikkan presisi, audit)
 ```
@@ -1425,7 +1427,7 @@ stateDiagram-v2
 | `rate_precision` | 9 | 0–9 | Desimal kurs; dipakai setelah multi-currency diputuskan (Q-004). |
 | `rounding_method` | `HALF_UP` | `HALF_UP` (commercial), `HALF_EVEN` (banker's) | Setara ERPNext *Rounding Method*. |
 | `balance_tolerance` | 0 | ≥ 0 | Selisih debit–kredit yang diterima tanpa baris round-off; usulan tetap 0. |
-| `max_auto_round_off` | 1 unit terkecil × jumlah baris | ≥ 0 | Selisih maksimum yang boleh dibukukan otomatis ke akun round-off. **Perlu konfirmasi** nilainya. |
+| `max_auto_round_off` | 1 unit terkecil × jumlah baris | ≥ 0 | Selisih maksimum yang boleh dibukukan otomatis ke akun round-off. **Ditetapkan (7 Des 2026)**, CFG-A05. |
 | `auto_round_off_origins` | `INTEGRATION`, `SYSTEM` | subset origin | Jurnal manual default tidak di-round-off otomatis; pengguna harus menyeimbangkan sendiri. |
 | Company: `round_off_account_id`, `round_off_cost_center_id` | Wajib sebelum Company dapat posting | Akun posting aktif | Pola ERPNext *Round Off Account*. |
 
@@ -1435,7 +1437,7 @@ stateDiagram-v2
 |---|---|---|
 | RP-001 | Initial setup (`setup_status = COMPLETED`) dan akun round-off Company wajib tersedia sebelum voucher pertama dapat diposting di Company tersebut. | FR-006 |
 | RP-002 | Setiap nominal baris dibulatkan ke `currency_precision` dengan `rounding_method` **saat disimpan**; nilai tersimpan adalah nilai yang sudah dibulatkan (tidak ada pembulatan ulang saat laporan). | FR-015, NFR-008 |
-| RP-003 | Keseimbangan dihitung dari nilai baris yang sudah dibulatkan: `|SUM(debit) − SUM(credit)| ≤ balance_tolerance`. | BR-004 |
+| RP-003 | Keseimbangan dihitung dari nilai baris yang sudah dibulatkan: `ABS(SUM(debit) − SUM(credit)) ≤ balance_tolerance`. | BR-004 |
 | RP-004 | Bila selisih > toleransi tetapi ≤ `max_auto_round_off` dan origin voucher termasuk `auto_round_off_origins`, sistem menambah satu baris `is_round_off = true` ke akun/Cost Center round-off Company. Di atas batas, voucher ditolak. | FR-015, FR-016 |
 | RP-005 | Total laporan adalah penjumlahan nilai tersimpan; tidak ada pembulatan total yang mengubah angka. Ekspor memakai presisi yang sama (FR-032). | NFR-008, NFR-015 |
 | RP-006 | Seluruh modul monolith memakai satu library pembulatan bersama yang membaca ACCOUNTING_SETUP, agar nilai dari modul operasional ERP identik dengan nilai di Accounting. | FR-033 |
@@ -1509,7 +1511,7 @@ Catatan kinerja: penguncian baris counter menserialisasi posting per series per 
 | DR-015 | Kolom dimensi berisi key yang ada di master referensi, aktif/valid pada `posting_date`, dan sesuai scope Company. | FK ke master (MT-08) + validasi status/scope. | FR-010, BR-014 |
 | DR-016 | Dimensi wajib terpenuhi menurut DIMENSION_COMPANY_SETTING (`mandatory_for_balance_sheet/profit_loss` sesuai `report_type` akun) dan DIMENSION_FILTER `is_mandatory`. | Validasi service saat submit/posting. | FR-011 |
 | DR-017 | Nilai dimensi pada baris harus lolos DIMENSION_FILTER untuk akun baris (ALLOW: harus termasuk daftar; RESTRICT: tidak boleh termasuk). | Validasi service. | FR-012 |
-| DR-018 | Self-approval ditolak bila tidak diizinkan policy. | Validasi service UI/API. | BR-011, FR-018 |
+| DR-018 | Self-approval ditolak bila tidak diizinkan policy. Pengecualian: langkah persetujuan DBO disetujui otomatis bila pengajunya DBO (SOD-01, D-ORG-19, 11 Des 2026). | Validasi service UI/API. | BR-011, FR-018 |
 | DR-019 | Master yang direferensikan transaksi tidak dihapus; kolom dimensi yang pernah terisi tidak di-DROP. | FK restrict; guard provisioning (D-01c). | BR-009 |
 | DR-020 | Nomor voucher mengikuti VN-001–VN-002 (unik, tanpa celah, diberikan di transaksi posting). | Unique index + lock counter. | BR-010 |
 | DR-021 | Setiap voucher dan POSTING_BATCH seimbang **per project**: untuk setiap nilai `project`, Σ debit = Σ kredit. Selisih antar-project hanya melalui akun `system_role = INTER_PROJECT`, yang saldonya nol per Company per periode. | Validasi di transaksi posting (ACC-VAL-034); cek saldo INTER_PROJECT pada checklist tutup periode. | BR-017, FR-042, FR-050 |
@@ -1632,9 +1634,9 @@ Seluruh FR P0 memiliki entitas pendukung. FR-001/FR-003 dan NFR-001 juga membutu
 |---|---|---|---|
 | QD-001 | Apakah ada grup/holding di atas tenant atau Company? | TENANT, COMPANY, USER_ROLE_ASSIGNMENT | **Closed** → D-09 (Organisasi → BU → Project di atas PT, dalam satu tenant; tingkat Sub BU dihapus oleh D-ORG-16) |
 | QD-002 | Model isolasi tenant | Semua | **Closed** → D-02 |
-| QD-003 | Presisi nominal dan pembulatan | ACCOUNTING_SETUP, VOUCHER_LINE, GL_ENTRY | **Closed** → §8; nilai `max_auto_round_off` masih **Perlu konfirmasi** |
+| QD-003 | Presisi nominal dan pembulatan | ACCOUNTING_SETUP, VOUCHER_LINE, GL_ENTRY | **Closed** → §8; `max_auto_round_off` ditetapkan 7 Des 2026 (CFG-A05) |
 | QD-004 | Multi-value dimensi per baris | — | **Closed** → tidak didukung (konsekuensi D-01) |
-| QD-005 | Format dan scope nomor voucher | NUMBERING_SERIES, NUMBERING_SEQUENCE, VOUCHER | **Closed** → §9; default pattern per tipe **Perlu konfirmasi** |
+| QD-005 | Format dan scope nomor voucher | NUMBERING_SERIES, NUMBERING_SEQUENCE, VOUCHER | **Closed** → §9; default pattern per tipe ditetapkan 7 Des 2026 (CFG-G04) |
 | QD-006 | Reversal parsial dan recall SUBMITTED | VOUCHER | Open |
 | QD-007 | Status periode tambahan (soft close, close per modul) | ACCOUNTING_PERIOD | Open |
 | QD-008 | Saldo agregat real-time atau batch | ACCOUNT_BALANCE | **Closed** v0.6 — grain + project (D-11); saldo ringkasan diperbarui **sinkron** dalam transaksi posting (Solution Blueprint T6, D-03). Ditetapkan (7 Des 2026, penerapan usulan) |
@@ -1647,9 +1649,9 @@ Seluruh FR P0 memiliki entitas pendukung. FR-001/FR-003 dan NFR-001 juga membutu
 | QD-022 | Akun default pendapatan dan beban (template: 4130 dan 5120, penjualan barang) cocok untuk semua PT? PT jasa atau proyek mungkin perlu 4110/4120 dan 5110 sebagai default. | COMPANY_DEFAULT_ACCOUNT | Baru — **Perlu konfirmasi** |
 | QD-009 | Pemilik master dimensi eksternal dan daftar master yang boleh menjadi `reference_entity` | DIMENSION_DEFINITION | Open |
 | QD-010 | Retensi audit, lampiran, payload integrasi, file ekspor | AUDIT_EVENT, ATTACHMENT, INTEGRATION_MESSAGE, REPORT_EXPORT_JOB | Open (Q-014) |
-| QD-011 | Mapping P&L/BS cukup dari `root_type` COA? | REPORT_* | Open |
+| QD-011 | Mapping P&L/BS cukup dari `root_type` COA? | REPORT_* | **Closed** (7 Des 2026, FDD-08): ya, dari hierarki COA; Definisi Laporan kustom (SCR-26) P1 |
 | QD-012 | Kolom dimensi menyimpan uuid atau kode master (D-01a)? | VOUCHER_LINE, GL_ENTRY | **Closed** v0.6 — Ditetapkan (7 Des 2026, penerapan usulan): **uuid** (usulan D-01a) |
-| QD-013 | Batas jumlah dimensi aktif per tenant (D-01b)? | DIMENSION_DEFINITION | Baru — **Perlu konfirmasi** |
+| QD-013 | Batas jumlah dimensi aktif per tenant (D-01b)? | DIMENSION_DEFINITION | **Closed** (7 Des 2026): maksimum 15 (CFG-F08) |
 | QD-014 | Target jumlah tenant per database dan strategi bila terlampaui? | TENANT, operasi skema | Baru — **Perlu konfirmasi** (Q-013) |
 | QD-015 | Reversal memakai series REVERSAL atau series voucher asal (VN-007)? | NUMBERING_SERIES | **Closed** v0.6 — Ditetapkan (7 Des 2026, penerapan usulan): default series tipe REVERSAL (VN-007); opsi series voucher asal tidak diaktifkan pada baseline |
 
@@ -1666,7 +1668,7 @@ Seluruh FR P0 memiliki entitas pendukung. FR-001/FR-003 dan NFR-001 juga membutu
 
 ## 15. Langkah berikutnya
 
-1. Konfirmasi QD-013–QD-014 serta default pattern nomor voucher dan nilai `max_auto_round_off` (QD-012 dan QD-015 ditetapkan v0.6).
+1. Konfirmasi QD-014 (QD-012 dan QD-015 ditetapkan v0.6; QD-011, QD-013, default pattern nomor, dan `max_auto_round_off` sudah ditetapkan 7 Des 2026).
 2. ~~Revisi spesifikasi (NFR-016, BR-004, BR-010, Q-002/Q-010)~~ — selesai pada spesifikasi v0.2.
 3. ~~Tambahkan user story initial setup, provisioning dimensi, dan penomoran; perbarui RTM~~ — selesai (US-037–US-039, RTM §6A).
 4. Turunkan ERD menjadi skema fisik PostgreSQL: DDL schema `platform` dan template schema tenant, indeks, grant append-only, job provisioning dimensi, serta runner migrasi per schema.

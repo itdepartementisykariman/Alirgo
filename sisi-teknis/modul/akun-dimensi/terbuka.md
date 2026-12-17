@@ -32,14 +32,13 @@ DOC-12 §9 menempatkan M6 setelah M2 tanpa kaitan ke M3. DOC-17 §10 mengusulkan
 
 ## 3. Pertentangan antar-dokumen
 
+Nomor yang tidak ada di tabel sudah dikoreksi di dokumen acuan pada 17 Des 2026 (DOC-14 §3.68).
+
 | No | Topik | Dokumen A | Dokumen B | Default sementara |
 |---|---|---|---|---|
-| 7 | Memindah induk dan menghapus akun | FR-008, DOC-25 §5.2 (16 Des 2026): akun yang sudah bertransaksi tidak boleh diubah induknya. DOC-06 MC-05: master tidak dihapus fisik | DOC-09 R-04.1: hanya dilarang pindah ke induk dengan root type berbeda. R-04.4: akun tanpa referensi boleh dihapus | Ikuti FR-008 karena lebih baru. Jangan buat tombol hapus, cukup nonaktifkan |
-| 8 | Asal dan kewajiban dimensi `project` | DOC-06 §5.3.5 dan D-10: bagian template schema, tidak dibuat atau dinonaktifkan admin, wajib untuk akun Neraca dan Laba Rugi. Sama dengan FR-042 dan catatan di DOC-10 §2.F | DOC-10 §4.2 langkah A6 dan DOC-11 SOP-03: admin membuat Project di SCR-06. CFG-F06: Neraca tidak wajib. DOC-10 §5.7: Project opsional | Ikuti DOC-06. CFG-F06 hanya berlaku untuk dimensi selain `project` dan Cabang. Uji AC-038a dengan dimensi lain |
+| 7 | Menghapus akun yang belum pernah dipakai | R-04.4: akun tanpa referensi boleh dihapus | DOC-06 MC-05: master tidak dihapus fisik | Jangan buat tombol hapus, cukup nonaktifkan. Memindah induk akun bertransaksi sudah jelas dilarang (R-04.1, FR-008) |
 | 9 | Cost Center dan Cabang sebagai dimensi | DOC-25 A4, CFG-F01, CFG-F03: Cost Center termasuk daftar dimensi; nilai Cabang dari Master Cabang | DOC-06 §5.3.1, BR-008: Cost Center kolom tetap `cost_center_id` dengan aturan sendiri. DOC-11 SOP-03, DOC-10 §3.3 dan §5.7: Branch memakai Nilai Dimensi Generik | Cost Center tidak dibuat sebagai `DIMENSION_DEFINITION` dan tidak dihitung dalam batas 15. `branch` generik hanya untuk data uji, karena pindah ke Master Cabang berarti memetakan ulang nilai dan FK |
-| 10 | Nilai yang ditetapkan 7 Des 2026 tetapi masih tertulis terbuka | DOC-10 CFG-F08: maksimal 15 dimensi aktif. CFG-G04: pattern per tipe voucher. Keduanya **Ditetapkan** | DOC-06 D-01b, QD-013, §9.2, BR-010, dan DOC-12 §11.2: **Perlu konfirmasi** (batas 15–20) | Pakai nilai DOC-10 sebagai parameter, bukan konstanta di kode |
-| 11 | Indeks kolom dimensi | DOC-06 §5.3.2: dibuat di dalam transaksi DDL yang sama dengan kolomnya | DOC-06 §6, DOC-12 §6.3: `CREATE INDEX CONCURRENTLY` di luar transaksi; per partisi bila tabelnya terpartisi | Ikuti DOC-12 §6.3. `PROVISIONED` setelah kolom dan indeks selesai. Bila indeks gagal, kolom tetap ada dan **Coba lagi** melanjutkan dari indeks |
-| 12 | Kapan nomor dokumen operasional diambil, dan cakupan uniknya | DOC-20 QD-OPS-11 (ditutup 7 Des 2026), CFG-SL05: `ON_SAVE` untuk Quotation, SO, PO, MR. DR-OPS-007: unik per (`company_id`, `series_id`) | DOC-18 BR-OPS-027, DOC-24 D-WF-09 (Usulan): saat submit. DOC-20 §6.1, DOC-17 §5.4: unik per (`company_id`, `document_number`) | Ikuti QD-OPS-11, diatur per series. Janji tanpa celah hanya berlaku untuk `ON_POST`. Pasang unique per Company |
+| 12 | Cakupan unik nomor dokumen operasional | DOC-20 DR-OPS-007: unik per (`company_id`, `series_id`) | DOC-20 §6.1, DOC-17 §5.4: unik per (`company_id`, `document_number`) | Pasang unique per Company. Waktu pengambilan nomor sudah jelas: `ON_SAVE` untuk Quotation, SO, PO, MR (BR-OPS-027) |
 | 13 | Kode akun contoh | DOC-10 §2.D.1: `1112.nn` Bank, 1120 Piutang usaha, 5120 Harga pokok penjualan, 3900, 5240 | DOC-11 SOP-02 dan DOC-10 §5.5 (data UAT, sengaja dibiarkan): 1120 Bank, 5120 Beban Sewa, 3190, 5190 | Seed dari DOC-10 §2.D.1, yang sudah memuat sembilan slot baru; DOC-16 §4.2 belum. CMP-A1 hanya untuk skrip UAT |
 
 ## 4. Yang belum ada di dokumen

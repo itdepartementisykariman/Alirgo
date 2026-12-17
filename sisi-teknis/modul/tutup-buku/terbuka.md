@@ -36,12 +36,13 @@ Graf DOC-12 §9 tidak menggambar panah M8 ke M7 atau M11 ke M7.
 
 ## 3. Pertentangan antar-dokumen
 
+Nomor yang tidak ada di tabel sudah dikoreksi di dokumen acuan pada 17 Des 2026 (DOC-14 §3.68).
+
 | No | Topik | Dokumen A | Dokumen B | Default sementara |
 |---|---|---|---|---|
 | 7 | Saldo 3900 yang belum nol | DOC-09 FD-14 CL-05 dan CFG-I05: tidak menahan penutupan | DOC-09 R-13.3 dan R-39.7, CFG-M02 (Ditetapkan 7 Des 2026), BR-OPS-028: wajib nol setelah cut-over. DOC-22 §B.5 dan §C.2 memasukkan 3900 dan saldo 2150/2155 lama ke "Checklist blocking" | Ikuti FD-14: tidak menahan, dengan peringatan. Sifatnya bisa diubah di template |
 | 8 | CL-11: sifat dan akun yang dibandingkan | DOC-20 DR-OPS-019 dan DOC-12 §10: selisih menahan. DR-OPS-019 dan FR-IN-008 membandingkan per akun persediaan | DOC-09 FD-14 dan CFG-I13: menahan masih **Perlu konfirmasi**, dan yang dibandingkan hanya akun 1150 | Menahan. Bandingkan semua akun persediaan yang dipakai gudang (FR-IN-005), bukan kode 1150 yang ditulis tetap |
-| 9 | Urutan pemeriksaan saat menutup | DOC-07 SD-04: item blocking dicek sebelum periode dikunci, tanpa cek periode sebelumnya. SWL-08 hanya menjalankan CL-01 sampai CL-05. Keduanya menulis "terima pengecualian" tanpa batas | DOC-09 FD-14: CL-01–CL-05 dan CL-07–CL-12 otomatis. R-14.1: item otomatis tidak bisa dikecualikan. R-14.2: periode harus berurutan | Dalam satu transaksi: kunci baris periode (DR-008), cek periode sebelumnya, jalankan ulang item otomatis, baru ubah ke `CLOSED`. Baca dari primary, bukan replica (DOC-17 §12.1 no. 3) |
-| 10 | Dimensi di saldo awal akun Neraca | CFG-M03: cukup per akun | DOC-10 §3.7, R-08.5, BR-017: project wajib di setiap baris dan batch seimbang per project. DOC-25 A4 (16 Des 2026, standar sementara): Cabang wajib di semua baris | Tolak baris tanpa project (ACC-VAL-010) dan batch yang tidak seimbang per project (ACC-VAL-034). Dimensi wajib lain mengikuti pengaturan PT |
+| 9 | Urutan di dalam transaksi penutupan | Sudah seragam (17 Des 2026): periode berurutan, item otomatis tidak bisa dikecualikan, CL-07 sampai CL-12 ikut otomatis (FD-14, DOC-07 SD-04 dan SWL-08) | Belum ada jawaban: apakah item otomatis dijalankan ulang di dalam transaksi yang mengunci periode | Dalam satu transaksi: kunci baris periode (DR-008), cek periode sebelumnya, jalankan ulang item otomatis, baru ubah ke `CLOSED`. Baca dari primary, bukan replica (DOC-17 §12.1 no. 3) |
 | 11 | Saldo rekening antar-project | DOC-06 DR-021: harus nol per PT per periode dan diperiksa di checklist tutup periode | DOC-09 FD-14 dan DOC-10 §2.I: tidak ada item untuk itu | Minta kode item baru ke System Analyst. Sementara cukup diuji otomatis di CI |
 | 12 | Periode sebelum go-live | CFG-C05 dan DOC-10 §4.4 langkah 4: `CLOSED`, diatur di SCR-03 | DOC-09 R-03.3: semua periode baru `OPEN`. FD-14: menutup hanya lewat checklist di SCR-15, termasuk CL-06 dan CL-07 | Izinkan penutupan tanpa checklist hanya untuk periode sebelum saldo awal yang belum punya voucher, dengan alasan dan audit |
 

@@ -43,14 +43,12 @@ Voucher di M3 ditolak bila Company belum aktif (ACC-VAL-032). M9 memang dijadwal
 
 ## 3. Pertentangan antar-dokumen
 
+Nomor yang tidak ada di tabel sudah dikoreksi di dokumen acuan pada 17 Des 2026 (DOC-14 §3.68).
+
 | No | Topik | Dokumen A | Dokumen B | Default sementara |
 |---|---|---|---|---|
-| 6 | Status Company | DOC-09 FD-03, DOC-10, DOC-11 SOP-01: `DRAFT`, `ACTIVE`, `INACTIVE` | DOC-06 §5.2: hanya `ACTIVE`, `INACTIVE` | Tiga status. Aktivasi tidak masuk akal tanpa `DRAFT` |
 | 7 | Cost Center round-off | DOC-09 FD-03: wajib hanya bila akunnya mewajibkan; R-03.1 tidak memeriksanya | DOC-06 §8.1 dan AC-037a: wajib sebelum posting | Wajib sebelum aktif. Ini yang paling ketat dan mudah dilonggarkan |
-| 8 | Batas round-off otomatis | DOC-09 FD-02, CFG-A05: **Ditetapkan** 7 Des 2026 | DOC-06 §8.1 dan DOC-04: masih **Perlu konfirmasi** | 1 unit terkecil × jumlah baris, dapat diubah di wizard |
-| 9 | Nama permission setup | DOC-09 §3.2: `setup.manage` | DOC-06 §7.4: `setup.admin` | `setup.manage` |
-| 10 | Periode non-bulanan | DOC-09 R-03.3: **Perlu konfirmasi** | DOC-25 A11, CFG-C03: diputuskan 16 Des 2026, default bulanan, pola lain tersedia dan diatur Accounting | Bulanan saja. Tabel sudah bisa menampung rentang lain, layarnya belum dirancang |
-| 12 | Scope role | DOC-09 R-19.1: Tenant/Company | DOC-06 §5.1, DOC-11 SOP-18, DOC-22: juga `ORG_UNIT` | Tiga scope; pilihan `ORG_UNIT` diaktifkan di M9 |
+| 10 | Pola periode selain bulanan | Sudah seragam (17 Des 2026): default bulanan, pola lain tersedia dan diatur Accounting (R-03.3, CFG-C03) | Belum ada jawaban: layar untuk pola lain belum dirancang | Bulanan saja. Tabel sudah bisa menampung rentang lain |
 
 ## 4. Yang belum ada di dokumen
 

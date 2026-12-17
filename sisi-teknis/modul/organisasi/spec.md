@@ -65,7 +65,7 @@ _FD-22_
 | Nama | Teks | Ya | Untuk project, boleh berprefiks kelompok dengan format `<Sub BU> - <Project>` (D-ORG-16); prefiks hanya label, bukan node |
 | Induk | Lookup node | Ya kecuali ORG | Tipe induk harus sesuai R-22.7 (ACC-VAL-040) |
 | Berlaku dari / sampai | Tanggal | Ya / Tidak | Perpindahan induk dicatat sebagai masa berlaku baru |
-| Status | ACTIVE / INACTIVE | Ya | [⚠4](terbuka.md#3-pertentangan-antar-dokumen) |
+| Status | ACTIVE / INACTIVE | Ya | |
 
 **Company–Project Assignment (SCR-28):** pilih Project → **Tambah PT** (PT yang sudah ada, atau tautan ke Inisiasi PT FD-23) → tanggal mulai → simpan. Akhiri penugasan dengan tanggal selesai.
 
@@ -79,7 +79,7 @@ _FD-22_
 | R-22.6 | Setiap perubahan struktur dan penugasan tercatat di audit trail. |
 | R-22.7 | Aturan induk yang sah (D-ORG-12, D-ORG-16): BU → induk ORG; PROJECT → induk BU atau PROJECT (sub-project). Kombinasi lain ditolak (ACC-VAL-040), mis. BU di bawah Project atau Project langsung di bawah ORG. Satu node hanya punya satu induk pada satu tanggal. Sub-project tidak wajib punya PT sendiri; PT ditugaskan ke sub-project bila sudah ada (OQ-IKG-02 ditutup, **Ditetapkan (7 Des 2026, penerapan usulan)**). |
 | R-22.8 | Penugasan PT berlaku di Project dan sub-project mana pun. Saldo sub-project ikut digulung (rollup) ke project induk dan ke atasnya di laporan berjenjang (FD-28) dan dashboard (FD-29). |
-| R-22.9 | Satu Project hanya punya satu induk. Project yang di bagan bergaris ke dua kelompok ditempatkan langsung di BU dengan nama gabungan, mis. "Sub BU 6.1/6.2 - Project K1" (OQ-IKG-07 ditutup oleh D-ORG-16). Nama node ganda memakai akhiran pembeda (OQ-IKG-03 ditutup); kotak "Project" tingkat 5 dimuat sebagai sub-project tanpa PT (OQ-IKG-08 ditutup); penugasan tingkat 5 dibaca dari bagan (OQ-IKG-09); daftar final dimuat lewat CFG-O sebelum migrasi. BU atau project tanpa PT diizinkan dan tampil dengan laporan kosong. [⚠11](terbuka.md#3-pertentangan-antar-dokumen) |
+| R-22.9 | Satu Project hanya punya satu induk. Project yang di bagan bergaris ke dua kelompok ditempatkan langsung di BU dengan nama gabungan, mis. "Sub BU 6.1/6.2 - Project K1" (OQ-IKG-07 ditutup oleh D-ORG-16). Nama node ganda memakai akhiran pembeda (OQ-IKG-03 ditutup); kotak "Project" tingkat 5 dimuat sebagai sub-project tanpa PT (OQ-IKG-08 ditutup); penugasan tingkat 5 dibaca dari bagan (OQ-IKG-09); daftar final dimuat lewat CFG-Q01 dan CFG-Q02 sebelum migrasi. BU atau project tanpa PT diizinkan dan tampil dengan laporan kosong. |
 
 ## B. Inisiasi PT dari template (SCR-34)
 
@@ -91,7 +91,7 @@ Wizard dijalankan saat project baru membutuhkan PT yang belum ada di sistem. [�
 
 | Langkah | Isi |
 |---|---|
-| 1. Identitas | Kode Company, nama legal, singkatan, NPWP (**Perlu konfirmasi** format), mata uang dasar [⚠11](terbuka.md#3-pertentangan-antar-dokumen) |
+| 1. Identitas | Kode Company, nama legal, singkatan, NPWP (16 digit, standar DJP; DOC-25 A6, 16 Des 2026), mata uang dasar |
 | 2. Template | Pilih template PT grup: COA grup, akun default per peran dan Cost Center default (v0.9, R-03.6), kebijakan, tipe voucher dan series, aturan approval, checklist tutup buku, pengaturan dimensi. Ringkasan akun default tampil untuk diperiksa [⚠2](terbuka.md#1-keputusan-yang-memblokir) [⚠3](terbuka.md#2-ketergantungan-antar-milestone) |
 | 3. Kalender | Fiscal year dan periode (default mengikuti kalender grup) |
 | 4. Rekening bank | Minimal satu rekening (FD-25), boleh ditambah kemudian. Akun GL rekening pertama menjadi akun default `DEFAULT_BANK` (R-23.5) [⚠3](terbuka.md#2-ketergantungan-antar-milestone) [⚠7](terbuka.md#3-pertentangan-antar-dokumen) |
@@ -150,7 +150,7 @@ Pesan selalu tampil sebagai kode + teks, lewat kunci terjemahan. Tanda — berar
 |---|---|---|
 | ACC-VAL-014 | Tidak memiliki izin | "Anda tidak memiliki izin untuk aksi ini." |
 | ACC-VAL-033 | Project tidak ditugaskan ke PT pada tanggal posting | "Baris {n}: {project} tidak ditugaskan ke {PT} pada {tanggal}." |
-| ACC-VAL-040 | Node struktur tidak berada di bawah induk yang valid | "{tipe} {node} tidak dapat berada di bawah {tipe induk} {induk}. Induk yang diizinkan: {daftar}." Contoh: "BU BU 2 tidak dapat berada di bawah PROJECT Sub BU 2.1 - Project C1. Induk yang diizinkan: ORG." (aturan R-22.7: BU → ORG; PROJECT → BU atau PROJECT) [⚠8](terbuka.md#3-pertentangan-antar-dokumen) |
+| ACC-VAL-040 | Node struktur tidak berada di bawah induk yang valid | "{tipe} {node} tidak dapat berada di bawah {tipe induk} {induk}. Induk yang diizinkan: {daftar}." Contoh: "BU BU 2 tidak dapat berada di bawah PROJECT Sub BU 2.1 - Project C1. Induk yang diizinkan: ORG." (aturan R-22.7: BU → ORG; PROJECT → BU atau PROJECT) |
 
 ## Kriteria uji
 

@@ -5,7 +5,7 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft untuk serah terima ke tim Fullstack Engineering |
-| Versi | 0.9 |
+| Versi | 0.9.1 |
 | Tanggal | 17 Desember 2026 |
 | Pembaca | Fullstack engineer (frontend, backend, DevOps) |
 | Sumber | Versi setiap dokumen: DOC-14 §1 (register). Dokumen sumber: DOC-01–DOC-11, DOC-13, DOC-17–DOC-23, DOC-25 (keputusan dan pertanyaan terbaru), DOC-26 (meeting Procurement); DOC-24 (modul workflow) masih **usulan**. Bagan struktur organisasi terkini tidak ada di repositori; minta ke System Analyst. |
@@ -199,7 +199,7 @@ Aturan berikut **tidak boleh dilanggar**. Setiap PR yang menyentuh area terkait 
 | 12 | Filter scope ORG_UNIT (project ∈ turunan node pengguna) diterapkan di query layer untuk layar, API, ekspor, dan job, *deny-by-default*. Mutasi rekening koran milik project di luar scope disamarkan. | Tingkat bawah tidak boleh melihat tingkat atas atau saudaranya. | NFR-017, FR-044 |
 | 13 | **Satu voucher hanya milik satu PT.** Akun atau rekening bank PT lain tidak boleh muncul di voucher itu. **Pengecualian dokumen sumber** (16 Des 2026): Voucher Pengeluaran boleh dialokasikan ke beberapa PT (BR-OPS-031, OPS-VAL-047), tetapi jurnalnya tetap **satu voucher per PT** plus pasangan antar-PT (aturan 14); dokumen pembentuk jurnalnya **Perlu konfirmasi** (§11). | Buku tiap PT harus berdiri sendiri secara hukum dan pajak. | D-ORG-15, ACC-VAL-039 |
 | 14 | Transaksi antar-PT **selalu berpasangan**: voucher di PT asal dan PT lawan dibuat, diposting, dan direversal bersama dalam satu transaksi DB, ditautkan lewat `inter_company_ref_id`. | Piutang antar-PT satu PT harus selalu sama dengan utang antar-PT lawannya. | FR-056, DR-027 |
-| 15 | `STOCK_LEDGER_ENTRY` (SLE) dan `STOCK_VALUATION_LAYER` **append-only**: tanpa DELETE, kolom fakta tidak di-UPDATE. Pembatalan dokumen = **baris pembalik** (`qty_change` berlawanan, `reverses_stock_ledger_entry_id`). Kolom turunan SLE hanya diubah job repost (column-level grant). | Buku stok adalah bukti audit setara GL. | DR-OPS-014, NFR-OPS-09, D-OPS-DM-10 |
+| 15 | `STOCK_LEDGER_ENTRY` (SLE) **append-only**: tanpa DELETE, kolom fakta tidak di-UPDATE. `STOCK_VALUATION_LAYER` **bukan** append-only: `remaining_qty` berubah saat lapisan dikonsumsi dan seluruh isinya dapat dibangun ulang dari SLE (DOC-20 §4.8). Pembatalan dokumen = **baris pembalik** (`qty_change` berlawanan, `reverses_stock_ledger_entry_id`). Kolom turunan SLE hanya diubah job repost (column-level grant). | Buku stok adalah bukti audit setara GL. | DR-OPS-014, NFR-OPS-09, D-OPS-DM-10 |
 | 16 | Posting dokumen stok (SLE + `STOCK_BALANCE` + status dokumen + voucher GL + AUDIT_EVENT) **atomik dan idempotent** dalam satu transaksi DB; idempotency key `<document_type>:<document_id>:SUBMIT:<posting_version>` / `…:CANCEL:<posting_version>` (§6.4). Dokumen belum SUBMITTED final sebelum GL POSTED. | Buku stok = saldo GL persediaan setiap saat; retry tidak menggandakan SLE/GL. | NFR-OPS-02, NFR-OPS-03, DR-OPS-020, R-17.5 |
 | 17 | Saldo dan valuasi dikunci per **item + gudang + project** dengan `SELECT … FOR UPDATE` pada baris `STOCK_BALANCE`. Urutan lock tetap untuk semua transaksi posting: dokumen sumber → `STOCK_BALANCE` (urut `item_id, warehouse_id, project_id`) → baris dokumen hulu (urut id) → `ACCOUNTING_PERIOD` → `NUMBERING_SEQUENCE` → `ACCOUNT_BALANCE` (urut kunci). Transaksi yang menyentuh beberapa PT mengurutkan setiap jenis lock menurut `company_id`. Sama dengan DOC-17 §6 dan DOC-20 §6.2. | Dua pengeluaran bersamaan tidak boleh membuat stok negatif; urutan tetap mencegah deadlock. | BR-OPS-004, NFR-OPS-01, DR-OPS-016 |
 | 18 | Dokumen operasional berstatus SUBMITTED **tidak diubah** (kecuali kolom turunan oleh sistem). Perubahan = batalkan lalu **amend** menjadi dokumen baru dengan `amended_from`. CANCELLED final. | Pola docstatus ERPNext; jejak dokumen utuh. | DR-OPS-006, DR-013 |
@@ -226,7 +226,7 @@ Aturan berikut **tidak boleh dilanggar**. Setiap PR yang menyentuh area terkait 
 | Posting dan GL | `POSTING_BATCH`, `GL_ENTRY`, `ACCOUNT_BALANCE` | dari SCR-12 | FD-10, FD-11 | FR-019–FR-021 |
 | Saldo awal | `OPENING_BALANCE_IMPORT`, `OPENING_BALANCE_IMPORT_LINE` | SCR-14 | FD-13 | FR-026, FR-027 |
 | Tutup periode | `CLOSE_CHECKLIST_*`, `PERIOD_CLOSE_RUN`, `PERIOD_CLOSE_RESULT` | SCR-10, SCR-15 | FD-14 | FR-024, FR-025 |
-| Laporan dan ekspor | `REPORT_*`, `REPORT_EXPORT_JOB` | SCR-16–SCR-20, SCR-26 | FD-15, FD-16 | FR-028–FR-032 |
+| Laporan dan ekspor | `REPORT_*`, `REPORT_EXPORT_JOB` | SCR-16–SCR-20 (SCR-26 Definisi Laporan kustom = P1, FDD-08) | FD-15, FD-16 | FR-028–FR-032 |
 | Integrasi | `SOURCE_SYSTEM`, `INTEGRATION_MESSAGE`, `INTEGRATION_ATTEMPT`, `RECONCILIATION_*` | SCR-21, SCR-22 | FD-17, FD-18 | FR-033–FR-036 |
 | Audit | `AUDIT_EVENT` | SCR-25 | FD-21 | FR-004, NFR-003 |
 | Struktur organisasi | `ORG_UNIT`, `ORG_UNIT_CLOSURE`, `PT_PROJECT_ASSIGNMENT` | SCR-27, SCR-28, SCR-34 | FD-22, FD-23 | FR-040, FR-041, FR-049 |
@@ -290,7 +290,7 @@ flowchart TD
 
 Catatan implementasi:
 
-- Urutan lock harus konsisten (voucher → periode → sequence) agar tidak terjadi deadlock.
+- Urutan lock harus konsisten (voucher → periode → sequence → `ACCOUNT_BALANCE`, DOC-17 §6.1) agar tidak terjadi deadlock.
 - Counter nomor adalah titik serialisasi per series/bucket. Siapkan uji beban (risiko ERD §14.3).
 - `ACCOUNT_BALANCE` diperbarui **sinkron** di transaksi posting yang sama (T6, QD-008 ditutup). Laporan tetap dapat diverifikasi ulang dari `GL_ENTRY`.
 - Auto-post setelah approval hanya bila `VOUCHER_TYPE.auto_post_after_approval = true` (FDD-01).
@@ -340,7 +340,7 @@ Diagram: SD-04, SWL-08.
 Berlaku untuk DN, PR, PI belanja langsung (`update_stock`), SI kounter, Stock Entry, dan Stock Reconciliation (FD-38–FD-41, D-OPS-05). Contoh: DN PT C1a, project "Sub BU 2.1 - Project C1", gudang `C1A-UTAMA`.
 
 1. `BEGIN` + `SET LOCAL search_path`. Lock dokumen, cek status DRAFT dan `row_version`; cek idempotency key (`<document_type>:<document_id>:SUBMIT:<posting_version>`, §6.4). Sudah ada → kembalikan hasil lama.
-2. Validasi header: satu PT (OPS-VAL-007), project ditugaskan ke PT pada `posting_date`, gudang daun aktif, periode OPEN (DR-OPS-037), tidak di bawah tanggal pembekuan stok (CFG-ST05).
+2. Validasi header: satu PT (OPS-VAL-007), project ditugaskan ke PT pada `posting_date`, gudang daun aktif, periode OPEN (DR-OPS-037), mundur tanggal paling lama CFG-ST07 hari kecuali pemegang `stock.backdate` (OPS-VAL-031), dan gudang tidak sedang dibekukan karena opname (CFG-ST05, OPS-VAL-032).
 3. **Lock `STOCK_BALANCE` per kunci `(item_id, warehouse_id, project_id)`** dengan `SELECT … FOR UPDATE`, diurutkan menurut kunci; baris belum ada → `INSERT … ON CONFLICT DO NOTHING` lalu lock. **Sesudahnya** lock baris hulu `FOR UPDATE` (SO/PO/MR item) bila ada, urut id (aturan emas 17, DOC-20 §6.2).
 4. Hitung valuasi **rata-rata bergerak** dengan library valuasi tunggal: masuk → `rate_baru = (nilai_lama + qty_masuk × incoming_rate) / (qty_lama + qty_masuk)`; keluar → pakai rate berjalan. Stok negatif saat CFG-ST02 = Tidak → tolak OPS-VAL-017 (DR-OPS-016, FR-IN-001).
 5. INSERT `STOCK_LEDGER_ENTRY` (dan `STOCK_VALUATION_LAYER` untuk FIFO); UPDATE `STOCK_BALANCE` (`actual_qty`, `stock_value`, `valuation_rate`, `last_sle_seq`) dan qty turunan (reserved/ordered).
@@ -514,7 +514,7 @@ Kode akun pada tabel ini contoh usulan (aturan emas 22).
 | Persetujuan opname | Penghitung menyetujui opname sendiri → ACC-VAL-013. Selisih tanpa alasan → OPS-VAL-032. CFG-ST08 diisi dan selisih melebihinya → perlu persetujuan tambahan `APPROVER` dengan scope Controller/Direksi (DOC-25 A10), berbeda dari penghitung, verifikator, dan penyetuju tingkat 1, sebelum SLE dan GL terbentuk. Penyetuju tingkat pertama = Manager Accounting `ACCOUNTING_MANAGER` (16 Des 2026, DOC-25 TA-07b); kepala gudang memverifikasi (`stock_reconciliation.verify`) dan tidak dapat menyetujui; verifikator = penyetuju → ditolak (OPS-SOD-05). | FR-ST-009, OPS-SOD-05 |
 | Pembekuan dan saldo awal | Dokumen stok ke gudang yang dibekukan → OPS-VAL-032. Opening → D 1150 / K 3900; setelah cut-over saldo 3900 nol. | FR-ST-010, FSD R-39.4, R-39.7 |
 | Transfer antar-PT | 10 PCS @ Rp 50.000 dari PT C1a ke PT C1b → dua dokumen bertaut; PT C1a D 1130 / K 1150 dan PT C1b D 1150 / K 2140 masing-masing Rp 500.000, seimbang per PT dan per project; tanpa approval PT lawan (D-ORG-18). Fault injection pada sisi kedua → keduanya batal. | FR-ST-007, DR-OPS-023 |
-| Repost mundur tanggal | PR bertanggal 3 Des disisipkan setelah DN 5 Des → STOCK_REPOST_REQUEST dibuat, rate DN dihitung ulang, voucher penyesuaian 5120/1150 diposting sekali (dijalankan ulang tetap satu); mundur ke periode CLOSED atau sebelum CFG-ST05 → ditolak. | FR-IN-006, DR-OPS-018 |
+| Repost mundur tanggal | PR bertanggal 3 Des disisipkan setelah DN 5 Des → STOCK_REPOST_REQUEST dibuat, rate DN dihitung ulang, voucher penyesuaian 5120/1150 diposting sekali (dijalankan ulang tetap satu); mundur ke periode CLOSED, atau lebih dari CFG-ST07 hari tanpa `stock.backdate` → ditolak. | FR-IN-006, DR-OPS-018 |
 | Pembatalan dokumen stok | Cancel DN → SLE pembalik (`reverses_stock_ledger_entry_id`) dan voucher reversal; SLE asal dan GL asal tidak berubah; STOCK_BALANCE dan saldo 1150 kembali seperti sebelum DN. UPDATE/DELETE kolom fakta SLE oleh role aplikasi → gagal. | DR-OPS-014, NFR-OPS-09 |
 | Atomik dan idempotent stok | Fault injection setelah SLE ditulis → tidak ada SLE/GL tersisa. Submit sama 3× → satu SLE dan satu voucher. | NFR-OPS-02, NFR-OPS-03 |
 | Satu dokumen satu PT | DN PT C1a dengan gudang `C1B-UTAMA` (PT C1b) → OPS-VAL-007. | FR-SL-003, D-OPS-08 |
@@ -540,7 +540,6 @@ Diputuskan 16 Des 2026 (DOC-25 K1): pencatatan dan setoran PPh/BPJS oleh sistem 
 | — | Jurnal per PT dan pasangan antar-PT dari alokasi Voucher Pengeluaran dibentuk saat **otorisasi voucher** atau saat **Payment Entry**? DOC-20 §4.6A memuat dua pernyataan yang bertentangan; menentukan kolom posting dan kunci idempotensi (§6.7) | M17 | System Analyst + Finance + Accounting |
 | TA-17 / HD-08 | Unit Bisnis = node BU atau master tersendiri; Master Cabang (perlu tingkat Area?); apakah Cabang masuk template schema dan grain `ACCOUNT_BALANCE` (DOC-25 A4) | M6, M9, laporan per cabang | Finance + Accounting + System Analyst |
 | DOC-25 K2 | Amortisasi biaya dibayar di muka otomatis: FR, entitas jadwal amortisasi, dan job terjadwal belum dirancang | Setelah M7 (belum ada milestone) | System Analyst |
-| QD-013 / D-01b | Batas jumlah dimensi aktif per tenant (ERD v0.7: **Perlu konfirmasi**) | M6 | Engineering |
 | QD-014 | Target jumlah tenant per database dan strategi bila terlampaui | M0 (kapasitas) | Platform |
 | QD-009 | Master apa saja yang boleh jadi referensi dimensi | M6 | Finance + Data Owner |
 | GAP-01 | Jurnal penutup akhir tahun (sementara jurnal manual tipe JOURNAL) | Setelah M7 | Finance |
@@ -652,3 +651,4 @@ Bila sebuah keputusan belum ada saat dibutuhkan, implementasikan usulan default 
 | 0.8.11 | 16 Desember 2026 | Uji opname: role ACCOUNTING_MANAGER dan verifikasi kepala gudang (DOC-25 TA-07b). |
 | 0.8.12 | 16 Desember 2026 | OQ-FIN-05: cabang = dimensi (audit 16 Des 2026). |
 | 0.9 | 17 Desember 2026 | Audit arsitektur sebelum rilis ke tim developer: sumber merujuk DOC-14; urutan baca DOC-17, DOC-18–20, DOC-25, DOC-24 (usulan); kamus kode akun, dimensi standar, role kunci; Payroll dihapus dari cakupan; urutan lock aturan emas 17 diselaraskan dengan DOC-17/DOC-20; pengecualian alokasi Voucher lintas PT (aturan 13, 19, D-OPS-08); aturan emas 22 (jangan hardcode kode akun); format kunci idempotensi dan sifat sinkron integrasi in-process (§6.4); §6.7 otorisasi Voucher lintas PT; M14 dipisah, M17 SPK dan Voucher Pengeluaran; §11 disusun ulang (di luar go-live, arsitektur, alur, data; butir tertutup dipindah). |
+| 0.9.1 | 17 Desember 2026 | Aturan emas 15 (lapisan FIFO bukan append-only); SCR-26 P1; batas mundur tanggal CFG-ST07; urutan lock §6.2; QD-013 dihapus dari §11 karena sudah ditetapkan (DOC-14 §3.68). |

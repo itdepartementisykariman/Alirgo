@@ -37,20 +37,14 @@ Kunci saldo dan valuasi (item + gudang + project, BR-OPS-004) sudah diperiksa: D
 
 ## 3. Pertentangan antar-dokumen
 
+Nomor yang tidak ada di tabel sudah dikoreksi di dokumen acuan pada 17 Des 2026 (DOC-14 §3.68).
+
 | No | Topik | Dokumen A | Dokumen B | Default sementara |
 |---|---|---|---|---|
-| 7 | Isi OPS-SOD-05 | DOC-09 §3.4 dan R-39.1: penghitung/pembuat tidak dapat **menyetujui** | DOC-18 §10.1 (16 Des 2026) dan DOC-24 WFT-07: juga tidak dapat **memverifikasi**; verifikator dan penyetuju harus orang berbeda | Versi DOC-18, karena lebih baru |
 | 8 | Siapa membuat dokumen opname | FD-39 langkah 1 dan SOP-32 langkah 1: kepala gudang yang membuat | OPS-SOD-05 di DOC-18: pembuat tidak dapat memverifikasi, padahal verifikatornya kepala gudang. DOC-24 WFT-07: penghitung yang mengajukan | Larangan berlaku untuk orang yang mengisi qty hitung. Pembuat jadwal dicatat terpisah dan boleh memverifikasi |
-| 9 | Penyetuju opname tingkat pertama | R-39.6 kalimat awal: `STOCK_MANAGER`. DOC-11 ringkasan peran: Staf / Kepala Gudang memegang "persetujuan opname" | DOC-25 A10 dan TA-07b, FR-ST-009, CFG-ST08, DOC-24 WFT-07, SOP-32 (16 Des 2026): **Manager Accounting** | `ACCOUNTING_MANAGER`. Dokumen lain sudah seragam |
-| 10 | Qty sistem pembanding | FR-ST-009, FD-39 langkah 2, R-39.3, R-39.5: snapshot pada jam opname | DOC-20 `STOCK_RECONCILIATION_ITEM`: `current_qty` diambil saat posting | Simpan snapshot pada jam opname, hitung selisih dari sana |
 | 11 | Letak alasan selisih | R-39.2 dan SOP-32 langkah 4: per baris | DOC-20: alasan dan akun selisih hanya di header `STOCK_RECONCILIATION` | Tambah alasan per baris. Akun mengikuti alasan baris |
 | 12 | Status dokumen | DOC-20: `DRAFT`, `SUBMITTED`, `CANCELLED` | DOC-18 BR-OPS-026: ada "Menunggu Persetujuan", juga untuk Stock Entry. DOC-24 WFT-07 dan AC-ST-009c: Pending Verification, Pending Approval, Pending Level 2 Approval, Approved | Status dokumen sesuai DOC-20, status persetujuan disimpan terpisah (butir 1). Stock Entry tanpa persetujuan sampai OQ-WF-02 dijawab |
-| 13 | Arti CFG-ST05 | DOC-10, DOC-18, DOC-19: frekuensi opname dan pembekuan per gudang saat opname | DR-OPS-018, DOC-12 §6.6 dan §10, DOC-17 §12: tanggal pembekuan stok sebagai batas transaksi mundur | Pembekuan per opname saja. Batas mundur memakai CFG-ST07 dan periode yang tertutup |
 | 14 | Yang boleh diubah repost | R-40.6: repost tidak mengubah SLE nilai | DR-OPS-014, DR-OPS-018, D-OPS-DM-10: kolom turunan SLE ditulis ulang oleh job repost | Kolom fakta tetap, kolom turunan ditulis ulang. GL lama tidak diubah (BR-OPS-022) |
-| 15 | Urutan akun persediaan | FR-IN-005 dan R-40.4: gudang → Item Group → PT | DOC-20 `ITEM_GROUP_DEFAULT.stock_account_id`: "override gudang" | Gudang dulu, sesuai FR-IN-005 dan DR-OPS-019 |
-| 16 | Transfer dengan gudang asal = tujuan | OPS-VAL-029 (DOC-18 §9): ditolak | R-38.1, FR-ST-006, DR-OPS-034: boleh bila project berbeda | Ditolak hanya bila gudang **dan** project sama |
-| 17 | Kunci idempotensi | Contoh di kriteria penerimaan FD-41: memakai nomor dokumen, `DN:DN/2026/00012:SUBMIT:1` | R-41.1 dan DR-OPS-020 (17 Des 2026): nama dokumen lengkap dan uuid | R-41.1 |
-| 18 | Sifat `STOCK_VALUATION_LAYER` (FIFO, P1) | DOC-12 aturan emas 15: append-only | DOC-20 §4.8: "Bukan append-only", karena sisa qty berubah | DOC-20. Hanya sisa qty yang boleh berubah |
 
 ## 4. Yang belum ada di dokumen
 

@@ -10,7 +10,7 @@ Kolom audit standar (`created_at`, `created_by`, `updated_at`, `updated_by`, `ro
 erDiagram
     UOM_CATEGORY {
         uuid uom_category_id PK
-        string code UK "BERAT, VOLUME, UNIT, WAKTU"
+        string code UK "daftar kategori di DOC-19 4.3"
         string name
         boolean disabled
     }
@@ -46,7 +46,7 @@ erDiagram
         uuid default_warehouse_id FK "WAREHOUSE, FK komposit company"
         uuid income_account_id FK "ACCOUNT, FK komposit company"
         uuid expense_account_id FK "ACCOUNT beban atau HPP"
-        uuid stock_account_id FK "ACCOUNT persediaan, override gudang"
+        uuid stock_account_id FK "ACCOUNT persediaan, dipakai bila gudang tidak punya akun"
     }
     BRAND {
         uuid brand_id PK

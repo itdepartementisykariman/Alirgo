@@ -5,7 +5,7 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft untuk review stakeholder dan tim implementasi |
-| Versi | 0.6 |
+| Versi | 0.6.1 |
 | Tanggal | 17 Desember 2026 |
 | Sumber | `Kebutuhan-Sistem-Accounting_DOC-02.md`, `User-Story-dan-Kriteria-Uji_DOC-03.md`, `Alur-Proses-Lama-dan-Baru_DOC-05.md`, `Model-Data-Accounting_DOC-06.md`, `Spesifikasi-Fungsional_DOC-09.md` (FSD), `Struktur-Organisasi_DOC-13.md`, `Penyelarasan-Mockup_DOC-16.md`, `Blueprint-dan-Tech-Stack_DOC-17.md` (bab 5), `Kebutuhan-Modul-Operasional_DOC-18.md` dan `Usulan-Modul-Workflow_DOC-24.md` (Payment Entry, Voucher Pengeluaran). Versi terkini setiap dokumen dibaca di `Daftar-Versi-Dokumen_DOC-14.md` §1 |
 | Versi ringkas | `Diagram-Sistem-Ringkas_DOC-08.md` (Use Case, Activity, Sequence, Class). **Baca versi ringkas terlebih dahulu.** |
@@ -413,7 +413,7 @@ flowchart LR
     end
     subgraph L2["Accountant"]
         A1["Catat jurnal manual dan akrual"]
-        A2["Posting voucher approved"]
+        A2["Posting voucher approved<br/>(voucher.post, boleh juga Approver)"]
         A3["Selesaikan item checklist"]
     end
     subgraph L3["Approver"]
@@ -765,14 +765,14 @@ flowchart LR
     %% layout: swimlane
     subgraph L1["Controller"]
         C1["Mulai pre-close"]
-        C2["Review item manual, terima pengecualian"]
+        C2["Review item manual<br/>(pengecualian hanya untuk item manual)"]
         C3{"Item blocking lolos?"}
         C4["Klik Tutup Periode"]
         C5["Klik Buka Kembali dan isi alasan"]
         C6["Tutup ulang periode"]
     end
     subgraph L2["Accounting Service"]
-        S1["Jalankan checklist otomatis CL-01 sampai CL-05"]
+        S1["Jalankan checklist otomatis<br/>CL-01 sampai CL-05 dan CL-07 sampai CL-12"]
         S2{"Periode sebelumnya CLOSED?"}
         S3["Tolak: periode sebelumnya belum ditutup (ACC-VAL-031)"]
         S4["Periode CLOSED, notifikasi, audit"]
@@ -1379,11 +1379,13 @@ sequenceDiagram
     PS->>CK: Jalankan item otomatis
     CK->>DB: Cek voucher DRAFT/SUBMITTED/APPROVED, pesan gagal, rekonsiliasi
     CK->>DB: PERIOD_CLOSE_RESULT per item
-    CT->>PS: Review item manual dan terima pengecualian
+    CT->>PS: Review item manual, pengecualian hanya untuk item manual (R-14.1)
     CT->>PS: Close periode
-    PS->>PS: Cek permission period.close dan item blocking
-    alt Ada item blocking gagal
-        PS-->>CT: Close ditolak + daftar item
+    PS->>PS: Cek permission period.close, periode sebelumnya, dan item blocking
+    alt Periode sebelumnya belum CLOSED (R-14.2)
+        PS-->>CT: Close ditolak (ACC-VAL-031)
+    else Ada item blocking gagal
+        PS-->>CT: Close ditolak + daftar item (ACC-VAL-023)
     else Semua lolos
         PS->>DB: BEGIN, lock baris ACCOUNTING_PERIOD
         PS->>DB: Status CLOSED + PERIOD_STATUS_EVENT + audit
@@ -1537,7 +1539,7 @@ sequenceDiagram
         RS->>DB: Daftar project turunan node lewat ORG_UNIT_CLOSURE
         RS->>DB: SUM GL_ENTRY lintas Company WHERE project IN turunan
         RS->>RS: Kolom per anak node, cek Neraca seimbang
-        RS-->>U: Laporan berlabel laporan manajemen, belum dieliminasi
+        RS-->>U: Laporan berlabel laporan manajemen, belum dieliminasi antar-PT
         U->>RS: Drill-down ke PT C1b porsi Project C1
         RS->>DB: GL_ENTRY Company PT C1b WHERE project = C1
         RS-->>U: Porsi PT di project, mutasi project lain disamarkan
@@ -1710,3 +1712,4 @@ flowchart LR
 | 0.5.2 | 9 Desember 2026 | Diperiksa terhadap perubahan 8–9 Des 2026 (DOC-22, multi-bahasa FD-42, D-ORG-19, DOC-23): alur diagram tetap berlaku. Catatan SWL-02: Approval Inbox, SoD per user, pengecualian DBO ditahan (OQ-FIN-34). Langkah "Memperbarui viewer" dihapus karena `System-Diagrams.html` sudah dihapus. Sumber diperbarui. |
 | 0.5.3 | 11 Desember 2026 | Catatan SoD (Approval Inbox): pengecualian DBO ditetapkan 11 Des 2026, OQ-FIN-34 ditutup. Diagram tidak berubah (DOC-14 §3.31). |
 | 0.6 | 17 Desember 2026 | Pemeriksaan arsitektur sebelum rilis ke tim developer. Header: baris Cakupan (DOC-07 = modul Accounting; alur procurement, operasional, dan approval dokumen di DOC-18 §5.3/§5.3A/§5.4 dan DOC-24 §10; keputusan 12–16 Des 2026 baru sebagian digambar), nomor versi dihapus dari baris Sumber. **CMP-01** digambar ulang mengikuti DOC-17 §4.1/§4.3: IAM OIDC (Keycloak T4), modul Platform, Organisasi, Accounting core (setup/master, voucher, approval FD-09, posting engine, periode), AR/AP, Bank, Laporan, modul operasional, Approval Inbox, workflow engine (**usulan** DOC-24), Integration Inbox hanya untuk sumber eksternal, outbox notifikasi, job queue T5 berbasis PostgreSQL, read replica, object storage; tabel komponen diperbarui. **DEP-01**: Identity Provider (hosting Perlu konfirmasi) dan worker job queue T5. Aktor **Finance Officer** di CTX-01 dan UCD-02; UC-33 (buat dan ajukan Payment Entry) dan UC-34 (verifikasi Payment Entry pengeluaran, R-33.7) di UCD-02 dan matriks §2.4; garis Approver–UC-15; Controller menyetujui UC-10 di UCD-01 dan matriks. **SWL-02**: lane Finance Officer, cabang verifikasi Accountant (Pending Verification, SOD-10), voucher modul operasional tidak lagi melewati Submit Accountant, posting otomatis setelah approval (FDD-01). **SD-02**: pembuat (Accountant/Finance Officer) dan blok verifikasi. **SWL-06**: tanggal reversal default FDD-05, pengguna boleh mengganti, periode CLOSED ditolak (R-11.1, R-11.6). **SWL-16**: jalur pasangan antar-PT dari alokasi Voucher Pengeluaran multi-PT (BR-OPS-031; dokumen pemosting Perlu konfirmasi). **SWL-17** baru: Voucher Pengeluaran (WFT-08, usulan). Catatan SWL-05 dan SD-03: integrasi in-process sinkron untuk modul operasional di monolith (FD-41, DOC-17 §6.1). Nama role FINANCE_OFFICER ditetapkan (DOC-25 K3); verifikasi ganda Payment Entry dirujuk ke DOC-24 OQ-WF-11. |
+| 0.6.1 | 17 Desember 2026 | SWL-01 pemosting; SWL-08 dan SD-04 mengikuti FD-14 (CL-07–CL-12, pengecualian hanya item manual, periode berurutan); label laporan manajemen (DOC-14 §3.68). |

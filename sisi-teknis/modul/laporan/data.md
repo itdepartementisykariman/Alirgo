@@ -1,6 +1,6 @@
 # Data: Laporan dan dashboard (M5, M10)
 
-Modul ini hampir tidak menyimpan data sendiri. Laporan membaca `GL_ENTRY` dan `ACCOUNT_BALANCE`, yang diisi saat posting di modul [voucher](../voucher/data.md), serta `ORG_UNIT` untuk laporan berjenjang di modul [organisasi](../organisasi/data.md). Tabel yang dibuat di M5 hanya `REPORT_EXPORT_JOB`. `REPORT_DEFINITION`, `REPORT_LINE`, dan `REPORT_LINE_ACCOUNT_MAP` diusulkan ditunda ke P1 ([terbuka 7](terbuka.md#3-pertentangan-antar-dokumen)).
+Modul ini hampir tidak menyimpan data sendiri. Laporan membaca `GL_ENTRY` dan `ACCOUNT_BALANCE`, yang diisi saat posting di modul [voucher](../voucher/data.md), serta `ORG_UNIT` untuk laporan berjenjang di modul [organisasi](../organisasi/data.md). Tabel yang dibuat di M5 hanya `REPORT_EXPORT_JOB`. `REPORT_DEFINITION`, `REPORT_LINE`, dan `REPORT_LINE_ACCOUNT_MAP` ditunda ke P1 (FDD-08, QD-011).
 
 Kolom audit standar (`created_at`, `created_by`, `updated_at`, `updated_by`, `row_version`) ada di semua tabel yang dapat diubah dan tidak digambar.
 
