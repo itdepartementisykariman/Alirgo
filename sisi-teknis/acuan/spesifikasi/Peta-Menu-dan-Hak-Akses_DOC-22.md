@@ -6,7 +6,7 @@
 |---|---|
 | ID dokumen | DOC-22 |
 | Status | Draft. Usulan v0.1 **ditetapkan 8 Des 2026** dan diterapkan ke FSD v0.7, DOC-18 v0.3, DOC-19 v0.3, Workbook v0.6, SOP v0.6. Butir terbuka: F-10 (GAP-11), F-08. F-09 ditutup 17 Des 2026 |
-| Versi | 0.9 |
+| Versi | 0.9.1 |
 | Tanggal | 17 Desember 2026 |
 | Pemilik | System Analyst |
 | Pembaca | Product Owner, UI/UX Designer, Finance, Engineering Lead, QA |
@@ -290,7 +290,7 @@ flowchart LR
 | Penjualan | Persediaan | Delivery Note mengurangi stok per item + gudang + project | Stok tidak boleh negatif (OPS-VAL-017), kunci baris STOCK_BALANCE | FD-35, NFR-OPS-01 |
 | Pembelian | Persediaan | Purchase Receipt menambah stok; belanja langsung menambah stok | Qty ≤ sisa PO + toleransi (OPS-VAL-019) | FD-36, FD-37 |
 | Persediaan | Pembelian | Pesan ulang otomatis membuat MR Draft | Tidak membuat MR ganda untuk item + gudang | DOC-18 §5.7 |
-| Penjualan / Pembelian | Keuangan | DN/SO → Sales Invoice; PR/PO → Purchase Invoice | Dokumen pendahulu wajib (OPS-VAL-025), kecuali penjualan yang dibayar lebih dulu tanpa DP dan PO bertermin CBD; faktur milik Accounting | FD-33, D-OPS-07 |
+| Penjualan / Pembelian | Keuangan | DN/SO → Sales Invoice; PR/PO → Purchase Invoice | Dokumen pendahulu wajib (OPS-VAL-025), kecuali PO bertermin CBD; faktur milik Accounting | FD-33, D-OPS-07 |
 | Penjualan, Pembelian, Persediaan | Keuangan (lewat Integrasi) | Jurnal perpetual setiap dokumen bernilai | Satu transaksi DB dengan buku stok, idempotent, seimbang per project; tanpa approval voucher kecuali PE (BR-OPS-012) | FD-17, FD-41, DOC-18 §8 |
 | Keuangan | Kas & Bank | Payment Entry mengubah saldo rekening 1112.nn | Rekening milik PT dan terdaftar untuk project (ACC-VAL-035/039); status Reconciled hanya dari rekonsiliasi bank | FD-33 R-33.4 |
 | Kas & Bank | Keuangan | Jurnal dari baris rekening koran (biaya bank, bunga) | SOD-08 | FD-26 |
@@ -321,7 +321,7 @@ flowchart LR
 |---|---|---|---|---|
 | Quotation → SO | Pelanggan, item, harga, PT, project | — | — | `price.override` bila di bawah price list (OPS-SOD-06); `credit_limit.override` (OPS-SOD-07) |
 | SO → DN | Sisa qty belum dikirim, gudang | Keluar | D 5120 · K 1150 | Stok cukup (OPS-VAL-017); qty ≤ sisa SO + CFG-SL06 |
-| DN → SI | Qty terkirim belum ditagih | — | D 1120 · K pendapatan · K 2130 | DN wajib untuk barang stok (CFG-SL02), kecuali dibayar lebih dulu tanpa DP (11 Des 2026) |
+| DN → SI | Qty terkirim belum ditagih | — | D 1120 · K pendapatan · K 2130 | DN wajib untuk barang stok (CFG-SL02), juga bila pelanggan sudah membayar (17 Des 2026, DOC-25 K22) |
 | SI → PE | Outstanding faktur | — | D 1112.nn · K 1120 | Approval PE mengikuti FD-09; alokasi ≤ outstanding (OPS-VAL-038) |
 | DN retur → SI retur | Rujukan DN/SI asal, rate keluar asal | Masuk (gudang asal/DAMAGED) | D 1150 · K 5120; D 4130 · D 2130 · K 1120 | Qty retur ≤ qty asal (OPS-VAL-034) |
 
@@ -637,3 +637,4 @@ Sudah diterapkan ke FSD §3.2/§3.3, DOC-18 §3.3, DOC-19 §8, dan Workbook CFG-
 | 0.8.8 | 17 Desember 2026 | §D.2 Procure to Pay: MR disetujui PM, PO tanpa DP, uang muka SPK ke 1161 (DOC-14 §3.68). |
 | 0.8.9 | 17 Desember 2026 | Belanja langsung per jenis; dokumen pendahulu; 3900 dan 2150/2155 lama hanya peringatan (DOC-14 §3.69). |
 | 0.9 | 17 Desember 2026 | F-09 ditutup; role departemen; item checklist tutup buku hanya peringatan (DOC-14 §3.70). |
+| 0.9.1 | 17 Desember 2026 | Dokumen pendahulu SI tanpa pengecualian penjualan (DOC-14 §3.71). |

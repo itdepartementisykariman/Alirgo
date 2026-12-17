@@ -5,7 +5,7 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Ditetapkan (7 Des 2026, penerapan usulan); kode akun §6 berstatus Usulan (16 Des 2026); OQ-OPS-11 ditutup 16 Des 2026 |
-| Versi | 0.5.8 |
+| Versi | 0.5.9 |
 | Tanggal | 17 Desember 2026 |
 | Pemilik | System Analyst / Functional Consultant |
 | Pembaca | Product Owner, Finance, tim Sales/Purchasing/Gudang, Engineering, Data Owner |
@@ -146,7 +146,7 @@ Nilai di bawah adalah **default yang ditetapkan (7 Des 2026)**; nilai efektif pe
 
 | Kelompok | Padanan | Isi utama (default ditetapkan) |
 |---|---|---|
-| **CFG-SL** Pengaturan penjualan | Selling Settings / Sales Settings | CFG-SL01 Sales Order wajib sebelum Delivery Note (Ya) · CFG-SL02 Delivery Note wajib sebelum Sales Invoice untuk barang stok (Ya, kecuali pelanggan bayar dulu tanpa DP) · CFG-SL03 cek batas kredit di Sales Order (Peringatan; blokir opsional per PT) · CFG-SL04 boleh jual di bawah harga price list (Tidak tanpa approval `price.override`) · CFG-SL05 penomoran SO/DN · CFG-SL06 toleransi lebih kirim terhadap SO (0%) · CFG-SL07 Sales Invoice dengan update stok / penjualan kounter (Tidak; Ya untuk PT unit gym bila POS terintegrasi) |
+| **CFG-SL** Pengaturan penjualan | Selling Settings / Sales Settings | CFG-SL01 Sales Order wajib sebelum Delivery Note (Ya) · CFG-SL02 Delivery Note wajib sebelum Sales Invoice untuk barang stok (Ya, juga bila pelanggan sudah membayar) · CFG-SL03 cek batas kredit di Sales Order (Peringatan; blokir opsional per PT) · CFG-SL04 boleh jual di bawah harga price list (Tidak tanpa approval `price.override`) · CFG-SL05 penomoran SO/DN · CFG-SL06 toleransi lebih kirim terhadap SO (0%) · CFG-SL07 Sales Invoice dengan update stok / penjualan kounter (Tidak; Ya untuk PT unit gym bila POS terintegrasi) |
 | **CFG-PU** Pengaturan pembelian | Buying Settings / Purchase Settings | CFG-PU01 Material Request wajib sebelum PO (Ya, di atas batas CFG-PU02) · CFG-PU02 batas nilai wajib PO barang/material (acuan Rp 500.000, diatur Finance) · CFG-PU13 estimasi pengeluaran non-PO (Rp 500.000, tidak memblokir; 16 Des 2026) · CFG-PU03 Purchase Receipt wajib sebelum Purchase Invoice barang stok (Ya, kecuali PO bertermin CBD) · CFG-PU04 toleransi lebih terima (0%) · CFG-PU05 penomoran MR/PO/PR · CFG-PU06 toleransi selisih harga PI terhadap PO/PR (0%) · CFG-PU07 ambang persetujuan **SPK** tingkat Dirut Grup (Rp 50.000.000; SPK ≥ nilai ini mendapat persetujuan tambahan Pak Gun; diubah 15 Des 2026) · CFG-PU10 ambang persetujuan PO tingkat Kepala Procurement (Rp 5.000.000; di bawahnya selesai di SPV; tingkat tertinggi PO) · CFG-PU11 minimal 3 penawaran untuk vendor baru · CFG-PU12 termin material CBD/COD/TOP tanpa DP · CFG-PU08 akrual beban barang non-stok saat penerimaan, D beban / K 2150 (Ya, mengikuti GFC) · CFG-PU09 pembuat PO boleh men-submit PR untuk PO yang sama (Ya; OPS-SOD-08 nonaktif) |
 | **CFG-ST** Pengaturan stok | Stock Settings / Inventory Settings | CFG-ST01 metode valuasi default (Moving Average, kunci item + gudang + project) · CFG-ST02 izinkan stok negatif (Tidak) · CFG-ST03 persediaan perpetual (Ya) · CFG-ST04 batas kapitalisasi barang jenis aset (Rp 500.000, mengikuti praktik GFC) · CFG-ST05 frekuensi opname dan pembekuan transaksi saat opname · CFG-ST06 lacak batch/serial aktif · CFG-ST07 batas hari transaksi stok mundur tanggal tanpa `stock.backdate` (7 hari) · CFG-ST08 ambang nilai selisih opname yang butuh persetujuan `APPROVER` tambahan (**Perlu konfirmasi**: belum ada nilai default) |
 
@@ -383,7 +383,7 @@ Status: **Usulan** (diubah 16 Des 2026, DOC-25 §5). Perilaku sistem (peran akun
 | 5230 | Selisih dan penyesuaian persediaan | Stock Adjustment | Opname, barang rusak/hilang, akun lawan default Stock Entry penerimaan lain |
 | 5240 | Selisih pembulatan | Expense (round-off) | Akun round-off Company untuk selisih pembulatan voucher dokumen operasional |
 
-Uang muka dari pelanggan memakai 2120 Pendapatan diterima di muka; untuk properti dipecah ke 2121 Titipan booking fee dan 2122 Uang muka PPJB (slot disetujui 16 Des 2026); akun uang muka pelanggan non-properti usulan 2123, ditetapkan bersama COA final (DOC-25 TA-16).
+Uang muka dari pelanggan, termasuk pembayaran penuh sebelum barang dikirim (DOC-25 K22), memakai 2120 Pendapatan diterima di muka; untuk properti dipecah ke 2121 Titipan booking fee dan 2122 Uang muka PPJB (slot disetujui 16 Des 2026); akun uang muka pelanggan non-properti usulan 2123, ditetapkan bersama COA final (DOC-25 TA-16).
 
 ---
 
@@ -541,3 +541,4 @@ OQ-OPS-13–22 (DOC-18 §14.3) juga ditutup pada tanggal yang sama; lihat DOC-18
 | 0.5.6 | 17 Desember 2026 | MD-087 menjadi P0; batas kredit tidak diwarisi dari Customer Group; tipe gudang LOANABLE (DOC-14 §3.68). |
 | 0.5.7 | 17 Desember 2026 | CFG-PU03 hanya CBD; pemegang `purchase_receipt.submit` mengikuti DOC-18 §3.3–§3.4 (DOC-14 §3.69). |
 | 0.5.8 | 17 Desember 2026 | Penyetuju Purchase Request HO; akun uang muka non-properti (usulan 2123) (DOC-14 §3.70). |
+| 0.5.9 | 17 Desember 2026 | CFG-SL02 dan catatan akun uang muka pelanggan (DOC-14 §3.71). |

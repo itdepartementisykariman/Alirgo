@@ -6,7 +6,7 @@
 |---|---|
 | ID dokumen | DOC-20 |
 | Status | Ditetapkan (7 Des 2026, penerapan usulan) sebagai model data logis baseline |
-| Versi | 0.3.6 |
+| Versi | 0.3.7 |
 | Tanggal | 17 Desember 2026 |
 | Tingkat model | Logis; target PostgreSQL (T2 Solution Blueprint, ditetapkan), satu database bersama dengan schema per tenant (D-02 ERD Accounting) — desain fisik (DDL) disusun tim engineering pada tahap berikutnya (§10) |
 | Pemilik | System Analyst / Data Architect |
@@ -34,6 +34,7 @@
 | 0.3.4 | 17-12-2026 | Komentar kolom UOM_CATEGORY, ITEM_GROUP_DEFAULT, MATERIAL_REQUEST, dan STOCK_RECONCILIATION_ITEM (qty pada jam snapshot); DR-OPS-018 batas mundur; §4.6A klausul mutlak dan rujukan FR. Struktur tabel tidak berubah (DOC-14 §3.68). |
 | 0.3.5 | 17-12-2026 | PURCHASE_RECEIPT (CBD), SALES_INVOICE, DR-OPS-023, DR-OPS-036: pasangan SI ↔ PI antar-PT menunggu FR-SL-015 (P2). Struktur tabel tidak berubah (DOC-14 §3.69). |
 | 0.3.6 | 17-12-2026 | DOCUMENT_APPROVAL digantikan WORKFLOW_*; DISBURSEMENT_VOUCHER membentuk jurnal antar-PT saat otorisasi. DR-OPS-019 hanya peringatan. Struktur tabel tidak berubah (DOC-14 §3.70). |
+| 0.3.7 | 17-12-2026 | Catatan SALES_INVOICE: surat jalan selalu lebih dulu. Struktur tabel tidak berubah (DOC-14 §3.71). |
 
 > ERD ini menurunkan katalog master DOC-19 dan kebutuhan modul DOC-18 menjadi entitas, atribut, kunci, kardinalitas, dan kendala integritas. Sejak v0.2 seluruh keputusan D-OPS (DOC-19), D-OPS-DM, dan QD-OPS di dokumen ini **ditetapkan (7 Des 2026, penerapan usulan)**. Format NPWP/NITKU ditetapkan 16 Des 2026 (standar DJP, OQ-OPS-11 ditutup). Entitas milik ERD Accounting (COMPANY, ACCOUNT, ORG_UNIT, APP_USER, VOUCHER, INTEGRATION_MESSAGE, ATTACHMENT, NUMBERING_SERIES, BANK_ACCOUNT, COST_CENTER, CURRENCY) **tidak didefinisikan ulang**; di diagram mereka hanya muncul sebagai ujung relasi.
 
@@ -1587,7 +1588,7 @@ erDiagram
 
 | ENTITAS | Deskripsi | Aturan/catatan |
 |---|---|---|
-| SALES_INVOICE | Faktur penjualan; dokumen Accounting (D-OPS-07, FD-33) yang membentuk VOUCHER Dr 1120 / Cr 4130 atau 4110 / Cr 2130. Pasangan SI ↔ PI untuk pelanggan internal baru ada bersama penjualan antar-PT dengan margin (FR-SL-015, P2); di baseline barang dipindah lewat transfer antar-PT senilai harga pokok (OQ-OPS-04). | Header wajib PT dan project (R-33.1). Wajib DN lebih dulu untuk barang stok bila CFG-SL02 = Ya (cek lewat `delivery_note_item_id`), kecuali SO tanpa DP yang dibayar lebih dulu sehingga DN menyusul setelah SI (11 Des 2026). `account_id` dari PARTY_ACCOUNT → default PT. `outstanding_amount`, `payment_status`, `due_date` turunan. Nota kredit: `is_return`, nilai negatif, `return_against` (DR-OPS-024). |
+| SALES_INVOICE | Faktur penjualan; dokumen Accounting (D-OPS-07, FD-33) yang membentuk VOUCHER Dr 1120 / Cr 4130 atau 4110 / Cr 2130. Pasangan SI ↔ PI untuk pelanggan internal baru ada bersama penjualan antar-PT dengan margin (FR-SL-015, P2); di baseline barang dipindah lewat transfer antar-PT senilai harga pokok (OQ-OPS-04). | Header wajib PT dan project (R-33.1). Wajib DN lebih dulu untuk barang stok bila CFG-SL02 = Ya (cek lewat `delivery_note_item_id`), juga bila pelanggan sudah membayar (17 Des 2026, DOC-25 K22; penerimaannya menjadi uang muka di PAYMENT_ENTRY). `account_id` dari PARTY_ACCOUNT → default PT. `outstanding_amount`, `payment_status`, `due_date` turunan. Nota kredit: `is_return`, nilai negatif, `return_against` (DR-OPS-024). |
 | SALES_INVOICE_ITEM | Baris faktur dengan akun pendapatan dan cost center. | `account_id` dari ITEM_DEFAULT → ITEM_GROUP_DEFAULT → default PT. Kumulatif tagihan per baris SO/DN ≤ qty sumber (DR-OPS-022). |
 | PURCHASE_INVOICE | Faktur pembelian; dokumen Accounting yang membentuk VOUCHER Dr 2150/beban/persediaan / Dr 1140 / Cr 2110. Mendukung **belanja langsung**: `update_stock` (PI sekaligus menerima stok tanpa PR), `is_direct_purchase` (tanpa PO/PR), `paid_by_employee` + `payee_user_id`/`payee_name` (reimbursement karyawan), `is_paid` (dibayar tunai saat itu). | DR-OPS-028. UK `(company_id, supplier_id, bill_no)` mencegah faktur pemasok ganda (peringatan bila `supplier_id` kosong). `supplier_id` kosong hanya boleh bila `is_direct_purchase = true` (pemasok umum/toko, QD-OPS-07). Pemasok `on_hold` jenis PAYMENT memblokir pembayaran, bukan faktur. |
 | PURCHASE_INVOICE_ITEM | Baris faktur pembelian. | Dengan PR: `account_id` = 2150 (stok/non-stok) atau 2155 (aset tetap). `update_stock`: barang STOCK wajib `warehouse_id`, `account_id` = akun persediaan gudang, membentuk SLE. NON_STOCK: akun beban. |

@@ -3,7 +3,7 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft untuk review Product Owner dan Finance |
-| Versi | 0.12.2 |
+| Versi | 0.12.3 |
 | Tanggal | 17 Desember 2026 |
 | Sumber | `Kebutuhan-Sistem-Accounting_DOC-02.md` (FRD induk), `Kebutuhan-Modul-Operasional_DOC-18.md` (DOC-18, FR-MD/SL/PU/ST/IN), `Katalog-Master-Data_DOC-19.md` (DOC-19), `Model-Data-Operasional_DOC-20.md` (DOC-20) |
 
@@ -533,6 +533,7 @@ Jumlah: 63 cerita dengan AC (45 P0, 18 P1) + 3 cerita P2 tanpa AC.
 
 - **AC-SL-006a:** Given Payment Entry DP Rp 2.000.000 terhadap SO, when diposting, then D Bank / K 2120.
 - **AC-SL-006b:** Given SI Rp 5.550.000 dari SO itu, when DP dialokasikan, then outstanding SI Rp 3.550.000 dan GL D 2120 / K 1120 Rp 2.000.000.
+- **AC-SL-006c:** Given PT berstatus PKP dan tarif PPN 11%, when pelanggan membayar uang muka Rp 2.220.000 termasuk PPN, then D Bank Rp 2.220.000 / K 2120 Rp 2.000.000 / K 2130 Rp 220.000; when dialokasikan ke SI, then D 2120 Rp 2.000.000 dan D 2130 Rp 220.000 / K 1120 Rp 2.220.000 sehingga PPN tidak tercatat dua kali (DOC-25 K22).
 
 #### US-SL-007 — Mengirim barang dengan Delivery Note (FR-SL-007, P0)
 **Sebagai** staf gudang, **saya ingin** membuat DN dari SO, boleh parsial, **agar** stok berkurang dan HPP langsung tercatat.
@@ -551,7 +552,7 @@ Jumlah: 63 cerita dengan AC (45 P0, 18 P1) + 3 cerita P2 tanpa AC.
 
 - **AC-SL-009a:** Given DN 60 BTL, when SI dibuat dari DN dan diposting, then qty 60 dan GL D 1120 / K 4130 / K 2130 bertanda project C1, tanpa approval voucher (BR-OPS-012).
 - **AC-SL-009b:** Given SI barang stok tanpa DN dan CFG-SL02 = Ya, when di-submit, then ditolak (OPS-VAL-025); given SI jasa dari SO, then diterima tanpa DN.
-- **AC-SL-009c:** Given SO tanpa DP yang sudah dibayar penuh pelanggan, when SI terbit sebelum DN, then diterima dan PE melunasi piutang; when DN menyusul, then HPP terbentuk (D 5120 / K 1150). Given SO dengan DP, then urutan tetap DP, kirim, pelunasan (11 Des 2026).
+- **AC-SL-009c:** Given pelanggan membayar penuh sebelum barang dikirim, when penerimaan diposting, then dicatat sebagai uang muka (K 2120), bukan piutang atau pendapatan; when SI barang stok dibuat sebelum DN, then ditolak (OPS-VAL-025) walaupun sudah dibayar; when DN lalu SI terbit, then HPP terbentuk saat DN (D 5120 / K 1150), pendapatan diakui di SI, dan uang muka dialokasikan (17 Des 2026, DOC-25 K22, menggantikan aturan 11 Des 2026).
 
 #### US-SL-010 — Penjualan kounter dengan update stok (FR-SL-010, P1)
 **Sebagai** kasir unit gym, **saya ingin** SI langsung memotong stok tanpa DN, **agar** penjualan kounter cepat.
@@ -771,7 +772,7 @@ Jumlah: 63 cerita dengan AC (45 P0, 18 P1) + 3 cerita P2 tanpa AC.
 **Sebagai** Finance/Accounting (pemilik kontrol), **saya ingin** PR, PO, dan SPK yang melebihi sisa RAB diberi peringatan, **agar** overbudget terlihat sejak dokumen diajukan.
 
 - **AC-PU-030a:** Given sisa RAB item Rp 5.000.000 dan PO Rp 7.000.000, when PO diajukan, then muncul peringatan melebihi RAB dan PO tetap dapat diajukan (DOC-25 TA-12).
-- **AC-PU-030b:** Level kontrol: project per kategori pekerjaan, cluster/blok opsional; angka RAB diimpor dari tim proyek. **Usulan**, Perlu konfirmasi Manajemen/PM (DOC-25 K21, HD-10).
+- **AC-PU-030b:** Level kontrol: project per kategori pekerjaan, cluster/blok opsional; angka RAB diimpor dari tim proyek. Diputuskan 17 Des 2026 (DOC-25 K21); entitas anggaran belum dirancang (HD-10).
 
 #### US-PU-031 — Mengajukan pengeluaran non-PO (FR-PU-031, P0)
 **Sebagai** staf/Admin Finance, **saya ingin** mengajukan reimburse, petty cash, dan pembayaran recurring/kontrak (mis. sewa) dalam satu kategori dengan memilih Jenis Biaya, **agar** pengeluaran di luar PO tercatat ke COA yang tepat tanpa diblokir nominal.
@@ -1006,3 +1007,4 @@ Sumber: SRS §6.9 (FR-060–FR-065), FSD FD-42. Nama resmi layar memakai bahasa 
 | 0.12 | 17 Desember 2026 | AC pembelian mengikuti keputusan 15–16 Des 2026 (AC-PU-001a, 002b–c, 004a, 005b, 006a/c/d, 007a–b, 010c; US-PU-003 P0); AC-SL-002b nomor saat simpan; AC-038a; AC-043c teks label (DOC-14 §3.68). |
 | 0.12.1 | 17 Desember 2026 | CFO Grup diganti Treasury / Finance Grup (US-043, 053, 054); AC-PU-010c hanya CBD; AC-PU-011b faktur termin SPK (DOC-14 §3.69). |
 | 0.12.2 | 17 Desember 2026 | AC-PU-030b (level RAB, usulan); AC-IN-008b (selisih persediaan hanya peringatan) (DOC-14 §3.70). |
+| 0.12.3 | 17 Desember 2026 | AC-SL-009c diganti (bayar dulu = uang muka, faktur setelah surat jalan); AC-SL-006c baru (PPN uang muka); AC-PU-030b diputuskan (DOC-14 §3.71). |

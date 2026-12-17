@@ -6,7 +6,7 @@
 |---|---|
 | ID dokumen | DOC-18 |
 | Status | Ditetapkan (7 Des 2026, penerapan usulan); butir tanpa nilai usulan tetap Perlu konfirmasi (§14.3) |
-| Versi | 0.9 |
+| Versi | 0.9.1 |
 | Tanggal | 17 Desember 2026 |
 | Pemilik | System Analyst |
 | Pembaca | Product Owner, Finance/Accounting, tim Sales, Purchasing, dan Gudang, Engineering Lead, QA |
@@ -330,11 +330,11 @@ flowchart TD
     H -- Ya --> I["Posting DN: stok keluar<br/>D 5120 HPP, K 1150 Persediaan"]
     I --> J["Sales Invoice, milik Accounting<br/>dari DN"]
     F -->|"Barang non-stok atau jasa"| J
-    F -->|"Tanpa DP, pelanggan bayar dulu: SI sebelum DN"| J
+    F -->|"Pelanggan bayar sebelum barang dikirim"| N["Payment Entry uang muka<br/>D 1112.nn, K 2120, K 2130 bila PT PKP"]
+    N --> G
     J --> K["Posting SI<br/>D 1120, K 4130 atau 4110, K 2130"]
-    K --> L["Payment Entry penerimaan<br/>D 1112.nn, K 1120"]
+    K --> L["Alokasi uang muka bila ada<br/>sisanya Payment Entry<br/>D 1112.nn, K 1120"]
     L --> M["Pencocokan rekening koran<br/>oleh Treasury Grup"]
-    L -. "Bila dibayar lebih dulu: DN menyusul" .-> G
 ```
 
 ### 5.2 Retur penjualan
@@ -552,10 +552,10 @@ Contoh dalam kriteria penerimaan memakai struktur mockup (`Penyelarasan-Mockup_D
 | FR-SL-003 | P0 | Validasi header: project ditugaskan ke PT pada tanggal dokumen, gudang milik PT dan mengizinkan project, pihak/barang diizinkan untuk PT. | Given SO PT C1a memilih gudang `C1B-UTAMA` (milik PT C1b), when disimpan, then ditolak OPS-VAL-007; Given project "Sub BU 3.2 - Project E2", then ditolak OPS-VAL-015. |
 | FR-SL-004 | P0 | Harga di bawah price list atau diskon di atas batas memerlukan persetujuan `price.override` sebelum submit (CFG-SL04). | Given rate Rp 4.200 < Rp 5.000, when `SALES_USER` submit, then SO masuk status Menunggu Persetujuan Harga; when `SALES_MANAGER` lain menyetujui, then SO Submitted dan keputusannya tercatat di modul workflow. |
 | FR-SL-005 | P1 | Cek batas kredit per PT (CUSTOMER_CREDIT_LIMIT): piutang terbuka + SO belum ditagih + SO baru dibandingkan batas; mode peringatan atau blokir (CFG-SL03); override `credit_limit.override`. | Given batas Rp 10.000.000 di PT C1a dan eksposur Rp 9.500.000, when SO Rp 1.000.000 di-submit dan CFG-SL03 = Blokir, then ditolak OPS-VAL-022 kecuali disetujui pemegang `credit_limit.override`. |
-| FR-SL-006 | P1 | Uang muka pelanggan: PAYMENT_ENTRY terhadap SO dicatat ke 2120, lalu dialokasikan saat Sales Invoice. | Given DP Rp 2.000.000 untuk SO, when SI Rp 5.550.000 dibuat, then DP ditawarkan untuk dialokasikan dan outstanding SI menjadi Rp 3.550.000; GL D 2120 / K 1120. |
+| FR-SL-006 | P1 | Uang muka pelanggan: PAYMENT_ENTRY terhadap SO dicatat ke 2120, lalu dialokasikan saat Sales Invoice. Berlaku juga untuk pelanggan yang membayar penuh sebelum barang dikirim; untuk PT berstatus PKP, PPN dicatat saat uang diterima (17 Des 2026, DOC-25 K22). **Usulan:** prioritas naik ke P0 karena dibutuhkan saat go-live. | Given DP Rp 2.000.000 untuk SO, when SI Rp 5.550.000 dibuat, then DP ditawarkan untuk dialokasikan dan outstanding SI menjadi Rp 3.550.000; GL D 2120 / K 1120. |
 | FR-SL-007 | P0 | DELIVERY_NOTE dari SO (boleh parsial dan dari beberapa SO pelanggan sama), memotong stok dan membentuk HPP pada rate valuasi saat posting. | Given SO 100 BTL dan rate valuasi Rp 3.200, when DN 60 BTL di-submit, then stok `C1A-UTAMA` berkurang 60, GL D 5120 / K 1150 Rp 192.000 project C1, status SO To Deliver and Bill dengan 60% terkirim. |
 | FR-SL-008 | P0 | Qty DN tidak melebihi sisa SO + toleransi CFG-SL06; stok tidak cukup ditolak bila CFG-ST02 = Tidak. | Given sisa SO 40 BTL, when DN 45 BTL, then ditolak OPS-VAL-018; Given saldo 30 BTL, when DN 40 BTL, then ditolak OPS-VAL-017. |
-| FR-SL-009 | P0 | SALES_INVOICE (Accounting) dibuat dari DN atau SO, boleh tagih parsial; barang STOCK wajib lewat DN bila CFG-SL02 = Ya, kecuali pelanggan membayar lebih dulu tanpa DP (SI boleh terbit dari SO sebelum DN, DN menyusul; 11 Des 2026); jasa/NON_STOCK langsung dari SO. | Given DN 60 BTL, when SI dibuat dari DN, then qty 60 dan GL D 1120 / K 4130 / K 2130 project C1; Given SI barang stok tanpa DN dan CFG-SL02 = Ya, then ditolak OPS-VAL-025; Given SO tanpa DP yang sudah dibayar penuh, when SI terbit sebelum DN, then diterima, PE melunasi piutang (D 1112.nn / K 1120), dan DN menyusul membentuk HPP. |
+| FR-SL-009 | P0 | SALES_INVOICE (Accounting) dibuat dari DN atau SO, boleh tagih parsial; barang STOCK wajib lewat DN bila CFG-SL02 = Ya, juga bila pelanggan sudah membayar (17 Des 2026, DOC-25 K22); jasa/NON_STOCK langsung dari SO. | Given DN 60 BTL, when SI dibuat dari DN, then qty 60 dan GL D 1120 / K 4130 / K 2130 project C1; Given SI barang stok tanpa DN dan CFG-SL02 = Ya, then ditolak OPS-VAL-025; Given pelanggan membayar penuh sebelum DN, when penerimaan diposting, then masuk uang muka 2120; when SI dibuat sebelum DN, then tetap ditolak OPS-VAL-025. |
 | FR-SL-010 | P1 | Sales Invoice dengan update stok (penjualan kounter, tanpa DN) bila CFG-SL07 = Ya; membentuk HPP seperti DN. | Given CFG-SL07 = Ya di PT A1, when SI kounter 2 BTL di gudang `A1-UTAMA` di-submit, then stok berkurang 2 dan GL memuat pendapatan dan HPP dalam satu voucher. |
 | FR-SL-011 | P0 | PAYMENT_ENTRY penerimaan (dibuat Finance) dialokasikan ke satu atau beberapa SI (PAYMENT_ENTRY_REFERENCE); status SI Unpaid → Partly Paid → Paid; rekening milik PT dan terdaftar untuk project (FD-33). | Given dua SI Rp 3.000.000 dan Rp 2.000.000, when PE Rp 4.000.000 dialokasikan berurutan, then SI pertama Paid, kedua Partly Paid sisa Rp 1.000.000. |
 | FR-SL-012 | P0 | Retur penjualan: DN retur merujuk DN asal (stok masuk pada rate keluar asal), SI retur (credit note) merujuk SI asal; gudang tujuan boleh tipe DAMAGED. | Given DN asal 60 BTL @ Rp 3.200, when retur 5 BTL ke `C1A-RUSAK`, then D 1150 / K 5120 Rp 16.000 dan status DN asal "Return Issued". |
@@ -596,7 +596,7 @@ Contoh dalam kriteria penerimaan memakai struktur mockup (`Penyelarasan-Mockup_D
 | FR-PU-027 | P0 | Addendum SPK untuk pekerjaan tambah/kurang: merujuk SPK asal, mengubah nilai dan lingkup, disetujui dengan tingkat sesuai nilai SPK setelah addendum. Setelah aktif, addendum menjadi dasar termin. | Given SPK Rp 45.000.000 ditambah Rp 10.000.000, then addendum memerlukan persetujuan Pak Gun (nilai baru Rp 55.000.000). |
 | FR-PU-028 | P0 | BAST menutup SPK (status Completed) setelah progres 100%; BAST ditandatangani para pihak dan scan-nya diunggah. | Given progres 100% dan scan BAST diunggah, then SPK Completed dan tidak dapat ditagih melebihi nilai. |
 | FR-PU-029 | P1 | Laporan SPK per project/vendor: nilai, addendum, progres, termin dibayar, dan sisa. | Given 3 SPK di project X, when laporan dibuka, then sisa nilai per SPK tampil. |
-| FR-PU-030 | P1 | Pengecekan anggaran RAB pada Purchase Request, PO, dan SPK terhadap sisa RAB project: **peringatan saja, tidak memblokir** (diputuskan 16 Des 2026, DOC-25 TA-12). Pemilik kontrol Finance/Accounting; level kontrol: project per kategori pekerjaan, cluster/blok opsional; angka diimpor dari RAB tim proyek (**Usulan** 17 Des 2026, DOC-25 K21, Perlu konfirmasi Manajemen/PM). | Given sisa RAB item Rp 5.000.000 dan PO Rp 7.000.000, when PO diajukan, then muncul peringatan melebihi RAB dan PO tetap dapat diajukan. |
+| FR-PU-030 | P1 | Pengecekan anggaran RAB pada Purchase Request, PO, dan SPK terhadap sisa RAB project: **peringatan saja, tidak memblokir** (diputuskan 16 Des 2026, DOC-25 TA-12). Pemilik kontrol Finance/Accounting; level kontrol: project per kategori pekerjaan, cluster/blok opsional; angka diimpor dari RAB tim proyek (diputuskan 17 Des 2026, DOC-25 K21). | Given sisa RAB item Rp 5.000.000 dan PO Rp 7.000.000, when PO diajukan, then muncul peringatan melebihi RAB dan PO tetap dapat diajukan. |
 | FR-PU-031 | P0 | Pengeluaran non-PO (16 Des 2026, DOC-25 §5 B6): reimburse, petty cash, dan pembayaran recurring/berbasis kontrak (mis. sewa PT) memakai **satu kategori dokumen** (Belanja Langsung + Voucher Pengeluaran), termasuk pembayaran rutin (listrik, air, internet, sewa, setoran pajak, BPJS). Untuk setoran pajak/BPJS, akun default jenis biaya adalah akun utang pajak/BPJS (bukan beban) dan bukti wajibnya kode billing/NTPN atau tagihan BPJS. Jenisnya dibedakan oleh **Jenis Biaya** (usulan master: nama, akun beban default, bukti wajib, penanda berbasis kontrak). Akun kredit mengikuti cara bayar: tunai 1111, transfer 1112.nn, uang pribadi 2160. Jenis biaya berbasis kontrak wajib nomor kontrak dan periode (OPS-VAL-046). Tanpa batas nominal pengunci; peringatan di atas estimasi CFG-PU13 (OPS-VAL-045). Master kontrak (vendor, nominal, periode, jatuh tempo) = P1/P2. Penyetuju (diubah 16 Des 2026, DOC-25 K4): staf pengaju → SPV → DBO (scope BU/project, D-ORG-19) → verifikasi Accounting → otorisasi Finance → Payment Entry; standar sementara mengikuti alur departemen lain; pengajuan HO: staf → SPV → Manager departemen (DOC-25 K7). Voucher Pengeluaran penggantiannya dibuat Finance, termasuk Finance cabang (`FINANCE_OFFICER`, DOC-25 K3). Sewa dibayar di muka beberapa periode: D 1170 (usulan), diamortisasi bulanan otomatis (DOC-25 K2). | Given sewa kantor Jan 2027 Rp 15.000.000 dengan jenis biaya "Sewa" (berbasis kontrak), when diajukan dengan nomor kontrak dan periode Jan 2027, then tidak diblokir nominal, muncul peringatan estimasi, dan pengajuan kedua untuk kontrak + periode yang sama ditolak (OPS-VAL-046). |
 
 ### 6.4 Warehouse/Stock (FR-ST)
@@ -665,7 +665,7 @@ Contoh dalam kriteria penerimaan memakai struktur mockup (`Penyelarasan-Mockup_D
 | BR-OPS-021 | Transaksi stok bertanggal masa depan ditolak; mundur lebih dari CFG-ST07 hari butuh `stock.backdate`; transaksi mundur memicu repost. |
 | BR-OPS-022 | Repost tidak mengubah GL lama; selisih dibukukan sebagai jurnal penyesuaian baru. Repost yang mengenai periode tertutup dihentikan dan dilaporkan ke Controller. |
 | BR-OPS-023 | Retur merujuk dokumen asal; qty retur ≤ qty asal − retur sebelumnya; nilai retur memakai rate dokumen asal. |
-| BR-OPS-024 | Uang muka pelanggan ke 2120, uang muka kontraktor (SPK) ke 1161; keduanya dialokasikan ke faktur, bukan dihapus. Urutan bayar dan barang. **Pembelian (15 Des 2026):** hanya termin CBD yang dibayar sebelum barang dikirim; COD dan TOP menunggu barang datang; PO material tidak memakai DP. **Penjualan (11 Des 2026):** tanpa DP, barang boleh dikirim sebelum maupun sesudah pembayaran penuh; dengan DP, urutan tetap DP, barang, lalu pelunasan. Pembayaran tanpa DP dicatat langsung ke utang 2110 atau piutang 1120 tanpa akun uang muka. |
+| BR-OPS-024 | Uang muka pelanggan ke 2120, uang muka kontraktor (SPK) ke 1161; keduanya dialokasikan ke faktur, bukan dihapus. Urutan bayar dan barang. **Pembelian (15 Des 2026):** hanya termin CBD yang dibayar sebelum barang dikirim; COD dan TOP menunggu barang datang; PO material tidak memakai DP. **Penjualan (17 Des 2026, DOC-25 K22):** barang boleh dikirim sebelum maupun sesudah pembayaran. Uang yang diterima sebelum barang dikirim, sebagian atau penuh, adalah uang muka; faktur terbit setelah barang dikirim. Pembayaran setelah faktur terbit (dan pembayaran CBD ke vendor) dicatat langsung ke piutang 1120 atau utang 2110. |
 | BR-OPS-025 | Pemasok `on_hold` tidak dapat menerima PO dan/atau pembayaran sesuai `hold_type`. |
 | BR-OPS-026 | Status dokumen: `docstatus` Draft / Submitted / Cancelled; status turunan dihitung sistem (tabel di bawah). |
 | BR-OPS-027 | Nomor dokumen dari seri per PT (NUMBERING_SERIES, DOC-19 §7). Waktu pengambilan diatur per seri: **saat disimpan** (`ON_SAVE`) untuk Quotation, SO, PO, dan MR; **saat submit** (`ON_POST`) untuk dokumen yang membentuk GL (QD-OPS-11, 7 Des 2026). |
@@ -720,7 +720,7 @@ Semua jurnal dikirim lewat kontrak **FD-17** (in-process dalam monolith dengan k
 | Delivery Note | Submit | D 5120 · K 1150 (rate valuasi) | Header DN | HPP saat kirim (BR-OPS-006) |
 | SI dengan update stok (P1) | Submit | Gabungan dua baris di atas dalam satu voucher | Header SI | CFG-SL07 |
 | Payment Entry terima | Diposting Accounting (`voucher.post`) setelah persetujuan FD-09 (FDD-01) | D 1112.nn · K 1120 | Header PE (dari SI) | Rekening milik PT dan terdaftar untuk project (ACC-VAL-035) |
-| Uang muka pelanggan / alokasi | Posting PE / submit SI | D 1112.nn · K 2120; saat alokasi D 2120 · K 1120 | Header | FR-SL-006 |
+| Uang muka pelanggan / alokasi | Posting PE / submit SI | D 1112.nn · K 2120 (dan K 2130 bila PT PKP); saat alokasi D 2120 (dan D 2130) · K 1120 | Header | FR-SL-006 |
 | Purchase Receipt barang STOCK | Submit | D 1150 · K 2150 | Header PR | D-OPS-06 |
 | PR barang FIXED_ASSET ≥ CFG-ST04 | Submit | D 1210 · K 2155 | Header PR | Daftar aset dari PR, register aset P2 (OQ-OPS-19) |
 | PR NON_STOCK / aset < ambang (CFG-PU08 = Ya) | Submit | D beban (5210/5110) · K 2150 | Header PR | Bila CFG-PU08 = Tidak, tidak ada jurnal di PR |
@@ -765,7 +765,7 @@ Melanjutkan OPS-VAL-001–014 (DOC-19 §5). Pelanggaran SoD memakai **ACC-VAL-01
 | OPS-VAL-022 | Batas kredit pelanggan di PT terlampaui (blokir bila CFG-SL03 = Blokir, peringatan bila tidak) | Submit SO (atau SI bila cek dialihkan) |
 | OPS-VAL-023 | Pembelian barang/material (STOCK/FIXED_ASSET) > CFG-PU02 tanpa PO, termasuk lewat Belanja Langsung | Submit PI |
 | OPS-VAL-024 | PO > CFG-PU02 tanpa MR disetujui (CFG-PU01) | Submit PO |
-| OPS-VAL-025 | Dokumen pendahulu wajib tidak ada: SI barang stok tanpa DN (CFG-SL02) kecuali pelanggan membayar lebih dulu tanpa DP, PI barang stok tanpa PR (CFG-PU03) kecuali PO bertermin CBD, DN tanpa SO (CFG-SL01) | Submit SI, PI, DN |
+| OPS-VAL-025 | Dokumen pendahulu wajib tidak ada: SI barang stok tanpa DN (CFG-SL02), juga bila pelanggan sudah membayar; PI barang stok tanpa PR (CFG-PU03) kecuali PO bertermin CBD, DN tanpa SO (CFG-SL01) | Submit SI, PI, DN |
 | OPS-VAL-026 | Dokumen tidak dapat dibatalkan karena ada dokumen turunan aktif | Cancel |
 | OPS-VAL-027 | Dokumen Submitted/Cancelled tidak dapat diubah; gunakan Cancel + Amend atau dokumen retur | Edit |
 | OPS-VAL-028 | Gudang bukan node daun, nonaktif, atau project dokumen tidak diizinkan di gudang (MD-086) | Simpan, submit |
@@ -939,7 +939,7 @@ OQ-OPS-01–10 dan OQ-OPS-12 (DOC-19 §10.1), OQ-IKG-05 (PPN = CFG-P07 default 1
 
 **Procurement (15 Des 2026):** OQ-PRC-01–10 di [DOC-26 §6](https://github.com/itdepartementisykariman/Alirgo/blob/amal-business-proses/sisi-bisnis/hasil-meeting/Notulen-Procurement-15-Des-2026_DOC-26.md): struktur Voucher Pengeluaran dan pengecualian BR-OPS-001, kontrol RAB, kode material/proyek, format nomor PO, material alam (Hold), ambang belanja langsung, template voucher, jabatan Bu Meta, format KomPIA, dan akun DP kontraktor.
 
-**Masih terbuka (tidak ada nilai usulan di dokumen):** OQ-FIN-35 pengakuan pendapatan bila pelanggan membayar sebelum barang dikirim (usulan 17 Des 2026, DOC-25 K22, menunggu Accounting). CFG-ST08 bukan pertanyaan lagi: nilainya diisi user; A-OPS-02: PT legal Gym dikonfirmasi PT Sinergi Pratama (GYM); posisi struktur ditetapkan BU tersendiri (OQ-FIN-02 ditutup 12 Des 2026).
+**Masih terbuka (tidak ada nilai usulan di dokumen):** tidak ada. OQ-FIN-35 ditutup 17 Des 2026 (DOC-25 K22): uang muka dulu, pendapatan saat barang dikirim, PPN saat uang diterima. CFG-ST08 bukan pertanyaan lagi: nilainya diisi user; A-OPS-02: PT legal Gym dikonfirmasi PT Sinergi Pratama (GYM); posisi struktur ditetapkan BU tersendiri (OQ-FIN-02 ditutup 12 Des 2026).
 
 ---
 
@@ -1004,3 +1004,4 @@ Kolom **Desain fungsional** merujuk alokasi ID FSD (FD-34–FD-41, SCR-40–SCR-
 | 0.8.8 | 17 Desember 2026 | Uang muka kontraktor ke 1161 (OQ-PRC-10 ditutup): FR-PU-007, §5.3A, BR-OPS-024, §8; BR-OPS-027 waktu penomoran; OPS-VAL-029; FR-PU-012 penyetuju per jenis dan sumber dana transfer (DOC-14 §3.68). |
 | 0.8.9 | 17 Desember 2026 | FR-PU-010, BR-OPS-024, OPS-VAL-025 (hanya CBD); FR-PU-011 dan CFG-PU08 (termin SPK); FR-PU-021 dan §10.2 (voucher non-PO tanpa langkah Kepala Procurement); §5.3A pembanding; §8 pemicu Payment Entry; OPS-SOD-05 (DOC-14 §3.69). |
 | 0.9 | 17 Desember 2026 | Role DEPT_SUPERVISOR/DEPT_MANAGER, SPK_APPROVER = Manager Finance; FR-PU-001, 002, 003, 030, 031; BR-OPS-013 pembatalan; CFG-PU11, CFG-ST08; §10.2, §13, §14 (DOC-14 §3.70). |
+| 0.9.1 | 17 Desember 2026 | FR-SL-006, FR-SL-009, FR-PU-030, BR-OPS-024, OPS-VAL-025, diagram §5.1, pemetaan jurnal uang muka (DOC-14 §3.71). |

@@ -5,7 +5,7 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft untuk review Product Owner, Finance, dan Engineering |
-| Versi | 0.20 |
+| Versi | 0.20.1 |
 | Tanggal | 17 Desember 2026 |
 | Penyusun | Functional Consultant (draft) |
 | Sumber | `Kebutuhan-Bisnis_DOC-01.md`, `Kebutuhan-Sistem-Accounting_DOC-02.md`, `User-Story-dan-Kriteria-Uji_DOC-03.md`, `Alur-Proses-Lama-dan-Baru_DOC-05.md`, `Model-Data-Accounting_DOC-06.md`, `Diagram-Sistem-Lengkap_DOC-07.md`, `Struktur-Organisasi_DOC-13.md`, `Penyelarasan-Mockup_DOC-16.md`, `Kebutuhan-Modul-Operasional_DOC-18.md` (DOC-18), `Katalog-Master-Data_DOC-19.md` (DOC-19), `Model-Data-Operasional_DOC-20.md` (DOC-20) |
@@ -1360,7 +1360,7 @@ Wizard dijalankan saat project baru membutuhkan PT yang belum ada di sistem.
 |---|---|
 | R-33.1 | Header dokumen wajib berisi PT dan project; project harus ditugaskan ke PT pada tanggal posting (ACC-VAL-033). Baris boleh mengganti project hanya bila CFG mengizinkan dan voucher tetap seimbang per project (BR-017). |
 | R-33.2 | Tarif PPN adalah parameter CFG-P07 dengan default 11%; nilai efektif dapat diubah tim pajak tanpa perubahan sistem (OQ-IKG-05 ditutup, K-08). **Ditetapkan (7 Des 2026, penerapan usulan)**. |
-| R-33.3 | Payment Entry dialokasikan ke satu atau beberapa faktur; sisa menjadi uang muka (2120 untuk penerimaan). Status faktur: Unpaid → Partly Paid → Paid. |
+| R-33.3 | Payment Entry dialokasikan ke satu atau beberapa faktur; sisa menjadi uang muka (2120 untuk penerimaan). Untuk PT berstatus PKP, PPN atas uang muka pelanggan dicatat saat uang diterima (K 2130) dan dibalik saat uang muka dialokasikan ke SI (17 Des 2026, DOC-25 K22). Status faktur: Unpaid → Partly Paid → Paid. |
 | R-33.4 | Payment Entry tidak mengubah status rekonsiliasi bank. Status Reconciled hanya diberikan lewat rekonsiliasi bank oleh GROUP_TREASURY (FD-26, FD-27; K-07). |
 | R-33.5 | Rekening bank pada Payment Entry harus milik PT dokumen (ACC-VAL-039) dan project harus terdaftar sebagai pemakai rekening (ACC-VAL-035). |
 | R-33.6 | Sales Invoice, Purchase Invoice, dan Payment Entry dimiliki modul Accounting (D-OPS-07; OQ-IKG-06 ditutup). Quotation/SO/DN milik Sales/Stock; MR/PO/PR milik Purchase/Stock; dokumen operasional tersebut memposting jurnal lewat integrasi FD-17 dengan aturan yang sama (FD-41). SI/PI dibuat dari DN/PR/PO; Payment Entry tetap mengikuti aturan approval tipe voucher FD-09 (BR-OPS-012). **Ditetapkan (7 Des 2026, penerapan usulan)**. |
@@ -1483,7 +1483,7 @@ Semua role pemegang `master_data.view` dapat melihat master yang diizinkan untuk
 | R-35.6 | Stok keluar tidak boleh melebihi saldo kunci item + gudang + project pada tanggal posting maupun tanggal sesudahnya bila CFG-ST02 = Tidak (OPS-VAL-017). |
 | R-35.7 | HPP diakui saat DN di-submit, bukan saat faktur (BR-OPS-006); nilai HPP disimpan di baris DN dan SLE untuk laporan laba kotor (FD-40). |
 | R-35.8 | Barang ber-batch wajib memilih batch; sistem menyarankan FEFO, batch kedaluwarsa diperingatkan atau diblokir sesuai CFG-ST06 (OPS-VAL-030). |
-| R-35.9 | Sales Invoice barang STOCK wajib melalui DN bila CFG-SL02 = Ya (OPS-VAL-025); jasa/NON_STOCK dapat ditagih langsung dari SO. Uang muka pelanggan dicatat ke 2120 dan dialokasikan saat SI (FD-33). **Urutan bayar dan barang (11 Des 2026):** tanpa DP, barang boleh dikirim sebelum atau sesudah pembayaran penuh; bila pelanggan membayar lebih dulu, SI boleh terbit dari SO sebelum DN (pengecualian CFG-SL02), PE melunasi piutang langsung (D bank / K 1120), dan DN menyusul membentuk HPP. Dengan DP: DP, kirim, lalu pelunasan. **OQ-FIN-35, usulan 17 Des 2026 (DOC-25 K22), menunggu konfirmasi Accounting:** uang yang diterima sebelum barang dikirim dicatat sebagai uang muka, pendapatan diakui saat barang dikirim, dan PPN mengikuti saat uang diterima. Sampai dikonfirmasi, jalur SI sebelum DN belum boleh dibangun sebagai aturan final. |
+| R-35.9 | Sales Invoice barang STOCK wajib melalui DN bila CFG-SL02 = Ya (OPS-VAL-025), **juga bila pelanggan sudah membayar**; jasa/NON_STOCK dapat ditagih langsung dari SO. **Urutan bayar dan barang (diputuskan 17 Des 2026, DOC-25 K22, OQ-FIN-35 ditutup; menggantikan aturan 11 Des 2026):** barang boleh dikirim sebelum atau sesudah pembayaran. Uang yang diterima sebelum barang dikirim, sebagian maupun penuh, dicatat sebagai uang muka (2120; FD-33 R-33.3) dan dialokasikan saat SI terbit. Pendapatan diakui saat barang dikirim lewat DN lalu SI. Untuk PT berstatus PKP, PPN mengikuti saat uang diterima. Pembayaran setelah SI terbit melunasi piutang langsung (D bank / K 1120). |
 | R-35.10 | Retur wajib merujuk dokumen asal; qty retur ≤ qty asal − retur sebelumnya; nilai memakai rate dokumen asal (BR-OPS-023, OPS-VAL-034). DN asal berstatus Return Issued. |
 | R-35.11 | SO dapat di-Close (sisa qty dihentikan, alasan wajib) kapan saja; Cancel hanya bila tidak ada DN/SI aktif (OPS-VAL-026). DN Submitted tidak dapat diubah (OPS-VAL-027); koreksi lewat Cancel + Amend dalam periode terbuka atau lewat retur. |
 | R-35.12 | Penjualan antar-PT dengan margin (FR-SL-015) di luar baseline (P2); pengiriman barang ke PT lain dalam grup memakai FD-38 senilai harga pokok. |
@@ -1774,7 +1774,7 @@ Contoh rata-rata bergerak: saldo (MNM-0001, C1A-UTAMA, C1) 100 @ Rp 3.000; masuk
 | PR retur | Submit | D 2150 · K 1150 (rate PR asal) | FD-36 |
 | Purchase Invoice atas PR / tanpa PR / retur | Verifikasi-submit | D 2150 atau 2155 (atau beban) · D 1140 · K 2110; retur D 2110 · K 2150 · K 1140 | FD-33, FD-36 |
 | PI Belanja Langsung | Disetujui | D 1150/beban · D 1140 · K 1111 atau K 2160 | FD-37 |
-| Payment Entry terima / bayar / penggantian / uang muka | Submit + approval FD-09 | D 1112.nn · K 1120; D 2110 · K 1112.nn; D 2160 · K 1112.nn; uang muka pelanggan 2120 / kontraktor 1161 | FD-33, FD-37 |
+| Payment Entry terima / bayar / penggantian / uang muka | Submit + approval FD-09 | D 1112.nn · K 1120; D 2110 · K 1112.nn; D 2160 · K 1112.nn; uang muka pelanggan 2120 (dan 2130 bila PT PKP) / kontraktor 1161 | FD-33, FD-37 |
 | Stock Entry penerimaan lain / pemakaian | Submit | D 1150 · K akun lawan (default 5230); D beban · K 1150 | FD-38 |
 | Transfer intra-PT beda project | Submit | Project asal D 1190 · K 1150; project tujuan D 1150 · K 1190 | FD-38 |
 | Transfer antar-PT (pasangan DN ↔ PR) | Submit | PT asal D 1130 · K 1150; PT tujuan D 1150 · K 2140 | FD-38, FD-30 |
@@ -2103,7 +2103,7 @@ Kode area `UAT-OPS` (modul operasional) adalah usulan untuk `UAT-Test-Scripts.md
 | GAP-07 | Kontrak data pembanding rekonsiliasi per modul operasional ERP. | Sepakati per modul. | Open — Pemilik modul operasional ERP |
 | GAP-08 | Impor COA mandiri oleh pengguna. | Baseline via tim implementasi; evaluasi P1. | Open |
 | GAP-09 | Format rekening koran berbeda per bank; impor dimulai dari CSV (D-ORG-09). Format MT940/API bank belum dirinci. | Kumpulkan contoh file per bank di CFG-Q05; evaluasi MT940/API di P2. | Open — Treasury Grup |
-| GAP-10 | Dasar alokasi biaya bersama PT ke project (project "Umum" + alokasi bulanan) belum punya mekanisme otomatis. | Dasar alokasi: persentase per project yang diisi Finance dan dapat diubah tiap bulan (**Usulan** 17 Des 2026, DOC-25 K18). Voucher alokasi manual di SOP-24; alokasi otomatis dievaluasi di P2. | Open — Finance |
+| GAP-10 | Dasar alokasi biaya bersama PT ke project (project "Umum" + alokasi bulanan) belum punya mekanisme otomatis. | Dasar alokasi: persentase per project yang diisi Finance, total 100%, dengan tanggal mulai berlaku (**diputuskan** 17 Des 2026, DOC-25 K18). Voucher alokasi manual di SOP-24; alokasi otomatis dievaluasi di P2. | Dasar diputuskan; otomatisasi P2 |
 | GAP-11 | Laporan operasional penjualan, pembelian, dan persetujuan (RPT-OPS-04–10, 12, 13, 18) belum punya kode layar; hanya laporan stok yang memakai SCR-55. | Tetapkan satu layar laporan operasional generik atau layar per modul. | Open — Product Owner |
 | GAP-12 | Pemegang `group_param.manage`, `bank_account.manage`, dan `bank.internal_transfer` berbeda: §3.3 memberikannya ke FIN_ADMIN/ACCOUNTANT, Workbook CFG-J memberikannya ke GROUP_TREASURY (berlabel "Ditetapkan 7 Des 2026"). | **Diputuskan 17 Des 2026 (DOC-25 K8):** ketiganya tugas departemen Finance. Default mengikuti §3.3: `FIN_ADMIN` untuk rekening dan parameter grup, `ACCOUNTANT` untuk pemindahan dana (pembagian role **Usulan**). Workbook diselaraskan. | Ditutup 17 Des 2026 |
 | R-30.2 / approval PT lawan | Apakah voucher pasangan antar-PT perlu approval PT lawan? | Tidak; diposting otomatis, terlihat di buku PT lawan, dibatalkan berpasangan (D-ORG-18). | Ditutup — **Ditetapkan (7 Des 2026, penerapan usulan)** |
@@ -2163,6 +2163,7 @@ Kode area `UAT-OPS` (modul operasional) adalah usulan untuk `UAT-Test-Scripts.md
 | 0.19 | 17 Desember 2026 | Penyelarasan dengan keputusan terbaru: R-03.3, R-04.1, FD-08 submit, FD-10 urutan kunci, FD-15 status, FD-17 (R-17.7 baru) dan FD-18 jalur in-process, R-19.1, R-22.9, FD-23 NPWP, FD-25 keunikan rekening, FD-34, FD-36, FD-37 penyetuju per jenis dan sumber dana transfer, OPS-SOD-05, R-39.1, R-39.6, FD-41, R-42.4, §7 kanal notifikasi (DOC-14 §3.68). |
 | 0.19.1 | 17 Desember 2026 | Baris CFO Grup di FD-29 dihapus; R-36.9 hanya CBD; pencatat Purchase Receipt; OPS-SOD-05 dan R-39.1 (penghitung); saldo 3900 hanya peringatan (R-13.3, R-39.7) (DOC-14 §3.69). |
 | 0.20 | 17 Desember 2026 | CL-09–CL-12 hanya peringatan; role DEPT_SUPERVISOR/DEPT_MANAGER; SPK_APPROVER = Manager Finance; R-14.5, R-33.7, R-35.9, R-36.2; GAP-01, GAP-10, GAP-12; SCR-59/60 (DOC-14 §3.70). |
+| 0.20.1 | 17 Desember 2026 | R-35.9 dan R-33.3 (uang muka, PPN saat uang diterima); GAP-10 dasar alokasi diputuskan (DOC-14 §3.71). |
 
 ## 13. Persetujuan
 

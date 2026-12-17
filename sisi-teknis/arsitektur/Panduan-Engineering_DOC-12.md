@@ -5,7 +5,7 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft untuk serah terima ke tim Fullstack Engineering |
-| Versi | 0.10 |
+| Versi | 0.10.1 |
 | Tanggal | 17 Desember 2026 |
 | Pembaca | Fullstack engineer (frontend, backend, DevOps) |
 | Sumber | Versi setiap dokumen: DOC-14 §1 (register). Dokumen sumber: DOC-01–DOC-11, DOC-13, DOC-17–DOC-23, DOC-25 (keputusan dan pertanyaan terbaru), DOC-26 (meeting Procurement); DOC-24 (modul workflow) masih **usulan**. Bagan struktur organisasi terkini tidak ada di repositori; minta ke System Analyst. |
@@ -494,7 +494,7 @@ Kode akun pada tabel ini contoh usulan (aturan emas 22).
 | Harga di bawah price list | `SALES_USER` submit SO dengan rate di bawah price list → Menunggu Persetujuan Harga. Pembuat SO menyetujui sendiri → ACC-VAL-013. | FR-SL-004, OPS-SOD-06 |
 | Batas kredit | CFG-SL03 = Blokir dan eksposur melebihi batas → OPS-VAL-022 kecuali di-override pemegang `credit_limit.override` selain pembuat; Peringatan → peringatan lalu boleh lanjut. | FR-SL-005, OPS-SOD-07 |
 | Retur penjualan | Qty retur melebihi qty kirim → OPS-VAL-034. Retur sah → stok masuk pada rate DN asal; bila SI ada, Credit Note merujuk SI asal. Refund atas SI lunas mengikuti uji Verifikasi pengeluaran. | FR-SL-012, AC-SL-012a/b |
-| Bayar lebih dulu | SO tanpa DP sudah dibayar penuh → SI boleh terbit dari SO sebelum DN, HPP terbentuk saat DN menyusul. SI barang stok tanpa DN dan belum dibayar → OPS-VAL-025. Pengakuan pendapatan pada jalur ini menunggu konfirmasi Accounting (OQ-FIN-35, usulan DOC-25 K22). | AC-SL-009c, FSD R-35.9 |
+| Bayar lebih dulu | Pelanggan membayar sebelum barang dikirim → penerimaan masuk uang muka 2120 (dan 2130 bila PT PKP), bukan piutang atau pendapatan. SI barang stok tanpa DN → OPS-VAL-025 walaupun sudah dibayar. DN lalu SI terbit → HPP dan pendapatan terbentuk, uang muka dialokasikan (DOC-25 K22). | AC-SL-006c, AC-SL-009c, FSD R-35.9 |
 | Verifikasi pengeluaran | Payment Entry `PAY` uang muka, penggantian, atau refund yang belum diverifikasi → tidak dapat disetujui atau diposting (kode pesan belum ditetapkan). Pembuat memverifikasi Payment Entry sendiri → ACC-VAL-013. Pelunasan yang hanya dialokasikan ke PI terverifikasi → tidak perlu verifikasi ulang. | FSD R-33.7, SOD-10, AC-PU-013a–c |
 | Laporan | Total Analisis Dimensi = Trial Balance untuk filter yang sama. | NFR-008 |
 | Seimbang per project | Voucher dua project seimbang total tapi tidak per project → ACC-VAL-034. Pemindahan dana antar-project → akun Rekening antar-project nol di tingkat PT. | BR-017, DR-021 |
@@ -546,7 +546,7 @@ Diputuskan 16 Des 2026 (DOC-25 K1): pencatatan dan setoran PPh/BPJS oleh sistem 
 | BREQ-028 | Laporan arus kas aktual masuk go-live (17 Des 2026, DOC-25 K13). FR dan rancangan belum ditulis | M10 (**Usulan**) | System Analyst |
 | — | Format rekening koran per bank (CSV dulu, D-ORG-09) dan ketersediaan virtual account per project | M11 | Treasury Grup + Engineering |
 | Q-014 | RPO/RTO, retensi | DevOps | Platform/Security |
-| OQ-FIN-35 | Pelanggan membayar sebelum barang dikirim. **Usulan 17 Des 2026 (DOC-25 K22):** uang masuk sebagai uang muka, pendapatan diakui saat barang dikirim, PPN saat uang diterima. Menunggu konfirmasi Accounting; belum boleh dibangun sebagai aturan final | M15 (pengakuan pendapatan) | Finance + Accounting |
+| DOC-25 K22 | Pelanggan membayar sebelum barang dikirim: uang muka, pendapatan saat barang dikirim, PPN saat uang diterima (**diputuskan** 17 Des 2026, OQ-FIN-35 ditutup). Sisa: baris pajak pada `PAYMENT_ENTRY` dan penanda PKP di Company belum dirancang; FR-SL-006 diusulkan naik ke P0 | M15 | System Analyst |
 | FR-064 | **Perlu konfirmasi.** Daftar master yang punya nama alternatif per bahasa (TRANSLATION, P1) | P1 setelah M12 | Finance |
 | DOC-22 F-08, F-09, F-10, F-12 | Format cetak/email (F-08); hak rekening dan parameter grup = Finance, ikuti FSD §3.3 (F-09 ditutup 17 Des 2026); kode layar laporan operasional (F-10/GAP-11); matriks E.3 vs FSD §3.3 (F-12, ikuti FSD) | M11, M15, M16 | Product Owner + Finance |
 
@@ -559,11 +559,10 @@ Diputuskan 16 Des 2026 (DOC-25 K1): pencatatan dan setoran PPh/BPJS oleh sistem 
 | OQ-FIN-26 / WF-GAP-07 | Pengganti penyetuju (delegasi), recall, SLA | P1 | Finance + Management |
 | DOC-25 K7 | Penyetuju departemen: `DEPT_SUPERVISOR` lalu `DEPT_MANAGER` untuk HO (17 Des 2026). Sisa: basis scope Cost Center di modul workflow dan kolom kedua role di matriks permission | M14, M17 | System Analyst |
 | OQ-WF-10 | Persetujuan SPK paralel atau berurutan (sementara berurutan, A-WF-04) | M17 | Procurement + Finance |
-| TA-06 | Booking fee tidak dikembalikan bila batal (**Asumsi** 17 Des 2026); retensi dan DP SPK kontraktor masih ditanyakan | M15, M17 | Finance + Accounting |
+| TA-06 | Retensi dan DP SPK kontraktor masih ditanyakan. Booking fee sudah dijawab: dikembalikan dengan potongan (17 Des 2026, DOC-25 K19) | M17 | Finance + Accounting |
 | TA-09 / HD-07 | Daftar jenis biaya non-PO dan Master Jenis Biaya (FR-PU-031) | M17 | Finance + Accounting |
-| TA-12 / HD-10 | Level kontrol RAB: project per kategori pekerjaan, angka diimpor dari tim proyek (**Usulan** 17 Des 2026, DOC-25 K21). Entitas anggaran untuk peringatan FR-PU-030 belum dirancang | M17 | System Analyst; konfirmasi Manajemen + PM |
+| HD-10 | Entitas anggaran untuk peringatan FR-PU-030 belum dirancang. Level kontrol sudah diputuskan: project per kategori pekerjaan, angka diimpor dari tim proyek (17 Des 2026, DOC-25 K21, TA-12 ditutup) | M17 | System Analyst |
 | DOC-25 K1 | Mitigasi nomor kontrak berupa teks bebas (cek bayar ganda OPS-VAL-046): format nomor dan peringatan kemiripan | M17 | System Analyst |
-| TA-24 | Booking fee, DP, dan angsuran properti dicatat langsung per pelanggan ke 2121/2122 (**Usulan** 17 Des 2026, DOC-25 K19), menunggu konfirmasi Accounting | M15 (FD-33) | Finance + Accounting + Sales |
 | TA-18 / HD-11 | Model kas kecil per cabang (imprest, plafon, sub-akun) | M11 | Finance |
 | TA-04 | Batas selisih pelunasan yang boleh dihapus tanpa approval = isian CFG-B13 | Tidak memblokir | Finance |
 | TA-07a | Nilai CFG-ST08 (ambang eskalasi selisih opname) ; diisi user | Tidak memblokir | Accounting |
@@ -577,9 +576,9 @@ Diputuskan 16 Des 2026 (DOC-25 K1): pencatatan dan setoran PPh/BPJS oleh sistem 
 |---|---|---|---|
 | TA-01 | Kode dan nama akun final (workshop COA) | Data seed M2, uji | Finance + Accounting |
 | TA-13 | Daftar resmi PT, cabang, dan pemetaan sumber data | Data M9, migrasi | Manajemen |
-| OQ-FIN-21 | Konsolidasi formal antar-PT (eliminasi). Saat go-live cukup laporan gabungan manajemen (**Usulan** 17 Des 2026, DOC-25 K23) | Pasca go-live | Management |
+| OQ-FIN-21 | Konsolidasi formal antar-PT (eliminasi). Saat go-live cukup laporan gabungan manajemen (**diputuskan** 17 Des 2026, DOC-25 K23). Sisa: apakah ada PT induk yang mengendalikan PT lain | Pasca go-live | Management |
 
-**Ditutup 11–17 Des 2026 dan tidak lagi memblokir:** OQ-WF-01, OQ-WF-07, OQ-WF-09, OQ-WF-11, OQ-PRC-08, OQ-PRC-12–15, OQ-FIN-11 (batas jam), OQ-FIN-25, TA-14, TA-17 (DOC-25 K5–K16), OQ-OPS-11 (NPWP 16 digit, NITKU 22 digit), OQ-FIN-08 (Payment Entry oleh `FINANCE_OFFICER`, diverifikasi Accounting), OQ-FIN-34 (DBO yang mengajukan otomatis disetujui pada langkah DBO), OQ-FIN-02 (Gym BU tersendiri), keputusan DOC-25 §5.1 (A1–A11, B2–B9, K1–K4). Penyedia cloud dan IAM: lihat §3.3.
+**Ditutup 11–17 Des 2026 dan tidak lagi memblokir:** OQ-WF-01, OQ-WF-07, OQ-WF-09, OQ-WF-11, OQ-PRC-08, OQ-PRC-12–15, OQ-FIN-11 (batas jam), OQ-FIN-14, OQ-FIN-21, OQ-FIN-25, OQ-FIN-35, TA-12, TA-14, TA-17, TA-24 (DOC-25 K5–K23), OQ-OPS-11 (NPWP 16 digit, NITKU 22 digit), OQ-FIN-08 (Payment Entry oleh `FINANCE_OFFICER`, diverifikasi Accounting), OQ-FIN-34 (DBO yang mengajukan otomatis disetujui pada langkah DBO), OQ-FIN-02 (Gym BU tersendiri), keputusan DOC-25 §5.1 (A1–A11, B2–B9, K1–K4). Penyedia cloud dan IAM: lihat §3.3.
 
 Butir DOC-23 yang belum ditutup masih **discovery** dan belum mengubah baseline. Jangan bangun usulan DOC-23 sebelum disetujui.
 
@@ -653,3 +652,4 @@ Bila sebuah keputusan belum ada saat dibutuhkan, implementasikan usulan default 
 | 0.9 | 17 Desember 2026 | Audit arsitektur sebelum rilis ke tim developer: sumber merujuk DOC-14; urutan baca DOC-17, DOC-18–20, DOC-25, DOC-24 (usulan); kamus kode akun, dimensi standar, role kunci; Payroll dihapus dari cakupan; urutan lock aturan emas 17 diselaraskan dengan DOC-17/DOC-20; pengecualian alokasi Voucher lintas PT (aturan 13, 19, D-OPS-08); aturan emas 22 (jangan hardcode kode akun); format kunci idempotensi dan sifat sinkron integrasi in-process (§6.4); §6.7 otorisasi Voucher lintas PT; M14 dipisah, M17 SPK dan Voucher Pengeluaran; §11 disusun ulang (di luar go-live, arsitektur, alur, data; butir tertutup dipindah). |
 | 0.9.1 | 17 Desember 2026 | Aturan emas 15 (lapisan FIFO bukan append-only); SCR-26 P1; batas mundur tanggal CFG-ST07; urutan lock §6.2; QD-013 dihapus dari §11 karena sudah ditetapkan (DOC-14 §3.68). |
 | 0.10 | 17 Desember 2026 | §11 disusun ulang dari jawaban 17 Des; modul workflow dipilih; §6.7 jurnal alokasi saat otorisasi; tes checklist tutup buku; role kunci (DOC-14 §3.70). |
+| 0.10.1 | 17 Desember 2026 | §11: OQ-FIN-35, OQ-FIN-21, TA-12, TA-24 ditutup; sisa PPN uang muka; tes bayar lebih dulu (DOC-14 §3.71). |

@@ -5,7 +5,7 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft. Tech stack T1–T4 dan keputusan teknis T5–T7 **Ditetapkan sebagai baseline 7 Des 2026** (dapat ditinjau TSE); butir lain berstatus **Usulan** atau **Perlu konfirmasi** sesuai penanda di setiap bagian |
-| Versi | 0.5 |
+| Versi | 0.5.1 |
 | Tanggal | 17 Desember 2026 |
 | Penyusun | System Analyst |
 | Pembaca | Technical Solution Engineer, Tech Lead, Engineering Manager, tim developer (4 fullstack, §8.3) |
@@ -494,7 +494,7 @@ Mengikuti urutan milestone di Handover §9 (DOC-12 §9, M0–M17). Bila urutan d
 | 6f. M17 SPK dan Voucher Pengeluaran (**usulan, diblokir**) | M17 | SPK + addendum, Opname Progres, BAST, Verifikasi Vendor, Voucher Pengeluaran + alokasi multi-PT (BR-OPS-031), pengeluaran non-PO satu kategori dengan Jenis Biaya (FR-PU-031) (FR-PU-016–031; entitas DOC-20 §4.6A belum baseline; FD dan SCR belum ada, DOC-18 §15). Diblokir sampai butir DOC-12 §11 bertanda M17 diputuskan, termasuk dokumen pembentuk jurnal Voucher Pengeluaran (§6) | Pembuat, yang mengetahui, verifikator, dan pengotorisasi voucher berbeda (OPS-SOD-09); total alokasi = nilai voucher |
 | 7. UAT gabungan | Siap UAT | Accounting + modul operasional dengan dataset Workbook §5 di server UAT terpisah (§8.3) | Siap go-live |
 | Berikutnya | — | Integrasi pajak (e-Faktur/Coretax DJP), eliminasi dan konsolidasi statutory, bank API/MT940, multi-currency | Di luar fase pertama (D-ORG-04, GAP-09, Q-004) |
-| Di luar go-live (DOC-25 K1, 16 Des 2026) | — | (a) Pencatatan dan setoran PPh/BPJS oleh sistem: utang PPh/BPJS dijurnal manual, setorannya lewat kategori non-PO. (b) Master Kontrak: go-live memakai field teks nomor kontrak + periode (OPS-VAL-046 tetap berlaku). (c) Modul unit properti, PPJB, dan jadwal angsuran (sementara dicatat langsung per pelanggan ke akun titipan/uang muka, **Usulan** DOC-25 K19). (d) Register aset tetap dan penyusutan otomatis: saldo awal aset tetap diimpor sebagai saldo GL, penyusutan dijurnal manual | Tidak dibangun untuk go-live; jangan buat tabel atau layar untuknya tanpa keputusan baru |
+| Di luar go-live (DOC-25 K1, 16 Des 2026) | — | (a) Pencatatan dan setoran PPh/BPJS oleh sistem: utang PPh/BPJS dijurnal manual, setorannya lewat kategori non-PO. (b) Master Kontrak: go-live memakai field teks nomor kontrak + periode (OPS-VAL-046 tetap berlaku). (c) Modul unit properti, PPJB, dan jadwal angsuran (sementara dicatat langsung per pelanggan ke akun titipan/uang muka, DOC-25 K19). (d) Register aset tetap dan penyusutan otomatis: saldo awal aset tetap diimpor sebagai saldo GL, penyusutan dijurnal manual | Tidak dibangun untuk go-live; jangan buat tabel atau layar untuknya tanpa keputusan baru |
 
 Perkiraan durasi **belum dihitung**. Baseline tim: 4 developer fullstack (§8.3); stack ditetapkan (§11). Perkiraan durasi dapat disusun berdasarkan baseline ini dan cakupan P0/P1 DOC-18.
 
@@ -596,3 +596,4 @@ Pilihan di dalam baseline yang belum diambil. Status semua butir: **Perlu konfir
 | 0.4.1 | 17 Desember 2026 | §12 batas transaksi mundur: CFG-ST07 dan periode tertutup, bukan CFG-ST05 (DOC-14 §3.68). |
 | 0.4.2 | 17 Desember 2026 | Rekonsiliasi bank satu tanda tangan Treasury Grup, penyiap ≠ penanda tangan (SOD-09) (DOC-14 §3.69). |
 | 0.5 | 17 Desember 2026 | Modul workflow dipilih (P, §4.3, tahap 2); Unit Bisnis = node BU; penerimaan properti sementara (usulan) (DOC-14 §3.70). |
+| 0.5.1 | 17 Desember 2026 | Penerimaan properti sementara (DOC-25 K19) diputuskan (DOC-14 §3.71). |

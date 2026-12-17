@@ -10,7 +10,7 @@ Dokumen teknis Alirgo untuk developer. Dokumen bisnis (alur, aturan, hasil meeti
 
 ## Status modul
 
-Angka di tabel adalah jumlah bagian di tiap modul. Dari 87 bagian, 32 siap dibangun, 37 sebagian, dan 18 ditahan. Rinciannya ada di tabel **Kesiapan per bagian** di tiap `spec.md`.
+Angka di tabel adalah jumlah bagian di tiap modul. Dari 85 bagian, 32 siap dibangun, 39 sebagian, dan 14 ditahan. Rinciannya ada di tabel **Kesiapan per bagian** di tiap `spec.md`.
 
 | Modul | Milestone | Siap | Sebagian | Ditahan | Penahan utama | Buka |
 |---|---|---|---|---|---|---|
@@ -26,8 +26,8 @@ Angka di tabel adalah jumlah bagian di tiap modul. Dari 87 bagian, 32 siap diban
 | Master data operasional | M12 | 5 | 3 | 1 | Akun per Item Group, sumber impor selain GFC | [spec](modul/master-data/spec.md) · [data](modul/master-data/data.md) · [terbuka](modul/master-data/terbuka.md) |
 | Stok, opname, dan valuasi | M13, M16 | 4 | 3 | 1 | Tabel workflow untuk persetujuan opname | [spec](modul/stok/spec.md) · [data](modul/stok/data.md) · [terbuka](modul/stok/terbuka.md) |
 | Pembelian | M14 | 1 | 4 | 1 | Tabel workflow, master Jenis Biaya (TA-09) | [spec](modul/pembelian/spec.md) · [data](modul/pembelian/data.md) · [terbuka](modul/pembelian/terbuka.md) |
-| Penjualan | M15 | 4 | 3 | 3 | Konfirmasi uang muka sebelum kirim (OQ-FIN-35), properti (TA-24) | [spec](modul/penjualan/spec.md) · [data](modul/penjualan/data.md) · [terbuka](modul/penjualan/terbuka.md) |
-| Faktur dan pembayaran | M14, M15 | 2 | 4 | 5 | Konfirmasi OQ-FIN-35 dan properti (TA-24) | [spec](modul/faktur-pembayaran/spec.md) · [data](modul/faktur-pembayaran/data.md) · [terbuka](modul/faktur-pembayaran/terbuka.md) |
+| Penjualan | M15 | 4 | 3 | 2 | Sistem gym (OQ-FIN-12); modul properti di luar go-live | [spec](modul/penjualan/spec.md) · [data](modul/penjualan/data.md) · [terbuka](modul/penjualan/terbuka.md) |
+| Faktur dan pembayaran | M14, M15 | 2 | 6 | 2 | Baris pajak untuk uang muka, jurnal refund, aturan pembatalan | [spec](modul/faktur-pembayaran/spec.md) · [data](modul/faktur-pembayaran/data.md) · [terbuka](modul/faktur-pembayaran/terbuka.md) |
 | SPK dan Voucher Pengeluaran | M17 | **Ditahan seluruhnya** |  |  | Rancangan layar dan tabel belum ada, DP dan retensi (TA-06) | [spec](modul/spk-pengeluaran/spec.md) · [data](modul/spk-pengeluaran/data.md) · [terbuka](modul/spk-pengeluaran/terbuka.md) |
 
 | Status | Arti |

@@ -21,7 +21,7 @@
 | Retur penjualan | Siap dibangun | Pelaku dan sisa SO memakai default ([terbuka 12](terbuka.md#3-pertentangan-antar-dokumen), [15](terbuka.md#4-yang-belum-ada-di-dokumen)) |
 | Close SO | Siap dibangun | |
 | Cancel SO dan DN | **Sebagian** | Aturannya sudah jelas. Permission untuk DN belum ada ([terbuka 2](terbuka.md#1-keputusan-yang-memblokir)) |
-| SI barang stok sebelum DN | **Ditahan** | Usulan: tidak dipakai, uangnya dicatat sebagai uang muka. [terbuka 1](terbuka.md#1-keputusan-yang-memblokir) dan [7](terbuka.md#3-pertentangan-antar-dokumen) |
+| SI barang stok sebelum DN | Tidak dibangun | SI selalu setelah DN. Uang yang masuk lebih dulu dicatat sebagai uang muka (DOC-25 K22, [terbuka 1](terbuka.md#1-keputusan-yang-memblokir)) |
 | SI dengan update stok, kasir gym (P1) | **Ditahan** | [terbuka 5](terbuka.md#1-keputusan-yang-memblokir) dan [14](terbuka.md#4-yang-belum-ada-di-dokumen) |
 | Penjualan unit properti | **Ditahan** | Modulnya di luar go-live ([terbuka 3](terbuka.md#1-keputusan-yang-memblokir)) |
 | Penjualan antar-PT dengan margin (FR-SL-015) | Tidak dibangun | P2, di luar baseline (OQ-OPS-04) |
@@ -37,10 +37,10 @@
 | FR-SL-003 | P0 | Validasi header: project ditugaskan ke PT pada tanggal dokumen, gudang milik PT dan mengizinkan project, pihak/barang diizinkan untuk PT. |
 | FR-SL-004 | P0 | Harga di bawah price list atau diskon di atas batas memerlukan persetujuan `price.override` sebelum submit (CFG-SL04). [⚠4](terbuka.md#1-keputusan-yang-memblokir) [⚠13](terbuka.md#4-yang-belum-ada-di-dokumen) |
 | FR-SL-005 | P1 | Cek batas kredit per PT (CUSTOMER_CREDIT_LIMIT): piutang terbuka + SO belum ditagih + SO baru dibandingkan batas; mode peringatan atau blokir (CFG-SL03); override `credit_limit.override`. [⚠11](terbuka.md#3-pertentangan-antar-dokumen) |
-| FR-SL-006 | P1 | Uang muka pelanggan: PAYMENT_ENTRY terhadap SO dicatat ke 2120, lalu dialokasikan saat Sales Invoice. |
+| FR-SL-006 | P1 | Uang muka pelanggan: PAYMENT_ENTRY terhadap SO dicatat ke 2120, lalu dialokasikan saat Sales Invoice. Berlaku juga untuk pelanggan yang membayar penuh sebelum barang dikirim; untuk PT berstatus PKP, PPN dicatat saat uang diterima (17 Des 2026, DOC-25 K22). **Usulan:** prioritas naik ke P0 karena dibutuhkan saat go-live. |
 | FR-SL-007 | P0 | DELIVERY_NOTE dari SO (boleh parsial dan dari beberapa SO pelanggan sama), memotong stok dan membentuk HPP pada rate valuasi saat posting. |
 | FR-SL-008 | P0 | Qty DN tidak melebihi sisa SO + toleransi CFG-SL06; stok tidak cukup ditolak bila CFG-ST02 = Tidak. |
-| FR-SL-009 | P0 | SALES_INVOICE (Accounting) dibuat dari DN atau SO, boleh tagih parsial; barang STOCK wajib lewat DN bila CFG-SL02 = Ya, kecuali pelanggan membayar lebih dulu tanpa DP (SI boleh terbit dari SO sebelum DN, DN menyusul; 11 Des 2026); jasa/NON_STOCK langsung dari SO. [⚠1](terbuka.md#1-keputusan-yang-memblokir) [⚠7](terbuka.md#3-pertentangan-antar-dokumen) |
+| FR-SL-009 | P0 | SALES_INVOICE (Accounting) dibuat dari DN atau SO, boleh tagih parsial; barang STOCK wajib lewat DN bila CFG-SL02 = Ya, juga bila pelanggan sudah membayar (17 Des 2026, DOC-25 K22); jasa/NON_STOCK langsung dari SO. |
 | FR-SL-010 | P1 | Sales Invoice dengan update stok (penjualan kounter, tanpa DN) bila CFG-SL07 = Ya; membentuk HPP seperti DN. [⚠5](terbuka.md#1-keputusan-yang-memblokir) [⚠14](terbuka.md#4-yang-belum-ada-di-dokumen) |
 | FR-SL-011 | P0 | PAYMENT_ENTRY penerimaan (dibuat Finance) dialokasikan ke satu atau beberapa SI (PAYMENT_ENTRY_REFERENCE); status SI Unpaid → Partly Paid → Paid; rekening milik PT dan terdaftar untuk project (FD-33). |
 | FR-SL-012 | P0 | Retur penjualan: DN retur merujuk DN asal (stok masuk pada rate keluar asal), SI retur (credit note) merujuk SI asal; gudang tujuan boleh tipe DAMAGED. [⚠12](terbuka.md#3-pertentangan-antar-dokumen) [⚠15](terbuka.md#4-yang-belum-ada-di-dokumen) |
@@ -123,7 +123,7 @@ _FD-35_
 | R-35.6 | Stok keluar tidak boleh melebihi saldo kunci item + gudang + project pada tanggal posting maupun tanggal sesudahnya bila CFG-ST02 = Tidak (OPS-VAL-017). |
 | R-35.7 | HPP diakui saat DN di-submit, bukan saat faktur (BR-OPS-006); nilai HPP disimpan di baris DN dan SLE untuk laporan laba kotor (FD-40). |
 | R-35.8 | Barang ber-batch wajib memilih batch; sistem menyarankan FEFO, batch kedaluwarsa diperingatkan atau diblokir sesuai CFG-ST06 (OPS-VAL-030). |
-| R-35.9 | Sales Invoice barang STOCK wajib melalui DN bila CFG-SL02 = Ya (OPS-VAL-025); jasa/NON_STOCK dapat ditagih langsung dari SO. Uang muka pelanggan dicatat ke 2120 dan dialokasikan saat SI (FD-33). **Urutan bayar dan barang (11 Des 2026):** tanpa DP, barang boleh dikirim sebelum atau sesudah pembayaran penuh; bila pelanggan membayar lebih dulu, SI boleh terbit dari SO sebelum DN (pengecualian CFG-SL02), PE melunasi piutang langsung (D bank / K 1120), dan DN menyusul membentuk HPP. Dengan DP: DP, kirim, lalu pelunasan. **OQ-FIN-35, usulan 17 Des 2026 (DOC-25 K22), menunggu konfirmasi Accounting:** uang yang diterima sebelum barang dikirim dicatat sebagai uang muka, pendapatan diakui saat barang dikirim, dan PPN mengikuti saat uang diterima. Sampai dikonfirmasi, jalur SI sebelum DN belum boleh dibangun sebagai aturan final. [⚠1](terbuka.md#1-keputusan-yang-memblokir) [⚠7](terbuka.md#3-pertentangan-antar-dokumen) |
+| R-35.9 | Sales Invoice barang STOCK wajib melalui DN bila CFG-SL02 = Ya (OPS-VAL-025), **juga bila pelanggan sudah membayar**; jasa/NON_STOCK dapat ditagih langsung dari SO. **Urutan bayar dan barang (diputuskan 17 Des 2026, DOC-25 K22, OQ-FIN-35 ditutup; menggantikan aturan 11 Des 2026):** barang boleh dikirim sebelum atau sesudah pembayaran. Uang yang diterima sebelum barang dikirim, sebagian maupun penuh, dicatat sebagai uang muka (2120; FD-33 R-33.3) dan dialokasikan saat SI terbit. Pendapatan diakui saat barang dikirim lewat DN lalu SI. Untuk PT berstatus PKP, PPN mengikuti saat uang diterima. Pembayaran setelah SI terbit melunasi piutang langsung (D bank / K 1120). |
 | R-35.10 | Retur wajib merujuk dokumen asal; qty retur ≤ qty asal − retur sebelumnya; nilai memakai rate dokumen asal (BR-OPS-023, OPS-VAL-034). DN asal berstatus Return Issued. [⚠15](terbuka.md#4-yang-belum-ada-di-dokumen) |
 | R-35.11 | SO dapat di-Close (sisa qty dihentikan, alasan wajib) kapan saja; Cancel hanya bila tidak ada DN/SI aktif (OPS-VAL-026). DN Submitted tidak dapat diubah (OPS-VAL-027); koreksi lewat Cancel + Amend dalam periode terbuka atau lewat retur. |
 | R-35.12 | Penjualan antar-PT dengan margin (FR-SL-015) di luar baseline (P2); pengiriman barang ke PT lain dalam grup memakai FD-38 senilai harga pokok. |
@@ -151,7 +151,7 @@ Pesan selalu tampil sebagai kode + teks, lewat kunci terjemahan. Tanda — berar
 | OPS-VAL-018 | Qty kirim melebihi sisa SO + CFG-SL06 | — |
 | OPS-VAL-021 | Harga di bawah price list / diskon di atas batas tanpa persetujuan `price.override` | — |
 | OPS-VAL-022 | Batas kredit pelanggan di PT terlampaui (blokir bila CFG-SL03 = Blokir, peringatan bila tidak) | — |
-| OPS-VAL-025 | Dokumen pendahulu wajib tidak ada: SI barang stok tanpa DN (CFG-SL02) kecuali pelanggan membayar lebih dulu tanpa DP, PI barang stok tanpa PR (CFG-PU03) kecuali PO bertermin CBD, DN tanpa SO (CFG-SL01) | — |
+| OPS-VAL-025 | Dokumen pendahulu wajib tidak ada: SI barang stok tanpa DN (CFG-SL02), juga bila pelanggan sudah membayar; PI barang stok tanpa PR (CFG-PU03) kecuali PO bertermin CBD, DN tanpa SO (CFG-SL01) | — |
 | OPS-VAL-026 | Dokumen tidak dapat dibatalkan karena ada dokumen turunan aktif | — |
 | OPS-VAL-027 | Dokumen Submitted/Cancelled tidak dapat diubah; gunakan Cancel + Amend atau dokumen retur | — |
 | OPS-VAL-028 | Gudang bukan node daun, nonaktif, atau project dokumen tidak diizinkan di gudang (MD-086) | — |
@@ -176,13 +176,14 @@ Pesan selalu tampil sebagai kode + teks, lewat kunci terjemahan. Tanda — berar
 | AC-SL-005b | FR-SL-005, P1 | Given CFG-SL03 = Peringatan, when kondisi sama, then SO tetap Submitted dengan peringatan tercatat. |
 | AC-SL-006a | FR-SL-006, P1 | Given Payment Entry DP Rp 2.000.000 terhadap SO, when diposting, then D Bank / K 2120. |
 | AC-SL-006b | FR-SL-006, P1 | Given SI Rp 5.550.000 dari SO itu, when DP dialokasikan, then outstanding SI Rp 3.550.000 dan GL D 2120 / K 1120 Rp 2.000.000. |
+| AC-SL-006c | FR-SL-006, P1 | Given PT berstatus PKP dan tarif PPN 11%, when pelanggan membayar uang muka Rp 2.220.000 termasuk PPN, then D Bank Rp 2.220.000 / K 2120 Rp 2.000.000 / K 2130 Rp 220.000; when dialokasikan ke SI, then D 2120 Rp 2.000.000 dan D 2130 Rp 220.000 / K 1120 Rp 2.220.000 sehingga PPN tidak tercatat dua kali (DOC-25 K22). |
 | AC-SL-007a | FR-SL-007, P0 | Given SO 100 BTL dan rate valuasi Rp 3.200, when DN 60 BTL di-submit, then stok `C1A-UTAMA` project C1 berkurang 60, GL D 5120 / K 1150 Rp 192.000 bertanda project C1, dan SO 60% terkirim. |
 | AC-SL-007b | FR-SL-007, P0 | Given dua SO pelanggan yang sama, when satu DN dibuat dari keduanya, then setiap baris DN merujuk baris SO asalnya. |
 | AC-SL-008a | FR-SL-008, P0 | Given sisa SO 40 BTL dan CFG-SL06 = 0%, when DN 45 BTL di-submit, then ditolak (OPS-VAL-018). |
 | AC-SL-008b | FR-SL-008, P0 | Given saldo 30 BTL dan CFG-ST02 = Tidak, when DN 40 BTL di-submit, then ditolak (OPS-VAL-017). |
 | AC-SL-009a | FR-SL-009, P0 | Given DN 60 BTL, when SI dibuat dari DN dan diposting, then qty 60 dan GL D 1120 / K 4130 / K 2130 bertanda project C1, tanpa approval voucher (BR-OPS-012). |
 | AC-SL-009b | FR-SL-009, P0 | Given SI barang stok tanpa DN dan CFG-SL02 = Ya, when di-submit, then ditolak (OPS-VAL-025); given SI jasa dari SO, then diterima tanpa DN. |
-| AC-SL-009c | FR-SL-009, P0 | Given SO tanpa DP yang sudah dibayar penuh pelanggan, when SI terbit sebelum DN, then diterima dan PE melunasi piutang; when DN menyusul, then HPP terbentuk (D 5120 / K 1150). Given SO dengan DP, then urutan tetap DP, kirim, pelunasan (11 Des 2026). [⚠1](terbuka.md#1-keputusan-yang-memblokir) [⚠7](terbuka.md#3-pertentangan-antar-dokumen) |
+| AC-SL-009c | FR-SL-009, P0 | Given pelanggan membayar penuh sebelum barang dikirim, when penerimaan diposting, then dicatat sebagai uang muka (K 2120), bukan piutang atau pendapatan; when SI barang stok dibuat sebelum DN, then ditolak (OPS-VAL-025) walaupun sudah dibayar; when DN lalu SI terbit, then HPP terbentuk saat DN (D 5120 / K 1150), pendapatan diakui di SI, dan uang muka dialokasikan (17 Des 2026, DOC-25 K22, menggantikan aturan 11 Des 2026). |
 | AC-SL-010a | FR-SL-010, P1 | Given CFG-SL07 = Ya di PT A1, when SI kounter 2 BTL di gudang `A1-UTAMA` di-submit, then stok berkurang 2 dan satu voucher memuat pendapatan dan HPP. [⚠14](terbuka.md#4-yang-belum-ada-di-dokumen) |
 | AC-SL-010b | FR-SL-010, P1 | Given CFG-SL07 = Tidak, when SI dengan update stok di-submit, then ditolak. [⚠17](terbuka.md#4-yang-belum-ada-di-dokumen) |
 | AC-SL-011a | FR-SL-011, P0 | Given dua SI Rp 3.000.000 dan Rp 2.000.000, when PE Rp 4.000.000 dialokasikan berurutan, then SI pertama Paid dan kedua Partly Paid sisa Rp 1.000.000. |
@@ -217,7 +218,7 @@ Belum punya kriteria uji di DOC-03: FR-SL-015.
 |---|---|---|
 | CFG-P07 | Tarif PPN default untuk faktur grup | 11% — **Ditetapkan (7 Des 2026, penerapan usulan)** sebagai parameter; nilai efektif dan tanggal berlaku boleh diubah tim pajak tanpa perubahan sistem (OQ-IKG-05) |
 | CFG-SL01 | Sales Order wajib sebelum Delivery Note | Ya — **Ditetapkan (7 Des 2026, penerapan usulan)** |
-| CFG-SL02 | Delivery Note wajib sebelum Sales Invoice untuk barang STOCK | Ya — **Ditetapkan (7 Des 2026, penerapan usulan)**; jasa/NON_STOCK langsung dari SO. **Diperbarui 11 Des 2026:** pengecualian bila pelanggan membayar lebih dulu tanpa DP (SI boleh terbit sebelum DN) [⚠7](terbuka.md#3-pertentangan-antar-dokumen) |
+| CFG-SL02 | Delivery Note wajib sebelum Sales Invoice untuk barang STOCK | Ya — **Ditetapkan (7 Des 2026, penerapan usulan)**; jasa/NON_STOCK langsung dari SO. **Diperbarui 17 Des 2026 (DOC-25 K22):** berlaku juga bila pelanggan sudah membayar; pengecualian 11 Des 2026 dihapus |
 | CFG-SL03 | Cek batas kredit di Sales Order | Peringatan; blokir opsional per PT — **Ditetapkan (7 Des 2026, penerapan usulan)** (OQ-OPS-09) |
 | CFG-SL04 | Jual di bawah harga price list / diskon di atas batas | Tidak tanpa persetujuan `price.override` — **Ditetapkan (7 Des 2026, penerapan usulan)** [⚠13](terbuka.md#4-yang-belum-ada-di-dokumen) |
 | CFG-SL06 | Toleransi lebih kirim terhadap SO | 0% — **Ditetapkan (7 Des 2026, penerapan usulan)** |

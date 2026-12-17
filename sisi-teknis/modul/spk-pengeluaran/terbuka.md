@@ -10,7 +10,7 @@ Semua yang belum pasti di modul ini. Butir yang harus dijawab Procurement, Finan
 | 4 | **OQ-WF-10:** apakah penyetuju SPK berurutan atau bersamaan? Sementara berurutan (A-WF-04). Persetujuan bersamaan butuh fitur yang belum ada di rancangan workflow. Sudah dijawab 17 Des 2026 (DOC-25 K10): `SPK_APPROVER` = Manager Finance (Bu Meta); DBO cukup menandatangani dokumen SPK (**Usulan**) | Template WFT-SPK | M17 | Procurement, Finance |
 | 7 | **TA-09, HD-07:** apa daftar jenis biaya, akun defaultnya, dan bukti wajibnya? | Master Jenis Biaya dan FR-PU-031 | M17 | Finance, Accounting |
 | 8 | **TA-06:** apakah SPK memakai retensi, berapa persen, dan kapan dilepas? Kapan DP boleh dibayar dan bagaimana dipotong dari termin? Retensi masih dikonfirmasi dan DP **ditahan** (17 Des 2026). Slot akun 2165 sudah disiapkan (kode usulan) | Perhitungan termin dan BAST | M17 | Finance, Accounting, Procurement |
-| 9 | **TA-12, HD-10:** konfirmasi usulan 17 Des 2026 (DOC-25 K21): RAB dikontrol per project dan kategori pekerjaan, angkanya diimpor dari tim proyek. Sifatnya sudah diputuskan: peringatan saja. Entitas anggaran belum dirancang | FR-PU-030 (P1) | M17 | Manajemen, PM; rancangan oleh System Analyst |
+| 9 | **HD-10:** entitas anggaran (RAB) dan impornya belum dirancang. Aturannya sudah dijawab 17 Des 2026 (DOC-25 K21): dikontrol per project dan kategori pekerjaan, angkanya diimpor dari tim proyek, dicek sejak Purchase Request, PO, dan SPK, dan melebihi RAB hanya diperingatkan | FR-PU-030 (P1) | M17 | System Analyst |
 
 ### Sudah dijawab (17 Des 2026)
 

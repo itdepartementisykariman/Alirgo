@@ -19,7 +19,7 @@
 | C. Laporan berjenjang dan scope baca | **Sebagian** | Neraca, Laba Rugi, Neraca Saldo, Buku Besar, dan matriks siap. "Bank & Rekening Koran" menunggu M11 ([terbuka 3](terbuka.md#2-ketergantungan-antar-milestone)). Hak membuka voucher belum pasti ([terbuka 9](terbuka.md#3-pertentangan-antar-dokumen)) |
 | D. Dashboard Konsol Grup | **Sebagian** | Tab 1, Tab 3, dan KPI laba rugi siap. Tab 2 dan KPI bank menunggu M11 ([terbuka 3](terbuka.md#2-ketergantungan-antar-milestone)) |
 
-**Di luar modul ini:** saldo akun di layar COA, SCR-04 ([akun-dimensi](../akun-dimensi/spec.md), FD-31); rekonsiliasi dan mesin pencocokan rekening koran ([bank](../bank/spec.md), M11); laporan stok dan nilai persediaan, SCR-55 ([stok](../stok/spec.md), M16); tutup buku ([tutup-buku](../tutup-buku/spec.md), M7). Laporan penjualan dan pembelian belum punya layar ([terbuka 2](terbuka.md#1-keputusan-yang-memblokir)). Definisi laporan kustom, SCR-26, adalah P1 (FDD-08). Laporan arus kas (BREQ-028, masih usulan) dan konsolidasi dengan eliminasi (OQ-FIN-21) tidak dibangun.
+**Di luar modul ini:** saldo akun di layar COA, SCR-04 ([akun-dimensi](../akun-dimensi/spec.md), FD-31); rekonsiliasi dan mesin pencocokan rekening koran ([bank](../bank/spec.md), M11); laporan stok dan nilai persediaan, SCR-55 ([stok](../stok/spec.md), M16); tutup buku ([tutup-buku](../tutup-buku/spec.md), M7). Laporan penjualan dan pembelian belum punya layar ([terbuka 2](terbuka.md#1-keputusan-yang-memblokir)). Definisi laporan kustom, SCR-26, adalah P1 (FDD-08). Laporan arus kas aktual masuk go-live (DOC-25 K13), tetapi kebutuhannya belum ditulis. Konsolidasi dengan eliminasi antar-PT menyusul setelah go-live (DOC-25 K23); laporan gabungan berlabel "belum dieliminasi antar-PT".
 
 ## Kebutuhan
 

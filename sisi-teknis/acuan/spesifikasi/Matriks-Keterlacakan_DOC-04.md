@@ -3,7 +3,7 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft |
-| Versi | 0.8.8 |
+| Versi | 0.8.9 |
 | Tanggal | 17 Desember 2026 |
 
 ## 1. Tujuan dan aturan pemetaan
@@ -120,7 +120,7 @@ Baru v0.7. FR dan kriteria rinci di DOC-18 §6; story di User Stories §I; entit
 | FR-SL-003 | P0 | BREQ-020 / BIZ-008 | US-SL-003 / AC-SL-003a–b | SALES_ORDER, WAREHOUSE | FD-35 / SCR-47 | OPS-VAL-007, OPS-VAL-015 | Not assessed |
 | FR-SL-004 | P0 | BREQ-020 / BIZ-008 | US-SL-004 / AC-SL-004a–b | SALES_ORDER, DOCUMENT_APPROVAL | FD-35 / SCR-47, SCR-56 | Menunggu Persetujuan Harga; OPS-SOD-06 | Not assessed |
 | FR-SL-005 | P1 | BREQ-020 / BIZ-008 | US-SL-005 / AC-SL-005a–b | CUSTOMER_CREDIT_LIMIT, SALES_ORDER | FD-35 / SCR-47, SCR-56 | Blokir/peringatan CFG-SL03; OPS-VAL-022; OPS-SOD-07 | Not assessed |
-| FR-SL-006 | P1 | BREQ-020, BREQ-024 / BIZ-008 | US-SL-006 / AC-SL-006a–b | PAYMENT_ENTRY, PAYMENT_ENTRY_REFERENCE | FD-33 / SCR-37–SCR-39 | D 2120 / K 1120 saat alokasi | Not assessed |
+| FR-SL-006 | P1 | BREQ-020, BREQ-024 / BIZ-008 | US-SL-006 / AC-SL-006a–c | PAYMENT_ENTRY, PAYMENT_ENTRY_REFERENCE | FD-33 / SCR-37–SCR-39 | D 2120 / K 1120 saat alokasi; PPN 2130 saat uang diterima (DOC-25 K22) | Not assessed |
 | FR-SL-007 | P0 | BREQ-020, BREQ-024 / BIZ-008 | US-SL-007 / AC-SL-007a–b | DELIVERY_NOTE, DELIVERY_NOTE_ITEM, STOCK_LEDGER_ENTRY | FD-35, FD-41 / SCR-48 | D 5120 / K 1150 Rp 192.000 project C1 | Not assessed |
 | FR-SL-008 | P0 | BREQ-020, BREQ-022 / BIZ-008 | US-SL-008 / AC-SL-008a–b | DELIVERY_NOTE_ITEM, STOCK_BALANCE | FD-35 / SCR-48 | OPS-VAL-018, OPS-VAL-017 | Not assessed |
 | FR-SL-009 | P0 | BREQ-020, BREQ-024 / BIZ-008 | US-SL-009 / AC-SL-009a–c | SALES_INVOICE, SALES_INVOICE_ITEM | FD-33, FD-41 / SCR-37–SCR-39 | D 1120 / K 4130 / K 2130; OPS-VAL-025 | Not assessed |
@@ -159,7 +159,7 @@ Baru v0.7. FR dan kriteria rinci di DOC-18 §6; story di User Stories §I; entit
 | FR-PU-027 | P0 | DOC-26 (meeting 15 Des 2026) | US-PU-027 / AC-PU-027a–b | SERVICE_CONTRACT_ADDENDUM | Belum dialokasikan | Persetujuan sesuai nilai baru | Not assessed |
 | FR-PU-028 | P0 | DOC-26 (meeting 15 Des 2026) | US-PU-028 / AC-PU-028a–b | HANDOVER_CERTIFICATE (BAST) | Belum dialokasikan | SPK Completed | Not assessed |
 | FR-PU-029 | P1 | DOC-26 (meeting 15 Des 2026) | US-PU-029 / AC-PU-029a–b | SERVICE_CONTRACT, PROGRESS_OPNAME | Belum dialokasikan | Laporan sisa SPK | Not assessed |
-| FR-PU-030 | P1 | DOC-26 (meeting 15 Des 2026) | US-PU-030 / AC-PU-030a–b | Entitas anggaran belum ada (DOC-25 HD-10) | Belum dialokasikan | Peringatan saja (TA-12); level project per kategori pekerjaan (usulan, DOC-25 K21) | Not assessed |
+| FR-PU-030 | P1 | DOC-26 (meeting 15 Des 2026) | US-PU-030 / AC-PU-030a–b | Entitas anggaran belum ada (DOC-25 HD-10) | Belum dialokasikan | Peringatan saja (TA-12); level project per kategori pekerjaan (DOC-25 K21) | Not assessed |
 | FR-PU-031 | P0 | DOC-25 §5 B6 | US-PU-031 / AC-PU-031a–d | PURCHASE_INVOICE (Belanja Langsung), DISBURSEMENT_VOUCHER; master Jenis Biaya/Kontrak belum dimodelkan (DOC-25 HD-07) | FD-37 / SCR-52 | OPS-VAL-045, OPS-VAL-046; DOC-24 WFT-05 | Not assessed |
 | FR-ST-001 | P0 | BREQ-022 / BIZ-008 | US-ST-001 / AC-ST-001a–b | WAREHOUSE, WAREHOUSE_TYPE | FD-34 / SCR-45 | OPS-VAL-005, OPS-VAL-028 | Not assessed |
 | FR-ST-002 | P0 | BREQ-022, BREQ-023 / BIZ-008 | US-ST-002 / AC-ST-002a–b | STOCK_LEDGER_ENTRY, STOCK_BALANCE (kunci item + gudang + project) | FD-38 / SCR-55 | Baris pembalik; UPDATE/DELETE ditolak | Not assessed |
@@ -358,6 +358,7 @@ Requirement dianggap siap diuji jika:
 | 0.8.6 | 16 Desember 2026 | §3A: baris FR-PU-016–FR-PU-031 (US-PU-016–031); cakupan alur pembelian; status COA tambahan menjadi Usulan (DOC-25 §8). |
 | 0.8.7 | 17 Desember 2026 | RTM FR-PU-003, 004, 006, 007 dan batas round-off mengikuti keputusan terbaru (DOC-14 §3.68). |
 | 0.8.8 | 17 Desember 2026 | Catatan FR-PU-030: level kontrol RAB (usulan) (DOC-14 §3.70). |
+| 0.8.9 | 17 Desember 2026 | FR-SL-006 (AC-SL-006a–c, PPN saat uang diterima); FR-PU-030 level RAB diputuskan (DOC-14 §3.71). |
 
 ## 10. Approval dan baseline
 
