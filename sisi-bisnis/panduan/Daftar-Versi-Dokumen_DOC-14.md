@@ -5,7 +5,7 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Aktif. Diperbarui setiap kali dokumen atau file proyek berubah |
-| Versi | 2.65 |
+| Versi | 2.66 |
 | Tanggal | 17 Desember 2026 |
 | Pemilik | System Analyst / Functional Consultant |
 
@@ -33,7 +33,7 @@
 | DOC-11 | `SOP-dan-Panduan-Pengguna_DOC-11.md` | SOP / User Manual (termasuk SOP-27–SOP-37; SOP-34–37 draft) | 0.12.1 | 17 Des 2026 | Draft | Pengguna Finance, Sales, Purchasing, Gudang |
 | DOC-12 | `Panduan-Engineering_DOC-12.md` | Engineering Handover Guide (pintu masuk developer; §11 butir Perlu konfirmasi/Ditahan) | 0.10.2 | 17 Des 2026 | Draft, siap dibaca developer dengan catatan §11 | Tim Fullstack Engineering |
 | DOC-13 | `Struktur-Organisasi_DOC-13.md` | Catatan Teknis Struktur Organisasi Berjenjang (D-ORG-01–19) | 1.6.3 | 17 Des 2026 | **Disetujui**, diterapkan ke baseline | Product Owner, Finance, Engineering |
-| DOC-14 | `Daftar-Versi-Dokumen_DOC-14.md` | Document Register dan Riwayat Versi (dokumen ini) | 2.65 | 17 Des 2026 | Aktif | Semua |
+| DOC-14 | `Daftar-Versi-Dokumen_DOC-14.md` | Document Register dan Riwayat Versi (dokumen ini) | 2.66 | 17 Des 2026 | Aktif | Semua |
 | DOC-15 | `Analisis-Dashboard-Grup_DOC-15.md` | Analisis Kesenjangan dan Spesifikasi Dashboard Konsol Grup | 1.2.2 | 17 Des 2026 | **Disetujui**, diterapkan ke baseline | Product Owner, Finance, Engineering |
 | DOC-16 | `Penyelarasan-Mockup_DOC-16.md` | Penyelarasan Mockup ISYKARIMAN GROUP dengan Rancangan (COA tunggal lengkap §4.2) | 1.4.4 | 17 Des 2026 | Diterapkan ke baseline. OQ-IKG tertutup | Product Owner, Finance, Engineering |
 | DOC-17 | `Blueprint-dan-Tech-Stack_DOC-17.md` | Solution Blueprint dan Tech Stack (TRD utama) | 0.5.1 | 17 Des 2026 | Draft. T1–T7 ditetapkan sebagai baseline (dapat ditinjau TSE) | Technical Solution Engineer, Tech Lead |
@@ -44,7 +44,7 @@
 | DOC-22 | `Peta-Menu-dan-Hak-Akses_DOC-22.md` | Peta menu, fitur per menu, kaitan antar modul, alur integrasi, matriks hak akses (acuan Odoo/ERPNext/Accurate) | 0.9.1 | 17 Des 2026 | Draft; usulan ditetapkan, F-08–F-10 terbuka | Product Owner, UI/UX, Finance, Engineering, QA |
 | DOC-23 | `Review-Proses-Finance_DOC-23.md` | Finance & Accounting Business Process Review: As-Is Finance, masalah, kesenjangan terhadap baseline, usulan BREQ-026–033, OQ-FIN-01–34 | 0.8.1 | 17 Des 2026 | Draft discovery, **belum disetujui** | Finance, Accounting, Product Owner, Management |
 | DOC-24 | `Usulan-Modul-Workflow_DOC-24.md` | Rancangan Modul Workflow berpola Frappe Workflow: celah rancangan persetujuan saat ini, keputusan usulan D-WF, FR-WF, template WFT-01–08, model data WORKFLOW_*, OQ-WF-01–11 | 0.7 | 17 Des 2026 | Draft; **modul dipilih 17 Des 2026**, rancangan rinci masih ditinjau | Product Owner, Finance, Engineering |
-| DOC-25 | `Keputusan-dan-Pertanyaan-Terbuka_DOC-25.md` | Register telaah AL-20..35, inventaris wadah 7 objek data, keputusan gap wadah, hold, dan pertanyaan ke atasan (subtugas 1.2.1) | 0.14 | 17 Des 2026 | Siap review | System Analyst, Finance |
+| DOC-25 | `Keputusan-dan-Pertanyaan-Terbuka_DOC-25.md` | Register telaah AL-20..35, inventaris wadah 7 objek data, keputusan gap wadah, hold, dan pertanyaan ke atasan (subtugas 1.2.1) | 0.14.1 | 17 Des 2026 | Siap review | System Analyst, Finance |
 | DOC-26 | `Notulen-Procurement-15-Des-2026_DOC-26.md` | Notulen Meeting Procurement 15 Des 2026: alur material dan SPK, matriks persetujuan, Voucher Pengeluaran, OQ-PRC-01–20 | 1.8 | 17 Des 2026 | Final notulen; butir Perlu konfirmasi/Hold belum mengikat | Procurement, Finance, Product Owner, System Analyst |
 | — | `UAT-Test-Scripts.md` | UAT Test Scripts | — | — | **Ditunda** atas permintaan, belum dibuat | QA, Finance |
 
@@ -72,6 +72,7 @@
 | — | `kartu-glosarium.js` | Skrip bersama FILE-11–FILE-15: kamus kode rujukan (arti dan lokasi dokumen) untuk tooltip, serta pembagian kode umum lintas kartu dan kode khusus satu kartu | — | 10 Des 2026 | Tidak diberi versi. Arti dan lokasi kode ditulis manual di dalam skrip. |
 | FILE-16 | `Peta-Pengetahuan-ERP.html` | Peta pengetahuan interaktif: konsep besar → seri kode → butir, definisi dan relasi antar-butir, istilah, entitas ERD, role, permission, akun; Kartu Alur sebagai swimlane; cek dukungan dokumen per langkah alur (12 jenis: kebutuhan, layar, aturan, validasi, data, akses, kontrol, konfigurasi, akun, uji, panduan, terbuka); audit otomatis | *generated* | 17 Des 2026 | **Jangan diedit manual.** TOOL-09. Satu file, data tertanam; buka langsung di browser tanpa server dan tanpa internet. |
 | FILE-17 | `Peta-Koneksi-Repo.html` | Peta koneksi antar-file repo: siapa merujuk siapa, versi dan status tiap file dari register ini | *generated* | 17 Des 2026 | **Jangan diedit manual.** TOOL-09. |
+| FILE-18 | `Panduan-Review.md` | Panduan review: pembagian dua repo, padanan file lama dan baru, urutan review, dan cara memasukkan hasilnya | 1.0 | 17 Des 2026 | Aktif, alur review berstatus usulan |
 | FILE-08 | `Mockup-Menu.html` | Mockup interaktif menu dan layar sesuai DOC-22: 10 menu, 58 layar, 66 item menu; simulasi "lihat sebagai role" (22 role; data role diperbarui manual 16 Des 2026, §3.63) dengan menu tersaring permission; bahasa EN/ID; tingkat akses per layar; matriks role × menu; panel spesifikasi (fitur DOC-22, permission FSD §4.1) | *generated* | 8 Des 2026 | **Jangan diedit manual.** TOOL-07. Data simulasi; bukan desain visual final. Buka langsung di browser tanpa internet; status bisa dibagikan lewat URL, mis. `#lang=id&role=STOCK_USER&scr=SCR-53` |
 | TOOL-07 | `tools/Build-MenuMockup.ps1` + `tools/menu-mockup.template.html` | Script dan template pembangun FILE-08 | 0.2 | 8 Des 2026 | Membaca DOC-09 §3.1, §3.3, §4.0, §4.1; DOC-18 §3.3; DOC-22 §B. Script disimpan UTF-8 dengan BOM. v0.2: keterangan arti SCR/FD, panel "Referensi dokumen" dengan tautan ke DOC-09/18/21/22, tingkat akses dihitung dari semua permission role untuk objek layar |
 | TOOL-03 | `tools/Build-ErdDrawio.ps1` | Script pembangun ERD draw.io dari blok `erDiagram` | 0.1 | 5 Des 2026 | Default DOC-06; parameter `-Source/-Output` untuk DOC-20 |
@@ -1310,6 +1311,17 @@ Pengguna (System Analyst) memutuskan fitur uang muka pelanggan (FR-SL-006) **tid
 | FILE-12 Kartu O2C | — | Catatan go-live di Kartu B |
 | FILE-16, FILE-17 | *generated* | Dibangun ulang dengan TOOL-09 |
 
+### 3.73 17 Desember 2026 — Panduan review
+
+Panduan review dibuat karena dokumen kini berada di dua repo: `DOC/` (sumber) dan Alirgo (per modul, dua branch). Alur reviewnya usulan System Analyst.
+
+| Dokumen | Versi | Perubahan |
+|---|---|---|
+| FILE-18 Panduan-Review.md (baru) | 1.0 | Panduan untuk System Analyst dan functional consultant; panduan developer dan divisi ada di Alirgo |
+| DOC-25 | 0.14 → 0.14.1 | §2 AL-31: OQ-FIN-35 sudah ditutup |
+| README | — | Tautan ke panduan review |
+| FILE-16, FILE-17 | *generated* | Dibangun ulang dengan TOOL-09 |
+
 ## 4. Arsip versi lama
 
 | Folder | Tanggal | Isi | Alasan |
@@ -1425,3 +1437,4 @@ Versi sebelum 1 Desember 2026 tidak diarsipkan sebagai file terpisah. Isinya han
 | 2.63 | 17 Desember 2026 | §3.70: jawaban pengguna atas pertanyaan 1–30 (DOC-25 K5–K23); 21 dokumen, Kartu P2P dan R2R, ERD dan peta dibangun ulang. |
 | 2.64 | 17 Desember 2026 | §3.71: K18, K19, K21, K22, K23 diputuskan mengikuti standar industri; 15 dokumen, Kartu O2C, ERD dan peta dibangun ulang. |
 | 2.65 | 17 Desember 2026 | §3.72: fitur uang muka pelanggan ditunda, FR-SL-006 tetap P1 (DOC-25 K24); 5 dokumen dan Kartu O2C. |
+| 2.66 | 17 Desember 2026 | §3.73: panduan review (FILE-18); DOC-25 0.14.1. |

@@ -2,6 +2,8 @@
 
 Dokumen bisnis Alirgo untuk Finance, Accounting, Manajemen, dan kepala divisi. Dokumen teknis (ERD, spesifikasi, arsitektur) ada di branch [`functional-architectures`](https://github.com/itdepartementisykariman/Alirgo/tree/functional-architectures/sisi-teknis).
 
+Untuk mereview dokumen ini, ikuti [Panduan review](PANDUAN-REVIEW.md). Di dalamnya ada modul untuk tiap divisi.
+
 ## Per modul
 
 Mulai dari modul yang berhubungan dengan pekerjaan Anda. Kolom **Perlu dijawab** menunjukkan pertanyaan yang dibutuhkan sekarang. Kolom **Setelah development** menunjukkan data yang dikumpulkan belakangan.
