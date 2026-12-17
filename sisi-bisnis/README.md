@@ -10,7 +10,7 @@ Mulai dari modul yang berhubungan dengan pekerjaan Anda. Kolom terakhir menunjuk
 |---|---|---|
 | Platform: audit, bahasa, dan akses dukungan | [alur](modul/platform/alur.md) · [aturan](modul/platform/aturan.md) · [keputusan](modul/platform/keputusan.md) | 8 |
 | Fondasi: login, setup awal, PT, tahun buku, dan akses user | [alur](modul/fondasi/alur.md) · [aturan](modul/fondasi/aturan.md) · [keputusan](modul/fondasi/keputusan.md) | 6 |
-| Akun, Cost Center, dimensi, dan penomoran | [alur](modul/akun-dimensi/alur.md) · [aturan](modul/akun-dimensi/aturan.md) · [keputusan](modul/akun-dimensi/keputusan.md) | 9 |
+| Akun, Cost Center, dimensi, dan penomoran | [alur](modul/akun-dimensi/alur.md) · [aturan](modul/akun-dimensi/aturan.md) · [keputusan](modul/akun-dimensi/keputusan.md) | 8 |
 | Struktur organisasi dan PT baru | [alur](modul/organisasi/alur.md) · [aturan](modul/organisasi/aturan.md) · [keputusan](modul/organisasi/keputusan.md) | 9 |
 | Voucher, persetujuan, dan posting | [alur](modul/voucher/alur.md) · [aturan](modul/voucher/aturan.md) · [keputusan](modul/voucher/keputusan.md) | 13 |
 | Laporan dan dashboard | [alur](modul/laporan/alur.md) · [aturan](modul/laporan/aturan.md) · [keputusan](modul/laporan/keputusan.md) | 10 |
