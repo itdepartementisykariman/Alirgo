@@ -105,7 +105,7 @@ erDiagram
         uuid round_off_account_id FK "ACCOUNT, M2"
         uuid round_off_cost_center_id FK "COST_CENTER, M2"
         uuid default_cost_center_id FK "COST_CENTER, M2"
-        string status "DRAFT|ACTIVE|INACTIVE, lihat terbuka 6"
+        string status "DRAFT|ACTIVE|INACTIVE"
         string tax_id "NPWP, lihat terbuka 14"
         string template_code "diisi M9"
         timestamptz initiated_at "diisi M9"
