@@ -5,7 +5,7 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft untuk workshop konfigurasi |
-| Versi | 0.19.3 |
+| Versi | 0.19.4 |
 | Tanggal | 17 Desember 2026 |
 | Penyusun | Functional Consultant (draft) |
 | Pembaca | Tim implementasi / functional consultant, Finance Administrator klien, Treasury Grup, pemilik modul Sales/Purchase/Gudang, Data Owner master data |
@@ -60,6 +60,7 @@
 | 0.19.1 | 16-12-2026 | Matriks procurement: FINANCE_OFFICER membuat Voucher Pengeluaran non-PO (jawaban 16 Des 2026, DOC-25 K1–K4) | Functional Consultant |
 | 0.19.2 | 17-12-2026 | Matriks operasional: `direct_purchase.approve` untuk APPROVER pada langkah DBO non-PO jenis biaya (DOC-25 K4). | Functional Consultant |
 | 0.19.3 | 17-12-2026 | CFG-F06 dan langkah A6 (project bawaan dan selalu wajib), CFG-M03, CFG-PU02, rentang CFG-PU01–PU13, ACC-VAL-040, kategori satuan, tipe gudang LOANABLE, pengelola Item Price, §5.7 (DOC-14 §3.68). | Functional Consultant |
+| 0.19.4 | 17-12-2026 | CFG-PU03 pengecualian hanya CBD; CFG-PU08 tidak berlaku untuk termin SPK; CFG-G03 nilai Payment Entry (DOC-14 §3.69). | Functional Consultant |
 
 ## 1. Ringkasan parameter
 
@@ -254,7 +255,7 @@ Catatan struktur organisasi: dimensi **`project`** wajib ada dengan master refer
 |---|---|---|---|---|---|---|
 | CFG-G01 | Tipe voucher aktif | JOURNAL, OPENING, REVERSAL, tipe per modul operasional ERP | JOURNAL, OPENING, REVERSAL + tipe modul yang go-live | | Finance Controller | FD-07 |
 | CFG-G02 | Perlu approval per tipe | Ya / Tidak | JOURNAL Ya, OPENING Ya (impor), REVERSAL Ya, modul operasional ERP Tidak. Voucher dari Delivery Note, Purchase Receipt, Sales Invoice, Purchase Invoice, Stock Entry, dan Stock Reconciliation diposting otomatis tanpa approval voucher FD-09; Payment Entry tetap mengikuti aturan approval tipe voucher (BR-OPS-012, **Ditetapkan 7 Des 2026**) | | Finance Controller | FDD-02, FR-022, BR-OPS-012 |
-| CFG-G03 | Auto-post setelah approval per tipe | Ya / Tidak | JOURNAL Tidak, OPENING Ya, REVERSAL Tidak — **Ditetapkan (7 Des 2026, penerapan usulan)** | | Finance Controller | FDD-01 |
+| CFG-G03 | Auto-post setelah approval per tipe | Ya / Tidak | JOURNAL Tidak, OPENING Ya, REVERSAL Tidak — **Ditetapkan (7 Des 2026, penerapan usulan)**. Payment Entry Tidak: diposting Accounting (`voucher.post`) setelah disetujui dan uang berpindah (FDD-01, SOP-34) | | Finance Controller | FDD-01 |
 | CFG-G04 | Pattern series per tipe | Token `{PREFIX}`, `{COMPANY}`, `{FY}`, `{YYYY}`, `{MM}`, `{#…#}` | `JV/{FY}/{#####}`, `OB/{FY}/{###}`, `RV/{FY}/{#####}`, modul `XX/{FY}/{MM}/{####}` — **Ditetapkan (7 Des 2026, penerapan usulan)**. Seri dokumen operasional di CFG-SL05 dan CFG-PU05 | | Finance Controller | FR-039, VN-001 |
 | CFG-G05 🔒 | Reset per series | NEVER / FISCAL_YEAR / MONTHLY | FISCAL_YEAR; modul volume tinggi MONTHLY | | Finance Controller | VN-006 |
 | CFG-G06 | Waktu pemberian nomor | ON_POST / ON_SAVE | ON_POST | | Finance Controller | D-05, VN-002 |
@@ -570,12 +571,12 @@ Parameter modul Sales, Purchase, Warehouse/Stock, dan Inventory (DOC-19 §3.6, D
 |---|---|---|---|---|---|---|
 | CFG-PU01 | Material Request wajib sebelum Purchase Order | Ya / Tidak | Ya, untuk PO di atas CFG-PU02 — **Ditetapkan (7 Des 2026, penerapan usulan)** | | Purchasing Manager + Finance Controller | FR-PU-005, BR-OPS-016, OPS-VAL-024 |
 | CFG-PU02 | Batas nilai wajib PO untuk pembelian **barang/material** (item STOCK dan FIXED_ASSET). Bukan lagi ambang persetujuan MR: semua MR disetujui PM (15 Des 2026) | Nominal (Rp) | Wadah parameter, nilai diatur Finance; Rp 500.000 (warisan GFC) sebagai acuan awal. **Diubah 16 Des 2026 (DOC-25 §5 B6):** tidak lagi menjadi batas atas pengeluaran non-PO; batas itu dipindah ke CFG-PU13 yang tidak memblokir | | Finance Controller | FR-PU-002, FR-PU-005, FR-PU-012, OPS-VAL-023 |
-| CFG-PU03 | Purchase Receipt wajib sebelum Purchase Invoice barang stok | Ya / Tidak | Ya — **Ditetapkan (7 Des 2026, penerapan usulan)**; kecuali belanja langsung. **Diperbarui 11 Des 2026:** pengecualian bila PO tanpa DP dibayar lebih dulu (PI boleh terbit sebelum PR) | | Finance Controller | FR-PU-010, OPS-VAL-025 |
+| CFG-PU03 | Purchase Receipt wajib sebelum Purchase Invoice barang stok | Ya / Tidak | Ya — **Ditetapkan (7 Des 2026, penerapan usulan)**; kecuali belanja langsung dan PO bertermin CBD, yang dibayar sebelum barang dikirim (PI boleh terbit sebelum PR; DOC-26 M-06, 15 Des 2026) | | Finance Controller | FR-PU-010, OPS-VAL-025 |
 | CFG-PU04 | Toleransi lebih terima terhadap PO | % ≥ 0 | 0% — **Ditetapkan (7 Des 2026, penerapan usulan)** | | Purchasing Manager | BR-OPS-008, OPS-VAL-019 |
 | CFG-PU05 | Penomoran MR, PO, dan PR | Pattern dan waktu nomor per seri, per PT | **Diubah 15 Des 2026 (DOC-26 M-02, FR-PU-020):** Purchase Request `{###}/{MM}/PR/{kode cabang}/{FY}`; PO mengikuti nomor Purchase Request dengan kode `PO` (+ akhiran urut bila satu PR menjadi beberapa PO); format final **Perlu konfirmasi** (OQ-PRC-04). Purchase Receipt `PR/{FY}/{#####}` ON_POST tetap (QD-OPS-11) | | Finance Administrator | DOC-19 §7, QD-OPS-11 |
 | CFG-PU06 | Toleransi selisih harga PI terhadap PO/PR | % ≥ 0 | 0% — **Ditetapkan (7 Des 2026, penerapan usulan)**; selisih dalam toleransi menyesuaikan persediaan, sisa ke 5120 (OQ-OPS-16) | | Finance Controller | DOC-18 §7.1, FR-PU-010, FR-IN-007, OPS-VAL-020 |
 | CFG-PU07 | Ambang persetujuan **SPK** tingkat Dirut Grup | Nominal (Rp) | **Diubah 15 Des 2026 (DOC-26 S-06):** berlaku untuk SPK, bukan PO. **Rp 50.000.000**: SPK ≥ nilai ini memerlukan persetujuan **tambahan** Pak Gun setelah Kepala Procurement dan Bu Meta; nilai tepat Rp 50.000.000 naik ke Dirut (BR-OPS-033) | | Kepala Procurement + Dirut Grup | DOC-18 §7.1, FR-PU-024, OPS-SOD-10 |
-| CFG-PU08 | Akrual beban barang non-stok saat penerimaan (D beban / K 2150) | Ya / Tidak | Ya, mengikuti GFC — **Ditetapkan (7 Des 2026, penerapan usulan)** (OQ-OPS-15) | | Finance Controller | DOC-18 §7.1, BR-OPS-014, FR-PU-011 |
+| CFG-PU08 | Akrual beban barang non-stok saat penerimaan (D beban / K 2150); tidak berlaku untuk termin SPK (dasar: Opname Progres, FR-PU-011) | Ya / Tidak | Ya, mengikuti GFC — **Ditetapkan (7 Des 2026, penerapan usulan)** (OQ-OPS-15) | | Finance Controller | DOC-18 §7.1, BR-OPS-014, FR-PU-011 |
 | CFG-PU10 | Ambang persetujuan PO tingkat Kepala Procurement | Nominal (Rp) | **Rp 5.000.000 — Ditetapkan 11 Des 2026, ditegaskan 15 Des 2026**: PO di bawah ambang selesai di SPV Procurement; PO ≥ ambang dilanjutkan ke Kepala Procurement; ini tingkat tertinggi PO material | | Kepala Procurement | DOC-18 §7.1, FR-PU-006, OPS-SOD-02 |
 | CFG-PU11 | Jumlah minimal penawaran pembanding untuk vendor belum terdaftar (material dan SPK) | Bilangan ≥ 1 | **3 — Ditetapkan 15 Des 2026** (DOC-26 M-03) | | Kepala Procurement | FR-PU-003, OPS-VAL-040 |
 | CFG-PU12 | Termin PO material yang diizinkan | Daftar Payment Terms | **CBD, COD, TOP (n hari); tanpa DP — Ditetapkan 15 Des 2026** (DOC-26 M-06) | | Kepala Procurement + Finance Controller | FR-PU-004, OPS-VAL-041 |

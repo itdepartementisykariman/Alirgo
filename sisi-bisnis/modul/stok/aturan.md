@@ -34,7 +34,7 @@
 
 | Kode | Aturan |
 |---|---|
-| OPS-SOD-05 | Penghitung/pembuat Stock Reconciliation tidak dapat memverifikasi atau menyetujuinya; verifikator (kepala gudang) dan penyetuju (Manager Accounting) harus orang berbeda (16 Des 2026) |
+| OPS-SOD-05 | Penghitung (pengisi qty hitung) tidak dapat memverifikasi atau menyetujui Stock Reconciliation; kepala gudang yang hanya membuat jadwal opname (SOP-32) tetap boleh memverifikasi (**Usulan**, Perlu konfirmasi System Analyst); verifikator (kepala gudang) dan penyetuju (Manager Accounting) harus orang berbeda (16 Des 2026) |
 
 ## Sumber
 

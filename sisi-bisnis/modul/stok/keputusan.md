@@ -19,15 +19,22 @@
 | No | Pertanyaan | Bila belum dijawab | Siapa |
 |---|---|---|---|
 | 1 | Berapa nilai atau persentase selisih opname yang harus naik ke Controller atau Direksi? (TA-07a) | Berapa pun selisihnya, persetujuan Manager Accounting sudah cukup | Finance, Accounting |
-| 2 | Seberapa sering opname dilakukan di tiap gudang? (CFG-ST05) | Tidak ada jadwal dan pengingat. Opname hanya berjalan bila ada yang membuatnya | Kepala Gudang, Controller |
-| 3 | Bolehkah Kepala Gudang yang membuat jadwal opname juga memeriksa hasil hitungnya? Aturan terbaru melarang pembuat memeriksa, sedangkan prosedurnya meminta Kepala Gudang melakukan keduanya | Sementara boleh, asalkan bukan dia yang mengisi hasil hitung | Accounting, Controller |
-| 4 | Bila gudang tidak dibekukan saat opname, apakah selisih dihitung terhadap stok pada jam opname? | Sementara ya. Barang yang keluar sesudah jam opname tidak dianggap hilang | Kepala Gudang, Accounting |
-| 5 | Bila transaksi susulan mengubah nilai barang yang sudah keluar, jurnal koreksinya bertanggal transaksi lama atau tanggal hari ini? | Sementara mengikuti tanggal transaksi lama | Controller |
-| 6 | Bila koreksi itu mengenai bulan yang sudah ditutup, siapa yang menyatakan koreksinya selesai? | Tutup buku bulan berjalan bisa tertahan, karena sistem masih menganggap ada hitung ulang yang gagal | Controller |
-| 7 | Apakah penerimaan lain, pemakaian, dan perpindahan barang perlu disetujui dulu? (OQ-WF-02) | Sementara tidak perlu. Petugas gudang langsung mencatat | Finance, Kepala Gudang |
-| 8 | Apakah koreksi jurnal stok hanya boleh lewat dokumen stoknya, bukan langsung di jurnal? | Sementara ya, agar stok dan neraca tetap sama | Finance |
 
-Nomor 3 sampai 8 ditemukan saat menyusun modul ini dan belum ada di DOC-25 §7.
+Nomor yang tidak ada di tabel sudah dijawab, digabung ke pertanyaan lain, atau dipindah ke usulan di bawah (disaring 17 Des 2026).
+
+## Dipakai sebagai usulan
+
+Tidak perlu dijawab. Sistem dibangun dengan cara ini, kecuali ada yang keberatan. Ini usulan System Analyst, belum keputusan.
+
+| Hal | Yang dipakai |
+|---|---|
+| Jadwal opname (CFG-ST05) | Belum ada jadwal dan pengingat. Opname berjalan bila ada yang membuatnya |
+| Kepala Gudang yang membuat jadwal opname | Boleh memeriksa hasil hitung, asalkan bukan dia yang mengisinya |
+| Gudang yang tidak dibekukan saat opname | Selisih dihitung terhadap stok pada jam opname |
+| Tanggal jurnal koreksi dari transaksi susulan | Mengikuti tanggal transaksi lama |
+| Koreksi yang mengenai bulan yang sudah ditutup | Controller menandainya sudah dikoreksi, dengan alasan dan rujukan jurnalnya |
+| Persetujuan penerimaan lain, pemakaian, dan perpindahan barang (OQ-WF-02) | Tidak perlu. Petugas gudang langsung mencatat |
+| Koreksi jurnal stok | Hanya lewat dokumen stoknya |
 
 ## Sedang ditangani tim teknis
 

@@ -4,6 +4,7 @@
 
 | Keputusan | Tanggal | Rujukan |
 |---|---|---|
+| Barang ke PT lain dalam grup dipindahkan senilai harga pokok. Penjualan antar-PT dengan untung tidak masuk go-live | 7 Des 2026 | OQ-OPS-04 |
 | Penjualan unit properti, PPJB, dan jadwal angsuran tidak masuk go-live | 16 Des 2026 | DOC-25 K1 |
 | Tanpa DP, barang boleh dikirim sebelum atau sesudah pelanggan membayar penuh. Dengan DP, urutannya DP, kirim, lalu pelunasan | 11 Des 2026 | BR-OPS-024 |
 | Barang tidak bisa dikirim tanpa pesanan penjualan | 7 Des 2026 | CFG-SL01 |
@@ -19,16 +20,25 @@
 | No | Pertanyaan | Bila belum dijawab | Siapa |
 |---|---|---|---|
 | 1 | Pelanggan membayar penuh sebelum barang dikirim. Apakah pendapatan dan PPN diakui saat faktur terbit, atau setelah barang dikirim? (OQ-FIN-35, ditahan) | Faktur barang baru bisa terbit setelah barang dikirim. Uang yang sudah masuk dicatat sebagai uang muka | Finance, Accounting |
-| 2 | Siapa boleh membatalkan pesanan atau surat jalan yang sudah disahkan, dan apakah perlu persetujuan? (OQ-WF-07) | Tombol batal tidak dibuat. Pesanan hanya bisa ditutup sisanya, dan barang yang sudah dikirim dikoreksi lewat retur | Finance, Operasional |
-| 3 | Selama modul properti belum ada, booking fee, DP, dan angsuran dicatat langsung di ERP per pelanggan, atau tetap di sistem unit lalu dijurnal berkala? (TA-24) | Penjualan unit properti tidak bisa dicatat di modul ini | Finance, Accounting, Sales |
-| 4 | Apakah sistem Gym bisa mengirim data sendiri, atau hanya bisa diekspor? (OQ-FIN-12) | Penjualan kasir gym dicatat di luar modul ini, jadi stok gym tidak berkurang otomatis | IT Gym |
-| 5 | Berapa diskon paling besar yang boleh diberikan tanpa persetujuan? | Sistem hanya memeriksa apakah harga akhir di bawah daftar harga | Manajer Penjualan |
-| 6 | PT mana yang batas kreditnya memakai mode blokir? (CFG-SL03) | Semua PT hanya mendapat peringatan, jadi pesanan tetap bisa dikirim walau batas terlampaui | Finance Controller, Manajer Penjualan |
-| 7 | Apakah ada PT yang menjual ke PT lain dalam grup dengan mengambil untung, dan apakah itu dibutuhkan saat go-live? | Penjualan ke PT sendiri ditolak. Barang dipindahkan senilai harga pokok | Finance Controller, Manajemen |
-| 8 | Siapa yang mencatat barang kembali dari pelanggan: Manajer Penjualan, Kepala Gudang, atau Staf Gudang? Bila barangnya diganti, apakah memakai pesanan lama atau baru? | Sementara Manajer Penjualan atau Kepala Gudang, dan barang pengganti memakai pesanan baru | Manajer Penjualan, Kepala Gudang |
 | 9 | Seperti apa bentuk cetak penawaran, pesanan, dan surat jalan per PT? (DOC-22 F-08) | Penawaran belum bisa dicetak dari sistem | Product Owner, Finance |
 
-Nomor 5, 7, dan 8 ditemukan saat menyusun modul ini. Nomor 1, 4, 6, dan 9 sudah tercatat di dokumen lain. Ketujuhnya belum ada di DOC-25 §7.
+Nomor yang tidak ada di tabel sudah dijawab, digabung ke pertanyaan lain, atau dipindah ke usulan di bawah (disaring 17 Des 2026).
+
+Ditanyakan di modul lain, jadi tidak perlu dijawab dua kali:
+
+- Siapa yang boleh membatalkan pesanan atau surat jalan: [Pembelian](../pembelian/keputusan.md#perlu-dijawab) nomor 2
+- Booking fee, DP, dan angsuran properti selama go-live: [Faktur dan pembayaran](../faktur-pembayaran/keputusan.md#perlu-dijawab) nomor 2
+- Data dari sistem gym: [Integrasi](../integrasi/keputusan.md#perlu-dijawab) nomor 2
+
+## Dipakai sebagai usulan
+
+Tidak perlu dijawab. Sistem dibangun dengan cara ini, kecuali ada yang keberatan. Ini usulan System Analyst, belum keputusan.
+
+| Hal | Yang dipakai |
+|---|---|
+| Diskon | Sistem memeriksa apakah harga akhir di bawah daftar harga. Tidak ada batas diskon tersendiri |
+| Batas kredit (CFG-SL03) | Semua PT hanya mendapat peringatan |
+| Barang kembali dari pelanggan | Dicatat Manajer Penjualan atau Kepala Gudang. Barang pengganti memakai pesanan baru |
 
 ## Sedang ditangani tim teknis
 
@@ -36,7 +46,7 @@ Nomor 5, 7, dan 8 ditemukan saat menyusun modul ini. Nomor 1, 4, 6, dan 9 sudah 
 |---|---|
 | Tempat menyimpan persetujuan harga dan kredit | Menahan tombol setuju dan tolak. Siapa yang menyetujui tidak berubah |
 | Urutan pembangunan faktur, pembelian, dan penjualan | Hitungan batas kredit baru lengkap setelah faktur penjualan jadi |
-| Tempat data untuk ringkasan harian kasir gym | Menahan penjualan kasir gym, walaupun nomor 4 sudah dijawab |
+| Tempat data untuk ringkasan harian kasir gym | Menahan penjualan kasir gym, walaupun sistem gym sudah bisa mengirim data |
 
 Rinciannya di [terbuka.md](https://github.com/itdepartementisykariman/Alirgo/blob/functional-architectures/sisi-teknis/modul/penjualan/terbuka.md) sisi teknis.
 

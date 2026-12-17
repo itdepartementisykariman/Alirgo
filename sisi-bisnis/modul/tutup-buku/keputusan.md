@@ -18,18 +18,23 @@
 
 | No | Pertanyaan | Bila belum dijawab | Siapa |
 |---|---|---|---|
-| 1 | Kapan tanggal cut-over setiap PT, dan siapa yang menandatangani saldo awalnya? (CFG-M01, CFG-M05) | Data saldo awal belum bisa disiapkan. Target go-live 29 Maret 2027 | Finance Controller, Manajemen |
-| 2 | Bila ada dokumen penjualan, pembelian, atau stok yang belum selesai, hitung ulang nilai stok yang gagal, atau nilai stok yang berbeda dari akun persediaan: tutup buku ditahan, atau cukup diperingatkan? (CFG-I11–I13) | Sementara ditahan. Satu dokumen gudang yang tertinggal bisa menunda tutup buku satu PT | Controller |
-| 3 | Berapa hari barang yang sudah diterima tetapi belum ditagih pemasok dianggap terlalu lama? (CFG-I14) | Pemeriksaan ini belum bisa dinyalakan | Controller |
-| 4 | Bila akun 3900 belum nol, bulan go-live boleh ditutup? Dokumen yang ada berbeda | Sementara boleh, dengan peringatan. Selisih saldo awal bisa terbawa ke bulan berikutnya | Controller |
+| 1 | Kapan tanggal cut-over setiap PT, siapa yang menandatangani saldo awalnya, dan apakah saldo awal piutang dan utang dimasukkan per faktur atau cukup total per akun? (CFG-M01, CFG-M05) | Data saldo awal belum bisa disiapkan. Target go-live 29 Maret 2027. Bila hanya total per akun, umur tagihan lama tidak terlihat | Finance Controller, Manajemen, Accounting |
+| 2 | Bila ada dokumen penjualan, pembelian, atau stok yang belum selesai, hitung ulang nilai stok yang gagal, atau nilai stok yang berbeda dari akun persediaan: tutup buku ditahan, atau cukup diperingatkan? Berapa hari barang yang sudah diterima tetapi belum ditagih dianggap terlalu lama? (CFG-I11–I14) | Sementara ditahan. Satu dokumen gudang yang tertinggal bisa menunda tutup buku satu PT | Controller |
 | 5 | Di akhir tahun, laba rugi dipindahkan ke laba ditahan dengan jurnal manual atau otomatis? Apakah tahun buku ditutup tersendiri? (GAP-01) | Sementara dijurnal manual di bulan terakhir tahun buku, dan cukup menutup 12 periodenya | Finance Controller, Product Owner |
-| 6 | Perlu status di antara terbuka dan tertutup? Contohnya gudang sudah tidak bisa mencatat, tetapi Accounting masih bisa (QD-007) | Hanya ada terbuka dan tertutup. Selama terbuka, semua bagian masih bisa mencatat di bulan itu | Finance Controller |
-| 7 | Siapa yang menyetujui pembukaan kembali periode, dan apa buktinya? (SOP-11) | Sistem hanya meminta alasan dari Controller, tanpa persetujuan orang kedua | Finance Controller, Manajemen |
-| 8 | Saldo awal piutang dan utang dimasukkan per faktur, atau cukup total per akun? | Sementara total per akun. Umur tagihan lama tidak terlihat, dan pelunasannya tidak bisa dikaitkan ke faktur lama | Accounting, Finance |
 | 9 | Bagaimana jurnal dan tutup buku bulanan berjalan sekarang? (OQ-FIN-22) | Checklist belum dicocokkan dengan kebiasaan tim, sehingga ada langkah yang mungkin terlewat | Accounting |
-| 10 | Apakah semua nilai berstatus *Rekomendasi* di [aturan.md](aturan.md) disetujui? | Sistem memakai nilai rekomendasi | Controller, Finance Controller |
 
-Nomor 4 dan 8 ditemukan saat menyusun modul ini. Nomor 2, 3, 6, dan 7 sudah tertulis di dokumen lain, tetapi belum masuk daftar di DOC-25 §7.
+Nomor yang tidak ada di tabel sudah dijawab, digabung ke pertanyaan lain, atau dipindah ke usulan di bawah (disaring 17 Des 2026).
+
+## Dipakai sebagai usulan
+
+Tidak perlu dijawab. Sistem dibangun dengan cara ini, kecuali ada yang keberatan. Ini usulan System Analyst, belum keputusan.
+
+| Hal | Yang dipakai |
+|---|---|
+| Akun 3900 yang belum nol saat bulan go-live ditutup | Boleh ditutup dengan peringatan (CFG-I05). Setelah cut-over akun ini tetap wajib nol |
+| Status di antara terbuka dan tertutup (QD-007) | Tidak ada. Selama terbuka, semua bagian masih bisa mencatat di bulan itu |
+| Pembukaan kembali periode (SOP-11) | Controller mengisi alasan, tanpa persetujuan orang kedua |
+| Nilai berstatus *Rekomendasi* di [aturan.md](aturan.md) | Dipakai apa adanya. Persetujuannya diminta sekali untuk semua modul ([README](../../README.md#nilai-rekomendasi)) |
 
 ## Sedang ditangani tim teknis
 

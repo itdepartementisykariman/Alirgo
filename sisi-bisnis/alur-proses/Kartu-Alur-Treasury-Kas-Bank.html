@@ -133,8 +133,8 @@ table.data td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertica
           <p class="k-label">Bagian (lajur) &amp; peran</p>
           <div class="k-bagian">
             <div><i style="background:#e9c23d"></i><span><b>Group Treasury</b><code>GROUP_TREASURY</code> (impor CSV/MT940 &amp; pencocokan <code>SCR-31</code>)</span></div>
-            <div><i style="background:#f39a9a"></i><span><b>Accounting</b><code>ACCOUNTANT</code> (jurnal biaya bank / bunga; <code>SOD-08</code>)</span></div>
-            <div><i style="background:#8fc77a"></i><span><b>Penanda Tangan</b><code>GROUP_TREASURY</code> (user lain, <code>SOD-09</code>) / <code>CONTROLLER</code></span></div>
+            <div><i style="background:#f39a9a"></i><span><b>Accounting</b><code>ACCOUNTANT</code> (posting jurnal biaya bank / bunga yang disiapkan Treasury; <code>SOD-08</code>)</span></div>
+            <div><i style="background:#8fc77a"></i><span><b>Penanda Tangan</b><code>GROUP_TREASURY</code> (user lain, <code>SOD-09</code>)</span></div>
             <div><i style="background:#9aa7b6"></i><span><b>Sistem (Bank)</b>Auto-matching <code>CFG-Q04</code>, status <code>Reconciled</code> &amp; <code>CL-07</code></span></div>
           </div>
         </section>
@@ -158,7 +158,7 @@ table.data td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertica
         <tr><td><span>1</span></td><td><i style="background:#e9c23d"></i>Group Treasury</td><td><b>Impor rekening koran</b></td><td>Impor CSV/MT940 di <code>SCR-31</code> (<code>CFG-Q05</code>). Baris di luar scope project disamarkan (<code>FR-044</code>).</td></tr>
         <tr><td><span>2</span></td><td><i style="background:#9aa7b6"></i>Sistem (Bank)</td><td><b>Pencocokan otomatis</b> <small>(otomatis)</small></td><td>Aturan <code>CFG-Q04</code>: nominal sama + tanggal ± 3 hari + referensi ke Payment Entry / voucher.</td></tr>
         <tr><td><span>3</span></td><td><i style="background:#e9c23d"></i>Group Treasury</td><td><b>Semua baris cocok?</b> <small>(keputusan)</small></td><td>Periksa baris <code>UNMATCHED</code> (biaya admin bank, bunga/jasa giro, atau setoran belum teridentifikasi).</td></tr>
-        <tr><td><span>4</span></td><td><i style="background:#f39a9a"></i>Accounting</td><td><b>Jurnal biaya / bunga bank</b></td><td>Buat &amp; posting jurnal dari baris koran (<code>FD-26</code>); empat mata (<code>SOD-08</code>): pembuat ≠ pemosting.</td></tr>
+        <tr><td><span>4</span></td><td><i style="background:#f39a9a"></i>Accounting</td><td><b>Jurnal biaya / bunga bank</b></td><td>Draft dibuat Treasury dari baris koran (<code>FD-26</code>), lalu diposting Accounting PT (<code>CFG-P01</code> = <code>PREPARE</code>); empat mata (<code>SOD-08</code>): pembuat ≠ pemosting.</td></tr>
         <tr><td><span>5</span></td><td><i style="background:#8fc77a"></i>Penanda Tangan</td><td><b>Tanda tangan rekonsiliasi</b></td><td>Tidak boleh ada baris <code>UNMATCHED</code>; empat mata (<code>SOD-09</code>): penyiap ≠ penanda tangan (<code>SCR-32</code>, <code>FD-27</code>).</td></tr>
         <tr><td><span>6</span></td><td><i style="background:#9aa7b6"></i>Sistem (Bank)</td><td><b>Status PE → Reconciled</b> <small>(otomatis)</small></td><td>Seluruh PE terkait menjadi <code>Reconciled</code> dan checklist <code>CL-07</code> pada tutup buku otomatis lolos.</td></tr>
         <tr><td>–</td><td><i style="background:#9aa7b6"></i>Sistem (Bank)</td><td><b>Syarat CL-07 terpenuhi</b> <small>(selesai)</small></td><td>Periode PT siap ditutup di Kartu R2R.</td></tr>

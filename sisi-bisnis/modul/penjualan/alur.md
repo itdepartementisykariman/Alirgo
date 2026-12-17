@@ -78,7 +78,7 @@ _SOP-28_
 | OPS-VAL-017 | Stok di gudang dan project tidak cukup. Periksa kartu stok, tunggu penerimaan, atau kirim parsial. |
 | OPS-VAL-021 | Harga di bawah price list belum disetujui. Minta Sales Manager lain menyetujui. |
 | OPS-VAL-022 | Batas kredit pelanggan di PT terlampaui (mode blokir). Minta override atau tagih piutang terbuka. |
-| OPS-VAL-025 | Faktur barang stok harus dibuat dari Delivery Note (atau dari Purchase Receipt untuk pembelian). Pengecualian: pelanggan atau Finance membayar lebih dulu tanpa DP. |
+| OPS-VAL-025 | Faktur barang stok harus dibuat dari Delivery Note (atau dari Purchase Receipt untuk pembelian). Pengecualian: pelanggan membayar lebih dulu tanpa DP, atau PO bertermin CBD. |
 | OPS-VAL-037 | Posting GL ditolak; baca kode ACC-VAL yang ditampilkan (mis. ACC-VAL-003 periode tertutup). |
 
 ## Yang tidak diurus modul ini
@@ -86,7 +86,7 @@ _SOP-28_
 | Hal | Modul |
 |---|---|
 | Pemeriksaan faktur, uang muka, penerimaan uang, dan pengembalian uang ke pelanggan | [Faktur dan pembayaran](../faktur-pembayaran/alur.md) |
-| Penjualan unit properti, PPJB, dan angsuran | Belum ada modulnya, di luar go-live ([keputusan 3](keputusan.md#perlu-dijawab)) |
+| Penjualan unit properti, PPJB, dan angsuran | Belum ada modulnya, di luar go-live ([Faktur, pertanyaan 2](../faktur-pembayaran/keputusan.md#perlu-dijawab)) |
 | Pindah barang ke PT lain dalam grup, opname, dan barang rusak di gudang | [Stok](../stok/alur.md) (M13, M16) |
 | Daftar pelanggan, barang, daftar harga, dan batas kredit | [Master data](../master-data/alur.md) (M12) |
 

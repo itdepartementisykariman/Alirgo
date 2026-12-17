@@ -22,21 +22,31 @@
 
 | No | Pertanyaan | Bila belum dijawab | Siapa |
 |---|---|---|---|
-| 1 | Siapa menyetujui voucher, untuk nilai berapa, dan untuk jenis transaksi apa? (OQ-FIN-10, CFG-H01) | Voucher yang perlu persetujuan tidak bisa diajukan sama sekali | Manajemen, Finance |
+| 1 | Siapa menyetujui voucher dan pembayaran, untuk nilai berapa, untuk jenis transaksi apa, dan siapa penggantinya bila berhalangan? (OQ-FIN-10, OQ-FIN-26, CFG-H01) | Voucher dan pembayaran yang perlu persetujuan tidak bisa diajukan sama sekali | Manajemen, Finance |
 | 2 | Apakah persetujuan semua dokumen memakai satu modul yang alurnya bisa diatur sendiri, atau cukup model sederhana yang sudah ada? (OQ-WF-01) | Bagian persetujuan belum bisa dibangun | Product Owner, Finance, tim teknis |
 | 3 | Verifikasi Accounting sudah wajib sebelum Payment Entry disetujui. Apakah verifikasi itu menjadi tahap tersendiri di sistem, dan apakah Payment Entry dari Voucher Pengeluaran yang sudah diverifikasi perlu diverifikasi lagi? (R-33.7, OQ-WF-11) | Pembayaran uang muka, penggantian karyawan, dan refund belum bisa diproses di sistem | Finance, Accounting |
-| 4 | Cabang apa saja yang terdaftar, dan apakah dikelompokkan per area? (TA-17) | Jurnal belum bisa dipisah per cabang. Menambahkannya setelah ada transaksi berdampak ke data lama | Finance, Accounting |
-| 5 | Bila DBO mengajukan voucher dan tidak ada penyetuju lain setelahnya, siapa yang memeriksa? | Voucher itu bisa lolos tanpa dilihat orang lain. Sementara: persetujuan otomatis hanya bila masih ada langkah berikutnya | Manajemen, Finance |
-| 6 | Bolehkah orang yang membuat voucher juga mempostingnya, setelah disetujui orang lain? | Sementara dianggap boleh | Finance Controller |
-| 7 | Voucher sudah disetujui, tetapi gagal diposting karena salah isi atau periodenya tutup. Siapa yang boleh mengembalikannya? | Voucher tertahan dan menahan tutup buku | Finance Controller |
-| 8 | Bolehkah Accounting membalik langsung jurnal yang berasal dari dokumen gudang, pembelian, atau penjualan? Usulan: tidak, harus lewat dokumen asalnya (R-41.9) | Sementara memakai usulan | Finance, Accounting |
-| 9 | Perlukah membalik sebagian nilai voucher? (QD-006) | Pembalikan selalu penuh, lalu dibuat voucher koreksi | Finance, Accounting |
-| 10 | Siapa pengganti bila penyetuju berhalangan? (OQ-FIN-26) | Voucher menunggu sampai penyetuju kembali | Finance, Manajemen |
-| 11 | Biaya bersama dibagi ke project dengan dasar apa: pendapatan, jam kerja, atau persentase tetap? (GAP-10, CFG-Q06) | Pembagian dihitung sendiri oleh Accounting setiap bulan | Finance Controller grup |
-| 12 | Apakah nilai berstatus *Rekomendasi* di [aturan.md](aturan.md) disetujui, termasuk batas ukuran lampiran? | Sistem memakai nilai rekomendasi | Pemilik keputusan di tabel |
-| 13 | Berapa lama lampiran disimpan, dan apakah pemberitahuan juga dikirim lewat email? (CFG-N05, CFG-N04) | Lampiran tidak dihapus. Pemberitahuan hanya di aplikasi | Legal, Finance, Product Owner |
 
-Nomor 5 sampai 7 ditemukan saat menyusun modul ini dan belum ada di DOC-25 §7.
+Nomor yang tidak ada di tabel sudah dijawab, digabung ke pertanyaan lain, atau dipindah ke usulan di bawah (disaring 17 Des 2026).
+
+Ditanyakan di modul lain, jadi tidak perlu dijawab dua kali:
+
+- Daftar cabang dan pengelompokan area: [Struktur organisasi](../organisasi/keputusan.md#perlu-dijawab) nomor 2
+- Dasar pembagian biaya bersama ke project: [Struktur organisasi](../organisasi/keputusan.md#perlu-dijawab) nomor 8
+- Lama penyimpanan lampiran: [Platform](../platform/keputusan.md#perlu-dijawab) nomor 1
+
+## Dipakai sebagai usulan
+
+Tidak perlu dijawab. Sistem dibangun dengan cara ini, kecuali ada yang keberatan. Ini usulan System Analyst, belum keputusan.
+
+| Hal | Yang dipakai |
+|---|---|
+| DBO mengajukan voucher dan tidak ada penyetuju lain setelahnya | Persetujuan otomatis hanya bila masih ada langkah berikutnya oleh orang lain |
+| Pembuat voucher yang juga memposting | Boleh, setelah voucher disetujui orang lain |
+| Voucher disetujui tetapi gagal diposting | Penyetuju mengembalikannya dengan alasan |
+| Jurnal yang berasal dari dokumen gudang, pembelian, atau penjualan (R-41.9) | Dibalik lewat dokumen asalnya |
+| Membalik sebagian nilai voucher (QD-006) | Selalu dibalik penuh, lalu dibuat voucher koreksi |
+| Pemberitahuan (CFG-N04) | Hanya di aplikasi, belum lewat email |
+| Nilai berstatus *Rekomendasi* di [aturan.md](aturan.md) | Dipakai apa adanya. Persetujuannya diminta sekali untuk semua modul ([README](../../README.md#nilai-rekomendasi)) |
 
 ## Sedang ditangani tim teknis
 

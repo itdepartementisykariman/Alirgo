@@ -4,6 +4,9 @@
 
 | Keputusan | Tanggal | Rujukan |
 |---|---|---|
+| Hanya PO bertermin CBD yang ditagih dan dibayar sebelum barang datang. COD dan TOP menunggu barang | 15 Des 2026 | DOC-26 M-06 |
+| Penerimaan barang dicatat QC, Admin Logistik, atau staf procurement cabang dengan foto ber-watermark. Petugas gudang juga boleh | 15 Des 2026 | DOC-26 M-08, DOC-18 §3.3 |
+| Pembuat PO boleh mencatat penerimaan barangnya sendiri | 7 Des 2026 | CFG-PU09 |
 | Batas Rp 500.000 hanya berlaku untuk barang. Pengeluaran biaya tanpa PO tidak dibatasi nominal, tetapi di atas Rp 500.000 muncul peringatan dan alasan wajib diisi | 16 Des 2026 | DOC-25 B6a, CFG-PU02, CFG-PU13 |
 | Penyetuju pengeluaran jenis biaya: staf, lalu SPV, lalu DBO | 16 Des 2026 | DOC-25 K4 |
 | Nomor dokumen unik per PT, berurutan, memuat tahun, dan tidak bisa diubah manual | 16 Des 2026 | DOC-25 B3 |
@@ -24,21 +27,28 @@
 | No | Pertanyaan | Bila belum dijawab | Siapa |
 |---|---|---|---|
 | 1 | Apa format final nomor Purchase Request dan PO? Mohon contoh PO yang berlaku sekarang, dan pastikan form Excel cabang ikut diganti (OQ-PRC-04, OQ-PRC-11) | Sementara nomor permintaan seperti `001/07/PR/GKJ/2026`, dan nomor PO mengikutinya. Bila berubah setelah dipakai, nomor di satu tahun menjadi campur | Procurement |
-| 2 | Siapa boleh membatalkan permintaan atau PO yang sudah disetujui, dan apakah pembatalannya perlu persetujuan? (OQ-WF-07) | Tombol batal tidak dibuat dulu | Finance, Operasional |
-| 3 | PO mana yang boleh ditagih dan dibayar sebelum barang datang: hanya CBD, atau semua PO tanpa DP? Dokumen yang ada berbeda | Sementara hanya CBD | Finance Controller, Kepala Procurement |
-| 4 | Siapa yang boleh mencatat penerimaan barang, dan apakah staf yang membuat PO boleh menerima barangnya sendiri? Aturan 7 Des 2026 membolehkan, sedangkan foto wajib 15 Des 2026 dibuat untuk mencegah belanja fiktif (CFG-PU09) | Sementara QC, Admin Logistik, Staf Gudang, dan Procurement semuanya boleh, termasuk pembuat PO | Finance Controller, Kepala Procurement |
+| 2 | Siapa boleh membatalkan permintaan, PO, pesanan penjualan, atau surat jalan yang sudah disetujui, dan apakah pembatalannya perlu persetujuan? (OQ-WF-07) | Tombol batal tidak dibuat dulu | Finance, Operasional |
 | 5 | Kapan syarat 3 penawaran boleh dikecualikan, dan apakah sistem menolak atau cukup memperingatkan? Siapa yang mengisi kolom persetujuan di form komparasi? (OQ-PRC-14, OQ-PRC-15) | Sementara PO ditolak, kecuali Kepala Procurement menyetujui alasannya | Procurement |
-| 6 | PO di bawah Rp 500.000 boleh dibuat tanpa Purchase Request, jadi PM tidak melihatnya. Apakah itu tetap dikehendaki? | Sementara boleh, dan PO itu memakai seri nomor sendiri | Kepala Procurement, Finance Controller |
 | 7 | Apakah Purchase Request wajib memuat perkiraan harga? Form cabang sekarang tidak punya kolomnya (OQ-PRC-12) | Sementara tidak wajib, sehingga peringatan melebihi RAB baru bisa muncul di PO | Procurement, Finance |
 | 8 | Apa arti kolom Order By (HO atau cabang), dan apakah PO yang dibeli HO berbeda alur atau penyetujunya? (OQ-PRC-13) | Sementara satu alur untuk semua PO | Procurement |
 | 9 | Siapa SPV untuk pengajuan jenis biaya, dan bagaimana pengajuan dari HO yang tidak punya BU atau project? Apakah belanja barang tetap cukup diketahui Kepala Procurement? (TA-14) | Belanja langsung hanya bisa dipakai untuk barang | Finance, HR/Organisasi |
-| 10 | Siapa pengganti PM, SPV, atau Kepala Procurement saat berhalangan? (OQ-FIN-26) | Permintaan dan PO menunggu sampai penyetujunya kembali | Finance, Manajemen |
-| 11 | Bagaimana bila barang yang sudah dibayar (CBD) datang kurang atau tidak datang? | Sisanya tampil di laporan diterima belum ditagih, tanpa tenggat dan tanpa penanggung jawab | Finance, Accounting, Procurement |
-| 12 | Apakah belanja yang dipecah menjadi beberapa nota di bawah Rp 500.000 perlu dicegah? | Sementara hanya muncul peringatan | Finance Controller |
-| 13 | Berapa nilai akhir batas wajib PO untuk barang? Angka Rp 500.000 masih warisan GFC (CFG-PU02) | Sistem memakai Rp 500.000 | Finance Controller |
-| 14 | Kontrol tambahan apa untuk material alam dari warga? (OQ-PRC-05, ditunda) | Cukup nota atau kuitansi dan foto barang | Procurement, Internal Audit |
 
-Nomor 3, 4, 6, 11, 12, dan 13 ditemukan saat menyusun modul ini dan belum ada di DOC-25 §7.
+Nomor yang tidak ada di tabel sudah dijawab, digabung ke pertanyaan lain, atau dipindah ke usulan di bawah (disaring 17 Des 2026).
+
+Ditanyakan di modul lain, jadi tidak perlu dijawab dua kali:
+
+- Pengganti penyetuju yang berhalangan: [Voucher](../voucher/keputusan.md#perlu-dijawab) nomor 1
+
+## Dipakai sebagai usulan
+
+Tidak perlu dijawab. Sistem dibangun dengan cara ini, kecuali ada yang keberatan. Ini usulan System Analyst, belum keputusan.
+
+| Hal | Yang dipakai |
+|---|---|
+| PO barang di bawah Rp 500.000 | Boleh tanpa Purchase Request dan memakai seri nomor sendiri (CFG-PU01, CFG-PU02) |
+| Barang CBD yang datang kurang atau tidak datang | Sisanya tampil di laporan diterima belum ditagih, dan ditindaklanjuti manual |
+| Belanja yang dipecah menjadi beberapa nota | Hanya muncul peringatan |
+| Material alam dari warga (OQ-PRC-05, ditunda) | Cukup nota atau kuitansi dan foto barang |
 
 ## Sedang ditangani tim teknis
 

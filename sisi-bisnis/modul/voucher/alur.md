@@ -25,7 +25,7 @@ flowchart TD
     G -->|Tidak| I["Selesai"]
 ```
 
-Bila nilainya memerlukan dua tingkat persetujuan, kedua penyetuju harus orang yang berbeda. Bila voucher menyangkut PT lain, sistem langsung membuat jurnal pasangannya di PT lawan saat voucher diposting. Voucher yang gagal diposting setelah disetujui belum punya jalan kembali yang disepakati. Lihat [keputusan.md](keputusan.md) nomor 7.
+Bila nilainya memerlukan dua tingkat persetujuan, kedua penyetuju harus orang yang berbeda. Bila voucher menyangkut PT lain, sistem langsung membuat jurnal pasangannya di PT lawan saat voucher diposting. Voucher yang gagal diposting setelah disetujui diusulkan dikembalikan oleh penyetujunya. Lihat [keputusan.md](keputusan.md#dipakai-sebagai-usulan).
 
 ## Membuat dan mengajukan jurnal umum
 

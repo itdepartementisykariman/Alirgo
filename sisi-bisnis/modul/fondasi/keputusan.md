@@ -17,14 +17,24 @@
 
 | No | Pertanyaan | Bila belum dijawab | Siapa |
 |---|---|---|---|
-| 1 | Kapan workshop COA, dan siapa yang menyetujui daftar akun final? (TA-01) | Akun default dan akun selisih pembulatan masih kode usulan, jadi PT belum bisa diaktifkan dengan akun yang pasti | Finance, Accounting |
-| 2 | Apa daftar resmi PT: nama legal, NPWP, dan status PKP? (TA-13) | Data PT belum bisa diisi | Manajemen, Finance |
-| 3 | Apakah semua nilai berstatus *Rekomendasi* di [aturan.md](aturan.md) disetujui? Dahulukan yang bertanda 🔒 | Sistem memakai nilai rekomendasi. Yang bertanda 🔒 sulit atau tidak bisa diubah setelah ada transaksi | Finance Controller |
 | 4 | Siapa memegang role apa, di PT mana? (CFG-J03) | User belum bisa dibuatkan akses | Tenant Administrator dengan kepala tiap divisi |
-| 5 | Apakah Cost Center untuk selisih pembulatan selalu wajib diisi, atau hanya bila akunnya mewajibkan? Dokumen yang ada berbeda | Sementara dianggap selalu wajib | Finance Controller |
-| 6 | Siapa yang boleh menonaktifkan PT, kapan, dan apakah bisa diaktifkan lagi? | Tombol nonaktifkan PT tidak dibuat dulu | Finance Controller, Manajemen |
 
-Nomor 5 dan 6 ditemukan saat menyusun modul ini dan belum ada di DOC-25 §7.
+Nomor yang tidak ada di tabel sudah dijawab, digabung ke pertanyaan lain, atau dipindah ke usulan di bawah (disaring 17 Des 2026).
+
+Ditanyakan di modul lain, jadi tidak perlu dijawab dua kali:
+
+- Workshop COA: [Akun dan dimensi](../akun-dimensi/keputusan.md#perlu-dijawab) nomor 1
+- Daftar resmi PT: [Struktur organisasi](../organisasi/keputusan.md#perlu-dijawab) nomor 1
+
+## Dipakai sebagai usulan
+
+Tidak perlu dijawab. Sistem dibangun dengan cara ini, kecuali ada yang keberatan. Ini usulan System Analyst, belum keputusan.
+
+| Hal | Yang dipakai |
+|---|---|
+| Cost Center untuk selisih pembulatan | Selalu wajib diisi |
+| Menonaktifkan PT | Tombolnya tidak dibuat dulu |
+| Nilai berstatus *Rekomendasi* di [aturan.md](aturan.md) | Dipakai apa adanya. Persetujuannya diminta sekali untuk semua modul ([README](../../README.md#nilai-rekomendasi)) |
 
 ## Sedang ditangani tim teknis
 

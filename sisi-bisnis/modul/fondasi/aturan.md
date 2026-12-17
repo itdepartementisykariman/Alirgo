@@ -47,7 +47,7 @@ Tanda 🔒 berarti sulit atau tidak bisa diubah setelah dipakai, jadi pastikan b
 
 | Kode | Pertanyaan | Nilai | Status | Pemilik keputusan |
 |---|---|---|---|---|
-| CFG-B01 🔒 | PT apa saja yang dibukukan? | Belum ada daftar resmi ([keputusan 2](keputusan.md#perlu-dijawab)) | Menunggu | Sponsor bisnis |
+| CFG-B01 🔒 | PT apa saja yang dibukukan? | Belum ada daftar resmi ([Struktur organisasi, pertanyaan 1](../organisasi/keputusan.md#perlu-dijawab)) | Menunggu | Sponsor bisnis |
 | CFG-B02 | Singkatan PT untuk nomor voucher, paling panjang 10 huruf | Mengikuti daftar PT | Menunggu | Finance Administrator |
 | CFG-B03 🔒 | Mata uang pembukuan | IDR | Rekomendasi | Finance Controller |
 | CFG-B04 | Akun untuk selisih pembulatan | 5240 Selisih pembulatan | Usulan, menunggu workshop COA | Finance Controller |

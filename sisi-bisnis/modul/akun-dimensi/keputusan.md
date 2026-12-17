@@ -20,16 +20,26 @@
 
 | No | Pertanyaan | Bila belum dijawab | Siapa |
 |---|---|---|---|
-| 1 | Kapan workshop COA, dan siapa yang menyetujui daftar akun final? (TA-01) | Sistem tetap bisa dibangun, tetapi daftar akun yang dimuat masih usulan. Uji dengan data nyata dan saldo awal tertunda | Finance, Accounting |
-| 2 | Apakah Unit Bisnis sama dengan BU di struktur organisasi, atau daftar tersendiri? Apakah cabang perlu dikelompokkan per area? (TA-17) | Dimensi Cabang dan Unit Bisnis belum bisa dibuat. Menambahkannya setelah ada transaksi membuat data lama tidak lengkap. System Analyst akan menjelaskan dulu konsep dimensi sebelum pertanyaan ini dijawab | Finance, Accounting |
-| 3 | Apa daftar resmi cabang beserta kode dan areanya? (TA-13) | Pilihan Cabang kosong, padahal wajib diisi di setiap baris jurnal | Manajemen, Finance, Procurement |
-| 4 | Selain Cabang, Project, dan Unit Bisnis, data apa lagi yang boleh dijadikan dimensi? (QD-009) | Sementara hanya yang disebut di atas | Finance, pemilik data |
+| 1 | Kapan workshop COA, dan siapa yang menyetujui daftar akun final? Dua hal ikut dibahas: apakah akun 1160 masih dipakai setelah uang muka kontraktor pindah ke 1161, dan akun apa yang dikredit untuk biaya transfer sebelum uangnya keluar (TA-01) | Sistem tetap bisa dibangun, tetapi daftar akun yang dimuat masih usulan. Uji dengan data nyata dan saldo awal tertunda | Finance, Accounting |
 | 5 | Akun apa untuk uang muka pelanggan di luar properti, misalnya gym dan penjualan barang? (TA-16) | Sementara memakai usulan 2123, di bawah 2120. Pengelompokan 2120 tidak bisa diubah lagi setelah ada transaksi | Accounting |
-| 6 | Apakah semua nilai berstatus *Rekomendasi* di [aturan.md](aturan.md) disetujui? Dahulukan yang bertanda 🔒 | Sistem memakai nilai rekomendasi. Yang bertanda 🔒 sulit atau tidak bisa diubah setelah dipakai | Finance Controller |
-| 7 | Siapa yang menyetujui akun baru, dan apakah persetujuannya harus tercatat di sistem? DOC-25 menyebut Controller, sedangkan rancangan layar tidak punya langkah persetujuan | Sementara persetujuan dilakukan di luar sistem, lalu Finance Administrator menambahkan akunnya | Finance Controller |
-| 9 | Apakah sebuah dimensi pernah perlu diwajibkan hanya pada periode tertentu? | Sementara cukup tanggal mulai dan tanggal akhir berlakunya aturan | Finance Controller |
 
-Nomor 7 ditemukan saat menyusun modul ini. Nomor 4 dan 9 sudah tercatat terbuka di dokumen teknis. Ketiganya belum ada di DOC-25 §7. Nomor 8 sudah terjawab dan dipindah ke atas.
+Nomor yang tidak ada di tabel sudah dijawab, digabung ke pertanyaan lain, atau dipindah ke usulan di bawah (disaring 17 Des 2026).
+
+Ditanyakan di modul lain, jadi tidak perlu dijawab dua kali:
+
+- Cabang, area, dan hubungan Unit Bisnis dengan BU: [Struktur organisasi](../organisasi/keputusan.md#perlu-dijawab) nomor 2
+- Daftar resmi cabang: [Struktur organisasi](../organisasi/keputusan.md#perlu-dijawab) nomor 1
+
+## Dipakai sebagai usulan
+
+Tidak perlu dijawab. Sistem dibangun dengan cara ini, kecuali ada yang keberatan. Ini usulan System Analyst, belum keputusan.
+
+| Hal | Yang dipakai |
+|---|---|
+| Data yang boleh dijadikan dimensi (QD-009) | Cabang, Project, Cost Center, dan Unit Bisnis |
+| Persetujuan akun baru | Disetujui di luar sistem, lalu Finance Administrator menambahkan akunnya |
+| Dimensi yang wajib hanya pada periode tertentu | Cukup tanggal mulai dan tanggal akhir berlakunya aturan |
+| Nilai berstatus *Rekomendasi* di [aturan.md](aturan.md) | Dipakai apa adanya. Persetujuannya diminta sekali untuk semua modul ([README](../../README.md#nilai-rekomendasi)) |
 
 ## Sedang ditangani tim teknis
 

@@ -4,6 +4,7 @@
 
 | Keputusan | Tanggal | Rujukan |
 |---|---|---|
+| Tidak ada jabatan atau role CFO. Laporan tingkat grup dan tanda tangan rekonsiliasi bank dipegang Treasury / Finance Grup (pengganti role ini masih usulan) | 17 Des 2026 | DOC-14 §3.69 |
 | Umur piutang dikelompokkan: belum jatuh tempo, 1–30, 31–60, 61–90, dan lebih dari 90 hari. Kelompoknya bisa diubah | 16 Des 2026 | DOC-25 B9 |
 | Cabang dicatat di setiap baris transaksi, sehingga laporan per cabang bisa disusun. Susunan dimensinya masih standar sementara | 16 Des 2026 | DOC-25 A4, B4 |
 | Laba Rugi dan Neraca disusun mengikuti urutan daftar akun. Susunan buatan sendiri menyusul di tahap berikutnya | 7 Des 2026 | FDD-08 |
@@ -19,18 +20,26 @@
 
 | No | Pertanyaan | Bila belum dijawab | Siapa |
 |---|---|---|---|
-| 1 | Unit Bisnis sama dengan BU di struktur organisasi, atau daftar tersendiri? Apakah cabang perlu dikelompokkan per area? (TA-17) | Laporan per cabang dan per unit bisnis belum bisa dirancang. System Analyst perlu menjelaskan ulang konsepnya lebih dulu | Finance, Accounting |
 | 2 | Apakah laporan arus kas dan perkiraan kas harus ada saat go-live? Sekarang baru usulan (BREQ-028) | Tidak dibangun. Arus kas tetap disusun di Excel | Finance, Accounting, Manajemen |
-| 3 | Laporan penjualan, pembelian, dan persetujuan ada di satu layar bersama, atau di menu masing-masing? Di mana laporan umur piutang dan utang dibuka? (GAP-11) | Laporan itu belum bisa dirancang | Product Owner, Finance |
-| 4 | Apakah Kepala BU dan Finance Project boleh membuka isi voucher, atau hanya melihat angka laporan? | Sementara boleh membuka tanpa bisa mengubah. Baris milik project lain disembunyikan | Finance Controller, Manajemen |
-| 5 | Siapa yang memegang peran CFO Grup, dan apakah ia ikut menandatangani rekonsiliasi bank? | Sementara hanya bisa melihat. Tanda tangan tetap di Treasury Grup | Manajemen, Finance Controller |
-| 6 | Untuk angka Januari sampai bulan ini, pembandingnya rentang tepat sebelumnya, atau rentang yang sama tahun lalu? | Sementara rentang tepat sebelumnya, sehingga pembandingnya bisa melintasi dua tahun buku dan sulit dibaca | Finance Controller |
-| 7 | Bagaimana laba tahun lalu ditampilkan di Neraca bila belum dipindahkan ke laba ditahan? (GAP-01) | Sementara tampil sebagai baris tersendiri | Finance Controller |
-| 8 | Bila sebuah project pindah BU, siapa yang boleh melihat data lamanya: Kepala BU lama, Kepala BU baru, atau keduanya? | Sementara Kepala BU lama tetap melihat data sampai tanggal pindah, dan Kepala BU baru melihat data sesudahnya | Manajemen |
 | 9 | Setelah go-live, apakah grup perlu laporan konsolidasi resmi, atau cukup laporan manajemen? (OQ-FIN-21) | Pendapatan dan beban antar-PT tetap terhitung dua kali di laporan gabungan | Manajemen |
-| 10 | Apakah nilai berstatus *Rekomendasi* di [aturan.md](aturan.md) disetujui? | Sistem memakai nilai rekomendasi | Finance Controller, Finance Administrator |
 
-Nomor 4, 5, 6, dan 8 ditemukan saat menyusun modul ini. Nomor 2 dan 3 sudah tertulis di dokumen lain, tetapi belum masuk daftar di DOC-25 §7.
+Nomor yang tidak ada di tabel sudah dijawab, digabung ke pertanyaan lain, atau dipindah ke usulan di bawah (disaring 17 Des 2026).
+
+Ditanyakan di modul lain, jadi tidak perlu dijawab dua kali:
+
+- Cabang, area, dan hubungan Unit Bisnis dengan BU: [Struktur organisasi](../organisasi/keputusan.md#perlu-dijawab) nomor 2
+- Laba tahun lalu yang belum dipindahkan ke laba ditahan: [Tutup buku](../tutup-buku/keputusan.md#perlu-dijawab) nomor 5
+
+## Dipakai sebagai usulan
+
+Tidak perlu dijawab. Sistem dibangun dengan cara ini, kecuali ada yang keberatan. Ini usulan System Analyst, belum keputusan.
+
+| Hal | Yang dipakai |
+|---|---|
+| Kepala BU dan Finance Project membuka isi voucher | Boleh melihat tanpa bisa mengubah. Baris milik project lain disembunyikan |
+| Pembanding angka Januari sampai bulan ini | Rentang tepat sebelumnya |
+| Data lama project yang pindah BU | Kepala BU lama melihat data sampai tanggal pindah, Kepala BU baru melihat data sesudahnya |
+| Nilai berstatus *Rekomendasi* di [aturan.md](aturan.md) | Dipakai apa adanya. Persetujuannya diminta sekali untuk semua modul ([README](../../README.md#nilai-rekomendasi)) |
 
 ## Sedang ditangani tim teknis
 
@@ -39,6 +48,7 @@ Nomor 4, 5, 6, dan 8 ditemukan saat menyusun modul ini. Nomor 2 dan 3 sudah tert
 | Urutan pembangunan | Dashboard muncul bertahap. Bagian rekonsiliasi bank dan peringatan saldo project baru terisi setelah modul bank jadi. Analisis per dimensi menyusul setelah modul dimensi |
 | Cara menyimpan hak akses di file ekspor | Tidak mengubah isi laporan. File tetap hanya berisi data yang boleh dilihat pemintanya |
 | Keterlambatan data di laporan besar | Transaksi yang baru diposting mungkin belum langsung terlihat. Layar selalu menampilkan waktu datanya |
+| Tempat laporan penjualan, pembelian, persetujuan, serta umur piutang dan utang (GAP-11) | Laporannya menyusul setelah letaknya ditetapkan |
 
 Rinciannya di [terbuka.md](https://github.com/itdepartementisykariman/Alirgo/blob/functional-architectures/sisi-teknis/modul/laporan/terbuka.md) sisi teknis.
 

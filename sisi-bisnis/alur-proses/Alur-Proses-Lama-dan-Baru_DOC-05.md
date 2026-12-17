@@ -3,8 +3,8 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft; As-Is Finance tersedia sebagian dari discovery 8 Des 2026 (§2.6, belum divalidasi); As-Is unit GFC (operasional) tersedia sebagian |
-| Versi | 0.7.2 |
-| Tanggal | 16 Desember 2026 |
+| Versi | 0.7.3 |
+| Tanggal | 17 Desember 2026 |
 | Sumber | `Kebutuhan-Sistem-Accounting_DOC-02.md`, kebutuhan pengguna, `Struktur-Organisasi_DOC-13.md`, `Penyelarasan-Mockup_DOC-16.md`, `Kebutuhan-Modul-Operasional_DOC-18.md` (DOC-18), `Katalog-Master-Data_DOC-19.md` (DOC-19), `Model-Data-Operasional_DOC-20.md` (DOC-20) |
 
 ## 1. Tujuan
@@ -291,7 +291,7 @@ Rincian dan diagram As-Is ada di DOC-18 §4.1; perbandingan lengkap di DOC-18 §
 | Pesanan | PO wajib bila > Rp 500.000; Lunas/DP/Tempo, DP lewat voucher | Purchase Order per vendor; vendor baru minimal 3 pembanding; termin material CBD/COD/TOP tanpa DP; PO disetujui SPV (< Rp5 jt) atau SPV → Kepala Procurement (≥ Rp5 jt). Jasa/kontraktor lewat SPK (DOC-18 §5.3A) |
 | Penerimaan | LPB bertahap dengan foto; jurnal D Persediaan/Aset/Beban, K GR/IR | Purchase Receipt bertahap, foto wajib; K 2150 (stok, non-stok) atau K 2155 (aset) |
 | Faktur dan bayar | Voucher tagihan + foto, diverifikasi Accounting; Finance membayar bertahap | Purchase Invoice (tagihan vendor, Accounting) dengan pencocokan tiga arah; **Voucher Pengeluaran** (dokumen internal Finance: diketahui Kepala Procurement, diverifikasi Accounting, diotorisasi Finance); Payment Entry bertahap oleh Finance |
-| Belanja langsung | < Rp 500.000, kas kecil/uang pribadi, disetujui Finance | Kategori non-PO: barang ≤ CFG-PU02, jenis biaya (reimburse, petty cash, recurring/kontrak) tanpa batas (CFG-PU13 estimasi; OQ-PRC-06 ditutup 16 Des 2026), foto nota, diketahui Kepala Procurement; penggantian lewat Voucher Pengeluaran; K 1111 kas kecil atau K 2160 utang penggantian karyawan |
+| Belanja langsung | < Rp 500.000, kas kecil/uang pribadi, disetujui Finance | Kategori non-PO: barang ≤ CFG-PU02, jenis biaya (reimburse, petty cash, recurring/kontrak) tanpa batas (CFG-PU13 estimasi; OQ-PRC-06 ditutup 16 Des 2026), foto nota; barang diketahui Kepala Procurement, jenis biaya disetujui SPV lalu DBO; penggantian lewat Voucher Pengeluaran; K 1111 kas kecil atau K 2160 utang penggantian karyawan |
 | Pemakaian barang | Stok keluar rata-rata bergerak, D Beban / K Persediaan | Stock Entry Pemakaian, akun beban dari Item Default, project dari header |
 | Penjualan | Tidak terdokumentasi | SO → DN → SI → PE, HPP saat DN (§6C.2) |
 
@@ -412,7 +412,7 @@ Transfer antar-PT dibentuk dari pintasan Stock Entry yang menghasilkan pasangan 
 | Master data operasional | GFC: satu tabel barang (dijual/habis pakai/aset/pinjaman), tabel pemasok per unit | Master tingkat grup (Item, Customer, Supplier, Price List) dengan pengaturan akun per PT; gudang milik satu PT; impor CSV dengan mode uji (DOC-19, FR-MD) | D-OPS-01–03, D-OPS-10 ditetapkan; format NPWP/NITKU standar DJP (OQ-OPS-11 ditutup 16 Des 2026) |
 | Penjualan | Tidak terdokumentasi | SO → DN (HPP D 5120 / K 1150) → SI → PE; harga di bawah price list dan batas kredit lewat persetujuan (§6C.2) | CFG-SL01–SL07 ditetapkan sesuai usulan |
 | Pembelian | GFC: Request Order → DBO → PO → LPB → voucher tagihan → bayar; GR/IR. Procurement properti (DOC-26): PR → sourcing → PO → SJ → on-site → voucher; jasa lewat SPK | Purchase Request (disetujui PM) → PO dua tingkat → Purchase Receipt (K 2150/2155) → PI tiga arah → Voucher Pengeluaran → PE; SPK dengan Opname Progres, Addendum, BAST (§6C.3) | Ditetapkan 15 Des 2026: PO SPV (< Rp5 jt) atau SPV → Kepala Procurement (≥ Rp5 jt); CFG-PU07 Rp50 jt kini untuk SPK (Dirut sebagai penyetuju tambahan); struktur voucher **Perlu konfirmasi** Finance |
-| Belanja langsung | GFC: < Rp 500.000, kas kecil/uang pribadi, disetujui Finance | Belanja Langsung ≤ CFG-PU02, foto nota, diketahui Kepala Procurement, penggantian lewat Voucher Pengeluaran; K 1111 atau K 2160 (§6C.4) | Akun usulan (OQ-OPS-17, menunggu workshop COA); OQ-PRC-06 ditutup 16 Des 2026: barang ≤ CFG-PU02, jenis biaya tanpa batas (CFG-PU13 estimasi) |
+| Belanja langsung | GFC: < Rp 500.000, kas kecil/uang pribadi, disetujui Finance | Belanja Langsung, foto nota; barang (≤ CFG-PU02) diketahui Kepala Procurement, jenis biaya disetujui SPV lalu DBO; penggantian lewat Voucher Pengeluaran; K 1111 atau K 2160 (§6C.4) | Akun usulan (OQ-OPS-17, menunggu workshop COA); OQ-PRC-06 ditutup 16 Des 2026: barang ≤ CFG-PU02, jenis biaya tanpa batas (CFG-PU13 estimasi) |
 | Persediaan dan valuasi | GFC: rata-rata bergerak (`hpp_stok`), jurnal sistem unit | Perpetual, rata-rata bergerak per item + gudang + project, repost asinkron, rekonsiliasi nilai persediaan vs GL 1150 | Ditetapkan (D-OPS-04/05, BR-OPS-004) |
 | Mutasi dan opname stok | GFC: pemakaian barang; opname tidak terdokumentasi | Stock Entry (penerimaan lain, pemakaian, transfer project 1190, transfer antar-PT 1130/2140); Stock Reconciliation opname (5230) dan saldo awal (K 3900) (§6C.5) | Frekuensi opname CFG-ST05 dan ambang CFG-ST08 **Perlu konfirmasi** |
 | Cost Center/dimensi | Jenis dan aturan belum diberikan | Master/definisi terkontrol dan validasi configurable | Workshop Finance dan data owners |
@@ -494,3 +494,4 @@ Proses To-Be siap menjadi baseline desain ketika:
 | 0.7 | 15 Desember 2026 | Hasil meeting Procurement (DOC-26): §6C.1 tabel As-Is/To-Be pembelian, §6C.3 alur material dan SPK, §6C.4 belanja langsung lewat Voucher Pengeluaran, ringkasan pembelian, dan tabel peran. |
 | 0.7.1 | 16 Desember 2026 | Tabel to-be belanja langsung: kategori non-PO, batas hanya barang/material (DOC-25 §5 B6). |
 | 0.7.2 | 16 Desember 2026 | Penyelarasan audit 16 Des 2026: opname, NPWP/NITKU, belanja langsung. |
+| 0.7.3 | 17 Desember 2026 | Penyetuju belanja langsung per jenis: barang Kepala Procurement, biaya SPV lalu DBO (DOC-14 §3.69). |

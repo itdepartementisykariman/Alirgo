@@ -5,7 +5,7 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft untuk review Finance Process Owner |
-| Versi | 0.10.6 |
+| Versi | 0.10.7 |
 | Tanggal | 17 Desember 2026 |
 | Penyusun | Functional Consultant (draft) |
 | Sumber | `Spesifikasi-Fungsional_DOC-09.md`, `Kebutuhan-Sistem-Accounting_DOC-02.md`, `Model-Data-Accounting_DOC-06.md`, `Alur-Proses-Lama-dan-Baru_DOC-05.md`, `Struktur-Organisasi_DOC-13.md`, `Penyelarasan-Mockup_DOC-16.md`, `Kebutuhan-Modul-Operasional_DOC-18.md` (DOC-18), `Katalog-Master-Data_DOC-19.md` (DOC-19), `Model-Data-Operasional_DOC-20.md` (DOC-20), `Buku-Kerja-Konfigurasi_DOC-10.md` |
@@ -1327,7 +1327,7 @@ gantt
 | OPS-VAL-017 | Stok di gudang dan project tidak cukup. Periksa kartu stok, tunggu penerimaan, atau kirim parsial. |
 | OPS-VAL-021 | Harga di bawah price list belum disetujui. Minta Sales Manager lain menyetujui. |
 | OPS-VAL-022 | Batas kredit pelanggan di PT terlampaui (mode blokir). Minta override atau tagih piutang terbuka. |
-| OPS-VAL-025 | Faktur barang stok harus dibuat dari Delivery Note (atau dari Purchase Receipt untuk pembelian). Pengecualian: pelanggan atau Finance membayar lebih dulu tanpa DP. |
+| OPS-VAL-025 | Faktur barang stok harus dibuat dari Delivery Note (atau dari Purchase Receipt untuk pembelian). Pengecualian: pelanggan membayar lebih dulu tanpa DP, atau PO bertermin CBD. |
 | OPS-VAL-037 | Posting GL ditolak; baca kode ACC-VAL yang ditampilkan (mis. ACC-VAL-003 periode tertutup). |
 
 ---
@@ -1357,14 +1357,14 @@ gantt
 
 *C. Purchase Receipt*
 
-6. QC/Admin Logistik atau Staf Gudang: saat barang datang, dari PO klik **Buat Purchase Receipt** (Material On-Site). Isi qty yang benar-benar diterima (boleh bertahap), batch bila perlu, dan **unggah foto ber-watermark**. Admin Logistik mengisi alokasi per unit/blok. Submit.
+6. QC, Admin Logistik, Staf Gudang, atau staf procurement cabang: saat barang datang, dari PO klik **Buat Purchase Receipt** (Material On-Site). Isi qty yang benar-benar diterima (boleh bertahap), batch bila perlu, dan **unggah foto ber-watermark**. Admin Logistik mengisi alokasi per unit/blok. Submit.
 7. Sistem memposting: barang stok D 1150 / K 2150; barang aset dengan nilai per unit ≥ CFG-ST04 (Rp 500.000) D 1210 / K 2155; barang non-stok dan aset di bawah ambang D beban / K 2150 (CFG-PU08).
 
 *D. Purchase Invoice (Accounting) dan pembayaran (Finance)*
 
 8. Accountant penginput: dari PR (atau dari PO untuk jasa bila CFG-PU08 = Tidak) klik **Buat Purchase Invoice**, isi nomor dan tanggal faktur pemasok, **unggah foto faktur**, simpan. Status **Menunggu Verifikasi**.
 9. Accountant pemeriksa (bukan penginput): cocokkan PO, PR, dan faktur (qty ≤ diterima belum ditagih; harga dalam toleransi CFG-PU06), lalu klik **Verifikasi dan Submit**. Jurnal D 2150 atau 2155, D 1140 / K 2110. Uang muka hanya ada pada SPK dan dialokasikan saat PI termin: D 2110 / K 1161 (kode usulan).
-10. Finance membayar sesuai jadwal (boleh bertahap) lewat Payment Entry dari rekening PT pembayar. Tanpa DP, pembayaran boleh dilakukan sebelum barang datang: Accountant membuat PI dari PO tanpa menunggu PR, Finance membayar, dan Staf Gudang membuat PR saat barang datang (2150 menjadi nol). Sebelum Payment Entry, tagihan dibuatkan **Voucher Pengeluaran** (diketahui Kepala Procurement, diverifikasi Accounting, diotorisasi Finance). Material tidak memakai DP (CFG-PU12); DP hanya untuk termin SPK; ajukan approval (SOP-06) dan posting. Rekonsiliasi oleh Treasury Grup. Siklus harian dan verifikasi pengeluaran: SOP-34 (draft).
+10. Finance membayar sesuai jadwal (boleh bertahap) lewat Payment Entry dari rekening PT pembayar. Untuk PO bertermin **CBD**, pembayaran dilakukan sebelum barang dikirim: Accountant membuat PI dari PO tanpa menunggu PR, Finance membayar, dan PR dibuat saat barang datang (2150 menjadi nol). COD dan TOP menunggu PR. Sebelum Payment Entry, tagihan dibuatkan **Voucher Pengeluaran** (diketahui Kepala Procurement, diverifikasi Accounting, diotorisasi Finance). Material tidak memakai DP (CFG-PU12); DP hanya untuk termin SPK; ajukan approval (SOP-06) dan posting. Rekonsiliasi oleh Treasury Grup. Siklus harian dan verifikasi pengeluaran: SOP-34 (draft).
 
 *E. Retur dan penutupan*
 
@@ -1373,7 +1373,7 @@ gantt
 
 | Item | Isi |
 |---|---|
-| Kontrol | PO > CFG-PU02 wajib MR disetujui (CFG-PU01, OPS-VAL-024); pemasok on hold diblokir (OPS-VAL-035); qty terima ≤ sisa PO + CFG-PU04 (OPS-VAL-019); foto bukti PR dan foto faktur PI wajib (OPS-VAL-036); PR wajib sebelum PI barang stok (CFG-PU03, OPS-VAL-025), kecuali PO tanpa DP dibayar lebih dulu; pencocokan tiga arah (OPS-VAL-020). Pemisahan tugas: pengaju ≠ penyetuju MR (OPS-SOD-01), pembuat ≠ penyetuju PO (OPS-SOD-02), penginput ≠ pemeriksa PI (OPS-SOD-03); OPS-SOD-08 berlaku hanya bila CFG-PU09 = Tidak. Saldo 2150/2155 dipantau di laporan diterima belum ditagih (RPT-OPS-08). |
+| Kontrol | PO > CFG-PU02 wajib MR disetujui (CFG-PU01, OPS-VAL-024); pemasok on hold diblokir (OPS-VAL-035); qty terima ≤ sisa PO + CFG-PU04 (OPS-VAL-019); foto bukti PR dan foto faktur PI wajib (OPS-VAL-036); PR wajib sebelum PI barang stok (CFG-PU03, OPS-VAL-025), kecuali PO bertermin CBD; pencocokan tiga arah (OPS-VAL-020). Pemisahan tugas: pengaju ≠ penyetuju MR (OPS-SOD-01), pembuat ≠ penyetuju PO (OPS-SOD-02), penginput ≠ pemeriksa PI (OPS-SOD-03); OPS-SOD-08 berlaku hanya bila CFG-PU09 = Tidak. Saldo 2150/2155 dipantau di laporan diterima belum ditagih (RPT-OPS-08). |
 | Hasil | Barang diterima dan tercatat, utang diakui setelah verifikasi, pembayaran tercatat per project. |
 | Referensi | FD-36, FD-41, FD-33; SCR-49–SCR-51, SCR-38, SCR-39; FR-PU-001–FR-PU-011, FR-PU-013–FR-PU-020, FR-PU-028–030; BR-OPS-014–BR-OPS-017, BR-OPS-031–033; CFG-PU01–PU12, CFG-ST04; D-OPS-06; Process Flow §6C.3; DOC-26 |
 
@@ -1393,7 +1393,7 @@ gantt
 
 | Item | Isi |
 |---|---|
-| Tujuan | Mencatat pengeluaran non-PO (pembelian kecil barang ≤ CFG-PU02, reimburse, petty cash, dan pembayaran recurring/kontrak seperti sewa) yang dibayar dari kas kecil, transfer, atau uang pribadi staf, lengkap dengan bukti, diketahui Kepala Procurement, dan diganti lewat Voucher Pengeluaran. |
+| Tujuan | Mencatat pengeluaran non-PO (pembelian kecil barang ≤ CFG-PU02, reimburse, petty cash, dan pembayaran recurring/kontrak seperti sewa) yang dibayar dari kas kecil, transfer, atau uang pribadi staf, lengkap dengan bukti, disetujui menurut jenisnya (barang: Kepala Procurement; biaya: SPV lalu DBO), dan diganti lewat Voucher Pengeluaran. |
 | Pelaksana | Staf pembelanja (`direct_purchase.create`); Kepala Procurement (`direct_purchase.approve`, mengetahui belanja barang); SPV pengaju, lalu DBO sesuai BU/project (jenis biaya, DOC-24 WFT-05); Finance termasuk Finance cabang (`FINANCE_OFFICER`, membuat Voucher Pengeluaran); `ACCOUNTANT` (verifikasi Voucher Pengeluaran); `APPROVER` (otorisasi); `FINANCE_OFFICER` (Payment Entry) |
 | Frekuensi/pemicu | Setiap belanja kecil. |
 | Prasyarat | Nota/kuitansi tersedia; Item tersedia (barang stok atau jasa/beban); gudang dan project milik PT. |
@@ -1670,7 +1670,7 @@ gantt
 | Trial Balance | Daftar saldo semua akun; total debit = total kredit |
 | Aset diterima belum ditagih (2155) | Akun penampung saat barang aset tetap diterima sebelum faktur: D 1210 / K 2155; ditutup saat Purchase Invoice |
 | Barang diterima belum ditagih (2150) | Akun penampung saat barang stok atau non-stok diterima sebelum faktur pemasok: D 1150 atau beban / K 2150; ditutup saat Purchase Invoice |
-| Belanja langsung | Pengeluaran non-PO: barang kecil ≤ CFG-PU02, reimburse, petty cash, recurring/kontrak; dibayar kas kecil (1111), transfer (1112.nn), atau uang pribadi (2160), foto nota, diketahui Kepala Procurement, dan penggantian lewat Voucher Pengeluaran (SOP-30) |
+| Belanja langsung | Pengeluaran non-PO: barang kecil ≤ CFG-PU02, reimburse, petty cash, recurring/kontrak; dibayar kas kecil (1111), transfer (1112.nn), atau uang pribadi (2160), foto nota; barang diketahui Kepala Procurement, jenis biaya disetujui SPV lalu DBO; penggantian lewat Voucher Pengeluaran (SOP-30) |
 | Delivery Note (DN) | Dokumen pengiriman barang ke pelanggan; mengurangi stok dan membukukan HPP (5120) |
 | Gudang (Warehouse) | Tempat penyimpanan milik satu PT, mis. `C1A-UTAMA`; boleh dipakai beberapa project yang ditugaskan ke PT tersebut |
 | HPP | Harga pokok penjualan; diakui saat barang dikirim (DN), bukan saat faktur |
@@ -1781,6 +1781,7 @@ Untuk barang/material, batas belanja langsung adalah CFG-PU02 (acuan Rp 500.000)
 | 0.10.4 | 16-12-2026 | Penyelarasan audit 16 Des 2026: SOP-30 rute penyetuju jenis biaya, SOP master format NPWP/NITKU. | Functional Consultant |
 | 0.10.5 | 16-12-2026 | SOP-30: penyetuju jenis biaya SPV lalu DBO; voucher non-PO dibuat Finance (jawaban 16 Des 2026, DOC-25 K1–K4) | Functional Consultant |
 | 0.10.6 | 17-12-2026 | SOP-03 (project bawaan), contoh SOP-05, SOP-12, SOP-14 (sumber luar), SOP-19, SOP-25, SOP-27 langkah B.2, SOP-30 sumber dana transfer, SOP-36 akun 2170, ringkasan peran dan glosarium (DOC-14 §3.68). | Functional Consultant |
+| 0.10.7 | 17-12-2026 | SOP-29 (CBD, pencatat penerimaan), SOP-30 ringkasan penyetuju per jenis, OPS-VAL-025 (DOC-14 §3.69). | Functional Consultant |
 
 | Peran | Nama | Status | Tanggal |
 |---|---|---|---|

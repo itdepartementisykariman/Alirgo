@@ -21,15 +21,23 @@
 |---|---|---|---|
 | 1 | Apa daftar resmi PT (nama legal, NPWP, status PKP) dan daftar cabang beserta kode dan areanya? (TA-13) | PT dan cabang belum bisa diisi. Nama PT di rancangan sekarang hanya contoh | Manajemen, Finance, Procurement |
 | 2 | Apakah Unit Bisnis sama dengan BU di susunan organisasi, atau daftar tersendiri? Apakah cabang perlu dikelompokkan per area? (TA-17). Tim System Analyst akan menjelaskan konsepnya dulu | Daftar cabang dan Unit Bisnis tidak dibangun, dan laporan per cabang ikut tertunda | Finance, Accounting |
-| 3 | Apa daftar final BU, project, dan sub-project, dan PT mana bekerja di project mana? (CFG-Q01, CFG-Q02) | Susunan yang ada baru contoh, dan transaksi belum bisa dicatat ke project yang benar | Sponsor bisnis, Finance Controller |
-| 4 | DBO siapa memegang BU atau project mana? | Permintaan yang perlu persetujuan DBO belum bisa diarahkan ke orangnya | Manajemen |
-| 5 | Apa isi template untuk PT baru: kebijakan, jenis voucher, format nomor, aturan persetujuan, dan daftar periksa tutup buku? (CFG-Q07) | PT baru tidak bisa dibuat dari template dan harus diisi satu per satu | Finance Controller |
-| 6 | Siapa yang boleh mengubah parameter grup: Finance Administrator atau Treasury Grup? Dokumen yang ada berbeda (DOC-22 F-09) | Sementara dipegang Finance Administrator | Finance Controller |
-| 7 | Siapa yang menyetujui PT baru dan perubahan susunan organisasi, dan apakah persetujuannya lewat sistem? | Sementara persetujuan tertulis di luar sistem, dan sistem hanya mencatat siapa yang mengubah | Finance Controller, Manajemen |
+| 3 | Apa daftar final BU, project, dan sub-project, PT mana bekerja di project mana, dan DBO siapa memegangnya? (CFG-Q01, CFG-Q02) | Susunan yang ada baru contoh. Transaksi belum bisa dicatat ke project yang benar, dan permintaan belum bisa diarahkan ke DBO-nya | Manajemen, Finance Controller |
 | 8 | Apakah setiap PT punya project "Umum" untuk biaya bersama? Biaya itu dibagi ke project dengan dasar apa: pendapatan, jam kerja, atau angka tetap? (CFG-Q06, SOP-24) | Biaya bersama tertahan di project "Umum", sehingga laba per project terlihat lebih besar dari sebenarnya | Finance Controller |
-| 9 | Apakah nilai berstatus *Rekomendasi* untuk parameter grup di [aturan.md](aturan.md) disetujui? (CFG-P01, CFG-P02, CFG-P03) | Sistem memakai nilai rekomendasi | Finance Controller |
 
-Nomor 4 dan 7 ditemukan saat menyusun modul ini dan belum ada di DOC-25 §7.
+Nomor yang tidak ada di tabel sudah dijawab, digabung ke pertanyaan lain, atau dipindah ke usulan di bawah (disaring 17 Des 2026).
+
+Ditanyakan di modul lain, jadi tidak perlu dijawab dua kali:
+
+- Siapa yang boleh mengubah parameter grup: [Rekening bank](../bank/keputusan.md#perlu-dijawab) nomor 6
+
+## Dipakai sebagai usulan
+
+Tidak perlu dijawab. Sistem dibangun dengan cara ini, kecuali ada yang keberatan. Ini usulan System Analyst, belum keputusan.
+
+| Hal | Yang dipakai |
+|---|---|
+| Persetujuan PT baru dan perubahan susunan organisasi | Tertulis di luar sistem. Sistem mencatat siapa yang mengubah |
+| Nilai berstatus *Rekomendasi* di [aturan.md](aturan.md) | Dipakai apa adanya. Persetujuannya diminta sekali untuk semua modul ([README](../../README.md#nilai-rekomendasi)) |
 
 ## Sedang ditangani tim teknis
 
@@ -38,6 +46,7 @@ Nomor 4 dan 7 ditemukan saat menyusun modul ini dan belum ada di DOC-25 §7.
 | Urutan pembangunan: pembuatan PT baru memakai bagian yang dibangun belakangan, seperti rekening bank dan aturan persetujuan | Pada tahap awal, PT baru tersimpan sebagai draft dan dilengkapi manual |
 | Cara menyimpan template PT grup | Menahan layar penyusunan template, bukan isinya. Isi template tetap bisa disiapkan Finance sekarang |
 | Cara menyimpan riwayat project yang pindah BU lalu kembali | Tidak mengubah aturan. Laporan lama tetap memakai susunan lama |
+| Isi template untuk PT baru: kebijakan, jenis voucher, format nomor, aturan persetujuan, dan daftar periksa tutup buku (CFG-Q07) | Sampai disusun, PT baru diisi satu per satu |
 
 Rinciannya di [terbuka.md](https://github.com/itdepartementisykariman/Alirgo/blob/functional-architectures/sisi-teknis/modul/organisasi/terbuka.md) sisi teknis.
 

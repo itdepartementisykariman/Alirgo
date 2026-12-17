@@ -18,20 +18,27 @@
 
 | No | Pertanyaan | Bila belum dijawab | Siapa |
 |---|---|---|---|
-| 1 | Bank apa saja yang dipakai, dan bisakah kami mendapat contoh file rekening koran (CSV) dari tiap bank? (CFG-Q05) | Unggah rekening koran belum bisa dibangun, sehingga pencocokan masih manual | Treasury Grup |
-| 2 | Apa daftar semua rekening per PT, dan project mana yang memakai tiap rekening? (CFG-Q03) | Rekening belum bisa diisi dan PT belum bisa diaktifkan | Treasury Grup |
+| 1 | Bank apa saja yang dipakai, bisakah kami mendapat contoh file rekening koran (CSV) dari tiap bank, dan apakah bank menyediakan virtual account per project? (CFG-Q05, R-BANK-05) | Unggah rekening koran belum bisa dibangun, sehingga pencocokan masih manual | Treasury Grup |
+| 2 | Apa daftar semua rekening per PT, project mana yang memakai tiap rekening, dan transfer atau cek apa yang belum cair pada tanggal go-live? (CFG-Q03) | Rekening belum bisa diisi dan PT belum bisa diaktifkan. Rekonsiliasi bulan pertama juga akan selisih | Treasury Grup, Finance |
 | 3 | Rekening mana yang sekarang dipakai lebih dari satu PT, dan kapan dipisah? (TA-05) | Rekening itu tidak bisa dimasukkan ke sistem saat go-live | Finance |
-| 4 | Apakah bank menyediakan virtual account per project? Bila tidak, apakah pelanggan diminta menulis kode project di berita transfer? (R-BANK-05) | Treasury memilih project satu per satu untuk setiap uang masuk yang belum jelas | Treasury Grup |
-| 5 | Kas kecil cabang memakai jumlah tetap yang diisi ulang, atau cara lain? Berapa batasnya per cabang? (TA-18, ditunda 16 Des 2026) | Kas kecil per cabang tidak dibangun | Finance |
-| 6 | Siapa yang mendaftarkan rekening, mencatat pemindahan dana antar-project, dan menyiapkan jurnal biaya admin serta bunga bank: Treasury Grup, Finance Administrator, atau Accounting? Dokumen yang ada berbeda (DOC-22 F-09) | Sementara: Finance Administrator mendaftarkan rekening, Accounting mencatat pemindahan dana, Treasury menyiapkan jurnal biaya dan bunga | Finance Controller |
-| 7 | Rekonsiliasi cukup ditandatangani Treasury, atau juga oleh Controller atau CFO? | Sementara satu tanda tangan Treasury. Menambah tanda tangan kedua setelah dibangun berarti mengubah layar dan data | Finance Controller, Manajemen |
+| 6 | Siapa yang mendaftarkan rekening, mencatat pemindahan dana antar-project, dan mengubah parameter grup: Treasury Grup, Finance Administrator, atau Accounting? (DOC-22 F-09) | Sementara: Finance Administrator mendaftarkan rekening dan mengubah parameter grup, Accounting mencatat pemindahan dana | Finance Controller |
 | 8 | Adakah minimal dua orang di Treasury? Penyiap dan penanda tangan rekonsiliasi harus berbeda. Bila hanya satu orang, Finance Controller perlu menyetujui pengecualiannya (CFG-P02, CFG-P03) | Rekonsiliasi tidak bisa ditandatangani, dan tutup buku ikut tertahan | Finance Controller, Treasury Grup |
-| 9 | Siapa yang menyetujui pemindahan dana antar-project, dan dalam bentuk apa? (SOP-22) | Sementara mengikuti aturan persetujuan jurnal di PT itu | Finance Controller |
 | 10 | Berapa lama uang masuk boleh tetap di akun penampung sebelum harus jelas pengirimnya? (OQ-FIN-32) | Uang itu bisa mengendap tanpa ada yang menindaklanjuti | Finance, Accounting |
-| 11 | Apa daftar transfer atau cek yang belum cair pada tanggal go-live? | Rekonsiliasi bulan pertama akan selisih dan tidak bisa ditandatangani | Finance, Treasury Grup |
-| 12 | Apakah nilai berstatus *Rekomendasi* di [aturan.md](aturan.md) disetujui? | Sistem memakai nilai rekomendasi | Finance Controller, Treasury Grup |
 
-Nomor 7, 8, dan 11 ditemukan saat menyusun modul ini dan belum ada di DOC-25 §7. Nomor 9 tertulis di SOP-22, tetapi juga belum ada di sana.
+Nomor yang tidak ada di tabel sudah dijawab, digabung ke pertanyaan lain, atau dipindah ke usulan di bawah (disaring 17 Des 2026).
+
+## Dipakai sebagai usulan
+
+Tidak perlu dijawab. Sistem dibangun dengan cara ini, kecuali ada yang keberatan. Ini usulan System Analyst, belum keputusan.
+
+| Hal | Yang dipakai |
+|---|---|
+| Tanda tangan rekonsiliasi | Satu tanda tangan Treasury Grup, oleh orang yang berbeda dari penyiapnya |
+| Jurnal biaya admin dan bunga bank | Treasury Grup menyiapkan, Accounting PT memposting (CFG-P01) |
+| Persetujuan pemindahan dana antar-project (SOP-22) | Mengikuti aturan persetujuan jurnal di PT itu |
+| Uang masuk tanpa kode project | Treasury memilih project-nya satu per satu |
+| Kas kecil per cabang (TA-18, ditunda 16 Des 2026) | Tidak dibangun dulu |
+| Nilai berstatus *Rekomendasi* di [aturan.md](aturan.md) | Dipakai apa adanya. Persetujuannya diminta sekali untuk semua modul ([README](../../README.md#nilai-rekomendasi)) |
 
 ## Sedang ditangani tim teknis
 

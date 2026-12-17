@@ -5,7 +5,7 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft untuk validasi stakeholder |
-| Versi | 0.8.16 |
+| Versi | 0.8.17 |
 | Tanggal | 17 Desember 2026 |
 | Pemilik bisnis | Belum ditetapkan |
 | Sumber kebutuhan | `Kebutuhan-Sistem-Accounting_DOC-02.md`, `Kebutuhan-Modul-Operasional_DOC-18.md` (DOC-18), `Katalog-Master-Data_DOC-19.md` (DOC-19), `Model-Data-Operasional_DOC-20.md` (DOC-20), `Struktur-Organisasi_DOC-13.md`, `Penyelarasan-Mockup_DOC-16.md` |
@@ -395,7 +395,7 @@ Penambahan modul operasional menambah milestone build M12–M16 (master data ope
 | ID | Risiko | Dampak bisnis | Mitigasi | Pemilik |
 |---|---|---|---|---|
 | R-BRD-OPS-01 | Migrasi data GFC: kode barang/pemasok ganda, saldo stok tidak cocok, atau saldo persediaan tercatat dua kali (lewat saldo awal GL dan stok) | Nilai persediaan dan utang salah sejak hari pertama | Laporan duplikasi saat migrasi (FR-MD-007); saldo awal stok hanya lewat Stock Reconciliation Opening (BR-OPS-028); rekonsiliasi persediaan vs GL dan saldo 3900 = 0 sebelum go-live | Pengelola master data, Finance Controller |
-| R-BRD-OPS-02 | Disiplin input stok di unit menurun (foto, penerimaan sebelum faktur, pemakaian tidak dicatat) | Selisih opname besar, HPP dan laba kotor tidak akurat | Validasi wajib (foto, PR sebelum PI kecuali PO tanpa DP dibayar lebih dulu), stok negatif diblokir, opname berkala dengan alasan dan persetujuan, SOP-31/SOP-32 | Kepala Gudang |
+| R-BRD-OPS-02 | Disiplin input stok di unit menurun (foto, penerimaan sebelum faktur, pemakaian tidak dicatat) | Selisih opname besar, HPP dan laba kotor tidak akurat | Validasi wajib (foto, PR sebelum PI kecuali PO bertermin CBD), stok negatif diblokir, opname berkala dengan alasan dan persetujuan, SOP-31/SOP-32 | Kepala Gudang |
 | R-BRD-OPS-03 | Pelatihan pengguna baru (Sales, Purchasing, Gudang, pemohon unit) tidak memadai | Adopsi lambat, kembali ke spreadsheet/sistem lama | Pelatihan berbasis SOP-27–SOP-32 sebelum UAT, pendamping per unit pada bulan pertama, sistem GFC dihentikan setelah cut-over | Product Owner |
 | R-BRD-OPS-04 | Transaksi mundur tanggal memicu hitung ulang valuasi besar | Laporan stok sementara belum final, beban sistem naik | Batas 7 hari tanpa izin khusus (CFG-ST07), repost asinkron dengan status terlihat | Kepala Gudang, Controller |
 | R-BRD-OPS-05 | Gudang dipakai beberapa project | Persediaan per project tidak cocok dengan buku stok | Kunci valuasi barang + gudang + project (BR-OPS-004); perpindahan antar-project lewat 1190 | Finance Controller |
@@ -453,6 +453,7 @@ BRD dianggap siap untuk persetujuan bisnis ketika:
 | 0.8.14 | 16 Desember 2026 | Penyelarasan hasil audit 16 Des 2026: OQ-OPS-11 ditutup, penyetuju belanja langsung, status COA Usulan. |
 | 0.8.15 | 16 Desember 2026 | Penyetuju jenis biaya non-PO: SPV lalu DBO (jawaban 16 Des 2026, DOC-25 K1–K4) |
 | 0.8.16 | 17 Desember 2026 | Lingkup Purchase: Supplier Quotation P0 dan uang muka hanya untuk SPK (keputusan 15 Des 2026) (DOC-14 §3.68). |
+| 0.8.17 | 17 Desember 2026 | R-BRD-OPS-02: faktur sebelum barang datang hanya untuk PO bertermin CBD (DOC-14 §3.69). |
 
 ## 14. Persetujuan
 

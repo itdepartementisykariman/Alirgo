@@ -26,7 +26,7 @@ flowchart TD
 
 Untuk uang masuk, langkah transfer dilewati karena uangnya sudah ada di rekening. Pembayaran boleh bertahap.
 
-Langkah di bawah disalin dari SOP, dan keempatnya masih **draft**. Yang belum final: penyetuju per nilai, batas jam 10.00, kapan pembayaran dicatat di jurnal, akun untuk booking fee dan DP, dan uang masuk yang belum dikenal. SOP-35 dan SOP-36 ditulis sebelum akun terpisah disetujui 16 Des 2026. Lihat [keputusan.md](keputusan.md#perlu-dijawab).
+Langkah di bawah disalin dari SOP, dan keempatnya masih **draft**. Yang belum final: penyetuju per nilai, batas jam 10.00, akun untuk booking fee dan DP, dan uang masuk yang belum dikenal. SOP-35 dan SOP-36 ditulis sebelum akun terpisah disetujui 16 Des 2026. Lihat [keputusan.md](keputusan.md#perlu-dijawab).
 
 ## Siklus pembayaran harian (DRAFT)
 

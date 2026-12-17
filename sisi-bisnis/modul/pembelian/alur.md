@@ -26,7 +26,7 @@ flowchart TD
 
 Untuk termin CBD, faktur dan pembayaran terjadi lebih dulu, lalu barang dikirim dan penerimaannya dicatat. Dirut Grup tidak menyetujui PO sejak 15 Des 2026.
 
-Langkah di bawah disalin dari SOP. Di sana PR berarti catatan penerimaan barang (Purchase Receipt), bukan permintaan pembelian. Yang belum final: format nomor dokumen, siapa yang boleh mencatat penerimaan, dan pengajuan jenis biaya. Lihat [keputusan.md](keputusan.md#perlu-dijawab).
+Langkah di bawah disalin dari SOP. Di sana PR berarti catatan penerimaan barang (Purchase Receipt), bukan permintaan pembelian. Yang belum final: format nomor dokumen dan pengajuan jenis biaya. Lihat [keputusan.md](keputusan.md#perlu-dijawab).
 
 ## Pembelian
 
@@ -55,14 +55,14 @@ _SOP-29_
 
 *C. Purchase Receipt*
 
-6. QC/Admin Logistik atau Staf Gudang: saat barang datang, dari PO klik **Buat Purchase Receipt** (Material On-Site). Isi qty yang benar-benar diterima (boleh bertahap), batch bila perlu, dan **unggah foto ber-watermark**. Admin Logistik mengisi alokasi per unit/blok. Submit.
+6. QC, Admin Logistik, Staf Gudang, atau staf procurement cabang: saat barang datang, dari PO klik **Buat Purchase Receipt** (Material On-Site). Isi qty yang benar-benar diterima (boleh bertahap), batch bila perlu, dan **unggah foto ber-watermark**. Admin Logistik mengisi alokasi per unit/blok. Submit.
 7. Sistem memposting: barang stok D 1150 / K 2150; barang aset dengan nilai per unit ≥ CFG-ST04 (Rp 500.000) D 1210 / K 2155; barang non-stok dan aset di bawah ambang D beban / K 2150 (CFG-PU08).
 
 *D. Purchase Invoice (Accounting) dan pembayaran (Finance)*
 
 8. Accountant penginput: dari PR (atau dari PO untuk jasa bila CFG-PU08 = Tidak) klik **Buat Purchase Invoice**, isi nomor dan tanggal faktur pemasok, **unggah foto faktur**, simpan. Status **Menunggu Verifikasi**.
 9. Accountant pemeriksa (bukan penginput): cocokkan PO, PR, dan faktur (qty ≤ diterima belum ditagih; harga dalam toleransi CFG-PU06), lalu klik **Verifikasi dan Submit**. Jurnal D 2150 atau 2155, D 1140 / K 2110. Uang muka hanya ada pada SPK dan dialokasikan saat PI termin: D 2110 / K 1161 (kode usulan).
-10. Finance membayar sesuai jadwal (boleh bertahap) lewat Payment Entry dari rekening PT pembayar. Tanpa DP, pembayaran boleh dilakukan sebelum barang datang: Accountant membuat PI dari PO tanpa menunggu PR, Finance membayar, dan Staf Gudang membuat PR saat barang datang (2150 menjadi nol). Sebelum Payment Entry, tagihan dibuatkan **Voucher Pengeluaran** (diketahui Kepala Procurement, diverifikasi Accounting, diotorisasi Finance). Material tidak memakai DP (CFG-PU12); DP hanya untuk termin SPK; ajukan approval (SOP-06) dan posting. Rekonsiliasi oleh Treasury Grup. Siklus harian dan verifikasi pengeluaran: SOP-34 (draft).
+10. Finance membayar sesuai jadwal (boleh bertahap) lewat Payment Entry dari rekening PT pembayar. Untuk PO bertermin **CBD**, pembayaran dilakukan sebelum barang dikirim: Accountant membuat PI dari PO tanpa menunggu PR, Finance membayar, dan PR dibuat saat barang datang (2150 menjadi nol). COD dan TOP menunggu PR. Sebelum Payment Entry, tagihan dibuatkan **Voucher Pengeluaran** (diketahui Kepala Procurement, diverifikasi Accounting, diotorisasi Finance). Material tidak memakai DP (CFG-PU12); DP hanya untuk termin SPK; ajukan approval (SOP-06) dan posting. Rekonsiliasi oleh Treasury Grup. Siklus harian dan verifikasi pengeluaran: SOP-34 (draft).
 
 *E. Retur dan penutupan*
 
@@ -71,7 +71,7 @@ _SOP-29_
 
 | Item | Isi |
 |---|---|
-| Kontrol | PO > CFG-PU02 wajib MR disetujui (CFG-PU01, OPS-VAL-024); pemasok on hold diblokir (OPS-VAL-035); qty terima ≤ sisa PO + CFG-PU04 (OPS-VAL-019); foto bukti PR dan foto faktur PI wajib (OPS-VAL-036); PR wajib sebelum PI barang stok (CFG-PU03, OPS-VAL-025), kecuali PO tanpa DP dibayar lebih dulu; pencocokan tiga arah (OPS-VAL-020). Pemisahan tugas: pengaju ≠ penyetuju MR (OPS-SOD-01), pembuat ≠ penyetuju PO (OPS-SOD-02), penginput ≠ pemeriksa PI (OPS-SOD-03); OPS-SOD-08 berlaku hanya bila CFG-PU09 = Tidak. Saldo 2150/2155 dipantau di laporan diterima belum ditagih (RPT-OPS-08). |
+| Kontrol | PO > CFG-PU02 wajib MR disetujui (CFG-PU01, OPS-VAL-024); pemasok on hold diblokir (OPS-VAL-035); qty terima ≤ sisa PO + CFG-PU04 (OPS-VAL-019); foto bukti PR dan foto faktur PI wajib (OPS-VAL-036); PR wajib sebelum PI barang stok (CFG-PU03, OPS-VAL-025), kecuali PO bertermin CBD; pencocokan tiga arah (OPS-VAL-020). Pemisahan tugas: pengaju ≠ penyetuju MR (OPS-SOD-01), pembuat ≠ penyetuju PO (OPS-SOD-02), penginput ≠ pemeriksa PI (OPS-SOD-03); OPS-SOD-08 berlaku hanya bila CFG-PU09 = Tidak. Saldo 2150/2155 dipantau di laporan diterima belum ditagih (RPT-OPS-08). |
 | Hasil | Barang diterima dan tercatat, utang diakui setelah verifikasi, pembayaran tercatat per project. |
 | Referensi | FD-36, FD-41, FD-33; SCR-49–SCR-51, SCR-38, SCR-39; FR-PU-001–FR-PU-011, FR-PU-013–FR-PU-020, FR-PU-028–030; BR-OPS-014–BR-OPS-017, BR-OPS-031–033; CFG-PU01–PU12, CFG-ST04; D-OPS-06; Process Flow §6C.3; DOC-26 |
 
@@ -91,7 +91,7 @@ _SOP-30_
 
 | Item | Isi |
 |---|---|
-| Tujuan | Mencatat pengeluaran non-PO (pembelian kecil barang ≤ CFG-PU02, reimburse, petty cash, dan pembayaran recurring/kontrak seperti sewa) yang dibayar dari kas kecil, transfer, atau uang pribadi staf, lengkap dengan bukti, diketahui Kepala Procurement, dan diganti lewat Voucher Pengeluaran. |
+| Tujuan | Mencatat pengeluaran non-PO (pembelian kecil barang ≤ CFG-PU02, reimburse, petty cash, dan pembayaran recurring/kontrak seperti sewa) yang dibayar dari kas kecil, transfer, atau uang pribadi staf, lengkap dengan bukti, disetujui menurut jenisnya (barang: Kepala Procurement; biaya: SPV lalu DBO), dan diganti lewat Voucher Pengeluaran. |
 | Pelaksana | Staf pembelanja (`direct_purchase.create`); Kepala Procurement (`direct_purchase.approve`, mengetahui belanja barang); SPV pengaju, lalu DBO sesuai BU/project (jenis biaya, DOC-24 WFT-05); Finance termasuk Finance cabang (`FINANCE_OFFICER`, membuat Voucher Pengeluaran); `ACCOUNTANT` (verifikasi Voucher Pengeluaran); `APPROVER` (otorisasi); `FINANCE_OFFICER` (Payment Entry) |
 | Frekuensi/pemicu | Setiap belanja kecil. |
 | Prasyarat | Nota/kuitansi tersedia; Item tersedia (barang stok atau jasa/beban); gudang dan project milik PT. |
