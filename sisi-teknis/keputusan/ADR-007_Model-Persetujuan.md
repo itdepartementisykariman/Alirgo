@@ -2,34 +2,45 @@
 
 | | |
 |---|---|
-| Status | **Perlu diputuskan** (OQ-WF-01, OQ-WF-02, D-WF-01) |
-| Menahan | M4, M14, M16, M17 |
-| Yang memutuskan | Product Owner, System Analyst, Engineering Lead (DOC-12 §11.2) |
+| Status | **Ditetapkan** 17 Des 2026 (OQ-WF-01 ditutup, D-WF-01, DOC-25 K5) |
+| Yang memutuskan | System Analyst; dapat dikoreksi Product Owner |
+| Dipakai mulai | M4, lalu M14, M16, M17 |
 
 ## Masalah
 
-Sekarang ada dua mekanisme persetujuan, dan keduanya tidak mencakup semua dokumen:
+Sebelumnya ada dua mekanisme persetujuan, dan keduanya tidak mencakup semua dokumen:
 
-| Dokumen | Mekanisme yang ada |
+| Dokumen | Mekanisme lama |
 |---|---|
 | Voucher dan Payment Entry | `APPROVAL_RULE`, `APPROVAL_REQUEST`, `APPROVAL_ACTION` (FD-09) |
 | MR, PO, SO, PI | `DOCUMENT_APPROVAL`, aturannya tersebar di parameter |
 | SPK, Voucher Pengeluaran, verifikasi dan persetujuan opname, non-PO dua tingkat | **Belum ada tempatnya** |
 
-## Pilihan
+## Keputusan
 
-| | A. Pertahankan dua mekanisme | B. Satu modul workflow |
-|---|---|---|
-| Isi | FD-09 untuk voucher, `DOCUMENT_APPROVAL` diperluas untuk dokumen lain | Semua dokumen memakai tabel `WORKFLOW_*` berpola Frappe |
-| Kelebihan | Lebih sedikit yang dibangun untuk M4 | Satu aturan pemisahan tugas, satu kotak persetujuan, satu audit. Alur baru cukup lewat konfigurasi |
-| Kekurangan | Tetap perlu tabel baru untuk dokumen yang belum tertampung. Penyetuju per BU atau project belum didukung | Lebih besar di awal. Desainnya masih usulan |
-| Sumber | [DOC-09](../acuan/spesifikasi/Spesifikasi-Fungsional_DOC-09.md) FD-09, [DOC-20](../acuan/erd/Model-Data-Operasional_DOC-20.md) | [DOC-24](../arsitektur/Usulan-Modul-Workflow_DOC-24.md) |
+Semua persetujuan memakai **satu modul workflow** ([DOC-24](../arsitektur/Usulan-Modul-Workflow_DOC-24.md), tabel `WORKFLOW_*`). Alurnya dapat diatur ulang lewat konfigurasi. `APPROVAL_*`, `DOCUMENT_APPROVAL`, dan layar SCR-09 **tidak dibangun**.
 
-DOC-24 mengusulkan pilihan B.
+## Alasan
 
-## Yang tidak berubah dengan pilihan mana pun
+Bisnis ingin alur persetujuan bisa diubah di kemudian hari. Satu modul memberi satu aturan pemisahan tugas, satu kotak persetujuan, dan satu jejak audit. Penyetuju per BU, project, atau departemen juga bisa ditampung.
 
-Pembuat tidak boleh menyetujui dokumennya sendiri, kecuali pengecualian DBO (SOD-01, OPS-SOD-01). Efek jurnal, stok, dan nomor tetap dijalankan layanan masing-masing, bukan oleh konfigurasi persetujuan.
+Pilihan yang tidak diambil: mempertahankan dua mekanisme dan memperluas `DOCUMENT_APPROVAL`. Pekerjaan M4 lebih kecil, tetapi tetap perlu tabel baru untuk dokumen yang belum tertampung.
+
+## Akibat
+
+- M4 lebih besar, karena inti mesin workflow dibangun di sana.
+- Rancangan rinci DOC-24 masih ditinjau. Butir bertanda **Usulan** di dalamnya belum final.
+- Pembuat tidak boleh menyetujui dokumennya sendiri, kecuali pengecualian DBO (SOD-01, OPS-SOD-01).
+- Efek jurnal, stok, dan nomor tetap dijalankan layanan masing-masing, bukan oleh konfigurasi persetujuan.
+
+## Yang masih perlu dikerjakan
+
+| Pekerjaan | Rujukan |
+|---|---|
+| Masukkan `WORKFLOW_*` ke ERD DOC-06 dan ganti FD-09 di DOC-09 | DOC-24 §11, §17 |
+| Tetapkan apakah Stock Entry dan impor saldo awal GL ikut | OQ-WF-02 |
+| Rancang template persetujuan SPK; berurutan atau bersamaan | WFT-SPK, OQ-WF-10 |
+| Tambah `scope_basis` COST_CENTER untuk penyetuju departemen (**Usulan**) | DOC-25 K7 |
 
 ## Dipakai di
 

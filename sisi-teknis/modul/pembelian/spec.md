@@ -14,12 +14,12 @@
 
 | Bagian | Status | Catatan |
 |---|---|---|
-| A. Material Request (SCR-49) | **Sebagian** | Form dan validasi siap. Langkah persetujuan PM menunggu [terbuka 1](terbuka.md#1-keputusan-yang-memblokir). Jenis SPK ikut [M17](../spk-pengeluaran/spec.md) |
-| A. Penawaran dan Purchase Order (SCR-50) | **Sebagian** | Persetujuan dua tingkat menunggu [terbuka 1](terbuka.md#1-keputusan-yang-memblokir). Nomor dan syarat 3 penawaran memakai default ([terbuka 11](terbuka.md#3-pertentangan-antar-dokumen), [15](terbuka.md#4-yang-belum-ada-di-dokumen)) |
+| A. Material Request (SCR-49) | **Sebagian** | Form dan validasi siap. Langkah persetujuan memakai modul workflow ([terbuka 1](terbuka.md#1-keputusan-yang-memblokir)). Jenis SPK ikut [M17](../spk-pengeluaran/spec.md) |
+| A. Penawaran dan Purchase Order (SCR-50) | **Sebagian** | Persetujuan dua tingkat memakai modul workflow ([terbuka 1](terbuka.md#1-keputusan-yang-memblokir)). Nomor dan syarat 3 penawaran memakai default ([terbuka 11](terbuka.md#3-pertentangan-antar-dokumen), [15](terbuka.md#4-yang-belum-ada-di-dokumen)) |
 | A. Purchase Receipt dan retur (SCR-51) | Siap dibangun | Setelah M13. Watermark foto menyusul ([terbuka 4](terbuka.md#2-ketergantungan-antar-milestone)) |
-| A. Batalkan MR atau PO yang sudah disetujui | **Ditahan** | [terbuka 2](terbuka.md#1-keputusan-yang-memblokir) |
-| B. Belanja langsung, barang (SCR-52) | **Sebagian** | Satu penyetuju: Kepala Procurement. Penyimpanan persetujuan menunggu [terbuka 1](terbuka.md#1-keputusan-yang-memblokir) |
-| B. Belanja langsung, jenis biaya (SCR-52) | **Ditahan** | Penyetuju SPV dan master Jenis Biaya belum ada ([terbuka 3](terbuka.md#1-keputusan-yang-memblokir)) |
+| A. Batalkan MR atau PO yang sudah disetujui | **Sebagian** | Aturannya sudah jelas, dijalankan modul workflow ([terbuka 2](terbuka.md#1-keputusan-yang-memblokir)) |
+| B. Belanja langsung, barang (SCR-52) | **Sebagian** | Satu penyetuju: Kepala Procurement. Persetujuan memakai modul workflow ([terbuka 1](terbuka.md#1-keputusan-yang-memblokir)) |
+| B. Belanja langsung, jenis biaya (SCR-52) | **Ditahan** | Penyetuju sudah jelas, master Jenis Biaya belum ada ([terbuka 3](terbuka.md#1-keputusan-yang-memblokir)) |
 
 **Di luar modul ini:** input dan verifikasi Purchase Invoice, uang muka, dan Payment Entry ([faktur-pembayaran](../faktur-pembayaran/spec.md)); SPK, verifikasi vendor jasa, Voucher Pengeluaran, dan pengeluaran jenis biaya ([spk-pengeluaran](../spk-pengeluaran/spec.md)); master pemasok, harga beli, gudang, dan layar parameter SCR-56 ([master-data](../master-data/spec.md)); pesan ulang otomatis, transfer antar-PT, dan valuasi ([stok](../stok/spec.md)). FR-PU-007, 010, 011, dan 013 tetap dicantumkan di sini karena alurnya satu, tetapi dibangun di faktur-pembayaran.
 
@@ -29,9 +29,9 @@
 
 | Kode | Prioritas | Kebutuhan |
 |---|---|---|
-| FR-PU-001 | P0 | MATERIAL_REQUEST (label "Purchase Request") jenis Pembelian Material, **SPK**, atau Transfer dengan header PT, project, gudang tujuan, tanggal dibutuhkan, alasan, lampiran; dapat diimpor dari Form PR/KomPIA cabang; nomor mengikuti FR-PU-020. [⚠11](terbuka.md#3-pertentangan-antar-dokumen) [⚠12](terbuka.md#3-pertentangan-antar-dokumen) |
+| FR-PU-001 | P0 | MATERIAL_REQUEST (label "Purchase Request") jenis Pembelian Material, **SPK**, atau Transfer dengan header PT, project, gudang tujuan, tanggal dibutuhkan, alasan, perkiraan harga per item (terisi otomatis dari harga beli terakhir, dapat diubah, tidak wajib; 17 Des 2026, DOC-25 K15), lampiran; dapat diimpor dari Form PR/KomPIA cabang; nomor mengikuti FR-PU-020. [⚠11](terbuka.md#3-pertentangan-antar-dokumen) [⚠12](terbuka.md#3-pertentangan-antar-dokumen) |
 | FR-PU-002 | P0 | Setiap Purchase Request (material dan SPK) disetujui **PM** (`PROJECT_MANAGER`, `material_request.approve`) selain pengaju (OPS-SOD-01), tanpa ambang nilai (15 Des 2026). [⚠6](terbuka.md#3-pertentangan-antar-dokumen) |
-| FR-PU-003 | **P0** | SUPPLIER_QUOTATION (RFQ/komparasi) dari Purchase Request ke beberapa pemasok, dapat difilter per kota; PO ke pemasok yang **belum terdaftar** wajib punya minimal CFG-PU11 penawaran, atau alasan pengecualian yang disetujui Kepala Procurement; harga pemenang difinalisasi `PURCHASE_MANAGER` di pusat (15 Des 2026). [⚠15](terbuka.md#4-yang-belum-ada-di-dokumen) |
+| FR-PU-003 | **P0** | SUPPLIER_QUOTATION (RFQ/komparasi) dari Purchase Request ke beberapa pemasok, dapat difilter per kota; PO ke pemasok yang **belum terdaftar** wajib punya minimal CFG-PU11 penawaran, atau alasan pengecualian yang disetujui Kepala Procurement. Material alam dari warga dikecualikan (FR-PU-018); alasan lain dipilih dari daftar yang dapat ditambah user (17 Des 2026, DOC-25 K15); harga pemenang difinalisasi `PURCHASE_MANAGER` di pusat (15 Des 2026). [⚠15](terbuka.md#4-yang-belum-ada-di-dokumen) |
 | FR-PU-004 | P0 | PURCHASE_ORDER dari Purchase Request, SQ, atau manual, **satu PO per pemasok** (satu Purchase Request boleh menjadi beberapa PO): header PT, project, pemasok, Payment Terms material **CBD / COD / TOP (n hari)** (CFG-PU12), gudang, tanggal terima; harga dari master price per kota (FR-PU-019)/ITEM_SUPPLIER; pajak pembelian; cetak Form PO (PDF) untuk dikirim ke vendor. Material **tidak memakai DP** (15 Des 2026). [⚠4](terbuka.md#2-ketergantungan-antar-milestone) [⚠11](terbuka.md#3-pertentangan-antar-dokumen) |
 | FR-PU-005 | P0 | Kewajiban dokumen: pembelian **barang/material** (item STOCK/FIXED_ASSET) > CFG-PU02 wajib PO (16 Des 2026: pengeluaran non-PO jenis biaya tidak terkena, lihat FR-PU-031); PO > CFG-PU02 wajib MR bila CFG-PU01 = Ya. [⚠11](terbuka.md#3-pertentangan-antar-dokumen) [⚠18](terbuka.md#4-yang-belum-ada-di-dokumen) |
 | FR-PU-006 | P0 | Persetujuan PO material oleh pemegang `purchase_order.approve` secara bertingkat (pembuat ≠ penyetuju, satu user tidak menyetujui dua tingkat, OPS-SOD-02): tingkat 1 SPV Procurement; tingkat 2 Kepala Procurement bila nilai **≥** CFG-PU10 (Rp 5.000.000). **Tidak ada tingkat Dirut untuk PO** (15 Des 2026); pemasok `on_hold` diblokir. |
@@ -83,7 +83,7 @@ _FD-36_
 
 | Layar | Aktor | Permission |
 |---|---|---|
-| SCR-49 Material Request | Pemohon (supervisor/staf); `PROJECT_MANAGER` menyetujui (R-36.2, 15 Des 2026) | `material_request.create`, `material_request.approve` |
+| SCR-49 Material Request | Pemohon (supervisor/staf); `PROJECT_MANAGER` menyetujui; pengajuan HO oleh SPV lalu Manager departemen (R-36.2, 17 Des 2026) | `material_request.create`, `material_request.approve` |
 | SCR-50 Purchase Order (termasuk Supplier Quotation, P0 sejak 15 Des 2026) | `PURCHASE_USER` (buat, submit); `PURCHASE_SUPERVISOR` dan `PURCHASE_MANAGER` (setujui bertingkat; Dirut tidak lagi, 15 Des 2026) | `supplier_quotation.manage`, `purchase_order.create`, `purchase_order.approve` |
 | SCR-51 Purchase Receipt (termasuk retur pembelian) | `STOCK_USER`, `STOCK_MANAGER`, `QC`, `LOGISTICS_ADMIN`, atau staf procurement (`PURCHASE_USER`, `PURCHASE_SUPERVISOR`) (DOC-18 §3.3–§3.4, DOC-26 M-08). Pembuat PO boleh menerima barangnya bila CFG-PU09 = Ya; foto ber-watermark tetap wajib | `purchase_receipt.submit` |
 | SCR-38 Purchase Invoice (FD-33) | `PURCHASE_USER` atau `ACCOUNTANT` input; `ACCOUNTANT` lain verifikasi | `purchase_invoice.create`, `purchase_invoice.verify` |
@@ -119,7 +119,7 @@ _FD-36_
 | ID | Aturan |
 |---|---|
 | R-36.1 | Header MR/PO/PR wajib PT dan project yang ditugaskan ke PT (OPS-VAL-015); gudang milik PT dan mengizinkan project (OPS-VAL-007, OPS-VAL-028). Dokumen turunan mewarisi PT dan project dokumen asal (BR-OPS-001, BR-OPS-002). |
-| R-36.2 | Purchase Request (MR) material atau SPK wajib disetujui PM (`material_request.approve`) selain pemohon, tanpa ambang nilai (OPS-SOD-01, ACC-VAL-013; diubah 15 Des 2026, DOC-26). [⚠6](terbuka.md#3-pertentangan-antar-dokumen) |
+| R-36.2 | Purchase Request (MR) material atau SPK wajib disetujui PM (`material_request.approve`) selain pemohon, tanpa ambang nilai (OPS-SOD-01, ACC-VAL-013; diubah 15 Des 2026, DOC-26). Purchase Request departemen HO yang tidak punya PM: SPV lalu Manager departemen (17 Des 2026, DOC-25 K7). [⚠6](terbuka.md#3-pertentangan-antar-dokumen) |
 | R-36.3 | Pembelian > CFG-PU02 wajib PO; PO > CFG-PU02 wajib MR disetujui bila CFG-PU01 = Ya (BR-OPS-016, OPS-VAL-024). [⚠11](terbuka.md#3-pertentangan-antar-dokumen) |
 | R-36.4 | PO dibuat Staf Purchasing (administratif) lalu disetujui bertingkat oleh pemegang `purchase_order.approve` selain pembuat (**diubah 15 Des 2026**, DOC-26): tingkat 1 **SPV Procurement**; tingkat 2 **Kepala Procurement** bila nilai ≥ `CFG-PU10` (Rp 5.000.000), sedangkan PO di bawahnya selesai di SPV. Tidak ada tingkat Dirut untuk PO; `CFG-PU07` kini ambang SPK (DOC-18 §5.3A, FR-PU-024). Satu user tidak menyetujui dua tingkat pada PO yang sama (OPS-SOD-02). [⚠16](terbuka.md#4-yang-belum-ada-di-dokumen) |
 | R-36.5 | Pemasok `on_hold` tidak dapat menerima PO dan/atau pembayaran sesuai `hold_type` (BR-OPS-025, OPS-VAL-035). |
@@ -130,7 +130,7 @@ _FD-36_
 | R-36.10 | PI berstatus Menunggu Verifikasi sampai pemegang `purchase_invoice.verify` selain penginput memverifikasi (OPS-SOD-03, ACC-VAL-013); jurnal dibentuk saat verifikasi/submit. Akun COA terisi otomatis dari default bertingkat (`FR-MD-003` / `SCR-58`); bila muncul biaya/COA dadakan (mis. *fee bea cukai*) yang belum ada di COA Tunggal Grup, PI ditahan di status `Draft` sampai `CONTROLLER` menyetujui dan `FIN_ADMIN` menambahkannya ke Template COA Grup (`FD-04 R-04.6`). PI jasa/NON_STOCK dibuat dari PO tanpa PR bila CFG-PU08 = Tidak, atau dari PR bila CFG-PU08 = Ya. |
 | R-36.11 | Saldo 2150/2155 per PR menjadi nol setelah ditagih penuh (D-OPS-06, R-33.8); laporan "diterima belum ditagih" per PO tersedia di FD-40. Uang muka kontraktor (SPK) dicatat ke 1161 (kode usulan) dan dialokasikan saat PI termin (FD-33, OQ-PRC-10). |
 | R-36.12 | Retur wajib merujuk dokumen asal dengan qty ≤ qty asal − retur sebelumnya dan rate dokumen asal (BR-OPS-023, OPS-VAL-034); stok keluar tunduk pada OPS-VAL-017. |
-| R-36.13 | Close PO/MR wajib alasan dan memperbarui status turunan; Cancel hanya bila tidak ada dokumen turunan aktif (OPS-VAL-026). [⚠2](terbuka.md#1-keputusan-yang-memblokir) [⚠19](terbuka.md#4-yang-belum-ada-di-dokumen) |
+| R-36.13 | Close PO/MR wajib alasan dan memperbarui status turunan; Cancel hanya bila tidak ada dokumen turunan aktif (OPS-VAL-026). [⚠19](terbuka.md#4-yang-belum-ada-di-dokumen) |
 
 **Validasi:** OPS-VAL-015, 017, 019, 020, 023–028, 030, 034–037; ACC-VAL-013.
 
@@ -154,7 +154,7 @@ _FD-37_
 |---|---|
 | 1 | Pembelanja membuat draft Belanja Langsung, memilih sumber dana, dan melampirkan foto nota. |
 | 2 | Saat diajukan, sistem memeriksa kelengkapan lampiran; barang/material wajib ≤ CFG-PU02 (OPS-VAL-023); jenis biaya tanpa batas, peringatan bila melebihi estimasi CFG-PU13 (OPS-VAL-045); jenis biaya berbasis kontrak wajib nomor kontrak dan periode (OPS-VAL-046). |
-| 3 | Penyetuju menurut jenisnya, selalu bukan pembelanja, menyetujui atau mengembalikan dengan alasan: **barang/material** → Kepala Procurement (`direct_purchase.approve`); **jenis biaya** → SPV pengaju, lalu DBO sesuai BU/project (DOC-25 K4, DOC-24 WFT-05; role SPV menunggu TA-14). [⚠14](terbuka.md#3-pertentangan-antar-dokumen) |
+| 3 | Penyetuju menurut jenisnya, selalu bukan pembelanja, menyetujui atau mengembalikan dengan alasan: **barang/material** → Kepala Procurement (`direct_purchase.approve`); **jenis biaya** → SPV pengaju, lalu DBO sesuai BU/project; untuk pengajuan HO, SPV lalu Manager departemen (DOC-25 K4, K7, DOC-24 WFT-05). [⚠14](terbuka.md#3-pertentangan-antar-dokumen) |
 | 4 | Saat disetujui, buku stok dan voucher GL dibentuk dalam satu transaksi (FD-41); dokumen berstatus Paid (kas kecil) atau Unpaid terhadap karyawan (uang pribadi). |
 | 5 | Untuk uang pribadi, tagihan penggantian muncul di daftar Payment Entry; Finance melunasinya lewat Payment Entry yang mengikuti approval FD-09. [⚠5](terbuka.md#2-ketergantungan-antar-milestone) |
 
@@ -221,7 +221,7 @@ Pesan selalu tampil sebagai kode + teks, lewat kunci terjemahan. Tanda — berar
 | AC-PU-001b | FR-PU-001, P0 | Given MR tanpa project atau gudang tujuan, when disimpan, then ditolak (OPS-VAL-015/OPS-VAL-028). |
 | AC-PU-002a | FR-PU-002, P0 | Given MR Rp 2.000.000 diajukan Manajer X (bukan DBO) yang juga memegang `material_request.approve`, when X menyetujui, then ditolak (ACC-VAL-013, OPS-SOD-01). |
 | AC-PU-002c [⚠6](terbuka.md#3-pertentangan-antar-dokumen) | FR-PU-002, P0 | Given MR Rp 2.000.000 diajukan DBO yang memegang role penyetuju DBO pada project itu (OQ-FIN-34, 11 Des 2026), when MR di-submit, then langkah persetujuan DBO otomatis disetujui dan riwayat approval menandainya sebagai persetujuan otomatis; MR tetap menunggu langkah berikutnya sebelum siap dipesan. *(Hanya berlaku bila alur MR memuat langkah DBO. Sejak 15 Des 2026 alur MR hanya berisi langkah PM, sehingga MR dari DBO tetap menunggu PM.)* |
-| AC-PU-002b [⚠6](terbuka.md#3-pertentangan-antar-dokumen) | FR-PU-002, P0 | Given PM project (`PROJECT_MANAGER`, pemegang `material_request.approve`) selain pengaju, when menyetujui MR berapa pun nilainya (FR-PU-002, 15 Des 2026), then status Pending (siap dipesan) dan DOCUMENT_APPROVAL tercatat. |
+| AC-PU-002b [⚠6](terbuka.md#3-pertentangan-antar-dokumen) | FR-PU-002, P0 | Given PM project (`PROJECT_MANAGER`, pemegang `material_request.approve`) selain pengaju, when menyetujui MR berapa pun nilainya (FR-PU-002, 15 Des 2026), then status Pending (siap dipesan) dan keputusannya tercatat di modul workflow. |
 | AC-PU-003a | FR-PU-003, P0 | Given 3 Supplier Quotation untuk MR yang sama, when pembanding dibuka, then harga dan lead time per item per pemasok tampil. |
 | AC-PU-003b | FR-PU-003, P0 | Given pemenang dipilih, when dikonversi, then PO terbentuk merujuk SQ dan MR. |
 | AC-PU-004a | FR-PU-004, P0 | Given PO PT A1 ke `SUP-00007` dengan Payment Terms TOP 30 hari, when di-submit, then PAYMENT_SCHEDULE jatuh tempo 30 hari setelah faktur; given Payment Terms ber-DP pada PO material, then ditolak (OPS-VAL-041, CFG-PU12). |

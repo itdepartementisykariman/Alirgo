@@ -5,7 +5,7 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft untuk review stakeholder dan tim implementasi |
-| Versi | 0.6.2 |
+| Versi | 0.6.3 |
 | Tanggal | 17 Desember 2026 |
 | Sumber | `Kebutuhan-Sistem-Accounting_DOC-02.md`, `User-Story-dan-Kriteria-Uji_DOC-03.md`, `Alur-Proses-Lama-dan-Baru_DOC-05.md`, `Model-Data-Accounting_DOC-06.md`, `Spesifikasi-Fungsional_DOC-09.md` (FSD), `Struktur-Organisasi_DOC-13.md`, `Penyelarasan-Mockup_DOC-16.md`, `Blueprint-dan-Tech-Stack_DOC-17.md` (bab 5), `Kebutuhan-Modul-Operasional_DOC-18.md` dan `Usulan-Modul-Workflow_DOC-24.md` (Payment Entry, Voucher Pengeluaran). Versi terkini setiap dokumen dibaca di `Daftar-Versi-Dokumen_DOC-14.md` §1 |
 | Versi ringkas | `Diagram-Sistem-Ringkas_DOC-08.md` (Use Case, Activity, Sequence, Class). **Baca versi ringkas terlebih dahulu.** |
@@ -1169,7 +1169,7 @@ Jalur kedua (lane Approver, diputuskan 16 Des 2026, DOC-25 B2/TA-08): pasangan a
 
 ### 3.17 SWL-17 Voucher Pengeluaran (WFT-08, usulan)
 
-> **Usulan.** Swimlane ini menggambar template WFT-08 di [DOC-24 §10.9](Usulan-Modul-Workflow_DOC-24.md), yang belum disetujui (status dokumen DOC-24 dan OQ-WF-01 masih terbuka), serta FR-PU-021 dan BR-OPS-031 di [DOC-18](../acuan/spesifikasi/Kebutuhan-Modul-Operasional_DOC-18.md). Voucher Pengeluaran (`DISBURSEMENT_VOUCHER`) adalah dokumen internal Finance per tagihan; entitasnya masih usulan (DOC-20 §4.6A). Jangan dibangun sebagai aturan final sebelum disetujui.
+> **Usulan.** Swimlane ini menggambar template WFT-08 di [DOC-24 §10.9](Usulan-Modul-Workflow_DOC-24.md) (modul workflow dipilih 17 Des 2026, OQ-WF-01 ditutup, DOC-25 K5), serta FR-PU-021 dan BR-OPS-031 di [DOC-18](DOC-18_SRS-OPS_Operations-Modules-Requirements.md). Voucher Pengeluaran (`DISBURSEMENT_VOUCHER`) adalah dokumen internal Finance per tagihan; entitasnya masih usulan (DOC-20 §4.6A). Entitasnya masih perlu rancangan fisik sebelum dibangun.
 
 ```mermaid
 flowchart LR
@@ -1228,7 +1228,7 @@ Catatan:
 - **Validasi layanan domain** saat submit (DOC-24 WFT-08): PO/SPK sumber sudah approved (OPS-SOD-09), lampiran wajib dan jumlah alokasi = total (OPS-VAL-042), termin SPK tidak melebihi progres (OPS-VAL-044), dan item STOCK tidak dialokasikan ke PT lain (OPS-VAL-047, usulan).
 - **Pembuat.** Voucher sumber PO/SPK dibuat Staf Procurement. Voucher penggantian Belanja Langsung/non-PO dibuat Finance, termasuk Finance cabang di bawah HO (`FINANCE_OFFICER`, `disbursement_voucher.create`; DOC-25 K3) dan langsung ke verifikasi Accounting (**Usulan**).
 - **SoD.** Pembuat, yang mengetahui, verifikator, dan pengotorisasi harus orang berbeda (OPS-SOD-09). Finance pembuat voucher non-PO juga membuat Payment Entry-nya.
-- **Pembayaran.** Payment Entry dibuat Finance Officer setelah voucher Approved (FR-PU-021, FR-PU-013) dan mengikuti SWL-02. Hubungan approval voucher dengan approval Payment Entry di WFT-01 masih terbuka (DOC-24 OQ-WF-11): **Perlu konfirmasi** apakah Payment Entry atas voucher yang sudah diotorisasi tetap melewati approval FD-09.
+- **Pembayaran.** Payment Entry dibuat Finance Officer setelah voucher Approved (FR-PU-021, FR-PU-013) dan mengikuti SWL-02. Payment Entry dari voucher yang sudah diverifikasi dan diotorisasi tidak diverifikasi atau disetujui ulang (OQ-WF-11 ditutup 17 Des 2026, DOC-25 K6).
 - **Jurnal antar-PT.** Lihat catatan jalur kedua di SWL-16.
 
 ## 4. Sequence diagram
@@ -1582,7 +1582,7 @@ flowchart TB
             BANK["Bank dan rekonsiliasi<br/>rekening, rekening koran,<br/>auto-match, tanda tangan"]
             RPT["Laporan dan Dashboard<br/>GL, TB, P&L, BS per node × PT,<br/>laporan berjenjang, ekspor"]
             OPS["Modul operasional ERP (DOC-18)<br/>Master data operasional, Sales,<br/>Purchase, Stock, Inventory<br/>persetujuan baseline: DOCUMENT_APPROVAL"]
-            WFE["Workflow engine (USULAN, DOC-24)<br/>state, transisi, role + scope, tugas<br/>belum disetujui: OQ-WF-01, OQ-WF-02"]
+            WFE["Workflow engine (DOC-24)<br/>state, transisi, role + scope, tugas<br/>dipilih 17 Des 2026 (DOC-25 K5)"]
         end
         AINB["Approval Inbox SCR-13 (FD-09)<br/>antrean terpadu voucher<br/>dan dokumen operasional"]
         INB["Integration Inbox<br/>hanya sumber eksternal:<br/>idempotency, karantina, retry"]
@@ -1649,7 +1649,7 @@ flowchart TB
 | Organisasi | Pohon ORG_UNIT + closure, penugasan PT–Project, template PT, parameter grup | FR-040, FR-041, FR-049, FR-052 |
 | Accounting core: setup dan master | Initial setup presisi/pembulatan, Company, fiscal year, periode, COA, Cost Center, dimensi (DDL runtime oleh worker) | FR-002, FR-006–FR-013, FR-037, FR-038 |
 | Accounting core: voucher dan validasi | Draft, submit, validasi (termasuk project wajib per baris dan penanda PT lawan), reversal/koreksi, saldo awal, jurnal antar-PT, template jurnal | FR-014–FR-016, FR-021, FR-026, FR-042, FR-048, FR-056, FR-058 |
-| Accounting core: approval voucher | Aturan approval, routing, keputusan, riwayat (baseline FD-09). Diganti workflow engine hanya bila D-WF-01 disetujui | FR-017, FR-018, FR-022 |
+| Accounting core: approval voucher | Aturan approval, routing, keputusan, riwayat (FD-09), dijalankan workflow engine DOC-24 (DOC-25 K5) | FR-017, FR-018, FR-022 |
 | Accounting core: posting engine | Satu jalur posting untuk semua sumber (P3), atomik dan idempotent, nomor tanpa celah, pembulatan seragam, GL append-only, `ACCOUNT_BALANCE` diperbarui sinkron (T6); urutan lock dan kunci idempotensi mengikuti DOC-17 §6.1 | FR-019, FR-020, FR-037, FR-039 |
 | Accounting core: periode | Checklist, close, reopen | FR-024, FR-025 |
 | AR / AP | Sales Invoice, Purchase Invoice, Payment Entry (milik Accounting, D-OPS-07). Payment Entry dibuat Finance Officer dan diverifikasi Accountant sebelum approval bila R-33.7 berlaku | FR-059; FSD FD-33 |
@@ -1657,7 +1657,7 @@ flowchart TB
 | Laporan dan Dashboard | Laporan, drill-down, filter dimensi, laporan berjenjang, ekspor lewat worker; laporan berat dibaca dari read replica (P6) | FR-028–FR-032, FR-043, FR-044 |
 | Modul operasional ERP | Master data operasional, Sales, Purchase, Stock, Inventory. Dokumen bernilai GL memanggil jalur posting secara in-process dan sinkron dalam satu transaksi DB (FD-17, BR-OPS-012); persetujuan dokumen baseline lewat `DOCUMENT_APPROVAL` | DOC-18; FSD FD-41; DOC-17 §6.1 |
 | Approval Inbox | Antrean terpadu tugas persetujuan voucher (termasuk Payment Entry dan verifikasinya) dan dokumen operasional | FSD FD-09 |
-| Workflow engine (**Usulan**) | Satu mesin workflow untuk voucher dan dokumen operasional; menjadi sumber tugas Approval Inbox. Efek akuntansi tetap dijalankan layanan domain (D-WF-02). Belum disetujui (OQ-WF-01, OQ-WF-02); sampai diputuskan, baseline = FD-09 dan `DOCUMENT_APPROVAL` | DOC-24 §5, §7.2; DOC-17 §4.3 |
+| Workflow engine | Satu mesin workflow untuk voucher dan dokumen operasional; menjadi sumber tugas Approval Inbox. Efek akuntansi tetap dijalankan layanan domain (D-WF-02). Dipilih untuk go-live 17 Des 2026 (DOC-25 K5); menggantikan FD-09 dan `DOCUMENT_APPROVAL` | DOC-24 §5, §7.2; DOC-17 §4.3 |
 | Integration Inbox | Penerimaan pesan dari sumber **eksternal** (masa depan): idempotency, karantina, retry, status. Tidak dipakai sebagai antrean untuk modul operasional di dalam monolith (DOC-17 §6.1) | FR-033–FR-036 |
 | Outbox notifikasi | Notifikasi ditulis dalam transaksi bisnis, lalu dikirim worker setelah commit. Outbox hanya untuk notifikasi | DOC-17 §4.1; DOC-24 §7.2 |
 | Job queue dan Worker | Antrean berbasis PostgreSQL (T5; pg-boss **atau** Graphile Worker masih dipilih tim teknis); worker terpisah dari instance aplikasi | DOC-17 §7.3, §11 (T5) |
@@ -1714,3 +1714,4 @@ flowchart LR
 | 0.6 | 17 Desember 2026 | Pemeriksaan arsitektur sebelum rilis ke tim developer. Header: baris Cakupan (DOC-07 = modul Accounting; alur procurement, operasional, dan approval dokumen di DOC-18 §5.3/§5.3A/§5.4 dan DOC-24 §10; keputusan 12–16 Des 2026 baru sebagian digambar), nomor versi dihapus dari baris Sumber. **CMP-01** digambar ulang mengikuti DOC-17 §4.1/§4.3: IAM OIDC (Keycloak T4), modul Platform, Organisasi, Accounting core (setup/master, voucher, approval FD-09, posting engine, periode), AR/AP, Bank, Laporan, modul operasional, Approval Inbox, workflow engine (**usulan** DOC-24), Integration Inbox hanya untuk sumber eksternal, outbox notifikasi, job queue T5 berbasis PostgreSQL, read replica, object storage; tabel komponen diperbarui. **DEP-01**: Identity Provider (hosting Perlu konfirmasi) dan worker job queue T5. Aktor **Finance Officer** di CTX-01 dan UCD-02; UC-33 (buat dan ajukan Payment Entry) dan UC-34 (verifikasi Payment Entry pengeluaran, R-33.7) di UCD-02 dan matriks §2.4; garis Approver–UC-15; Controller menyetujui UC-10 di UCD-01 dan matriks. **SWL-02**: lane Finance Officer, cabang verifikasi Accountant (Pending Verification, SOD-10), voucher modul operasional tidak lagi melewati Submit Accountant, posting otomatis setelah approval (FDD-01). **SD-02**: pembuat (Accountant/Finance Officer) dan blok verifikasi. **SWL-06**: tanggal reversal default FDD-05, pengguna boleh mengganti, periode CLOSED ditolak (R-11.1, R-11.6). **SWL-16**: jalur pasangan antar-PT dari alokasi Voucher Pengeluaran multi-PT (BR-OPS-031; dokumen pemosting Perlu konfirmasi). **SWL-17** baru: Voucher Pengeluaran (WFT-08, usulan). Catatan SWL-05 dan SD-03: integrasi in-process sinkron untuk modul operasional di monolith (FD-41, DOC-17 §6.1). Nama role FINANCE_OFFICER ditetapkan (DOC-25 K3); verifikasi ganda Payment Entry dirujuk ke DOC-24 OQ-WF-11. |
 | 0.6.1 | 17 Desember 2026 | SWL-01 pemosting; SWL-08 dan SD-04 mengikuti FD-14 (CL-07–CL-12, pengecualian hanya item manual, periode berurutan); label laporan manajemen (DOC-14 §3.68). |
 | 0.6.2 | 17 Desember 2026 | Aktor UC-30: CFO Grup diganti Treasury / Finance Grup (DOC-14 §3.69). |
+| 0.6.3 | 17 Desember 2026 | Workflow engine dipilih; Payment Entry dari voucher tidak disetujui ulang (DOC-14 §3.70). |

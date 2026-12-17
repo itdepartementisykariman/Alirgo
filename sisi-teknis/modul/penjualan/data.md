@@ -2,7 +2,7 @@
 
 Tabel yang dibuat di M15: penawaran, pesanan, dan surat jalan beserta barisnya. Faktur, baris pajak, dan jadwal bayar ada di [faktur-pembayaran](../faktur-pembayaran/data.md). Retur bukan tabel sendiri: dokumen itu adalah `DELIVERY_NOTE` dengan `is_return = true`.
 
-Yang bisa berubah: tempat menyimpan persetujuan ([terbuka 4](terbuka.md#1-keputusan-yang-memblokir)), serta status dan hasil cek SO ([terbuka 9](terbuka.md#3-pertentangan-antar-dokumen)). `DELIVERY_NOTE` dibutuhkan lebih awal oleh transfer antar-PT di M13 ([terbuka 6](terbuka.md#2-ketergantungan-antar-milestone)).
+Persetujuan disimpan di modul workflow, bukan `DOCUMENT_APPROVAL` ([terbuka 4](terbuka.md#1-keputusan-yang-memblokir)). Yang bisa berubah: status dan hasil cek SO ([terbuka 9](terbuka.md#3-pertentangan-antar-dokumen)). `DELIVERY_NOTE` dibutuhkan lebih awal oleh transfer antar-PT di M13 ([terbuka 6](terbuka.md#2-ketergantungan-antar-milestone)).
 
 Kolom audit standar (`created_at`, `created_by`, `updated_at`, `updated_by`, `row_version`) ada di semua tabel yang dapat diubah dan tidak digambar.
 

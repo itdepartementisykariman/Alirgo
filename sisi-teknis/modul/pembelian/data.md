@@ -2,7 +2,7 @@
 
 Tabel yang dibuat di M14: permintaan (`MATERIAL_REQUEST`), penawaran, pesanan, penerimaan, dan langkah persetujuannya. Belanja langsung tidak punya tabel sendiri. Dokumen itu adalah `PURCHASE_INVOICE` dengan `is_direct_purchase = true`, di [faktur-pembayaran](../faktur-pembayaran/data.md).
 
-Yang bisa berubah: bentuk `DOCUMENT_APPROVAL` ([terbuka 1](terbuka.md#1-keputusan-yang-memblokir)), dan nilai `material_request_type` ([terbuka 12](terbuka.md#3-pertentangan-antar-dokumen)). Kolom status kirim PO dan kota pada harga belum ada ([terbuka 4](terbuka.md#2-ketergantungan-antar-milestone)).
+`DOCUMENT_APPROVAL` **jangan dibuat**: digantikan modul workflow ([terbuka 1](terbuka.md#1-keputusan-yang-memblokir)). Yang bisa berubah: nilai `material_request_type` ([terbuka 12](terbuka.md#3-pertentangan-antar-dokumen)). Kolom status kirim PO dan kota pada harga belum ada ([terbuka 4](terbuka.md#2-ketergantungan-antar-milestone)).
 
 Kolom audit standar (`created_at`, `created_by`, `updated_at`, `updated_by`, `row_version`) ada di semua tabel yang dapat diubah dan tidak digambar.
 

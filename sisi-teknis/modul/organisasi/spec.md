@@ -15,7 +15,7 @@
 | Bagian | Status | Catatan |
 |---|---|---|
 | A. Struktur organisasi dan penugasan PT–Project | Siap dibangun | Perbaiki dulu kunci riwayat perpindahan ([terbuka 12](terbuka.md#4-yang-belum-ada-di-dokumen)) |
-| A. Master Cabang dan Unit Bisnis | **Ditahan** | Menunggu TA-17 ([terbuka 1](terbuka.md#1-keputusan-yang-memblokir)) |
+| A. Master Cabang dan Unit Bisnis | **Sebagian** | Unit Bisnis memakai node BU (DOC-25 K14). Master Cabang belum dimodelkan ([terbuka 1](terbuka.md#1-keputusan-yang-memblokir)) |
 | B. Inisiasi PT dari template | **Sebagian** | Bentuk template belum diputuskan ([terbuka 2](terbuka.md#1-keputusan-yang-memblokir)). Bergantung pada M2, M4, M6, M7, M11, dan M12 ([terbuka 3](terbuka.md#2-ketergantungan-antar-milestone)) |
 | C. Parameter grup | Siap dibangun | Pemegang haknya dan tempat CFG-P07 belum pasti ([terbuka 5 dan 10](terbuka.md#3-pertentangan-antar-dokumen)) |
 

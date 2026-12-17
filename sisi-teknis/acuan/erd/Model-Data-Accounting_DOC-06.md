@@ -5,7 +5,7 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft untuk review Architecture, Finance, dan Engineering |
-| Versi | 0.8.4 |
+| Versi | 0.8.5 |
 | Tanggal | 17 Desember 2026 |
 | Tingkat model | Logis; target DBMS PostgreSQL — **Ditetapkan (7 Des 2026, penerapan usulan)**, Solution Blueprint T2 |
 | Sumber | `Kebutuhan-Sistem-Accounting_DOC-02.md` (§4, §7, §8), `Kebutuhan-Bisnis_DOC-01.md`, `Alur-Proses-Lama-dan-Baru_DOC-05.md`, `User-Story-dan-Kriteria-Uji_DOC-03.md`, `Matriks-Keterlacakan_DOC-04.md`, `Struktur-Organisasi_DOC-13.md` (struktur organisasi berjenjang, rekening bank, rekonsiliasi) |
@@ -30,6 +30,7 @@
 | 0.8.2 | 16-12-2026 | BANK_ACCOUNT: atribut `bank_code`, `bank_branch`, dan `account_holder_name` (usulan; audit DOC-25 §8, keputusan A5 satu rekening = satu PT). |
 | 0.8.3 | 17-12-2026 | Audit arsitektur: nama PK yang bentrok diganti (MC-11: CLOSE_CHECKLIST_TEMPLATE/ITEM, JOURNAL_TEMPLATE, USER_ROLE_ASSIGNMENT, PT_PROJECT_ASSIGNMENT, VOUCHER_STATUS_HISTORY, ORG_UNIT_PARENT_HISTORY, PLATFORM_AUDIT_EVENT, PERIOD_STATUS_EVENT) beserta FK-nya; MC-12 kolom dimensi `project` vs `project_id`; tabel area subjek melengkapi COMPANY_DEFAULT_ACCOUNT, ORG_UNIT_PARENT_HISTORY, JOURNAL_TEMPLATE, JOURNAL_TEMPLATE_LINE. GROUP_PARAMETER: CFG-P01–P07. |
 | 0.8.4 | 17-12-2026 | Status COMPANY (+DRAFT) dan ORG_UNIT (ACTIVE/INACTIVE); indeks dimensi di luar transaksi; D-01b, QD-005, QD-011, QD-013, dan batas round-off ditutup sesuai keputusan 7 Des 2026; DR-018 dan scope ORG_UNIT memuat pengecualian DBO; `setup.manage`; RP-003 diperbaiki agar tabel terbaca (DOC-14 §3.68). |
+| 0.8.5 | 17-12-2026 | ACCOUNTING_POLICY + `write_off_limit`, `unidentified_receipt_days`, `payment_request_cutoff` (CFG-B13–B15); QD-021 ditutup; rujukan OQ-WF-01 (DOC-14 §3.70). |
 
 > ERD ini menurunkan model data konseptual pada spesifikasi sistem §8 menjadi entitas, atribut, kunci, kardinalitas, dan kendala integritas. Keputusan yang masih terbuka ditandai **Perlu konfirmasi**. Kolom yang bergantung pada keputusan terbuka (misalnya multi-currency) dimodelkan sebagai *nullable/reserved*.
 
@@ -311,7 +312,7 @@ Catatan:
 - **Bahasa (v0.7, FR-060–FR-065, FSD FD-42):** `TENANT.default_locale` dan `APP_USER.preferred_locale` menentukan bahasa antarmuka. Teks antarmuka (menu, layar, pesan) **tidak** disimpan di database; katalog terjemahan dirilis bersama aplikasi (R-42.11). TRANSLATION (P1) hanya untuk nama alternatif data master; tanpa FK fisik ke record karena polimorfik, divalidasi service. Unik per (`entity_type`, `record_id`, `field_name`, `locale_code`). AUDIT_EVENT menyimpan kode pesan dan parameter, bukan teks (R-42.5).
 - Service account modul operasional ERP dimodelkan sebagai APP_USER `is_service_account = true` sehingga scope Company memakai mekanisme yang sama (BR-012).
 - Pemisahan tugas (FR-018) ditegakkan melalui permission per aksi (`voucher.create`, `voucher.approve`, `voucher.post`, `period.close`, `period.reopen`, `setup.change_precision`) dan aturan self-approval pada ACCOUNTING_POLICY. SOD-08 dan SOD-09 (v0.3) diaktifkan oleh GROUP_PARAMETER (§5.10).
-- **Scope ORG_UNIT (v0.3, FR-044, BR-019):** memberi hak **baca laporan** atas baris GL semua PT yang `project ∈ turunan(org_unit_id)` menurut ORG_UNIT_CLOSURE. Hak transaksi tetap per scope COMPANY. Pengecualian: role `GROUP_TREASURY` pada node Organisasi memegang permission rekonsiliasi bank untuk semua PT (BR-021), dan DBO menyetujui dokumen BU/project yang dipegangnya (D-ORG-19; mekanismenya menunggu OQ-WF-01). Filter baris diterapkan di server untuk layar, API, ekspor, dan job (NFR-017).
+- **Scope ORG_UNIT (v0.3, FR-044, BR-019):** memberi hak **baca laporan** atas baris GL semua PT yang `project ∈ turunan(org_unit_id)` menurut ORG_UNIT_CLOSURE. Hak transaksi tetap per scope COMPANY. Pengecualian: role `GROUP_TREASURY` pada node Organisasi memegang permission rekonsiliasi bank untuk semua PT (BR-021), dan DBO menyetujui dokumen BU/project yang dipegangnya (D-ORG-19; mekanismenya lewat modul workflow DOC-24, OQ-WF-01 ditutup 17 Des 2026). Filter baris diterapkan di server untuk layar, API, ekspor, dan job (NFR-017).
 
 ### 5.2 SA-2 Initial setup, Company, kalender, dan penutupan periode
 
@@ -363,6 +364,9 @@ erDiagram
         boolean require_sequential_close "FDD-11, default true"
         string reversal_date_policy "FDD-05: ORIGINAL_IF_OPEN_ELSE_NEXT_OPEN"
         boolean multi_currency_enabled "Q-004, default false"
+        decimal write_off_limit "CFG-B13, kosong = selalu perlu persetujuan"
+        int unidentified_receipt_days "CFG-B14, kosong = tanpa peringatan"
+        time payment_request_cutoff "CFG-B15, pengingat, tidak menolak"
         date effective_from
         date effective_to
     }
@@ -475,9 +479,9 @@ Catatan:
 | `ADVANCE_PAID` | Default Advance Paid Account | 1160 Uang muka pembelian | ASSET | Ya | Uang muka ke pemasok (FR-PU-007) |
 | `ADVANCE_RECEIVED` | Default Advance Received Account | 2120 Pendapatan diterima di muka | `root_type` LIABILITY | Ya | Uang muka pelanggan (FR-SL-006) |
 | `EMPLOYEE_REIMBURSEMENT` | — (khusus proyek ini) | 2160 Utang penggantian karyawan | PAYABLE | Ya bila belanja langsung aktif | Belanja langsung dengan uang pribadi karyawan (FR-PU-012) |
-| `RETAINED_EARNINGS` | — (di ERPNext dipilih saat Period Closing Voucher) | 3200 Laba ditahan | `root_type` EQUITY | Ya | Jurnal penutup tahun (GAP-01), akun khusus CFG-D07 |
+| `RETAINED_EARNINGS` | — (di ERPNext dipilih saat Period Closing Voucher) | 3200 Laba ditahan | `root_type` EQUITY | Ya | Jurnal penutup tahun, dibuat otomatis (GAP-01, DOC-25 K12), akun khusus CFG-D07 |
 | `OPENING_BALANCE_TEMP` | — (Temporary Opening di ERPNext) | 3900 Saldo awal sementara | `root_type` EQUITY | Ya | Impor saldo awal GL (FD-13) dan Stock Reconciliation Opening (BR-OPS-028), akun khusus CFG-D07 |
-| `WRITE_OFF` | Write Off Account | **Belum ada di COA tunggal** | `root_type` EXPENSE | Tidak | Penghapusan sisa tagihan kecil di Payment Entry (**Perlu konfirmasi**, QD-021) |
+| `WRITE_OFF` | Write Off Account | 5250 Selisih pelunasan (slot disetujui 16 Des 2026, kode usulan) | `root_type` EXPENSE | Tidak | Penghapusan sisa tagihan kecil di Payment Entry sampai batas `ACCOUNTING_POLICY.write_off_limit` (CFG-B13); nilai batas diisi Finance (QD-021) |
 | `EXCHANGE_GAIN_LOSS` | Exchange Gain / Loss Account | Belum ada | — | Tidak | Reserved; aktif bila multi-currency disetujui (Q-004, D-06) |
 | `EXPENSES_INCLUDED_IN_VALUATION` | Expenses Included In Valuation | Belum ada | — | Tidak | Reserved; landed cost P2 (DOC-18 §2) |
 | `ACCUMULATED_DEPRECIATION`, `DEPRECIATION_EXPENSE`, `ASSET_DISPOSAL_GAIN_LOSS`, `CAPITAL_WIP` | Accumulated Depreciation, Depreciation Expense, Gain/Loss on Asset Disposal, Capital Work In Progress | Belum ada | — | Tidak | Reserved; modul aset tetap di luar baseline (BRD, P2) |
@@ -1645,7 +1649,7 @@ Seluruh FR P0 memiliki entitas pendukung. FR-001/FR-003 dan NFR-001 juga membutu
 | QD-018 | Sub-project tingkat 5 (D1, H2, J1, K1.1, K2, L1, M1.1, M2.1, N1) punya PT sendiri? Kotak "Project" berwarna PT di bagan dan nama ganda (OQ-IKG-02, 03, 08) | ORG_UNIT, PT_PROJECT_ASSIGNMENT | **Closed** v0.6 — Ditetapkan (7 Des 2026, penerapan usulan): PT ditugaskan ke sub-project bila PT itu sudah ada (OQ-IKG-02); akhiran pembeda nama ganda dipertahankan (OQ-IKG-03); kotak "Project" tingkat 5 di bagan = sub-project tanpa PT (OQ-IKG-08). Penugasan many-to-many (OQ-IKG-09) lewat PT_PROJECT_ASSIGNMENT; tanpa perubahan entitas |
 | QD-019 | Kepemilikan Sales Invoice, Purchase Invoice, Payment Entry (Accounting atau modul Sales/Purchase) (OQ-IKG-06) | VOUCHER, INTEGRATION_MESSAGE, SOURCE_SYSTEM | **Closed** v0.6 — Ditetapkan (7 Des 2026, penerapan usulan), D-OPS-07: SI/PI/PE milik Accounting; dokumen sumber membentuk VOUCHER (FD-17). Model dokumen ada di DOC-20 SA-18 (§5.0a) |
 | QD-020 | Perlukah subtotal laporan per kelompok bekas Sub BU (OQ-IKG-10), dan apakah sub-project tetap dipakai (OQ-IKG-11)? | ORG_UNIT, ORG_UNIT_CLOSURE | **Closed** v0.6 — Ditetapkan (7 Des 2026, penerapan usulan): tanpa subtotal per kelompok bekas Sub BU; atribut `project_group` **tidak dibuat** (OQ-IKG-10). Sub-project tetap dipakai (`is_sub_project`, D-ORG-12; OQ-IKG-11) |
-| QD-021 | Perlukah akun Write Off (penghapusan sisa tagihan kecil di Payment Entry), dan kode berapa di COA tunggal? Sampai diputuskan, peran `WRITE_OFF` tidak wajib dan write-off tidak tersedia. | COMPANY_DEFAULT_ACCOUNT, ACCOUNT | Baru — **Perlu konfirmasi** |
+| QD-021 | Perlukah akun Write Off (penghapusan sisa tagihan kecil di Payment Entry), dan kode berapa di COA tunggal? Sampai diputuskan, peran `WRITE_OFF` tidak wajib dan write-off tidak tersedia. | COMPANY_DEFAULT_ACCOUNT, ACCOUNT | **Closed** v0.8.5 — akun diperlukan (5250, kode usulan, DOC-25 A3). Batas tanpa persetujuan = CFG-B13, nilainya diisi Finance setelah fase development (DOC-25 K17) |
 | QD-022 | Akun default pendapatan dan beban (template: 4130 dan 5120, penjualan barang) cocok untuk semua PT? PT jasa atau proyek mungkin perlu 4110/4120 dan 5110 sebagai default. | COMPANY_DEFAULT_ACCOUNT | Baru — **Perlu konfirmasi** |
 | QD-009 | Pemilik master dimensi eksternal dan daftar master yang boleh menjadi `reference_entity` | DIMENSION_DEFINITION | Open |
 | QD-010 | Retensi audit, lampiran, payload integrasi, file ekspor | AUDIT_EVENT, ATTACHMENT, INTEGRATION_MESSAGE, REPORT_EXPORT_JOB | Open (Q-014) |

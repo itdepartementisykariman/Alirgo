@@ -128,6 +128,9 @@ erDiagram
         boolean require_sequential_close "default true"
         string reversal_date_policy "ORIGINAL_IF_OPEN_ELSE_NEXT_OPEN"
         boolean multi_currency_enabled "default false"
+        decimal write_off_limit "CFG-B13, kosong = selalu perlu persetujuan"
+        int unidentified_receipt_days "CFG-B14, kosong = tanpa peringatan"
+        time payment_request_cutoff "CFG-B15, pengingat, tidak menolak"
         date effective_from
         date effective_to
     }

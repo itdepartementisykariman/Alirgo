@@ -7,14 +7,21 @@ Semua yang belum pasti di modul ini. Butir yang harus dijawab Procurement, Finan
 | No | Pertanyaan | Yang tertahan | Perlu sebelum | Pemilik |
 |---|---|---|---|---|
 | 1 | **Desain belum ada.** FR-PU-016–030 belum punya FD dan layar. Entitas DOC-20 §4.6A baru berupa relasi dan daftar atribut utama, "belum boleh dibangun". FR-PU-031 memakai FD-37 dan SCR-52 (DOC-04), tetapi master Jenis Biaya belum dimodelkan | Seluruh modul | M17 | System Analyst |
-| 2 | **OQ-WF-01, OQ-WF-02:** persetujuan disimpan di `DOCUMENT_APPROVAL` yang diperluas, atau di modul workflow DOC-24? Tidak ada model yang menampung SPK, Voucher Pengeluaran, dan non-PO dua tingkat (WF-GAP-11) | Semua langkah persetujuan, termasuk "mengetahui" dan verifikasi | M4 | Product Owner, System Analyst, Engineering Lead |
-| 3 | **Kapan jurnal per PT dan pasangan antar-PT dibentuk: saat voucher diotorisasi, atau saat Payment Entry?** BR-OPS-031, DOC-24 WFT-08, dan baris `DISBURSEMENT_VOUCHER_ALLOCATION` di DOC-20 §4.6A (16 Des 2026): saat otorisasi. Baris `DISBURSEMENT_VOUCHER` di bagian yang sama dan DOC-12 §11.2 (17 Des 2026): **Perlu konfirmasi** | Kolom posting (`voucher_id`, `integration_message_id`, `posting_version`) dan kunci idempotensi. Pola DOC-12 §6.7 berlaku untuk kedua pilihan | Sebelum DDL M17 | System Analyst, Finance, Accounting |
-| 4 | **OQ-PRC-08, OQ-WF-10:** apa jabatan resmi Bu Meta, apakah DBO ikut menyetujui SPK di sistem atau hanya menandatangani fisik, dan apakah penyetuju berurutan atau bersamaan? Sementara berurutan (A-WF-04). Persetujuan bersamaan butuh fitur yang belum ada di rancangan workflow | Role `SPK_APPROVER`, template WFT-SPK | M17 | Procurement, Product Owner |
-| 5 | **OQ-WF-11: berapa kali satu pembayaran diperiksa?** Faktur sudah diverifikasi Accounting, dan R-33.7 (12 Des 2026) menyatakan verifikasi itu tidak diulang. FR-PU-021 (15 Des 2026) memverifikasinya lagi di voucher. Payment Entry lalu masih bisa kena persetujuan WFT-01, dan verifikasi lagi bila tidak ada faktur terverifikasi | Hubungan voucher dengan Payment Entry. Usulan DOC-24: Payment Entry dari voucher yang sudah diotorisasi tidak diverifikasi lagi | M17 | Finance, Accounting |
-| 6 | **TA-14, OQ-WF-09:** SPV pengaju dipetakan ke role apa, dan apakah langkah DBO berlaku untuk pengajuan HO tanpa BU/project? Template WFT-05 tidak bisa diterbitkan sebelum ini dijawab (WF-VAL-006) | Pengeluaran jenis biaya (FR-PU-031) | M17 | Finance, HR/Organisasi |
+| 4 | **OQ-WF-10:** apakah penyetuju SPK berurutan atau bersamaan? Sementara berurutan (A-WF-04). Persetujuan bersamaan butuh fitur yang belum ada di rancangan workflow. Sudah dijawab 17 Des 2026 (DOC-25 K10): `SPK_APPROVER` = Manager Finance (Bu Meta); DBO cukup menandatangani dokumen SPK (**Usulan**) | Template WFT-SPK | M17 | Procurement, Finance |
 | 7 | **TA-09, HD-07:** apa daftar jenis biaya, akun defaultnya, dan bukti wajibnya? | Master Jenis Biaya dan FR-PU-031 | M17 | Finance, Accounting |
-| 8 | **TA-06:** apakah SPK memakai retensi, berapa persen, dan kapan dilepas? Slot akun 2165 sudah disiapkan (kode usulan) | Perhitungan termin dan BAST | M17 | Finance, Accounting |
-| 9 | **TA-12, HD-10:** di level mana RAB dikontrol, dan dari mana angkanya masuk? Belum ada entitas anggaran. Sifatnya sudah diputuskan: peringatan saja | FR-PU-030 (P1) | M17 | Manajemen, PM, Finance |
+| 8 | **TA-06:** apakah SPK memakai retensi, berapa persen, dan kapan dilepas? Kapan DP boleh dibayar dan bagaimana dipotong dari termin? Retensi masih dikonfirmasi dan DP **ditahan** (17 Des 2026). Slot akun 2165 sudah disiapkan (kode usulan) | Perhitungan termin dan BAST | M17 | Finance, Accounting, Procurement |
+| 9 | **TA-12, HD-10:** konfirmasi usulan 17 Des 2026 (DOC-25 K21): RAB dikontrol per project dan kategori pekerjaan, angkanya diimpor dari tim proyek. Sifatnya sudah diputuskan: peringatan saja. Entitas anggaran belum dirancang | FR-PU-030 (P1) | M17 | Manajemen, PM; rancangan oleh System Analyst |
+
+### Sudah dijawab (17 Des 2026)
+
+Jawabannya dicatat di DOC-25 §5.1 (kode K). Nomor lama dipertahankan agar rujukan tetap berlaku.
+
+| No | Keputusan | Yang masih perlu dikerjakan |
+|---|---|---|
+| 2 | Persetujuan memakai modul workflow DOC-24 (K5) | Masukkan tabel `WORKFLOW_*` ([DOC-24](../../arsitektur/Usulan-Modul-Workflow_DOC-24.md) §11) ke ERD, dan rancang template WFT-SPK |
+| 3 | Jurnal per PT dan pasangan antar-PT dibentuk saat **otorisasi voucher** (K20, BR-OPS-031) | Kolom `voucher_id`, `integration_message_id`, dan `posting_version` di `DISBURSEMENT_VOUCHER`; akun kredit PT pembayar untuk voucher tanpa Purchase Invoice |
+| 5 | Payment Entry dari voucher yang sudah diotorisasi tidak diverifikasi dan tidak disetujui lagi (OQ-WF-11, K6) | Nilai Payment Entry tidak boleh melebihi nilai voucher (**Usulan**) |
+| 6 | BU/project: SPV atau PM, lalu DBO. HO: SPV, lalu Manager departemen (OQ-WF-09, K7). Nama role `DEPT_SUPERVISOR` dan `DEPT_MANAGER` **Usulan** | Tambah `scope_basis` COST_CENTER dan kolom kedua role di matriks permission |
 
 ## 2. Ketergantungan antar-milestone
 

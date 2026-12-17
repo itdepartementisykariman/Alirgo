@@ -6,22 +6,20 @@ Semua yang belum pasti di modul ini. Butir yang harus dijawab Finance dan Manaje
 
 | No | Pertanyaan | Yang tertahan | Perlu sebelum | Pemilik |
 |---|---|---|---|---|
-| 1 | **OQ-WF-01 dan OQ-WF-02: model persetujuan mana yang dipakai saat go-live?** Pilihannya `APPROVAL_RULE/REQUEST/ACTION` (DOC-06, FD-09) atau `WORKFLOW_*` (DOC-24, D-WF-01, usulan). DOC-12 §11.2 (17 Des 2026) mencatatnya masih terbuka. `APPROVAL_*` hanya bisa menampung voucher (WF-GAP-11). | Tabel persetujuan, SCR-09, SCR-13, SCR-59, SCR-60 | M4 | Product Owner + System Analyst + Engineering Lead |
-| 2 | **OQ-FIN-10 = OQ-WF-04: siapa penyetuju per nilai dan jenis transaksi?** Isi CFG-H01 masih kosong. Tanpa aturan yang cocok, submit ditolak (ACC-VAL-030). | Isi aturan approval dan uji M4 dengan data nyata | M4 | Management + Finance |
-| 3 | **Bagaimana Accounting memverifikasi Payment Entry sebelum disetujui?** Aturannya sudah ditetapkan 12 Des 2026 (R-33.7, SOD-10), mekanismenya **Perlu konfirmasi**. Status voucher tidak punya tahap verifikasi, dan `APPROVAL_ACTION` tidak punya aksi verifikasi. DOC-24 WFT-01 mengusulkan tahap Pending Verification. Kode pesannya juga belum ada (DOC-12 §10). | Persetujuan Payment Entry di SCR-13 | M14 *(usulan)* | Finance + Accounting |
-| 4 | **TA-17 / HD-08: Master Cabang seperti apa?** Cabang wajib di semua baris (DOC-25 A4 dan B4, 16 Des 2026), tetapi masternya belum dimodelkan. | Kolom Cabang di `VOUCHER_LINE` dan `GL_ENTRY`, grain `ACCOUNT_BALANCE`, validasi posting | M6, M9 | Finance + Accounting + System Analyst |
-| 5 | **Jurnal Voucher Pengeluaran lintas PT dibentuk saat otorisasi, atau saat Payment Entry?** DOC-20 §4.6A memuat dua pernyataan yang bertentangan (DOC-12 §6.7 dan §11.2). | Pasangan antar-PT yang berasal dari Voucher Pengeluaran. Jurnal antar-PT manual tidak tertahan | M17 | System Analyst + Finance + Accounting |
+| 4 | **HD-08: Master Cabang seperti apa?** Cabang wajib di semua baris (DOC-25 A4 dan B4, 16 Des 2026), tetapi masternya belum dimodelkan. Unit Bisnis sudah dijawab: memakai node BU (DOC-25 K14) | Kolom Cabang di `VOUCHER_LINE` dan `GL_ENTRY`, grain `ACCOUNT_BALANCE`, validasi posting | M6, M9 | System Analyst + Engineering |
 
-**Dampak nomor 1 bila `WORKFLOW_*` yang dipilih:**
+M3 boleh dimulai. Panggil persetujuan lewat satu service. `VOUCHER_STATUS_HISTORY` tetap dipakai (DOC-24 §11.2).
 
-| Bagian | `APPROVAL_*` | `WORKFLOW_*` |
+### Sudah dijawab (17 Des 2026)
+
+Jawabannya dicatat di DOC-25 §5.1 (kode K). Nomor lama dipertahankan agar rujukan tetap berlaku.
+
+| No | Keputusan | Yang masih perlu dikerjakan |
 |---|---|---|
-| Tabel persetujuan di [data.md](data.md) | Dipakai | Diganti |
-| Layar pengaturan | SCR-09 | SCR-59, SCR-60 |
-| `VOUCHER_STATUS_HISTORY` | Tetap | Tetap (DOC-24 §11.2) |
-| Bagian A, C, D, E, F, G di [spec.md](spec.md) | Sama | Sama |
-
-Jadi M3 boleh dimulai. Panggil persetujuan lewat satu service agar modelnya bisa diganti.
+| 1 | Satu modul workflow (DOC-24) untuk voucher dan dokumen operasional (OQ-WF-01, DOC-25 K5, [ADR-007](../../keputusan/ADR-007_Model-Persetujuan.md)). `APPROVAL_*` dan SCR-09 tidak dibangun | Masukkan tabel `WORKFLOW_*` ([DOC-24](../../arsitektur/Usulan-Modul-Workflow_DOC-24.md) §11) ke ERD sebelum M4. Apakah impor saldo awal GL ikut masih terbuka (OQ-WF-02) |
+| 2 | Voucher Pengeluaran diverifikasi Accounting, lalu diotorisasi Finance (OQ-FIN-10, K6). Batas nilai dan nama penyetuju adalah isian CFG-H01 | Pakai data contoh untuk uji M4. Isi nyata menyusul dari Finance |
+| 3 | Verifikasi Payment Entry memakai tahap Pending Verification di WFT-01 (DOC-24 §10.2, K5). Payment Entry dari Voucher Pengeluaran yang sudah diotorisasi tidak diverifikasi lagi (K6) | Kode pesannya belum ada. Minta ke System Analyst |
+| 5 | Jurnal per PT dibentuk saat **otorisasi voucher** (K20) | Kolom posting di `DISBURSEMENT_VOUCHER` dan akun kredit PT pembayar untuk voucher tanpa Purchase Invoice (M17) |
 
 ## 2. Ketergantungan antar-milestone
 
@@ -52,7 +50,7 @@ Nomor yang tidak ada di tabel sudah dikoreksi di dokumen acuan pada 17 Des 2026 
 
 | No | Topik | Dokumen A | Dokumen B | Default sementara |
 |---|---|---|---|---|
-| 9 | Langkah persetujuan DBO | Sudah seragam (17 Des 2026): bila pengaju adalah DBO, langkah DBO disetujui otomatis (SOD-01, DR-018, D-ORG-19) | Belum ada jawaban: FD-09 langkah 4 mencari penyetuju di scope **Company**. `APPROVAL_RULE` tidak punya scope BU/project dan tidak menandai langkah mana yang milik DBO (WF-GAP-09) | Ikuti SOD-01. Tambahkan penanda langkah DBO di aturan. User lain yang memegang role pengaju dan `APPROVER` tetap ditolak ACC-VAL-013 |
+| 9 | Langkah persetujuan DBO | Sudah seragam (17 Des 2026): bila pengaju adalah DBO, langkah DBO disetujui otomatis (SOD-01, DR-018, D-ORG-19) | Belum ada jawaban: FD-09 langkah 4 mencari penyetuju di scope **Company**. Modul workflow sudah punya `scope_basis` BU dan PROJECT (DOC-24 §11.1), tetapi belum ada penanda langkah mana yang milik DBO | Ikuti SOD-01. Tambahkan penanda langkah DBO di aturan. User lain yang memegang role pengaju dan `APPROVER` tetap ditolak ACC-VAL-013 |
 | 10 | Voucher APPROVED yang gagal diposting | DOC-11 SOP-07: bila posting gagal karena ACC-VAL-016, minta approver menolak voucher | FD-09, DOC-06 §7.1, DOC-24 WFT-01: dari APPROVED hanya bisa ke POSTED. Voucher tertahan dan menahan tutup buku (CL-01) | Jangan buat transisi baru dulu. Minta keputusan System Analyst; usulan: APPROVED ke REJECTED oleh penyetuju, dengan alasan |
 | 11 | Persetujuan dua tingkat | FD-09 langkah 4 dan DOC-10 §5.9: tiap tingkat ditulis sebagai satu baris aturan | FD-09 langkah 6: dua aturan dengan prioritas dan kondisi sama tetapi step berbeda ditolak (ACC-VAL-027). Dibaca harfiah, aturan dua tingkat tidak pernah bisa disimpan | Kelompokkan baris dengan `rule_code` (ada di DOC-10 §3.6, belum ada di `APPROVAL_RULE`). Periksa bentrok hanya antar-`rule_code` |
 | 13 | Round-off dan seimbang per project | RP-004 dan AC-037c: sistem menambah **satu** baris round-off per voucher | DR-021 dan BR-017: voucher harus seimbang di **setiap** project. Bila selisih ada di dua project, satu baris tidak cukup. Project dan dimensi baris round-off juga tidak ditentukan, kecuali untuk dokumen operasional (R-41.8) | Satu baris round-off per project yang selisih. Batas tetap dihitung per voucher. `balance_tolerance` tetap 0 |

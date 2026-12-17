@@ -1,6 +1,6 @@
 # Data: Voucher, persetujuan, dan posting (M3, M4)
 
-Tabel yang dibuat di M3 dan M4: voucher dan riwayatnya, persetujuan, posting, buku besar, dan template jurnal. Tabel persetujuan masih menunggu keputusan ([terbuka 1](terbuka.md#1-keputusan-yang-memblokir)). Akun, Cost Center, tipe voucher, dan series berasal dari M2; project dan penugasan PT dari M9; rekening bank dari M11.
+Tabel yang dibuat di M3 dan M4: voucher dan riwayatnya, persetujuan, posting, buku besar, dan template jurnal. Tabel `APPROVAL_*` di bawah **jangan dibuat**: digantikan `WORKFLOW_*` di [DOC-24](../../arsitektur/Usulan-Modul-Workflow_DOC-24.md) §11, yang belum masuk ERD ([terbuka 1](terbuka.md#1-keputusan-yang-memblokir)). Akun, Cost Center, tipe voucher, dan series berasal dari M2; project dan penugasan PT dari M9; rekening bank dari M11.
 
 Kolom audit standar (`created_at`, `created_by`, `updated_at`, `updated_by`, `row_version`) ada di semua tabel yang dapat diubah dan tidak digambar.
 

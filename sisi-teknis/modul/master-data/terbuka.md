@@ -48,7 +48,7 @@ Nomor yang tidak ada di tabel sudah dikoreksi di dokumen acuan pada 17 Des 2026 
 | No | Yang kurang | Default sementara |
 |---|---|---|
 | 16 | Identitas pajak pihak:<br>• `SUPPLIER` hanya punya `tax_id` berisi NPWP, padahal pemasok bisa perorangan (A6, FR-PU-018)<br>• `CUSTOMER` punya `national_id`, tetapi `tax_id` juga boleh berisi NIK<br>• Belum ada kode OPS-VAL untuk format NPWP 16 digit, NIK, dan NITKU 22 digit (R-34.6) | Tambah `SUPPLIER.national_id`. `tax_id` hanya untuk NPWP. Kode validasi diminta ke System Analyst, jangan dibuat sendiri |
-| 17 | Draft pelanggan dan pemasok (FR-MD-009, R-34.13, P1): tidak ada parameter yang mengizinkannya di DOC-10 §2.R, dan tidak ada kolom status draft di DOC-20. Ikut tidaknya di modul persetujuan masih terbuka (OQ-WF-02) | Jangan dibangun di M12. Pihak baru hanya dibuat pengelola master |
+| 17 | Draft pelanggan dan pemasok (FR-MD-009, R-34.13, P1): tidak ada parameter yang mengizinkannya di DOC-10 §2.R, dan tidak ada kolom status draft di DOC-20. Draft pelanggan dan pemasok tetap P1, di luar modul workflow go-live (DOC-24 §18) | Jangan dibangun di M12. Pihak baru hanya dibuat pengelola master |
 | 18 | Harga beli per kota (FR-PU-019, P0, M17): `ITEM_PRICE` tidak punya kota, dan master kota belum ada di DOC-19. DOC-18 hanya mencatat "perlu master kota" | Bangun `ITEM_PRICE` tanpa kota. Modelkan bersama M17 |
 | 19 | Template impor:<br>• DOC-10 §4.5 langkah C6 memuat Payment Terms, Mode of Payment, dan template pajak lewat SCR-57, tetapi templatenya tidak ada di §3.12–§3.19<br>• Kolom `legacy_code` di template Item (§3.15) tidak punya tempat di `ITEM` | Ketiganya diisi manual di SCR-58. `legacy_code` disimpan di laporan impor saja |
 

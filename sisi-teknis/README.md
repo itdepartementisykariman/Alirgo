@@ -10,25 +10,25 @@ Dokumen teknis Alirgo untuk developer. Dokumen bisnis (alur, aturan, hasil meeti
 
 ## Status modul
 
-Angka di tabel adalah jumlah bagian di tiap modul. Dari 87 bagian, 32 siap dibangun, 31 sebagian, dan 24 ditahan. Rinciannya ada di tabel **Kesiapan per bagian** di tiap `spec.md`.
+Angka di tabel adalah jumlah bagian di tiap modul. Dari 87 bagian, 32 siap dibangun, 37 sebagian, dan 18 ditahan. Rinciannya ada di tabel **Kesiapan per bagian** di tiap `spec.md`.
 
 | Modul | Milestone | Siap | Sebagian | Ditahan | Penahan utama | Buka |
 |---|---|---|---|---|---|---|
 | Platform: audit, bahasa, dan akses dukungan | M0 | 1 | 2 | 0 | Kolom kode pesan di audit, rancangan akses dukungan | [spec](modul/platform/spec.md) · [data](modul/platform/data.md) · [terbuka](modul/platform/terbuka.md) |
 | Fondasi: login, setup awal, PT, tahun buku, dan akses user | M1 | 5 | 1 | 1 | [ADR-001](keputusan/ADR-001_Isolasi-Tenant.md), [ADR-008](keputusan/ADR-008_Login-dan-IAM.md) | [spec](modul/fondasi/spec.md) · [data](modul/fondasi/data.md) · [terbuka](modul/fondasi/terbuka.md) |
-| Akun, Cost Center, dimensi, dan penomoran | M2, M6 | 1 | 4 | 0 | Master Cabang (TA-17), template COA grup (QD-016) | [spec](modul/akun-dimensi/spec.md) · [data](modul/akun-dimensi/data.md) · [terbuka](modul/akun-dimensi/terbuka.md) |
-| Struktur organisasi dan PT baru | M9 | 2 | 1 | 1 | Master Cabang (TA-17), bentuk template PT (QD-016) | [spec](modul/organisasi/spec.md) · [data](modul/organisasi/data.md) · [terbuka](modul/organisasi/terbuka.md) |
-| Voucher, persetujuan, dan posting | M3, M4 | 3 | 3 | 1 | [ADR-007](keputusan/ADR-007_Model-Persetujuan.md), daftar penyetuju (OQ-FIN-10) | [spec](modul/voucher/spec.md) · [data](modul/voucher/data.md) · [terbuka](modul/voucher/terbuka.md) |
-| Laporan dan dashboard | M5, M10 | 2 | 2 | 0 | Data dari M6 dan M11, Master Cabang (TA-17) | [spec](modul/laporan/spec.md) · [data](modul/laporan/data.md) · [terbuka](modul/laporan/terbuka.md) |
-| Saldo awal dan tutup buku | M7 | 0 | 2 | 0 | Kolom template saldo awal, cara menutup tahun buku (GAP-01) | [spec](modul/tutup-buku/spec.md) · [data](modul/tutup-buku/data.md) · [terbuka](modul/tutup-buku/terbuka.md) |
+| Akun, Cost Center, dimensi, dan penomoran | M2, M6 | 1 | 4 | 0 | Master Cabang (HD-08), template COA grup (QD-016) | [spec](modul/akun-dimensi/spec.md) · [data](modul/akun-dimensi/data.md) · [terbuka](modul/akun-dimensi/terbuka.md) |
+| Struktur organisasi dan PT baru | M9 | 2 | 2 | 0 | Master Cabang (HD-08), bentuk template PT (QD-016) | [spec](modul/organisasi/spec.md) · [data](modul/organisasi/data.md) · [terbuka](modul/organisasi/terbuka.md) |
+| Voucher, persetujuan, dan posting | M3, M4 | 3 | 4 | 0 | Tabel `WORKFLOW_*` belum masuk ERD ([ADR-007](keputusan/ADR-007_Model-Persetujuan.md)), Master Cabang (HD-08) | [spec](modul/voucher/spec.md) · [data](modul/voucher/data.md) · [terbuka](modul/voucher/terbuka.md) |
+| Laporan dan dashboard | M5, M10 | 2 | 2 | 0 | Data dari M6 dan M11, Master Cabang (HD-08) | [spec](modul/laporan/spec.md) · [data](modul/laporan/data.md) · [terbuka](modul/laporan/terbuka.md) |
+| Saldo awal dan tutup buku | M7 | 0 | 2 | 0 | Kolom template saldo awal, kebutuhan jurnal penutup tahun belum ditulis (GAP-01) | [spec](modul/tutup-buku/spec.md) · [data](modul/tutup-buku/data.md) · [terbuka](modul/tutup-buku/terbuka.md) |
 | Integrasi dan rekonsiliasi transaksi | M8 | 0 | 2 | 0 | Daftar sistem luar (Q-005), data pembanding rekonsiliasi | [spec](modul/integrasi/spec.md) · [data](modul/integrasi/data.md) · [terbuka](modul/integrasi/terbuka.md) |
 | Rekening bank dan rekonsiliasi | M11 | 2 | 1 | 2 | Contoh file CSV bank, model kas kecil (TA-18) | [spec](modul/bank/spec.md) · [data](modul/bank/data.md) · [terbuka](modul/bank/terbuka.md) |
 | Master data operasional | M12 | 5 | 3 | 1 | Akun per Item Group, sumber impor selain GFC | [spec](modul/master-data/spec.md) · [data](modul/master-data/data.md) · [terbuka](modul/master-data/terbuka.md) |
-| Stok, opname, dan valuasi | M13, M16 | 4 | 2 | 2 | [ADR-007](keputusan/ADR-007_Model-Persetujuan.md) untuk opname | [spec](modul/stok/spec.md) · [data](modul/stok/data.md) · [terbuka](modul/stok/terbuka.md) |
-| Pembelian | M14 | 1 | 3 | 2 | [ADR-007](keputusan/ADR-007_Model-Persetujuan.md) untuk semua langkah setuju | [spec](modul/pembelian/spec.md) · [data](modul/pembelian/data.md) · [terbuka](modul/pembelian/terbuka.md) |
-| Penjualan | M15 | 4 | 2 | 4 | [ADR-007](keputusan/ADR-007_Model-Persetujuan.md), pengakuan pendapatan sebelum kirim (OQ-FIN-35) | [spec](modul/penjualan/spec.md) · [data](modul/penjualan/data.md) · [terbuka](modul/penjualan/terbuka.md) |
-| Faktur dan pembayaran | M14, M15 | 2 | 3 | 6 | Daftar penyetuju (OQ-FIN-10), OQ-FIN-35, properti (TA-24) | [spec](modul/faktur-pembayaran/spec.md) · [data](modul/faktur-pembayaran/data.md) · [terbuka](modul/faktur-pembayaran/terbuka.md) |
-| SPK dan Voucher Pengeluaran | M17 | **Ditahan seluruhnya** |  |  | Rancangan layar dan tabel belum ada, [ADR-007](keputusan/ADR-007_Model-Persetujuan.md) | [spec](modul/spk-pengeluaran/spec.md) · [data](modul/spk-pengeluaran/data.md) · [terbuka](modul/spk-pengeluaran/terbuka.md) |
+| Stok, opname, dan valuasi | M13, M16 | 4 | 3 | 1 | Tabel workflow untuk persetujuan opname | [spec](modul/stok/spec.md) · [data](modul/stok/data.md) · [terbuka](modul/stok/terbuka.md) |
+| Pembelian | M14 | 1 | 4 | 1 | Tabel workflow, master Jenis Biaya (TA-09) | [spec](modul/pembelian/spec.md) · [data](modul/pembelian/data.md) · [terbuka](modul/pembelian/terbuka.md) |
+| Penjualan | M15 | 4 | 3 | 3 | Konfirmasi uang muka sebelum kirim (OQ-FIN-35), properti (TA-24) | [spec](modul/penjualan/spec.md) · [data](modul/penjualan/data.md) · [terbuka](modul/penjualan/terbuka.md) |
+| Faktur dan pembayaran | M14, M15 | 2 | 4 | 5 | Konfirmasi OQ-FIN-35 dan properti (TA-24) | [spec](modul/faktur-pembayaran/spec.md) · [data](modul/faktur-pembayaran/data.md) · [terbuka](modul/faktur-pembayaran/terbuka.md) |
+| SPK dan Voucher Pengeluaran | M17 | **Ditahan seluruhnya** |  |  | Rancangan layar dan tabel belum ada, DP dan retensi (TA-06) | [spec](modul/spk-pengeluaran/spec.md) · [data](modul/spk-pengeluaran/data.md) · [terbuka](modul/spk-pengeluaran/terbuka.md) |
 
 | Status | Arti |
 |---|---|
@@ -44,7 +44,7 @@ Urutan dan ketergantungan antar-milestone ada di [Panduan Engineering](arsitektu
 |---|---|
 | [modul](modul) | Satu folder per modul: `spec.md` (apa yang dibangun), `data.md` (tabel dan constraint), `terbuka.md` (yang belum pasti) |
 | [keputusan](keputusan/README.md) | Keputusan arsitektur (ADR), satu file per keputusan |
-| [arsitektur](arsitektur) | Panduan engineering, blueprint dan tech stack, diagram sistem, usulan modul workflow |
+| [arsitektur](arsitektur) | Panduan engineering, blueprint dan tech stack, diagram sistem, rancangan modul workflow |
 | [acuan](acuan/README.md) | Dokumen sumber: spesifikasi lengkap, ERD, dan mockup |
 | [arsip](arsip) | Analisis ERP grup yang lama dan integrasi GFC. Latar belakang, bukan acuan rancangan |
 

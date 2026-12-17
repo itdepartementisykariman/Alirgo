@@ -6,7 +6,7 @@ Semua yang belum pasti di modul ini. Butir yang harus dijawab Finance dan Manaje
 
 | No | Pertanyaan | Yang tertahan | Perlu sebelum | Pemilik |
 |---|---|---|---|---|
-| 1 | **Unit Bisnis memakai node BU di `ORG_UNIT`, atau master tersendiri? Master Cabang perlu tingkat Area? Apakah Cabang masuk template schema dan grain `ACCOUNT_BALANCE`?** (TA-17, HD-08, DOC-12 §11.2). DOC-10 CFG-F03 mengusulkan Master Unit Bisnis tersendiri. DOC-17 §3.1 mengusulkan nilainya diturunkan dari project bila memakai node BU. | Hanya Master Cabang dan Unit Bisnis. Pohon ORG, BU, dan Project tidak tertahan | M6 dan M9 | Finance + Accounting + System Analyst |
+| 1 | **Master Cabang perlu dimodelkan seperti apa?** (HD-08). Ikut menunggu: apakah Cabang masuk template schema dan grain `ACCOUNT_BALANCE` (DOC-12 §11.2). Sudah dijawab 17 Des 2026 (DOC-25 K14): Unit Bisnis = node BU di `ORG_UNIT`, dan pengelompokan cabang per area menyusul setelah go-live | Hanya Master Cabang. Pohon ORG, BU, dan Project tidak tertahan | M6 dan M9 | System Analyst + Engineering |
 | 2 | **Template PT grup disimpan di mana: tabel template tersendiri, atau satu Company acuan?** (QD-016, **Perlu konfirmasi**). Yang ada baru kolom `COMPANY.template_code`. | Langkah 2 wizard dan layar penyusun template (DOC-10 §4.2 A7) | Bagian B dimulai | Belum ditetapkan di DOC |
 
 ## 2. Ketergantungan antar-milestone
@@ -32,10 +32,10 @@ Nomor yang tidak ada di tabel sudah dikoreksi di dokumen acuan pada 17 Des 2026 
 
 | No | Topik | Dokumen A | Dokumen B | Default sementara |
 |---|---|---|---|---|
-| 5 | Pemegang `group_param.manage` | DOC-09 §3.3, DOC-22 §E.4: `FIN_ADMIN` | DOC-10 §2.J dan §7.2 no. 23: `GROUP_TREASURY`, ditutup 7 Des 2026 sebagai penerapan usulan. DOC-10 §4.2 A4 menambahkan Finance Controller grup | `FIN_ADMIN` lewat seed yang mudah diubah. Masih terbuka di DOC-22 F-09 dan DOC-09 GAP-12 |
+| 5 | Pemegang `group_param.manage` | DOC-09 §3.3, DOC-22 §E.4: `FIN_ADMIN` | DOC-10 §2.J dan §7.2 no. 23: `GROUP_TREASURY`, ditutup 7 Des 2026 sebagai penerapan usulan. DOC-10 §4.2 A4 menambahkan Finance Controller grup | Sudah diputuskan 17 Des 2026 (DOC-25 K8): `FIN_ADMIN`, departemen Finance. DOC-10 sudah disamakan |
 | 6 | Cakupan wizard | DOC-09 FD-23: enam langkah termasuk kalender, rekening, dan penugasan. PT langsung `ACTIVE` bila lengkap | DOC-11 SOP-23, DOC-10 §4.3 B1–B7: SCR-34 hanya menyalin template dan menghasilkan `DRAFT`. Sisanya di layar masing-masing, aktivasi di SCR-02 | Wizard selesai dengan status `DRAFT`. Langkah 3–6 membuka layar yang sama, bukan form kedua |
 | 7 | Rekening atau penugasan dulu | DOC-09 FD-23, DOC-11 SOP-23, DOC-10 §4.3 B5–B6: rekening dulu, lalu penugasan | DOC-09 FD-25, DOC-10 §3.10: project pemakai rekening harus sudah ditugaskan ke PT itu | Penugasan dulu, atau simpan keduanya dalam satu transaksi |
-| 9 | Cara sistem memberi hak setuju ke DBO | Sudah seragam (17 Des 2026): DBO menyetujui dokumen BU atau project yang dipegangnya (BR-019, D-ORG-19) | Belum ada jawaban: FD-09 hanya mengenal scope Company (DOC-24 WF-GAP-09) | Simpan scope `ORG_UNIT` untuk DBO di M9. Jalur persetujuannya menunggu OQ-WF-01 |
+| 9 | Cara sistem memberi hak setuju ke DBO | Sudah seragam (17 Des 2026): DBO menyetujui dokumen BU atau project yang dipegangnya (BR-019, D-ORG-19) | FD-09 hanya mengenal scope Company (DOC-24 WF-GAP-09) | Simpan scope `ORG_UNIT` untuk DBO di M9. Jalur persetujuannya memakai `scope_basis` BU atau PROJECT di modul workflow (DOC-24 §11.1, DOC-25 K5) |
 | 10 | Tempat menyimpan CFG-P07 | DOC-09 FD-24, FR-052: CFG-P07 termasuk parameter grup, dengan tanggal berlaku | DOC-06 §5.10: `GROUP_PARAMETER` tidak punya kolom untuk tarif PPN. DOC-10 §4.2 A4 hanya menyebut CFG-P01–P06 | Tabel tarif tersendiri dengan `valid_from`. Minta System Analyst memperbarui ERD |
 
 ## 4. Yang belum ada di dokumen

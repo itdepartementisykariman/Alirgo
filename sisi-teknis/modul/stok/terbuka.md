@@ -8,9 +8,16 @@ Kunci saldo dan valuasi (item + gudang + project, BR-OPS-004) sudah diperiksa: D
 
 | No | Pertanyaan | Yang tertahan | Perlu sebelum | Pemilik |
 |---|---|---|---|---|
-| 1 | Persetujuan opname disimpan di mana: tabel persetujuan yang ada, atau modul workflow DOC-24? (OQ-WF-01, OQ-WF-02, DOC-12 §11.2). Saat ini tidak ada yang menampungnya: `DOCUMENT_APPROVAL` hanya untuk MR, PO, SO, PI, dan PE, tanpa langkah verifikasi (WF-GAP-11) | Verifikasi, persetujuan, dan posting opname, serta persetujuan Opening. Jangan membangun tabel `WORKFLOW_*` sebagai rancangan final | M16 | Product Owner + System Analyst + Engineering Lead |
-| 2 | Berapa ambang selisih opname yang naik ke Controller atau Direksi? (TA-07a, CFG-ST08) | Hanya nilainya. Parameter boleh kosong, dan selama kosong cukup satu penyetuju (R-39.6) | M16 | Finance, Accounting |
 | 3 | Seberapa sering opname per gudang? (CFG-ST05, DOC-10 §7.2 no. 36). Tidak ada nilai usulan di dokumen mana pun | Jadwal dan pengingat opname. Opname yang dibuat manual tidak tertahan | UAT | Kepala Gudang + Controller |
+
+### Sudah dijawab (17 Des 2026)
+
+Jawabannya dicatat di DOC-25 §5.1 (kode K). Nomor lama dipertahankan agar rujukan tetap berlaku.
+
+| No | Keputusan | Yang masih perlu dikerjakan |
+|---|---|---|
+| 1 | Persetujuan opname memakai modul workflow DOC-24, WFT-07 (K5) | Masukkan tabel `WORKFLOW_*` ([DOC-24](../../arsitektur/Usulan-Modul-Workflow_DOC-24.md) §11) ke ERD. Apakah Stock Entry ikut disetujui masih terbuka (OQ-WF-02) |
+| 2 | Ambang selisih opname adalah isian CFG-ST08 (TA-07a, K17) | Bila kosong, cukup satu penyetuju (R-39.6) |
 
 ## 2. Ketergantungan antar-milestone
 
@@ -43,14 +50,14 @@ Nomor yang tidak ada di tabel sudah dikoreksi di dokumen acuan pada 17 Des 2026 
 |---|---|---|---|---|
 | 8 | Kepala gudang yang membuat jadwal opname | Sudah seragam (17 Des 2026): penghitung tidak boleh memverifikasi atau menyetujui (DOC-25 A10, OPS-SOD-05) | Belum ada jawaban: bolehkah kepala gudang yang membuat jadwal (SOP-32) ikut memverifikasi. Di OPS-SOD-05 ditulis sebagai **Usulan** | Boleh, selama bukan ia yang mengisi qty hitung. Simpan pembuat jadwal dan penghitung terpisah |
 | 11 | Letak alasan selisih | R-39.2 dan SOP-32 langkah 4: per baris | DOC-20: alasan dan akun selisih hanya di header `STOCK_RECONCILIATION` | Tambah alasan per baris. Akun mengikuti alasan baris |
-| 12 | Status dokumen | DOC-20: `DRAFT`, `SUBMITTED`, `CANCELLED` | DOC-18 BR-OPS-026: ada "Menunggu Persetujuan", juga untuk Stock Entry. DOC-24 WFT-07 dan AC-ST-009c: Pending Verification, Pending Approval, Pending Level 2 Approval, Approved | Status dokumen sesuai DOC-20, status persetujuan disimpan terpisah (butir 1). Stock Entry tanpa persetujuan sampai OQ-WF-02 dijawab |
+| 12 | Status dokumen | DOC-20: `DRAFT`, `SUBMITTED`, `CANCELLED` | DOC-18 BR-OPS-026: ada "Menunggu Persetujuan", juga untuk Stock Entry. DOC-24 WFT-07 dan AC-ST-009c: Pending Verification, Pending Approval, Pending Level 2 Approval, Approved | Status dokumen sesuai DOC-20, status persetujuan disimpan di modul workflow (butir 1). Stock Entry tanpa persetujuan sampai OQ-WF-02 dijawab |
 | 14 | Yang boleh diubah repost | R-40.6: repost tidak mengubah SLE nilai | DR-OPS-014, DR-OPS-018, D-OPS-DM-10: kolom turunan SLE ditulis ulang oleh job repost | Kolom fakta tetap, kolom turunan ditulis ulang. GL lama tidak diubah (BR-OPS-022) |
 
 ## 4. Yang belum ada di dokumen
 
 | No | Yang kurang | Default sementara |
 |---|---|---|
-| 19 | `STOCK_RECONCILIATION` belum punya kolom untuk verifikator dan penyetuju (DOC-12 §11.3, DOC-25 §8), penghitung, gudang, jam snapshot, opsi pembekuan, dan hitung buta, padahal semuanya field utama di FD-39 | Tambah kolomnya. Verifikator dan penyetuju menunggu butir 1 |
+| 19 | `STOCK_RECONCILIATION` belum punya kolom untuk verifikator dan penyetuju (DOC-12 §11.3, DOC-25 §8), penghitung, gudang, jam snapshot, opsi pembekuan, dan hitung buta, padahal semuanya field utama di FD-39 | Tambah kolomnya. Verifikator dan penyetuju disimpan di modul workflow (butir 1) |
 | 20 | Repost yang mengenai periode tertutup:<br>• Koreksinya lewat penyesuaian di periode berjalan (R-40.7), tetapi tidak ada cara menutup permintaan yang Gagal, sedangkan CL-10 menahan tutup buku selama masih ada yang Gagal<br>• CL-10 tidak memeriksa repost Antre dan Berjalan, sedangkan DOC-17 §12 menyarankan tutup buku ditahan juga<br>• Tanggal voucher penyesuaian masih **Asumsi** (R-40.6) | Tambah aksi "Tandai sudah dikoreksi" dengan alasan dan rujukan voucher. CL-10 juga menolak Antre dan Berjalan. Tanggal voucher mengikuti dokumen terdampak |
 | 21 | FR-ST-008 dan FR-ST-015 tidak punya kriteria uji di DOC-03. DOC-18 §6.4 punya masing-masing satu: barang di transit tampil di gudang transit PT asal; serial yang sudah terkirim ditolak OPS-VAL-030 | Pakai kriteria DOC-18. Keduanya P2 |
 | 22 | Aturan yang masih **Asumsi**: transaksi setelah jam snapshot tanpa pembekuan (R-39.5), batas pemakaian Opening (R-39.8; SOP-32 hanya menyebut item dan gudang, tanpa project), dan voucher stok hanya dikoreksi dari dokumen sumber (R-41.9) | Ikuti asumsinya. Opening diperiksa per item + gudang + project |

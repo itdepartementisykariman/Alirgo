@@ -4,22 +4,22 @@
 
 | Atribut | Nilai |
 |---|---|
-| Status | Draft usulan untuk review Product Owner, Finance, dan Engineering. **Belum disetujui**; butir bertanda **Usulan** atau **Perlu konfirmasi** belum boleh dibangun sebagai aturan final. Sampai OQ-WF-01 diputuskan, tabel WORKFLOW_* (§11) dan template WFT (§10) juga belum boleh dibangun sebagai rancangan final (lihat catatan untuk Engineering di bawah dan DOC-12 §11) |
-| Versi | 0.6.2 |
+| Status | Draft untuk review Finance dan Engineering. **Modul ini dipilih untuk go-live pada 17 Des 2026** (OQ-WF-01 ditutup, DOC-25 K5; keputusan System Analyst, dapat dikoreksi Product Owner). Butir bertanda **Usulan** atau **Perlu konfirmasi** belum boleh dibangun sebagai aturan final |
+| Versi | 0.7 |
 | Tanggal | 17 Desember 2026 |
 | Penyusun | Business Analyst / Functional Consultant |
-| Sumber | [DOC-09 FSD](../acuan/spesifikasi/Spesifikasi-Fungsional_DOC-09.md) (FD-09, §3.1–§3.4, §6–§8); [DOC-18](../acuan/spesifikasi/Kebutuhan-Modul-Operasional_DOC-18.md) (§7, §10); [DOC-06 ERD](../acuan/erd/Model-Data-Accounting_DOC-06.md) (SA-4, §7.1); [DOC-20](../acuan/erd/Model-Data-Operasional_DOC-20.md) (DOCUMENT_APPROVAL, DR-OPS-006); [DOC-10 Workbook](https://github.com/itdepartementisykariman/Alirgo/blob/amal-business-proses/sisi-bisnis/panduan/Buku-Kerja-Konfigurasi_DOC-10.md) (CFG-H, CFG-PU, CFG-SL); [DOC-22](../acuan/spesifikasi/Peta-Menu-dan-Hak-Akses_DOC-22.md) (F-05); [DOC-23](https://github.com/itdepartementisykariman/Alirgo/blob/amal-business-proses/sisi-bisnis/hasil-meeting/Review-Proses-Finance_DOC-23.md); [DOC-17](Blueprint-dan-Tech-Stack_DOC-17.md) (K8, T5); [DOC-25](https://github.com/itdepartementisykariman/Alirgo/blob/amal-business-proses/sisi-bisnis/hasil-meeting/Keputusan-dan-Pertanyaan-Terbuka_DOC-25.md) (§5.1 A10, B6, K1–K4); [DOC-26](https://github.com/itdepartementisykariman/Alirgo/blob/amal-business-proses/sisi-bisnis/hasil-meeting/Notulen-Procurement-15-Des-2026_DOC-26.md) (§6) |
+| Sumber | [DOC-09 FSD](../acuan/spesifikasi/Spesifikasi-Fungsional_DOC-09.md) (FD-09, §3.1–§3.4, §6–§8); [DOC-18](../acuan/spesifikasi/Kebutuhan-Modul-Operasional_DOC-18.md) (§7, §10); [DOC-06 ERD](../acuan/erd/Model-Data-Accounting_DOC-06.md) (SA-4, §7.1); [DOC-20](../acuan/erd/Model-Data-Operasional_DOC-20.md) (DOCUMENT_APPROVAL, DR-OPS-006); [DOC-10 Workbook](https://github.com/itdepartementisykariman/Alirgo/blob/amal-business-proses/sisi-bisnis/panduan/Buku-Kerja-Konfigurasi_DOC-10.md) (CFG-H, CFG-PU, CFG-SL); [DOC-22](../acuan/spesifikasi/Peta-Menu-dan-Hak-Akses_DOC-22.md) (F-05); [DOC-23](https://github.com/itdepartementisykariman/Alirgo/blob/amal-business-proses/sisi-bisnis/hasil-meeting/Review-Proses-Finance_DOC-23.md); [DOC-17](Blueprint-dan-Tech-Stack_DOC-17.md) (K8, T5); [DOC-25](https://github.com/itdepartementisykariman/Alirgo/blob/amal-business-proses/sisi-bisnis/hasil-meeting/Keputusan-dan-Pertanyaan-Terbuka_DOC-25.md) (§5.1 A10, B6, K1–K9); [DOC-26](https://github.com/itdepartementisykariman/Alirgo/blob/amal-business-proses/sisi-bisnis/hasil-meeting/Notulen-Procurement-15-Des-2026_DOC-26.md) (§6) |
 | Referensi pola | Frappe/ERPNext Workflow: [docs.frappe.io/erpnext/workflows](https://docs.frappe.io/erpnext/workflows) dan [docs.frappe.io/erpnext/workflow-actions](https://docs.frappe.io/erpnext/workflow-actions), dibaca 10 Des 2026 |
 | Dokumen turunan | Setelah disetujui: FSD, ERD SA-4, DOC-20, Workbook, DOC-22, SOP, Handover, User Stories, RTM (§17) |
 
 > Dokumen ini merancang **satu modul workflow yang dapat dikonfigurasi** untuk semua proses persetujuan dokumen, dengan Workflow Frappe/ERPNext sebagai acuan. Aplikasi ini **tidak** memakai framework Frappe (DOC-17 K8). Frappe dipakai sebagai acuan perilaku, sama seperti ERPNext dipakai sebagai acuan perilaku akuntansi.
 
-> **Catatan untuk Engineering (17 Des 2026).** OQ-WF-01 belum diputuskan: go-live memakai modul ini (tabel WORKFLOW_*) atau tabel approval yang sudah ada, yaitu APPROVAL_RULE/REQUEST/ACTION (DOC-06) untuk voucher dan DOCUMENT_APPROVAL (DOC-20) untuk dokumen operasional. Selama keputusan itu belum ada, **jangan membangun tabel WORKFLOW_* maupun template WFT sebagai rancangan final**. Dokumen berikut belum punya wadah penyimpanan persetujuan di kedua model (WF-GAP-11), sehingga persetujuannya belum dapat dibangun dengan model mana pun:
+> **Catatan untuk Engineering (17 Des 2026, diperbarui).** Go-live memakai modul ini (`WORKFLOW_*`) untuk voucher dan dokumen operasional. `APPROVAL_RULE`/`REQUEST`/`ACTION` (DOC-06) dan `DOCUMENT_APPROVAL` (DOC-20) digantikan dan tidak dibangun. Sebelum dibangun, `WORKFLOW_*` (§11) perlu masuk ke ERD DOC-06 dan FSD (§17). Dokumen berikut hanya dapat ditampung modul ini (WF-GAP-11):
 >
 > - Voucher Pengeluaran (WFT-08): diketahui, verifikasi, otorisasi.
 > - SPK (WFT-SPK belum dirancang): Kepala Procurement, SPK_APPROVER, dan GROUP_DIRECTOR bila ≥ CFG-PU07.
 > - Stock Reconciliation (WFT-07): verifikasi kepala gudang dan persetujuan berjenjang.
-> - Pengeluaran non-PO jenis biaya (WFT-05): dua tingkat SPV → DBO dengan scope BU/project.
+> - Pengeluaran non-PO jenis biaya (WFT-05) dan Purchase Request HO (WFT-02): SPV → DBO, atau SPV → Manager departemen untuk HO.
 >
 > Status butir yang memblokir build ada di DOC-12 §11.
 
@@ -36,8 +36,8 @@
   - Efek akuntansi (nomor, stok, GL) tetap dijalankan layanan domain.
   - Definisi workflow diberi versi agar dokumen yang sedang berjalan tidak terganggu.
 - **Keputusan yang diperlukan** sebelum isi dokumen ini masuk ke FSD:
-  - OQ-WF-01: apakah approval voucher disatukan ke modul ini.
-  - OQ-WF-02: dokumen mana yang masuk baseline.
+  - OQ-WF-01: **ditutup 17 Des 2026**: ya, voucher dan dokumen operasional memakai modul ini (DOC-25 K5).
+  - OQ-WF-02: baseline = §10.1; sisa: Stock Entry dan impor saldo awal GL.
   - OQ-WF-03: **diubah 15 Des 2026 (DOC-26):** PO dua tingkat (SPV, Kepala Procurement ≥ `CFG-PU10`); `CFG-PU07` = Rp 50.000.000 kini ambang SPK (Pak Gun sebagai penyetuju tambahan).
   - OQ-WF-05: apakah persetujuan dari email diizinkan.
 
@@ -85,8 +85,8 @@
 | WF-GAP-07 | Delegasi (CFG-H06, P1), recall (FDD-04, P1), serta SLA dan pengingat belum dirancang | Antrean macet bila penyetuju cuti; siklus bayar harian berisiko terlambat | P1 di modul ini (FR-WF-020–FR-WF-023) |
 | WF-GAP-08 | Kebutuhan baru: Payment Request per kategori (BREQ-027), approval perubahan lahan/unit (BREQ-030), draft pelanggan/pemasok baru (FR-MD-009) | Tiap kebutuhan akan menambah alur di kode | Cukup tambah definisi workflow |
 | WF-GAP-09 | DBO mengajukan dan menyetujui untuk BU/project yang dipegangnya (D-ORG-19), sedangkan FD-09 hanya mengenal scope Company | Penyetuju tidak dapat dibatasi per project | Scope penyetuju per transisi (D-WF-04) |
-| WF-GAP-10 | Penyetuju pengeluaran non-PO jenis biaya: SPV pengaju lalu DBO (DOC-25 K4, 16 Des 2026; menggantikan "area cabang" dari TA-09b). Langkah DBO memakai scope BU/project yang sudah ada (D-ORG-19); penyetuju **SPV pengaju** belum punya role atau sumber data atasan | Langkah SPV pada WFT-05 belum dapat dikonfigurasi | Sementara: role penyetuju seperti alur departemen lain; jangka panjang: jenis penyetuju "atasan pengaju" dari master karyawan/struktur organisasi (OQ-WF-09). Scope Cabang tidak lagi diperlukan untuk rute ini |
-| WF-GAP-11 | Dokumen yang belum punya wadah penyimpanan persetujuan di kedua model (17 Des 2026). APPROVAL_RULE/REQUEST/ACTION hanya untuk voucher (`voucher_id`). `document_type` DOCUMENT_APPROVAL hanya MR, PO, SO, PI, PE, tanpa scope BU/project/Grup dan tanpa langkah verifikasi. Akibatnya Voucher Pengeluaran, SPK, Stock Reconciliation (verifikasi dan persetujuan), dan persetujuan dua tingkat non-PO jenis biaya (SPV → DBO) belum tertampung | Persetujuan dokumen tersebut belum dapat dibangun dengan model mana pun; DOC-12 §11 | Diselesaikan bersama OQ-WF-01: bila modul workflow dipakai, cukup template WFT; bila model lama dipertahankan, DOCUMENT_APPROVAL perlu diperluas (jenis dokumen baru, scope BU/project/Grup, langkah verifikasi dan mengetahui) |
+| WF-GAP-10 | Penyetuju departemen. Diputuskan 17 Des 2026 (DOC-25 K7): HO = staf → SPV → Manager departemen; BU = staf → SPV/PM → DBO. Role `DEPT_SUPERVISOR` dan `DEPT_MANAGER` (nama **Usulan**, dapat diubah) | `scope_basis` belum mengenal departemen | Tambahkan `scope_basis` COST_CENTER (§11.1, **Usulan**): penyetuju hanya melihat pengajuan Cost Center departemennya |
+| WF-GAP-11 | Dokumen yang belum punya wadah penyimpanan persetujuan di kedua model (17 Des 2026). APPROVAL_RULE/REQUEST/ACTION hanya untuk voucher (`voucher_id`). `document_type` DOCUMENT_APPROVAL hanya MR, PO, SO, PI, PE, tanpa scope BU/project/Grup dan tanpa langkah verifikasi. Akibatnya Voucher Pengeluaran, SPK, Stock Reconciliation (verifikasi dan persetujuan), dan persetujuan dua tingkat non-PO jenis biaya (SPV → DBO) belum tertampung | Persetujuan dokumen tersebut belum dapat dibangun dengan model mana pun; DOC-12 §11 | Selesai dengan dipilihnya modul workflow (17 Des 2026); sisanya template WFT-SPK yang belum dirancang |
 
 ## 4. Acuan Frappe dan penyesuaiannya
 
@@ -128,7 +128,7 @@ Dari dua halaman dokumentasi yang dibaca:
 
 | ID | Usulan | Alternatif | Alasan | Status |
 |---|---|---|---|---|
-| D-WF-01 | Satu modul workflow untuk voucher dan dokumen operasional; APPROVAL_RULE/REQUEST/ACTION dan DOCUMENT_APPROVAL digantikan | Pertahankan FD-09 untuk voucher; modul baru hanya untuk dokumen operasional | Satu logika SoD, satu Inbox, satu audit. Payment Request nanti melintasi dokumen dan voucher | **Perlu konfirmasi** (OQ-WF-01) |
+| D-WF-01 | Satu modul workflow untuk voucher dan dokumen operasional; APPROVAL_RULE/REQUEST/ACTION dan DOCUMENT_APPROVAL digantikan | Pertahankan FD-09 untuk voucher; modul baru hanya untuk dokumen operasional | Satu logika SoD, satu Inbox, satu audit. Payment Request nanti melintasi dokumen dan voucher | **Diputuskan 17 Des 2026** (OQ-WF-01 ditutup, DOC-25 K5) |
 | D-WF-02 | Workflow mengatur **siapa dan kapan**; layanan domain mengatur **apa yang terjadi** (validasi, nomor, stok, GL). Transisi yang mengubah status inti memanggil layanan domain dalam satu transaksi database | Workflow menjalankan semua efek | Integritas akuntansi tidak bergantung pada konfigurasi (FD-10 R-10.1) | Usulan |
 | D-WF-03 | Syarat transisi terstruktur: `field operator nilai`, digabung dengan SEMUA atau SALAH SATU. Field hanya dari daftar per jenis dokumen yang ditetapkan engineering | Ekspresi kode seperti Frappe | Tidak ada eksekusi kode dari konfigurasi; mudah diuji | Usulan |
 | D-WF-04 | Hak bertindak = aktor pada transisi (§11.1) **dan** scope: PT dokumen (default), Project dokumen, BU induk project, atau Grup (tenant) untuk role scope Grup seperti SPK_APPROVER dan GROUP_DIRECTOR. Role pada node induk berlaku untuk turunannya | Role per PT saja (FD-09) | DBO menyetujui untuk BU/project yang dipegangnya (D-ORG-19) | Usulan |
@@ -142,10 +142,10 @@ Dari dua halaman dokumentasi yang dibaca:
 
 | Aktor | Peran di modul workflow | Permission (baru ditandai *) |
 |---|---|---|
-| Finance Administrator (`FIN_ADMIN`) | Menyusun, menguji, dan menerbitkan workflow untuk PT; mengelola master state dan aksi | `workflow.manage`*; menggantikan `approval_rule.manage` bila D-WF-01 disetujui |
+| Finance Administrator (`FIN_ADMIN`) | Menyusun, menguji, dan menerbitkan workflow untuk PT; mengelola master state dan aksi | `workflow.manage`*; menggantikan `approval_rule.manage` |
 | Tenant Administrator (`TENANT_ADMIN`) | Menerbitkan workflow default grup. Tidak otomatis memegang permission keuangan (SOD-04) | `workflow.manage`* (scope grup) |
 | Pengaju (ACCOUNTANT; FINANCE_OFFICER untuk Payment Entry dan Voucher Pengeluaran non-PO; PURCHASE_USER; PURCHASE_SUPERVISOR; SALES_USER; STOCK_USER; pemegang `direct_purchase.create` (DOC-18 §3.3); DBO sebagai staf) | Membuat dokumen dan menjalankan aksi Submit, Revise, Cancel | `*.create` dan `*.submit` modul terkait |
-| Penyetuju dan pemeriksa: APPROVER (termasuk DBO, yaitu APPROVER dengan scope BU/project, D-ORG-19); ACCOUNTING_MANAGER (opname); PURCHASE_SUPERVISOR (PO tingkat 1); PURCHASE_MANAGER (PO tingkat 2, SPK, mengetahui belanja langsung dan Voucher Pengeluaran); SPK_APPROVER dan GROUP_DIRECTOR (SPK, scope Grup); PROJECT_MANAGER (MR); SALES_MANAGER (harga dan batas kredit SO); STOCK_MANAGER (verifikasi opname); ACCOUNTANT (verifikasi PI, Payment Entry, Voucher Pengeluaran) | Menjalankan aksi persetujuan, verifikasi, mengetahui, dan otorisasi dari Approval Inbox atau layar dokumen | `*.approve`, `*.verify`, `*.acknowledge`, `*.authorize`, `*.override` modul terkait |
+| Penyetuju dan pemeriksa: APPROVER (termasuk DBO, yaitu APPROVER dengan scope BU/project, D-ORG-19); ACCOUNTING_MANAGER (opname); PURCHASE_SUPERVISOR (PO tingkat 1); PURCHASE_MANAGER (PO tingkat 2, SPK, mengetahui belanja langsung dan Voucher Pengeluaran); SPK_APPROVER dan GROUP_DIRECTOR (SPK, scope Grup); PROJECT_MANAGER (MR project); DEPT_SUPERVISOR dan DEPT_MANAGER (MR HO dan non-PO jenis biaya, nama role usulan, DOC-25 K7); SALES_MANAGER (harga dan batas kredit SO); STOCK_MANAGER (verifikasi opname); ACCOUNTANT (verifikasi PI, Payment Entry, Voucher Pengeluaran) | Menjalankan aksi persetujuan, verifikasi, mengetahui, dan otorisasi dari Approval Inbox atau layar dokumen | `*.approve`, `*.verify`, `*.acknowledge`, `*.authorize`, `*.override` modul terkait |
 | Penerima delegasi (P1) | Bertindak atas nama penyetuju selama periode delegasi | `workflow.delegate`* untuk pemberi delegasi |
 | Auditor (`AUDITOR`) | Membaca definisi, versi, dan log keputusan | `workflow.view`* |
 | Sistem | Menjalankan transisi otomatis (mis. persetujuan otomatis langkah DBO, Post otomatis voucher; dicatat `actor_type = AUTO`, §11.1), pengingat SLA, dan notifikasi | — |
@@ -166,6 +166,7 @@ stateDiagram-v2
     state "Approved (1)" as AP
     state "Rejected (0, opsional)" as RJ
     state "Cancelled (2, opsional)" as CN
+    state "Pending Cancellation (1)" as PC
     [*] --> DR
     DR --> AP: Submit, di bawah ambang
     DR --> P1: Submit, perlu persetujuan
@@ -177,12 +178,16 @@ stateDiagram-v2
     RJ --> DR: Revise
     DR --> CN: Cancel
     RJ --> CN: Cancel
-    AP --> CN: Cancel (bila didefinisikan, lewat layanan domain)
+    AP --> PC: Request Cancel (pembuat, alasan wajib)
+    PC --> CN: Approve Cancel (penyetuju terakhir, lewat layanan domain)
+    PC --> AP: Reject Cancel
     AP --> [*]
     CN --> [*]
 ```
 
 Angka dalam kurung adalah status inti (docstatus). Nama state ber-docstatus 1 (Approved, Verified, atau Submitted) mengikuti aturan penamaan di §10.0. Untuk voucher, state menunggu keputusan dipetakan ke SUBMITTED dan state akhir ke APPROVED lalu POSTED (WFT-01).
+
+**Tolak dan batal berbeda (17 Des 2026, OQ-WF-07 ditutup, DOC-25 K9).** Tolak terjadi sebelum dokumen disetujui dan mengembalikannya ke pembuat. Batal terjadi setelah dokumen disetujui: pembuat mengajukan dengan alasan, lalu penyetuju terakhir dokumen itu menyetujui atau menolak pembatalannya. Bila sudah ada dokumen turunan aktif, pembatalan ditolak; sisa dokumen ditutup (Close) atau barangnya diretur. Dokumen tidak dihapus, dan jurnalnya dibalik (BR-OPS-013). Voucher POSTED tetap dikoreksi lewat reversal (BR-WF-09).
 
 ### 7.2 Urutan proses saat pengguna menekan tombol aksi
 
@@ -252,7 +257,7 @@ Langkah rinci:
 | FR-WF-016 | P1 | Update Field: state dapat mengisi kolom daftar putih (mis. `approved_by`, `approved_at`, `approval_level`) saat dimasuki. | Given state Approved mengisi `approved_by`, when disetujui, then kolom berisi penyetuju terakhir. |
 | FR-WF-017 | P0 | Notifikasi sesuai §14. Email opsional per workflow, berisi tautan ke dokumen tanpa tombol keputusan (OQ-WF-05). | Given email aktif pada workflow PO, when PO masuk Pending Approval, then penyetuju menerima in-app dan email bertautan; aksi hanya dapat dilakukan setelah login. |
 | FR-WF-018 | P0 | Badge state workflow di layar dan daftar dokumen; status turunan (BR-OPS-026) tetap tampil; daftar dapat difilter per state. | Given PO Approved dengan status turunan To Receive and Bill, when daftar PO dibuka, then kedua nilai tampil. |
-| FR-WF-019 | P0 | Template default (§10) tersedia dan dapat disalin serta disesuaikan per PT: WFT-02, WFT-03, WFT-04, WFT-06, WFT-07, dan WFT-01 bila D-WF-01 disetujui. Belum tersedia sampai syaratnya terpenuhi: WFT-05 (penerbitan diblokir WF-VAL-006 sampai role SPV ditetapkan, OQ-WF-09), WFT-08 (masih **Usulan**), dan WFT-SPK (belum dirancang, OQ-WF-10). | Given PT baru diinisiasi dari template (FD-23), when setup selesai, then PT memakai workflow default grup tanpa konfigurasi tambahan. |
+| FR-WF-019 | P0 | Template default (§10) tersedia dan dapat disalin serta disesuaikan per PT: WFT-02, WFT-03, WFT-04, WFT-06, WFT-07, dan WFT-01. Belum tersedia sampai syaratnya terpenuhi: WFT-05 (menunggu `DEPT_SUPERVISOR` dan `DEPT_MANAGER` ada di katalog role, WF-VAL-006), WFT-08 (masih **Usulan**), dan WFT-SPK (belum dirancang, OQ-WF-10). | Given PT baru diinisiasi dari template (FD-23), when setup selesai, then PT memakai workflow default grup tanpa konfigurasi tambahan. |
 | FR-WF-020 | P1 | Delegasi: penyetuju menunjuk penerima delegasi untuk periode dan jenis dokumen tertentu. SoD berlaku pada penerima delegasi; log mencatat "atas nama". | Given A mendelegasikan PO ke B selama cuti, when B menyetujui PO buatan B sendiri, then ditolak ACC-VAL-013. |
 | FR-WF-021 | P1 | SLA per state: pengingat ke pemegang tugas dan eskalasi notifikasi ke role yang ditentukan. Tidak ada persetujuan otomatis karena lewat waktu. | Given SLA 2 jam, when tugas belum diputuskan setelah 2 jam, then pengingat terkirim dan dokumen tetap menunggu keputusan. |
 | FR-WF-022 | P1 | Aksi massal di Approval Inbox: pilih banyak item dengan aksi sama; setiap item diperiksa sendiri (hak, SoD, syarat, layanan domain) dan hasil ditampilkan per item. | Given 20 item dipilih dan 1 item milik penyetuju sendiri, when Approve massal, then 19 disetujui dan 1 ditolak ACC-VAL-013. |
@@ -273,7 +278,7 @@ Langkah rinci:
 | BR-WF-06 | Satu pengguna hanya satu keputusan persetujuan per dokumen (SOD-02, OPS-SOD-02). |
 | BR-WF-07 | Transisi yang mengubah status inti selalu lewat layanan domain. Kegagalan domain membatalkan transisi (D-WF-02). |
 | BR-WF-08 | Syarat dievaluasi saat aksi dijalankan, terhadap nilai dokumen dan parameter CFG saat itu. Nilai yang dipakai disimpan di log. |
-| BR-WF-09 | Pembatalan dokumen Submitted hanya lewat transisi Cancel yang didefinisikan; pembalikan stok/GL dijalankan layanan domain. Dokumen CANCELLED tidak dapat kembali (DR-OPS-006). Voucher POSTED tidak dibatalkan; koreksinya lewat reversal (FD-11). |
+| BR-WF-09 | Pembatalan dokumen Submitted hanya lewat Request Cancel oleh pembuat dengan alasan, lalu Approve Cancel oleh penyetuju terakhir dokumen itu (17 Des 2026, DOC-25 K9); pembalikan stok/GL dijalankan layanan domain. Dokumen CANCELLED tidak dapat kembali (DR-OPS-006). Voucher POSTED tidak dibatalkan; koreksinya lewat reversal (FD-11). |
 | BR-WF-10 | Perubahan definisi, penerbitan, dan penonaktifan tercatat di audit trail beserta isi sebelum dan sesudah. |
 | BR-WF-11 | Service account dan sesi dukungan tidak dapat menjalankan transisi persetujuan (SOD-05, SOD-06). |
 | BR-WF-12 | Transisi bertanda sistem (mis. Post pada voucher) selalu ada dan tidak dapat diubah atau dihapus dari definisi (WF-VAL-011). |
@@ -300,6 +305,7 @@ Isi awal WORKFLOW_STATE_MASTER dan WORKFLOW_ACTION_MASTER (§11.1) untuk semua t
 | `APPROVED` | Approved | Disetujui | 1 (voucher: APPROVED) | SUCCESS | WFT-01, 02, 03, 05, 07, 08 |
 | `POSTED` | Posted | Diposting | voucher: POSTED | SUCCESS | WFT-01; `is_system = Ya` |
 | `REJECTED` | Rejected | Ditolak | 0 (voucher: REJECTED); opsional | DANGER | WFT-01, 02, 03, 05, 06, 08 |
+| `PENDING_CANCELLATION` | Pending Cancellation | Menunggu Persetujuan Batal | 1 | WARNING | Semua dokumen operasional berpersetujuan (17 Des 2026) |
 | `CANCELLED` | Cancelled | Dibatalkan | 2 (voucher: CANCELLED); opsional | NEUTRAL | Semua |
 | `PENDING_DBO_APPROVAL` | Pending DBO Approval | Menunggu Persetujuan DBO | 0 | WARNING | Ilustrasi §10.10 |
 | `PENDING_ACCOUNTING_VERIFICATION` | Pending Accounting Verification | Menunggu Verifikasi Accounting | 0 | WARNING | Ilustrasi §10.10 |
@@ -316,7 +322,10 @@ Isi awal WORKFLOW_STATE_MASTER dan WORKFLOW_ACTION_MASTER (§11.1) untuk semua t
 | `APPROVE` | Approve | Setujui | POSITIVE | Ya | Tidak | WFT-01, 02, 03, 05, 06, 07; ilustrasi §10.10 |
 | `REJECT` | Reject | Tolak | NEGATIVE | Ya | Ya | WFT-01, 02, 03, 05, 06, 08; ilustrasi §10.10 |
 | `REVISE` | Revise | Revisi | NEUTRAL | Tidak | Tidak | Template yang punya state Rejected |
-| `CANCEL` | Cancel | Batalkan | NEUTRAL | Tidak | Tidak; transisi Cancel dari state docstatus 1 menimpanya menjadi Ya (OQ-WF-07) | Semua |
+| `CANCEL` | Cancel | Batalkan | NEUTRAL | Tidak | Tidak | Semua, dari Draft atau Rejected |
+| `REQUEST_CANCEL` | Request Cancel | Ajukan Pembatalan | NEUTRAL | Tidak | Ya | Dokumen operasional berstatus Approved (17 Des 2026, DOC-25 K9) |
+| `APPROVE_CANCEL` | Approve Cancel | Setujui Pembatalan | NEGATIVE | Ya | Tidak | State Pending Cancellation |
+| `REJECT_CANCEL` | Reject Cancel | Tolak Pembatalan | NEUTRAL | Ya | Ya | State Pending Cancellation |
 | `VERIFY` | Verify | Verifikasi | POSITIVE | Ya | Tidak | WFT-01, 04, 07, 08; ilustrasi §10.10 |
 | `RETURN` | Return | Kembalikan | NEGATIVE | Ya | Ya | WFT-01, 04, 07, 08; ilustrasi §10.10 |
 | `ACKNOWLEDGE` | Acknowledge | Mengetahui | POSITIVE | Ya | Tidak | WFT-08 |
@@ -340,13 +349,13 @@ Reject dan Return ditandai keputusan persetujuan agar SoD tetap diperiksa pada p
 
 | Jenis dokumen | Dasar persetujuan | Template | Status |
 |---|---|---|---|
-| Voucher semua tipe, termasuk Payment Entry dan REVERSAL | FD-09, FR-017/018/022, R-11.3 | WFT-01 | Baseline bila D-WF-01 disetujui |
-| Material Request | FR-PU-002, OPS-SOD-01 | WFT-02 | Baseline |
+| Voucher semua tipe, termasuk Payment Entry dan REVERSAL | FD-09, FR-017/018/022, R-11.3 | WFT-01 | Baseline |
+| Material Request | FR-PU-002, OPS-SOD-01 | WFT-02 | Baseline; HO: SPV lalu Manager departemen (17 Des 2026) |
 | Purchase Order | FR-PU-006, OPS-SOD-02 | WFT-03 | Baseline; dua tingkat: SPV, Kepala Procurement (≥ CFG-PU10) (diubah 15 Des 2026) |
-| SPK | FR-PU-024, OPS-SOD-10 | WFT-SPK (belum dirancang) | Usulan: Kepala Procurement + Bu Meta; + Pak Gun bila ≥ CFG-PU07. Dimodelkan berurutan: PURCHASE_MANAGER → SPK_APPROVER (scope Grup) → GROUP_DIRECTOR (scope Grup) bila ≥ CFG-PU07 (**Asumsi** A-WF-04, OQ-WF-10) |
+| SPK | FR-PU-024, OPS-SOD-10 | WFT-SPK (belum dirancang) | Usulan: Kepala Procurement + Manager Finance (Bu Meta); + Pak Gun bila ≥ CFG-PU07. Dimodelkan berurutan: PURCHASE_MANAGER → SPK_APPROVER (scope Grup) → GROUP_DIRECTOR (scope Grup) bila ≥ CFG-PU07 (**Asumsi** A-WF-04, OQ-WF-10) |
 | Voucher Pengeluaran | FR-PU-021, OPS-SOD-09, BR-OPS-031 | WFT-08 | Usulan (dirancang 16 Des 2026): diketahui Kepala Procurement → verifikasi Accounting → otorisasi Finance; alokasi antar-PT otomatis |
 | Purchase Invoice (verifikasi) | FR-PU-010, OPS-SOD-03 | WFT-04 | Baseline |
-| Belanja Langsung / non-PO | FR-PU-012, FR-PU-031, OPS-SOD-04 | WFT-05 | Baseline; diubah 16 Des 2026 (barang: Kepala Procurement; jenis biaya: SPV lalu DBO, DOC-25 K4). Penerbitan terblokir sampai role SPV ditetapkan (OQ-WF-09) |
+| Belanja Langsung / non-PO | FR-PU-012, FR-PU-031, OPS-SOD-04 | WFT-05 | Baseline; diubah 16 Des 2026 (barang: Kepala Procurement; jenis biaya: SPV lalu DBO, atau SPV lalu Manager departemen untuk HO, DOC-25 K4, K7) |
 | Sales Order (harga dan batas kredit) | FR-SL-004, FR-SL-005, OPS-SOD-06/07 | WFT-06 | Baseline |
 | Stock Reconciliation (termasuk Opening) | FR-ST-009, FR-MD-006, OPS-SOD-05 | WFT-07 | Baseline; diubah 16 Des 2026 (verifikasi kepala gudang, persetujuan Manager Accounting) |
 | Stock Entry | BR-OPS-026 memuat status "Menunggu Persetujuan"; FSD §3.1 menyebut STOCK_MANAGER untuk transfer antar-PT dan transaksi mundur tanggal | — | **Perlu konfirmasi** (OQ-WF-02): persetujuan atau sekadar hak melakukan |
@@ -375,12 +384,12 @@ Ambang diambil dari CFG-H01 (matriks limit), jumlah tingkat dari CFG-H02, dan ro
 | Dari | Aksi | Ke | Role / permission | Syarat |
 |---|---|---|---|---|
 | Draft | Submit | Approved | Pembuat (`voucher.submit`) | Tipe voucher `requires_approval = Tidak` |
-| Draft | Submit | Pending Approval | Pembuat | `requires_approval = Ya` |
+| Draft | Submit | Pending Approval | Pembuat | `requires_approval = Ya`. Payment Entry dari Voucher Pengeluaran yang sudah diotorisasi langsung Approved (OQ-WF-11 ditutup 17 Des 2026, DOC-25 K6) |
 | Pending Approval | Approve | Approved | APPROVER (`voucher.approve`) | `total_debit` ≤ batas tingkat 1 (CFG-H01) |
 | Pending Approval | Approve | Pending Level 2 Approval | APPROVER | `total_debit` > batas tingkat 1 |
 | Pending Level 2 Approval | Approve | Approved | Role tingkat 2 (CFG-H03) | — |
 | Pending Approval, Pending Level 2 Approval | Reject | Rejected | Sama dengan Approve | Alasan wajib |
-| Draft | Submit | Pending Verification | Pembuat (`payment_entry.submit`) | Payment Entry `PAY` tanpa PI terverifikasi (FSD R-33.7); menggantikan dua transisi Submit di atas |
+| Draft | Submit | Pending Verification | Pembuat (`payment_entry.submit`) | Payment Entry `PAY` tanpa PI terverifikasi **dan tanpa Voucher Pengeluaran yang sudah diotorisasi** (FSD R-33.7; DOC-25 K6); menggantikan dua transisi Submit di atas |
 | Pending Verification | Verify | Pending Approval, atau Approved bila `requires_approval = Tidak` | ACCOUNTANT (`payment_entry.verify`), bukan pembuat (SOD-10) | — |
 | Pending Verification | Return | Draft | Sama dengan Verify | Alasan wajib |
 | Rejected | Revise | Draft | Pembuat | — |
@@ -396,7 +405,9 @@ Status REVERSED tetap diatur FD-11: voucher reversal punya workflow sendiri sesu
 | Dari | Aksi | Ke | Role / permission | Scope | Syarat |
 |---|---|---|---|---|---|
 | Draft | Submit | Pending Approval (0) | Pembuat (`material_request.create`) | PT | Semua Purchase Request material dan SPK, tanpa ambang (diubah 15 Des 2026, DOC-26) |
-| Pending Approval | Approve | Approved (1) | PROJECT_MANAGER (`material_request.approve`), bukan pembuat (OPS-SOD-01) | PT; Project | — |
+| Pending Approval | Approve | Approved (1) | PROJECT_MANAGER (`material_request.approve`), bukan pembuat (OPS-SOD-01) | PT; Project | Purchase Request BU/project |
+| Pending Approval | Approve | Pending Level 2 Approval (0) | DEPT_SUPERVISOR (`material_request.approve`), bukan pembuat | PT; Cost Center | Purchase Request departemen HO (17 Des 2026, DOC-25 K7) |
+| Pending Level 2 Approval | Approve | Approved (1) | DEPT_MANAGER (`material_request.approve`); bila Manager sendiri yang mengajukan, langkah ini disetujui otomatis seperti DBO (**Usulan**) | PT; Cost Center | — |
 | Pending Approval | Reject | Rejected | Sama dengan Approve | | Alasan wajib |
 | Rejected | Revise | Draft | Pembuat | | — |
 | Draft, Rejected | Cancel | Cancelled | Pembuat | | — |
@@ -423,7 +434,7 @@ stateDiagram-v2
     P2 --> RJ: Reject
     RJ --> DR: Revise
     DR --> CN: Cancel
-    AP --> CN: Cancel (OQ-WF-07)
+    AP --> CN: Request Cancel lalu Approve Cancel (§7.1)
 ```
 
 | Dari | Aksi | Ke | Role / permission | Syarat |
@@ -435,7 +446,8 @@ stateDiagram-v2
 | Pending Approval, Pending Level 2 Approval | Reject | Rejected | Sama dengan Approve | Alasan wajib |
 | Rejected | Revise | Draft | Pembuat | — |
 | Draft, Rejected | Cancel | Cancelled | Pembuat | — |
-| Approved | Cancel | Cancelled (2) | **Perlu konfirmasi** (OQ-WF-07) | Layanan domain menolak bila sudah ada PR/PI terkait |
+| Approved | Request Cancel | Pending Cancellation (1) | Pembuat | Alasan wajib. Layanan domain menolak bila sudah ada PR/PI terkait (17 Des 2026, DOC-25 K9) |
+| Pending Cancellation | Approve Cancel / Reject Cancel | Cancelled (2) / Approved | Penyetuju terakhir PO itu (SPV, atau Kepala Procurement bila ≥ CFG-PU10) | — |
 
 ### 10.5 WFT-04 Purchase Invoice (verifikasi Accounting)
 
@@ -450,14 +462,15 @@ Keputusan 12 Des 2026 (OQ-FIN-08, FIN-G-02): **semua pengeluaran** diverifikasi 
 
 ### 10.6 WFT-05 Belanja Langsung / pengeluaran non-PO (diubah 16 Des 2026)
 
-Rute mengikuti DOC-25 B6 dan K4 (diubah 16 Des 2026, TA-14): barang → Kepala Procurement; jenis biaya → SPV → DBO, standar sementara mengikuti alur departemen lain. Syarat memakai field `expense_kind` (Barang / Jenis Biaya). Langkah DBO memakai role `APPROVER` dengan `scope_basis` PROJECT atau BU dokumen (D-ORG-19, D-WF-04), karena DBO bukan kode role tersendiri melainkan user dengan role staf dan `APPROVER` pada BU/project yang dipegangnya (DOC-09 §3.1); pengajuan oleh DBO sendiri disetujui otomatis pada langkah DBO (`actor_type = AUTO`, BR-WF-05). WF-VAL-006 juga memblokir langkah DBO kecuali `APPROVER` memegang `direct_purchase.approve`; hak ini ditambahkan untuk `APPROVER` di DOC-18 §3.3. Penyetuju SPV dikonfigurasi seperti alur departemen lain; role sistemnya masih terbuka (WF-GAP-10, OQ-WF-09) dan **memblokir penerbitan** template ini (WF-VAL-006) sampai ditetapkan. Langkah DBO untuk pengajuan HO tanpa BU/project **Perlu konfirmasi** (DOC-25 TA-14).
+Rute mengikuti DOC-25 B6 dan K4 (diubah 16 Des 2026, TA-14): barang → Kepala Procurement; jenis biaya → SPV → DBO, standar sementara mengikuti alur departemen lain. Syarat memakai field `expense_kind` (Barang / Jenis Biaya). Langkah DBO memakai role `APPROVER` dengan `scope_basis` PROJECT atau BU dokumen (D-ORG-19, D-WF-04), karena DBO bukan kode role tersendiri melainkan user dengan role staf dan `APPROVER` pada BU/project yang dipegangnya (DOC-09 §3.1); pengajuan oleh DBO sendiri disetujui otomatis pada langkah DBO (`actor_type = AUTO`, BR-WF-05). WF-VAL-006 juga memblokir langkah DBO kecuali `APPROVER` memegang `direct_purchase.approve`; hak ini ditambahkan untuk `APPROVER` di DOC-18 §3.3. Penyetuju SPV = `DEPT_SUPERVISOR`, atau PM untuk pengajuan project. Pengajuan HO memakai project penampung "Umum – PT x" (D-ORG-09) sehingga tidak punya DBO; tingkat 2-nya `DEPT_MANAGER` departemen pengaju (17 Des 2026, DOC-25 K7; cara mengenali pengajuan HO = **Usulan**).
 
 | Dari | Aksi | Ke | Role / permission | Syarat |
 |---|---|---|---|---|
 | Draft | Submit | Pending Approval (0) | Pembelanja (`direct_purchase.create`) | Layanan domain: barang/material ≤ CFG-PU02 (OPS-VAL-023); jenis biaya peringatan CFG-PU13 (OPS-VAL-045); kontrak + periode (OPS-VAL-046); foto nota wajib |
 | Pending Approval | Approve | Approved (1), stok bertambah | PURCHASE_MANAGER / Kepala Procurement (`direct_purchase.approve`, "mengetahui"), bukan pembelanja (OPS-SOD-04) | `expense_kind = Barang` |
-| Pending Approval | Approve | Pending Level 2 Approval (0) | SPV pengaju (role penyetuju seperti alur departemen lain; WF-GAP-10), bukan pembelanja | `expense_kind = Jenis Biaya` |
-| Pending Level 2 Approval | Approve | Approved (1) | DBO = APPROVER (`direct_purchase.approve`) dengan `scope_basis` PROJECT atau BU dokumen (D-ORG-19); berbeda dari penyetuju tingkat 1 (FR-WF-011). Bila pembelanja adalah DBO pada scope itu, langkah ini disetujui otomatis (BR-WF-05) | — |
+| Pending Approval | Approve | Pending Level 2 Approval (0) | SPV pengaju = DEPT_SUPERVISOR, atau PROJECT_MANAGER untuk pengajuan project (`direct_purchase.approve`), bukan pembelanja | `expense_kind = Jenis Biaya` |
+| Pending Level 2 Approval | Approve | Approved (1) | DBO = APPROVER (`direct_purchase.approve`) dengan `scope_basis` PROJECT atau BU dokumen (D-ORG-19); berbeda dari penyetuju tingkat 1 (FR-WF-011). Bila pembelanja adalah DBO pada scope itu, langkah ini disetujui otomatis (BR-WF-05) | Pengajuan BU/project |
+| Pending Level 2 Approval | Approve | Approved (1) | DEPT_MANAGER departemen pengaju (`direct_purchase.approve`), berbeda dari penyetuju tingkat 1 | Pengajuan HO (17 Des 2026, DOC-25 K7) |
 | Pending Approval, Pending Level 2 Approval | Reject | Rejected | Sama dengan Approve | Alasan wajib |
 | Rejected | Revise | Draft | Pembelanja | — |
 | Draft, Rejected | Cancel | Cancelled | Pembelanja | — |
@@ -521,11 +534,11 @@ Dasar: FR-PU-021, BR-OPS-031 (diputuskan 16 Des 2026, DOC-25 TA-08), OPS-SOD-09.
 | PT B | D akun porsi (beban/jasa, project PT B) Rp 4.000.000 / K 2140 Utang antar-PT (PT A) Rp 4.000.000; diposting otomatis tanpa approval PT lawan (D-ORG-18) |
 | Pelunasan | Payment Entry antar-PT: PT B D 2140 / K bank; PT A D bank / K 1130 |
 
-Payment Entry ke vendor dibuat Finance setelah voucher Approved (FR-PU-021). Hubungan approval voucher dengan approval Payment Entry di WFT-01 masih terbuka (OQ-WF-11): tanpa aturan khusus, Payment Entry itu masuk Pending Approval WFT-01 bila tipe `PAY` memerlukan persetujuan, dan juga Pending Verification bila tidak ada PI terverifikasi (mis. pengeluaran non-PO), padahal voucher sudah diverifikasi ACCOUNTANT dan diotorisasi APPROVER. Rujukan versi sebelumnya ke OQ-PRC-07 keliru; OQ-PRC-07 (DOC-26 §6) hanya menanyakan kolom template Voucher Pengeluaran.
+Payment Entry ke vendor dibuat Finance setelah voucher Approved (FR-PU-021). Payment Entry itu tidak masuk Pending Verification maupun Pending Approval WFT-01, karena voucher sudah diverifikasi ACCOUNTANT dan diotorisasi APPROVER (17 Des 2026, OQ-WF-11 ditutup, DOC-25 K6). Nilainya tidak boleh melebihi nilai voucher (**Usulan**). Kolom template Voucher Pengeluaran masih ditanyakan di OQ-PRC-07 (DOC-26 §6).
 
 ### 10.10 Ilustrasi: Payment Request (belum baseline)
 
-Ilustrasi ini menunjukkan bahwa kebutuhan DOC-23 dapat dipenuhi lewat konfigurasi saja. Isinya **bukan keputusan**. Payment Request menunggu BREQ-027 disetujui dan OQ-FIN-08, OQ-FIN-10, OQ-FIN-25, OQ-FIN-27 dijawab.
+Ilustrasi ini menunjukkan bahwa kebutuhan DOC-23 dapat dipenuhi lewat konfigurasi saja. Isinya **bukan keputusan**. Payment Request menunggu BREQ-027 disetujui dan OQ-FIN-27 dijawab.
 
 ```mermaid
 stateDiagram-v2
@@ -612,7 +625,7 @@ erDiagram
         string actor_kind "ROLE|INITIATOR|PERMISSION|STATE_HOLDER"
         uuid allowed_role_id FK "wajib bila ROLE"
         string allowed_permission_code "wajib bila PERMISSION, selain itu kosong"
-        string scope_basis "COMPANY|PROJECT|BU|GROUP"
+        string scope_basis "COMPANY|PROJECT|BU|COST_CENTER|GROUP"
         jsonb condition "syarat terstruktur"
         int priority
         boolean reason_required "menimpa default aksi"
@@ -719,12 +732,12 @@ Setiap tabel dokumen ber-workflow mendapat kolom `workflow_state` (kode state, s
 - Aktor gabungan, mis. "Pembuat atau `voucher.cancel_any`" (WFT-01), ditulis sebagai dua baris transisi dengan state asal, aksi, dan tujuan yang sama, satu INITIATOR dan satu PERMISSION. WF-VAL-009 hanya menganggap syarat bertabrakan bila aktornya juga sama.
 - WF-VAL-006 berlaku untuk ROLE (role memegang permission modul) dan PERMISSION (permission adalah permission modul untuk aksi tersebut). SoD (D-WF-05) berlaku untuk semua jenis aktor.
 - `scope_basis = GROUP` dipakai untuk role scope Grup (tenant), mis. SPK_APPROVER dan GROUP_DIRECTOR (DOC-09 §3.1); `WORKFLOW_TASK.scope_node_id` kosong.
-- "SPV pengaju" (WFT-05) sementara ROLE dengan role yang belum ditetapkan (OQ-WF-09). Bila OQ-WF-09 memilih atasan dari master karyawan, perlu jenis aktor baru; ditambahkan setelah OQ-WF-09 dijawab.
+- Penyetuju departemen (WFT-02, WFT-05) memakai ROLE `DEPT_SUPERVISOR` dan `DEPT_MANAGER` dengan `scope_basis = COST_CENTER`, yaitu Cost Center departemen pengaju (OQ-WF-09 ditutup 17 Des 2026, DOC-25 K7; `COST_CENTER` = **Usulan**).
 - **Asumsi (A-WF-04):** persetujuan ganda SPK (Kepala Procurement dan SPK_APPROVER) dimodelkan sebagai state berurutan, PURCHASE_MANAGER lalu SPK_APPROVER, ditambah GROUP_DIRECTOR bila ≥ CFG-PU07, sampai rancangan persetujuan paralel dibutuhkan (OQ-WF-10).
 
 **Jenis pelaku di log (`actor_type`).** USER = pengguna yang menekan aksi. SERVICE = service account integrasi; tidak boleh menjalankan transisi persetujuan (BR-WF-11). AUTO = transisi yang dijalankan mesin sendiri: persetujuan otomatis langkah DBO atas nama DBO pengaju (BR-WF-05; `actor_id` = DBO pengaju, `acting_role_id` = `APPROVER`), Post otomatis voucher (FDD-01), dan Paid pada ilustrasi §10.10.
 
-### 11.2 Pengganti tabel lama (bila D-WF-01 disetujui)
+### 11.2 Pengganti tabel lama (D-WF-01, dipilih 17 Des 2026)
 
 | Tabel lama | Diganti oleh | Catatan |
 |---|---|---|
@@ -752,11 +765,11 @@ Setiap tabel dokumen ber-workflow mendapat kolom `workflow_state` (kode state, s
 |---|---|---|---|
 | SCR-59 Workflow (Alur Persetujuan) | Settings › [Accounting] di samping/menggantikan Approval Rule | Daftar dan editor: header, tabel state, tabel transisi, editor syarat, validasi, pratinjau diagram, salin dari template, terbitkan, riwayat versi, simulasi (P1) | `workflow.manage`, `workflow.view` |
 | SCR-60 Approval Delegation (Delegasi Persetujuan), P1 | Home, di bawah Approval Inbox | Membuat dan mengakhiri delegasi | `workflow.delegate` |
-| SCR-09 Approval Rule | — | Digantikan SCR-59 bila D-WF-01 disetujui; bila tidak, tetap untuk voucher | — |
+| SCR-09 Approval Rule | — | Digantikan SCR-59 | — |
 | SCR-13 Approval Inbox (diubah) | Home | Sumber data = WORKFLOW_TASK; tombol aksi dinamis; kolom batas waktu SLA (P1); aksi massal (P1) | Sesuai FD-09 |
 | Layar dokumen (SCR-12, SCR-46–SCR-55, dll.) | — | Badge state, tombol aksi, panel "Riwayat persetujuan" dan "Menunggu siapa" | Sesuai modul |
 
-Nomor SCR-59 dan SCR-60 adalah usulan; sejak 11 Des 2026 keduanya tercatat sebagai usulan di FSD §4.0 (DOC-09), dan status resminya menunggu persetujuan D-WF-01.
+SCR-59 dan SCR-60 tercatat di FSD §4.0 (DOC-09) sejak 11 Des 2026. Modulnya dipilih 17 Des 2026 (D-WF-01); rancangan layarnya belum ditinjau.
 
 **Parameter (usulan, didaftarkan di Workbook setelah disetujui):**
 
@@ -765,7 +778,7 @@ Nomor SCR-59 dan SCR-60 adalah usulan; sejak 11 Des 2026 keduanya tercatat sebag
 | CFG-WF01 | Email notifikasi workflow | Ya / Tidak, per workflow | Tidak (FDD-06) |
 | CFG-WF02 | Aksi massal di Approval Inbox | Ya / Tidak | Tidak (P1) |
 | CFG-WF03 | Delegasi persetujuan | Ya / Tidak | Tidak (P1); menggantikan CFG-H06 |
-| CFG-WF04 | SLA default state yang menunggu keputusan | Jam | **Perlu konfirmasi** (OQ-WF-06, OQ-FIN-25) |
+| CFG-WF04 | SLA default state yang menunggu keputusan | Jam | **Perlu konfirmasi** (OQ-WF-06) |
 
 CFG-H01–H03 tetap sebagai parameter ambang dan role yang dirujuk WFT-01. CFG-H04 (kondisi akun/dimensi) dan CFG-H05 (prioritas) tertampung di syarat dan prioritas transisi.
 
@@ -822,14 +835,14 @@ Kode yang dipakai ulang: ACC-VAL-013 (SoD) dan ACC-VAL-022 (alasan wajib). Error
 | Notifikasi platform (FSD §7, FDD-06) dan job queue (DOC-17 T5) | Outbox notifikasi, pengingat dan eskalasi SLA |
 | Audit trail (FD-21) | Perubahan definisi dan keputusan |
 | Multi-bahasa (FD-42) | Label state dan aksi |
-| Urutan build (DOC-12) | Usulan, berlaku bila OQ-WF-01 memilih modul ini: inti mesin dibangun di M4 bersama FD-09 (WFT-01); template operasional diaktifkan di M12–M16 sesuai modulnya |
+| Urutan build (DOC-12) | Usulan: inti mesin dibangun di M4 bersama FD-09 (WFT-01); template operasional diaktifkan di M12–M16 sesuai modulnya |
 
 ## 17. Dampak ke dokumen lain (setelah disetujui)
 
 | Dokumen | Bagian | Perubahan |
 |---|---|---|
 | FSD (DOC-09) | FD-09, §3.2, §3.3, §4.0, §4.1, §6, §7, §8 | FD-09 merujuk modul workflow; FD baru untuk mesin workflow; permission `workflow.*`; SCR-59/60; WF-VAL; notifikasi; tabel status memuat state workflow |
-| ERD (DOC-06) | SA-4, §7.1 | APPROVAL_* diganti WORKFLOW_* (bila D-WF-01 disetujui) |
+| ERD (DOC-06) | SA-4, §7.1 | APPROVAL_* diganti WORKFLOW_* (belum dikerjakan) |
 | ERD operasional (DOC-20) | DOCUMENT_APPROVAL | Dihapus dan diganti WORKFLOW_*; kolom `workflow_state` pada dokumen berpersetujuan |
 | SRS (DOC-02), DOC-18 | FR-017/018/022, FR-PU-002/006/010/012, FR-SL-004/005, FR-ST-009 | Rujukan ke template WFT; isi kebutuhan tetap |
 | Workbook (DOC-10) | 2.H, CFG-H06, CFG-PU07 | CFG-WF01–04; CFG-H06 digantikan CFG-WF03 |
@@ -863,23 +876,23 @@ Kode yang dipakai ulang: ACC-VAL-013 (SoD) dan ACC-VAL-022 (alasan wajib). Error
 
 | ID | Pertanyaan | Pemilik |
 |---|---|---|
-| OQ-WF-01 | Apakah approval voucher (FD-09) disatukan ke modul workflow (D-WF-01)? | Product Owner, Finance, Engineering |
-| OQ-WF-02 | Dokumen mana yang masuk baseline, termasuk Stock Entry, impor saldo awal GL, dan draft pelanggan/pemasok? | Product Owner, Finance, Operasional |
+| OQ-WF-01 | Apakah approval voucher (FD-09) disatukan ke modul workflow (D-WF-01)? **Ditutup 17 Des 2026 (DOC-25 K5): ya**, dan alurnya dapat diatur ulang | Product Owner, Finance, Engineering |
+| OQ-WF-02 | Sisa: apakah Stock Entry dan impor saldo awal GL ikut modul ini? Dokumen lain mengikuti §10.1. Draft pelanggan/pemasok baru tetap P1 | Finance, Operasional |
 | OQ-WF-03 | **Diubah 15 Des 2026 (DOC-26):** PO dua tingkat, tanpa Dirut; CFG-PU07 kini untuk SPK. Riwayat — **Ditutup 11 Des 2026:** ambang persetujuan PO tingkat Dirut Grup (`CFG-PU07`) = Rp 50.000.000 (di atas nilai ini ke Dirut Grup / Pak Gun setelah Manager; nilai tepat berhenti di Manager = Asumsi). *(Manager di atas `CFG-PU10` = Rp 5.000.000)* | Finance Controller grup + Dirut Grup |
-| OQ-WF-04 | Daftar approver voucher per nilai dan jenis transaksi (sama dengan OQ-FIN-10) | Management, Finance |
+| OQ-WF-04 | Daftar approver voucher per nilai dan jenis transaksi (sama dengan OQ-FIN-10). **17 Des 2026 (DOC-25 K6):** penyetujunya Finance; batas nilai dan nama orang diisi di CFG-H01 | Management, Finance |
 | OQ-WF-05 | Apakah persetujuan dari email tanpa login (pola Frappe) diizinkan? Rekomendasi: tidak | Finance, IT/Security |
-| OQ-WF-06 | SLA per jenis dokumen dan role eskalasi, termasuk batas waktu pemeriksaan Accounting (OQ-FIN-25) | Finance, Accounting |
-| OQ-WF-07 | Siapa boleh membatalkan dokumen yang sudah Submitted (PO, MR, SO), dan apakah pembatalan perlu persetujuan? | Finance, Operasional |
+| OQ-WF-06 | SLA per jenis dokumen dan role eskalasi. Pemeriksaan Accounting tanpa batas waktu yang mengunci (OQ-FIN-25 ditutup 17 Des 2026) | Finance, Accounting |
+| OQ-WF-07 | Siapa boleh membatalkan dokumen yang sudah Submitted (PO, MR, SO), dan apakah pembatalan perlu persetujuan? **Ditutup 17 Des 2026 (DOC-25 K9):** pembuat mengajukan dengan alasan, penyetuju terakhir menyetujui (§7.1) | Finance, Operasional |
 | OQ-WF-08 | Siapa boleh membuat override workflow per PT: FIN_ADMIN PT atau hanya Finance grup? | Finance grup |
-| OQ-WF-09 | Penyetuju non-PO (WF-GAP-10): role sistem apa yang dipakai untuk SPV pengaju (seperti alur departemen lain, atau atasan dari master karyawan), dan apakah langkah DBO juga berlaku untuk pengajuan HO tanpa BU/project? *Jabatan "area cabang" tidak lagi relevan: digantikan DBO (DOC-25 K4, 16 Des 2026).* | Finance, HR/Operasional |
-| OQ-WF-10 | SPK disetujui Kepala Procurement dan Bu Meta (SPK_APPROVER), ditambah Pak Gun (GROUP_DIRECTOR) bila ≥ CFG-PU07 (FR-PU-024). Apakah urutan persetujuan penting, atau keduanya boleh menyetujui bersamaan (paralel)? Bila paralel, modul perlu fitur persetujuan paralel (beberapa tugas terbuka pada satu state, lanjut setelah semua menyetujui) yang belum ada di rancangan ini. Sementara berlaku A-WF-04. Terkait OQ-PRC-08 (jabatan Bu Meta) | Procurement, Product Owner |
-| OQ-WF-11 | Payment Entry yang dibuat dari Voucher Pengeluaran yang sudah Approved (diverifikasi ACCOUNTANT dan diotorisasi APPROVER di WFT-08) apakah masih melewati Pending Verification (SOD-10) dan Pending Approval WFT-01? Bila ya, verifikasi dan persetujuan terjadi dua kali untuk pengeluaran yang sama. **Usulan:** syarat WFT-01 "tanpa PI terverifikasi" diperluas menjadi "tanpa PI terverifikasi dan tanpa Voucher Pengeluaran Approved", dan persetujuan Payment Entry dari voucher cukup mengikuti `requires_approval` tipe `PAY`. Catatan: rujukan lama ke OQ-PRC-07 keliru; OQ-PRC-07 (DOC-26 §6) hanya menanyakan kolom template Voucher Pengeluaran | Finance, Accounting |
+| OQ-WF-09 | Penyetuju departemen. **Ditutup 17 Des 2026 (DOC-25 K7):** HO = SPV lalu Manager departemen; BU = SPV/PM lalu DBO (WF-GAP-10) | Finance, HR/Operasional |
+| OQ-WF-10 | SPK disetujui Kepala Procurement dan Bu Meta (SPK_APPROVER), ditambah Pak Gun (GROUP_DIRECTOR) bila ≥ CFG-PU07 (FR-PU-024). Apakah urutan persetujuan penting, atau keduanya boleh menyetujui bersamaan (paralel)? Bila paralel, modul perlu fitur persetujuan paralel (beberapa tugas terbuka pada satu state, lanjut setelah semua menyetujui) yang belum ada di rancangan ini. Sementara berlaku A-WF-04. Bu Meta = Manager Finance (OQ-PRC-08 ditutup) | Procurement, Product Owner |
+| OQ-WF-11 | Payment Entry dari Voucher Pengeluaran yang sudah diotorisasi: diperiksa lagi? **Ditutup 17 Des 2026 (DOC-25 K6): tidak.** Syarat WFT-01 diubah (§10.2, §10.9) | Finance, Accounting |
 
 ## 19. Rekomendasi dan langkah berikutnya
 
-1. Review dokumen ini bersama Product Owner, Finance, dan Engineering. Putuskan OQ-WF-01 dan OQ-WF-02 lebih dulu karena keduanya mengubah ERD dan isi M4.
-2. Bila disetujui, perbarui FSD (FD-09 dan FD baru), ERD SA-4, DOC-20, Workbook, dan DOC-22 sesuai §17, lalu bangun ulang ERD-Viewer.
-3. Engineering membuat purwarupa inti mesin dengan WFT-01 dan WFT-03 sebagai bukti: bertingkat, SoD, scope, dan versi (SPK sebagai kasus penyetuju paralel/tambahan, OQ-WF-10). Purwarupa ini tidak berarti OQ-WF-01 sudah diputuskan; hasilnya menjadi bahan keputusan OQ-WF-01.
+1. Review dokumen ini bersama Product Owner, Finance, dan Engineering. OQ-WF-01 ditutup 17 Des 2026; tersisa OQ-WF-02 untuk Stock Entry dan impor saldo awal GL.
+2. Perbarui FSD (FD-09 dan FD baru), ERD SA-4, DOC-20, Workbook, dan DOC-22 sesuai §17, lalu bangun ulang ERD-Viewer.
+3. Engineering membuat purwarupa inti mesin dengan WFT-01 dan WFT-03 sebagai bukti: bertingkat, SoD, scope, dan versi (SPK sebagai kasus penyetuju paralel/tambahan, OQ-WF-10). Hasilnya menjadi bahan rancangan rinci.
 4. Susun user story US-WF dan skenario UAT dari kriteria penerimaan §8.
 5. Setelah BREQ-027 disetujui dan OQ-FIN-08/10 dijawab, ubah ilustrasi §10.10 menjadi template Payment Request.
 
@@ -909,3 +922,4 @@ Kode yang dipakai ulang: ACC-VAL-013 (SoD) dan ACC-VAL-022 (alasan wajib). Error
 | 0.6 | 17 Desember 2026 | Telaah arsitektur sebelum rilis ke tim developer: catatan Engineering bahwa WORKFLOW_* dan WFT belum boleh dibangun final sebelum OQ-WF-01, dan WF-GAP-11 (Voucher Pengeluaran, SPK, opname, non-PO dua tingkat belum punya wadah persetujuan; DOC-12 §11); §10.0 katalog state dan aksi beserta aturan penamaan state docstatus 1 (WFT-07 kini Approved); §11.1 `actor_kind`, `allowed_permission_code`, `reason_required`, scope GROUP, `actor_type` AUTO, relasi ERD dilengkapi, DR-WF-07; WFT-05 langkah DBO = APPROVER scope PROJECT/BU dan syarat `direct_purchase.approve` (DOC-18 §3.3); Cancel dari Draft/Rejected pada WFT-05, WFT-06, WFT-08 dan siklus generik; WFT-07 penyetuju tingkat 2 APPROVER (Controller/Direksi) berbeda dari semua pelaku sebelumnya; §6 aktor (BU_HEAD bukan penyetuju); FR-WF-004/010/011/012/013/015/019, D-WF-04/07, WF-GAP-02, WF-VAL-006/009, A-WF-02 diselaraskan; A-WF-04, OQ-WF-10 (SPK paralel), OQ-WF-11 (verifikasi ganda Payment Entry; rujukan OQ-PRC-07 dikoreksi) baru |
 | 0.6.1 | 17 Desember 2026 | D-WF-09: nomor dokumen mengikuti seri (QD-OPS-11) (DOC-14 §3.68). |
 | 0.6.2 | 17 Desember 2026 | WFT-08: voucher jenis biaya langsung ke verifikasi Accounting (DOC-25 B6, K4); untuk barang tetap usulan (DOC-14 §3.69). |
+| 0.7 | 17 Desember 2026 | D-WF-01 diputuskan; OQ-WF-01, 07, 09, 11 ditutup; state Pending Cancellation dan aksi batal (§7.1, §10.0); WFT-01, 02, 03, 05, 08; WF-GAP-10/11; `scope_basis` COST_CENTER (usulan) (DOC-14 §3.70). |

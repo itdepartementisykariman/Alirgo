@@ -5,7 +5,7 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft. Tech stack T1–T4 dan keputusan teknis T5–T7 **Ditetapkan sebagai baseline 7 Des 2026** (dapat ditinjau TSE); butir lain berstatus **Usulan** atau **Perlu konfirmasi** sesuai penanda di setiap bagian |
-| Versi | 0.4.2 |
+| Versi | 0.5 |
 | Tanggal | 17 Desember 2026 |
 | Penyusun | System Analyst |
 | Pembaca | Technical Solution Engineer, Tech Lead, Engineering Manager, tim developer (4 fullstack, §8.3) |
@@ -17,7 +17,7 @@
 >
 > **Kode akun.** Semua kode akun di dokumen ini (mis. 1112.nn, 1130, 1150, 1170, 1190, 2140, 2150, 5120, 5230) adalah **kode usulan / contoh** sampai workshop COA (DOC-25 TA-01). Kode program **tidak boleh** menulis kode akun secara tetap; akun diambil menurut perannya: `COMPANY_DEFAULT_ACCOUNT` (DOC-06), default Item Group, dan default gudang (urutan FR-IN-005). Lihat prinsip P8 (§4.2).
 >
-> **Kode K pada dokumen ini.** K1–K11 di §2 adalah kebutuhan arsitektur milik dokumen ini. Keputusan lingkup DOC-25 (K1–K4) selalu ditulis dengan awalan dokumennya, mis. "DOC-25 K1".
+> **Kode K pada dokumen ini.** K1–K11 di §2 adalah kebutuhan arsitektur milik dokumen ini. Keputusan lingkup DOC-25 (K1–K23) selalu ditulis dengan awalan dokumennya, mis. "DOC-25 K1".
 
 ---
 
@@ -32,7 +32,7 @@
 | Modul operasional | **Master data operasional** (item, UOM, pelanggan, pemasok, harga, gudang; DOC-19), **Sales** (Quotation, SO, DN, retur), **Purchase** (MR, SQ, PO dua tingkat persetujuan, Purchase Receipt, belanja langsung, pengeluaran non-PO FR-PU-031; ditambah **usulan** SPK + addendum, Opname Progres, BAST, Verifikasi Vendor, Voucher Pengeluaran + alokasi multi-PT dari meeting 15 Des 2026), **Stock** (Stock Entry, transfer project, transfer antar-PT), **Inventory** (valuasi rata-rata bergerak per item + gudang + project, opname, repost, laporan). Kebutuhan di DOC-18, model data di DOC-20 (SA-12–SA-19; entitas procurement baru di DOC-20 §4.6A masih **Usulan**, belum baseline, **Perlu konfirmasi** sebelum DDL). Dokumen operasional memposting voucher GL perpetual otomatis (BR-OPS-012). |
 | Tech stack | **Ditetapkan (baseline 7 Des 2026):** TypeScript end-to-end (NestJS + Kysely + React) di atas PostgreSQL. Alternatif Java/Kotlin Spring Boot atau Python Django tetap tercatat bila TSE meninjau ulang (§7). |
 | Keputusan teknis | Tujuh keputusan T1–T7 di §11 **ditetapkan sebagai baseline** (7 Des 2026); dapat ditinjau TSE. Pilihan teknis yang masih terbuka beserta batas waktunya ada di §11.1. |
-| Belum final (jangan dibangun sebagai aturan final) | Modul workflow DOC-24 (draft usulan, OQ-WF-01/02); dokumen pembentuk jurnal Voucher Pengeluaran multi-PT (§6; milestone M17 diblokir); pemodelan Master Cabang dan Unit Bisnis (DOC-25 HD-08, TA-17); entitas procurement DOC-20 §4.6A; seluruh kode akun (workshop COA, DOC-25 TA-01); FR dan entitas jadwal amortisasi otomatis (DOC-25 K2). |
+| Belum final (jangan dibangun sebagai aturan final) | Rancangan rinci modul workflow DOC-24 (modulnya sudah dipilih 17 Des 2026, DOC-25 K5; `WORKFLOW_*` belum masuk ERD DOC-06); pemodelan Master Cabang (DOC-25 HD-08); entitas procurement DOC-20 §4.6A; seluruh kode akun (workshop COA, DOC-25 TA-01); FR dan entitas jadwal amortisasi otomatis (DOC-25 K2). |
 
 ---
 
@@ -45,7 +45,7 @@ Hanya kebutuhan yang berpengaruh ke arsitektur. Daftar lengkap ada di SRS dan FS
 | K1 | Setiap PT adalah badan hukum: buku seimbang, periode, penomoran, rekening bank, dan laporan pajak sendiri | D-ORG-01 | PT dimodelkan sebagai Company. Semua tabel pembukuan memakai `company_id` dengan FK komposit. |
 | K2 | Struktur manajemen Organisasi → BU → Project → sub-project; pengelompokan setara Sub BU dicatat di nama project (`<Sub BU> - <Project>`) | D-ORG-12, D-ORG-16 | Pohon `ORG_UNIT` + *closure table* untuk agregasi cepat ke semua leluhur. |
 | K3 | Satu project dikelola beberapa PT, satu PT dipakai beberapa project, termasuk lintas BU | A-ORG-05 (dikonfirmasi 3 Des 2026) | Tabel relasi `PT_PROJECT_ASSIGNMENT` many-to-many dengan masa berlaku. |
-| K4 | Satu COA untuk seluruh grup, bisa difilter per PT, per project, per unit bisnis, per cabang | D-ORG-13, DOC-25 A4 | Master akun tunggal; laporan memotong GL dengan `company_id` × `project` × node organisasi × dimensi (Cabang, Cost Center, Unit Bisnis). Apakah dimensi Unit Bisnis sama dengan node BU di pohon organisasi **Perlu konfirmasi** (DOC-25 TA-17). |
+| K4 | Satu COA untuk seluruh grup, bisa difilter per PT, per project, per unit bisnis, per cabang | D-ORG-13, DOC-25 A4 | Master akun tunggal; laporan memotong GL dengan `company_id` × `project` × node organisasi × dimensi (Cabang, Cost Center, Unit Bisnis). Unit Bisnis = node BU di pohon organisasi (17 Des 2026, DOC-25 K14). |
 | K5 | Transaksi antar-PT selalu berpasangan dan saldo piutang = utang antar-PT | D-ORG-15 | Posting dua voucher dalam satu transaksi DB, saling bertaut. |
 | K6 | Satu rekening bank boleh dipakai beberapa project; rekonsiliasi terpusat di Treasury Grup | D-ORG-02, D-ORG-03 | Baris bank wajib membawa rekening + project; modul rekonsiliasi dengan pencocokan otomatis 1:1 dan 1:N. |
 | K7 | Akses berjenjang: tingkat atas melihat ke bawah, tidak sebaliknya | FR-044, NFR-017 | Filter scope di query layer untuk layar, API, ekspor, dan job (*deny-by-default*). |
@@ -93,7 +93,7 @@ flowchart TB
 | Akun | `ACCOUNT` (COA grup tunggal) | Disalin ke PT baru lewat template PT |
 | Rekening bank | `BANK_ACCOUNT` | Milik satu PT, boleh dipakai beberapa project |
 | Cabang | Dimensi akuntansi **wajib di semua baris** (DOC-25 A4/B4, standar sementara 16 Des 2026) | Cabang menjadi Company hanya bila berbadan hukum sendiri (B4). Master Cabang **belum dimodelkan** (DOC-25 HD-08). **Perlu konfirmasi:** apakah kolom Cabang masuk template schema tenant (bukan DDL runtime) dan masuk grain `ACCOUNT_BALANCE` (§5.3). Dokumen operasional dan payload FD-17 wajib membawa Cabang, diturunkan dari dokumen sumber; field asal nilainya di header dokumen **Perlu konfirmasi** |
-| Unit Bisnis | Dimensi akuntansi opsional (DOC-25 A4) | **Perlu konfirmasi** (DOC-25 TA-17, HD-08): memakai node BU di `ORG_UNIT` atau Master Unit Bisnis tersendiri. Bila memakai node BU, nilainya sebaiknya diturunkan dari project, bukan diinput ulang (**Usulan**) |
+| Unit Bisnis | Dimensi akuntansi opsional (DOC-25 A4) | Memakai node BU di `ORG_UNIT` (17 Des 2026, DOC-25 K14), tanpa master tersendiri. Nilainya diturunkan dari project, bukan diinput ulang (**Usulan**) |
 | Cost center / dimensi lain | `COST_CENTER`, `DIMENSION_DEFINITION` | Tag tambahan per baris, dapat dikonfigurasi; wajib/opsional diatur per akun (DOC-25 A4); daftar dimensi dan master rujukannya di CFG-F01 dan CFG-F03 |
 
 ### 3.2 Bagaimana satu transaksi "terlihat" di semua tingkat
@@ -157,7 +157,7 @@ flowchart TB
             M5["Bank dan rekonsiliasi"]
             M6["Laporan dan Dashboard"]
             M7["Master data operasional · Sales ·<br/>Purchase · Stock · Inventory<br/>(modul operasional ERP, DOC-18)"]
-            WF["Workflow (usulan, DOC-24)<br/>state, transisi, Approval Inbox<br/>OQ-WF-01/02 terbuka"]
+            WF["Workflow (DOC-24)<br/>state, transisi, Approval Inbox<br/>dipilih 17 Des 2026"]
         end
         INB["Integration inbox<br/>hanya untuk sumber eksternal (masa depan):<br/>idempotency, karantina, retry"]
         OUT["Outbox<br/>hanya notifikasi"]
@@ -194,7 +194,7 @@ flowchart TB
 Catatan diagram (17 Des 2026):
 
 - **Integrasi in-process (FD-17).** Modul operasional memanggil jalur posting Accounting secara **sinkron, dalam transaksi DB yang sama** dengan dokumen operasional. Gagal = seluruh transaksi di-rollback dan pemanggil menerima error ACC-VAL; tidak ada retry lewat inbox. Integration inbox, karantina, dan retry hanya untuk sumber **eksternal** di masa depan. Outbox hanya dipakai untuk notifikasi. Aturan lengkap di §6.1.
-- **Workflow (DOC-24)** masih **draft usulan, belum disetujui**. Apakah go-live memakai modul workflow (`WORKFLOW_*`, template WFT) atau tabel approval yang ada (`APPROVAL_RULE`/`APPROVAL_REQUEST`/`APPROVAL_ACTION` untuk voucher, `DOCUMENT_APPROVAL` untuk dokumen operasional) masih terbuka: OQ-WF-01 (approval voucher disatukan) dan OQ-WF-02 (dokumen yang masuk baseline). Sampai diputuskan, bangun persetujuan di balik satu antarmuka layanan agar mesin di belakangnya dapat diganti (**Rekomendasi**).
+- **Workflow (DOC-24)** dipilih untuk go-live pada 17 Des 2026 (OQ-WF-01 ditutup, DOC-25 K5): satu modul (`WORKFLOW_*`, template WFT) untuk voucher dan dokumen operasional, dan alurnya dapat diatur ulang. Tabel `APPROVAL_RULE`/`APPROVAL_REQUEST`/`APPROVAL_ACTION` dan `DOCUMENT_APPROVAL` digantikan. Sisa OQ-WF-02: apakah Stock Entry dan impor saldo awal GL ikut. Layanan persetujuan tetap diakses lewat satu antarmuka (**Rekomendasi**).
 
 ### 4.2 Prinsip arsitektur
 
@@ -216,7 +216,7 @@ Catatan diagram (17 Des 2026):
 | Platform | Tenant provisioning, migrasi per schema, user/role/scope, audit, notifikasi | M0, M1 |
 | Organisasi | Pohon ORG_UNIT + closure, penugasan PT–Project, template PT, parameter grup | M9 |
 | Accounting core | COA, cost center, dimensi (DDL runtime; dimensi standar Cabang wajib, Project, Cost Center, Unit Bisnis, DOC-25 A4), tipe voucher, penomoran, voucher, approval, posting, reversal, periode, saldo awal, jurnal antar-PT, template jurnal | M2–M4, M6, M7 |
-| Workflow (**usulan**, DOC-24) | Definisi workflow per jenis dokumen (state, transisi, role + scope, syarat), Approval Inbox (SCR-13), delegasi, riwayat keputusan; tabel `WORKFLOW_*` dan template WFT. SoD tetap ditegakkan layanan domain | M4 bila disetujui. **Perlu konfirmasi:** OQ-WF-01, OQ-WF-02 (DOC-24 §18); sampai diputuskan, baseline = `APPROVAL_RULE`/`APPROVAL_REQUEST`/`APPROVAL_ACTION` (FD-09) dan `DOCUMENT_APPROVAL` (DOC-20) |
+| Workflow (DOC-24) | Definisi workflow per jenis dokumen (state, transisi, role + scope, syarat), Approval Inbox (SCR-13), delegasi, riwayat keputusan; tabel `WORKFLOW_*` dan template WFT. SoD tetap ditegakkan layanan domain | M4. Dipilih 17 Des 2026 (DOC-25 K5); menggantikan `APPROVAL_*` (FD-09) dan `DOCUMENT_APPROVAL` (DOC-20) |
 | AR / AP | Sales Invoice, Purchase Invoice, Payment Entry; mewarisi PT, project, dan Cabang dari dokumen. Payment Entry dibuat `FINANCE_OFFICER` (12 Des 2026, OQ-FIN-08) dan diverifikasi `ACCOUNTANT` sebelum dibayar (SOD-10, FSD R-33.7) | FD-33 (milik Accounting, D-OPS-07; OQ-IKG-06 ditutup). FD-33 tidak punya milestone sendiri di DOC-12 §9; **Usulan** ditempatkan di Fase 4 dan diperluas di M14/M15 (§10) |
 | Bank dan rekonsiliasi | Rekening, impor rekening koran (CSV dulu), auto-match ± hari, 1:N, tanda tangan Treasury Grup (penyiap ≠ penanda tangan) | M11 |
 | Laporan dan Dashboard | GL, Neraca Saldo, Laba Rugi, Neraca per node × PT, penjelajah COA, dashboard konsol, ekspor | M5, M10 |
@@ -481,7 +481,7 @@ Mengikuti urutan milestone di Handover §9 (DOC-12 §9, M0–M17). Bila urutan d
 |---|---|---|---|
 | 0. Fondasi | M0 | Repo, CI/CD, schema template, migrasi per schema, middleware tenant, audit, library desimal dan pembulatan | Dua tenant terisolasi, uji lintas tenant di CI |
 | 1. Struktur dan master | M1, M2, M9 (M9 bersamaan dengan M1–M2, sebelum M3) | Company dari template PT (data mockup 17 PT; daftar resmi menunggu DOC-25 TA-13), pohon organisasi, penugasan PT–Project, COA grup (kode usulan), cost center, periode, role dan scope | Struktur ISYKARIMAN dari bagan termuat; pengguna hanya melihat lingkupnya |
-| 2. Jurnal dan posting | M3, M4, M6, M8 | Voucher, validasi (seimbang per project, dimensi wajib), posting dengan aturan §6.1, penomoran, approval (mesin approval mengikuti keputusan OQ-WF-01/02), reversal, jurnal antar-PT, template. **M6 dimensi** (Cabang wajib, Cost Center, Unit Bisnis, DDL runtime): **Usulan** dikerjakan paling lambat bersamaan dengan M3, karena Cabang wajib mengubah validasi posting sejak awal (alasan yang sama dengan M9). **M8 integrasi** (kontrak FD-17, idempotensi, monitor) selesai sebelum M12 | Jurnal manual dan antar-PT berpasangan berjalan; dimensi baru dipakai tanpa deploy; kirim ulang tidak menggandakan GL |
+| 2. Jurnal dan posting | M3, M4, M6, M8 | Voucher, validasi (seimbang per project, dimensi wajib), posting dengan aturan §6.1, penomoran, approval (modul workflow DOC-24), reversal, jurnal antar-PT, template. **M6 dimensi** (Cabang wajib, Cost Center, Unit Bisnis, DDL runtime): **Usulan** dikerjakan paling lambat bersamaan dengan M3, karena Cabang wajib mengubah validasi posting sejak awal (alasan yang sama dengan M9). **M8 integrasi** (kontrak FD-17, idempotensi, monitor) selesai sebelum M12 | Jurnal manual dan antar-PT berpasangan berjalan; dimensi baru dipakai tanpa deploy; kirim ulang tidak menggandakan GL |
 | 3. Laporan | M5, M10 (laporan berjenjang) | GL, Neraca Saldo, Laba Rugi, Neraca per node × PT, penjelajah COA, ekspor | Laporan per PT, per project, per BU dari satu COA |
 | 4. AR/AP dan bank | FD-33, M11 | Sales/Purchase Invoice, Payment Entry (dibuat `FINANCE_OFFICER`, diverifikasi `ACCOUNTANT`, SOD-10), rekening, impor rekening koran, rekonsiliasi. FD-33 tidak punya milestone sendiri di DOC-12 §9 (hanya disebut di M15); **Usulan** dasar SI/PI/PE dibangun di fase ini lalu diperluas di M14/M15 | Alur penjualan dan pembelian sampai rekonsiliasi |
 | 5. Dashboard dan penutupan | M10 (Group Dashboard), M7 | Dashboard konsol grup, tutup periode, saldo awal. Job terjadwal amortisasi biaya dibayar di muka (DOC-25 K2; FR dan entitas jadwal belum dirancang, **Perlu konfirmasi**) | Accounting inti lengkap (uji internal) |
@@ -494,7 +494,7 @@ Mengikuti urutan milestone di Handover §9 (DOC-12 §9, M0–M17). Bila urutan d
 | 6f. M17 SPK dan Voucher Pengeluaran (**usulan, diblokir**) | M17 | SPK + addendum, Opname Progres, BAST, Verifikasi Vendor, Voucher Pengeluaran + alokasi multi-PT (BR-OPS-031), pengeluaran non-PO satu kategori dengan Jenis Biaya (FR-PU-031) (FR-PU-016–031; entitas DOC-20 §4.6A belum baseline; FD dan SCR belum ada, DOC-18 §15). Diblokir sampai butir DOC-12 §11 bertanda M17 diputuskan, termasuk dokumen pembentuk jurnal Voucher Pengeluaran (§6) | Pembuat, yang mengetahui, verifikator, dan pengotorisasi voucher berbeda (OPS-SOD-09); total alokasi = nilai voucher |
 | 7. UAT gabungan | Siap UAT | Accounting + modul operasional dengan dataset Workbook §5 di server UAT terpisah (§8.3) | Siap go-live |
 | Berikutnya | — | Integrasi pajak (e-Faktur/Coretax DJP), eliminasi dan konsolidasi statutory, bank API/MT940, multi-currency | Di luar fase pertama (D-ORG-04, GAP-09, Q-004) |
-| Di luar go-live (DOC-25 K1, 16 Des 2026) | — | (a) Pencatatan dan setoran PPh/BPJS oleh sistem: utang PPh/BPJS dijurnal manual, setorannya lewat kategori non-PO. (b) Master Kontrak: go-live memakai field teks nomor kontrak + periode (OPS-VAL-046 tetap berlaku). (c) Modul unit properti, PPJB, dan jadwal angsuran (pencatatan sementara ditanyakan di DOC-25 TA-24). (d) Register aset tetap dan penyusutan otomatis: saldo awal aset tetap diimpor sebagai saldo GL, penyusutan dijurnal manual | Tidak dibangun untuk go-live; jangan buat tabel atau layar untuknya tanpa keputusan baru |
+| Di luar go-live (DOC-25 K1, 16 Des 2026) | — | (a) Pencatatan dan setoran PPh/BPJS oleh sistem: utang PPh/BPJS dijurnal manual, setorannya lewat kategori non-PO. (b) Master Kontrak: go-live memakai field teks nomor kontrak + periode (OPS-VAL-046 tetap berlaku). (c) Modul unit properti, PPJB, dan jadwal angsuran (sementara dicatat langsung per pelanggan ke akun titipan/uang muka, **Usulan** DOC-25 K19). (d) Register aset tetap dan penyusutan otomatis: saldo awal aset tetap diimpor sebagai saldo GL, penyusutan dijurnal manual | Tidak dibangun untuk go-live; jangan buat tabel atau layar untuknya tanpa keputusan baru |
 
 Perkiraan durasi **belum dihitung**. Baseline tim: 4 developer fullstack (§8.3); stack ditetapkan (§11). Perkiraan durasi dapat disusun berdasarkan baseline ini dan cakupan P0/P1 DOC-18.
 
@@ -542,7 +542,7 @@ Pilihan di dalam baseline yang belum diambil. Status semua butir: **Perlu konfir
 | Baris panas `ACCOUNT_BALANCE` karena saldo diperbarui sinkron (T6) | Posting antre atau timeout pada akun yang sering dipakai | Urutan lock §6.1; uji beban (§12.1 butir 6) sebelum M13 |
 | Laporan grup membebani database transaksi | Posting melambat | Tabel ringkasan + read replica; batas lag replika §12.1 butir 3 |
 | Struktur organisasi berubah di tengah tahun | Laporan historis tidak konsisten | Penugasan dan induk dengan tanggal berlaku; GL tidak diubah |
-| Data struktur belum final (nama ganda, K1 dengan dua induk; daftar resmi PT dan cabang, DOC-25 TA-13; Master Cabang/Unit Bisnis, HD-08) | Migrasi ulang data master; dimensi Cabang tidak dapat dikunci sebelum go-live | Selesaikan OQ-IKG sebelum Fase 1 berakhir; putuskan TA-17/HD-08 sebelum M6 |
+| Data struktur belum final (nama ganda, K1 dengan dua induk; daftar resmi PT dan cabang, DOC-25 TA-13; Master Cabang/Unit Bisnis, HD-08) | Migrasi ulang data master; dimensi Cabang tidak dapat dikunci sebelum go-live | Selesaikan OQ-IKG sebelum Fase 1 berakhir; selesaikan Master Cabang (HD-08) sebelum M6; TA-17 ditutup 17 Des 2026 |
 | Rancangan yang belum disetujui terlanjur dibangun sebagai aturan final (modul workflow DOC-24, entitas DOC-20 §4.6A, dokumen pembentuk jurnal Voucher Pengeluaran) | Bongkar ulang skema dan logika persetujuan/posting | Bangun di balik antarmuka layanan; jangan buat DDL entitas usulan sebelum dikonfirmasi; catat di PR setiap pemakaian default usulan (DOC-12 §11) |
 | Kontensi buku stok: banyak dokumen bersamaan pada item + gudang + project yang sama | Posting stok lambat, timeout, atau deadlock | Kunci baris STOCK_BALANCE `FOR UPDATE` diurutkan per `(item_id, warehouse_id, project_id)` dalam urutan lock baku §6.1; transaksi posting pendek (tanpa I/O eksternal); retry otomatis untuk deadlock/serialization failure dengan `idempotency_key`; uji beban 50 DN paralel (NFR-OPS-01) dan submit ≤ 50 baris p95 < 2 detik (NFR-OPS-06) |
 | Repost mundur tanggal: transaksi backdate atau pembatalan memicu hitung ulang ribuan SLE | Antrean menumpuk; laporan stok dan HPP sementara belum final; beban DB naik | Repost asinkron lewat job queue (T5), satu permintaan aktif per kunci valuasi dengan penggabungan; batas mundur CFG-ST07 (lebih lama butuh permission `stock.backdate`) dan periode yang tertutup; status repost tampil di laporan (NFR-OPS-12); selisih GL lewat voucher penyesuaian; target 5.000 SLE < 5 menit (NFR-OPS-05, target **Perlu konfirmasi**) |
@@ -577,8 +577,8 @@ Pilihan di dalam baseline yang belum diambil. Status semua butir: **Perlu konfir
 | `Model-Data-Operasional_DOC-20.md` (DOC-20) | Model data SA-12–SA-19, DR-OPS, indeks dan konkurensi buku stok; §4.6A entitas usulan procurement |
 | `Kebutuhan-Sistem-Accounting_DOC-02.md` (DOC-02) | FR, NFR, dan pertanyaan terbuka Q-xxx (mis. Q-014 RPO/RTO dan retensi) |
 | `Daftar-Versi-Dokumen_DOC-14.md` (DOC-14) | Daftar dan versi terkini semua dokumen (§1) |
-| `Usulan-Modul-Workflow_DOC-24.md` (DOC-24) | Rancangan modul workflow (draft usulan, belum disetujui), OQ-WF-01–09 |
-| `Keputusan-dan-Pertanyaan-Terbuka_DOC-25.md` (DOC-25) | Keputusan 16 Des 2026: dimensi standar (A4), cabang (B4), alokasi antar-PT (B2), non-PO (B6), lingkup go-live (K1–K4), status COA usulan, TA-xx, HD-xx |
+| `Usulan-Modul-Workflow_DOC-24.md` (DOC-24) | Rancangan modul workflow (modul dipilih 17 Des 2026, rancangan rinci masih ditinjau) |
+| `Keputusan-dan-Pertanyaan-Terbuka_DOC-25.md` (DOC-25) | Keputusan 16–17 Des 2026 (A, B, K1–K23): dimensi standar (A4), cabang (B4), alokasi antar-PT (B2), non-PO (B6), lingkup go-live (K1–K4), status COA usulan, TA-xx, HD-xx |
 | `Notulen-Procurement-15-Des-2026_DOC-26.md` (DOC-26) | Notulen Procurement 15 Des 2026: PO dua tingkat, SPK, Voucher Pengeluaran, OQ-PRC |
 
 ---
@@ -595,3 +595,4 @@ Pilihan di dalam baseline yang belum diambil. Status semua butir: **Perlu konfir
 | 0.4 | 17 Desember 2026 | Penyelarasan arsitektur dengan keputusan 15–16 Des 2026 (DOC-25 §5.1, DOC-26, DOC-18, DOC-20 §4.6A, DOC-24) sebelum rilis ke tim developer. Header: status, pembaca developer, sumber merujuk DOC-14 §1 dan DOC-18–DOC-26, bagan `reference/` tidak ada di repo. Penanda **Usulan**, catatan kode akun usulan (prinsip P8 baru: akun dari peran, bukan kode). §1/§3/§8: angka 7 BU / 17 PT ditandai data mockup (TA-13, Gym BU tersendiri). §1/§2/§3.1/§5.1/§5.3: dimensi standar Cabang (wajib) dan Unit Bisnis (opsional) dengan butir Perlu konfirmasi (template schema, grain ACCOUNT_BALANCE, TA-17/HD-08). §1/§4.3/§5.4/§10: PO dua tingkat, entitas usulan SPK/Opname Progres/BAST/Verifikasi Vendor/Voucher Pengeluaran, non-PO FR-PU-031, baris "Di luar go-live (DOC-25 K1)". §4.1/§4.3: komponen Workflow (usulan, OQ-WF-01/02), integrasi FD-17 in-process sinkron, inbox khusus sumber eksternal, outbox khusus notifikasi. §6: baris Voucher Pengeluaran multi-PT (dokumen pembentuk jurnal Perlu konfirmasi) dan job amortisasi; §6.1 aturan baku urutan lock, kunci idempotensi (usulan), integrasi in-process. §7.3/§11: job terjadwal (cron) di T5; §11.1 pilihan teknis terbuka dengan batas waktu. §9: MFA per role (usulan), SOD-01–10 dan OPS-SOD-01–10; §9.1 butir keamanan terbuka. §10: pemetaan fase ke milestone M0–M17 (fase 6f M17 SPK dan Voucher Pengeluaran, diblokir), tempat FD-33, M6, M8. §8.1/§12/§12.1: backup per schema, risiko baru, catatan teknis (indeks partisi, PgBouncer, lag replika, PITR, tipe Kysely, baris panas). |
 | 0.4.1 | 17 Desember 2026 | §12 batas transaksi mundur: CFG-ST07 dan periode tertutup, bukan CFG-ST05 (DOC-14 §3.68). |
 | 0.4.2 | 17 Desember 2026 | Rekonsiliasi bank satu tanda tangan Treasury Grup, penyiap ≠ penanda tangan (SOD-09) (DOC-14 §3.69). |
+| 0.5 | 17 Desember 2026 | Modul workflow dipilih (P, §4.3, tahap 2); Unit Bisnis = node BU; penerimaan properti sementara (usulan) (DOC-14 §3.70). |

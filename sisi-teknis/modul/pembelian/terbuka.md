@@ -8,19 +8,27 @@ Singkatan PR dipakai untuk dua hal di dokumen sumber. Di file ini **MR** berarti
 
 | No | Pertanyaan | Yang tertahan | Perlu sebelum | Pemilik |
 |---|---|---|---|---|
-| 1 | **OQ-WF-01, OQ-WF-02: persetujuan disimpan di `DOCUMENT_APPROVAL` yang ada, atau di modul workflow DOC-24 (`WORKFLOW_*`)?** `DOCUMENT_APPROVAL.document_type` memuat MR dan PO, tetapi tidak memuat belanja langsung sebagai jenis tersendiri, dan tabel aturannya tidak ada (DOC-24 WF-GAP-02, WF-GAP-11) | Langkah setuju dan tolak untuk MR, PO, dan belanja langsung; Approval Inbox | M4, paling lambat M14 | Product Owner, System Analyst, Engineering Lead |
-| 2 | **OQ-WF-07:** siapa boleh membatalkan MR dan PO yang sudah disetujui, dan apakah pembatalannya perlu persetujuan? | Aksi Cancel pada MR dan PO yang sudah disetujui | M14 | Finance, Operasional |
-| 3 | **TA-14, OQ-WF-09, TA-09:** role apa yang dipakai SPV pengaju, apakah langkah DBO berlaku untuk pengajuan HO tanpa BU/project, dan apa daftar jenis biayanya? | Rute jenis biaya di SCR-52 (SPV, lalu DBO). Rute barang tidak tertahan. Rinciannya di [terbuka.md M17](../spk-pengeluaran/terbuka.md#1-keputusan-yang-memblokir) | M17 | Finance, HR/Organisasi |
+| 3 | **TA-09:** apa daftar jenis biaya, akun defaultnya, dan bukti wajibnya? Penyetujunya sudah dijawab 17 Des 2026 (DOC-25 K7): BU/project = SPV atau PM, lalu DBO; HO = SPV, lalu Manager departemen | Master Jenis Biaya di SCR-52. Rute barang tidak tertahan. Rinciannya di [terbuka.md M17](../spk-pengeluaran/terbuka.md#1-keputusan-yang-memblokir) | M17 | Finance |
 
-Form, validasi, dan jurnal tidak berubah dengan pilihan nomor 1. Buat langkah persetujuan di belakang satu antarmuka, supaya penyimpanannya bisa diganti.
+Alur persetujuannya dapat diatur ulang lewat modul workflow. Isi awalnya:
 
-| Dokumen | Langkah persetujuan, sama di kedua model |
+| Dokumen | Langkah persetujuan |
 |---|---|
-| MR | PM |
+| MR project | PM |
+| MR departemen HO | SPV departemen, lalu Manager departemen |
 | PO di bawah Rp 5.000.000 (CFG-PU10) | SPV Procurement |
 | PO mulai Rp 5.000.000 | SPV Procurement, lalu Kepala Procurement |
 | Belanja langsung, barang | Kepala Procurement |
-| Belanja langsung, jenis biaya | SPV pengaju, lalu DBO (nomor 3) |
+| Belanja langsung, jenis biaya | BU/project: SPV atau PM, lalu DBO. HO: SPV, lalu Manager departemen |
+
+### Sudah dijawab (17 Des 2026)
+
+Jawabannya dicatat di DOC-25 §5.1 (kode K). Nomor lama dipertahankan agar rujukan tetap berlaku.
+
+| No | Keputusan | Yang masih perlu dikerjakan |
+|---|---|---|
+| 1 | Persetujuan memakai modul workflow DOC-24: WFT-02, WFT-03, WFT-05 (K5). `DOCUMENT_APPROVAL` tidak dibangun | Masukkan tabel `WORKFLOW_*` ([DOC-24](../../arsitektur/Usulan-Modul-Workflow_DOC-24.md) §11) ke ERD |
+| 2 | **Tolak** = sebelum disetujui, kembali ke pembuat. **Batal** = setelah disetujui: pembuat mengajukan dengan alasan, penyetuju terakhir menyetujui. Ditolak bila sudah ada dokumen turunan; sisanya ditutup atau barangnya diretur (OQ-WF-07, K9) | State Pending Cancellation di DOC-24 §7.1. PO atau MR hasil Cancel tidak dihapus |
 
 ## 2. Ketergantungan antar-milestone
 
@@ -47,14 +55,14 @@ Nomor yang tidak ada di tabel sudah dikoreksi di dokumen acuan pada 17 Des 2026 
 |---|---|---|---|---|
 | 6 | Cakupan PM sebagai penyetuju MR | Sudah seragam (17 Des 2026): semua MR disetujui PM, tanpa ambang nilai (FR-PU-002, AC-PU-002b) | DOC-24 WFT-02: scope PT dan Project. DOC-18 §3.1: hak transaksi per PT, tidak dibatasi per project | PM hanya menyetujui project yang ditugaskan kepadanya. MR dari DBO tetap menunggu PM, karena alur MR tidak punya langkah DBO |
 | 11 | Format nomor MR dan PO, dan PO tanpa MR | CFG-PU05, FR-PU-020: MR `{###}/{MM}/PR/{kode cabang}/{FY}`, nomor PO diturunkan dari nomor MR. Format final **Perlu konfirmasi** (OQ-PRC-04). Contohnya memakai bulan `7`, bukan `07` | FR-PU-004 dan CFG-PU01 membolehkan PO tanpa MR sampai Rp 500.000, sehingga tidak ada nomor MR yang bisa diturunkan | Simpan pola di `NUMBERING_SERIES`, bukan di kode. PO tanpa MR memakai seri `PO/{FY}/{#####}` (DOC-19 §7). Nomor tidak bisa diubah manual (DOC-25 B3) |
-| 12 | Isi MR | FR-PU-001: jenis Pembelian Material, SPK, atau Transfer. DOC-26 OQ-PRC-12: Form PR tidak punya harga, "PR tanpa nilai" | DOC-20: `PURCHASE`, `TRANSFER`, `ISSUE`, tanpa SPK (baru usulan terpisah `request_type`). FD-36 langkah 1: Pembelian atau Transfer. SOP-29 langkah 1 meminta perkiraan nilai | `PURCHASE` dan `TRANSFER` di M14, SPK menyusul di M17. Perkiraan harga opsional |
-| 14 | Hak setuju belanja langsung jenis biaya | Sudah seragam (17 Des 2026): barang disetujui Kepala Procurement; jenis biaya disetujui SPV lalu DBO (FD-37, WFT-05) | Belum ada jawaban: R-37.3 mewajibkan `direct_purchase.approve`, yang tidak dipegang SPV mana pun (TA-14) | Di M14 hanya jenis barang yang dibuka |
+| 12 | Isi MR | FR-PU-001: jenis Pembelian Material, SPK, atau Transfer. Perkiraan harga ada, terisi dari harga beli terakhir, tidak wajib (17 Des 2026, DOC-25 K15) | DOC-20: `PURCHASE`, `TRANSFER`, `ISSUE`, tanpa SPK (baru usulan terpisah `request_type`). FD-36 langkah 1: Pembelian atau Transfer. SOP-29 langkah 1 meminta perkiraan nilai | `PURCHASE` dan `TRANSFER` di M14, SPK menyusul di M17 |
+| 14 | Hak setuju belanja langsung jenis biaya | Sudah seragam (17 Des 2026): barang disetujui Kepala Procurement; jenis biaya disetujui SPV lalu DBO (FD-37, WFT-05) | R-37.3 mewajibkan `direct_purchase.approve`. Role `DEPT_SUPERVISOR` dan `DEPT_MANAGER` (DOC-25 K7) belum ada di matriks permission | Di M14 hanya jenis barang yang dibuka |
 
 ## 4. Yang belum ada di dokumen
 
 | No | Yang kurang | Default sementara |
 |---|---|---|
-| 15 | **Vendor "belum terdaftar" (FR-PU-003, OPS-VAL-040) tidak bisa dikenali.** PO dan penawaran wajib `supplier_id`, jadi semua vendor sudah ada di master. Belum ada juga tempat menyimpan alasan pengecualian, pemenang yang ditetapkan Kepala Procurement, dan kota untuk filter. Memblokir atau cukup peringatan masih terbuka (OQ-PRC-15), begitu pula pengisi persetujuan komparasi (OQ-PRC-14) | Anggap "belum terdaftar" = belum pernah punya PO yang disetujui. Blokir bila penawaran kurang dari CFG-PU11 dan tidak ada alasan yang disetujui Kepala Procurement |
+| 15 | **Vendor "belum terdaftar" (FR-PU-003, OPS-VAL-040) tidak bisa dikenali.** PO dan penawaran wajib `supplier_id`, jadi semua vendor sudah ada di master. Belum ada juga tempat menyimpan alasan pengecualian, pemenang yang ditetapkan Kepala Procurement, dan kota untuk filter. Aturannya sudah dijawab 17 Des 2026 (DOC-25 K15): material alam dari warga dikecualikan, alasan lain dari daftar yang dapat ditambah user dan disetujui Kepala Procurement, tanpa itu PO ditolak. Form komparasi cukup lampiran | Anggap "belum terdaftar" = belum pernah punya PO yang disetujui. Blokir bila penawaran kurang dari CFG-PU11 dan tidak ada alasan yang disetujui Kepala Procurement. Buat daftar alasan sebagai master kecil |
 | 16 | Satu permission dipakai untuk dua langkah berbeda. `purchase_order.approve` dipegang SPV dan Kepala Procurement; `direct_purchase.approve` dipegang Kepala Procurement dan `APPROVER` (DBO). Pemeriksaan permission saja membuat SPV bisa menyetujui tingkat 2 dan DBO bisa menyetujui barang | Periksa permission **dan** role langkah (`approver_role_code` atau state workflow), serta orang yang berbeda per tingkat (OPS-SOD-02) |
 | 17 | Barang yang sudah ditagih dan dibayar (CBD) datang kurang, rusak, atau tidak datang. Tidak ada aturan penyelesaian sisa debit di 2150/2155 | Biarkan sisanya dan tampilkan di RPT-OPS-08. Koreksi lewat PI retur yang merujuk PI asal |
 | 18 | Batas CFG-PU02 dihitung per dokumen (DOC-18 §5.4). Belum ada aturan untuk belanja yang dipecah menjadi beberapa nota, dan untuk satu nota yang berisi barang dan biaya | Satu dokumen satu jenis. Tampilkan peringatan bila PT, pemasok, dan tanggal nota sama. Jangan memblokir |

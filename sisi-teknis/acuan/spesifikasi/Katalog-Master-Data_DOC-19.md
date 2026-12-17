@@ -5,7 +5,7 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Ditetapkan (7 Des 2026, penerapan usulan); kode akun §6 berstatus Usulan (16 Des 2026); OQ-OPS-11 ditutup 16 Des 2026 |
-| Versi | 0.5.7 |
+| Versi | 0.5.8 |
 | Tanggal | 17 Desember 2026 |
 | Pemilik | System Analyst / Functional Consultant |
 | Pembaca | Product Owner, Finance, tim Sales/Purchasing/Gudang, Engineering, Data Owner |
@@ -383,7 +383,7 @@ Status: **Usulan** (diubah 16 Des 2026, DOC-25 §5). Perilaku sistem (peran akun
 | 5230 | Selisih dan penyesuaian persediaan | Stock Adjustment | Opname, barang rusak/hilang, akun lawan default Stock Entry penerimaan lain |
 | 5240 | Selisih pembulatan | Expense (round-off) | Akun round-off Company untuk selisih pembulatan voucher dokumen operasional |
 
-Uang muka dari pelanggan memakai 2120 Pendapatan diterima di muka; untuk properti dipecah ke 2121 Titipan booking fee dan 2122 Uang muka PPJB (slot disetujui 16 Des 2026); akun uang muka pelanggan non-properti menunggu DOC-25 TA-16.
+Uang muka dari pelanggan memakai 2120 Pendapatan diterima di muka; untuk properti dipecah ke 2121 Titipan booking fee dan 2122 Uang muka PPJB (slot disetujui 16 Des 2026); akun uang muka pelanggan non-properti usulan 2123, ditetapkan bersama COA final (DOC-25 TA-16).
 
 ---
 
@@ -433,7 +433,7 @@ Permission berikut didefinisikan di DOC-18 §3.2 dan ditetapkan resmi; matriks r
 | `delivery_note.submit` | Submit Delivery Note | Tidak | STOCK_USER, STOCK_MANAGER |
 | `sales_return.submit` | Submit DN retur dan meminta credit note | Ya | SALES_MANAGER, STOCK_MANAGER |
 | `sales_invoice.submit` | Submit Sales Invoice (Accounting) | Tidak | ACCOUNTANT |
-| `material_request.create` / `material_request.approve` | Ajukan / setujui Purchase Request (MR) | Tidak / Ya | pemohon / PROJECT_MANAGER (diubah 15 Des 2026) |
+| `material_request.create` / `material_request.approve` | Ajukan / setujui Purchase Request (MR) | Tidak / Ya | pemohon / PROJECT_MANAGER (diubah 15 Des 2026); departemen HO: DEPT_SUPERVISOR lalu DEPT_MANAGER (17 Des 2026, DOC-25 K7) |
 | `supplier_quotation.manage` | Kelola Supplier Quotation | Tidak | PURCHASE_USER, PURCHASE_MANAGER |
 | `purchase_order.create` / `purchase_order.approve` | Buat dan submit / setujui PO | Tidak / Ya | PURCHASE_USER / PURCHASE_SUPERVISOR (tingkat 1), PURCHASE_MANAGER (tingkat 2, ≥ CFG-PU10); GROUP_DIRECTOR tidak lagi (15 Des 2026) |
 | `purchase_receipt.submit` | Submit Purchase Receipt dan retur | Tidak | PURCHASE_USER, PURCHASE_SUPERVISOR, STOCK_USER, STOCK_MANAGER, QC, LOGISTICS_ADMIN (DOC-18 §3.3–§3.4) |
@@ -540,3 +540,4 @@ OQ-OPS-13–22 (DOC-18 §14.3) juga ditutup pada tanggal yang sama; lihat DOC-18
 | 0.5.5 | 17 Desember 2026 | `direct_purchase.approve`: APPROVER pada langkah DBO non-PO jenis biaya (DOC-25 K4). |
 | 0.5.6 | 17 Desember 2026 | MD-087 menjadi P0; batas kredit tidak diwarisi dari Customer Group; tipe gudang LOANABLE (DOC-14 §3.68). |
 | 0.5.7 | 17 Desember 2026 | CFG-PU03 hanya CBD; pemegang `purchase_receipt.submit` mengikuti DOC-18 §3.3–§3.4 (DOC-14 §3.69). |
+| 0.5.8 | 17 Desember 2026 | Penyetuju Purchase Request HO; akun uang muka non-properti (usulan 2123) (DOC-14 §3.70). |

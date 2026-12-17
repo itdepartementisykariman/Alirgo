@@ -6,7 +6,7 @@ Semua yang belum pasti di modul ini. Butir yang harus dijawab Finance dan Manaje
 
 | No | Pertanyaan | Yang tertahan | Perlu sebelum | Pemilik |
 |---|---|---|---|---|
-| 1 | Unit Bisnis memakai node BU atau master tersendiri? Master Cabang perlu tingkat Area? Cabang masuk grain `ACCOUNT_BALANCE`? (TA-17, HD-08, DOC-12 §11.2) | Laporan per Cabang dan per Unit Bisnis, filter Cabang di SCR-16–SCR-19 | M6, M9, dan laporan per cabang | Finance, Accounting, System Analyst |
+| 1 | **Master Cabang perlu dimodelkan seperti apa?** (HD-08). Ikut menunggu: apakah Cabang masuk template schema dan grain `ACCOUNT_BALANCE` (DOC-12 §11.2). Sudah dijawab 17 Des 2026 (DOC-25 K14): Unit Bisnis = node BU di `ORG_UNIT`, dan pengelompokan cabang per area menyusul setelah go-live | Laporan per Cabang, filter Cabang di SCR-16–SCR-19. Laporan per Unit Bisnis memakai node BU | M6, M9, dan laporan per cabang | System Analyst + Engineering |
 | 2 | Laporan operasional penjualan, pembelian, dan persetujuan memakai satu layar bersama atau layar per modul? (DOC-09 GAP-11, DOC-22 F-10) | RPT-OPS-04–10, 12, 13, dan 18 tidak punya kode layar | M14, M15 *(usulan; DOC-12 §11.2 menulis M11, M15, M16)* | Product Owner, Finance |
 
 **Catatan nomor 2.** Daftar di GAP-11 belum cocok dengan dokumen lain:
@@ -51,7 +51,7 @@ Nomor yang tidak ada di tabel sudah dikoreksi di dokumen acuan pada 17 Des 2026 
 | 15 | Project yang punya transaksi sendiri dan juga punya sub-project. Bila kolomnya hanya sub-project, total anak tidak sama dengan total node (R-28.1, AC-053a) | Tambah kolom "Langsung di project ini" |
 | 16 | Project yang pindah BU. R-22.4 menetapkan struktur per tanggal laporan dengan opsi "struktur saat ini", tetapi opsinya tidak ada di FD-28 dan FD-29. Hak baca Kepala BU lama dan baru atas data lama juga tidak ditulis | Angka dan hak baca sama-sama memakai struktur per tanggal akhir laporan, agar total BU tetap sama dengan jumlah project-nya |
 | 17 | Pembanding KPI untuk YTD dan rentang bebas. AC-054b hanya memberi contoh satu bulan. "Periode sebelumnya dengan panjang sama" untuk Januari–November berarti rentang yang melintasi tahun buku | Rentang tepat sebelumnya dengan panjang sama. Tulis tanggal pembandingnya di layar |
-| 18 | Laba tahun-tahun sebelumnya di Neraca. Jurnal penutup belum ada (GAP-01), sedangkan FD-15 hanya menyebut "laba berjalan tahun ini". Di tahun kedua, Neraca tidak seimbang bila laba tahun lalu belum dijurnal. Sebaliknya, jurnal penutup manual bertipe `JOURNAL` membuat Laba Rugi periode terakhir menjadi nol | Tampilkan laba tahun lalu yang belum dipindahkan sebagai baris tersendiri. Minta penanda jurnal penutup ke System Analyst agar bisa dikecualikan dari Laba Rugi |
+| 18 | Laba tahun-tahun sebelumnya di Neraca. Jurnal penutup akan dibuat otomatis (17 Des 2026, DOC-25 K12), tetapi FR-nya belum ditulis (GAP-01), sedangkan FD-15 hanya menyebut "laba berjalan tahun ini". Di tahun kedua, Neraca tidak seimbang bila laba tahun lalu belum dijurnal. Sebaliknya, jurnal penutup manual bertipe `JOURNAL` membuat Laba Rugi periode terakhir menjadi nol | Tampilkan laba tahun lalu yang belum dipindahkan sebagai baris tersendiri. Minta penanda jurnal penutup ke System Analyst agar bisa dikecualikan dari Laba Rugi |
 
 ## 5. Pilihan teknis
 

@@ -5,8 +5,8 @@
 | Atribut | Nilai |
 |---|---|
 | ID dokumen | DOC-22 |
-| Status | Draft. Usulan v0.1 **ditetapkan 8 Des 2026** dan diterapkan ke FSD v0.7, DOC-18 v0.3, DOC-19 v0.3, Workbook v0.6, SOP v0.6. Butir terbuka: F-09 (GAP-12), F-10 (GAP-11), F-08 |
-| Versi | 0.8.9 |
+| Status | Draft. Usulan v0.1 **ditetapkan 8 Des 2026** dan diterapkan ke FSD v0.7, DOC-18 v0.3, DOC-19 v0.3, Workbook v0.6, SOP v0.6. Butir terbuka: F-10 (GAP-11), F-08. F-09 ditutup 17 Des 2026 |
+| Versi | 0.9 |
 | Tanggal | 17 Desember 2026 |
 | Pemilik | System Analyst |
 | Pembaca | Product Owner, UI/UX Designer, Finance, Engineering Lead, QA |
@@ -29,7 +29,7 @@
 | D. Alur integrasi dalam modul | Rantai dokumen per modul: apa yang diwariskan, efek stok, efek GL, kontrol | Merangkum baseline |
 | E. Matriks hak akses | Role × menu (tingkat akses) dan role × permission (rinci), SoD, scope data | Baseline + kode permission master data **ditetapkan 8 Des 2026** (FSD §3.2–§3.3) |
 
-**Status temuan** (rinci di §F): F-01–F-07 sudah diterapkan ke dokumen sumber pada 8 Des 2026. Yang masih terbuka: F-08 format cetak/email, F-09 pemegang permission bank dan parameter grup berbeda antara FSD dan Workbook, F-10 layar laporan operasional belum punya kode SCR.
+**Status temuan** (rinci di §F): F-01–F-07 sudah diterapkan ke dokumen sumber pada 8 Des 2026. Yang masih terbuka: F-08 format cetak/email, F-10 layar laporan operasional belum punya kode SCR.
 
 ---
 
@@ -203,7 +203,7 @@ Kolom **Acuan**: O = Odoo, E = ERPNext, A = Accurate. P0 = rilis pertama, P1 = s
 | Journal Template (SCR-36) | Jurnal berulang/standar | SCR-36, FD-32 | O Recurring (modul), A Jurnal berulang |
 | Sales Invoice / Purchase Invoice / Payment Entry (SCR-37–39) | Dokumen milik Accounting (D-OPS-07), alokasi pembayaran, uang muka, status pelunasan | SCR-37–39, FD-33 | O Invoices/Bills/Payments, E SI/PI/PE |
 | Opening Balance Import (SCR-14) | Unggah, validasi, persetujuan pihak berbeda (SOD-03) | SCR-14, FD-13 | E Opening Invoice/Journal, A Saldo Awal |
-| Period Closing (SCR-15) | Checklist tutup buku (termasuk dokumen operasional Draft, repost gagal, selisih persediaan vs GL; saldo 3900 dan 2150/2155 lama hanya peringatan), close/reopen dengan alasan | SCR-15, FD-14 | E Period Closing Voucher, O Lock Dates |
+| Period Closing (SCR-15) | Checklist tutup buku (dokumen operasional Draft, repost gagal, selisih persediaan vs GL, saldo 3900, dan 2150/2155 lama hanya peringatan, DOC-25 K11), close/reopen dengan alasan | SCR-15, FD-14 | E Period Closing Voucher, O Lock Dates |
 
 ### B.6 Cash & Bank (Kas & Bank)
 
@@ -294,7 +294,7 @@ flowchart LR
 | Penjualan, Pembelian, Persediaan | Keuangan (lewat Integrasi) | Jurnal perpetual setiap dokumen bernilai | Satu transaksi DB dengan buku stok, idempotent, seimbang per project; tanpa approval voucher kecuali PE (BR-OPS-012) | FD-17, FD-41, DOC-18 §8 |
 | Keuangan | Kas & Bank | Payment Entry mengubah saldo rekening 1112.nn | Rekening milik PT dan terdaftar untuk project (ACC-VAL-035/039); status Reconciled hanya dari rekonsiliasi bank | FD-33 R-33.4 |
 | Kas & Bank | Keuangan | Jurnal dari baris rekening koran (biaya bank, bunga) | SOD-08 | FD-26 |
-| Persediaan / Pembelian | Keuangan (Tutup Periode) | Item checklist: dokumen Draft, repost gagal, selisih persediaan vs GL, saldo 2150/2155 lama, 3900 ≠ 0 | Menahan atau peringatan menurut FD-14; 3900 (CL-05) dan 2150/2155 lama (CL-12) hanya peringatan | FD-14, DOC-18 §13 |
+| Persediaan / Pembelian | Keuangan (Tutup Periode) | Item checklist: dokumen Draft, repost gagal, selisih persediaan vs GL, saldo 2150/2155 lama, 3900 ≠ 0 | Semuanya hanya peringatan (17 Des 2026, DOC-25 K11) | FD-14, DOC-18 §13 |
 | Administrasi | Semua | Role, scope Company/ORG_UNIT, SoD, audit | Dicek di server per aksi (NFR-002) | FD-19, FD-21 |
 | Semua | Laporan | GL, buku stok, status dokumen | Filter scope di server (NFR-017) | FD-15, FD-28 |
 
@@ -408,8 +408,9 @@ flowchart LR
 | Keuangan | `FIN_ADMIN`, `ACCOUNTANT`, `FINANCE_OFFICER` (usulan), `APPROVER`, `CONTROLLER`, `AUDITOR` | Company (FIN_ADMIN untuk fungsi organisasi: scope Organisasi) | FSD §3.1 |
 | Grup / berjenjang | `GROUP_TREASURY`, `BU_HEAD`, `PROJECT_FINANCE` | ORG_UNIT | FSD §3.1 |
 | Operasional transaksi | `SALES_USER`, `SALES_MANAGER`, `PURCHASE_USER`, `PURCHASE_SUPERVISOR`, `PURCHASE_MANAGER`, `STOCK_USER`, `STOCK_MANAGER` | Company | DOC-18 §3.1 |
-| Persetujuan grup | `GROUP_DIRECTOR` (Dirut Grup; hanya SPK ≥ CFG-PU07 sejak 15 Des 2026), `SPK_APPROVER` (Bu Meta; usulan) | Grup (tenant) | DOC-18 §3.1 |
+| Persetujuan grup | `GROUP_DIRECTOR` (Dirut Grup; hanya SPK ≥ CFG-PU07 sejak 15 Des 2026), `SPK_APPROVER` (Manager Finance, Bu Meta; nama role usulan) | Grup (tenant) | DOC-18 §3.1 |
 | Proyek (usulan 15 Des 2026) | `PROJECT_MANAGER`, `QC`, `LOGISTICS_ADMIN` | Company | DOC-18 §3.1 |
+| Departemen (usulan nama role, 17 Des 2026) | `DEPT_SUPERVISOR`, `DEPT_MANAGER` | Company, dibatasi Cost Center departemen | DOC-18 §3.1, DOC-25 K7 |
 | Pengelola master | `ITEM_MANAGER`, `SALES_MASTER_MANAGER`, `PURCHASE_MASTER_MANAGER` | Grup (tenant) | DOC-19 §8 |
 | Sistem | `INTEGRATION_SERVICE` | Company | FSD §3.1 |
 
@@ -417,7 +418,7 @@ flowchart LR
 
 Versi interaktif yang **dihitung langsung** dari FSD §3.3 dan §4.1: [Mockup-Menu.html](../mockup/Mockup-Menu.html) (FILE-08, tombol *Access matrix*). Bila tabel di bawah berbeda, FILE-08/FSD yang berlaku (F-12).
 
-Notasi: **K** = kelola/konfigurasi, **B** = buat/ubah draft, **S** = submit/posting, **A** = setujui, **L** = lihat, **V** = verifikasi. Kosong = menu tidak tampil. Sejak 16 Des 2026 Manager Accounting (`ACCOUNTING_MANAGER`) menyetujui Stock Reconciliation dan SPV lalu DBO menyetujui Direct Purchase jenis biaya (DOC-25 K4); kolom `ACCOUNTING_MGR`, `PURCH_SPV` (SPV Procurement), dan `PROJECT_MGR` ditambahkan pada v0.8.5 (DOC-25 §8). Penyetuju jenis biaya (SPV lalu DBO) belum punya kolom: DBO memakai role penyetuju DBO per BU/project (D-ORG-19), role SPV menunggu DOC-25 TA-14. Diturunkan dari matriks permission E.4; bila berbeda, E.4 yang berlaku.
+Notasi: **K** = kelola/konfigurasi, **B** = buat/ubah draft, **S** = submit/posting, **A** = setujui, **L** = lihat, **V** = verifikasi. Kosong = menu tidak tampil. Sejak 16 Des 2026 Manager Accounting (`ACCOUNTING_MANAGER`) menyetujui Stock Reconciliation dan SPV lalu DBO menyetujui Direct Purchase jenis biaya (DOC-25 K4); kolom `ACCOUNTING_MGR`, `PURCH_SPV` (SPV Procurement), dan `PROJECT_MGR` ditambahkan pada v0.8.5 (DOC-25 §8). Penyetuju departemen belum punya kolom: `DEPT_SUPERVISOR` (SPV) dan `DEPT_MANAGER` (Manager, untuk HO) menyetujui Purchase Request HO dan Direct Purchase jenis biaya (17 Des 2026, DOC-25 K7); DBO memakai role penyetuju DBO per BU/project (D-ORG-19). Diturunkan dari matriks permission E.4; bila berbeda, E.4 yang berlaku.
 
 | Menu / screen (official name) | TENANT_ADMIN | FIN_ADMIN | ACCOUNTANT | FINANCE_OFFICER | APPROVER | CONTROLLER | AUDITOR | GROUP_TREASURY | BU_HEAD / PROJECT_FIN | SALES_USER | SALES_MGR | PURCH_USER | PURCH_MGR | STOCK_USER | STOCK_MGR | ACCOUNTING_MGR | PURCH_SPV | PROJECT_MGR | Pengelola master |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -461,7 +462,7 @@ Notasi: **K** = kelola/konfigurasi, **B** = buat/ubah draft, **S** = submit/post
 
 ### E.4 Matriks role × permission (rinci)
 
-`Y` = diberikan default (FSD §3.3 v0.7 dan DOC-18 §3.3 v0.3). Untuk `group_param.manage`, `bank_account.manage`, dan `bank.internal_transfer`, Workbook CFG-J memberikan hak berbeda (GROUP_TREASURY) — lihat F-09.
+`Y` = diberikan default (FSD §3.3 v0.7 dan DOC-18 §3.3 v0.3). `group_param.manage`, `bank_account.manage`, dan `bank.internal_transfer` dipegang departemen Finance; Workbook CFG-J sudah disamakan (F-09 ditutup 17 Des 2026).
 
 **E.4.1 Administrasi, pengaturan, dan keuangan** (salinan FSD §3.3, disusun ulang per menu)
 
@@ -589,7 +590,7 @@ Sudah diterapkan ke FSD §3.2/§3.3, DOC-18 §3.3, DOC-19 §8, dan Workbook CFG-
 | F-06 | Menu FSD §4.1 tersebar (dua "Pengaturan Awal", dua "Laporan", master operasional bercampur dengan master akuntansi) | Navigasi membingungkan | Pohon menu A.2 diterapkan ke FSD §4.1, SOP §1.3, dan 22 jalur menu di setup guide Workbook | **Selesai** 8 Des 2026 |
 | F-07 | Pengaturan akun default berada di dalam layar master SCR-40/42/43 | FIN_ADMIN harus membuka layar milik role lain; pengelola master berpotensi mengubah akun GL | Layar baru SCR-58 di Pengaturan, R-34.15 (tab di layar master menjadi read-only) | **Selesai** 8 Des 2026 |
 | F-08 | Format cetak dokumen dan email belum punya FR | Fitur dasar di Odoo/ERPNext/Accurate belum terspesifikasi | Pertanyaan untuk Product Owner | **Terbuka** |
-| F-09 | Pemegang `group_param.manage`, `bank_account.manage`, `bank.internal_transfer` berbeda: FSD §3.3 memberikan ke FIN_ADMIN/ACCOUNTANT, Workbook CFG-J ke GROUP_TREASURY (berlabel "Ditetapkan 7 Des 2026") | Matriks hak akses tidak dapat diimplementasikan secara pasti | Konfirmasi Finance Controller, lalu selaraskan FSD §3.3, Workbook, dan E.4 dokumen ini (FSD GAP-12) | **Perlu konfirmasi** |
+| F-09 | Pemegang `group_param.manage`, `bank_account.manage`, `bank.internal_transfer` berbeda: FSD §3.3 memberikan ke FIN_ADMIN/ACCOUNTANT, Workbook CFG-J ke GROUP_TREASURY (berlabel "Ditetapkan 7 Des 2026") | Matriks hak akses tidak dapat diimplementasikan secara pasti | Departemen Finance; default mengikuti FSD §3.3 dan E.4, Workbook disamakan (FSD GAP-12, DOC-25 K8) | **Selesai** (17 Des 2026) |
 | F-10 | Laporan operasional penjualan, pembelian, dan persetujuan (RPT-OPS-04–10, 12, 13, 18) belum punya kode layar | Sales Reports dan Purchasing Reports belum dapat didesain | Tetapkan layar laporan (FSD GAP-11) | **Terbuka** |
 | F-11 | Nama layar yang sama ditulis berbeda di FSD, SOP, Workbook, dan DOC-22 (campuran Indonesia/Inggris, satu layar berbeda label per menu, keterangan ditempel di nama) | Pembaca, UI, dan QA mengira layar berbeda | FSD §4.0 Katalog layar dengan nama resmi bahasa Inggris dan label `id-ID`; tabel menu FSD, SOP, DOC-22, dan jalur menu Workbook/SOP diselaraskan; aturan R-42.12 | **Selesai** 8 Des 2026. Penyebutan layar di teks bebas dokumen lain belum diseragamkan (lihat riwayat) |
 | F-12 | Tabel E.3 ditulis manual dan berbeda dari hasil hitung FSD §3.3: ACCOUNTANT, APPROVER, dan FIN_ADMIN memegang `ops_document.view` sehingga dapat **melihat** dokumen operasional (Quotation, SO, DN, MR, PO, PR, Stock Entry, opname), tetapi selnya kosong di E.3 | Pembaca dapat salah memahami hak baca | Jadikan FILE-08 acuan; ganti E.3 dengan tabel yang dibangkitkan dari FSD, atau perbarui sel secara manual | **Terbuka** |
@@ -635,3 +636,4 @@ Sudah diterapkan ke FSD §3.2/§3.3, DOC-18 §3.3, DOC-19 §8, dan Workbook CFG-
 | 0.8.7 | 17 Desember 2026 | Matriks §E: `direct_purchase.approve` untuk APPROVER pada langkah DBO non-PO jenis biaya (DOC-25 K4). |
 | 0.8.8 | 17 Desember 2026 | §D.2 Procure to Pay: MR disetujui PM, PO tanpa DP, uang muka SPK ke 1161 (DOC-14 §3.68). |
 | 0.8.9 | 17 Desember 2026 | Belanja langsung per jenis; dokumen pendahulu; 3900 dan 2150/2155 lama hanya peringatan (DOC-14 §3.69). |
+| 0.9 | 17 Desember 2026 | F-09 ditutup; role departemen; item checklist tutup buku hanya peringatan (DOC-14 §3.70). |

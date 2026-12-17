@@ -16,12 +16,12 @@
 |---|---|---|
 | Quotation (SCR-46, P1) | **Sebagian** | Form dan status siap. Cetak PDF menunggu format ([terbuka 17](terbuka.md#4-yang-belum-ada-di-dokumen)). Calon pelanggan: [terbuka 16](terbuka.md#4-yang-belum-ada-di-dokumen) |
 | Sales Order: isi, harga, pajak, batas kredit (SCR-47) | Siap dibangun | Status memakai default ([terbuka 9](terbuka.md#3-pertentangan-antar-dokumen)). Nomor diambil saat disimpan (CFG-SL05) |
-| Sales Order: persetujuan harga dan kredit | **Sebagian** | Aturannya jelas, tempat menyimpannya belum ([terbuka 4](terbuka.md#1-keputusan-yang-memblokir)) |
+| Sales Order: persetujuan harga dan kredit | **Sebagian** | Aturannya jelas, dijalankan modul workflow WFT-06 ([terbuka 4](terbuka.md#1-keputusan-yang-memblokir)) |
 | Delivery Note dan HPP (SCR-48) | Siap dibangun | Setelah M13 |
 | Retur penjualan | Siap dibangun | Pelaku dan sisa SO memakai default ([terbuka 12](terbuka.md#3-pertentangan-antar-dokumen), [15](terbuka.md#4-yang-belum-ada-di-dokumen)) |
 | Close SO | Siap dibangun | |
-| Cancel SO dan DN | **Ditahan** | [terbuka 2](terbuka.md#1-keputusan-yang-memblokir) |
-| SI barang stok sebelum DN | **Ditahan** | [terbuka 1](terbuka.md#1-keputusan-yang-memblokir) dan [7](terbuka.md#3-pertentangan-antar-dokumen) |
+| Cancel SO dan DN | **Sebagian** | Aturannya sudah jelas. Permission untuk DN belum ada ([terbuka 2](terbuka.md#1-keputusan-yang-memblokir)) |
+| SI barang stok sebelum DN | **Ditahan** | Usulan: tidak dipakai, uangnya dicatat sebagai uang muka. [terbuka 1](terbuka.md#1-keputusan-yang-memblokir) dan [7](terbuka.md#3-pertentangan-antar-dokumen) |
 | SI dengan update stok, kasir gym (P1) | **Ditahan** | [terbuka 5](terbuka.md#1-keputusan-yang-memblokir) dan [14](terbuka.md#4-yang-belum-ada-di-dokumen) |
 | Penjualan unit properti | **Ditahan** | Modulnya di luar go-live ([terbuka 3](terbuka.md#1-keputusan-yang-memblokir)) |
 | Penjualan antar-PT dengan margin (FR-SL-015) | Tidak dibangun | P2, di luar baseline (OQ-OPS-04) |
@@ -44,7 +44,7 @@
 | FR-SL-010 | P1 | Sales Invoice dengan update stok (penjualan kounter, tanpa DN) bila CFG-SL07 = Ya; membentuk HPP seperti DN. [⚠5](terbuka.md#1-keputusan-yang-memblokir) [⚠14](terbuka.md#4-yang-belum-ada-di-dokumen) |
 | FR-SL-011 | P0 | PAYMENT_ENTRY penerimaan (dibuat Finance) dialokasikan ke satu atau beberapa SI (PAYMENT_ENTRY_REFERENCE); status SI Unpaid → Partly Paid → Paid; rekening milik PT dan terdaftar untuk project (FD-33). |
 | FR-SL-012 | P0 | Retur penjualan: DN retur merujuk DN asal (stok masuk pada rate keluar asal), SI retur (credit note) merujuk SI asal; gudang tujuan boleh tipe DAMAGED. [⚠12](terbuka.md#3-pertentangan-antar-dokumen) [⚠15](terbuka.md#4-yang-belum-ada-di-dokumen) |
-| FR-SL-013 | P0 | Penutupan dan pembatalan SO: Close menghentikan sisa qty; Cancel hanya bila tidak ada DN/SI aktif. [⚠2](terbuka.md#1-keputusan-yang-memblokir) |
+| FR-SL-013 | P0 | Penutupan dan pembatalan SO: Close menghentikan sisa qty; Cancel hanya bila tidak ada DN/SI aktif. |
 | FR-SL-014 | P1 | Pemilihan batch saat DN dengan saran FEFO (kedaluwarsa terdekat lebih dulu); batch kedaluwarsa diblokir sesuai CFG-ST06. |
 | FR-SL-015 | P2 | Penjualan antar-PT dengan margin melalui pelanggan internal (`represents_company`) yang otomatis membentuk Purchase Receipt/Invoice di PT lawan. OQ-OPS-04 ditutup (7 Des 2026) dengan baseline senilai harga pokok; fitur margin tetap P2 dan di luar baseline. |
 
@@ -61,7 +61,7 @@
 | `quotation.manage` | Buat, ubah, submit Quotation | `SALES_USER`, `SALES_MANAGER` |
 | `sales_order.create` | Membuat draft Sales Order | `SALES_USER`, `SALES_MANAGER` |
 | `sales_order.submit` | Submit Sales Order | `SALES_USER`, `SALES_MANAGER` |
-| `sales_order.close` | Menutup sisa SO, membatalkan SO | `SALES_MANAGER` [⚠2](terbuka.md#1-keputusan-yang-memblokir) |
+| `sales_order.close` | Menutup sisa SO, membatalkan SO | `SALES_MANAGER` |
 | `price.override` | Menyetujui harga jual di bawah price list atau diskon di atas batas (CFG-SL04) | `SALES_MANAGER` [⚠13](terbuka.md#4-yang-belum-ada-di-dokumen) |
 | `credit_limit.override` | Meloloskan SO yang melampaui batas kredit (CFG-SL03) | `SALES_MANAGER`, `APPROVER` |
 | `delivery_note.submit` | Submit Delivery Note | `STOCK_USER`, `STOCK_MANAGER` |
@@ -117,15 +117,15 @@ _FD-35_
 |---|---|
 | R-35.1 | Header SO/DN wajib PT dan project; project ditugaskan ke PT pada tanggal dokumen (OPS-VAL-015). Gudang harus milik PT dokumen dan mengizinkan project (OPS-VAL-007, OPS-VAL-028); pelanggan dan barang harus diizinkan untuk PT (OPS-VAL-014). |
 | R-35.2 | Dokumen turunan (DN dari SO, SI dari DN) wajib ber-PT dan ber-project sama dengan dokumen asal (BR-OPS-001, BR-OPS-002). |
-| R-35.3 | Rate di bawah price list atau diskon di atas batas memerlukan persetujuan `price.override` sebelum SO Submitted (CFG-SL04, OPS-VAL-021). Pembuat SO tidak dapat menyetujui harga SO-nya sendiri (OPS-SOD-06, ACC-VAL-013). Persetujuan tercatat di DOCUMENT_APPROVAL. [⚠4](terbuka.md#1-keputusan-yang-memblokir) [⚠13](terbuka.md#4-yang-belum-ada-di-dokumen) |
+| R-35.3 | Rate di bawah price list atau diskon di atas batas memerlukan persetujuan `price.override` sebelum SO Submitted (CFG-SL04, OPS-VAL-021). Pembuat SO tidak dapat menyetujui harga SO-nya sendiri (OPS-SOD-06, ACC-VAL-013). Persetujuan tercatat di modul workflow (DOC-25 K5). [⚠4](terbuka.md#1-keputusan-yang-memblokir) [⚠13](terbuka.md#4-yang-belum-ada-di-dokumen) |
 | R-35.4 | Batas kredit dihitung per PT: piutang terbuka + nilai SO belum ditagih + SO baru dibandingkan Credit Limit (BR-OPS-030). CFG-SL03 = Peringatan (default) menampilkan peringatan; Blokir menolak submit (OPS-VAL-022) kecuali disetujui pemegang `credit_limit.override` selain pembuat SO (OPS-SOD-07). Bila `bypass_credit_limit_check_at_sales_order` = Ya, cek dipindah ke Sales Invoice. [⚠9](terbuka.md#3-pertentangan-antar-dokumen) |
 | R-35.5 | DN wajib merujuk SO bila CFG-SL01 = Ya (OPS-VAL-025). Qty DN ≤ sisa SO + toleransi CFG-SL06 (default 0%; OPS-VAL-018). |
 | R-35.6 | Stok keluar tidak boleh melebihi saldo kunci item + gudang + project pada tanggal posting maupun tanggal sesudahnya bila CFG-ST02 = Tidak (OPS-VAL-017). |
 | R-35.7 | HPP diakui saat DN di-submit, bukan saat faktur (BR-OPS-006); nilai HPP disimpan di baris DN dan SLE untuk laporan laba kotor (FD-40). |
 | R-35.8 | Barang ber-batch wajib memilih batch; sistem menyarankan FEFO, batch kedaluwarsa diperingatkan atau diblokir sesuai CFG-ST06 (OPS-VAL-030). |
-| R-35.9 | Sales Invoice barang STOCK wajib melalui DN bila CFG-SL02 = Ya (OPS-VAL-025); jasa/NON_STOCK dapat ditagih langsung dari SO. Uang muka pelanggan dicatat ke 2120 dan dialokasikan saat SI (FD-33). **Urutan bayar dan barang (11 Des 2026):** tanpa DP, barang boleh dikirim sebelum atau sesudah pembayaran penuh; bila pelanggan membayar lebih dulu, SI boleh terbit dari SO sebelum DN (pengecualian CFG-SL02), PE melunasi piutang langsung (D bank / K 1120), dan DN menyusul membentuk HPP. Dengan DP: DP, kirim, lalu pelunasan. **Ditahan (11 Des 2026), OQ-FIN-35:** pengakuan pendapatan dan PPN keluaran saat SI terbit sebelum barang dikirim. [⚠1](terbuka.md#1-keputusan-yang-memblokir) [⚠7](terbuka.md#3-pertentangan-antar-dokumen) |
+| R-35.9 | Sales Invoice barang STOCK wajib melalui DN bila CFG-SL02 = Ya (OPS-VAL-025); jasa/NON_STOCK dapat ditagih langsung dari SO. Uang muka pelanggan dicatat ke 2120 dan dialokasikan saat SI (FD-33). **Urutan bayar dan barang (11 Des 2026):** tanpa DP, barang boleh dikirim sebelum atau sesudah pembayaran penuh; bila pelanggan membayar lebih dulu, SI boleh terbit dari SO sebelum DN (pengecualian CFG-SL02), PE melunasi piutang langsung (D bank / K 1120), dan DN menyusul membentuk HPP. Dengan DP: DP, kirim, lalu pelunasan. **OQ-FIN-35, usulan 17 Des 2026 (DOC-25 K22), menunggu konfirmasi Accounting:** uang yang diterima sebelum barang dikirim dicatat sebagai uang muka, pendapatan diakui saat barang dikirim, dan PPN mengikuti saat uang diterima. Sampai dikonfirmasi, jalur SI sebelum DN belum boleh dibangun sebagai aturan final. [⚠1](terbuka.md#1-keputusan-yang-memblokir) [⚠7](terbuka.md#3-pertentangan-antar-dokumen) |
 | R-35.10 | Retur wajib merujuk dokumen asal; qty retur ≤ qty asal − retur sebelumnya; nilai memakai rate dokumen asal (BR-OPS-023, OPS-VAL-034). DN asal berstatus Return Issued. [⚠15](terbuka.md#4-yang-belum-ada-di-dokumen) |
-| R-35.11 | SO dapat di-Close (sisa qty dihentikan, alasan wajib) kapan saja; Cancel hanya bila tidak ada DN/SI aktif (OPS-VAL-026). DN Submitted tidak dapat diubah (OPS-VAL-027); koreksi lewat Cancel + Amend dalam periode terbuka atau lewat retur. [⚠2](terbuka.md#1-keputusan-yang-memblokir) |
+| R-35.11 | SO dapat di-Close (sisa qty dihentikan, alasan wajib) kapan saja; Cancel hanya bila tidak ada DN/SI aktif (OPS-VAL-026). DN Submitted tidak dapat diubah (OPS-VAL-027); koreksi lewat Cancel + Amend dalam periode terbuka atau lewat retur. |
 | R-35.12 | Penjualan antar-PT dengan margin (FR-SL-015) di luar baseline (P2); pengiriman barang ke PT lain dalam grup memakai FD-38 senilai harga pokok. |
 
 **Validasi:** OPS-VAL-014–018, 021, 022, 025–028, 030, 034, 037; ACC-VAL-013, ACC-VAL-033.
@@ -170,7 +170,7 @@ Pesan selalu tampil sebagai kode + teks, lewat kunci terjemahan. Tanda — berar
 | AC-SL-002b | FR-SL-002, P0 | Given SO di-submit, then status To Deliver and Bill; nomornya sudah diambil dari seri SO PT C1a saat SO pertama kali disimpan (`ON_SAVE`, CFG-SL05). |
 | AC-SL-003a | FR-SL-003, P0 | Given SO PT C1a memilih gudang `C1B-UTAMA` milik PT C1b, when disimpan, then ditolak (OPS-VAL-007). |
 | AC-SL-003b | FR-SL-003, P0 | Given SO PT C1a memilih project "Sub BU 3.2 - Project E2" yang tidak ditugaskan ke PT C1a, when disimpan, then ditolak (OPS-VAL-015). |
-| AC-SL-004a | FR-SL-004, P0 | Given rate Rp 4.200 < Rp 5.000, when `SALES_USER` submit, then SO berstatus Menunggu Persetujuan Harga; when `SALES_MANAGER` lain menyetujui, then SO Submitted dan DOCUMENT_APPROVAL tercatat. [⚠9](terbuka.md#3-pertentangan-antar-dokumen) |
+| AC-SL-004a | FR-SL-004, P0 | Given rate Rp 4.200 < Rp 5.000, when `SALES_USER` submit, then SO berstatus Menunggu Persetujuan Harga; when `SALES_MANAGER` lain menyetujui, then SO Submitted dan keputusannya tercatat di modul workflow. [⚠9](terbuka.md#3-pertentangan-antar-dokumen) |
 | AC-SL-004b | FR-SL-004, P0 | Given pembuat SO juga memegang `price.override`, when menyetujui SO-nya sendiri, then ditolak (ACC-VAL-013, OPS-SOD-06). |
 | AC-SL-005a | FR-SL-005, P1 | Given batas Rp 10.000.000 di PT C1a, eksposur Rp 9.500.000, dan CFG-SL03 = Blokir, when SO Rp 1.000.000 di-submit, then ditolak (OPS-VAL-022) kecuali disetujui pemegang `credit_limit.override` selain pembuat (OPS-SOD-07). [⚠9](terbuka.md#3-pertentangan-antar-dokumen) |
 | AC-SL-005b | FR-SL-005, P1 | Given CFG-SL03 = Peringatan, when kondisi sama, then SO tetap Submitted dengan peringatan tercatat. |

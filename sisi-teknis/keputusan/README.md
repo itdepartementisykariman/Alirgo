@@ -10,7 +10,7 @@ Satu file untuk setiap keputusan besar (ADR). Baca yang terkait sebelum mengubah
 | [ADR-004](ADR-004_Dimensi-sebagai-Kolom.md) | Accounting Dimension disimpan sebagai kolom | **Ditetapkan** |
 | [ADR-005](ADR-005_Pembulatan-dan-Penomoran.md) | Pembulatan dari setup awal, nomor voucher saat posting | **Ditetapkan** |
 | [ADR-006](ADR-006_Persediaan-Perpetual.md) | Persediaan perpetual dan rata-rata bergerak | **Ditetapkan** |
-| [ADR-007](ADR-007_Model-Persetujuan.md) | Model persetujuan dokumen | **Perlu diputuskan** |
+| [ADR-007](ADR-007_Model-Persetujuan.md) | Model persetujuan dokumen | **Ditetapkan** |
 | [ADR-008](ADR-008_Login-dan-IAM.md) | Login dan pengelolaan identitas | **Perlu diputuskan** |
 
 ## Cara memakai
@@ -121,7 +121,7 @@ Sumber: [DOC-19](../acuan/spesifikasi/Katalog-Master-Data_DOC-19.md) §1 dan [DO
 
 | Kode | Keputusan | Status | ADR |
 |---|---|---|---|
-| D-WF-01 | Satu modul workflow untuk voucher dan dokumen operasional | Perlu konfirmasi | [ADR-007](ADR-007_Model-Persetujuan.md) |
+| D-WF-01 | Satu modul workflow untuk voucher dan dokumen operasional | Ditetapkan | [ADR-007](ADR-007_Model-Persetujuan.md) |
 | D-WF-02 | Workflow mengatur siapa dan kapan | Usulan |  |
 | D-WF-03 | Syarat transisi terstruktur: `field operator nilai`, digabung dengan SEMUA atau SALAH SATU | Usulan |  |
 | D-WF-04 | Hak bertindak = aktor pada transisi (§11.1) dan scope: PT dokumen (default), Project dokumen, BU induk project, atau Grup (tenant) untuk role scope Grup seperti SPK_APPROVER dan GROUP_DIRECTOR | Usulan |  |

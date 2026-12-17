@@ -15,7 +15,7 @@
 | Bagian | Status | Catatan |
 |---|---|---|
 | A. Impor saldo awal | **Sebagian** | Alurnya siap. Kolom template dan penolakan akun persediaan belum lengkap ([terbuka 13–15](terbuka.md#4-yang-belum-ada-di-dokumen)). Saldo awal stok menyusul di M16 ([terbuka 5](terbuka.md#2-ketergantungan-antar-milestone)) |
-| B. Tutup dan reopen periode | **Sebagian** | Tutup, buka kembali, CL-01, CL-03, CL-05, dan CL-06 siap dibangun. CL-02, CL-04, dan CL-07–CL-12 menunggu modul lain ([terbuka 4](terbuka.md#2-ketergantungan-antar-milestone)). Tutup tahun buku ditahan ([terbuka 2](terbuka.md#1-keputusan-yang-memblokir)) |
+| B. Tutup dan reopen periode | **Sebagian** | Tutup, buka kembali, CL-01, CL-03, CL-05, dan CL-06 siap dibangun. CL-02, CL-04, dan CL-07–CL-12 menunggu modul lain ([terbuka 4](terbuka.md#2-ketergantungan-antar-milestone)). Tutup tahun buku ditahan karena FR-nya belum ditulis ([terbuka 2](terbuka.md#1-keputusan-yang-memblokir)) |
 
 **Di luar modul ini:** membuat tahun buku dan periode ([fondasi](../fondasi/spec.md), M1); menolak posting di periode tertutup saat voucher diposting ([voucher](../voucher/spec.md), M3); rekonsiliasi integrasi ([integrasi](../integrasi/spec.md), M8); rekonsiliasi dan tanda tangan rekening bank ([bank](../bank/spec.md), M11); saldo awal stok, opname, dan repost ([stok](../stok/spec.md), M16). Amortisasi biaya dibayar di muka dan jurnal penutup otomatis belum punya milestone. Register aset dan penyusutan di luar go-live (DOC-25 K1).
 
@@ -97,7 +97,7 @@ _FD-14_
 | CL-11 | Nilai persediaan buku stok sama dengan saldo GL 1150 per PT dan project (FR-IN-008) [⚠4](terbuka.md#2-ketergantungan-antar-milestone) [⚠8](terbuka.md#3-pertentangan-antar-dokumen) | Otomatis | Ya (usulan) |
 | CL-12 | Tidak ada saldo penampung 2150/2155 yang mengendap lama [⚠4](terbuka.md#2-ketergantungan-antar-milestone) [⚠16](terbuka.md#4-yang-belum-ada-di-dokumen) | Otomatis | Tidak (usulan) |
 
-CL-09–CL-12 berlaku bila modul operasional go-live (DOC-18 §13, item ditetapkan 7 Des 2026). Sifat menahan atau hanya peringatan adalah usulan, **Perlu konfirmasi** Controller; batas umur "lama" pada CL-12 juga **Perlu konfirmasi**. Saldo 3900 setelah cut-over diperiksa oleh CL-05. [⚠1](terbuka.md#1-keputusan-yang-memblokir)
+CL-09–CL-12 berlaku bila modul operasional go-live (DOC-18 §13, item ditetapkan 7 Des 2026). Keempatnya **hanya peringatan** dan tidak menahan tutup buku (17 Des 2026, DOC-25 K11); hasil FAIL tetap tercatat di hasil checklist. Sifat ini dapat diubah lewat CFG-I11–I14. Batas umur "lama" pada CL-12 diisi user. Saldo 3900 setelah cut-over diperiksa oleh CL-05.
 
 **Layar Period Closing (SCR-15):** pilih periode → **Jalankan Checklist** → hasil per item (PASS/FAIL/ACCEPTED_EXCEPTION, catatan, reviewer) → **Tutup Periode** aktif bila semua item blocking PASS atau diterima sebagai pengecualian dengan catatan. Untuk periode CLOSED tersedia **Buka Kembali** (alasan wajib). [⚠9](terbuka.md#3-pertentangan-antar-dokumen)
 
@@ -107,7 +107,7 @@ CL-09–CL-12 berlaku bila modul operasional go-live (DOC-18 §13, item ditetapk
 | R-14.2 | FDD-11: periode harus ditutup berurutan bila kebijakan aktif. [⚠9](terbuka.md#3-pertentangan-antar-dokumen) [⚠12](terbuka.md#3-pertentangan-antar-dokumen) |
 | R-14.3 | Reopen memerlukan `period.reopen` dan alasan (ACC-VAL-022); periode setelahnya tetap dengan statusnya. [⚠18](terbuka.md#4-yang-belum-ada-di-dokumen) |
 | R-14.4 | Setiap close/reopen tercatat di riwayat status periode dan audit trail. |
-| R-14.5 | Tutup fiscal year (status fiscal year CLOSED) hanya bila seluruh periodenya CLOSED. Jurnal penutup laba rugi ke laba ditahan lihat GAP-01. [⚠2](terbuka.md#1-keputusan-yang-memblokir) |
+| R-14.5 | Tutup fiscal year (status fiscal year CLOSED) hanya bila seluruh periodenya CLOSED. Jurnal penutup laba rugi ke laba ditahan dibuat otomatis oleh sistem, diperiksa Controller, lalu diposting (17 Des 2026, DOC-25 K12; FR belum ditulis, GAP-01). [⚠2](terbuka.md#1-keputusan-yang-memblokir) |
 | R-14.6 | Periode tetap ditutup per Company (PT). Laporan berjenjang menampilkan status kelengkapan tutup buku PT terkait (FD-28). |
 
 ---

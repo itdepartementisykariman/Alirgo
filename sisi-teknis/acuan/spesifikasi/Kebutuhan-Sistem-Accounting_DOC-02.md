@@ -5,7 +5,7 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft untuk validasi stakeholder |
-| Versi | 0.8.7 |
+| Versi | 0.8.8 |
 | Tanggal | 17 Desember 2026 |
 | Bahasa | Indonesia |
 | Referensi pola | Perilaku core accounting mengikuti **ERPNext/Odoo sebagai acuan standar industri**, bukan sebagai platform (D-ORG-10): Company, Chart of Accounts, Fiscal Year, Cost Center, Accounting Dimensions, General Ledger, period closing, rekonsiliasi bank; penomoran voucher mengacu ERPNext/Odoo. Aplikasi dibangun sebagai monolith custom (D-02). |
@@ -31,6 +31,7 @@
 | 0.8.5 | 16-12-2026 | Q-005: format NPWP/NITKU ditetapkan (audit 16 Des 2026). |
 | 0.8.6 | 17-12-2026 | FR-052: rentang parameter grup CFG-P01–P07 (P07 tarif PPN, sesuai DOC-10). |
 | 0.8.7 | 17-12-2026 | Indeks FR-PU-003 (P0), 004, 006 (dua tingkat), 007 (1161); BR-010 dan Q-010 (pattern ditetapkan); BR-019 pengecualian DBO (DOC-14 §3.68). |
+| 0.8.8 | 17-12-2026 | BR-019: persetujuan DBO lewat modul workflow DOC-24 (DOC-14 §3.70). |
 
 > Dokumen ini adalah baseline kebutuhan, bukan pernyataan kepatuhan terhadap standar akuntansi atau implementasi ERPNext. Yurisdiksi, standar akuntansi, kebijakan perusahaan, dan keputusan arsitektur yang belum diketahui ditandai sebagai **Asumsi** atau **Pertanyaan terbuka**.
 
@@ -450,7 +451,7 @@ Ditetapkan 8 Des 2026 (BREQ-025). Bahasa sumber dan nama resmi semua menu, layar
 | BR-016 | Data bisnis setiap tenant disimpan pada schema database tersendiri dalam satu database bersama. Konteks schema ditentukan server untuk setiap transaksi; permintaan atau job tanpa konteks tenant yang sah ditolak. |
 | BR-017 | Setiap voucher harus seimbang **per project**. Selisih antar-project hanya boleh lewat akun Rekening antar-project yang saldonya nol di tingkat PT. |
 | BR-018 | PT hanya boleh memakai project yang ditugaskan kepadanya pada tanggal posting. |
-| BR-019 | Scope ORG_UNIT memberi hak baca laporan saja. Hak transaksi tetap per Company. Pengecualian: (a) rekonsiliasi bank di scope Organisasi (BR-021); (b) langkah persetujuan DBO atas BU atau project yang dipegangnya (D-ORG-19). Mekanisme sistem untuk (b) menunggu OQ-WF-01. |
+| BR-019 | Scope ORG_UNIT memberi hak baca laporan saja. Hak transaksi tetap per Company. Pengecualian: (a) rekonsiliasi bank di scope Organisasi (BR-021); (b) langkah persetujuan DBO atas BU atau project yang dipegangnya (D-ORG-19). Mekanisme sistem untuk (b): modul workflow DOC-24 (OQ-WF-01 ditutup 17 Des 2026, DOC-25 K5). |
 | BR-020 | Laporan Project ke atas diberi label "laporan manajemen" sampai eliminasi antar-PT tersedia. |
 | BR-021 | Rekonsiliasi semua rekening bank semua PT dilakukan dan ditandatangani oleh role di scope Organisasi. |
 | BR-022 | Setiap baris jurnal akun bank wajib memilih rekening dan project yang terdaftar untuk rekening itu. |

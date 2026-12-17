@@ -6,11 +6,18 @@ Semua yang belum pasti di modul ini. Butir yang harus dijawab Finance dan Manaje
 
 | No | Pertanyaan | Yang tertahan | Perlu sebelum | Pemilik |
 |---|---|---|---|---|
-| 1 | CL-09, CL-10, dan CL-11 menahan penutupan atau hanya peringatan? Berapa batas umur "lama" untuk CL-12? Itemnya ditetapkan 7 Des 2026, sifatnya masih usulan (FD-14, CFG-I11–I14) | Isi default template checklist untuk PT yang memakai modul operasional. CL-12 tidak bisa dihitung tanpa batas umur | M16 | Controller |
-| 2 | Bagaimana tahun buku ditutup? Jurnal penutup laba rugi ke laba ditahan belum punya FR (GAP-01). R-14.5 memberi syarat tutup fiscal year, tetapi tidak ada tombol, layar, atau permission untuk menjalankannya | Tutup fiscal year, jurnal penutup, dan Neraca tahun kedua ([laporan, terbuka 18](../laporan/terbuka.md#4-yang-belum-ada-di-dokumen)) | Setelah M7 (DOC-12 §11.2), paling lambat tutup tahun buku pertama | Finance, Product Owner |
+| 2 | Jurnal penutup tahun dibuat **otomatis**, diperiksa Controller, lalu diposting (17 Des 2026, DOC-25 K12; pemeriksaan = **Usulan**). FR, tombol, layar, dan permission-nya belum ditulis (GAP-01) | Tutup fiscal year, jurnal penutup, dan Neraca tahun kedua ([laporan, terbuka 18](../laporan/terbuka.md#4-yang-belum-ada-di-dokumen)) | Setelah M7 (DOC-12 §11.2), paling lambat tutup tahun buku pertama | System Analyst |
 | 3 | Perlu status periode selain `OPEN` dan `CLOSED`, misalnya soft close atau tutup per modul? (DOC-06 §14.2 QD-007, masih Open) | Nilai `ACCOUNTING_PERIOD.status` dan pemeriksaan periode saat posting di M3 | M7 | Belum ditetapkan; Finance Controller *(usulan)* |
 
-Nomor 1 dan 2 tidak menahan alur dasar tutup dan buka kembali. Untuk nomor 3, bangun dengan dua status dulu.
+Nomor 2 tidak menahan alur dasar tutup dan buka kembali. Untuk nomor 3, bangun dengan dua status dulu.
+
+### Sudah dijawab (17 Des 2026)
+
+Jawabannya dicatat di DOC-25 §5.1 (kode K). Nomor lama dipertahankan agar rujukan tetap berlaku.
+
+| No | Keputusan | Yang masih perlu dikerjakan |
+|---|---|---|
+| 1 | CL-09 sampai CL-12 **hanya peringatan**, tidak menahan (K11). Sifatnya dapat diubah di CFG-I11–I14 | Batas umur CL-12 adalah isian. Bila kosong, tampilkan saldo tanpa menilai umurnya (**Usulan**) |
 
 ## 2. Ketergantungan antar-milestone
 
@@ -40,7 +47,7 @@ Nomor yang tidak ada di tabel sudah dikoreksi di dokumen acuan pada 17 Des 2026 
 
 | No | Topik | Dokumen A | Dokumen B | Default sementara |
 |---|---|---|---|---|
-| 8 | CL-11: sifat dan akun yang dibandingkan | DOC-20 DR-OPS-019 dan DOC-12 §10: selisih menahan. DR-OPS-019 dan FR-IN-008 membandingkan per akun persediaan | DOC-09 FD-14 dan CFG-I13: menahan masih **Perlu konfirmasi**, dan yang dibandingkan hanya akun 1150 | Menahan. Bandingkan semua akun persediaan yang dipakai gudang (FR-IN-005), bukan kode 1150 yang ditulis tetap |
+| 8 | CL-11: sifat dan akun yang dibandingkan | Sudah seragam (17 Des 2026, DOC-25 K11): selisih hanya peringatan. DR-OPS-019 dan FR-IN-008 membandingkan per akun persediaan | DOC-09 FD-14 dan CFG-I13: yang dibandingkan hanya akun 1150 | Peringatan. Bandingkan semua akun persediaan yang dipakai gudang (FR-IN-005), bukan kode 1150 yang ditulis tetap |
 | 9 | Urutan di dalam transaksi penutupan | Sudah seragam (17 Des 2026): periode berurutan, item otomatis tidak bisa dikecualikan, CL-07 sampai CL-12 ikut otomatis (FD-14, DOC-07 SD-04 dan SWL-08) | Belum ada jawaban: apakah item otomatis dijalankan ulang di dalam transaksi yang mengunci periode | Dalam satu transaksi: kunci baris periode (DR-008), cek periode sebelumnya, jalankan ulang item otomatis, baru ubah ke `CLOSED`. Baca dari primary, bukan replica (DOC-17 §12.1 no. 3) |
 | 11 | Saldo rekening antar-project | DOC-06 DR-021: harus nol per PT per periode dan diperiksa di checklist tutup periode | DOC-09 FD-14 dan DOC-10 §2.I: tidak ada item untuk itu | Minta kode item baru ke System Analyst. Sementara cukup diuji otomatis di CI |
 | 12 | Periode sebelum go-live | CFG-C05 dan DOC-10 §4.4 langkah 4: `CLOSED`, diatur di SCR-03 | DOC-09 R-03.3: semua periode baru `OPEN`. FD-14: menutup hanya lewat checklist di SCR-15, termasuk CL-06 dan CL-07 | Izinkan penutupan tanpa checklist hanya untuk periode sebelum saldo awal yang belum punya voucher, dengan alasan dan audit |

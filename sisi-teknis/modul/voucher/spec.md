@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **Sebagian.** Pencatatan dan posting bisa dimulai. Persetujuan menunggu keputusan model (OQ-WF-01) dan daftar penyetuju |
+| Status | **Sebagian.** Pencatatan dan posting bisa dimulai. Persetujuan memakai modul workflow DOC-24 (17 Des 2026); tabelnya belum masuk ERD |
 | Milestone | M3, M4. Butuh M1 (PT, periode), M2 (akun, Cost Center, series), dan M9 (penugasan PT–Project). M6 dan M11 melengkapi validasinya |
 | Cakupan | FD-08, FD-09, FD-10, FD-11, FD-12, FD-30, FD-32 |
 | Kebutuhan | FR-014 … (lihat tabel Kebutuhan) |
@@ -15,7 +15,7 @@
 | Bagian | Status | Catatan |
 |---|---|---|
 | A. Pencatatan voucher | **Sebagian** | Form dan validasi dasar bisa dibangun. Kolom Cabang ditahan ([terbuka 4](terbuka.md#1-keputusan-yang-memblokir)). Dua field belum punya kolom ([terbuka 20](terbuka.md#4-yang-belum-ada-di-dokumen)). Baris bank diuji penuh setelah M11 ([terbuka 7](terbuka.md#2-ketergantungan-antar-milestone)) |
-| B. Workflow approval | **Ditahan** | Menunggu model persetujuan dan daftar penyetuju ([terbuka 1–3](terbuka.md#1-keputusan-yang-memblokir)). Aturan DBO dan aturan dua tingkat juga perlu dipastikan ([terbuka 9, 11](terbuka.md#3-pertentangan-antar-dokumen)) |
+| B. Workflow approval | **Sebagian** | Modul workflow DOC-24 sudah dipilih. Mulai dari inti mesin dan WFT-01; tabelnya perlu masuk ERD dulu ([terbuka 1](terbuka.md#1-keputusan-yang-memblokir)). Aturan DBO dan aturan dua tingkat juga perlu dipastikan ([terbuka 9, 11](terbuka.md#3-pertentangan-antar-dokumen)) |
 | C. Posting (dari SCR-12) | Siap dibangun | Ikuti urutan kunci DOC-17 §6.1. Round-off untuk voucher lebih dari satu project belum pasti ([terbuka 13](terbuka.md#3-pertentangan-antar-dokumen)) |
 | D. Koreksi dan reversal | **Sebagian** | Reversal voucher manual bisa dibangun. Reversal voucher dokumen operasional belum pasti ([terbuka 14](terbuka.md#3-pertentangan-antar-dokumen)) |
 | E. Lampiran dan komentar | Siap dibangun | Kolom tanda "tidak berlaku" belum ada ([terbuka 25](terbuka.md#4-yang-belum-ada-di-dokumen)) |
@@ -51,13 +51,13 @@
 
 | Layar | Nama | Label Indonesia | Menu | Fitur |
 |---|---|---|---|---|
-| SCR-09 | Approval Rule | Aturan Persetujuan | Settings › Approval Rule | FD-09 [⚠1](terbuka.md#1-keputusan-yang-memblokir) |
+| SCR-09 | Approval Rule | Aturan Persetujuan | Settings › Approval Rule. **Jangan dibangun**, digantikan SCR-59 | FD-09 [⚠1](terbuka.md#1-keputusan-yang-memblokir) |
 | SCR-11 | Voucher List | Daftar Voucher | Accounting › Voucher List | FD-08 |
 | SCR-12 | Voucher | Voucher | Accounting › Voucher | FD-08, FD-30 |
 | SCR-13 | Approval Inbox | Kotak Persetujuan | Home › Approval Inbox | FD-09 |
 | SCR-36 | Journal Template | Template Jurnal | Accounting › Journal Template | FD-32 |
-| SCR-59 | Workflow | Alur Persetujuan | Settings › Accounting › Workflow. **Usulan**, menunggu persetujuan D-WF-01 | FD-09 (usulan, DOC-24 §12) [⚠1](terbuka.md#1-keputusan-yang-memblokir) |
-| SCR-60 | Approval Delegation | Delegasi Persetujuan | Home › Approval Delegation. **Usulan**, P1, menunggu persetujuan D-WF-01 | FD-09 (usulan, DOC-24 §12) [⚠1](terbuka.md#1-keputusan-yang-memblokir) |
+| SCR-59 | Workflow | Alur Persetujuan | Settings › Accounting › Workflow. Dipilih 17 Des 2026 (D-WF-01, DOC-25 K5); rancangan layar di DOC-24 §12 | FD-09 (usulan, DOC-24 §12) [⚠1](terbuka.md#1-keputusan-yang-memblokir) |
+| SCR-60 | Approval Delegation | Delegasi Persetujuan | Home › Approval Delegation. P1; modulnya dipilih 17 Des 2026 (D-WF-01, DOC-25 K5) | FD-09 (usulan, DOC-24 §12) [⚠1](terbuka.md#1-keputusan-yang-memblokir) |
 
 | Permission | Arti | Pemegang default |
 |---|---|---|
@@ -146,6 +146,8 @@ _FD-08_
 
 _FD-09_
 
+> **17 Des 2026:** aturan di bawah dijalankan modul workflow DOC-24 (SCR-59, WFT-01). Layar SCR-09 dan tabel `APPROVAL_*` tidak dibangun. Kelompok aturan, syarat nilai, dan urutan tingkat di bawah tetap berlaku sebagai isi alurnya ([terbuka 1](terbuka.md#1-keputusan-yang-memblokir)).
+
 **Referensi:** FR-017, FR-018, FR-022, BR-011, CFG-H.
 
 **Approval Rule (SCR-09):** Company, tipe voucher (opsional), nominal min–max (berdasarkan total debit), akun (opsional, termasuk turunan bila grup), dimensi + nilai (opsional), step, role approver, prioritas (angka kecil = prioritas tinggi), berlaku dari/sampai, status.
@@ -156,7 +158,7 @@ _FD-09_
 2. Ambil aturan aktif yang cocok dengan Company, tipe voucher, total debit, akun (minimal satu baris cocok), dan dimensi (minimal satu baris cocok).
 3. Kelompokkan per prioritas; ambil kelompok prioritas tertinggi yang memiliki aturan cocok.
 4. Step disusun berurutan menurut `step`. Setiap step diselesaikan oleh satu user dengan role approver dalam scope Company. [⚠9](terbuka.md#3-pertentangan-antar-dokumen)
-5. Bila tidak ada aturan cocok dan tipe voucher memerlukan approval, submit ditolak (ACC-VAL-030) agar Finance Administrator melengkapi aturan. [⚠2](terbuka.md#1-keputusan-yang-memblokir)
+5. Bila tidak ada aturan cocok dan tipe voucher memerlukan approval, submit ditolak (ACC-VAL-030) agar Finance Administrator melengkapi aturan.
 6. Dua aturan dengan prioritas dan kondisi tumpang tindih tetapi step/role berbeda ditolak saat konfigurasi (ACC-VAL-027). [⚠11](terbuka.md#3-pertentangan-antar-dokumen)
 
 **Approval Inbox (SCR-13):** antrean terpadu (ditetapkan 8 Des 2026, DOC-22 F-05) berisi semua item yang menunggu keputusan user, di menu Home:
@@ -172,7 +174,7 @@ _FD-09_
 | Sales Order harga khusus / batas kredit | FD-35 | price.override / credit_limit.override | OPS-SOD-06, OPS-SOD-07 |
 | Stock Reconciliation | FD-39 | stock_reconciliation.verify, stock_reconciliation.approve | OPS-SOD-05 |
 
-Kolom: jenis, nomor/draft ref, PT, project, tanggal, deskripsi, nilai, pembuat, umur antrean; filter per jenis dan PT. Aksi: **Approve**, **Reject** (alasan wajib, ACC-VAL-022), **Buka dokumen**, **Delegasi** (P1). Persetujuan tetap dapat dilakukan dari layar dokumen masing-masing; kedua jalur memakai aturan dan pencatatan yang sama (APPROVAL_ACTION untuk voucher, DOCUMENT_APPROVAL untuk dokumen operasional). Item hanya tampil untuk user yang memegang permission penyetuju dan berada dalam scope Company dokumen; item milik user sendiri ditampilkan tanpa tombol Approve bila SoD terkait aktif.
+Kolom: jenis, nomor/draft ref, PT, project, tanggal, deskripsi, nilai, pembuat, umur antrean; filter per jenis dan PT. Aksi: **Approve**, **Reject** (alasan wajib, ACC-VAL-022), **Buka dokumen**, **Delegasi** (P1). Persetujuan tetap dapat dilakukan dari layar dokumen masing-masing; kedua jalur memakai aturan dan pencatatan yang sama (modul workflow DOC-24, 17 Des 2026). Item hanya tampil untuk user yang memegang permission penyetuju dan berada dalam scope Company dokumen; item milik user sendiri ditampilkan tanpa tombol Approve bila SoD terkait aktif.
 
 | Aturan | Deskripsi |
 |---|---|

@@ -72,7 +72,7 @@ _FD-17_
 | voucher_type | Ya | Tipe voucher yang diizinkan untuk source system [⚠9](terbuka.md#3-pertentangan-antar-dokumen) |
 | document_date, posting_date | Ya | |
 | description | Ya | |
-| lines[]: account_code, cost_center_code, dimensions{fieldname: kode nilai}, debit, credit, description, source_line_ref | Ya (min. 2 baris) | Kode diterjemahkan ke key oleh Accounting. `dimensions.project` **wajib** di setiap baris (R-08.5); dimensi wajib lain mengikuti pengaturan dimensi PT (R-06.4), mis. Cabang (DOC-25 A4; sumber nilainya menunggu TA-17) |
+| lines[]: account_code, cost_center_code, dimensions{fieldname: kode nilai}, debit, credit, description, source_line_ref | Ya (min. 2 baris) | Kode diterjemahkan ke key oleh Accounting. `dimensions.project` **wajib** di setiap baris (R-08.5); dimensi wajib lain mengikuti pengaturan dimensi PT (R-06.4), mis. Cabang (DOC-25 A4; Cabang dari Master Cabang, Unit Bisnis dari node BU; DOC-25 K14) |
 | lines[].bank_account_no | Bila akun bank | Rekening milik Company (R-08.7) |
 | lines[].counterparty_company_code | Bila akun antar-perusahaan dan CFG-P06 = Ya | PT lawan transaksi (R-08.8) |
 

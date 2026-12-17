@@ -3,7 +3,7 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft |
-| Versi | 0.8.7 |
+| Versi | 0.8.8 |
 | Tanggal | 17 Desember 2026 |
 
 ## 1. Tujuan dan aturan pemetaan
@@ -159,7 +159,7 @@ Baru v0.7. FR dan kriteria rinci di DOC-18 §6; story di User Stories §I; entit
 | FR-PU-027 | P0 | DOC-26 (meeting 15 Des 2026) | US-PU-027 / AC-PU-027a–b | SERVICE_CONTRACT_ADDENDUM | Belum dialokasikan | Persetujuan sesuai nilai baru | Not assessed |
 | FR-PU-028 | P0 | DOC-26 (meeting 15 Des 2026) | US-PU-028 / AC-PU-028a–b | HANDOVER_CERTIFICATE (BAST) | Belum dialokasikan | SPK Completed | Not assessed |
 | FR-PU-029 | P1 | DOC-26 (meeting 15 Des 2026) | US-PU-029 / AC-PU-029a–b | SERVICE_CONTRACT, PROGRESS_OPNAME | Belum dialokasikan | Laporan sisa SPK | Not assessed |
-| FR-PU-030 | P1 | DOC-26 (meeting 15 Des 2026) | US-PU-030 / AC-PU-030a–b | Entitas anggaran belum ada (DOC-25 HD-10) | Belum dialokasikan | Peringatan saja (TA-12) | Not assessed |
+| FR-PU-030 | P1 | DOC-26 (meeting 15 Des 2026) | US-PU-030 / AC-PU-030a–b | Entitas anggaran belum ada (DOC-25 HD-10) | Belum dialokasikan | Peringatan saja (TA-12); level project per kategori pekerjaan (usulan, DOC-25 K21) | Not assessed |
 | FR-PU-031 | P0 | DOC-25 §5 B6 | US-PU-031 / AC-PU-031a–d | PURCHASE_INVOICE (Belanja Langsung), DISBURSEMENT_VOUCHER; master Jenis Biaya/Kontrak belum dimodelkan (DOC-25 HD-07) | FD-37 / SCR-52 | OPS-VAL-045, OPS-VAL-046; DOC-24 WFT-05 | Not assessed |
 | FR-ST-001 | P0 | BREQ-022 / BIZ-008 | US-ST-001 / AC-ST-001a–b | WAREHOUSE, WAREHOUSE_TYPE | FD-34 / SCR-45 | OPS-VAL-005, OPS-VAL-028 | Not assessed |
 | FR-ST-002 | P0 | BREQ-022, BREQ-023 / BIZ-008 | US-ST-002 / AC-ST-002a–b | STOCK_LEDGER_ENTRY, STOCK_BALANCE (kunci item + gudang + project) | FD-38 / SCR-55 | Baris pembalik; UPDATE/DELETE ditolak | Not assessed |
@@ -357,6 +357,7 @@ Requirement dianggap siap diuji jika:
 | 0.8.5 | 16 Desember 2026 | OQ-OPS-11 ditutup (audit 16 Des 2026). |
 | 0.8.6 | 16 Desember 2026 | §3A: baris FR-PU-016–FR-PU-031 (US-PU-016–031); cakupan alur pembelian; status COA tambahan menjadi Usulan (DOC-25 §8). |
 | 0.8.7 | 17 Desember 2026 | RTM FR-PU-003, 004, 006, 007 dan batas round-off mengikuti keputusan terbaru (DOC-14 §3.68). |
+| 0.8.8 | 17 Desember 2026 | Catatan FR-PU-030: level kontrol RAB (usulan) (DOC-14 §3.70). |
 
 ## 10. Approval dan baseline
 

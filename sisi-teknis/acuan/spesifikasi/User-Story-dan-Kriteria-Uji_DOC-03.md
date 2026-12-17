@@ -3,7 +3,7 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft untuk review Product Owner dan Finance |
-| Versi | 0.12.1 |
+| Versi | 0.12.2 |
 | Tanggal | 17 Desember 2026 |
 | Sumber | `Kebutuhan-Sistem-Accounting_DOC-02.md` (FRD induk), `Kebutuhan-Modul-Operasional_DOC-18.md` (DOC-18, FR-MD/SL/PU/ST/IN), `Katalog-Master-Data_DOC-19.md` (DOC-19), `Model-Data-Operasional_DOC-20.md` (DOC-20) |
 
@@ -519,7 +519,7 @@ Jumlah: 63 cerita dengan AC (45 P0, 18 P1) + 3 cerita P2 tanpa AC.
 #### US-SL-004 — Menyetujui harga di bawah price list (FR-SL-004, P0)
 **Sebagai** Sales Manager, **saya ingin** harga di bawah price list atau diskon di atas batas butuh persetujuan saya, **agar** margin terkendali.
 
-- **AC-SL-004a:** Given rate Rp 4.200 < Rp 5.000, when `SALES_USER` submit, then SO berstatus Menunggu Persetujuan Harga; when `SALES_MANAGER` lain menyetujui, then SO Submitted dan DOCUMENT_APPROVAL tercatat.
+- **AC-SL-004a:** Given rate Rp 4.200 < Rp 5.000, when `SALES_USER` submit, then SO berstatus Menunggu Persetujuan Harga; when `SALES_MANAGER` lain menyetujui, then SO Submitted dan keputusannya tercatat di modul workflow.
 - **AC-SL-004b:** Given pembuat SO juga memegang `price.override`, when menyetujui SO-nya sendiri, then ditolak (ACC-VAL-013, OPS-SOD-06).
 
 #### US-SL-005 — Mengecek batas kredit pelanggan (FR-SL-005, P1)
@@ -596,7 +596,7 @@ Jumlah: 63 cerita dengan AC (45 P0, 18 P1) + 3 cerita P2 tanpa AC.
 
 - **AC-PU-002a:** Given MR Rp 2.000.000 diajukan Manajer X (bukan DBO) yang juga memegang `material_request.approve`, when X menyetujui, then ditolak (ACC-VAL-013, OPS-SOD-01).
 - **AC-PU-002c:** Given MR Rp 2.000.000 diajukan DBO yang memegang role penyetuju DBO pada project itu (OQ-FIN-34, 11 Des 2026), when MR di-submit, then langkah persetujuan DBO otomatis disetujui dan riwayat approval menandainya sebagai persetujuan otomatis; MR tetap menunggu langkah berikutnya sebelum siap dipesan. *(Hanya berlaku bila alur MR memuat langkah DBO. Sejak 15 Des 2026 alur MR hanya berisi langkah PM, sehingga MR dari DBO tetap menunggu PM.)*
-- **AC-PU-002b:** Given PM project (`PROJECT_MANAGER`, pemegang `material_request.approve`) selain pengaju, when menyetujui MR berapa pun nilainya (FR-PU-002, 15 Des 2026), then status Pending (siap dipesan) dan DOCUMENT_APPROVAL tercatat.
+- **AC-PU-002b:** Given PM project (`PROJECT_MANAGER`, pemegang `material_request.approve`) selain pengaju, when menyetujui MR berapa pun nilainya (FR-PU-002, 15 Des 2026), then status Pending (siap dipesan) dan keputusannya tercatat di modul workflow.
 
 #### US-PU-003 — Membandingkan penawaran pemasok (FR-PU-003, P0)
 **Sebagai** staf purchasing, **saya ingin** meminta penawaran beberapa pemasok dari satu MR dan membandingkannya, **agar** harga terbaik dipilih.
@@ -771,7 +771,7 @@ Jumlah: 63 cerita dengan AC (45 P0, 18 P1) + 3 cerita P2 tanpa AC.
 **Sebagai** Finance/Accounting (pemilik kontrol), **saya ingin** PR, PO, dan SPK yang melebihi sisa RAB diberi peringatan, **agar** overbudget terlihat sejak dokumen diajukan.
 
 - **AC-PU-030a:** Given sisa RAB item Rp 5.000.000 dan PO Rp 7.000.000, when PO diajukan, then muncul peringatan melebihi RAB dan PO tetap dapat diajukan (DOC-25 TA-12).
-- **AC-PU-030b:** Level kontrol (proyek/cluster/blok/tahap) dan sumber angka RAB **Perlu konfirmasi** (DOC-25 TA-12, HD-10).
+- **AC-PU-030b:** Level kontrol: project per kategori pekerjaan, cluster/blok opsional; angka RAB diimpor dari tim proyek. **Usulan**, Perlu konfirmasi Manajemen/PM (DOC-25 K21, HD-10).
 
 #### US-PU-031 — Mengajukan pengeluaran non-PO (FR-PU-031, P0)
 **Sebagai** staf/Admin Finance, **saya ingin** mengajukan reimburse, petty cash, dan pembayaran recurring/kontrak (mis. sewa) dalam satu kategori dengan memilih Jenis Biaya, **agar** pengeluaran di luar PO tercatat ke COA yang tepat tanpa diblokir nominal.
@@ -910,7 +910,7 @@ Jumlah: 63 cerita dengan AC (45 P0, 18 P1) + 3 cerita P2 tanpa AC.
 **Sebagai** Controller, **saya ingin** membandingkan nilai buku stok dengan saldo GL per PT, akun, dan project, **agar** selisih ditemukan sebelum tutup buku.
 
 - **AC-IN-008a:** Given semua dokumen Posted, when laporan dijalankan per 31 Des, then nilai buku stok = saldo GL 1150 per project; selisih ≠ 0 ditandai.
-- **AC-IN-008b:** Given ada selisih atau repost gagal, when checklist tutup periode dibuka, then butir rekonsiliasi persediaan belum terpenuhi.
+- **AC-IN-008b:** Given ada selisih atau repost gagal, when checklist tutup periode dibuka, then butir rekonsiliasi persediaan tampil sebagai peringatan dan periode tetap dapat ditutup (DOC-25 K11).
 
 #### US-IN-009 — Melihat kartu dan saldo stok (FR-IN-009, P0)
 **Sebagai** Stock Manager, **saya ingin** melihat kartu stok dan saldo per gudang, PT, project, dan item dengan drill-down, **agar** setiap angka dapat ditelusuri ke dokumen dan voucher.
@@ -1005,3 +1005,4 @@ Sumber: SRS §6.9 (FR-060–FR-065), FSD FD-42. Nama resmi layar memakai bahasa 
 | 0.11.2 | 17 Desember 2026 | Story parameter grup: rentang CFG-P01–P07 (sesuai DOC-10). |
 | 0.12 | 17 Desember 2026 | AC pembelian mengikuti keputusan 15–16 Des 2026 (AC-PU-001a, 002b–c, 004a, 005b, 006a/c/d, 007a–b, 010c; US-PU-003 P0); AC-SL-002b nomor saat simpan; AC-038a; AC-043c teks label (DOC-14 §3.68). |
 | 0.12.1 | 17 Desember 2026 | CFO Grup diganti Treasury / Finance Grup (US-043, 053, 054); AC-PU-010c hanya CBD; AC-PU-011b faktur termin SPK (DOC-14 §3.69). |
+| 0.12.2 | 17 Desember 2026 | AC-PU-030b (level RAB, usulan); AC-IN-008b (selisih persediaan hanya peringatan) (DOC-14 §3.70). |
