@@ -52,7 +52,7 @@ Tanda 🔒 berarti sulit atau tidak bisa diubah setelah dipakai, jadi pastikan b
 | CFG-B03 🔒 | Mata uang pembukuan | IDR | Rekomendasi | Finance Controller |
 | CFG-B04 | Akun untuk selisih pembulatan | 5240 Selisih pembulatan | Usulan, menunggu workshop COA | Finance Controller |
 | CFG-B05 | Cost Center untuk selisih pembulatan | Cost Center Finance | Rekomendasi | Finance Controller |
-| CFG-B06 | Bolehkah orang menyetujui vouchernya sendiri? | Tidak | Rekomendasi | Finance Controller |
+| CFG-B06 | Bolehkah orang menyetujui vouchernya sendiri? | Tidak. Pengecualian DBO sudah ditetapkan 11 Des 2026 ([keputusan](keputusan.md#sudah-diputuskan)) | Rekomendasi | Finance Controller |
 | CFG-B07 | Apakah jenis voucher baru otomatis butuh persetujuan? | Ya | Rekomendasi | Finance Controller |
 | CFG-B08 | Bolehkah memakai tanggal mundur selama periodenya masih terbuka? | Boleh, dengan peringatan | Ditetapkan 7 Des 2026 | Finance Controller |
 | CFG-B09 | Haruskah tutup buku berurutan per bulan? | Ya | Rekomendasi | Finance Controller |

@@ -8,6 +8,7 @@
 | Setiap PT punya satu akun default pendapatan dan satu akun default beban, diisi Accounting sesuai jenis usahanya | 16 Des 2026 | DOC-25 A2 |
 | NPWP memakai format 16 digit sesuai standar DJP | 16 Des 2026 | DOC-25 A6 |
 | Manager Accounting dan Kepala Gudang tidak boleh dipegang orang yang sama | 16 Des 2026 | CFG-J04 |
+| Bila DBO mengajukan sendiri, langkah persetujuan DBO disetujui otomatis. Langkah persetujuan berikutnya tetap berjalan | 11 Des 2026 | SOD-01, OQ-FIN-34 |
 | Batas selisih pembulatan otomatis: 1 satuan terkecil × jumlah baris | 7 Des 2026 | CFG-A05 |
 | Tanggal mundur boleh selama periode terbuka, dengan peringatan | 7 Des 2026 | CFG-B08 |
 | Akses user ditinjau setiap kuartal | 7 Des 2026 | CFG-J05 |
