@@ -896,7 +896,7 @@ Kolom: jenis, nomor/draft ref, PT, project, tanggal, deskripsi, nilai, pembuat, 
 |---|---|
 | R-13.1 | Tanggal saldo awal harus berada di periode OPEN; disarankan tanggal terakhir sebelum go-live. |
 | R-13.2 | Batch dengan satu baris invalid atau tidak seimbang tidak dapat diajukan; tidak ada partial commit. |
-| R-13.3 | Untuk menyeimbangkan saldo awal yang berasal dari beberapa sumber, dipakai akun ekuitas sementara 3900 Saldo awal sementara yang wajib bernilai nol setelah cut-over selesai; CL-05 memeriksanya sebagai peringatan dan tidak menahan penutupan periode (**Ditetapkan (7 Des 2026, penerapan usulan)**; COA tambahan dapat diubah di workshop COA). |
+| R-13.3 | Untuk menyeimbangkan saldo awal yang berasal dari beberapa sumber, dipakai akun ekuitas sementara 3900 Saldo awal sementara yang wajib bernilai nol setelah cut-over selesai (**Ditetapkan (7 Des 2026, penerapan usulan)**; COA tambahan dapat diubah di workshop COA). CL-05 memeriksanya sebagai peringatan dan tidak menahan penutupan periode (CFG-I05, masih rekomendasi). |
 | R-13.4 | Lebih dari satu impor POSTED per Company diperbolehkan dengan alasan; semua tercatat di audit. |
 
 ### FD-14 Tutup dan reopen periode (SCR-10, SCR-15)
@@ -1679,7 +1679,7 @@ Semua role pemegang `master_data.view` dapat melihat master yang diizinkan untuk
 | R-39.4 | Selama gudang dibekukan (CFG-ST05), DN, PR, Stock Entry, dan dokumen stok lain ke gudang tersebut ditolak (OPS-VAL-032). Pembekuan dibuka otomatis saat opname disetujui atau dibatalkan. |
 | R-39.5 | **Asumsi (perlu konfirmasi Stock Manager):** bila pembekuan tidak aktif, transaksi stok yang tercatat setelah jam snapshot tetapi sebelum persetujuan diperhitungkan sistem (selisih dihitung terhadap qty pada jam snapshot) agar selisih tidak ganda. |
 | R-39.6 | Ambang nilai selisih yang butuh persetujuan `APPROVER` tambahan (CFG-ST08) **Perlu konfirmasi** (belum ada nilai default); sampai ditetapkan, cukup satu penyetuju. `APPROVER` memegang `stock_reconciliation.approve` hanya untuk tingkat tambahan itu. **Diputuskan 16 Des 2026:** penyetuju tingkat pertama = **Manager Accounting**; kepala gudang (`STOCK_MANAGER`) memverifikasi hitung tanpa posting; CFG-ST08 menjadi ambang eskalasi. Role = `ACCOUNTING_MANAGER`; kepala gudang memegang `stock_reconciliation.verify` (DOC-25 TA-07b, DOC-24 WFT-07). |
-| R-39.7 | Saldo awal persediaan hanya lewat Stock Reconciliation jenis Opening dengan jurnal D 1150 / K 3900; impor saldo awal GL (FD-13) tidak boleh memuat akun 1150 (BR-OPS-028). Saldo 3900 wajib nol setelah cut-over dan diperiksa CL-05 pada tutup periode pertama (peringatan, tidak menahan). |
+| R-39.7 | Saldo awal persediaan hanya lewat Stock Reconciliation jenis Opening dengan jurnal D 1150 / K 3900; impor saldo awal GL (FD-13) tidak boleh memuat akun 1150 (BR-OPS-028). Saldo 3900 wajib nol setelah cut-over dan diperiksa CL-05 pada tutup periode pertama (peringatan, tidak menahan; CFG-I05, masih rekomendasi). |
 | R-39.8 | **Asumsi:** Opening hanya diizinkan untuk kunci item + gudang + project yang belum memiliki transaksi stok; koreksi setelah ada transaksi memakai opname biasa. |
 | R-39.9 | Opname yang sudah disetujui tidak dapat diubah (OPS-VAL-027); koreksi lewat opname baru atau Cancel dalam periode terbuka (BR-OPS-013). |
 

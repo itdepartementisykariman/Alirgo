@@ -71,7 +71,7 @@ _FD-13_
 |---|---|
 | R-13.1 | Tanggal saldo awal harus berada di periode OPEN; disarankan tanggal terakhir sebelum go-live. |
 | R-13.2 | Batch dengan satu baris invalid atau tidak seimbang tidak dapat diajukan; tidak ada partial commit. |
-| R-13.3 | Untuk menyeimbangkan saldo awal yang berasal dari beberapa sumber, dipakai akun ekuitas sementara 3900 Saldo awal sementara yang wajib bernilai nol setelah cut-over selesai; CL-05 memeriksanya sebagai peringatan dan tidak menahan penutupan periode (**Ditetapkan (7 Des 2026, penerapan usulan)**; COA tambahan dapat diubah di workshop COA). [⚠5](terbuka.md#2-ketergantungan-antar-milestone) |
+| R-13.3 | Untuk menyeimbangkan saldo awal yang berasal dari beberapa sumber, dipakai akun ekuitas sementara 3900 Saldo awal sementara yang wajib bernilai nol setelah cut-over selesai (**Ditetapkan (7 Des 2026, penerapan usulan)**; COA tambahan dapat diubah di workshop COA). CL-05 memeriksanya sebagai peringatan dan tidak menahan penutupan periode (CFG-I05, masih rekomendasi). [⚠5](terbuka.md#2-ketergantungan-antar-milestone) |
 | R-13.4 | Lebih dari satu impor POSTED per Company diperbolehkan dengan alasan; semua tercatat di audit. [⚠13](terbuka.md#4-yang-belum-ada-di-dokumen) |
 
 ## B. Tutup dan reopen periode (SCR-10, SCR-15)
