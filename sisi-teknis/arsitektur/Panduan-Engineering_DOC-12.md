@@ -5,7 +5,7 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft untuk serah terima ke tim Fullstack Engineering |
-| Versi | 0.10.1 |
+| Versi | 0.10.2 |
 | Tanggal | 17 Desember 2026 |
 | Pembaca | Fullstack engineer (frontend, backend, DevOps) |
 | Sumber | Versi setiap dokumen: DOC-14 §1 (register). Dokumen sumber: DOC-01–DOC-11, DOC-13, DOC-17–DOC-23, DOC-25 (keputusan dan pertanyaan terbaru), DOC-26 (meeting Procurement); DOC-24 (modul workflow) masih **usulan**. Bagan struktur organisasi terkini tidak ada di repositori; minta ke System Analyst. |
@@ -546,7 +546,7 @@ Diputuskan 16 Des 2026 (DOC-25 K1): pencatatan dan setoran PPh/BPJS oleh sistem 
 | BREQ-028 | Laporan arus kas aktual masuk go-live (17 Des 2026, DOC-25 K13). FR dan rancangan belum ditulis | M10 (**Usulan**) | System Analyst |
 | — | Format rekening koran per bank (CSV dulu, D-ORG-09) dan ketersediaan virtual account per project | M11 | Treasury Grup + Engineering |
 | Q-014 | RPO/RTO, retensi | DevOps | Platform/Security |
-| DOC-25 K22 | Pelanggan membayar sebelum barang dikirim: uang muka, pendapatan saat barang dikirim, PPN saat uang diterima (**diputuskan** 17 Des 2026, OQ-FIN-35 ditutup). Sisa: baris pajak pada `PAYMENT_ENTRY` dan penanda PKP di Company belum dirancang; FR-SL-006 diusulkan naik ke P0 | M15 | System Analyst |
+| DOC-25 K22 | Pelanggan membayar sebelum barang dikirim: uang muka, pendapatan saat barang dikirim, PPN saat uang diterima (**diputuskan** 17 Des 2026, OQ-FIN-35 ditutup). Sisa: baris pajak pada `PAYMENT_ENTRY` dan penanda PKP di Company belum dirancang; keduanya dibutuhkan bersama FR-SL-006, yang tetap P1 dan ditunda (DOC-25 K24). Saat go-live uang muka dicatat lewat voucher jurnal | Tidak memblokir go-live | System Analyst |
 | FR-064 | **Perlu konfirmasi.** Daftar master yang punya nama alternatif per bahasa (TRANSLATION, P1) | P1 setelah M12 | Finance |
 | DOC-22 F-08, F-09, F-10, F-12 | Format cetak/email (F-08); hak rekening dan parameter grup = Finance, ikuti FSD §3.3 (F-09 ditutup 17 Des 2026); kode layar laporan operasional (F-10/GAP-11); matriks E.3 vs FSD §3.3 (F-12, ikuti FSD) | M11, M15, M16 | Product Owner + Finance |
 
@@ -653,3 +653,4 @@ Bila sebuah keputusan belum ada saat dibutuhkan, implementasikan usulan default 
 | 0.9.1 | 17 Desember 2026 | Aturan emas 15 (lapisan FIFO bukan append-only); SCR-26 P1; batas mundur tanggal CFG-ST07; urutan lock §6.2; QD-013 dihapus dari §11 karena sudah ditetapkan (DOC-14 §3.68). |
 | 0.10 | 17 Desember 2026 | §11 disusun ulang dari jawaban 17 Des; modul workflow dipilih; §6.7 jurnal alokasi saat otorisasi; tes checklist tutup buku; role kunci (DOC-14 §3.70). |
 | 0.10.1 | 17 Desember 2026 | §11: OQ-FIN-35, OQ-FIN-21, TA-12, TA-24 ditutup; sisa PPN uang muka; tes bayar lebih dulu (DOC-14 §3.71). |
+| 0.10.2 | 17 Desember 2026 | §11: uang muka pelanggan ditunda, tidak memblokir go-live (DOC-14 §3.72). |

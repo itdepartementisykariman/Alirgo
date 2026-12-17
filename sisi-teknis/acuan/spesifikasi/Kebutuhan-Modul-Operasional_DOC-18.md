@@ -6,7 +6,7 @@
 |---|---|
 | ID dokumen | DOC-18 |
 | Status | Ditetapkan (7 Des 2026, penerapan usulan); butir tanpa nilai usulan tetap Perlu konfirmasi (§14.3) |
-| Versi | 0.9.1 |
+| Versi | 0.9.2 |
 | Tanggal | 17 Desember 2026 |
 | Pemilik | System Analyst |
 | Pembaca | Product Owner, Finance/Accounting, tim Sales, Purchasing, dan Gudang, Engineering Lead, QA |
@@ -552,7 +552,7 @@ Contoh dalam kriteria penerimaan memakai struktur mockup (`Penyelarasan-Mockup_D
 | FR-SL-003 | P0 | Validasi header: project ditugaskan ke PT pada tanggal dokumen, gudang milik PT dan mengizinkan project, pihak/barang diizinkan untuk PT. | Given SO PT C1a memilih gudang `C1B-UTAMA` (milik PT C1b), when disimpan, then ditolak OPS-VAL-007; Given project "Sub BU 3.2 - Project E2", then ditolak OPS-VAL-015. |
 | FR-SL-004 | P0 | Harga di bawah price list atau diskon di atas batas memerlukan persetujuan `price.override` sebelum submit (CFG-SL04). | Given rate Rp 4.200 < Rp 5.000, when `SALES_USER` submit, then SO masuk status Menunggu Persetujuan Harga; when `SALES_MANAGER` lain menyetujui, then SO Submitted dan keputusannya tercatat di modul workflow. |
 | FR-SL-005 | P1 | Cek batas kredit per PT (CUSTOMER_CREDIT_LIMIT): piutang terbuka + SO belum ditagih + SO baru dibandingkan batas; mode peringatan atau blokir (CFG-SL03); override `credit_limit.override`. | Given batas Rp 10.000.000 di PT C1a dan eksposur Rp 9.500.000, when SO Rp 1.000.000 di-submit dan CFG-SL03 = Blokir, then ditolak OPS-VAL-022 kecuali disetujui pemegang `credit_limit.override`. |
-| FR-SL-006 | P1 | Uang muka pelanggan: PAYMENT_ENTRY terhadap SO dicatat ke 2120, lalu dialokasikan saat Sales Invoice. Berlaku juga untuk pelanggan yang membayar penuh sebelum barang dikirim; untuk PT berstatus PKP, PPN dicatat saat uang diterima (17 Des 2026, DOC-25 K22). **Usulan:** prioritas naik ke P0 karena dibutuhkan saat go-live. | Given DP Rp 2.000.000 untuk SO, when SI Rp 5.550.000 dibuat, then DP ditawarkan untuk dialokasikan dan outstanding SI menjadi Rp 3.550.000; GL D 2120 / K 1120. |
+| FR-SL-006 | P1 | Uang muka pelanggan: PAYMENT_ENTRY terhadap SO dicatat ke 2120, lalu dialokasikan saat Sales Invoice. Berlaku juga untuk pelanggan yang membayar penuh sebelum barang dikirim; untuk PT berstatus PKP, PPN dicatat saat uang diterima (17 Des 2026, DOC-25 K22). Tidak ikut go-live (17 Des 2026, DOC-25 K24); sementara dicatat lewat voucher jurnal. | Given DP Rp 2.000.000 untuk SO, when SI Rp 5.550.000 dibuat, then DP ditawarkan untuk dialokasikan dan outstanding SI menjadi Rp 3.550.000; GL D 2120 / K 1120. |
 | FR-SL-007 | P0 | DELIVERY_NOTE dari SO (boleh parsial dan dari beberapa SO pelanggan sama), memotong stok dan membentuk HPP pada rate valuasi saat posting. | Given SO 100 BTL dan rate valuasi Rp 3.200, when DN 60 BTL di-submit, then stok `C1A-UTAMA` berkurang 60, GL D 5120 / K 1150 Rp 192.000 project C1, status SO To Deliver and Bill dengan 60% terkirim. |
 | FR-SL-008 | P0 | Qty DN tidak melebihi sisa SO + toleransi CFG-SL06; stok tidak cukup ditolak bila CFG-ST02 = Tidak. | Given sisa SO 40 BTL, when DN 45 BTL, then ditolak OPS-VAL-018; Given saldo 30 BTL, when DN 40 BTL, then ditolak OPS-VAL-017. |
 | FR-SL-009 | P0 | SALES_INVOICE (Accounting) dibuat dari DN atau SO, boleh tagih parsial; barang STOCK wajib lewat DN bila CFG-SL02 = Ya, juga bila pelanggan sudah membayar (17 Des 2026, DOC-25 K22); jasa/NON_STOCK langsung dari SO. | Given DN 60 BTL, when SI dibuat dari DN, then qty 60 dan GL D 1120 / K 4130 / K 2130 project C1; Given SI barang stok tanpa DN dan CFG-SL02 = Ya, then ditolak OPS-VAL-025; Given pelanggan membayar penuh sebelum DN, when penerimaan diposting, then masuk uang muka 2120; when SI dibuat sebelum DN, then tetap ditolak OPS-VAL-025. |
@@ -1005,3 +1005,4 @@ Kolom **Desain fungsional** merujuk alokasi ID FSD (FD-34–FD-41, SCR-40–SCR-
 | 0.8.9 | 17 Desember 2026 | FR-PU-010, BR-OPS-024, OPS-VAL-025 (hanya CBD); FR-PU-011 dan CFG-PU08 (termin SPK); FR-PU-021 dan §10.2 (voucher non-PO tanpa langkah Kepala Procurement); §5.3A pembanding; §8 pemicu Payment Entry; OPS-SOD-05 (DOC-14 §3.69). |
 | 0.9 | 17 Desember 2026 | Role DEPT_SUPERVISOR/DEPT_MANAGER, SPK_APPROVER = Manager Finance; FR-PU-001, 002, 003, 030, 031; BR-OPS-013 pembatalan; CFG-PU11, CFG-ST08; §10.2, §13, §14 (DOC-14 §3.70). |
 | 0.9.1 | 17 Desember 2026 | FR-SL-006, FR-SL-009, FR-PU-030, BR-OPS-024, OPS-VAL-025, diagram §5.1, pemetaan jurnal uang muka (DOC-14 §3.71). |
+| 0.9.2 | 17 Desember 2026 | FR-SL-006 tetap P1, tidak ikut go-live (DOC-14 §3.72). |
