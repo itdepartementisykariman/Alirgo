@@ -4,14 +4,14 @@ Satu file untuk setiap keputusan besar (ADR). Baca yang terkait sebelum mengubah
 
 | ADR | Keputusan | Status |
 |---|---|---|
-| [ADR-001](ADR-001_Isolasi-Tenant.md) | Isolasi data antar-tenant | **Perlu diputuskan.** |
+| [ADR-001](ADR-001_Isolasi-Tenant.md) | Isolasi data antar-tenant | **Perlu diputuskan** |
 | [ADR-002](ADR-002_Monolith-dan-Tech-Stack.md) | Monolith sendiri dan tech stack | **Ditetapkan** |
 | [ADR-003](ADR-003_PT-sebagai-Company.md) | PT sebagai Company, BU dan Project sebagai struktur manajemen | **Ditetapkan** |
 | [ADR-004](ADR-004_Dimensi-sebagai-Kolom.md) | Accounting Dimension disimpan sebagai kolom | **Ditetapkan** |
-| [ADR-005](ADR-005_Pembulatan-dan-Penomoran.md) | Pembulatan dari setup awal, nomor voucher saat posting | **Ditetapkan.** |
+| [ADR-005](ADR-005_Pembulatan-dan-Penomoran.md) | Pembulatan dari setup awal, nomor voucher saat posting | **Ditetapkan** |
 | [ADR-006](ADR-006_Persediaan-Perpetual.md) | Persediaan perpetual dan rata-rata bergerak | **Ditetapkan** |
 | [ADR-007](ADR-007_Model-Persetujuan.md) | Model persetujuan dokumen | **Perlu diputuskan** |
-| [ADR-008](ADR-008_Login-dan-IAM.md) | Login dan pengelolaan identitas | **Perlu diputuskan.** |
+| [ADR-008](ADR-008_Login-dan-IAM.md) | Login dan pengelolaan identitas | **Perlu diputuskan** |
 
 ## Cara memakai
 

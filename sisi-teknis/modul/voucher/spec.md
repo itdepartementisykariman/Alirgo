@@ -26,7 +26,7 @@
 
 **Tambahan untuk tabel di bawah:**
 
-- Uji posting juga mencakup AC-037b dan AC-037c (pembulatan), serta AC-039b, AC-039c, dan AC-039d (nomor tanpa celah). Teksnya di DOC-03.
+- Uji posting juga mencakup AC-037b (pembulatan, teksnya di [Fondasi](../fondasi/spec.md)) serta AC-039b, AC-039c, dan AC-039d (nomor tanpa celah, teksnya di [akun-dimensi](../akun-dimensi/spec.md)).
 
 ## Kebutuhan
 
@@ -383,6 +383,7 @@ Pesan selalu tampil sebagai kode + teks, lewat kunci terjemahan. Tanda — berar
 | AC-022b | FR-022, P1 | Given beberapa aturan bertabrakan, when workflow dievaluasi, then sistem menerapkan prioritas aturan yang terdokumentasi atau menolak konfigurasi ambigu. [⚠11](terbuka.md#3-pertentangan-antar-dokumen) |
 | AC-023a | FR-023, P1 | Given file memenuhi batas tipe/ukuran dan akses, when dilampirkan, then lampiran tertaut ke voucher dan tercatat. |
 | AC-023b | FR-023, P1 | Given pengguna di luar tenant/scope, when mengakses URL lampiran secara langsung, then sistem menolak akses. |
+| AC-037c [⚠13](terbuka.md#3-pertentangan-antar-dokumen) | FR-037, P0 | Given selisih debit/kredit voucher integrasi berada dalam batas round-off otomatis, when voucher diposting, then sistem menambahkan satu baris round-off ke akun round-off Company; given selisih melebihi batas atau voucher berasal dari input manual, then voucher ditolak. |
 | AC-042a | FR-042, P0 | Given baris akun Neraca tanpa project, when voucher disubmit, then ditolak (ACC-VAL-010). |
 | AC-042b | FR-042, P0 | Given voucher dua project yang tidak seimbang per project, when disubmit, then ditolak (ACC-VAL-034) dengan petunjuk memakai akun Rekening antar-project. |
 | AC-048a | FR-048, P1 | Given CFG-P06 = Ya dan baris ke akun antar-perusahaan tanpa PT lawan, when disubmit, then ditolak (ACC-VAL-036). |

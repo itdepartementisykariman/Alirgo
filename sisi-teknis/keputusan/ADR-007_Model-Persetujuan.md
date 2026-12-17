@@ -33,4 +33,4 @@ Pembuat tidak boleh menyetujui dokumennya sendiri, kecuali pengecualian DBO (SOD
 
 ## Dipakai di
 
-Modul [voucher](../modul/voucher/terbuka.md), [pembelian](../modul/pembelian/terbuka.md), [stok](../modul/stok/terbuka.md), dan [spk-pengeluaran](../modul/spk-pengeluaran/terbuka.md).
+Modul [voucher](../modul/voucher/terbuka.md), [pembelian](../modul/pembelian/terbuka.md), [penjualan](../modul/penjualan/terbuka.md), [faktur-pembayaran](../modul/faktur-pembayaran/terbuka.md), [stok](../modul/stok/terbuka.md), dan [spk-pengeluaran](../modul/spk-pengeluaran/terbuka.md).
