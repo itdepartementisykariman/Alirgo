@@ -6,8 +6,8 @@
 |---|---|
 | ID dokumen | DOC-25 |
 | Status | **Siap Review (`1.2.1`)** — Cakupan 1.2.1 = **wadah** data (struktur, field, format, template), bukan isi data. Gap wadah ditelaah 16 Des 2026 (§5): sebagian diputuskan, sisanya hold (§6) dan pertanyaan ke atasan (§7). Pengumpulan dataset riil, PIC bisnis, *control total*, dan sign-off Finance masuk tahap migrasi (`2.4.1` / `4.3.1` / `5.3.1` / `6.1.1`) |
-| Versi | 0.14.1 |
-| Tanggal | 17 Desember 2026 |
+| Versi | 0.14.2 |
+| Tanggal | 18 Desember 2026 |
 | Pemilik tugas | Konsultan Senior & Konsultan Junior (`Miftahullafid` & `Ahmad Maulana Shibghotulloh`) |
 | Rujukan PM | [01-Katalog-fitur](https://github.com/itdepartementisykariman/ERP_Architectures/blob/main/Reference%20PM/01-Katalog-fitur), [02-alur-dan-aturan](https://github.com/itdepartementisykariman/ERP_Architectures/blob/main/Reference%20PM/02-alur-dan-aturan), [06-backlog-dan-qa](https://github.com/itdepartementisykariman/ERP_Architectures/blob/main/Reference%20PM/06-backlog-dan-qa), [Monitoring Go-Live 29 Maret](https://github.com/itdepartementisykariman/ERP_Architectures/blob/main/Reference%20PM/Monitoring%20Finance%20Accounting%20Go%20Lice%2029%20Maret) (Tugas `1.2.1`, Risiko `R-01`, Keputusan `D-01`/`D-08`) |
 | Rujukan DOC | `DOC-01` s.d. `DOC-24`, `Buku-Kerja-Konfigurasi_DOC-10.md`, `Katalog-Master-Data_DOC-19.md`, `Kebutuhan-Modul-Operasional_DOC-18.md`, `Spesifikasi-Fungsional_DOC-09.md`, `Review-Proses-Finance_DOC-23.md` |
@@ -307,7 +307,6 @@ Hasil inventaris audit 16 Des 2026 atas seluruh dokumen. Butir di bawah tidak te
 | Stock Entry dan impor saldo awal GL: ikut modul workflow atau tidak | OQ-WF-02 | Keputusan | Product Owner, Finance, Operasional |
 | Persetujuan lewat email tanpa login (rekomendasi: tidak) | OQ-WF-05 | Keputusan | Finance, IT/Security |
 | Override workflow per PT | OQ-WF-08 | Keputusan | Finance grup |
-| MR di bawah CFG-PU02 tetap perlu approval? | WF-GAP-06 | Keputusan | Procurement, Finance |
 | Biaya aktual cost control termasuk AP belum dibayar | OQ-FIN-15 | Keputusan | Finance, Accounting |
 | Penyimpanan bukti transfer dan dokumen fisik | OQ-FIN-28 | Keputusan | Finance, Accounting |
 | Struktur transaksi PT Export | OQ-FIN-13 | Keputusan | Finance, Export |
@@ -333,8 +332,8 @@ Hasil inventaris audit 16 Des 2026 atas seluruh dokumen. Butir di bawah tidak te
 - **Matriks permission opname (A10):** selesai 16 Des 2026: role `ACCOUNTING_MANAGER` dan permission `stock_reconciliation.verify` di DOC-09, DOC-10 (CFG-J), DOC-18 §3, DOC-19, DOC-22; WFT-07 direvisi di DOC-24.
 - **Audit menyeluruh 16 Des 2026 (v0.7), sudah diperbaiki:** teks yang bertentangan dengan keputusan §5 (penyetuju opname, penyetuju belanja langsung, batas Rp 500 rb, OQ-OPS-11 NPWP/NITKU, label COA "Ditetapkan") di DOC-01, 02, 04, 05, 09, 10, 11, 12, 13, 18, 19, 20, 21, 22, 23, 26, Kartu P2P, glosarium Kartu, dan register DOC-14; tabel DOC-22 §B.3 yang rusak (Direct Purchase/Voucher Pengeluaran) dan rujukan FR SPK/Voucher; matriks akses DOC-22 §C; urutan riwayat DOC-21; AC-ST-009c dan AC-PU-031d di DOC-03; catatan slot di DOC-16 §4.2; OQ-PRC-10 ditutup (1161); OQ-FIN-32 sebagian terjawab (2170).
 - **Dikerjakan 16 Des 2026 (v0.8):** DOC-04 RTM baris FR-PU-016–031; DOC-03 US-PU-016–US-PU-030 (Usulan); DOC-22 §C kolom `ACCOUNTING_MGR`, `PURCH_SPV`, `PROJECT_MGR` beserta koreksi sel MR/PO/opname; data role Mockup-Menu.html (role `ACCOUNTING_MANAGER`, `FINANCE_OFFICER`, `PURCHASE_SUPERVISOR`, `PROJECT_MANAGER`; izin opname, belanja langsung, dan Payment Entry diselaraskan; diubah manual karena TOOL-07 tidak ada di repo); DOC-06 BANK_ACCOUNT atribut `bank_code`, `bank_branch`, `account_holder_name`.
-- **Belum dikerjakan dari jawaban 17 Des 2026 (K5–K23):**
-  - `WORKFLOW_*` (DOC-24 §11) belum masuk ERD DOC-06 dan FSD; `APPROVAL_*` dan `DOCUMENT_APPROVAL` masih tergambar di ERD (K5).
+- **Belum dikerjakan dari jawaban 17 Des 2026 (K5–K24):**
+  - `WORKFLOW_*` (DOC-24 §11) belum masuk ERD DOC-06 dan FSD. `APPROVAL_*` dan `DOCUMENT_APPROVAL` masih tergambar di ERD; di DOC-06 0.8.6 sudah ditandai tidak dibangun, dan baru dihapus setelah `WORKFLOW_*` masuk (K5).
   - FR dan rancangan jurnal penutup tahun otomatis (K12) dan laporan arus kas aktual (K13) belum ditulis.
   - Entitas anggaran RAB dan impornya (K21) belum dirancang.
   - PPN atas uang muka (K22): `PAYMENT_ENTRY` belum punya baris pajak (`DOCUMENT_TAX_LINE` baru untuk dokumen penjualan dan pembelian), dan status PKP belum menjadi kolom di Company. Perlakuan PPN atas titipan booking fee (2121) perlu dipastikan tim pajak.
@@ -379,3 +378,4 @@ Hasil inventaris audit 16 Des 2026 atas seluruh dokumen. Butir di bawah tidak te
 | 0.13 | 17 Desember 2026 | K18, K19, K21, K22, K23 diputuskan mengikuti standar industri; §5.1 dasar standar dan aturan pembatalan properti; TA-12, TA-24 dan bagian booking fee TA-06 ditutup; §8 (DOC-14 §3.71). |
 | 0.14 | 17 Desember 2026 | K24: fitur uang muka pelanggan ditunda, beserta cara sementara (usulan) (DOC-14 §3.72). |
 | 0.14.1 | 17 Desember 2026 | §2 AL-31: OQ-FIN-35 sudah ditutup (DOC-14 §3.73). |
+| 0.14.2 | 18 Desember 2026 | §7.4: WF-GAP-06 dihapus karena tidak relevan lagi sejak semua MR disetujui PM (DOC-24); §8 mencakup K24 dan status penanda `APPROVAL_*` di DOC-06 (DOC-14 §3.75). |

@@ -5,8 +5,8 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft hasil discovery. **Belum disetujui**; seluruh usulan perlu divalidasi Finance, Accounting, Operational, Sales, Purchasing, DBO, dan manajemen |
-| Versi | 0.8.1 |
-| Tanggal | 17 Desember 2026 |
+| Versi | 0.8.2 |
+| Tanggal | 18 Desember 2026 |
 | ID dokumen | DOC-23 |
 | Pemilik | System Analyst / Functional Consultant |
 | Sumber | Notulen "Finance & Accounting Business Process Review" (diskusi dengan Bu Meta, Finance), diterima 8 Desember 2026. Notulen menulis nama perusahaan "Skarima"; dokumen ini membacanya sebagai ISYKARIMAN GROUP (**Perlu konfirmasi**) |
@@ -241,7 +241,7 @@ Legenda: **Sejalan** = sudah tercakup baseline; **Sebagian** = ada dasar, perlu 
 | OQ-FIN-03 | Multi-company | Mekanisme transaksi antar-PT yang berjalan sekarang? | Accounting |
 | OQ-FIN-04 | DBO | **Terjawab 9 Des 2026:** DBO mengajukan (sebagai staf) dan menyetujui (sebagai DBO) untuk BU/project yang dipegangnya. Lanjutannya di OQ-FIN-34. | Management, DBO |
 | OQ-FIN-05 | Cabang | Cabang dimodelkan sebagai dimensi, project, atau node struktur? Pembagian tanggung jawab Finance HO vs Finance cabang? **Sebagian terjawab (16 Des 2026):** cabang = dimensi wajib (DOC-25 §5 B4); pembagian tanggung jawab masih terbuka. | Finance |
-| OQ-FIN-06 | PPJB | Apakah semua jenis PPJB (wisata, makam, lainnya) beralur sama? | Sales, Legal, Finance |
+| OQ-FIN-06 | PPJB | **Di luar go-live (DOC-25 K1 c).** Apakah semua jenis PPJB (wisata, makam, lainnya) beralur sama? | Sales, Legal, Finance |
 | OQ-FIN-07 | Pengakuan pendapatan | Pemicu dan jurnal resmi pengakuan pendapatan; akun titipan booking vs uang muka DP? **Slot disetujui 16 Des 2026 (DOC-25 TA-02, kode usulan):** akun terpisah 2121 Titipan booking dan 2122 Uang muka PPJB (DOC-25 §5 B9); pemicu pengakuan masih terbuka (DOC-25 TA-21). | Accounting |
 | OQ-FIN-08 | Cash Out | **Ditutup 12 Des 2026.** Payment Entry dibuat Finance; semua pengeluaran diverifikasi Accounting sebelum dibayar. | Finance, Accounting, DBO |
 | OQ-FIN-09 | COA | **Ditutup 9 Des 2026:** COA tunggal grup sesuai DOC (D-ORG-13). | Accounting |
@@ -253,9 +253,9 @@ Legenda: **Sejalan** = sudah tercakup baseline; **Sebagian** = ada dasar, perlu 
 | OQ-FIN-15 | Cost control | Biaya aktual termasuk AP yang belum dibayar? | Finance, Accounting |
 | OQ-FIN-16 | Progres | Istilah dan format resmi laporan "Proof of S"? | Operational |
 | OQ-FIN-17 | Site plan | Siapa berwenang menyetujui perubahan site plan? | Operational, Management |
-| OQ-FIN-18 | Lahan | Klasifikasi akuntansi lahan jual vs non-komersial? | Accounting |
-| OQ-FIN-19 | Aset | Pemilik proses register dan audit fisik aset? | Finance, HR, Operational |
-| OQ-FIN-20 | Depresiasi | Kebijakan umur manfaat dan metode depresiasi? | Accounting |
+| OQ-FIN-18 | Lahan | **Terkait modul properti yang di luar go-live (DOC-25 K1 c).** Klasifikasi akuntansi lahan jual vs non-komersial? | Accounting |
+| OQ-FIN-19 | Aset | **Di luar go-live (DOC-25 K1 d):** register aset tidak dibangun; saldo awal aset diimpor sebagai saldo GL. Pemilik proses register dan audit fisik aset? | Finance, HR, Operational |
+| OQ-FIN-20 | Depresiasi | **Di luar go-live (DOC-25 K1 d):** penyusutan dijurnal manual. Kebijakan umur manfaat dan metode depresiasi? | Accounting |
 | OQ-FIN-21 | Laporan | Perlu konsolidasi formal antar-PT (eliminasi) atau cukup laporan manajemen? **Ditutup 17 Des 2026 (DOC-25 K23):** saat go-live cukup laporan gabungan manajemen; konsolidasi resmi menyusul dan wajib bila ada PT induk. | Management |
 | OQ-FIN-22 | Closing | Alur jurnal dan closing bulanan yang berjalan sekarang? | Accounting |
 | OQ-FIN-23 | Rekening | Satu atau beberapa rekening bank per PT? **Ditutup (16 Des 2026):** satu rekening hanya milik satu PT; rekening bersama dipisah sebelum go-live (DOC-25 §5 A5). PT boleh punya lebih dari satu rekening. | Finance |
@@ -302,3 +302,4 @@ Legenda: **Sejalan** = sudah tercakup baseline; **Sebagian** = ada dasar, perlu 
 | 0.7.4 | 16 Desember 2026 | Penyelarasan audit 16 Des 2026: OQ-FIN-07 slot 2121/2122 disetujui (TA-02), sisa pemicu pengakuan (DOC-25 TA-21); OQ-FIN-32 sebagian terjawab (2170). |
 | 0.8 | 17 Desember 2026 | OQ-FIN-11 dan OQ-FIN-25 ditutup; OQ-FIN-10, 14, 21, 32, 35 diperbarui; FIN-G-05, FIN-G-08, BREQ-028 (DOC-14 §3.70). |
 | 0.8.1 | 17 Desember 2026 | OQ-FIN-14, OQ-FIN-21, OQ-FIN-35 ditutup; FIN-G-05 (DOC-14 §3.71). |
+| 0.8.2 | 18 Desember 2026 | OQ-FIN-06, 18, 19, 20 diberi catatan lingkup go-live DOC-25 K1; pertanyaannya tetap terbuka untuk fase berikutnya (DOC-14 §3.75). |
