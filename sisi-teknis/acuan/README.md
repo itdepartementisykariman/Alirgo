@@ -21,4 +21,4 @@ Dokumen per jenis yang menjadi sumber folder `modul/`. Nomor `DOC-xx` di akhir n
 | DOC-22 | [Peta-Menu-dan-Hak-Akses_DOC-22.md](spesifikasi/Peta-Menu-dan-Hak-Akses_DOC-22.md) | `DOC-22_MAP_Menu-Features-Integration-Access.md` |
 | DOC-24 | [Usulan-Modul-Workflow_DOC-24.md](../arsitektur/Usulan-Modul-Workflow_DOC-24.md) | `DOC-24_WFL_Workflow-Module-Design.md` |
 
-Setara dengan dokumen di ERP_Architectures per DOC-14 versi 2.68 (18 Des 2026). Isinya tidak diubah, kecuali nama file dan tautan antar-dokumen. Bila dokumen di ERP_Architectures diperbarui, salin ulang ke nama yang sesuai di tabel ini.
+Setara dengan dokumen di ERP_Architectures per DOC-14 versi 2.69 (18 Des 2026). Isinya tidak diubah, kecuali nama file dan tautan antar-dokumen. Bila dokumen di ERP_Architectures diperbarui, salin ulang ke nama yang sesuai di tabel ini.

@@ -61,6 +61,7 @@ Nomor yang tidak ada di tabel sudah dikoreksi di dokumen acuan pada 17 Des 2026 
 | 16 | Fiscal year hanya boleh ditutup bila semua periodenya `CLOSED` (DOC-09 R-14.5). Fiturnya baru dibangun di [tutup-buku](../tutup-buku/spec.md), M7 | Di M1 statusnya selalu `OPEN` |
 | 17 | Role kustom boleh dipakai (CFG-J01), tetapi cara membuat role dan mengubah permission-nya belum ditulis | Pakai role default dulu |
 | 18 | `COMPANY_DEFAULT_ACCOUNT` masih **Usulan** (DOC-06 D-16), padahal sudah menjadi syarat aktivasi di R-03.1 | Bangun sesuai usulan |
+| 19 | Rincian pembatasan transaksi per project (R-19.6, CFG-P08, DOC-25 K26 **Usulan**):<br>• Daftar layar dokumen yang dibatasi: voucher, Voucher Pengeluaran, Payment Entry, PO, SPK, dokumen stok dan penjualan<br>• Filter daftar dokumen dan pencarian<br>• Dokumen yang dibuat Finance HO untuk project tersebut: boleh dilihat staf project atau tidak | Pemeriksaan dibuat satu fungsi bersama di server yang dipanggil saat simpan, submit, dan posting; daftar dokumen difilter dengan aturan yang sama |
 
 ## 5. Pilihan teknis
 

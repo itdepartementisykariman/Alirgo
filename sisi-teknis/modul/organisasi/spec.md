@@ -110,7 +110,7 @@ Wizard dijalankan saat project baru membutuhkan PT yang belum ada di sistem. [�
 
 _FD-24_
 
-**Referensi:** FR-052, D-ORG-06–D-ORG-08, CFG-P01–P07.
+**Referensi:** FR-052, D-ORG-06–D-ORG-08, CFG-P01–P08.
 
 | ID | Parameter | Nilai | Default |
 |---|---|---|---|
@@ -120,6 +120,7 @@ _FD-24_
 | CFG-P04 | Batas peringatan saldo project di rekening bersama | Nominal Rp; opsi nilai khusus per rekening | Rp 100.000.000 (**Ditetapkan (7 Des 2026, penerapan usulan)**; dapat diubah per rekening) |
 | CFG-P05 | Blokir posting yang membuat saldo project negatif | Ya / Tidak | Tidak |
 | CFG-P06 | Penanda transaksi antar-PT wajib | Ya / Tidak | Ya |
+| CFG-P08 | Batasi transaksi user ber-scope BU atau Project ke project dalam scope-nya (DOC-25 K26) | Ya / Tidak | Tidak. Isykariman: Ya (**Usulan**). Penegakannya di R-19.6 ([fondasi](../fondasi/spec.md#f-user-dan-role-scr-23)) |
 | CFG-P07 | Tarif PPN default untuk faktur grup | Persentase + tanggal berlaku | 11% (OQ-IKG-05 ditutup; nilai efektif diubah tim pajak tanpa perubahan sistem, R-33.2) [⚠10](terbuka.md#3-pertentangan-antar-dokumen) |
 
 | Aturan | Deskripsi |
@@ -184,6 +185,7 @@ Pesan selalu tampil sebagai kode + teks, lewat kunci terjemahan. Tanda — berar
 | CFG-P04 | Batas peringatan saldo project di rekening bersama | Rp 100.000.000 — **Ditetapkan (7 Des 2026, penerapan usulan)** |
 | CFG-P05 | Blokir posting yang membuat saldo project negatif | Tidak (cukup peringatan) |
 | CFG-P06 | Penanda transaksi antar-PT wajib | Ya |
+| CFG-P08 | Batasi transaksi user ber-scope BU atau Project ke project dalam scope-nya | Tidak (Isykariman: Ya, **Usulan**) |
 | CFG-P07 | Tarif PPN default untuk faktur grup | 11% — **Ditetapkan (7 Des 2026, penerapan usulan)** sebagai parameter; nilai efektif dan tanggal berlaku boleh diubah tim pajak tanpa perubahan sistem (OQ-IKG-05) |
 | CFG-Q01 | Struktur BU, Project, dan sub-project | Isi template §3.8; contoh ISYKARIMAN di §5.15 |
 | CFG-Q02 | Penugasan PT–Project | Isi template §3.9; dibuat saat project dimulai |

@@ -156,6 +156,7 @@ Validasi tanggal posting terhadap periode (FR-024) dipakai semua modul, jadi bua
 | R-19.3 | Setiap perubahan tercatat dengan nilai sebelum dan sesudah. |
 | R-19.4 | Laporan **Hak akses per user** dapat diekspor untuk review akses berkala. |
 | R-19.5 | Tab **Tenant settings** (hanya `TENANT_ADMIN`) mengatur bahasa default tenant. Berlaku untuk user yang belum memilih bahasa sendiri. |
+| R-19.6 | Hak transaksi diberikan per Company. Bila CFG-P08 = Ya, user yang punya penugasan ber-scope BU atau Project hanya dapat membuat, mengubah, dan melihat dokumen transaksi yang setiap barisnya ber-project di dalam scope tersebut beserta turunannya. Baris di luar scope ditolak (ACC-VAL-044). User tanpa scope BU atau Project tetap bertransaksi untuk semua project PT-nya (DOC-25 K26, **Usulan**). [⚠19](terbuka.md#4-yang-belum-ada-di-dokumen) |
 
 | Kode | Pemisahan tugas | Penegakan |
 |---|---|---|
@@ -186,6 +187,7 @@ Pesan selalu tampil sebagai kode + teks, lewat kunci terjemahan.
 | ACC-VAL-041 | Bahasa default tenant tidak aktif |
 | ACC-VAL-042 | Peran akun default wajib masih kosong |
 | ACC-VAL-043 | Akun tidak memenuhi syarat peran |
+| ACC-VAL-044 | Project baris di luar scope transaksi user (R-19.6) |
 
 ## Kriteria uji
 

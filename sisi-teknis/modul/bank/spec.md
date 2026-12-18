@@ -48,7 +48,7 @@
 | `bank.reconciliation.sign` | Menandatangani rekonsiliasi bank | `GROUP_TREASURY` |
 | `bank.internal_transfer` | Mencatat pemindahan dana antar-project dalam satu rekening | `ACCOUNTANT` (DOC-25 K8) |
 
-Server memeriksa **permission**, bukan nama role.
+Server memeriksa **permission**, bukan nama role. `GROUP_TREASURY` adalah role wadah: di Isykariman dipegang Finance HO, dengan penyiap dan penandatangan orang berbeda (DOC-25 K25).
 
 ---
 

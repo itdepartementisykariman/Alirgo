@@ -5,8 +5,8 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft untuk review Product Owner, Finance, dan Engineering |
-| Versi | 0.20.1 |
-| Tanggal | 17 Desember 2026 |
+| Versi | 0.21 |
+| Tanggal | 18 Desember 2026 |
 | Penyusun | Functional Consultant (draft) |
 | Sumber | `Kebutuhan-Bisnis_DOC-01.md`, `Kebutuhan-Sistem-Accounting_DOC-02.md`, `User-Story-dan-Kriteria-Uji_DOC-03.md`, `Alur-Proses-Lama-dan-Baru_DOC-05.md`, `Model-Data-Accounting_DOC-06.md`, `Diagram-Sistem-Lengkap_DOC-07.md`, `Struktur-Organisasi_DOC-13.md`, `Penyelarasan-Mockup_DOC-16.md`, `Kebutuhan-Modul-Operasional_DOC-18.md` (DOC-18), `Katalog-Master-Data_DOC-19.md` (DOC-19), `Model-Data-Operasional_DOC-20.md` (DOC-20) |
 | Dokumen turunan | `Buku-Kerja-Konfigurasi_DOC-10.md`, `SOP-dan-Panduan-Pengguna_DOC-11.md`; `UAT-Test-Scripts.md` (ditunda, kolom "Area UAT" di §11 menjadi acuan penyusunannya) |
@@ -157,9 +157,9 @@ Keputusan desain fungsional FSD (diusulkan v0.1–v0.5; kolom "Usulan" **Ditetap
 | `INTEGRATION_SERVICE` | Service account modul operasional ERP | Kirim transaksi dan baca status | Company |
 | `PLATFORM_SUPPORT` | Operator dukungan platform | Akses sementara melalui sesi dukungan yang disetujui | Sesi |
 | `FINANCE_OFFICER` | Finance / Kasir (nama role usulan, **Perlu konfirmasi**) | Membuat dan mengajukan Payment Entry (bayar, terima, uang muka, penggantian), mengunggah bukti transfer; baca voucher, dokumen operasional, dan laporan. Tidak menyetujui dan tidak memposting | Company (satu atau lebih) |
-| `GROUP_TREASURY` | Treasury / Finance Grup | Impor rekening koran, pencocokan, jurnal dari rekening koran, rekonsiliasi dan tanda tangan untuk semua rekening semua PT (D-ORG-03) | Organisasi (ORG_UNIT) |
+| `GROUP_TREASURY` | Treasury / Finance Grup | Impor rekening koran, pencocokan, jurnal dari rekening koran, rekonsiliasi dan tanda tangan untuk semua rekening semua PT (D-ORG-03). Role wadah: di Isykariman dipegang Finance HO (DOC-25 K25) | Organisasi (ORG_UNIT) |
 | `BU_HEAD` | Kepala Bisnis Unit | Membaca laporan BU dan seluruh turunannya | BU (ORG_UNIT) |
-| `PROJECT_FINANCE` | Finance Project | Membaca laporan project (termasuk sub-project) dan porsi PT di project tersebut. Pengawas beberapa project (setara pengawas kelompok "Sub BU" lama) diberi role ini dengan beberapa baris scope project | Project (ORG_UNIT; satu atau lebih) |
+| `PROJECT_FINANCE` | Finance Project | Membaca laporan project (termasuk sub-project) dan porsi PT di project tersebut. Pengawas beberapa project (setara pengawas kelompok "Sub BU" lama) diberi role ini dengan beberapa baris scope project. Bila CFG-P08 = Ya, scope ini juga membatasi transaksi user tersebut ke project-nya (DOC-25 K26, **Usulan**) | Project (ORG_UNIT; satu atau lebih) |
 | `SALES_USER` | Staf Penjualan | Quotation, Sales Order, permintaan pengiriman; membaca master; membuat pelanggan baru sebagai draft bila diizinkan CFG | Company |
 | `SALES_MANAGER` | Manajer Penjualan | Menyetujui harga di bawah price list (`price.override`), override batas kredit, menutup SO, retur penjualan | Company |
 | `PURCHASE_USER` | Staf Purchasing | Supplier Quotation, Purchase Order, input faktur pemasok (`purchase_invoice.create`); membaca master | Company |
@@ -179,7 +179,7 @@ Role operasional (baris `SALES_USER` sampai akhir tabel) berasal dari `Kebutuhan
 
 **DBO (D-ORG-19, 8 Des 2026):** DBO adalah role organisasi, bukan tingkat struktur. Sampai hak aksesnya diputuskan (OQ-FIN-04, DOC-23), DBO diberi `BU_HEAD` (satu BU penuh) atau `PROJECT_FINANCE` dengan beberapa baris scope project (**usulan**). **Ditetapkan 9 Des 2026:** DBO **mengajukan dan menyetujui**. Satu user DBO diberi dua role: role staf/pengaju (mis. `REQUESTER`/role modul yang relevan untuk membuat MR, Payment Request, voucher) dan `APPROVER` yang dirujuk Approval Rule pada BU/project yang dipegangnya. Riwayat approval menampilkan nama yang sama dengan label role berbeda: "Pengaju (Staf)" dan "Penyetuju (DBO)". **Ditetapkan 11 Des 2026 (OQ-FIN-34 ditutup):** bila DBO sendiri yang mengajukan voucher atau MR, langkah persetujuan DBO pada dokumen itu **disetujui otomatis** (auto-approve) atas nama DBO pengaju, karena tahap persetujuan berikutnya (Accounting, Finance, atau Procurement) tetap berjalan dan tidak dilewati. Pengecualian hanya untuk DBO pada BU/project yang dipegangnya; SOD-01 dan OPS-SOD-01 tetap memblokir semua user lain (ACC-VAL-013). Riwayat approval mencatat langkah ini sebagai persetujuan otomatis.
 
-Role dapat digabung pada satu user sepanjang tidak melanggar aturan SoD §3.4. Role dengan scope ORG_UNIT memberi hak **baca laporan** untuk node tersebut dan turunannya, tidak ke atas (BR-019). Satu user dapat memegang satu role pada beberapa node ORG_UNIT (satu baris USER_ROLE_ASSIGNMENT per scope); hak bacanya adalah gabungan node tersebut. Role `SUB_BU_CONTROLLER` dihapus (D-ORG-16): pengawas beberapa project memakai `PROJECT_FINANCE` dengan beberapa scope project, atau `BU_HEAD` bila mengawasi satu BU utuh. Hak transaksi tetap per Company; pengecualiannya rekonsiliasi bank oleh `GROUP_TREASURY` (BR-021).
+Role dapat digabung pada satu user sepanjang tidak melanggar aturan SoD §3.4. Role dengan scope ORG_UNIT memberi hak **baca laporan** untuk node tersebut dan turunannya, tidak ke atas (BR-019). Satu user dapat memegang satu role pada beberapa node ORG_UNIT (satu baris USER_ROLE_ASSIGNMENT per scope); hak bacanya adalah gabungan node tersebut. Role `SUB_BU_CONTROLLER` dihapus (D-ORG-16): pengawas beberapa project memakai `PROJECT_FINANCE` dengan beberapa scope project, atau `BU_HEAD` bila mengawasi satu BU utuh. Hak transaksi tetap per Company; pengecualiannya rekonsiliasi bank oleh `GROUP_TREASURY` (BR-021). Bila CFG-P08 = Ya, user yang memiliki penugasan ber-scope BU atau Project hanya dapat membuat, mengubah, dan melihat dokumen transaksi yang setiap barisnya ber-project di dalam scope tersebut beserta turunannya; baris di luar scope ditolak (ACC-VAL-044). User tanpa scope BU atau Project tetap bertransaksi untuk semua project PT-nya (DOC-25 K26, **Usulan**).
 
 ### 3.2 Katalog permission
 
@@ -1881,6 +1881,7 @@ Contoh rata-rata bergerak: saldo (MNM-0001, C1A-UTAMA, C1) 100 @ Rp 3.000; masuk
 | ACC-VAL-041 | Bahasa tidak didukung | "Bahasa {locale} tidak aktif. Pilih salah satu: {daftar}." / "Language {locale} is not enabled. Choose one of: {list}." | Simpan profil pengguna atau default tenant (FD-42) |
 | ACC-VAL-042 | Akun default wajib belum diisi (padanan ERPNext *Mandatory Account Missing*) | "Akun default {peran} untuk {PT} belum diisi. Lengkapi di Default Accounts & Finance Settings (SCR-58)." | Aktifkan Company (R-03.1); transaksi yang memerlukan peran tersebut |
 | ACC-VAL-043 | Akun tidak memenuhi syarat peran akun default | "Akun {akun} tidak dapat menjadi {peran}. Peran ini memerlukan akun posting aktif milik {PT} bertipe {syarat}." | Simpan akun default (SCR-58, SCR-02) |
+| ACC-VAL-044 | Project baris di luar scope transaksi user (CFG-P08 = Ya, DOC-25 K26, **Usulan**) | "Baris {n}: Anda tidak dapat bertransaksi untuk {project}. Project yang Anda pegang: {daftar}." | Simpan, submit, atau posting dokumen transaksi |
 
 **Peringatan** (tidak memblokir; tampil kuning atau merah di panel peringatan):
 
@@ -2164,6 +2165,7 @@ Kode area `UAT-OPS` (modul operasional) adalah usulan untuk `UAT-Test-Scripts.md
 | 0.19.1 | 17 Desember 2026 | Baris CFO Grup di FD-29 dihapus; R-36.9 hanya CBD; pencatat Purchase Receipt; OPS-SOD-05 dan R-39.1 (penghitung); saldo 3900 hanya peringatan (R-13.3, R-39.7) (DOC-14 §3.69). |
 | 0.20 | 17 Desember 2026 | CL-09–CL-12 hanya peringatan; role DEPT_SUPERVISOR/DEPT_MANAGER; SPK_APPROVER = Manager Finance; R-14.5, R-33.7, R-35.9, R-36.2; GAP-01, GAP-10, GAP-12; SCR-59/60 (DOC-14 §3.70). |
 | 0.20.1 | 17 Desember 2026 | R-35.9 dan R-33.3 (uang muka, PPN saat uang diterima); GAP-10 dasar alokasi diputuskan (DOC-14 §3.71). |
+| 0.21 | 18 Desember 2026 | §3.1 `GROUP_TREASURY` dipegang Finance HO di Isykariman (DOC-25 K25); pembatasan transaksi per project lewat CFG-P08 dan ACC-VAL-044 (DOC-25 K26, Usulan) (DOC-14 §3.76). |
 
 ## 13. Persetujuan
 
