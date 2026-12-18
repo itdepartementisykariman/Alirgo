@@ -5,7 +5,7 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft hasil discovery. **Belum disetujui**; seluruh usulan perlu divalidasi Finance, Accounting, Operational, Sales, Purchasing, DBO, dan manajemen |
-| Versi | 0.8.2 |
+| Versi | 0.8.3 |
 | Tanggal | 18 Desember 2026 |
 | ID dokumen | DOC-23 |
 | Pemilik | System Analyst / Functional Consultant |
@@ -204,7 +204,7 @@ Legenda: **Sejalan** = sudah tercakup baseline; **Sebagian** = ada dasar, perlu 
 | FIN-G-12 | Aset tetap | Register, tag QR, transfer, serah terima, audit fisik, depresiasi | Pengakuan awal 1210/2155 masuk lingkup; depresiasi dan modul aset penuh **P2** | **Sebagian** | BREQ-031; pertimbangkan naik prioritas |
 | FIN-G-13 | COA | "Separate COA bila diperlukan" | **COA tunggal grup** (D-ORG-13) | **Ditetapkan 9 Des 2026** | COA mengikuti DOC: **satu daftar akun untuk seluruh grup**; buku, saldo, dan laporan tetap terpisah per PT. Usulan COA terpisah per PT tidak dipakai. |
 | FIN-G-14 | DBO | HO › DBO › Cabang; DBO view-only | Tingkat DBO/Sub BU dihapus (D-ORG-16) | **Ditetapkan 8–9 Des 2026** | DBO adalah **role**, struktur mengikuti DOC (D-ORG-19). DBO **mengajukan dan menyetujui**: satu user, dua role (staf/pengaju dan penyetuju DBO). Persetujuan atas pengajuan sendiri **Ditetapkan 11 Des 2026** (OQ-FIN-34 ditutup): pengajuan DBO otomatis disetujui pada langkah DBO, langkah berikutnya tetap berjalan |
-| FIN-G-15 | Cabang, site, departemen | Branch, Site, Department sebagai dimensi terpisah dari Project | Project = unit manajemen; cabang GFC dipetakan ke project + gudang (DOC-19 §9.1); dimensi akuntansi dinamis dan Cost Center tersedia (D-01, FR-037) | **Sebagian** | Tetapkan Branch/Site/Department sebagai dimensi akuntansi atau node struktur. OQ-FIN-05 |
+| FIN-G-15 | Cabang, site, departemen | Branch, Site, Department sebagai dimensi terpisah dari Project | Project = unit manajemen; cabang GFC dipetakan ke project + gudang (DOC-19 §9.1); dimensi akuntansi dinamis dan Cost Center tersedia (D-01, FR-037) | **Ditetapkan 18 Des 2026** | Cabang = sub-project di bawah project (DOC-25 K27); departemen memakai Cost Center. OQ-FIN-05 |
 | FIN-G-16 | Akses Finance cabang | Finance cabang memegang 1–4 cabang | Hak transaksi per Company (BR-019), bukan per cabang | **Sebagian** | Scope per cabang untuk Payment Request bila BREQ-032 disetujui |
 | FIN-G-17 | Gym | PT Gym = **PT Sinergi Pratama (GYM)** (dikonfirmasi 8 Des 2026); Gym = unit bisnis mandiri; penerimaan dari sistem Gym direkonsiliasi Finance HO | Contoh dokumen memakai Project A1 (GYM) / PT A1 (A-OPS-02, kini dirujuk sebagai nama contoh); POS hanya ringkasan harian ke Sales Invoice (OQ-OPS-20) | **Sebagian** | Nama PT dan posisi selesai (Gym = BU tersendiri, 12 Des 2026). Sisa: mekanisme integrasi (OQ-FIN-12) |
 | FIN-G-18 | Transaksi pribadi di lokasi unit | Bukan pendapatan PT | Satu voucher satu PT (D-ORG-15); tidak ada aturan kepemilikan berbasis lokasi | **Sejalan** (prinsip) | Kebijakan tertulis + SOP: hanya dana ke rekening PT yang dicatat |
@@ -240,7 +240,7 @@ Legenda: **Sejalan** = sudah tercakup baseline; **Sebagian** = ada dasar, perlu 
 | OQ-FIN-02 | Gym | **Ditutup 12 Des 2026.** Gym adalah BU tersendiri (PT Sinergi Pratama (GYM)); project berikutnya tetap di BU Gym. | Management |
 | OQ-FIN-03 | Multi-company | Mekanisme transaksi antar-PT yang berjalan sekarang? | Accounting |
 | OQ-FIN-04 | DBO | **Terjawab 9 Des 2026:** DBO mengajukan (sebagai staf) dan menyetujui (sebagai DBO) untuk BU/project yang dipegangnya. Lanjutannya di OQ-FIN-34. | Management, DBO |
-| OQ-FIN-05 | Cabang | Cabang dimodelkan sebagai dimensi, project, atau node struktur? Pembagian tanggung jawab Finance HO vs Finance cabang? **Sebagian terjawab (16 Des 2026):** cabang = dimensi wajib (DOC-25 §5 B4); pembagian tanggung jawab masih terbuka. | Finance |
+| OQ-FIN-05 | Cabang | Cabang dimodelkan sebagai dimensi, project, atau node struktur? Pembagian tanggung jawab Finance HO vs Finance cabang? **Sebagian terjawab:** cabang = sub-project di bawah project (18 Des 2026, DOC-25 K27, menggantikan B4); Finance HO memegang rekonsiliasi bank dan Finance project dapat dibatasi ke project-nya (K25, K26). Pembagian tanggung jawab lain masih terbuka. | Finance |
 | OQ-FIN-06 | PPJB | **Di luar go-live (DOC-25 K1 c).** Apakah semua jenis PPJB (wisata, makam, lainnya) beralur sama? | Sales, Legal, Finance |
 | OQ-FIN-07 | Pengakuan pendapatan | Pemicu dan jurnal resmi pengakuan pendapatan; akun titipan booking vs uang muka DP? **Slot disetujui 16 Des 2026 (DOC-25 TA-02, kode usulan):** akun terpisah 2121 Titipan booking dan 2122 Uang muka PPJB (DOC-25 §5 B9); pemicu pengakuan masih terbuka (DOC-25 TA-21). | Accounting |
 | OQ-FIN-08 | Cash Out | **Ditutup 12 Des 2026.** Payment Entry dibuat Finance; semua pengeluaran diverifikasi Accounting sebelum dibayar. | Finance, Accounting, DBO |
@@ -303,3 +303,4 @@ Legenda: **Sejalan** = sudah tercakup baseline; **Sebagian** = ada dasar, perlu 
 | 0.8 | 17 Desember 2026 | OQ-FIN-11 dan OQ-FIN-25 ditutup; OQ-FIN-10, 14, 21, 32, 35 diperbarui; FIN-G-05, FIN-G-08, BREQ-028 (DOC-14 §3.70). |
 | 0.8.1 | 17 Desember 2026 | OQ-FIN-14, OQ-FIN-21, OQ-FIN-35 ditutup; FIN-G-05 (DOC-14 §3.71). |
 | 0.8.2 | 18 Desember 2026 | OQ-FIN-06, 18, 19, 20 diberi catatan lingkup go-live DOC-25 K1; pertanyaannya tetap terbuka untuk fase berikutnya (DOC-14 §3.75). |
+| 0.8.3 | 18 Desember 2026 | FIN-G-15 ditetapkan dan OQ-FIN-05 diperbarui: cabang = sub-project (DOC-25 K27; DOC-14 §3.77). |

@@ -5,7 +5,7 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft untuk workshop konfigurasi |
-| Versi | 0.21 |
+| Versi | 0.21.1 |
 | Tanggal | 18 Desember 2026 |
 | Penyusun | Functional Consultant (draft) |
 | Pembaca | Tim implementasi / functional consultant, Finance Administrator klien, Treasury Grup, pemilik modul Sales/Purchase/Gudang, Data Owner master data |
@@ -64,6 +64,7 @@
 | 0.20 | 17-12-2026 | CFG-B13–B15 baru (total 145); CFG-I11–I14 tidak menahan; CFG-J rekening dan parameter grup ke Finance; CFG-H01, J08, M01, PU11; butir 21, 23, 26 (DOC-14 §3.70). | Functional Consultant |
 | 0.20.1 | 17-12-2026 | CFG-SL02 tanpa pengecualian penjualan; akun 2121 dan ADVANCE_RECEIVED; butir 26 ditutup (DOC-14 §3.71). | Functional Consultant |
 | 0.21 | 18-12-2026 | CFG-P08 baru (total 146), nilai Isykariman Ya (Usulan); Treasury Grup dipegang Finance HO (DOC-25 K25, K26; DOC-14 §3.76). | Functional Consultant |
+| 0.21.1 | 18-12-2026 | CFG-F01, CFG-F03, isu terbuka 6: cabang = sub-project, dimensi standar Project dan Cost Center (DOC-25 K27; DOC-14 §3.77). | Functional Consultant |
 
 ## 1. Ringkasan parameter
 
@@ -243,9 +244,9 @@ Catatan: akun Round-off (5240) dan Saldo Awal Sementara (3900) kini tersedia, se
 
 | ID | Parameter | Opsi | Default/rekomendasi | Nilai klien | Pemilik keputusan | Referensi |
 |---|---|---|---|---|---|---|
-| CFG-F01 | Daftar dimensi awal (label) | Teks | **Standar sementara** (16 Des 2026, DOC-25 §5 A4, TA-03): **Cabang** (wajib semua baris), **Project** (bertingkat), **Cost Center**, **Unit Bisnis** (opsional). PT bukan dimensi (sudah Company). Catatan: dimensi baru dapat ditambah tanpa perubahan kode (FR-010); menghapus atau mewajibkan dimensi setelah ada transaksi berdampak ke histori (FR-013), jadi daftar dikunci sebelum go-live | | Finance Controller | FR-010, Q-008 |
+| CFG-F01 | Daftar dimensi awal (label) | Teks | **Standar sementara** (16 Des 2026, DOC-25 §5 A4, TA-03): **Project** (wajib, bertingkat; cabang = sub-project, DOC-25 K27) dan **Cost Center**. Unit Bisnis dan Cabang dibaca dari posisi project di pohon organisasi (DOC-25 K14, K27). PT bukan dimensi (sudah Company). Catatan: dimensi baru dapat ditambah tanpa perubahan kode (FR-010); menghapus atau mewajibkan dimensi setelah ada transaksi berdampak ke histori (FR-013), jadi daftar dikunci sebelum go-live | | Finance Controller | FR-010, Q-008 |
 | CFG-F02 🔒 | Fieldname per dimensi | snake_case, unik, bukan kata cadangan | Turunan label, mis. `project` | | Tim implementasi | FR-038, ACC-VAL-024 |
-| CFG-F03 | Master referensi per dimensi | Master modul ERP yang diizinkan / Nilai Dimensi Generik | Usulan: master modul, bukan teks bebas (Cabang → Master Cabang, Project → ORG_UNIT, Cost Center → Master Cost Center, Unit Bisnis → Master Unit Bisnis). Konfirmasi Finance (QD-009, GAP-06) | | Finance + Data Owner | BR-015 |
+| CFG-F03 | Master referensi per dimensi | Master modul ERP yang diizinkan / Nilai Dimensi Generik | Usulan: master modul, bukan teks bebas (Project → ORG_UNIT, termasuk cabang sebagai sub-project; Cost Center → Master Cost Center; DOC-25 K27). Konfirmasi Finance (QD-009, GAP-06) | | Finance + Data Owner | BR-015 |
 | CFG-F04 | Kolom tampilan pencarian nilai | Kode, nama | Kode + nama | | Finance Administrator | FD-06 |
 | CFG-F05 | Pengaturan per Company: aktif, nilai default | Ya/Tidak, nilai | Aktif, tanpa default | | Finance Administrator | FD-06 |
 | CFG-F06 | Wajib untuk akun Neraca / Laba Rugi per Company | Ya / Tidak | Neraca Tidak, Laba Rugi sesuai dimensi. **Tidak berlaku untuk `project`**, yang selalu wajib di Neraca dan Laba Rugi (FR-042); Cabang mengikuti CFG-F01/CFG-F03 | | Finance Controller | FR-011, R-06.4 |
@@ -1373,7 +1374,7 @@ Aturan pemuatan:
 | 3 | ~~Pola periode non-bulanan~~ — **Ditutup (16 Des 2026)**: default bulanan Jan–Des, wadah diatur Accounting | CFG-C03 | R-03.3 | Finance Controller |
 | 4 | ~~Sumber dan governance COA~~ — **Ditutup**: COA grup seragam (D-ORG-09) | CFG-D01 | Q-009 | Finance Controller |
 | 5 | Impor COA mandiri (fitur produk; sampai ada, COA dimuat tim implementasi) | CFG-D06 | GAP-08 | Product Owner |
-| 6 | Daftar dimensi awal (standar sementara 16 Des 2026, DOC-25 A4) dan master yang boleh dirujuk (Master Cabang/Unit Bisnis belum dimodelkan) | CFG-F01, CFG-F03 | Q-008, QD-009, GAP-06 | Finance + Data Owner |
+| 6 | Daftar dimensi awal (standar sementara 16 Des 2026, DOC-25 A4) dan master yang boleh dirujuk (Cabang dan Unit Bisnis memakai ORG_UNIT, DOC-25 K27) | CFG-F01, CFG-F03 | Q-008, QD-009, GAP-06 | Finance + Data Owner |
 | 7 | ~~Batas jumlah dimensi aktif~~ — **Ditutup (7 Des 2026, penerapan usulan)**: 15 | CFG-F08 | QD-013 | Solution Architect |
 | 8 | ~~Nilai dimensi disimpan sebagai uuid atau kode~~ — **Ditutup (7 Des 2026, penerapan usulan)**: uuid | CFG-F09 | QD-012 | Solution Architect |
 | 9 | ~~Auto-post setelah approval per tipe~~ — **Ditutup (7 Des 2026, penerapan usulan)**: JOURNAL Tidak, OPENING Ya, REVERSAL Tidak; dokumen operasional auto-post tanpa approval voucher (BR-OPS-012) | CFG-G02, CFG-G03 | FDD-01, BR-OPS-012 | Finance Controller |

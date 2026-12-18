@@ -5,7 +5,7 @@
 | Atribut | Nilai |
 |---|---|
 | Status | **Disetujui dan diterapkan** ke dokumen baseline pada 1 Desember 2026 (lihat `Daftar-Versi-Dokumen_DOC-14.md`) |
-| Versi | 1.7 |
+| Versi | 1.7.1 |
 | Tanggal | 18 Desember 2026 |
 | Keputusan | D-ORG-01 sampai D-ORG-09 ditetapkan 1 Desember 2026, D-ORG-10 dan D-ORG-11 ditetapkan 2 Desember 2026, D-ORG-12 sampai D-ORG-15 ditetapkan 3 Desember 2026, D-ORG-16 ditetapkan 5 Desember 2026, D-ORG-17 dan D-ORG-18 ditetapkan 7 Desember 2026, D-ORG-19 ditetapkan 8 Desember 2026 (§1A) |
 | Dokumen terkait | `Penyelarasan-Mockup_DOC-16.md` (COA tunggal §4.2), `Katalog-Master-Data_DOC-19.md` (DOC-19) (D-OPS-01–10), `Kebutuhan-Modul-Operasional_DOC-18.md` (DOC-18) |
@@ -62,7 +62,7 @@
 | A-ORG-01 | Seluruh organisasi adalah **satu tenant**. Semua PT berada di schema tenant yang sama (sesuai D-02). | **Ditetapkan** (D-ORG-09, OQ-ORG-02) |
 | A-ORG-02 | **PT = badan hukum = Company** di sistem. Setiap PT punya buku besar, periode, penomoran, rekening bank, dan pelaporan pajak sendiri. | **Ditetapkan** (D-ORG-01) |
 | A-ORG-03 | **BU dan Project adalah unit manajemen**, bukan badan hukum. Unit ini tidak punya buku besar sendiri. Laporannya adalah agregasi transaksi PT yang ditandai project di bawahnya. | **Ditetapkan** (D-ORG-01) |
-| A-ORG-04 | Struktur manajemen berbentuk pohon dengan **kedalaman fleksibel** (D-ORG-12, D-ORG-16): ORG → BU; BU → Project; Project → sub-project. Pengelompokan setara Sub BU dicatat di nama project (`<Sub BU> - <Project>`). Setiap node punya tepat satu induk, sehingga tidak ada angka ganda di tingkat atas. | **Ditetapkan** (D-ORG-12, D-ORG-16). K1 langsung di BU 6 (OQ-IKG-07 ditutup) |
+| A-ORG-04 | Struktur manajemen berbentuk pohon dengan **kedalaman fleksibel** (D-ORG-12, D-ORG-16): ORG → BU; BU → Project; Project → sub-project. Pengelompokan setara Sub BU dicatat di nama project (`<Sub BU> - <Project>`). Setiap node punya tepat satu induk, sehingga tidak ada angka ganda di tingkat atas. Sub-project dapat dipakai sebagai **cabang** project dan diberi label tampilan "Cabang" (DOC-25 K27). | **Ditetapkan** (D-ORG-12, D-ORG-16). K1 langsung di BU 6 (OQ-IKG-07 ditutup) |
 | A-ORG-05 | Relasi PT–Project adalah *many-to-many*: satu project dapat dikelola beberapa PT, dan satu PT dapat dipakai di beberapa project, termasuk lintas BU. | **Dikonfirmasi stakeholder** (3 Desember 2026), dari kebutuhan K-5 |
 | A-ORG-06 | Semua PT memakai mata uang IDR (sesuai AD-004). | Asumsi |
 | A-ORG-07 | Partisipasi PT di project tidak berbasis persentase kepemilikan. Laporan project menjumlahkan 100% transaksi PT yang ditandai project tersebut. | **Ditetapkan** (D-ORG-09, OQ-ORG-11) |
@@ -478,3 +478,4 @@ Sumber tunggal ID baru yang dipakai saat revisi diterapkan ke dokumen baseline. 
 | 1.6.2 | 17 Desember 2026 | §4: diagram ERD usulan lama diganti rujukan ke DOC-06 §5.10–§5.11 (audit arsitektur; atributnya bertentangan dengan DOC-06). |
 | 1.6.3 | 17 Desember 2026 | §3.11 grain ACCOUNT_BALANCE sesuai DOC-06 D-03 (DOC-14 §3.68). |
 | 1.7 | 18 Desember 2026 | §3.6 dan §3.13: Treasury Grup dipegang Finance HO (DOC-25 K25); CFG-P08 pembatasan transaksi per project (DOC-25 K26) (DOC-14 §3.76). |
+| 1.7.1 | 18 Desember 2026 | A-ORG-04: sub-project dapat dipakai sebagai cabang (DOC-25 K27; DOC-14 §3.77). |
