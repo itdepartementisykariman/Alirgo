@@ -6,7 +6,6 @@ Semua yang belum pasti di modul ini. Butir yang harus dijawab Finance dan Manaje
 
 | No | Pertanyaan | Yang tertahan | Perlu sebelum | Pemilik |
 |---|---|---|---|---|
-| 1 | **Master Cabang perlu dimodelkan seperti apa?** (HD-08). Ikut menunggu: apakah Cabang masuk template schema dan grain `ACCOUNT_BALANCE` (DOC-12 §11.2). Sudah dijawab 17 Des 2026 (DOC-25 K14): Unit Bisnis = node BU di `ORG_UNIT`, dan pengelompokan cabang per area menyusul setelah go-live | Hanya Master Cabang. Pohon ORG, BU, dan Project tidak tertahan | M6 dan M9 | System Analyst + Engineering |
 | 2 | **Template PT grup disimpan di mana: tabel template tersendiri, atau satu Company acuan?** (QD-016, **Perlu konfirmasi**). Yang ada baru kolom `COMPANY.template_code`. | Langkah 2 wizard dan layar penyusun template (DOC-10 §4.2 A7) | Bagian B dimulai | Belum ditetapkan di DOC |
 
 ## 2. Ketergantungan antar-milestone
@@ -47,6 +46,7 @@ Nomor yang tidak ada di tabel sudah dikoreksi di dokumen acuan pada 17 Des 2026 
 | 15 | Project penampung "Umum – PT x" (`is_pool`, DOC-06 §5.3.5) tidak ada di field SCR-27 dan template DOC-10 §3.8. Belum jelas siapa yang membuatnya, dan di bawah BU mana bila PT bekerja di beberapa BU | Tampilkan `is_pool` sebagai pilihan di SCR-27. Wizard tidak membuatnya otomatis |
 | 16 | SOP-23 dan SOP-25 meminta persetujuan Finance Controller grup, tetapi SCR-27, SCR-28, dan SCR-34 tidak punya langkah persetujuan | Persetujuan di luar sistem. Nomor surat atau alasannya dicatat di audit trail |
 | 17 | Penyimpangan dari template (R-23.2) belum punya tempat penyimpanan. Cara perubahan template sampai ke PT yang sudah ada juga belum ditulis. Yang ada baru akun baru disalin ke semua PT (DOC-25 §5.2) | Hitung penyimpangan dengan membandingkan PT dan template. Perubahan template hanya berlaku untuk PT berikutnya, kecuali akun |
+| 19 | Label tampilan sub-project sebagai "Cabang" (DOC-25 K27, **Usulan**): `ORG_UNIT` belum punya kolomnya, dan SCR-27 belum punya field-nya | Kolom teks opsional `display_label` di `ORG_UNIT`; kosong berarti label bawaan tipe node |
 | 18 | Belum ada kode pesan untuk: node masih punya penugasan (R-22.5), menghapus penugasan yang sudah dipakai (R-22.3), masa penugasan yang tumpang tindih, dan node ORG kedua | Minta kode baru ke System Analyst. Jangan membuat kode sendiri |
 
 Bila sebuah butir sudah diputuskan, perbarui `spec.md` atau `data.md`, lalu hapus barisnya dari sini. Riwayatnya tersimpan di Git.

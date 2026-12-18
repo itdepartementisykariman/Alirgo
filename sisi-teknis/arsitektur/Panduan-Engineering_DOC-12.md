@@ -5,8 +5,8 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft untuk serah terima ke tim Fullstack Engineering |
-| Versi | 0.10.2 |
-| Tanggal | 17 Desember 2026 |
+| Versi | 0.10.3 |
+| Tanggal | 18 Desember 2026 |
 | Pembaca | Fullstack engineer (frontend, backend, DevOps) |
 | Sumber | Versi setiap dokumen: DOC-14 §1 (register). Dokumen sumber: DOC-01–DOC-11, DOC-13, DOC-17–DOC-23, DOC-25 (keputusan dan pertanyaan terbaru), DOC-26 (meeting Procurement); DOC-24 (modul workflow) masih **usulan**. Bagan struktur organisasi terkini tidak ada di repositori; minta ke System Analyst. |
 
@@ -97,7 +97,7 @@ Draft → Validasi → Approval (bila perlu) → Posting → GL (tidak bisa diub
 | **Approval Inbox** | Satu layar (SCR-13, FD-09) untuk semua persetujuan: voucher, MR, PO, override harga/kredit, belanja langsung dan non-PO, opname, verifikasi PI dan Payment Entry; nanti juga SPK dan Voucher Pengeluaran. Penyimpanannya memakai modul workflow DOC-24 (`WORKFLOW_*`, 17 Des 2026, DOC-25 K5). |
 | **DBO** | Director Business Operation. **Role**, bukan tingkat struktur (D-ORG-19). Satu user DBO memegang dua role: staf/pengaju dan penyetuju (`APPROVER`) untuk BU/project yang dipegangnya. |
 | **Kode akun** | Semua kode akun di dokumen (1130, 1150, 2140, 2150, 5120, 5230, dll.) masih **Usulan** sampai workshop COA (DOC-25 TA-01). Sistem membaca akun lewat **peran akun** (`COMPANY_DEFAULT_ACCOUNT`, default Item Group/gudang, `PARTY_ACCOUNT`), bukan kode (aturan emas 22). |
-| **Dimensi standar** | Cabang (wajib di setiap baris), Project, Cost Center, Unit Bisnis (opsional) (DOC-25 A4, standar sementara). Master Cabang dan Unit Bisnis belum dimodelkan (DOC-25 HD-08); lihat §11. |
+| **Dimensi standar** | Project (wajib; cabang = sub-project di bawah project) dan Cost Center. Unit Bisnis dan Cabang dibaca dari posisi project di pohon organisasi (DOC-25 K14, K27). |
 | **Role kunci (per 17 Des 2026)** | Ditetapkan: `ACCOUNTANT` (verifikasi pengeluaran), `FINANCE_OFFICER` (membuat Payment Entry dan Voucher Pengeluaran non-PO), `ACCOUNTING_MANAGER` (menyetujui opname), `STOCK_MANAGER` (verifikasi opname), `PURCHASE_SUPERVISOR` dan `PURCHASE_MANAGER` (PO dua tingkat, ambang CFG-PU10), `APPROVER` (penyetuju; DBO = `APPROVER` scope BU/project). Usulan: `DEPT_SUPERVISOR` dan `DEPT_MANAGER` (SPV dan Manager departemen, DOC-25 K7), `PROJECT_MANAGER`, `SPK_APPROVER` (Manager Finance), `GROUP_DIRECTOR`, `QC`, `LOGISTICS_ADMIN` (DOC-18 §3.1). Penyetuju non-PO jenis biaya: staf → SPV → DBO; pengajuan HO: staf → SPV → Manager departemen (DOC-25 K4, K7). |
 | **Locale** | Kode bahasa BCP 47 (`en-US`, `id-ID`) di `platform.LOCALE`. Menentukan bahasa tampilan dan format angka/tanggal, tidak mengubah data. |
 
@@ -538,7 +538,6 @@ Diputuskan 16 Des 2026 (DOC-25 K1): pencatatan dan setoran PPh/BPJS oleh sistem 
 |---|---|---|---|
 | DOC-25 K5, OQ-WF-02 (sisa) | Modul workflow dipilih (OQ-WF-01 ditutup 17 Des 2026). Sisa: masukkan `WORKFLOW_*` ke ERD DOC-06, rancang WFT-SPK, dan tetapkan apakah Stock Entry dan impor saldo awal GL ikut modul ini | M4, M14, M16, M17 | System Analyst + Engineering Lead |
 | DOC-25 K20 | Jurnal alokasi antar-PT dibentuk saat **otorisasi voucher** (17 Des 2026). Sisa: kolom posting di `DISBURSEMENT_VOUCHER` (DOC-20 §4.6A) dan akun kredit PT pembayar untuk voucher tanpa Purchase Invoice | M17 | System Analyst + Accounting |
-| HD-08 | Unit Bisnis = node BU (17 Des 2026, DOC-25 K14); area cabang setelah go-live. Sisa: apakah Cabang masuk template schema dan grain `ACCOUNT_BALANCE` (DOC-25 A4) | M6, M9, laporan per cabang | System Analyst |
 | DOC-25 K2 | Amortisasi biaya dibayar di muka otomatis: FR, entitas jadwal amortisasi, dan job terjadwal belum dirancang | Setelah M7 (belum ada milestone) | System Analyst |
 | QD-014 | Target jumlah tenant per database dan strategi bila terlampaui | M0 (kapasitas) | Platform |
 | QD-009 | Master apa saja yang boleh jadi referensi dimensi | M6 | Finance + Data Owner |
@@ -654,3 +653,4 @@ Bila sebuah keputusan belum ada saat dibutuhkan, implementasikan usulan default 
 | 0.10 | 17 Desember 2026 | §11 disusun ulang dari jawaban 17 Des; modul workflow dipilih; §6.7 jurnal alokasi saat otorisasi; tes checklist tutup buku; role kunci (DOC-14 §3.70). |
 | 0.10.1 | 17 Desember 2026 | §11: OQ-FIN-35, OQ-FIN-21, TA-12, TA-24 ditutup; sisa PPN uang muka; tes bayar lebih dulu (DOC-14 §3.71). |
 | 0.10.2 | 17 Desember 2026 | §11: uang muka pelanggan ditunda, tidak memblokir go-live (DOC-14 §3.72). |
+| 0.10.3 | 18 Desember 2026 | §2 dimensi standar dan §11 HD-08 ditutup: cabang = sub-project (DOC-25 K27; DOC-14 §3.77). |

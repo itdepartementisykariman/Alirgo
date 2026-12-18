@@ -6,7 +6,6 @@ Semua yang belum pasti di modul ini. Butir yang harus dijawab Finance dan Manaje
 
 | No | Pertanyaan | Yang tertahan | Perlu sebelum | Pemilik |
 |---|---|---|---|---|
-| 1 | **Master Cabang perlu dimodelkan seperti apa?** (HD-08). Ikut menunggu: apakah Cabang masuk template schema dan grain `ACCOUNT_BALANCE` (DOC-12 §11.2). Sudah dijawab 17 Des 2026 (DOC-25 K14): Unit Bisnis = node BU di `ORG_UNIT`, dan pengelompokan cabang per area menyusul setelah go-live | Laporan per Cabang, filter Cabang di SCR-16–SCR-19. Laporan per Unit Bisnis memakai node BU | M6, M9, dan laporan per cabang | System Analyst + Engineering |
 | 2 | Laporan operasional penjualan, pembelian, dan persetujuan memakai satu layar bersama atau layar per modul? (DOC-09 GAP-11, DOC-22 F-10) | RPT-OPS-04–10, 12, 13, dan 18 tidak punya kode layar | M14, M15 *(usulan; DOC-12 §11.2 menulis M11, M15, M16)* | Product Owner, Finance |
 
 **Catatan nomor 2.** Daftar di GAP-11 belum cocok dengan dokumen lain:

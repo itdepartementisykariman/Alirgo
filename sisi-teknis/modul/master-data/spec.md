@@ -24,7 +24,7 @@
 | A. Akun default dan pengaturan keuangan (SCR-58) | **Sebagian** | Tab Company Accounts dibutuhkan sebelum M3 ([terbuka 5](terbuka.md#2-ketergantungan-antar-milestone)). Akun per Item Group bertentangan ([terbuka 7](terbuka.md#3-pertentangan-antar-dokumen)) |
 | Master Jenis Biaya | **Ditahan** | Belum dimodelkan, dibangun di M17 ([terbuka 4](terbuka.md#1-keputusan-yang-memblokir)) |
 
-**Di luar modul ini:** COA dan Cost Center (M2, [akun-dimensi](../akun-dimensi/spec.md)); penugasan PT–Project (M9, [organisasi](../organisasi/spec.md)); rekening bank milik PT (M11, [bank](../bank/spec.md)); saldo awal stok dan opname (M16, [stok](../stok/spec.md)); pesan ulang otomatis (FR-ST-013, stok); Jenis Biaya dan verifikasi vendor (M17, [spk-pengeluaran](../spk-pengeluaran/spec.md)); Master Cabang dan Master Unit Bisnis (HD-08, dimensi); register aset dan Master Kontrak (di luar go-live, DOC-25 K1).
+**Di luar modul ini:** COA dan Cost Center (M2, [akun-dimensi](../akun-dimensi/spec.md)); penugasan PT–Project (M9, [organisasi](../organisasi/spec.md)); rekening bank milik PT (M11, [bank](../bank/spec.md)); saldo awal stok dan opname (M16, [stok](../stok/spec.md)); pesan ulang otomatis (FR-ST-013, stok); Jenis Biaya dan verifikasi vendor (M17, [spk-pengeluaran](../spk-pengeluaran/spec.md)); cabang dan Unit Bisnis (node `ORG_UNIT`, DOC-25 K14, K27; [organisasi](../organisasi/spec.md)); register aset dan Master Kontrak (di luar go-live, DOC-25 K1).
 
 ## Kebutuhan
 

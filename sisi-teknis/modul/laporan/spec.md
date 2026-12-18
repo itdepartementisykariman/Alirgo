@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **Sebagian.** Laporan keuangan per PT siap dibangun. Bagian bank di dashboard menunggu M11, dan laporan per Cabang menunggu keputusan |
+| Status | **Sebagian.** Laporan keuangan per PT siap dibangun. Bagian bank di dashboard menunggu M11, dan laporan per cabang memakai filter project, karena cabang = sub-project (DOC-25 K27) |
 | Milestone | M5, M10. M5 butuh M3 (voucher dan GL), serta M6 untuk SCR-19. M10 butuh M5 dan M9 (struktur organisasi, scope baca), serta M7 dan M11 untuk sebagian isinya |
 | Cakupan | FD-15, FD-16, FD-28, FD-29 |
 | Kebutuhan | FR-028 … (lihat tabel Kebutuhan) |
@@ -14,7 +14,7 @@
 
 | Bagian | Status | Catatan |
 |---|---|---|
-| A. Laporan dan drill-down | Siap dibangun | SCR-19 setelah M6 ([terbuka 3](terbuka.md#2-ketergantungan-antar-milestone)). Filter per Cabang ditahan ([terbuka 1](terbuka.md#1-keputusan-yang-memblokir)) |
+| A. Laporan dan drill-down | Siap dibangun | SCR-19 setelah M6 ([terbuka 3](terbuka.md#2-ketergantungan-antar-milestone)). Laporan per cabang = filter project beserta turunannya (DOC-25 K27) |
 | B. Ekspor | Siap dibangun | Tambah kolom di `REPORT_EXPORT_JOB` sebelum dipakai laporan berjenjang dan dashboard ([terbuka 13](terbuka.md#4-yang-belum-ada-di-dokumen)) |
 | C. Laporan berjenjang dan scope baca | **Sebagian** | Neraca, Laba Rugi, Neraca Saldo, Buku Besar, dan matriks siap. "Bank & Rekening Koran" menunggu M11 ([terbuka 3](terbuka.md#2-ketergantungan-antar-milestone)). Hak membuka voucher belum pasti ([terbuka 9](terbuka.md#3-pertentangan-antar-dokumen)) |
 | D. Dashboard Konsol Grup | **Sebagian** | Tab 1, Tab 3, dan KPI laba rugi siap. Tab 2 dan KPI bank menunggu M11 ([terbuka 3](terbuka.md#2-ketergantungan-antar-milestone)) |
@@ -71,7 +71,7 @@ _FD-15_
 | Trial Balance (SCR-17) | Akun (hierarki), saldo awal D/K, mutasi D/K, saldo akhir D/K; total | Opsi tampilkan saldo nol, tingkat hierarki; total debit = total kredit |
 | Laba Rugi (SCR-18) | Hierarki akun INCOME/EXPENSE, nilai periode, laba/rugi bersih [⚠18](terbuka.md#4-yang-belum-ada-di-dokumen) | Perbandingan periode sebelumnya P1 |
 | Neraca (SCR-18) | Hierarki ASSET/LIABILITY/EQUITY per tanggal, termasuk laba berjalan tahun ini [⚠18](terbuka.md#4-yang-belum-ada-di-dokumen) | Aset = Liabilitas + Ekuitas + laba berjalan |
-| Dimension Analysis (SCR-19) | Pivot: baris = nilai dimensi/Cost Center; kolom = akun atau kelompok akun; nilai = mutasi [⚠1](terbuka.md#1-keputusan-yang-memblokir) [⚠3](terbuka.md#2-ketergantungan-antar-milestone) | Total dapat direkonsiliasi ke Trial Balance tanpa filter (AC-031b) |
+| Dimension Analysis (SCR-19) | Pivot: baris = nilai dimensi/Cost Center; kolom = akun atau kelompok akun; nilai = mutasi [⚠3](terbuka.md#2-ketergantungan-antar-milestone) | Total dapat direkonsiliasi ke Trial Balance tanpa filter (AC-031b) |
 
 **Rantai drill-down:** angka laporan → daftar GL entry (filter sama) → Voucher form → dokumen sumber (bila user memiliki izin di modul operasional ERP; bila tidak, hanya referensi sumber yang tampil).
 

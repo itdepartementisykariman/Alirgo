@@ -4,13 +4,12 @@ Semua yang belum pasti di modul ini. Butir yang harus dijawab Finance dan Manaje
 
 ## 1. Keputusan yang memblokir
 
-| No | Pertanyaan | Yang tertahan | Perlu sebelum | Pemilik |
-|---|---|---|---|---|
-| 4 | **HD-08: Master Cabang seperti apa?** Cabang wajib di semua baris (DOC-25 A4 dan B4, 16 Des 2026), tetapi masternya belum dimodelkan. Unit Bisnis sudah dijawab: memakai node BU (DOC-25 K14) | Kolom Cabang di `VOUCHER_LINE` dan `GL_ENTRY`, grain `ACCOUNT_BALANCE`, validasi posting | M6, M9 | System Analyst + Engineering |
+Tidak ada keputusan yang memblokir.
+
 
 M3 boleh dimulai. Panggil persetujuan lewat satu service. `VOUCHER_STATUS_HISTORY` tetap dipakai (DOC-24 §11.2).
 
-### Sudah dijawab (17 Des 2026)
+### Sudah dijawab (17–18 Des 2026)
 
 Jawabannya dicatat di DOC-25 §5.1 (kode K). Nomor lama dipertahankan agar rujukan tetap berlaku.
 
@@ -19,6 +18,7 @@ Jawabannya dicatat di DOC-25 §5.1 (kode K). Nomor lama dipertahankan agar rujuk
 | 1 | Satu modul workflow (DOC-24) untuk voucher dan dokumen operasional (OQ-WF-01, DOC-25 K5, [ADR-007](../../keputusan/ADR-007_Model-Persetujuan.md)). `APPROVAL_*` dan SCR-09 tidak dibangun | Masukkan tabel `WORKFLOW_*` ([DOC-24](../../arsitektur/Usulan-Modul-Workflow_DOC-24.md) §11) ke ERD sebelum M4. Apakah impor saldo awal GL ikut masih terbuka (OQ-WF-02) |
 | 2 | Voucher Pengeluaran diverifikasi Accounting, lalu diotorisasi Finance (OQ-FIN-10, K6). Batas nilai dan nama penyetuju adalah isian CFG-H01 | Pakai data contoh untuk uji M4. Isi nyata menyusul dari Finance |
 | 3 | Verifikasi Payment Entry memakai tahap Pending Verification di WFT-01 (DOC-24 §10.2, K5). Payment Entry dari Voucher Pengeluaran yang sudah diotorisasi tidak diverifikasi lagi (K6) | Kode pesannya belum ada. Minta ke System Analyst |
+| 4 | Cabang = sub-project di bawah project (K27, 18 Des 2026, HD-08 ditutup). Tidak ada kolom Cabang tersendiri | Tidak ada |
 | 5 | Jurnal per PT dibentuk saat **otorisasi voucher** (K20) | Kolom posting di `DISBURSEMENT_VOUCHER` dan akun kredit PT pembayar untuk voucher tanpa Purchase Invoice (M17) |
 
 ## 2. Ketergantungan antar-milestone
@@ -36,7 +36,7 @@ Jawabannya dicatat di DOC-25 §5.1 (kode K). Nomor lama dipertahankan agar rujuk
 | Baris bank wajib punya rekening (R-08.7), Bank Entry, Contra Entry | `BANK_ACCOUNT` | M11 |
 | PT sudah aktif (ACC-VAL-032) | Syarat aktivasi PT | Lihat [terbuka Fondasi](../fondasi/terbuka.md) |
 
-DOC-17 §10 mengusulkan M6 dikerjakan paling lambat bersama M3, karena Cabang wajib mengubah validasi posting. DOC-12 §9 masih menaruh M6 setelahnya, dan DOC-12 yang berlaku.
+DOC-17 §10 mengusulkan M6 dikerjakan paling lambat bersama M3, dengan alasan Cabang wajib mengubah validasi posting; alasan itu gugur sejak cabang menjadi sub-project (DOC-25 K27). DOC-12 §9 masih menaruh M6 setelahnya, dan DOC-12 yang berlaku.
 
 **Saran:** ikuti usulan DOC-17 untuk M6, dan buat master rekening bank minimal lebih awal. **Default sementara:** jalankan validasi dimensi dari metadata sejak M3; uji baris bank dengan data seed.
 

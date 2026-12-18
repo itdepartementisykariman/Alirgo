@@ -5,7 +5,7 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft untuk review Architecture, Finance, dan Engineering |
-| Versi | 0.8.6 |
+| Versi | 0.8.7 |
 | Tanggal | 18 Desember 2026 |
 | Tingkat model | Logis; target DBMS PostgreSQL — **Ditetapkan (7 Des 2026, penerapan usulan)**, Solution Blueprint T2 |
 | Sumber | `Kebutuhan-Sistem-Accounting_DOC-02.md` (§4, §7, §8), `Kebutuhan-Bisnis_DOC-01.md`, `Alur-Proses-Lama-dan-Baru_DOC-05.md`, `User-Story-dan-Kriteria-Uji_DOC-03.md`, `Matriks-Keterlacakan_DOC-04.md`, `Struktur-Organisasi_DOC-13.md` (struktur organisasi berjenjang, rekening bank, rekonsiliasi) |
@@ -32,6 +32,7 @@
 | 0.8.4 | 17-12-2026 | Status COMPANY (+DRAFT) dan ORG_UNIT (ACTIVE/INACTIVE); indeks dimensi di luar transaksi; D-01b, QD-005, QD-011, QD-013, dan batas round-off ditutup sesuai keputusan 7 Des 2026; DR-018 dan scope ORG_UNIT memuat pengecualian DBO; `setup.manage`; RP-003 diperbaiki agar tabel terbaca (DOC-14 §3.68). |
 | 0.8.5 | 17-12-2026 | ACCOUNTING_POLICY + `write_off_limit`, `unidentified_receipt_days`, `payment_request_cutoff` (CFG-B13–B15); QD-021 ditutup; rujukan OQ-WF-01 (DOC-14 §3.70). |
 | 0.8.6 | 18-12-2026 | QD-022 ditutup (DOC-25 A2); `APPROVAL_*` di §5.4 dan tabel area subjek ditandai tidak dibangun (K5). Struktur diagram tidak berubah (DOC-14 §3.75). |
+| 0.8.7 | 18-12-2026 | MC-12: cabang = sub-project, bukan kolom dimensi (DOC-25 K27; DOC-14 §3.77). |
 
 > ERD ini menurunkan model data konseptual pada spesifikasi sistem §8 menjadi entitas, atribut, kunci, kardinalitas, dan kendala integritas. Keputusan yang masih terbuka ditandai **Perlu konfirmasi**. Kolom yang bergantung pada keputusan terbuka (misalnya multi-currency) dimodelkan sebagai *nullable/reserved*.
 
@@ -117,7 +118,7 @@ flowchart LR
 | MC-09 | Nama entitas `UPPER_SNAKE_CASE`, kolom `lower_snake_case`; kolom dimensi memakai `DIMENSION_DEFINITION.fieldname`. | Konsistensi; D-01. |
 | MC-10 | Pada diagram, `dim_fieldname` adalah **placeholder** untuk kolom dimensi dinamis (satu kolom per dimensi aktif), mis. `project`, `branch`, `department`. | D-01. |
 | MC-11 | Nama PK **unik di seluruh model**, sebab FK diberi nama yang sama dengan PK tabel tujuan (DOC-20 OC-04). Tabel baru memakai `<nama_entitas>_id`. Nama pendek lama yang tidak bentrok (mis. `setup_id`, `policy_id`, `message_id`) tetap dipakai. Diubah 17 Des 2026 karena bentrok: PLATFORM_AUDIT_EVENT, USER_ROLE_ASSIGNMENT, PERIOD_STATUS_EVENT, CLOSE_CHECKLIST_TEMPLATE, CLOSE_CHECKLIST_ITEM, VOUCHER_STATUS_HISTORY, ORG_UNIT_PARENT_HISTORY, PT_PROJECT_ASSIGNMENT, JOURNAL_TEMPLATE. | Mencegah FK menunjuk tabel yang salah saat DDL atau generator kode dibuat (audit arsitektur 17 Des 2026). |
-| MC-12 | Kolom dimensi pada baris jurnal (`VOUCHER_LINE`, `GL_ENTRY`, `ACCOUNT_BALANCE`) bernama `DIMENSION_DEFINITION.fieldname` (mis. `project`) dan berisi id nilai master sumbernya; dokumen operasional memakai FK biasa (`project_id`). Saat posting lewat FD-17, `project_id` dokumen dipetakan ke kolom dimensi `project`. Fieldname dimensi Cabang **Perlu konfirmasi** (DOC-25 A4, HD-08). | Menjelaskan perbedaan `project` dan `project_id` antar-dokumen (D-01, MC-10). |
+| MC-12 | Kolom dimensi pada baris jurnal (`VOUCHER_LINE`, `GL_ENTRY`, `ACCOUNT_BALANCE`) bernama `DIMENSION_DEFINITION.fieldname` (mis. `project`) dan berisi id nilai master sumbernya; dokumen operasional memakai FK biasa (`project_id`). Saat posting lewat FD-17, `project_id` dokumen dipetakan ke kolom dimensi `project`. Cabang bukan dimensi: cabang = sub-project di kolom `project` (DOC-25 K27). | Menjelaskan perbedaan `project` dan `project_id` antar-dokumen (D-01, MC-10). |
 
 Notasi kardinalitas Mermaid: `||` tepat satu, `|o` nol atau satu, `}o` nol atau banyak, `}|` satu atau banyak.
 

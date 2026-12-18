@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **Sebagian.** Master Cabang dan Unit Bisnis belum diputuskan, dan penyalinan akun ke semua PT belum dirancang |
+| Status | **Sebagian.** Penyalinan akun ke semua PT belum dirancang |
 | Milestone | M2, M6. M2 butuh M1 (Company, periode, akses). M6 butuh M3 (tabel baris voucher dan GL) dan M9 (`ORG_UNIT` untuk dimensi `project`). FD-31 belum punya milestone ([terbuka 6](terbuka.md#2-ketergantungan-antar-milestone)) |
 | Cakupan | FD-04, FD-05, FD-06, FD-07, FD-31 |
 | Kebutuhan | FR-007 … (lihat tabel Kebutuhan) |
@@ -16,7 +16,7 @@
 |---|---|---|
 | A. Chart of Accounts | **Sebagian** | Layar dan aturan per Company siap. Salin akun ke semua PT ditahan ([terbuka 3](terbuka.md#1-keputusan-yang-memblokir)). Isi COA masih Usulan, tidak menahan kode ([terbuka 4](terbuka.md#1-keputusan-yang-memblokir)) |
 | B. Cost Center | Siap dibangun | Kolom tetap, bukan Accounting Dimension ([terbuka 9](terbuka.md#3-pertentangan-antar-dokumen)) |
-| C. Accounting Dimension, pengaturan Company, dan filter | **Sebagian** | `project`, provisioning, pengaturan, dan filter siap. Cabang dan Unit Bisnis ditahan ([terbuka 1–2](terbuka.md#1-keputusan-yang-memblokir)). Sebagian harus maju ke M3 ([terbuka 5](terbuka.md#2-ketergantungan-antar-milestone)) |
+| C. Accounting Dimension, pengaturan Company, dan filter | **Sebagian** | `project`, provisioning, pengaturan, dan filter siap. Master referensi menunggu ([terbuka 2](terbuka.md#1-keputusan-yang-memblokir)). Cabang dan Unit Bisnis bukan dimensi: keduanya dibaca dari `project` (DOC-25 K27). Sebagian harus maju ke M3 ([terbuka 5](terbuka.md#2-ketergantungan-antar-milestone)) |
 | D. Tipe voucher dan series penomoran | **Sebagian** | Series voucher siap. Series dokumen operasional belum punya kolom jenis dokumen ([terbuka 16–17](terbuka.md#4-yang-belum-ada-di-dokumen)) |
 | E. Penjelajah COA dan slicer dimensi | **Sebagian** | Prioritas P1. Aturannya lengkap, tetapi belum dijadwalkan ([terbuka 6](terbuka.md#2-ketergantungan-antar-milestone)) |
 
@@ -119,7 +119,7 @@ _FD-06_
 | Field | Tipe | Wajib | Aturan |
 |---|---|---|---|
 | Label | Teks | Ya | Mis. "Branch". `project` sudah bawaan sistem dan tidak dibuat di sini (FR-042) |
-| Fieldname | Teks snake_case | Ya | Unik, immutable, bukan kata cadangan (ACC-VAL-024) [⚠1](terbuka.md#1-keputusan-yang-memblokir) |
+| Fieldname | Teks snake_case | Ya | Unik, immutable, bukan kata cadangan (ACC-VAL-024) |
 | Master referensi | Pilihan dari daftar master yang diizinkan (mis. project, branch, department) atau "Nilai Dimensi Generik" | Ya | Daftar master **Perlu konfirmasi** (QD-009) [⚠2](terbuka.md#1-keputusan-yang-memblokir) |
 | Kolom tampilan pencarian | Pilihan kolom master (kode, nama) | Ya | Default kode + nama |
 | Status provisioning | PENDING / PROVISIONED / FAILED | — | Read-only; tombol **Coba lagi** bila FAILED |

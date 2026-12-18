@@ -14,7 +14,7 @@
 
 | Bagian | Status | Catatan |
 |---|---|---|
-| A. Pencatatan voucher | **Sebagian** | Form dan validasi dasar bisa dibangun. Kolom Cabang ditahan ([terbuka 4](terbuka.md#1-keputusan-yang-memblokir)). Dua field belum punya kolom ([terbuka 20](terbuka.md#4-yang-belum-ada-di-dokumen)). Baris bank diuji penuh setelah M11 ([terbuka 7](terbuka.md#2-ketergantungan-antar-milestone)) |
+| A. Pencatatan voucher | **Sebagian** | Form dan validasi dasar bisa dibangun. Tidak ada kolom Cabang: cabang = sub-project di kolom `project` (DOC-25 K27). Dua field belum punya kolom ([terbuka 20](terbuka.md#4-yang-belum-ada-di-dokumen)). Baris bank diuji penuh setelah M11 ([terbuka 7](terbuka.md#2-ketergantungan-antar-milestone)) |
 | B. Workflow approval | **Sebagian** | Modul workflow DOC-24 sudah dipilih. Mulai dari inti mesin dan WFT-01; tabelnya perlu masuk ERD dulu ([terbuka 1](terbuka.md#1-keputusan-yang-memblokir)). Aturan DBO dan aturan dua tingkat juga perlu dipastikan ([terbuka 9, 11](terbuka.md#3-pertentangan-antar-dokumen)) |
 | C. Posting (dari SCR-12) | Siap dibangun | Ikuti urutan kunci DOC-17 §6.1. Round-off untuk voucher lebih dari satu project belum pasti ([terbuka 13](terbuka.md#3-pertentangan-antar-dokumen)) |
 | D. Koreksi dan reversal | **Sebagian** | Reversal voucher manual bisa dibangun. Reversal voucher dokumen operasional belum pasti ([terbuka 14](terbuka.md#3-pertentangan-antar-dokumen)) |
@@ -103,7 +103,7 @@ _FD-08_
 |---|---|---|
 | Akun | Ya | Akun Posting aktif (ACC-VAL-004/005) |
 | Cost Center | Sesuai akun | ACC-VAL-008/009 |
-| Kolom per dimensi aktif | Sesuai aturan FD-06 | Pemilih nilai seperti tag [⚠4](terbuka.md#1-keputusan-yang-memblokir) |
+| Kolom per dimensi aktif | Sesuai aturan FD-06 | Pemilih nilai seperti tag |
 | Debit | Salah satu | ≥ 0, dibulatkan saat keluar field |
 | Kredit | Salah satu | ≥ 0; satu baris tidak boleh berisi debit dan kredit sekaligus atau keduanya nol (ACC-VAL-007) |
 | Keterangan baris | Tidak | Default dari deskripsi header |

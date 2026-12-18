@@ -5,7 +5,7 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft untuk review Product Owner, Finance, dan Engineering |
-| Versi | 0.21 |
+| Versi | 0.21.1 |
 | Tanggal | 18 Desember 2026 |
 | Penyusun | Functional Consultant (draft) |
 | Sumber | `Kebutuhan-Bisnis_DOC-01.md`, `Kebutuhan-Sistem-Accounting_DOC-02.md`, `User-Story-dan-Kriteria-Uji_DOC-03.md`, `Alur-Proses-Lama-dan-Baru_DOC-05.md`, `Model-Data-Accounting_DOC-06.md`, `Diagram-Sistem-Lengkap_DOC-07.md`, `Struktur-Organisasi_DOC-13.md`, `Penyelarasan-Mockup_DOC-16.md`, `Kebutuhan-Modul-Operasional_DOC-18.md` (DOC-18), `Katalog-Master-Data_DOC-19.md` (DOC-19), `Model-Data-Operasional_DOC-20.md` (DOC-20) |
@@ -991,7 +991,7 @@ CL-09–CL-12 berlaku bila modul operasional go-live (DOC-18 §13, item ditetapk
 | voucher_type | Ya | Tipe voucher yang diizinkan untuk source system |
 | document_date, posting_date | Ya | |
 | description | Ya | |
-| lines[]: account_code, cost_center_code, dimensions{fieldname: kode nilai}, debit, credit, description, source_line_ref | Ya (min. 2 baris) | Kode diterjemahkan ke key oleh Accounting. `dimensions.project` **wajib** di setiap baris (R-08.5); dimensi wajib lain mengikuti pengaturan dimensi PT (R-06.4), mis. Cabang (DOC-25 A4; Cabang dari Master Cabang, Unit Bisnis dari node BU; DOC-25 K14) |
+| lines[]: account_code, cost_center_code, dimensions{fieldname: kode nilai}, debit, credit, description, source_line_ref | Ya (min. 2 baris) | Kode diterjemahkan ke key oleh Accounting. `dimensions.project` **wajib** di setiap baris (R-08.5); dimensi wajib lain mengikuti pengaturan dimensi PT (R-06.4), mis. Cost Center. Cabang dan Unit Bisnis tidak dikirim terpisah: keduanya dibaca dari `project` (cabang = sub-project; DOC-25 K14, K27) |
 | lines[].bank_account_no | Bila akun bank | Rekening milik Company (R-08.7) |
 | lines[].counterparty_company_code | Bila akun antar-perusahaan dan CFG-P06 = Ya | PT lawan transaksi (R-08.8) |
 
@@ -2166,6 +2166,7 @@ Kode area `UAT-OPS` (modul operasional) adalah usulan untuk `UAT-Test-Scripts.md
 | 0.20 | 17 Desember 2026 | CL-09–CL-12 hanya peringatan; role DEPT_SUPERVISOR/DEPT_MANAGER; SPK_APPROVER = Manager Finance; R-14.5, R-33.7, R-35.9, R-36.2; GAP-01, GAP-10, GAP-12; SCR-59/60 (DOC-14 §3.70). |
 | 0.20.1 | 17 Desember 2026 | R-35.9 dan R-33.3 (uang muka, PPN saat uang diterima); GAP-10 dasar alokasi diputuskan (DOC-14 §3.71). |
 | 0.21 | 18 Desember 2026 | §3.1 `GROUP_TREASURY` dipegang Finance HO di Isykariman (DOC-25 K25); pembatasan transaksi per project lewat CFG-P08 dan ACC-VAL-044 (DOC-25 K26, Usulan) (DOC-14 §3.76). |
+| 0.21.1 | 18 Desember 2026 | FD-17 payload: cabang dibaca dari `project` (DOC-25 K27; DOC-14 §3.77). |
 
 ## 13. Persetujuan
 

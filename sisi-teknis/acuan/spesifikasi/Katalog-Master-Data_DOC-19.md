@@ -5,8 +5,8 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Ditetapkan (7 Des 2026, penerapan usulan); kode akun §6 berstatus Usulan (16 Des 2026); OQ-OPS-11 ditutup 16 Des 2026 |
-| Versi | 0.5.9 |
-| Tanggal | 17 Desember 2026 |
+| Versi | 0.5.10 |
+| Tanggal | 18 Desember 2026 |
 | Pemilik | System Analyst / Functional Consultant |
 | Pembaca | Product Owner, Finance, tim Sales/Purchasing/Gudang, Engineering, Data Owner |
 | Sumber | `Struktur-Organisasi_DOC-13.md` (D-ORG-01–18), `Penyelarasan-Mockup_DOC-16.md` (COA tunggal, D-ORG-13/14), `Spesifikasi-Fungsional_DOC-09.md` (FD-17, FD-33, FD-34–FD-41), `Alur-Proses-Lama-dan-Baru_DOC-05.md` §6B, `Model-Data-Accounting_DOC-06.md`, paket keputusan penerapan usulan 7 Des 2026, acuan tim `20261203-PETA-ARSITEKTUR-ERD-AKUNTING-INVENTORY-GFC.html` |
@@ -474,7 +474,7 @@ Dokumen acuan tim menunjukkan unit **Granada Fitness Center (GFC)** sudah memaka
 |---|---|---|
 | `products` (jenis: dijual / habis_pakai / aset / pinjaman, satuan, kelompok_aset, umur_bulan, akun_beban) | Item (MD-060) + Item Default (MD-063) | dijual → STOCK + is_sales_item; habis_pakai → STOCK atau NON_STOCK sesuai `lacak_stok`; aset → FIXED_ASSET + Asset Category dari `kelompok_aset`/`umur_bulan`; **pinjaman** → STOCK di gudang khusus barang pinjaman (OQ-OPS-08) |
 | `supplier` (kode SUP-001, NPWP, rekening) | Supplier (MD-040) + Party Bank Account (MD-027) | Kode dipertahankan bila unik |
-| `clubs` (cabang) | Dimensi Cabang (DOC-25 B4; Master Cabang belum dimodelkan) dan Warehouse per cabang | Satu gudang utama per cabang |
+| `clubs` (cabang) | Sub-project di bawah project terkait (DOC-25 K27) dan Warehouse per cabang | Satu gudang utama per cabang |
 | `payment_accounts` | Rekening PT (BANK_ACCOUNT) + Mode of Payment | Sudah di modul Accounting |
 | `expense_categories.akun_kode` | Item NON_STOCK jasa/beban atau akun beban Item Group | |
 | `assets`, `pinjam_barang` | Unit aset (modul aset, P2) dan stok barang pinjaman | Di luar master; dimigrasi sebagai saldo awal |
@@ -542,3 +542,4 @@ OQ-OPS-13–22 (DOC-18 §14.3) juga ditutup pada tanggal yang sama; lihat DOC-18
 | 0.5.7 | 17 Desember 2026 | CFG-PU03 hanya CBD; pemegang `purchase_receipt.submit` mengikuti DOC-18 §3.3–§3.4 (DOC-14 §3.69). |
 | 0.5.8 | 17 Desember 2026 | Penyetuju Purchase Request HO; akun uang muka non-properti (usulan 2123) (DOC-14 §3.70). |
 | 0.5.9 | 17 Desember 2026 | CFG-SL02 dan catatan akun uang muka pelanggan (DOC-14 §3.71). |
+| 0.5.10 | 18 Desember 2026 | Pemetaan GFC `clubs`: cabang = sub-project (DOC-25 K27; DOC-14 §3.77). |
