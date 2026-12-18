@@ -5,8 +5,8 @@
 | Atribut | Nilai |
 |---|---|
 | Status | **Disetujui dan diterapkan** ke dokumen baseline pada 1 Desember 2026 (lihat `Daftar-Versi-Dokumen_DOC-14.md`) |
-| Versi | 1.6.3 |
-| Tanggal | 17 Desember 2026 |
+| Versi | 1.7 |
+| Tanggal | 18 Desember 2026 |
 | Keputusan | D-ORG-01 sampai D-ORG-09 ditetapkan 1 Desember 2026, D-ORG-10 dan D-ORG-11 ditetapkan 2 Desember 2026, D-ORG-12 sampai D-ORG-15 ditetapkan 3 Desember 2026, D-ORG-16 ditetapkan 5 Desember 2026, D-ORG-17 dan D-ORG-18 ditetapkan 7 Desember 2026, D-ORG-19 ditetapkan 8 Desember 2026 (§1A) |
 | Dokumen terkait | `Penyelarasan-Mockup_DOC-16.md` (COA tunggal §4.2), `Katalog-Master-Data_DOC-19.md` (DOC-19) (D-OPS-01–10), `Kebutuhan-Modul-Operasional_DOC-18.md` (DOC-18) |
 | Pembaca | Product Owner, Finance/Accounting (pemangku kebijakan), System Analyst, Engineering Lead |
@@ -167,14 +167,14 @@ Contoh di mockup (v0.7): PT B1b memakai satu rekening untuk Project A1 (BU 1) da
 | Scope pengguna | Dapat membaca | Dapat menulis | Rekonsiliasi bank |
 |---|---|---|---|
 | Organisasi | Semua | Tidak otomatis. Mengikuti role per Company | **Ya**, untuk semua rekening semua PT (D-ORG-03), lewat role `GROUP_TREASURY` |
-| BU / Project | Baris GL semua PT yang `project ∈ turunan(scope)` | Tidak otomatis. Mengikuti role per Company | Tidak. Hanya melihat mutasi yang tertaut ke project dalam scope |
+| BU / Project | Baris GL semua PT yang `project ∈ turunan(scope)` | Tidak otomatis. Mengikuti role per Company; bila CFG-P08 = Ya, dibatasi ke project dalam scope (DOC-25 K26) | Tidak. Hanya melihat mutasi yang tertaut ke project dalam scope |
 | Company (PT) | Seluruh buku PT tersebut, semua project | Sesuai role | Melihat hasil. Tidak menandatangani |
 
-Role `GROUP_TREASURY` (usulan) dengan scope Organisasi memegang permission `bank.statement.import`, `bank.reconcile`, dan `bank.reconciliation.sign`. Role ini juga memegang hak membuat jurnal dari baris rekening koran di semua PT. Jurnal itu tetap tercatat di buku PT yang bersangkutan. Siapa yang memposting jurnal tersebut, dan apakah orangnya boleh sama, ditentukan oleh parameter setup (D-ORG-06, §3.13).
+Role `GROUP_TREASURY` (usulan; role wadah yang di Isykariman dipegang Finance HO, DOC-25 K25) dengan scope Organisasi memegang permission `bank.statement.import`, `bank.reconcile`, dan `bank.reconciliation.sign`. Role ini juga memegang hak membuat jurnal dari baris rekening koran di semua PT. Jurnal itu tetap tercatat di buku PT yang bersangkutan. Siapa yang memposting jurnal tersebut, dan apakah orangnya boleh sama, ditentukan oleh parameter setup (D-ORG-06, §3.13).
 
 Aturannya:
 - **Penegakan di server.** Filter baris berdasarkan `project` diterapkan di query layer dan job ekspor, sama seperti prinsip konteks tenant (NFR-001), dengan pendekatan *deny-by-default*.
-- **Hak baca dan hak tulis dipisah.** Scope ORG_UNIT memberi hak **baca laporan**. Hak transaksi tetap per Company, mengikuti matriks role FSD §3.3. Satu-satunya pengecualian adalah rekonsiliasi bank di scope Organisasi (D-ORG-03).
+- **Hak baca dan hak tulis dipisah.** Scope ORG_UNIT memberi hak **baca laporan**. Hak transaksi tetap per Company, mengikuti matriks role FSD §3.3. Pengecualiannya: rekonsiliasi bank di scope Organisasi (D-ORG-03), dan pembatasan transaksi ke project dalam scope bila CFG-P08 = Ya (DOC-25 K26).
 - **Penyamaran rekening koran.** Mutasi rekening koran yang tertaut ke project di luar scope pengguna ditampilkan tersamar. Mutasi yang belum tertaut hanya terlihat oleh pengguna yang melihat seluruh PT.
 
 ### 3.7 Transaksi antar-PT
@@ -260,6 +260,7 @@ Parameter berikut diatur sekali di tingkat Organisasi dan berlaku untuk semua PT
 | CFG-P04 | Batas peringatan saldo project di rekening bersama | Nominal (Rp) | Rp 100.000.000 (**Ditetapkan (7 Des 2026, penerapan usulan)** sebagai default; dapat diubah lewat parameter, D-ORG-09) | D-ORG-07 |
 | CFG-P05 | Blokir posting yang membuat saldo project negatif | Ya / Tidak | Tidak | D-ORG-07 |
 | CFG-P06 | Penanda transaksi antar-PT wajib | Ya / Tidak | Ya | D-ORG-08 |
+| CFG-P08 | Batasi transaksi user ber-scope BU atau Project ke project dalam scope-nya | Ya / Tidak | Tidak (Isykariman: Ya, **Usulan**) | DOC-25 K26 |
 
 Aturan pemisahan tugas baru, melengkapi SOD-01–SOD-07 di FSD §3.4:
 
@@ -476,3 +477,4 @@ Sumber tunggal ID baru yang dipakai saat revisi diterapkan ke dokumen baseline. 
 | 1.6.1 | 16 Desember 2026 | Label akun tambahan menjadi Usulan (audit 16 Des 2026). |
 | 1.6.2 | 17 Desember 2026 | §4: diagram ERD usulan lama diganti rujukan ke DOC-06 §5.10–§5.11 (audit arsitektur; atributnya bertentangan dengan DOC-06). |
 | 1.6.3 | 17 Desember 2026 | §3.11 grain ACCOUNT_BALANCE sesuai DOC-06 D-03 (DOC-14 §3.68). |
+| 1.7 | 18 Desember 2026 | §3.6 dan §3.13: Treasury Grup dipegang Finance HO (DOC-25 K25); CFG-P08 pembatasan transaksi per project (DOC-25 K26) (DOC-14 §3.76). |

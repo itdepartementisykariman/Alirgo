@@ -5,8 +5,8 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft untuk workshop konfigurasi |
-| Versi | 0.20.1 |
-| Tanggal | 17 Desember 2026 |
+| Versi | 0.21 |
+| Tanggal | 18 Desember 2026 |
 | Penyusun | Functional Consultant (draft) |
 | Pembaca | Tim implementasi / functional consultant, Finance Administrator klien, Treasury Grup, pemilik modul Sales/Purchase/Gudang, Data Owner master data |
 | Sumber | `Spesifikasi-Fungsional_DOC-09.md`, `Model-Data-Accounting_DOC-06.md`, `Kebutuhan-Sistem-Accounting_DOC-02.md`, `Struktur-Organisasi_DOC-13.md`, `Penyelarasan-Mockup_DOC-16.md`, `Kebutuhan-Modul-Operasional_DOC-18.md` (DOC-18), `Katalog-Master-Data_DOC-19.md` (DOC-19), `Model-Data-Operasional_DOC-20.md` (DOC-20) |
@@ -63,6 +63,7 @@
 | 0.19.4 | 17-12-2026 | CFG-PU03 pengecualian hanya CBD; CFG-PU08 tidak berlaku untuk termin SPK; CFG-G03 nilai Payment Entry (DOC-14 §3.69). | Functional Consultant |
 | 0.20 | 17-12-2026 | CFG-B13–B15 baru (total 145); CFG-I11–I14 tidak menahan; CFG-J rekening dan parameter grup ke Finance; CFG-H01, J08, M01, PU11; butir 21, 23, 26 (DOC-14 §3.70). | Functional Consultant |
 | 0.20.1 | 17-12-2026 | CFG-SL02 tanpa pengecualian penjualan; akun 2121 dan ADVANCE_RECEIVED; butir 26 ditutup (DOC-14 §3.71). | Functional Consultant |
+| 0.21 | 18-12-2026 | CFG-P08 baru (total 146), nilai Isykariman Ya (Usulan); Treasury Grup dipegang Finance HO (DOC-25 K25, K26; DOC-14 §3.76). | Functional Consultant |
 
 ## 1. Ringkasan parameter
 
@@ -83,10 +84,10 @@
 | M | Saldo awal | 5 |
 | N | Lampiran dan notifikasi | 5 |
 | O | Akses dukungan platform | 4 |
-| P | Parameter grup (rekonsiliasi, pemisahan tugas, saldo project, antar-PT, PPN) | 7 |
+| P | Parameter grup (rekonsiliasi, pemisahan tugas, saldo project, antar-PT, PPN, pembatasan transaksi per project) | 8 |
 | Q | Struktur organisasi, penugasan PT–Project, rekening bank, template jurnal | 8 |
 | R | Parameter modul operasional: penjualan (CFG-SL), pembelian (CFG-PU), stok (CFG-ST) | 24 |
-| **Total** | | **145** |
+| **Total** | | **146** |
 
 Bagian **P** dan **Q** adalah parameter **tingkat grup**: diisi sekali di tingkat Organisasi dan berlaku untuk semua PT (D-ORG-06–D-ORG-09, `Struktur-Organisasi_DOC-13.md` §3.13). Bagian **R** diisi sekali sebagai nilai grup dan dapat dibedakan per PT bila parameter menyebut "per PT".
 
@@ -532,8 +533,9 @@ Diisi sekali di tingkat Organisasi, berlaku untuk semua PT. Perubahan berlaku un
 | CFG-P05 | Blokir posting yang membuat saldo project negatif | Ya / Tidak | Tidak (cukup peringatan) | | Finance Controller grup | D-ORG-07, ACC-VAL-037, ACC-WARN-002 |
 | CFG-P06 | Penanda transaksi antar-PT wajib | Ya / Tidak | Ya | | Finance Controller grup | D-ORG-08, BR-023, ACC-VAL-036 |
 | CFG-P07 | Tarif PPN default untuk faktur grup | Persentase + tanggal berlaku | 11% — **Ditetapkan (7 Des 2026, penerapan usulan)** sebagai parameter; nilai efektif dan tanggal berlaku boleh diubah tim pajak tanpa perubahan sistem (OQ-IKG-05) | | Finance Controller grup + tim pajak | OQ-IKG-05, FD-33 |
+| CFG-P08 | Batasi transaksi user ber-scope BU atau Project ke project dalam scope-nya | Ya / Tidak | Tidak (hak transaksi per Company) | Ya (**Usulan**) | Finance Controller grup | DOC-25 K26, ACC-VAL-044 |
 
-Catatan: dalam praktik tugas Treasury Grup dan Finance PT bisa dipegang orang yang sama atau berbeda (D-ORG-06). Bila orangnya sama, setel CFG-P02 dan CFG-P03 = Ya; keputusan ini dicatat sebagai pengecualian SoD yang diterima di laporan audit kombinasi role (SOD-07).
+Catatan: dalam praktik tugas Treasury Grup dan Finance PT bisa dipegang orang yang sama atau berbeda (D-ORG-06). Bila orangnya sama, setel CFG-P02 dan CFG-P03 = Ya; keputusan ini dicatat sebagai pengecualian SoD yang diterima di laporan audit kombinasi role (SOD-07). Di Isykariman Treasury Grup dipegang Finance HO (DOC-25 K25); penyiap dan penandatangan adalah orang berbeda di Finance HO, sehingga CFG-P02 dan CFG-P03 tetap Tidak.
 
 Voucher pasangan antar-PT (jurnal FR-056 maupun transfer stok antar-PT) diposting otomatis tanpa approval terpisah di PT lawan; voucher tetap terlihat di buku PT lawan dan hanya dapat dibatalkan berpasangan (D-ORG-18, **Ditetapkan 7 Des 2026**). Tidak ada parameter untuk mengaktifkan approval PT lawan.
 
@@ -1253,6 +1255,7 @@ Skenario uji yang didukung: pemindahan dana PRJ-E2 → PRJ-C1 di rekening BCA ta
 | CFG-P04 | Rp 100.000.000 |
 | CFG-P05 | Tidak |
 | CFG-P06 | Ya |
+| CFG-P08 | Ya |
 
 | User | Role | Scope |
 |---|---|---|
@@ -1316,7 +1319,7 @@ Aturan pemuatan:
 | 11 | SOP disosialisasikan dan pengguna kunci terlatih | Daftar hadir pelatihan | |
 | 12 | Kontak dukungan dan prosedur eskalasi tersedia | SOP-16, SOP-19 | |
 | 13 | Struktur organisasi dimuat dan penugasan PT–Project sesuai daftar project berjalan | Ekspor SCR-27, SCR-28 | |
-| 14 | Parameter grup CFG-P01–P07 diisi dan disetujui | SCR-29 + audit trail | |
+| 14 | Parameter grup CFG-P01–P08 diisi dan disetujui | SCR-29 + audit trail | |
 | 15 | Semua rekening bank PT terdaftar dengan project pemakainya; impor rekening koran uji berhasil | SCR-30, SCR-31 | |
 | 16 | Rekonsiliasi bank uji ditandatangani di tingkat Organisasi (SOD-09 sesuai CFG-P03) | SCR-32 | |
 | 17 | Uji akses berjenjang lulus: tidak ada data node atas atau node saudara yang terlihat | Hasil UAT akses scope ORG_UNIT | |
@@ -1346,7 +1349,7 @@ Aturan pemuatan:
 | Tenant Administrator (klien) | Belum ditetapkan | | |
 | Functional Consultant | Belum ditetapkan | | |
 | Solution Architect | Belum ditetapkan | | |
-| Treasury Grup | Belum ditetapkan | | |
+| Treasury Grup (dipegang Finance HO, DOC-25 K25) | Belum ditetapkan | | |
 
 ## 7. Asumsi dan isu terbuka
 
