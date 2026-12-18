@@ -58,5 +58,6 @@ Nomor yang tidak ada di tabel sudah dikoreksi di dokumen acuan pada 17 Des 2026 
 | Pilihan | Perlu sebelum | Sumber |
 |---|---|---|
 | Pustaka terjemahan, format berkas katalog, dan alat CI untuk mencari teks yang ditulis langsung, kunci yang hilang, dan uji pseudo-locale. Belum disebut di DOC-17 | M0 | NFR-019, R-42.11 |
+| Volume transaksi per PT per bulan (voucher, baris GL, SLE, pengguna aktif) untuk partisi `GL_ENTRY`/SLE dan target uji beban | M3 | DOC-17 §11.1 no. 6, QD-OPS-10 |
 
 Bila sebuah butir sudah diputuskan, perbarui `spec.md` atau `data.md`, lalu hapus barisnya dari sini. Riwayatnya tersimpan di Git.

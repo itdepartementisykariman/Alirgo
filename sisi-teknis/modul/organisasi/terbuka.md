@@ -32,7 +32,6 @@ Nomor yang tidak ada di tabel sudah dikoreksi di dokumen acuan pada 17 Des 2026 
 
 | No | Topik | Dokumen A | Dokumen B | Default sementara |
 |---|---|---|---|---|
-| 5 | Pemegang `group_param.manage` | DOC-09 §3.3, DOC-22 §E.4: `FIN_ADMIN` | DOC-10 §2.J dan §7.2 no. 23: `GROUP_TREASURY`, ditutup 7 Des 2026 sebagai penerapan usulan. DOC-10 §4.2 A4 menambahkan Finance Controller grup | Sudah diputuskan 17 Des 2026 (DOC-25 K8): `FIN_ADMIN`, departemen Finance. DOC-10 sudah disamakan |
 | 6 | Cakupan wizard | DOC-09 FD-23: enam langkah termasuk kalender, rekening, dan penugasan. PT langsung `ACTIVE` bila lengkap | DOC-11 SOP-23, DOC-10 §4.3 B1–B7: SCR-34 hanya menyalin template dan menghasilkan `DRAFT`. Sisanya di layar masing-masing, aktivasi di SCR-02 | Wizard selesai dengan status `DRAFT`. Langkah 3–6 membuka layar yang sama, bukan form kedua |
 | 7 | Rekening atau penugasan dulu | DOC-09 FD-23, DOC-11 SOP-23, DOC-10 §4.3 B5–B6: rekening dulu, lalu penugasan | DOC-09 FD-25, DOC-10 §3.10: project pemakai rekening harus sudah ditugaskan ke PT itu | Penugasan dulu, atau simpan keduanya dalam satu transaksi |
 | 9 | Cara sistem memberi hak setuju ke DBO | Sudah seragam (17 Des 2026): DBO menyetujui dokumen BU atau project yang dipegangnya (BR-019, D-ORG-19) | FD-09 hanya mengenal scope Company (DOC-24 WF-GAP-09) | Simpan scope `ORG_UNIT` untuk DBO di M9. Jalur persetujuannya memakai `scope_basis` BU atau PROJECT di modul workflow (DOC-24 §11.1, DOC-25 K5) |

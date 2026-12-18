@@ -5,8 +5,8 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft untuk validasi stakeholder |
-| Versi | 0.8.8 |
-| Tanggal | 17 Desember 2026 |
+| Versi | 0.8.9 |
+| Tanggal | 18 Desember 2026 |
 | Bahasa | Indonesia |
 | Referensi pola | Perilaku core accounting mengikuti **ERPNext/Odoo sebagai acuan standar industri**, bukan sebagai platform (D-ORG-10): Company, Chart of Accounts, Fiscal Year, Cost Center, Accounting Dimensions, General Ledger, period closing, rekonsiliasi bank; penomoran voucher mengacu ERPNext/Odoo. Aplikasi dibangun sebagai monolith custom (D-02). |
 | Dokumen terkait | `Model-Data-Accounting_DOC-06.md` (model data logis), `Struktur-Organisasi_DOC-13.md` (struktur organisasi berjenjang, D-ORG-01–18), `Kebutuhan-Modul-Operasional_DOC-18.md` (DOC-18, rincian FR modul operasional), `Katalog-Master-Data_DOC-19.md` (DOC-19, master data dan D-OPS-01–10), `Model-Data-Operasional_DOC-20.md` (DOC-20), `Kebutuhan-Bisnis_DOC-01.md` (BREQ-001–024), `Daftar-Versi-Dokumen_DOC-14.md` (daftar dokumen dan versi) |
@@ -32,6 +32,7 @@
 | 0.8.6 | 17-12-2026 | FR-052: rentang parameter grup CFG-P01–P07 (P07 tarif PPN, sesuai DOC-10). |
 | 0.8.7 | 17-12-2026 | Indeks FR-PU-003 (P0), 004, 006 (dua tingkat), 007 (1161); BR-010 dan Q-010 (pattern ditetapkan); BR-019 pengecualian DBO (DOC-14 §3.68). |
 | 0.8.8 | 17-12-2026 | BR-019: persetujuan DBO lewat modul workflow DOC-24 (DOC-14 §3.70). |
+| 0.8.9 | 18-12-2026 | Q-011 ditandai terjawab oleh CFG-B08 (DOC-14 §3.75). |
 
 > Dokumen ini adalah baseline kebutuhan, bukan pernyataan kepatuhan terhadap standar akuntansi atau implementasi ERPNext. Yurisdiksi, standar akuntansi, kebijakan perusahaan, dan keputusan arsitektur yang belum diketahui ditandai sebagai **Asumsi** atau **Pertanyaan terbuka**.
 
@@ -600,7 +601,7 @@ Respons Accounting setidaknya memuat:
 | Q-008 | **Sebagian terjawab (D-01):** nilai dimensi berasal dari master yang telah didefinisikan dan satu baris memiliki satu nilai per dimensi (BR-015). Sisa: daftar dimensi awal, master yang boleh dirujuk, dan batas jumlah dimensi aktif. | Menentukan model konfigurasi, referential integrity, dan pelaporan. |
 | Q-009 | **Terjawab (D-ORG-09):** COA grup seragam untuk semua PT, dengan akun lokal yang wajib dipetakan ke akun grup. PT baru disalin dari template grup (FR-049). | Menentukan provisioning, governance, dan konsolidasi. |
 | Q-010 | **Terjawab (QD-005):** pola ERPNext/Odoo — series per Company + tipe voucher, reset per fiscal year/bulan, nomor diberikan saat posting tanpa celah (BR-010, FR-039). Default pattern per tipe voucher, termasuk reversal (`RV`), ditetapkan 7 Des 2026 (CFG-G04). | Menentukan numbering service dan audit. |
-| Q-011 | Apakah transaksi bertanggal mundur diperbolehkan? Siapa yang dapat mengubah tanggal posting, dan bagaimana backdating setelah tutup buku? | Menentukan kontrol periode dan audit. |
+| Q-011 | **Terjawab (CFG-B08, 7 Des 2026, penerapan usulan):** backdating dalam periode OPEN diizinkan dengan peringatan. Pertanyaan semula: apakah transaksi bertanggal mundur diperbolehkan? Siapa yang dapat mengubah tanggal posting, dan bagaimana backdating setelah tutup buku? | Menentukan kontrol periode dan audit. |
 | Q-012 | **Sebagian terjawab:** laporan manajemen multi-Company dibutuhkan (FR-043). Eliminasi tidak di fase pertama (D-ORG-04), penanda antar-PT dicatat sejak awal (FR-048). Sisa: kapan eliminasi dan currency translation dibutuhkan. | Menentukan struktur grup dan proses closing tambahan. |
 | Q-013 | Berapa target tenant, Company per tenant, transaksi harian, puncak posting, ukuran GL, dan SLA? | Menentukan kapasitas, performa, strategi partitioning, dan target NFR final. |
 | Q-014 | Berapa RPO/RTO, retensi audit/lampiran, dan kewajiban ekspor/penghapusan data? | Menentukan backup, disaster recovery, serta lifecycle data. |

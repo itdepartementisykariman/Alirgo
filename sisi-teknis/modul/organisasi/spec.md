@@ -44,7 +44,7 @@
 | `org.manage` | Kelola struktur organisasi (BU, Project, sub-project) dan masa berlakunya | `FIN_ADMIN` |
 | `pt_assignment.manage` | Kelola penugasan PT ke project | `FIN_ADMIN` |
 | `pt.initiate` | Menginisiasi Company PT baru dari template grup | `FIN_ADMIN` |
-| `group_param.manage` | Kelola parameter grup CFG-P01–P07 | `FIN_ADMIN` [⚠5](terbuka.md#3-pertentangan-antar-dokumen) |
+| `group_param.manage` | Kelola parameter grup CFG-P01–P07 | `FIN_ADMIN` (DOC-25 K8) |
 
 Server memeriksa **permission**, bukan nama role. [⚠9](terbuka.md#3-pertentangan-antar-dokumen)
 

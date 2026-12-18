@@ -14,7 +14,7 @@
 
 | Bagian | Status | Catatan |
 |---|---|---|
-| A. Rekening bank dan skema rekening bersama | Siap dibangun | Daftar project per rekening belum punya tabel ([terbuka 10](terbuka.md#3-pertentangan-antar-dokumen)), dan pemegang haknya belum pasti ([terbuka 7](terbuka.md#3-pertentangan-antar-dokumen)) |
+| A. Rekening bank dan skema rekening bersama | Siap dibangun | Daftar project per rekening belum punya tabel ([terbuka 10](terbuka.md#3-pertentangan-antar-dokumen)) |
 | A. Kas kecil per cabang | **Ditahan** | Menunggu TA-18 ([terbuka 3](terbuka.md#1-keputusan-yang-memblokir)) |
 | B. Pembaca file CSV per bank | **Ditahan** | Belum ada contoh file ([terbuka 1](terbuka.md#1-keputusan-yang-memblokir)) |
 | B. Rekening koran, pencocokan, dan jurnal dari rekening koran | **Sebagian** | Bisa dibangun dengan data uji. Alur draft jurnalnya belum lengkap ([terbuka 16](terbuka.md#4-yang-belum-ada-di-dokumen)) |
@@ -42,11 +42,11 @@
 
 | Permission | Arti | Pemegang default |
 |---|---|---|
-| `bank_account.manage` | Kelola rekening bank PT dan project pemakainya | `FIN_ADMIN` [⚠7](terbuka.md#3-pertentangan-antar-dokumen) |
+| `bank_account.manage` | Kelola rekening bank PT dan project pemakainya | `FIN_ADMIN` (DOC-25 K8) |
 | `bank.statement.import` | Mengimpor rekening koran | `GROUP_TREASURY` |
 | `bank.reconcile` | Mencocokkan mutasi, membuat jurnal dari baris rekening koran, menyiapkan rekonsiliasi | `GROUP_TREASURY` |
 | `bank.reconciliation.sign` | Menandatangani rekonsiliasi bank | `GROUP_TREASURY` |
-| `bank.internal_transfer` | Mencatat pemindahan dana antar-project dalam satu rekening | `ACCOUNTANT` [⚠7](terbuka.md#3-pertentangan-antar-dokumen) |
+| `bank.internal_transfer` | Mencatat pemindahan dana antar-project dalam satu rekening | `ACCOUNTANT` (DOC-25 K8) |
 
 Server memeriksa **permission**, bukan nama role.
 

@@ -5,8 +5,8 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft. Tech stack T1–T4 dan keputusan teknis T5–T7 **Ditetapkan sebagai baseline 7 Des 2026** (dapat ditinjau TSE); butir lain berstatus **Usulan** atau **Perlu konfirmasi** sesuai penanda di setiap bagian |
-| Versi | 0.5.1 |
-| Tanggal | 17 Desember 2026 |
+| Versi | 0.5.2 |
+| Tanggal | 18 Desember 2026 |
 | Penyusun | System Analyst |
 | Pembaca | Technical Solution Engineer, Tech Lead, Engineering Manager, tim developer (4 fullstack, §8.3) |
 | Sumber | Daftar dan versi terkini: lihat DOC-14 §1. Sumber utama: [DOC-06](../acuan/erd/Model-Data-Accounting_DOC-06.md), [DOC-09](../acuan/spesifikasi/Spesifikasi-Fungsional_DOC-09.md), [DOC-12](Panduan-Engineering_DOC-12.md), [DOC-13](https://github.com/itdepartementisykariman/Alirgo/blob/amal-business-proses/sisi-bisnis/acuan/kebutuhan/Struktur-Organisasi_DOC-13.md), [DOC-16](../acuan/mockup/Penyelarasan-Mockup_DOC-16.md), DOC-18–DOC-26 (modul operasional, master data, ERD operasional, glosarium, peta menu, review Finance, rancangan workflow, telaah gap wadah, notulen Procurement 15 Des 2026), `Mockup-Organisasi-dan-Accounting.html`, `ERD-Viewer.html`. Bagan struktur `isykariman_org_structure_v3.png` (folder `reference/`) **tidak ada di repositori ini**; minta ke System Analyst |
@@ -543,7 +543,7 @@ Pilihan di dalam baseline yang belum diambil. Status semua butir: **Perlu konfir
 | Laporan grup membebani database transaksi | Posting melambat | Tabel ringkasan + read replica; batas lag replika §12.1 butir 3 |
 | Struktur organisasi berubah di tengah tahun | Laporan historis tidak konsisten | Penugasan dan induk dengan tanggal berlaku; GL tidak diubah |
 | Data struktur belum final (nama ganda, K1 dengan dua induk; daftar resmi PT dan cabang, DOC-25 TA-13; Master Cabang/Unit Bisnis, HD-08) | Migrasi ulang data master; dimensi Cabang tidak dapat dikunci sebelum go-live | Selesaikan OQ-IKG sebelum Fase 1 berakhir; selesaikan Master Cabang (HD-08) sebelum M6; TA-17 ditutup 17 Des 2026 |
-| Rancangan yang belum disetujui terlanjur dibangun sebagai aturan final (modul workflow DOC-24, entitas DOC-20 §4.6A, dokumen pembentuk jurnal Voucher Pengeluaran) | Bongkar ulang skema dan logika persetujuan/posting | Bangun di balik antarmuka layanan; jangan buat DDL entitas usulan sebelum dikonfirmasi; catat di PR setiap pemakaian default usulan (DOC-12 §11) |
+| Rancangan yang belum disetujui terlanjur dibangun sebagai aturan final (rincian tabel dan layar modul workflow DOC-24, yang pilihan modulnya sudah ditetapkan lewat ADR-007/K5; entitas DOC-20 §4.6A; dokumen pembentuk jurnal Voucher Pengeluaran) | Bongkar ulang skema dan logika persetujuan/posting | Bangun di balik antarmuka layanan; jangan buat DDL entitas usulan sebelum dikonfirmasi; catat di PR setiap pemakaian default usulan (DOC-12 §11) |
 | Kontensi buku stok: banyak dokumen bersamaan pada item + gudang + project yang sama | Posting stok lambat, timeout, atau deadlock | Kunci baris STOCK_BALANCE `FOR UPDATE` diurutkan per `(item_id, warehouse_id, project_id)` dalam urutan lock baku §6.1; transaksi posting pendek (tanpa I/O eksternal); retry otomatis untuk deadlock/serialization failure dengan `idempotency_key`; uji beban 50 DN paralel (NFR-OPS-01) dan submit ≤ 50 baris p95 < 2 detik (NFR-OPS-06) |
 | Repost mundur tanggal: transaksi backdate atau pembatalan memicu hitung ulang ribuan SLE | Antrean menumpuk; laporan stok dan HPP sementara belum final; beban DB naik | Repost asinkron lewat job queue (T5), satu permintaan aktif per kunci valuasi dengan penggabungan; batas mundur CFG-ST07 (lebih lama butuh permission `stock.backdate`) dan periode yang tertutup; status repost tampil di laporan (NFR-OPS-12); selisih GL lewat voucher penyesuaian; target 5.000 SLE < 5 menit (NFR-OPS-05, target **Perlu konfirmasi**) |
 | Selisih nilai persediaan (buku stok) vs saldo GL akun persediaan (contoh 1150) | Neraca tidak dapat dipercaya; temuan audit | SLE, STOCK_BALANCE, dan voucher GL di-commit dalam satu transaksi (NFR-OPS-02); laporan rekonsiliasi nilai persediaan vs GL per PT × akun × project (FR-IN-008, SCR-55) dengan target selisih = 0 (NFR-OPS-04). **Rekomendasi:** akun persediaan dibatasi hanya untuk posting dari dokumen stok (bukan jurnal manual), rekonsiliasi dijalankan harian dan saat tutup periode, dan tutup periode diblokir bila repost masih berjalan |
@@ -578,7 +578,7 @@ Pilihan di dalam baseline yang belum diambil. Status semua butir: **Perlu konfir
 | `Kebutuhan-Sistem-Accounting_DOC-02.md` (DOC-02) | FR, NFR, dan pertanyaan terbuka Q-xxx (mis. Q-014 RPO/RTO dan retensi) |
 | `Daftar-Versi-Dokumen_DOC-14.md` (DOC-14) | Daftar dan versi terkini semua dokumen (§1) |
 | `Usulan-Modul-Workflow_DOC-24.md` (DOC-24) | Rancangan modul workflow (modul dipilih 17 Des 2026, rancangan rinci masih ditinjau) |
-| `Keputusan-dan-Pertanyaan-Terbuka_DOC-25.md` (DOC-25) | Keputusan 16–17 Des 2026 (A, B, K1–K23): dimensi standar (A4), cabang (B4), alokasi antar-PT (B2), non-PO (B6), lingkup go-live (K1–K4), status COA usulan, TA-xx, HD-xx |
+| `Keputusan-dan-Pertanyaan-Terbuka_DOC-25.md` (DOC-25) | Keputusan 16–17 Des 2026 (A, B, K1–K24): dimensi standar (A4), cabang (B4), alokasi antar-PT (B2), non-PO (B6), lingkup go-live (K1–K4), status COA usulan, TA-xx, HD-xx |
 | `Notulen-Procurement-15-Des-2026_DOC-26.md` (DOC-26) | Notulen Procurement 15 Des 2026: PO dua tingkat, SPK, Voucher Pengeluaran, OQ-PRC |
 
 ---
@@ -597,3 +597,4 @@ Pilihan di dalam baseline yang belum diambil. Status semua butir: **Perlu konfir
 | 0.4.2 | 17 Desember 2026 | Rekonsiliasi bank satu tanda tangan Treasury Grup, penyiap ≠ penanda tangan (SOD-09) (DOC-14 §3.69). |
 | 0.5 | 17 Desember 2026 | Modul workflow dipilih (P, §4.3, tahap 2); Unit Bisnis = node BU; penerimaan properti sementara (usulan) (DOC-14 §3.70). |
 | 0.5.1 | 17 Desember 2026 | Penerimaan properti sementara (DOC-25 K19) diputuskan (DOC-14 §3.71). |
+| 0.5.2 | 18 Desember 2026 | Rujukan DOC-25 mencakup K24; risiko rancangan belum disetujui mencatat bahwa modul workflow sudah dipilih (ADR-007) (DOC-14 §3.75). |

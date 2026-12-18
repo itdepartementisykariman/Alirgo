@@ -56,7 +56,7 @@ Nomor yang tidak ada di tabel sudah dikoreksi di dokumen acuan pada 17 Des 2026 
 |---|---|---|
 | 11 | Pilihan backdating "Tolak lebih dari N hari" (CFG-B08) tidak punya tempat menyimpan N. Kode nilai `backdating_policy` juga belum ditentukan | `ALLOW`, `WARN`, `REJECT_AFTER_DAYS`, ditambah kolom `backdating_max_days` |
 | 13 | Pesan yang tidak cocok atau belum ada:<br>• ACC-VAL-002 dipakai untuk fiscal year tumpang tindih, tetapi teksnya tentang tanggal posting<br>• ACC-VAL-019 berbunyi "sudah dipakai di Company ini", padahal kode Company unik per tenant<br>• Belum ada kode untuk aktivasi tanpa fiscal year, aktivasi tanpa Cost Center default, dan penolakan SOD-05 | Minta kode baru ke System Analyst. Jangan membuat kode sendiri |
-| 14 | Kolom NPWP (`COMPANY.tax_id`) ada di DOC-06, tetapi tidak ada di daftar field SCR-02. Formatnya sudah ditetapkan 16 digit (OQ-OPS-11, ditutup 16 Des 2026), tetapi DOC-09 FD-23 masih menulis **Perlu konfirmasi** | Tampilkan sebagai field opsional 16 digit |
+| 14 | Kolom NPWP (`COMPANY.tax_id`) ada di DOC-06, tetapi tidak ada di daftar field SCR-02. Formatnya sudah ditetapkan 16 digit (OQ-OPS-11, DOC-25 A6) dan sudah tertulis di DOC-09 FD-23 | Tampilkan sebagai field opsional 16 digit |
 | 15 | Siapa dan kapan Company boleh diubah ke `INACTIVE`, dan apakah bisa diaktifkan lagi | Jangan buat tombolnya dulu |
 | 16 | Fiscal year hanya boleh ditutup bila semua periodenya `CLOSED` (DOC-09 R-14.5). Fiturnya baru dibangun di [tutup-buku](../tutup-buku/spec.md), M7 | Di M1 statusnya selalu `OPEN` |
 | 17 | Role kustom boleh dipakai (CFG-J01), tetapi cara membuat role dan mengubah permission-nya belum ditulis | Pakai role default dulu |
@@ -69,5 +69,8 @@ Nomor yang tidak ada di tabel sudah dikoreksi di dokumen acuan pada 17 Des 2026 
 | Pustaka komponen UI: Ant Design, MUI, atau design system yang sudah ada | M0 | DOC-17 §11.1 no. 2 |
 | Komponen grid: TanStack Table atau AG Grid | M1, paling lambat sebelum form voucher M3 | DOC-17 §11.1 no. 3 |
 | Job queue: pg-boss atau Graphile Worker | M1 | DOC-17 §11.1 no. 1 |
+| CI/CD: GitHub Actions atau GitLab CI, mengikuti tempat repositori kode | M0 | DOC-17 §11.1 no. 4 |
+| Penyedia dan region cloud, termasuk object storage dan Keycloak terkelola | M0 untuk object storage, sebelum go-live untuk region production | DOC-17 §11.1 no. 5 |
+| Metode MFA (mis. TOTP atau WebAuthn) dan daftar role yang wajib MFA | Go-live, diuji di UAT | DOC-17 §9.1 no. 4 |
 
 Bila sebuah butir sudah diputuskan, perbarui `spec.md` atau `data.md`, lalu hapus barisnya dari sini. Riwayatnya tersimpan di Git.

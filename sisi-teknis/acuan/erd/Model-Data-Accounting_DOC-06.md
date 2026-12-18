@@ -5,8 +5,8 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft untuk review Architecture, Finance, dan Engineering |
-| Versi | 0.8.5 |
-| Tanggal | 17 Desember 2026 |
+| Versi | 0.8.6 |
+| Tanggal | 18 Desember 2026 |
 | Tingkat model | Logis; target DBMS PostgreSQL — **Ditetapkan (7 Des 2026, penerapan usulan)**, Solution Blueprint T2 |
 | Sumber | `Kebutuhan-Sistem-Accounting_DOC-02.md` (§4, §7, §8), `Kebutuhan-Bisnis_DOC-01.md`, `Alur-Proses-Lama-dan-Baru_DOC-05.md`, `User-Story-dan-Kriteria-Uji_DOC-03.md`, `Matriks-Keterlacakan_DOC-04.md`, `Struktur-Organisasi_DOC-13.md` (struktur organisasi berjenjang, rekening bank, rekonsiliasi) |
 | Referensi pola | ERPNext (Company default accounts, Accounting Dimension, Accounting Dimension Filter, Naming Series, System Settings precision, round-off account) dan Odoo (sequence per journal, penomoran saat posting, reset per periode) |
@@ -31,6 +31,7 @@
 | 0.8.3 | 17-12-2026 | Audit arsitektur: nama PK yang bentrok diganti (MC-11: CLOSE_CHECKLIST_TEMPLATE/ITEM, JOURNAL_TEMPLATE, USER_ROLE_ASSIGNMENT, PT_PROJECT_ASSIGNMENT, VOUCHER_STATUS_HISTORY, ORG_UNIT_PARENT_HISTORY, PLATFORM_AUDIT_EVENT, PERIOD_STATUS_EVENT) beserta FK-nya; MC-12 kolom dimensi `project` vs `project_id`; tabel area subjek melengkapi COMPANY_DEFAULT_ACCOUNT, ORG_UNIT_PARENT_HISTORY, JOURNAL_TEMPLATE, JOURNAL_TEMPLATE_LINE. GROUP_PARAMETER: CFG-P01–P07. |
 | 0.8.4 | 17-12-2026 | Status COMPANY (+DRAFT) dan ORG_UNIT (ACTIVE/INACTIVE); indeks dimensi di luar transaksi; D-01b, QD-005, QD-011, QD-013, dan batas round-off ditutup sesuai keputusan 7 Des 2026; DR-018 dan scope ORG_UNIT memuat pengecualian DBO; `setup.manage`; RP-003 diperbaiki agar tabel terbaca (DOC-14 §3.68). |
 | 0.8.5 | 17-12-2026 | ACCOUNTING_POLICY + `write_off_limit`, `unidentified_receipt_days`, `payment_request_cutoff` (CFG-B13–B15); QD-021 ditutup; rujukan OQ-WF-01 (DOC-14 §3.70). |
+| 0.8.6 | 18-12-2026 | QD-022 ditutup (DOC-25 A2); `APPROVAL_*` di §5.4 dan tabel area subjek ditandai tidak dibangun (K5). Struktur diagram tidak berubah (DOC-14 §3.75). |
 
 > ERD ini menurunkan model data konseptual pada spesifikasi sistem §8 menjadi entitas, atribut, kunci, kardinalitas, dan kendala integritas. Keputusan yang masih terbuka ditandai **Perlu konfirmasi**. Kolom yang bergantung pada keputusan terbuka (misalnya multi-currency) dimodelkan sebagai *nullable/reserved*.
 
@@ -665,6 +666,8 @@ flowchart TD
 | Ekuitas per project | Modal yang ditempatkan PT di project dicatat ke sub-akun modal bertanda project (D-ORG-09, OQ-ORG-10). Tidak ada entitas tambahan. |
 
 ### 5.4 SA-4 Voucher, penomoran, approval, dan lampiran
+
+> **Tidak dibangun (17 Des 2026, DOC-25 K5, ADR-007):** `APPROVAL_RULE`, `APPROVAL_REQUEST`, dan `APPROVAL_ACTION` di diagram ini digantikan modul workflow DOC-24 (tabel `WORKFLOW_*`, DOC-24 §11). Entitas ini masih digambar sampai `WORKFLOW_*` dimasukkan ke ERD; jangan buat DDL-nya.
 
 ```mermaid
 erDiagram
@@ -1545,7 +1548,7 @@ Catatan kinerja: penguncian baris counter menserialisasi posting per series per 
 | Voucher | VOUCHER, VOUCHER_TYPE, NUMBERING_SERIES, NUMBERING_SEQUENCE, VOUCHER_STATUS_HISTORY | Penomoran ERPNext/Odoo (QD-005) |
 | Voucher Line | VOUCHER_LINE | Kolom dimensi dinamis; baris round-off |
 | GL Entry | POSTING_BATCH, GL_ENTRY, ACCOUNT_BALANCE (opsional) | Batch posting atomik/idempotent |
-| Approval Action | APPROVAL_RULE, APPROVAL_REQUEST, APPROVAL_ACTION | Routing approval (FR-022) |
+| Approval Action | APPROVAL_RULE, APPROVAL_REQUEST, APPROVAL_ACTION | Routing approval (FR-022). **Tidak dibangun**: digantikan `WORKFLOW_*` DOC-24 (K5) |
 | Audit Event | AUDIT_EVENT, platform.PLATFORM_AUDIT_EVENT, platform.SUPPORT_ACCESS_SESSION | Audit tenant vs platform dipisah |
 | Integration Message | SOURCE_SYSTEM, INTEGRATION_MESSAGE, INTEGRATION_ATTEMPT, RECONCILIATION_*, platform.INTEGRATION_QUARANTINE | Karantina tanpa tenant di platform |
 | *(baru)* | ATTACHMENT, VOUCHER_COMMENT, OPENING_BALANCE_IMPORT*, REPORT_* | FR-023, FR-026, FR-029, FR-032 |
@@ -1650,7 +1653,7 @@ Seluruh FR P0 memiliki entitas pendukung. FR-001/FR-003 dan NFR-001 juga membutu
 | QD-019 | Kepemilikan Sales Invoice, Purchase Invoice, Payment Entry (Accounting atau modul Sales/Purchase) (OQ-IKG-06) | VOUCHER, INTEGRATION_MESSAGE, SOURCE_SYSTEM | **Closed** v0.6 — Ditetapkan (7 Des 2026, penerapan usulan), D-OPS-07: SI/PI/PE milik Accounting; dokumen sumber membentuk VOUCHER (FD-17). Model dokumen ada di DOC-20 SA-18 (§5.0a) |
 | QD-020 | Perlukah subtotal laporan per kelompok bekas Sub BU (OQ-IKG-10), dan apakah sub-project tetap dipakai (OQ-IKG-11)? | ORG_UNIT, ORG_UNIT_CLOSURE | **Closed** v0.6 — Ditetapkan (7 Des 2026, penerapan usulan): tanpa subtotal per kelompok bekas Sub BU; atribut `project_group` **tidak dibuat** (OQ-IKG-10). Sub-project tetap dipakai (`is_sub_project`, D-ORG-12; OQ-IKG-11) |
 | QD-021 | Perlukah akun Write Off (penghapusan sisa tagihan kecil di Payment Entry), dan kode berapa di COA tunggal? Sampai diputuskan, peran `WRITE_OFF` tidak wajib dan write-off tidak tersedia. | COMPANY_DEFAULT_ACCOUNT, ACCOUNT | **Closed** v0.8.5 — akun diperlukan (5250, kode usulan, DOC-25 A3). Batas tanpa persetujuan = CFG-B13, nilainya diisi Finance setelah fase development (DOC-25 K17) |
-| QD-022 | Akun default pendapatan dan beban (template: 4130 dan 5120, penjualan barang) cocok untuk semua PT? PT jasa atau proyek mungkin perlu 4110/4120 dan 5110 sebagai default. | COMPANY_DEFAULT_ACCOUNT | Baru — **Perlu konfirmasi** |
+| QD-022 | Akun default pendapatan dan beban (template: 4130 dan 5120, penjualan barang) cocok untuk semua PT? PT jasa atau proyek mungkin perlu 4110/4120 dan 5110 sebagai default. | COMPANY_DEFAULT_ACCOUNT | **Closed** v0.8.6 — satu default per PT, diisi Accounting sesuai jenis usaha PT (DOC-25 A2). Default per Item Group tetap usulan pengembangan |
 | QD-009 | Pemilik master dimensi eksternal dan daftar master yang boleh menjadi `reference_entity` | DIMENSION_DEFINITION | Open |
 | QD-010 | Retensi audit, lampiran, payload integrasi, file ekspor | AUDIT_EVENT, ATTACHMENT, INTEGRATION_MESSAGE, REPORT_EXPORT_JOB | Open (Q-014) |
 | QD-011 | Mapping P&L/BS cukup dari `root_type` COA? | REPORT_* | **Closed** (7 Des 2026, FDD-08): ya, dari hierarki COA; Definisi Laporan kustom (SCR-26) P1 |

@@ -20,7 +20,7 @@ Semua yang belum pasti di modul ini. Butir yang harus dijawab Finance dan Manaje
 
 | Bagian | Butuh | Tersedia di |
 |---|---|---|
-| Status PENDING_APPROVAL dan REJECTED | Persetujuan voucher | M4, dan modelnya masih ditahan ([terbuka voucher](../voucher/terbuka.md#1-keputusan-yang-memblokir)) |
+| Status PENDING_APPROVAL dan REJECTED | Persetujuan voucher | M4. Modelnya sudah ditetapkan: modul workflow ([ADR-007](../../keputusan/ADR-007_Model-Persetujuan.md), DOC-25 K5); tabel `WORKFLOW_*` belum masuk ERD ([terbuka voucher](../voucher/terbuka.md#1-keputusan-yang-memblokir)) |
 | Jurnal Sales Invoice, Purchase Invoice, Payment Entry | FD-33 | Tidak punya milestone sendiri di DOC-12 §9. DOC-17 §10 mengusulkan dasarnya dibangun di Fase 4 |
 
 **Default sementara:** uji M8 dengan tipe voucher tanpa persetujuan, yaitu default untuk tipe modul operasional (CFG-G02).
