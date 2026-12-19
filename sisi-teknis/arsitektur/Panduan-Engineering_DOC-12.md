@@ -5,7 +5,7 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft untuk serah terima ke tim Fullstack Engineering |
-| Versi | 0.10.4 |
+| Versi | 0.10.5 |
 | Tanggal | 19 Desember 2026 |
 | Pembaca | Fullstack engineer (frontend, backend, DevOps) |
 | Sumber | Versi setiap dokumen: DOC-14 §1 (register). Dokumen sumber: DOC-01–DOC-11, DOC-13, DOC-17–DOC-23, DOC-25 (keputusan dan pertanyaan terbaru), DOC-26 (meeting Procurement); DOC-24 (modul workflow) masih **usulan**. Bagan struktur organisasi terkini tidak ada di repositori; minta ke System Analyst. |
@@ -533,6 +533,8 @@ Diperbarui 17 Des 2026 dari audit arsitektur dan DOC-25 §7. Kolom "Memblokir" m
 
 Diputuskan 16 Des 2026 (DOC-25 K1): pencatatan dan setoran PPh/BPJS oleh sistem (utang dicatat jurnal manual, setoran lewat non-PO), Master Kontrak (go-live memakai field teks nomor kontrak + periode), modul unit properti/PPJB/jadwal angsuran, register aset tetap dan penyusutan otomatis (saldo awal aset diimpor sebagai saldo GL, penyusutan dijurnal manual).
 
+Diputuskan 19 Des 2026 (DOC-25 K29): sampai go-live hanya Finance & Accounting, Procurement, Sales, dan Inventory untuk Isykariman. Jangan membangun core khusus fitur produk untuk lini bisnis lain sebelum go-live: aktivasi modul per tenant dan paket langganan, master karyawan terpisah dari user login, model kontak umum untuk lead dan member, modul Project (tugas, timesheet, progres), aplikasi POS, modul HR/payroll, CRM, dan manufaktur. Core platform dan core bisnis yang dipakai keempat modul tetap dibangun sesuai §9. Tidak ikut ditunda: `CONTACT` pelanggan dan pemasok, project sebagai `ORG_UNIT` dan dimensi wajib, kontrol RAB per project (DOC-25 K21), dan integrasi di DOC-01 §10. Semua aturan emas tetap berlaku, termasuk aturan 11 (seimbang per project). Biaya menambah core produk setelah go-live ditekan oleh aturan yang sudah ada: batas modul (DOC-17 P1), aturan emas 20 dan 22.
+
 ### 11.2 Arsitektur dan model data
 
 | ID | Pertanyaan | Memblokir | Pemilik |
@@ -656,3 +658,4 @@ Bila sebuah keputusan belum ada saat dibutuhkan, implementasikan usulan default 
 | 0.10.2 | 17 Desember 2026 | §11: uang muka pelanggan ditunda, tidak memblokir go-live (DOC-14 §3.72). |
 | 0.10.3 | 18 Desember 2026 | §2 dimensi standar dan §11 HD-08 ditutup: cabang = sub-project (DOC-25 K27; DOC-14 §3.77). |
 | 0.10.4 | 19 Desember 2026 | Isolasi tenant: satu database per tenant + `erp_master` (DOC-25 K28; DOC-14 §3.79). §1, §2 Locale, §3.1 diagram, §3.2 (D-02 diganti, T1, T2, T5, T7, FD-42), aturan emas 1–2, §6.1, §5 peta modul, §6.2 diagram, §6.3, §6.4, §6.6, §8 (provisioning, migrasi, pool, backup, kapasitas), M0, checklist PR. |
+| 0.10.5 | 19 Desember 2026 | §11.1: lingkup sampai go-live hanya F&A, Procurement, Sales, Inventory; core fitur produk lini bisnis lain tidak dibangun sebelum go-live (DOC-25 K29; DOC-14 §3.80). |
