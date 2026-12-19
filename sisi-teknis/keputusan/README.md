@@ -11,7 +11,7 @@ Satu file untuk setiap keputusan besar (ADR). Baca yang terkait sebelum mengubah
 | [ADR-005](ADR-005_Pembulatan-dan-Penomoran.md) | Pembulatan dari setup awal, nomor voucher saat posting | **Ditetapkan** |
 | [ADR-006](ADR-006_Persediaan-Perpetual.md) | Persediaan perpetual dan rata-rata bergerak | **Ditetapkan** |
 | [ADR-007](ADR-007_Model-Persetujuan.md) | Model persetujuan dokumen | **Ditetapkan** |
-| [ADR-008](ADR-008_Login-dan-IAM.md) | Login dan pengelolaan identitas | **Perlu diputuskan** |
+| [ADR-008](ADR-008_Login-dan-IAM.md) | Login dan pengelolaan identitas | **Perlu diputuskan** oleh tim developer |
 
 ## Cara memakai
 

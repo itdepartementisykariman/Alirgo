@@ -6,9 +6,9 @@ Semua yang belum pasti di modul ini. Butir yang harus dijawab Finance dan Manaje
 
 | No | Pertanyaan | Yang tertahan | Perlu sebelum | Pemilik |
 |---|---|---|---|---|
-| 2 | ([ADR-008](../../keputusan/ADR-008_Login-dan-IAM.md)) Apakah platform IAM sudah ada? Bila tidak, baseline-nya Keycloak: di mana dijalankan dan siapa yang mengoperasikan? (AD-005, DOC-17 §9.1 no. 1) | Login | M1 | Engineering Lead + Platform |
-| 3 | Tenant dibaca dari token dengan cara apa: satu realm per tenant, atau satu realm dengan claim tenant? (DOC-17 §9.1 no. 2) | Middleware tenant | M0–M1 | Tech Lead + Platform *(usulan)* |
-| 4 | User baru masuk lewat undangan, sinkronisasi, atau manual? (DOC-17 §9.1 no. 3) | Pembuatan user di SCR-23 | M1 | Tech Lead *(usulan)* |
+| 2 | ([ADR-008](../../keputusan/ADR-008_Login-dan-IAM.md)) Apakah platform IAM sudah ada? Bila tidak, baseline-nya Keycloak: di mana dijalankan dan siapa yang mengoperasikan? (AD-005, DOC-17 §9.1 no. 1) | Login | M1 | Tim developer (Engineering Lead + Platform); data dari IT Isykariman. Masukan SA di ADR-008 |
+| 3 | Tenant dibaca dari token dengan cara apa: satu realm per tenant, atau satu realm dengan claim tenant? (DOC-17 §9.1 no. 2) | Middleware tenant | M0–M1 | Tim developer. Masukan SA: realm per tenant (ADR-008) |
+| 4 | User baru masuk lewat undangan, sinkronisasi, atau manual? (DOC-17 §9.1 no. 3) | Pembuatan user di SCR-23 | M1 | Tim developer. Masukan SA: undangan (ADR-008) |
 
 Perbandingan lengkapnya ada di ADR-001.
 
