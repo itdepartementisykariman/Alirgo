@@ -4,7 +4,7 @@ Satu file untuk setiap keputusan besar (ADR). Baca yang terkait sebelum mengubah
 
 | ADR | Keputusan | Status |
 |---|---|---|
-| [ADR-001](ADR-001_Isolasi-Tenant.md) | Isolasi data antar-tenant | **Perlu diputuskan** |
+| [ADR-001](ADR-001_Isolasi-Tenant.md) | Isolasi data antar-tenant | **Ditetapkan** 19 Des 2026: satu database per tenant |
 | [ADR-002](ADR-002_Monolith-dan-Tech-Stack.md) | Monolith sendiri dan tech stack | **Ditetapkan** |
 | [ADR-003](ADR-003_PT-sebagai-Company.md) | PT sebagai Company, BU dan Project sebagai struktur manajemen | **Ditetapkan** |
 | [ADR-004](ADR-004_Dimensi-sebagai-Kolom.md) | Accounting Dimension disimpan sebagai kolom | **Ditetapkan** |
@@ -42,7 +42,7 @@ Sumber: [DOC-17](../arsitektur/Blueprint-dan-Tech-Stack_DOC-17.md) §11.
 | Kode | Keputusan | Status | ADR |
 |---|---|---|---|
 | D-01 | Penyimpanan Accounting Dimension | Ditetapkan | [ADR-004](ADR-004_Dimensi-sebagai-Kolom.md) |
-| D-02 | Isolasi tenant | **Dipertentangkan ADR-001** | [ADR-001](ADR-001_Isolasi-Tenant.md) |
+| D-02 | Isolasi tenant | **Diganti ADR-001** (DOC-25 K28) | [ADR-001](ADR-001_Isolasi-Tenant.md) |
 | D-03 | Saldo untuk laporan | Ditetapkan | [ADR-005](ADR-005_Pembulatan-dan-Penomoran.md) |
 | D-04 | Representasi hierarki | Usulan |  |
 | D-05 | Waktu penomoran | Ditetapkan | [ADR-005](ADR-005_Pembulatan-dan-Penomoran.md) |

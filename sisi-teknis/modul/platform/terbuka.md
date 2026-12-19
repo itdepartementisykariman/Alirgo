@@ -9,7 +9,7 @@ Pilihan schema atau database per tenant (ADR-001) dan IAM dicatat di [Fondasi](.
 | No | Pertanyaan | Yang tertahan | Perlu sebelum | Pemilik |
 |---|---|---|---|---|
 | 1 | Berapa lama jejak audit dan lampiran disimpan, dan apakah ada kewajiban ekspor atau penghapusan data? (Q-014, QD-010, CFG-N05). Belum ada nilai usulan (DOC-12 §3.3) | Pengarsipan `AUDIT_EVENT` dan `PLATFORM_AUDIT_EVENT`, uji NFR-012. Audit writer tidak tertahan: simpan semua, jangan buat job penghapusan | Go-live | Platform/Security |
-| 2 | Berapa target jumlah tenant per database, dan apa yang dilakukan bila terlampaui? (QD-014) | Perhitungan kapasitas dan lama migrasi per schema. Kode M0 tidak tertahan, karena seluruh grup berada dalam satu tenant (AD-009) | M0 (kapasitas) | Platform |
+| 2 | Berapa database tenant per server PostgreSQL, dan batas koneksi per database? (QD-014; sejak ADR-001 satu tenant = satu database) | Perhitungan kapasitas, ukuran pool per database (DOC-06 MT-05), dan lama migrasi ke semua database. Kode M0 tidak tertahan, karena seluruh grup berada dalam satu tenant (AD-009) | M0 (kapasitas) | Platform |
 | 3 | Master mana yang perlu nama dalam dua bahasa? (FR-064, R-42.9) | `TRANSLATION` (P1) | P1, setelah M12 | Finance |
 
 ## 2. Ketergantungan antar-milestone

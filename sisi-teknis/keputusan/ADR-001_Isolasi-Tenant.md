@@ -2,9 +2,18 @@
 
 | | |
 |---|---|
-| Status | **Perlu diputuskan.** Dua dokumen yang ada bertentangan |
-| Menahan | M0 (middleware tenant, migrasi, pembuatan tenant) |
-| Yang memutuskan | Belum ditetapkan |
+| Status | **Ditetapkan** 19 Des 2026: **Pilihan B**, satu database per tenant ditambah database pusat `erp_master` |
+| Sumber | ADR-001 di branch `miftah_branch` repo ERP_Architectures, `DOC/ADR-001_Database-per-Tenant.md` (commit `a44b369`, 16 Des 2026), status "DISETUJUI & WAJIB DITERAPKAN" |
+| Yang memutuskan | Miftahullafid (Konsultan Senior); dicatat System Analyst di DOC-25 K28 |
+| Aturan yang berlaku | [DOC-06](../acuan/erd/Model-Data-Accounting_DOC-06.md) §3, MT-01–MT-10 |
+
+## Keputusan
+
+Pilihan B dipakai. Setiap tenant punya database sendiri (`tenant_<kode>_db`). Database `erp_master` menyimpan registri tenant, rute database, domain, serta log provisioning dan migrasi. Tenant baru dibuat dari database template `erp_tenant_template`. Katalog global disalin ke setiap database tenant. Penamaan tabel `erp_master` mengikuti skema minimal ADR sumber: `TENANTS`, `TENANT_DB_ROUTES`, `TENANT_DOMAINS`, `PROVISIONING_AND_MIGRATION_LOGS`.
+
+Alasan: ERP ini dijual ke grup perusahaan lain. Pemisahan fisik, backup dan restore per pelanggan, dan pemindahan pelanggan ke server sendiri lebih mudah. Pola yang sama dipakai ERPNext/Frappe.
+
+Bagian di bawah ini adalah catatan saat keputusan masih terbuka.
 
 ## Masalah
 

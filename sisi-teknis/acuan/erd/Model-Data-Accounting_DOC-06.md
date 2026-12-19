@@ -5,8 +5,8 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft untuk review Architecture, Finance, dan Engineering |
-| Versi | 0.8.7 |
-| Tanggal | 18 Desember 2026 |
+| Versi | 0.9 |
+| Tanggal | 19 Desember 2026 |
 | Tingkat model | Logis; target DBMS PostgreSQL — **Ditetapkan (7 Des 2026, penerapan usulan)**, Solution Blueprint T2 |
 | Sumber | `Kebutuhan-Sistem-Accounting_DOC-02.md` (§4, §7, §8), `Kebutuhan-Bisnis_DOC-01.md`, `Alur-Proses-Lama-dan-Baru_DOC-05.md`, `User-Story-dan-Kriteria-Uji_DOC-03.md`, `Matriks-Keterlacakan_DOC-04.md`, `Struktur-Organisasi_DOC-13.md` (struktur organisasi berjenjang, rekening bank, rekonsiliasi) |
 | Referensi pola | ERPNext (Company default accounts, Accounting Dimension, Accounting Dimension Filter, Naming Series, System Settings precision, round-off account) dan Odoo (sequence per journal, penomoran saat posting, reset per periode) |
@@ -33,6 +33,7 @@
 | 0.8.5 | 17-12-2026 | ACCOUNTING_POLICY + `write_off_limit`, `unidentified_receipt_days`, `payment_request_cutoff` (CFG-B13–B15); QD-021 ditutup; rujukan OQ-WF-01 (DOC-14 §3.70). |
 | 0.8.6 | 18-12-2026 | QD-022 ditutup (DOC-25 A2); `APPROVAL_*` di §5.4 dan tabel area subjek ditandai tidak dibangun (K5). Struktur diagram tidak berubah (DOC-14 §3.75). |
 | 0.8.7 | 18-12-2026 | MC-12: cabang = sub-project, bukan kolom dimensi (DOC-25 K27; DOC-14 §3.77). |
+| 0.9 | 19-12-2026 | Isolasi tenant: satu database per tenant + `erp_master` (DOC-25 K28, ADR-001 `miftah_branch`). §3 MT-01–MT-06 ditulis ulang, MT-09–MT-10 baru; D-02 diganti; DR-001, risiko, peta tabel. Diagram SA-0 §5.1 belum digambar ulang (DOC-14 §3.78). |
 
 > ERD ini menurunkan model data konseptual pada spesifikasi sistem §8 menjadi entitas, atribut, kunci, kardinalitas, dan kendala integritas. Keputusan yang masih terbuka ditandai **Perlu konfirmasi**. Kolom yang bergantung pada keputusan terbuka (misalnya multi-currency) dimodelkan sebagai *nullable/reserved*.
 
@@ -41,7 +42,7 @@
 ### 1.1 Tujuan
 
 1. Menyediakan model data yang dapat ditelusuri ke FR/BR/NFR untuk baseline P0 dan P1.
-2. Menegakkan batas Tenant–Company (BR-001, BR-002) melalui schema per tenant dan foreign key berbasis Company.
+2. Menegakkan batas Tenant–Company (BR-001, BR-002) melalui database per tenant (DOC-25 K28) dan foreign key berbasis Company.
 3. Mendukung Accounting Dimension yang dapat ditambah melalui konfigurasi tanpa perubahan kode (FR-010).
 4. Menjamin GL immutable, posting atomik/idempotent, penomoran tanpa celah, dan jejak audit (FR-014, FR-019–FR-021, NFR-003, NFR-004).
 
@@ -65,7 +66,7 @@
 | ID | Keputusan stakeholder | Interpretasi pada model | Status |
 |---|---|---|---|
 | D-01 | Dimensi diperlakukan sebagai key unik seperti ERPNext; filter dimensi seperti mencari *tag* ke master yang sudah didefinisikan. | Setiap Accounting Dimension menjadi **satu kolom key** (mis. `project`, `branch`) pada tabel transaksi dan GL. Nilainya adalah key unik record pada master referensi. Kolom dibuat otomatis oleh sistem saat dimensi diaktifkan. Detail §5.3 dan §6. | Ditetapkan |
-| D-02 | Satu database bersama, schema per tenant, pendekatan monolith. | Schema `platform` untuk data lintas tenant; satu schema `tenant_<kode>` per tenant untuk seluruh data bisnis. Konteks tenant ditentukan dari routing schema, bukan dari kolom. Detail §3. | Ditetapkan |
+| D-02 | ~~Satu database bersama, schema per tenant, pendekatan monolith.~~ **Diganti 19 Des 2026 (DOC-25 K28):** satu database per tenant ditambah database pusat `erp_master`; aplikasi tetap monolith (ADR-001, `miftah_branch`). | Detail §3 (MT-01–MT-10). | Diganti |
 | QD-003 | Presisi angka dan aturan pembulatan dibuat sebagai parameter di initial setup. | Entitas ACCOUNTING_SETUP diisi melalui setup wizard dan dikunci setelah posting pertama. Detail §5.2 dan §8. | Ditetapkan |
 | QD-005 | Format dan cakupan nomor voucher seperti Odoo atau ERPNext. | Pola nama ala ERPNext Naming Series + cakupan dan waktu penomoran ala Odoo (per Company + tipe voucher/journal + periode reset, nomor diberikan saat posting). Detail §5.4 dan §9. | Ditetapkan; rincian default **Perlu konfirmasi** |
 | D-ORG-01–D-ORG-09 | Struktur organisasi berjenjang Organisasi → BU → Project → PT (tingkat Sub BU dihapus oleh D-ORG-16). PT badan hukum (rekening dan pajak sendiri), BU/Project unit manajemen. Rekening boleh dipakai banyak project. Rekonsiliasi di tingkat Organisasi. Tanpa eliminasi antar-PT tetapi penanda dicatat. PT dipilih bebas per project. Parameter pemisahan tugas dan peringatan saldo project. (`Struktur-Organisasi_DOC-13.md` §1A) | PT = COMPANY. Hierarki manajemen = ORG_UNIT (SA-10). Project = dimensi wajib dengan `reference_entity = ORG_UNIT`. Rekening dan rekonsiliasi = SA-11. Parameter = GROUP_PARAMETER. Detail §5.10, §5.11, DR-021–DR-025, D-09–D-12. | Ditetapkan (1 Desember 2026) |
@@ -80,28 +81,29 @@
 
 ## 3. Arsitektur penyimpanan multi-tenant (D-02)
 
+> **Diubah 19 Des 2026 (DOC-25 K28):** isolasi tenant memakai **satu database per tenant** ditambah database pusat `erp_master`, mengikuti ADR-001 di branch `miftah_branch` repo ERP_Architectures, `DOC/ADR-001_Database-per-Tenant.md`, commit `a44b369`, Miftahullafid, 16 Des 2026. Menggantikan model lama "satu database, schema per tenant". Penamaan tabel `erp_master` mengikuti skema minimal ADR tersebut (§3): `TENANTS`, `TENANT_DB_ROUTES`, `TENANT_DOMAINS`, `PROVISIONING_AND_MIGRATION_LOGS`. Entitas SA-0 di §5.1 (`TENANT`, `SCHEMA_MIGRATION_STATUS`, schema `platform`) belum digambar ulang: `TENANT` setara `TENANTS`, dan `SCHEMA_MIGRATION_STATUS` setara `TENANTS.schema_version` ditambah log migrasi.
+
 ```mermaid
 flowchart LR
-    subgraph DB[Satu database PostgreSQL]
-        P[(schema platform<br/>TENANT, PERMISSION, CURRENCY, LOCALE,<br/>SUPPORT_ACCESS_SESSION,<br/>PLATFORM_AUDIT_EVENT,<br/>INTEGRATION_QUARANTINE,<br/>SCHEMA_MIGRATION_STATUS)]
-        A[(schema tenant_a<br/>seluruh data bisnis tenant A)]
-        B[(schema tenant_b<br/>seluruh data bisnis tenant B)]
-    end
-    APP[Aplikasi monolith] -->|resolve tenant dari sesi/kredensial| P
-    APP -->|SET LOCAL search_path = tenant_a| A
-    APP -->|SET LOCAL search_path = tenant_b| B
+    APP[Aplikasi monolith] -->|1. cari rute dan status tenant| M[(erp_master<br/>TENANTS, TENANT_DB_ROUTES,<br/>TENANT_DOMAINS,<br/>PROVISIONING_AND_MIGRATION_LOGS,<br/>katalog global, audit platform)]
+    APP -->|2. koneksi khusus tenant A| A[(tenant_a_db<br/>seluruh data bisnis tenant A<br/>+ salinan katalog)]
+    APP -->|2. koneksi khusus tenant B| B[(tenant_b_db<br/>seluruh data bisnis tenant B<br/>+ salinan katalog)]
+    T[(erp_tenant_template)] -.->|disalin saat tenant baru| A
+    T -.-> B
 ```
 
 | ID | Aturan penyimpanan | Alasan |
 |---|---|---|
-| MT-01 | Schema `platform` hanya berisi data lintas tenant: registry tenant, katalog permission, mata uang ISO, katalog bahasa (LOCALE), sesi akses dukungan, audit platform, karantina pesan tanpa tenant valid, dan status migrasi per schema. | Memisahkan data platform dari data bisnis. |
-| MT-02 | Setiap tenant memiliki tepat satu schema `tenant_<kode>`; seluruh tabel bisnis berada di schema tersebut. Nama schema disimpan pada `TENANT.schema_name` dan tidak dapat diubah klien. | BR-001; isolasi data logis-fisik dalam satu DB. |
-| MT-03 | Tabel di schema tenant **tidak menyimpan `tenant_id`**; tenant implisit dari schema. `tenant_id` tetap wajib pada artefak yang keluar dari schema: tabel platform, pesan antrean/outbox, cache key, path file/objek, log, dan file ekspor. | Menghindari redundansi, tetapi menjaga konteks tenant pada artefak bersama (NFR-001). |
-| MT-04 | Aplikasi mengatur `search_path` per transaksi (`SET LOCAL`), bukan per koneksi, untuk mencegah kebocoran konteks antar-request pada connection pool. Request/job tanpa konteks tenant ditolak (*deny-by-default*). | NFR-001, risiko pooling pada monolith. |
-| MT-05 | Query aplikasi tidak boleh mereferensikan schema tenant lain secara eksplisit; role database aplikasi per tenant atau pemeriksaan statis query disarankan sebagai pertahanan berlapis — **Perlu konfirmasi** dengan Security. | Defense in depth. |
-| MT-06 | Migrasi skema dijalankan per schema tenant dan dicatat pada `SCHEMA_MIGRATION_STATUS`; tenant dengan migrasi gagal tidak menerima traffic sampai dipulihkan. | Konsistensi struktur antar-tenant. |
+| MT-01 | Database pusat `erp_master` hanya berisi metadata platform: registri tenant (`TENANTS`), rute database (`TENANT_DB_ROUTES`), domain (`TENANT_DOMAINS`), log provisioning dan migrasi (`PROVISIONING_AND_MIGRATION_LOGS`), versi katalog global, admin platform, sesi akses dukungan, audit platform, dan karantina pesan tanpa tenant valid. Tabel bisnis (`GL_ENTRY`, `VOUCHER`, `ITEM`, dll.) dilarang ada di sini. | ADR-001 RULE-DB-01. |
+| MT-02 | Setiap tenant memiliki tepat satu database (`tenant_<kode>_db`). Seluruh tabel bisnis berada di schema standar yang sama untuk semua tenant; schema dinamis per tenant tidak dibuat. Rute (`db_host`, `db_port`, `db_name`, `db_user`, `secret_ref`) disimpan di `TENANT_DB_ROUTES` sejak hari pertama, sehingga tenant dapat dipindah ke server lain cukup dengan memindahkan database dan memperbarui rute. | BR-001; ADR-001 RULE-DB-02, RULE-OPS-03. |
+| MT-03 | Tabel di database tenant **tidak menyimpan `tenant_id`**; tenant implisit dari database. `tenant_id`/`tenant_code` tetap wajib pada artefak di luar database tenant: pesan antrean/outbox, job, cache key, path file/objek, log, dan file ekspor. | ADR-001 RULE-DB-03. |
+| MT-04 | Setiap request atau job mengambil rute dari `erp_master` (atau cache yang tervalidasi), memeriksa status tenant `ACTIVE`, lalu membuka koneksi ke database tenant. Tanpa konteks tenant, atau status `SUSPENDED`, `PROVISIONING`, atau `MIGRATION_FAILED`, request ditolak (*deny-by-default*, *fail-fast*). | NFR-001; ADR-001 RULE-CONN-01. |
+| MT-05 | Setiap database tenant memakai kredensial PostgreSQL sendiri; kredensial tenant A tidak dapat `CONNECT` ke database tenant B maupun `erp_master`. Kredensial disimpan sebagai referensi *secret manager*, bukan teks biasa. Pool koneksi dibatasi per database (ukuran maksimum dan *idle timeout*) agar total koneksi tidak melampaui `max_connections`. | Defense in depth; ADR-001 RULE-CONN-02, RULE-CONN-03. |
+| MT-06 | Tenant baru dibuat dengan menyalin database template `erp_tenant_template` yang sudah memuat skema terbaru, lalu data awal diisi dan statusnya dicatat di `erp_master`. Migrasi dijalankan dulu di template, lalu bertahap ke semua database tenant `ACTIVE`; versi skema per tenant dicatat di `TENANTS.schema_version`. Tenant yang gagal migrasi ditandai `MIGRATION_FAILED` dan akses tulisnya ditutup sampai diperbaiki. | ADR-001 RULE-OPS-01, RULE-OPS-02. |
 | MT-07 | Di dalam schema tenant, entitas pembukuan tetap memiliki `company_id`; foreign key ke master memakai composite key `(company_id, id)` agar referensi lintas Company ditolak database. | BR-002, FR-002. |
-| MT-08 | Modul ERP lain dalam monolith berada di schema tenant yang sama, sehingga kolom dimensi dapat memakai **foreign key nyata** ke tabel master modul lain (mis. `project`). | Mendukung D-01 dengan referential integrity. |
+| MT-08 | Modul ERP lain dalam monolith berada di database tenant yang sama, sehingga kolom dimensi dapat memakai **foreign key nyata** ke tabel master modul lain (mis. `project`). | Mendukung D-01 dengan referential integrity. |
+| MT-09 | Katalog global (`CURRENCY`, `LOCALE`, `PERMISSION`, `SYSTEM_MODULE`) disalin ke tabel referensi di setiap database tenant saat provisioning dan setiap rilis katalog, karena foreign key lintas database tidak didukung. Salinan ini hanya boleh diubah oleh runner sinkronisasi resmi. | ADR-001 RULE-REF-01, RULE-REF-02. |
+| MT-10 | Backup dan restore dapat dilakukan per database tenant secara mandiri (PITR atau `pg_restore`) tanpa mengganggu tenant lain. | NFR-011; ADR-001 RULE-OPS-04. |
 
 ## 4. Konvensi pemodelan
 
@@ -1113,7 +1115,7 @@ erDiagram
 
 - GL dan Trial Balance dihitung langsung dari GL_ENTRY/ACCOUNT_BALANCE; REPORT_DEFINITION untuk P&L/Balance Sheet. Susunan P&L/Balance Sheet baseline diambil dari hierarki COA (`root_type`/`report_type`, pola ERPNext); REPORT_DEFINITION untuk laporan kustom ditunda ke P1 (QD-011 ditutup, FDD-08).
 - `filter_snapshot` menyimpan filter dimensi sebagai pasangan `fieldname` + daftar key, bukan teks bebas.
-- Job ekspor menyimpan `tenant_id` pada payload antrean dan menjalankan `SET LOCAL search_path` dari registry tenant, bukan dari input (MT-03, MT-04).
+- Job ekspor menyimpan `tenant_id` pada payload antrean dan membuka koneksi ke database tenant dari rute di `erp_master`, bukan dari input (MT-03, MT-04).
 
 ### 5.9 SA-9 Audit
 
@@ -1502,7 +1504,7 @@ Catatan kinerja: penguncian baris counter menserialisasi posting per series per 
 
 | ID | Aturan integritas | Penegakan yang disarankan | Sumber |
 |---|---|---|---|
-| DR-001 | Seluruh akses data bisnis terjadi dalam schema tenant yang ditentukan server; request/job tanpa konteks tenant ditolak. | Routing schema `SET LOCAL search_path` (MT-04); uji lintas tenant. | BR-001, NFR-001 |
+| DR-001 | Seluruh akses data bisnis terjadi dalam database tenant yang ditentukan server; request/job tanpa konteks tenant ditolak. | Rute dari `erp_master` dan kredensial per database (MT-04, MT-05); uji lintas tenant. | BR-001, NFR-001 |
 | DR-002 | Akun, Cost Center, periode, nilai dimensi, voucher type, dan series pada voucher harus milik Company voucher. | Composite FK `(company_id, id)`; nilai dimensi divalidasi terhadap scope Company master. | BR-002, BR-014, FR-002 |
 | DR-003 | Kode akun dan Cost Center unik per Company; `DIMENSION_DEFINITION.fieldname` unik per tenant dan immutable. | Unique index; trigger guard. | FR-008, D-01 |
 | DR-004 | Hierarki akun/Cost Center/nilai dimensi tidak siklik; parent `is_group = true` di Company yang sama. | Validasi service + trigger. | AC-009a, FR-007 |
@@ -1536,7 +1538,7 @@ Catatan kinerja: penguncian baris counter menserialisasi posting per series per 
 
 | Entitas konseptual | Entitas logis pada ERD | Perubahan / penyempurnaan |
 |---|---|---|
-| Tenant | platform.TENANT, SCHEMA_MIGRATION_STATUS | Tenant = schema (D-02) |
+| Tenant | erp_master.TENANTS, TENANT_DB_ROUTES (§5.1: TENANT, SCHEMA_MIGRATION_STATUS) | Tenant = database (DOC-25 K28) |
 | User / Role Assignment | APP_USER, ROLE, platform.PERMISSION, ROLE_PERMISSION, USER_ROLE_ASSIGNMENT | Permission per aksi untuk SoD |
 | Company | ACCOUNTING_SETUP, COMPANY, ACCOUNTING_POLICY, platform.CURRENCY | Presisi/pembulatan sebagai initial setup (QD-003) |
 | Fiscal Year / Period | FISCAL_YEAR, ACCOUNTING_PERIOD, PERIOD_STATUS_EVENT, CLOSE_CHECKLIST_*, PERIOD_CLOSE_* | Checklist dan riwayat close/reopen eksplisit |
@@ -1561,7 +1563,7 @@ Catatan kinerja: penguncian baris counter menserialisasi posting per series per 
 | ID | Keputusan | Pilihan | Status | Konsekuensi |
 |---|---|---|---|---|
 | D-01 | Penyimpanan Accounting Dimension | Kolom key per dimensi pola ERPNext, dibuat otomatis; nilai = key master referensi | **Ditetapkan** | Query laporan sederhana dan cepat per dimensi; FK nyata ke master. Butuh DDL otomatis, batas jumlah dimensi, dan revisi NFR-016. |
-| D-02 | Isolasi tenant | Satu database bersama, schema per tenant, monolith | **Ditetapkan** | Isolasi lebih kuat dari row-level; backup/restore per tenant. Biaya: migrasi N schema, batas jumlah schema per DB, kebutuhan routing `search_path` yang disiplin. |
+| D-02 | Isolasi tenant | ~~Satu database bersama, schema per tenant, monolith~~ → satu database per tenant + `erp_master` (DOC-25 K28) | **Diganti 19 Des 2026** | Isolasi fisik per database; backup/restore dan pemindahan server per tenant. Biaya: katalog disalin ke setiap database, migrasi ke N database, pool koneksi per database. |
 | D-03 | Saldo untuk laporan | Hitung dari GL_ENTRY; ACCOUNT_BALANCE (akun + Cost Center + project + periode, v0.3) bila perlu | **Ditetapkan (7 Des 2026, penerapan usulan)**: ACCOUNT_BALANCE diperbarui **sinkron** dalam transaksi posting (T6, QD-008) | Laporan dimensi selain project tetap dari GL. |
 | D-04 | Representasi hierarki | Adjacency list + closure table untuk rollup | Usulan; diterapkan pada ORG_UNIT (v0.3) | Rollup cepat; pembaruan hierarki sederhana. |
 | D-05 | Waktu penomoran | `ON_POST` default (Odoo), `ON_SAVE` opsional (ERPNext) | **Ditetapkan** (QD-005) | Tanpa celah; draft tidak memiliki nomor final. |
@@ -1665,7 +1667,7 @@ Seluruh FR P0 memiliki entitas pendukung. FR-001/FR-003 dan NFR-001 juga membutu
 
 ### 14.3 Risiko model
 
-- **Kebocoran konteks schema:** `search_path` yang tertinggal pada koneksi pool dapat membuat request membaca schema tenant lain. Mitigasi: `SET LOCAL` per transaksi, middleware wajib, dan uji otomatis lintas tenant (MT-04).
+- **Salah rute tenant:** cache rute yang basi dapat membuka database tenant lain. Mitigasi: rute dari `erp_master` dengan status `ACTIVE`, kredensial terpisah per database, dan uji otomatis lintas tenant (MT-04, MT-05).
 - **DDL runtime pada tabel besar:** pembuatan indeks dimensi pada GL_ENTRY besar dapat lama; harus dipantau dan dapat dilanjutkan bila gagal.
 - **Divergensi skema antar-tenant:** kolom dimensi berbeda per tenant menyulitkan query statis, pengujian, dan migrasi; seluruh akses data dimensi harus melalui metadata.
 - **Kontensi counter nomor:** penomoran tanpa celah menserialisasi posting per series/bucket; perlu uji beban.

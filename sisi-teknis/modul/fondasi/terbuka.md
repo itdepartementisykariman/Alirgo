@@ -6,7 +6,6 @@ Semua yang belum pasti di modul ini. Butir yang harus dijawab Finance dan Manaje
 
 | No | Pertanyaan | Yang tertahan | Perlu sebelum | Pemilik |
 |---|---|---|---|---|
-| 1 | **[ADR-001](../../keputusan/ADR-001_Isolasi-Tenant.md): satu database per tenant, atau satu schema per tenant?** DOC-06 memakai schema per tenant (D-02, MT-01–MT-08, Ditetapkan). ADR-001, yang ada di branch `miftah_branch` repo ERP_Architectures, menyatakan diri menggantikan D-02 dan berstatus "DISETUJUI & WAJIB DITERAPKAN", tetapi belum digabung ke dokumen utama. | Middleware tenant, pembuatan tenant, migrasi, letak tabel katalog | M0 | Belum ditetapkan |
 | 2 | ([ADR-008](../../keputusan/ADR-008_Login-dan-IAM.md)) Apakah platform IAM sudah ada? Bila tidak, baseline-nya Keycloak: di mana dijalankan dan siapa yang mengoperasikan? (AD-005, DOC-17 §9.1 no. 1) | Login | M1 | Engineering Lead + Platform |
 | 3 | Tenant dibaca dari token dengan cara apa: satu realm per tenant, atau satu realm dengan claim tenant? (DOC-17 §9.1 no. 2) | Middleware tenant | M0–M1 | Tech Lead + Platform *(usulan)* |
 | 4 | User baru masuk lewat undangan, sinkronisasi, atau manual? (DOC-17 §9.1 no. 3) | Pembuatan user di SCR-23 | M1 | Tech Lead *(usulan)* |

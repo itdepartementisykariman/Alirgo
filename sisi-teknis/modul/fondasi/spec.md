@@ -14,7 +14,7 @@
 
 | Bagian | Status | Catatan |
 |---|---|---|
-| A. Login dan konteks tenant | **Ditahan** | Menunggu ADR-001 dan keputusan IAM ([terbuka 1–4](terbuka.md#1-keputusan-yang-memblokir)) |
+| A. Login dan konteks tenant | **Ditahan** | Menunggu keputusan IAM ([terbuka 2–4](terbuka.md#1-keputusan-yang-memblokir)). Isolasi tenant sudah ditetapkan ([ADR-001](../../keputusan/ADR-001_Isolasi-Tenant.md)) |
 | B. Company switcher | Siap dibangun | |
 | C. Setup Wizard | Siap dibangun | |
 | D. Company: simpan sebagai DRAFT | Siap dibangun | |
@@ -45,7 +45,7 @@ Server memeriksa **permission**, bukan nama role. Menu yang disembunyikan bukan 
 | R-01.1 | Tenant ditentukan dari identitas login di IAM. Pengguna tidak memilih tenant, dan tenant tidak pernah dibaca dari parameter klien. |
 | R-01.4 | Bila hak user dicabut saat sesi berjalan, aksi berikutnya ditolak berdasarkan hak terbaru. |
 
-Request atau job tanpa konteks tenant yang sah ditolak (DR-001). Cara menghubungkan request ke penyimpanan tenant bergantung pada ADR-001, jadi belum ditulis di sini.
+Request atau job tanpa konteks tenant yang sah ditolak (DR-001). Rute dan status tenant diambil dari `erp_master`, lalu koneksi dibuka ke database tenant dengan kredensial khusus tenant itu (ADR-001; DOC-06 MT-04, MT-05).
 
 ## B. Company switcher
 
