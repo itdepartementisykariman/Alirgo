@@ -3,8 +3,8 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft |
-| Versi | 0.8.9 |
-| Tanggal | 17 Desember 2026 |
+| Versi | 0.8.10 |
+| Tanggal | 19 Desember 2026 |
 
 ## 1. Tujuan dan aturan pemetaan
 
@@ -69,7 +69,7 @@ RTM menghubungkan tujuan/kebutuhan bisnis, kebutuhan fungsional (FR), user stori
 | FR-035 | BREQ-008 / BIZ-005 | US-035 | AC-035a–AC-035b | Uji retry sementara/permanen tanpa duplicate | Not assessed |
 | FR-036 | BREQ-008 / BIZ-005 | US-036 | AC-036a–AC-036b | Rekonsiliasi batch source ke hasil ledger | Not assessed |
 | FR-037 | BREQ-002, BREQ-004 / BIZ-002 | US-037 | AC-037a–AC-037d | Uji pembulatan HALF_UP/HALF_EVEN, round-off otomatis, penguncian parameter | Not assessed |
-| FR-038 | BREQ-003 / BIZ-003 | US-038 | AC-038a–AC-038e | Uji provisioning kolom dimensi per schema, kegagalan atomik, filter laporan | Not assessed |
+| FR-038 | BREQ-003 / BIZ-003 | US-038 | AC-038a–AC-038e | Uji provisioning kolom dimensi per database tenant, kegagalan atomik, filter laporan | Not assessed |
 | FR-039 | BREQ-004, BREQ-005 / BIZ-002 | US-039 | AC-039a–AC-039e | Uji format, reset, konkurensi, dan tanpa celah nomor | Not assessed |
 | FR-040 | BREQ-013 / BIZ-007 | US-040 | AC-040a–AC-040b | Struktur Organisasi → BU → Project (→ sub-project) dengan masa berlaku (D-ORG-12, D-ORG-16); node di bawah induk tidak sah ditolak (ACC-VAL-040); sub-project ter-rollup; laporan historis memakai struktur lama | Not assessed |
 | FR-041 | BREQ-013, BREQ-016 / BIZ-007 | US-041 | AC-041a–AC-041b | Penugasan PT lintas BU; posting di luar masa penugasan ditolak | Not assessed |
@@ -208,7 +208,7 @@ Baru v0.7. FR dan kriteria rinci di DOC-18 §6; story di User Stories §I; entit
 | BR-013 Saldo hanya dari posting efektif | BREQ-004, BREQ-007 / BIZ-002, BIZ-004 | FR-017, FR-020, FR-028–FR-030 | US-017, US-020, US-028–US-030 | Rekonsiliasi status dan laporan |
 | BR-014 Scope/tanggal efektif dimensi | BREQ-003 / BIZ-003 | FR-010–FR-013 | US-010–US-013 | Uji Company scope dan effective date |
 | BR-015 Dimensi sebagai kolom key ke master | BREQ-003 / BIZ-003 | FR-010–FR-012, FR-031, FR-038 | US-010–US-012, US-031, US-038 | Uji FK ke master, satu nilai per dimensi, filter berbasis key |
-| BR-016 Schema per tenant | BREQ-001 / BIZ-001 | FR-001, FR-003, FR-033 | US-001, US-003, US-033 | Uji routing schema, request tanpa konteks tenant, connection pool reuse |
+| BR-016 Database per tenant | BREQ-001 / BIZ-001 | FR-001, FR-003, FR-033 | US-001, US-003, US-033 | Uji routing database tenant dari `erp_master`, request tanpa konteks tenant atau tenant tidak aktif, kredensial lintas tenant ditolak, connection pool reuse |
 | BR-017 Seimbang per project | BREQ-013 / BIZ-007 | FR-042, FR-050 | US-042, US-050 | Voucher dua project tidak seimbang ditolak; akun antar-project nol di PT |
 | BR-018 Project sesuai penugasan PT | BREQ-013 / BIZ-007 | FR-041 | US-041 | Posting di luar masa penugasan ditolak |
 | BR-019 Scope ORG_UNIT hanya baca | BREQ-013 / BIZ-007 | FR-044 | US-044 | Pengguna scope BU tidak dapat posting tanpa role Company |
@@ -274,14 +274,14 @@ Rincian per entitas terdapat pada `Model-Data-Accounting_DOC-06.md` §13. Ringka
 
 | Kelompok FR | Entitas data utama | Aturan integritas ERD |
 |---|---|---|
-| FR-001–FR-005 | platform.TENANT, SCHEMA_MIGRATION_STATUS, APP_USER, ROLE, platform.PERMISSION, USER_ROLE_ASSIGNMENT, platform.SUPPORT_ACCESS_SESSION | MT-01–MT-08, DR-001 |
+| FR-001–FR-005 | erp_master: TENANTS (`schema_version`), TENANT_DB_ROUTES, PROVISIONING_AND_MIGRATION_LOGS, SUPPORT_ACCESS_SESSION; database tenant: APP_USER, ROLE, PERMISSION (salinan katalog), USER_ROLE_ASSIGNMENT | MT-01–MT-10, DR-001 |
 | FR-006, FR-024–FR-027 | COMPANY, ACCOUNTING_POLICY, FISCAL_YEAR, ACCOUNTING_PERIOD, PERIOD_STATUS_EVENT, PERIOD_CLOSE_*, OPENING_BALANCE_IMPORT* | DR-008, DR-009 |
 | FR-007–FR-009 | ACCOUNT, COST_CENTER | DR-003–DR-005, DR-019 |
 | FR-010–FR-013, FR-038 | DIMENSION_DEFINITION, DIMENSION_COMPANY_SETTING, DIMENSION_VALUE, DIMENSION_FILTER*, DIMENSION_COLUMN_TARGET; kolom `<fieldname>` | DR-015–DR-017, D-01a–D-01d |
 | FR-014–FR-023, FR-039 | VOUCHER_TYPE, NUMBERING_SERIES, NUMBERING_SEQUENCE, VOUCHER, VOUCHER_LINE, VOUCHER_STATUS_HISTORY, APPROVAL_*, ATTACHMENT | DR-006, DR-007, DR-010–DR-014, DR-018, DR-020, VN-001–VN-008 |
 | FR-037 | ACCOUNTING_SETUP, COMPANY (akun round-off) | RP-001–RP-008 |
 | FR-028–FR-032 | GL_ENTRY, ACCOUNT_BALANCE, REPORT_*, REPORT_EXPORT_JOB | DR-012 |
-| FR-033–FR-036 | SOURCE_SYSTEM, INTEGRATION_MESSAGE, INTEGRATION_ATTEMPT, RECONCILIATION_*, platform.INTEGRATION_QUARANTINE | DR-011 |
+| FR-033–FR-036 | SOURCE_SYSTEM, INTEGRATION_MESSAGE, INTEGRATION_ATTEMPT, RECONCILIATION_*, INTEGRATION_QUARANTINE (`erp_master`) | DR-011 |
 | FR-040–FR-044, FR-049 | ORG_UNIT, ORG_UNIT_CLOSURE, PT_PROJECT_ASSIGNMENT, USER_ROLE_ASSIGNMENT (scope ORG_UNIT), ACCOUNT_BALANCE (grain project) | DR-021–DR-025 (lihat ERD) |
 | FR-045–FR-047, FR-050–FR-051 | BANK_ACCOUNT, BANK_STATEMENT, BANK_STATEMENT_LINE, BANK_RECON_MATCH, BANK_RECONCILIATION; kolom `bank_account_id` | DR-021–DR-025 (lihat ERD) |
 | FR-048, FR-052 | ACCOUNT.is_intercompany, kolom `counterparty_company_id`; parameter grup CFG-P | DR-021–DR-025 (lihat ERD) |
@@ -291,7 +291,7 @@ Rincian per entitas terdapat pada `Model-Data-Accounting_DOC-06.md` §13. Ringka
 | FR-056, FR-058 | VOUCHER.`inter_company_ref_id`, JOURNAL_TEMPLATE, VOUCHER_LINE (`counterparty_company_id`) | DR-027 (konsistensi pasangan antar-PT); ERD D-13 |
 | FR-057 | ACCOUNT (COA tunggal grup), ACCOUNT_BALANCE (grain project × PT) | DR-021, DR-022 |
 | FR-059 | VOUCHER (SI/PI/PE), VOUCHER_LINE, GL_ENTRY (`bank_account_id`); dokumen sumber SALES_INVOICE, PURCHASE_INVOICE, PAYMENT_ENTRY (DOC-20 SA-18) | DR-023; SI/PI/PE milik Accounting (D-OPS-07, Ditetapkan 7 Des 2026) |
-| FR-060–FR-065 | platform.LOCALE, platform.TENANT (`default_locale`), APP_USER (`preferred_locale`), TRANSLATION (P1); CUSTOMER/SUPPLIER `print_locale` (P1, DOC-20) | MT-01 (LOCALE katalog platform) |
+| FR-060–FR-065 | LOCALE (katalog global, disalin ke database tenant), `erp_master`.TENANTS (`default_locale`), APP_USER (`preferred_locale`), TRANSLATION (P1); CUSTOMER/SUPPLIER `print_locale` (P1, DOC-20) | MT-01, MT-09 (LOCALE katalog global) |
 | FR-MD/SL/PU/ST/IN (DOC-18) | Entitas SA-12–SA-19 DOC-20 (rinci per FR di §3A); kunci STOCK_BALANCE, STOCK_LEDGER_ENTRY, STOCK_VALUATION_LAYER = (item_id, warehouse_id, project_id) | DR-OPS-001–037 (DOC-20 §5) |
 
 ## 7. Gap, keputusan, dan status
@@ -299,7 +299,7 @@ Rincian per entitas terdapat pada `Model-Data-Accounting_DOC-06.md` §13. Ringka
 | Gap/keputusan | Requirement terdampak | Owner yang disarankan | Status |
 |---|---|---|---|
 | As-Is actual process belum didokumentasikan | Seluruh alur; khusus FR-014–FR-036 | Finance Process Owner | Open |
-| Isolasi teknis tenant | FR-001–FR-005; NFR-001–NFR-002; BR-016 | Architecture + Security | **Decided (D-02):** satu DB, schema per tenant; batas tenant per DB masih open |
+| Isolasi teknis tenant | FR-001–FR-005; NFR-001–NFR-002; BR-016 | Architecture + Security | **Decided (DOC-25 K28, menggantikan D-02):** satu database per tenant + `erp_master`; jumlah database tenant per server PostgreSQL dan batas koneksi per database masih open |
 | Model holding/grup di atas Tenant/Company | FR-001–FR-005, FR-040–FR-044 | Product + Architecture | **Decided (D-ORG-01, D-ORG-09):** satu tenant; PT = Company; BU/Project struktur manajemen (tingkat Sub BU dihapus, D-ORG-16) |
 | Yurisdiksi/standar akuntansi/tax | FR-006, FR-014–FR-016, FR-028–FR-029; NFR-012, NFR-015 | Finance + Legal/Tax | Open |
 | Multi-currency/kurs/FX | FR-006, FR-014–FR-016, FR-026, FR-028–FR-029 | Finance Controller | Open |
@@ -359,6 +359,7 @@ Requirement dianggap siap diuji jika:
 | 0.8.7 | 17 Desember 2026 | RTM FR-PU-003, 004, 006, 007 dan batas round-off mengikuti keputusan terbaru (DOC-14 §3.68). |
 | 0.8.8 | 17 Desember 2026 | Catatan FR-PU-030: level kontrol RAB (usulan) (DOC-14 §3.70). |
 | 0.8.9 | 17 Desember 2026 | FR-SL-006 (AC-SL-006a–c, PPN saat uang diterima); FR-PU-030 level RAB diputuskan (DOC-14 §3.71). |
+| 0.8.10 | 19 Desember 2026 | Isolasi tenant: satu database per tenant + `erp_master` (DOC-25 K28; DOC-14 §3.79). |
 
 ## 10. Approval dan baseline
 

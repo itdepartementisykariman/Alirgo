@@ -5,8 +5,8 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft untuk validasi stakeholder |
-| Versi | 0.8.9 |
-| Tanggal | 18 Desember 2026 |
+| Versi | 0.8.10 |
+| Tanggal | 19 Desember 2026 |
 | Bahasa | Indonesia |
 | Referensi pola | Perilaku core accounting mengikuti **ERPNext/Odoo sebagai acuan standar industri**, bukan sebagai platform (D-ORG-10): Company, Chart of Accounts, Fiscal Year, Cost Center, Accounting Dimensions, General Ledger, period closing, rekonsiliasi bank; penomoran voucher mengacu ERPNext/Odoo. Aplikasi dibangun sebagai monolith custom (D-02). |
 | Dokumen terkait | `Model-Data-Accounting_DOC-06.md` (model data logis), `Struktur-Organisasi_DOC-13.md` (struktur organisasi berjenjang, D-ORG-01–18), `Kebutuhan-Modul-Operasional_DOC-18.md` (DOC-18, rincian FR modul operasional), `Katalog-Master-Data_DOC-19.md` (DOC-19, master data dan D-OPS-01–10), `Model-Data-Operasional_DOC-20.md` (DOC-20), `Kebutuhan-Bisnis_DOC-01.md` (BREQ-001–024), `Daftar-Versi-Dokumen_DOC-14.md` (daftar dokumen dan versi) |
@@ -33,6 +33,7 @@
 | 0.8.7 | 17-12-2026 | Indeks FR-PU-003 (P0), 004, 006 (dua tingkat), 007 (1161); BR-010 dan Q-010 (pattern ditetapkan); BR-019 pengecualian DBO (DOC-14 §3.68). |
 | 0.8.8 | 17-12-2026 | BR-019: persetujuan DBO lewat modul workflow DOC-24 (DOC-14 §3.70). |
 | 0.8.9 | 18-12-2026 | Q-011 ditandai terjawab oleh CFG-B08 (DOC-14 §3.75). |
+| 0.8.10 | 19-12-2026 | Isolasi tenant: satu database per tenant + `erp_master` (DOC-25 K28; DOC-14 §3.79). |
 
 > Dokumen ini adalah baseline kebutuhan, bukan pernyataan kepatuhan terhadap standar akuntansi atau implementasi ERPNext. Yurisdiksi, standar akuntansi, kebijakan perusahaan, dan keputusan arsitektur yang belum diketahui ditandai sebagai **Asumsi** atau **Pertanyaan terbuka**.
 
@@ -144,7 +145,7 @@ Desain mengikuti prinsip umum yang lazim ditemukan pada ERP accounting, termasuk
 3. Voucher, baris jurnal, saldo, konfigurasi, lampiran, ekspor, dan cache harus mengikuti batas tenant dan Company yang berlaku.
 4. Tenant dan Company tidak boleh diperlakukan sebagai istilah yang sama: satu tenant dapat memiliki beberapa Company.
 5. Hak akses dievaluasi di server untuk setiap operasi, bukan hanya dengan menyembunyikan UI.
-6. **Keputusan D-02:** isolasi memakai satu database bersama dengan **schema per tenant** (aplikasi monolith). Data lintas tenant berada di schema `platform`; konteks schema ditentukan server per transaksi (lihat `Model-Data-Accounting_DOC-06.md` §3 dan BR-016).
+6. **Keputusan D-02:** ~~isolasi memakai satu database bersama dengan schema per tenant (aplikasi monolith). Data lintas tenant berada di schema `platform`; konteks schema ditentukan server per transaksi.~~ **Diganti 19 Des 2026 (DOC-25 K28)**: satu database per tenant + `erp_master` (aplikasi monolith). Data platform lintas tenant berada di database `erp_master`; setiap request atau job dihubungkan server ke database tenant yang sah (lihat `Model-Data-Accounting_DOC-06.md` §3 dan BR-016).
 
 ## 5. Alur proses utama (TO-BE)
 
@@ -210,7 +211,7 @@ Prioritas: **P0** = wajib untuk rilis awal; **P1** = penting setelah baseline; *
 | FR-012 | P1 | Sistem dapat memvalidasi kombinasi dimensi, Cost Center, akun, dan Company berdasarkan aturan yang dikonfigurasi. | Given kombinasi tidak diizinkan, when voucher divalidasi, then transaksi ditolak sebelum posting dengan alasan yang dapat ditindaklanjuti. |
 | FR-013 | P1 | Perubahan konfigurasi yang memengaruhi transaksi baru harus memiliki tanggal efektif atau aturan migrasi yang eksplisit. | Given aturan dimensi diubah, when transaksi historis dibuka, then nilai historis tidak berubah tanpa proses migrasi terotorisasi. |
 | FR-037 | P0 | Sistem menyediakan *initial setup* tenant untuk menetapkan presisi nominal, presisi kurs, metode pembulatan (`HALF_UP`/`HALF_EVEN`), toleransi keseimbangan, dan batas round-off otomatis, serta akun dan Cost Center round-off per Company. Setelah posting pertama, parameter dikunci: metode pembulatan tidak dapat diubah dan presisi hanya dapat dinaikkan melalui izin khusus, alasan, dan audit. | Given initial setup belum selesai atau Company belum memiliki akun round-off, when voucher diposting, then posting ditolak. Given parameter terkunci, when administrator menurunkan presisi atau mengubah metode pembulatan, then perubahan ditolak dan upaya tercatat. |
-| FR-038 | P0 | Saat Accounting Dimension didefinisikan (label, `fieldname`, master referensi), sistem secara otomatis menambahkan kolom key dimensi pada tabel baris voucher, GL, dan impor saldo awal di schema tenant, secara transaksional dan teraudit, tanpa perubahan kode atau rilis aplikasi. Dimensi yang pernah dipakai hanya dapat dinonaktifkan, tidak dihapus. | Given dimensi baru dengan `fieldname` valid, when disimpan, then dimensi dapat diisi pada voucher dan dipakai sebagai filter laporan. Given provisioning kolom gagal, when proses selesai, then tidak ada perubahan skema parsial dan status kegagalan tercatat. |
+| FR-038 | P0 | Saat Accounting Dimension didefinisikan (label, `fieldname`, master referensi), sistem secara otomatis menambahkan kolom key dimensi pada tabel baris voucher, GL, dan impor saldo awal di database tenant, secara transaksional dan teraudit, tanpa perubahan kode atau rilis aplikasi. Dimensi yang pernah dipakai hanya dapat dinonaktifkan, tidak dihapus. | Given dimensi baru dengan `fieldname` valid, when disimpan, then dimensi dapat diisi pada voucher dan dipakai sebagai filter laporan. Given provisioning kolom gagal, when proses selesai, then tidak ada perubahan skema parsial dan status kegagalan tercatat. |
 
 ### 6.3 Voucher, workflow, dan buku besar
 
@@ -449,7 +450,7 @@ Ditetapkan 8 Des 2026 (BREQ-025). Bahasa sumber dan nama resmi semua menu, layar
 | BR-013 | Saldo laporan dihitung hanya dari posting efektif; draft/rejected/cancelled tidak ikut saldo GL. Reversal tercermin sesuai tanggal posting reversal yang sah. |
 | BR-014 | Nilai dimensi dan Cost Center harus memenuhi scope Company/tenant serta tanggal efektif jika aturan validitas berbasis tanggal diberlakukan. |
 | BR-015 | Setiap Accounting Dimension disimpan sebagai satu kolom key pada baris transaksi dan GL yang mereferensikan record pada master yang telah didefinisikan (pola ERPNext). Satu baris hanya memiliki satu nilai per dimensi; filter laporan memilih nilai dari master tersebut. |
-| BR-016 | Data bisnis setiap tenant disimpan pada schema database tersendiri dalam satu database bersama. Konteks schema ditentukan server untuk setiap transaksi; permintaan atau job tanpa konteks tenant yang sah ditolak. |
+| BR-016 | Data bisnis setiap tenant disimpan pada database tersendiri. Database pusat `erp_master` hanya menyimpan data platform (registri dan rute tenant). Server menentukan database tenant untuk setiap request atau job dari `erp_master`; permintaan atau job tanpa konteks tenant yang sah, atau tenant yang tidak aktif, ditolak. |
 | BR-017 | Setiap voucher harus seimbang **per project**. Selisih antar-project hanya boleh lewat akun Rekening antar-project yang saldonya nol di tingkat PT. |
 | BR-018 | PT hanya boleh memakai project yang ditugaskan kepadanya pada tanggal posting. |
 | BR-019 | Scope ORG_UNIT memberi hak baca laporan saja. Hak transaksi tetap per Company. Pengecualian: (a) rekonsiliasi bank di scope Organisasi (BR-021); (b) langkah persetujuan DBO atas BU atau project yang dipegangnya (D-ORG-19). Mekanisme sistem untuk (b): modul workflow DOC-24 (OQ-WF-01 ditutup 17 Des 2026, DOC-25 K5). |
@@ -509,7 +510,7 @@ Target angka berikut adalah **baseline usulan**, bukan SLA yang telah disetujui.
 | NFR-013 | Observabilitas | Log terstruktur, metric, trace/correlation ID, dan alert tersedia untuk posting gagal, backlog, latency, serta error integrasi. | Uji dashboard dan alert melalui skenario kegagalan. |
 | NFR-014 | Usability | Error validasi menyebut field/baris yang bermasalah dan tindakan koreksi; workflow tidak bergantung pada kode error internal. | Uji penerimaan dengan pengguna Finance dan Service Desk. |
 | NFR-015 | Aksesibilitas/lokalisasi | Format tanggal, angka, mata uang, zona waktu, bahasa, dan aksesibilitas UI ditetapkan sebagai kemampuan platform; tampilan tidak mengubah nilai pembukuan. Bahasa antarmuka dirinci di FR-060–FR-065 dan NFR-019. | Uji locale dan konsistensi nilai input, tampilan, ekspor, dan laporan. |
-| NFR-016 | Maintainability | Penambahan Accounting Dimension dan aturan validasi umum tidak memerlukan perubahan kode aplikasi atau rilis. Perubahan skema yang diperlukan (kolom dimensi) dibuat otomatis oleh sistem, transaksional, dan teraudit. | Uji menambah dimensi baru melalui administrasi/API pada schema tenant uji, lalu memakainya pada voucher dan laporan tanpa deployment. |
+| NFR-016 | Maintainability | Penambahan Accounting Dimension dan aturan validasi umum tidak memerlukan perubahan kode aplikasi atau rilis. Perubahan skema yang diperlukan (kolom dimensi) dibuat otomatis oleh sistem, transaksional, dan teraudit. | Uji menambah dimensi baru melalui administrasi/API pada database tenant uji, lalu memakainya pada voucher dan laporan tanpa deployment. |
 | NFR-017 | Keamanan scope organisasi | Filter baris berdasarkan scope ORG_UNIT diterapkan di server untuk layar, API, ekspor, dan job. Kegagalan bersifat *deny-by-default*. | Uji akses negatif ke node atas dan node saudara lewat UI, API, ekspor, dan job. |
 | NFR-018 | Performa laporan berjenjang | Laporan tingkat Organisasi dengan seluruh PT memenuhi target NFR-006 (P95 ≤ 2 detik) memakai saldo agregat per project, atau dialihkan ke ekspor. | Load test laporan Organisasi dengan jumlah PT dan project sesuai target Q-013. |
 | NFR-019 | Internasionalisasi | Semua teks antarmuka memakai kunci terjemahan (tanpa teks hard-coded); cakupan kunci P0 100% untuk `en-US` dan `id-ID`; tata letak tetap terbaca bila teks terjemahan 30% lebih panjang; UTF-8 di semua lapisan. | Lint teks hard-coded di CI; laporan cakupan terjemahan per rilis; uji pseudo-locale untuk panjang teks; uji tampilan kedua bahasa pada layar P0. |
@@ -592,7 +593,7 @@ Respons Accounting setidaknya memuat:
 | ID | Pertanyaan | Dampak keputusan |
 |---|---|---|
 | Q-001 | **Terjawab (D-ORG-01, D-ORG-09):** satu tenant untuk seluruh organisasi; PT = Company; BU/Project adalah struktur manajemen (tingkat Sub BU dihapus, D-ORG-16) di dalam tenant. | Menentukan batas data, hierarki organisasi, reporting, dan akses lintas Company. |
-| Q-002 | **Terjawab (D-02):** satu database bersama, schema per tenant, aplikasi monolith. Sisa: batas jumlah tenant per database dan strategi bila terlampaui (QD-014 pada ERD). | Menentukan arsitektur, operasi, risiko, biaya, backup, serta strategi pengujian isolasi. |
+| Q-002 | **Terjawab (D-02, diganti DOC-25 K28 19 Des 2026):** satu database per tenant + `erp_master`, aplikasi monolith. Sisa: berapa database tenant per server PostgreSQL dan batas koneksi per database (QD-014 pada ERD). | Menentukan arsitektur, operasi, risiko, biaya, backup, serta strategi pengujian isolasi. |
 | Q-003 | Negara/yurisdiksi dan standar akuntansi apa yang wajib didukung pada rilis pertama? | Menentukan kalender, pajak, format laporan, nomor dokumen, retensi, dan compliance. |
 | Q-004 | Apakah targetnya single-currency atau multi-currency? Jika multi-currency, bagaimana kurs, revaluation, realized/unrealized FX? **Rounding terjawab (QD-003):** parameter initial setup (FR-037). | Berdampak pada model GL, saldo mata uang, jurnal selisih, laporan, dan rekonsiliasi. |
 | Q-005 | **Sebagian terjawab:** rekonsiliasi bank masuk modul ini (FR-045–FR-047). Alur AR/AP mengikuti pola ERPNext/Odoo (D-ORG-14, FR-059). Kepemilikan **diputuskan D-OPS-07** (Ditetapkan (7 Des 2026, penerapan usulan)): Sales Invoice, Purchase Invoice, dan Payment Entry milik Accounting; Purchase Receipt milik Purchase/Stok dan memakai akun penampung 2150 (aset 2155, D-OPS-06). PPN = parameter CFG-P07 default 11% (OQ-IKG-05 ditutup). Modul Sales/Purchase/Inventory diindeks di §6.8. Sisa: modul pajak lengkap (e-Faktur/Coretax; format NPWP/NITKU sudah ditetapkan 16 Des 2026), register aset tetap, budgeting, dan konsolidasi statutory. | Menentukan batas tanggung jawab, skema data, roadmap, dan integrasi. |

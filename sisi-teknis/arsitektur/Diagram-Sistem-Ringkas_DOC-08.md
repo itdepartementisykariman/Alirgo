@@ -5,8 +5,8 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft untuk review stakeholder dan tim implementasi |
-| Versi | 0.6 |
-| Tanggal | 17 Desember 2026 |
+| Versi | 0.6.1 |
+| Tanggal | 19 Desember 2026 |
 | Pembaca | Semua pihak: Finance, Product Owner, tim Engineering |
 | Versi detail | `Diagram-Sistem-Lengkap_DOC-07.md` (konteks, DFD, swimlane, arsitektur, deployment) |
 | Cakupan | **Modul Accounting.** Alur procurement, modul operasional, dan persetujuan dokumen operasional ada di [DOC-18 §5.3, §5.3A, §5.4](../acuan/spesifikasi/Kebutuhan-Modul-Operasional_DOC-18.md) dan [DOC-24 §10](Usulan-Modul-Workflow_DOC-24.md). Keputusan 12–16 Des 2026 baru **sebagian** digambar di sini: Payment Entry oleh Finance Officer dan verifikasi Accounting (Diagram 1.2, 2.2, 3.1) serta jurnal antar-PT dari Voucher Pengeluaran (Diagram 2.8). Alur Voucher Pengeluaran lengkap ada di DOC-07 SWL-17 (usulan). Alur MR, PO dua tingkat, pengeluaran non-PO, dan opname dibaca di DOC-18 dan DOC-24 |
@@ -622,8 +622,9 @@ classDiagram
     direction LR
     class Tenant {
         +string code
-        +string schema_name
+        +string db_name
         +string status
+        +string schema_version
         +string default_locale
     }
     class AccountingSetup {
@@ -709,6 +710,8 @@ classDiagram
     UserRoleAssignment "*" --> "1" Role
     UserRoleAssignment "*" --> "0..1" Company : scope
 ```
+
+Catatan: data `Tenant` disimpan di database pusat `erp_master` (`TENANTS`, rute database di `TENANT_DB_ROUTES`). Setiap tenant punya database sendiri; kelas lain di diagram ini berada di database tenant tersebut (DOC-25 K28; ERD MT-01, MT-02).
 
 ### 4.2 Jurnal, persetujuan, dan buku besar
 
@@ -996,3 +999,4 @@ Catatan: `unit_type` bernilai ORG, BU, atau PROJECT (D-ORG-16). Induk yang diizi
 | 0.5.1 | 9 Desember 2026 | Diperiksa terhadap perubahan 8–9 Des 2026: alur tetap berlaku. Catatan Activity 2.2: Approval Inbox, SoD per user, pengecualian DBO ditahan (OQ-FIN-34). Class 4.1: `default_locale` (Tenant) dan `preferred_locale` (AppUser) sesuai ERD 0.7. |
 | 0.5.2 | 11 Desember 2026 | Catatan SoD (Activity 2.2): pengecualian DBO ditetapkan 11 Des 2026, OQ-FIN-34 ditutup. Diagram tidak berubah (DOC-14 §3.31). |
 | 0.6 | 17 Desember 2026 | Pemeriksaan sebelum rilis ke tim developer. Header: baris Cakupan (modul Accounting; alur procurement, operasional, dan approval dokumen di DOC-18 §5.3/§5.3A/§5.4 dan DOC-24 §10; keputusan 12–16 Des 2026 baru sebagian digambar). Use Case 1.1: parameter grup CFG-P01–P07 (termasuk tarif PPN), selaras dengan catatan Class 4.4 dan DOC-10. Use Case 1.2: aktor Finance Officer, use case "Buat dan ajukan Payment Entry" dan "Verifikasi pengeluaran sebelum dibayar". Activity 2.2 dan Sequence 3.1: pembuat jurnal (Accountant atau Finance Officer) dan langkah verifikasi Accountant untuk Payment Entry pengeluaran (FSD R-33.7, mekanisme Perlu konfirmasi). Activity 2.3: tanggal pembalik hanya usulan, boleh diganti, tanggal di periode tertutup ditolak (selaras SWL-06). Sequence 3.2: cabang "perlu approval" (selaras Activity 2.4, FDD-02). Activity 2.4 dan Sequence 3.2: catatan integrasi in-process sinkron untuk modul operasional (FD-41); status Diterima, Gagal Validasi, dan coba ulang hanya untuk sumber eksternal. Activity 2.8: jalur pasangan antar-PT dari Voucher Pengeluaran multi-PT (usulan, BR-OPS-031; dokumen pemosting Perlu konfirmasi). Pemetaan ke dokumen detail diperbarui. Jumlah diagram tetap 18. |
+| 0.6.1 | 19 Desember 2026 | Isolasi tenant: satu database per tenant + `erp_master` (DOC-25 K28; DOC-14 §3.79). Class 4.1: atribut `Tenant` (`db_name`, `schema_version`) dan catatan letak data. |

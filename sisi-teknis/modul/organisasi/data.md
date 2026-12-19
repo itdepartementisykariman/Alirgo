@@ -56,7 +56,7 @@ erDiagram
         timestamptz created_at
     }
     GROUP_PARAMETER {
-        uuid parameter_id PK "tepat satu baris aktif per schema tenant"
+        uuid parameter_id PK "tepat satu baris aktif per database tenant"
         string je_from_statement_mode "CFG-P01: PREPARE|PREPARE_POST"
         boolean same_maker_poster_allowed "CFG-P02, false = SOD-08 aktif"
         boolean same_preparer_signer_allowed "CFG-P03, false = SOD-09 aktif"

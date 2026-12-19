@@ -5,8 +5,8 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft untuk review Finance dan Engineering. **Modul ini dipilih untuk go-live pada 17 Des 2026** (OQ-WF-01 ditutup, DOC-25 K5; keputusan System Analyst, dapat dikoreksi Product Owner). Butir bertanda **Usulan** atau **Perlu konfirmasi** belum boleh dibangun sebagai aturan final |
-| Versi | 0.7 |
-| Tanggal | 17 Desember 2026 |
+| Versi | 0.7.1 |
+| Tanggal | 19 Desember 2026 |
 | Penyusun | Business Analyst / Functional Consultant |
 | Sumber | [DOC-09 FSD](../acuan/spesifikasi/Spesifikasi-Fungsional_DOC-09.md) (FD-09, §3.1–§3.4, §6–§8); [DOC-18](../acuan/spesifikasi/Kebutuhan-Modul-Operasional_DOC-18.md) (§7, §10); [DOC-06 ERD](../acuan/erd/Model-Data-Accounting_DOC-06.md) (SA-4, §7.1); [DOC-20](../acuan/erd/Model-Data-Operasional_DOC-20.md) (DOCUMENT_APPROVAL, DR-OPS-006); [DOC-10 Workbook](https://github.com/itdepartementisykariman/Alirgo/blob/amal-business-proses/sisi-bisnis/panduan/Buku-Kerja-Konfigurasi_DOC-10.md) (CFG-H, CFG-PU, CFG-SL); [DOC-22](../acuan/spesifikasi/Peta-Menu-dan-Hak-Akses_DOC-22.md) (F-05); [DOC-23](https://github.com/itdepartementisykariman/Alirgo/blob/amal-business-proses/sisi-bisnis/hasil-meeting/Review-Proses-Finance_DOC-23.md); [DOC-17](Blueprint-dan-Tech-Stack_DOC-17.md) (K8, T5); [DOC-25](https://github.com/itdepartementisykariman/Alirgo/blob/amal-business-proses/sisi-bisnis/hasil-meeting/Keputusan-dan-Pertanyaan-Terbuka_DOC-25.md) (§5.1 A10, B6, K1–K9); [DOC-26](https://github.com/itdepartementisykariman/Alirgo/blob/amal-business-proses/sisi-bisnis/hasil-meeting/Notulen-Procurement-15-Des-2026_DOC-26.md) (§6) |
 | Referensi pola | Frappe/ERPNext Workflow: [docs.frappe.io/erpnext/workflows](https://docs.frappe.io/erpnext/workflows) dan [docs.frappe.io/erpnext/workflow-actions](https://docs.frappe.io/erpnext/workflow-actions), dibaca 10 Des 2026 |
@@ -756,7 +756,7 @@ Setiap tabel dokumen ber-workflow mendapat kolom `workflow_state` (kode state, s
 | DR-WF-03 | WORKFLOW_ACTION_LOG hanya dapat ditambah, tidak dapat diubah atau dihapus | Role aplikasi tanpa hak UPDATE/DELETE |
 | DR-WF-04 | State dan transisi dari WORKFLOW berstatus ACTIVE atau SUPERSEDED tidak dapat diubah | Trigger guard |
 | DR-WF-05 | `condition` divalidasi terhadap daftar field syarat per jenis dokumen saat terbit | Validasi aplikasi (WF-VAL-010) |
-| DR-WF-06 | Definisi dan instance disimpan di schema tenant (D-02) | Konvensi multi-tenant DOC-06 §3 |
+| DR-WF-06 | Definisi dan instance disimpan di database tenant (MT-02; diubah 19 Des 2026, DOC-25 K28) | Konvensi multi-tenant DOC-06 §3 |
 | DR-WF-07 | Pada WORKFLOW_TRANSITION dan WORKFLOW_TASK: `actor_kind = ROLE` ⇒ `allowed_role_id` terisi; `PERMISSION` ⇒ `allowed_permission_code` terisi; `INITIATOR` dan `STATE_HOLDER` ⇒ keduanya kosong | CHECK constraint |
 
 ## 12. Layar dan konfigurasi
@@ -820,7 +820,7 @@ Kode yang dipakai ulang: ACC-VAL-013 (SoD) dan ACC-VAL-022 (alasan wajib). Error
 | NFR-WF-02 | Atomisitas | Transisi, efek domain, log, dan tugas tersimpan dalam satu transaksi; notifikasi lewat outbox setelah commit (DOC-17 T5) |
 | NFR-WF-03 | Konkurensi | Penguncian versi baris per instance dan idempotency key per permintaan (pola R-10.2, R-10.3) |
 | NFR-WF-04 | Audit | Log keputusan append-only dan masuk audit trail (FD-21) dengan retensi yang sama |
-| NFR-WF-05 | Isolasi tenant | Definisi, instance, dan log berada di schema tenant (D-02); uji akses lintas tenant di CI (M0) |
+| NFR-WF-05 | Isolasi tenant | Definisi, instance, dan log berada di database tenant (MT-02); job dan notifikasi workflow membawa `tenant_id` (MT-03); uji akses lintas tenant di CI (M0) |
 | NFR-WF-06 | Keamanan | Tidak ada eksekusi kode dari konfigurasi. Aturan berlaku sama di UI dan API (R-09.1) |
 | NFR-WF-07 | Multi-bahasa | Nama state dan aksi resmi bahasa Inggris, label Indonesia (FD-42) |
 | NFR-WF-08 | Dapat diuji | Setiap template punya uji otomatis: jalur utama, tolak, SoD, scope, dan nilai tepat sama dengan ambang |
@@ -923,3 +923,4 @@ Kode yang dipakai ulang: ACC-VAL-013 (SoD) dan ACC-VAL-022 (alasan wajib). Error
 | 0.6.1 | 17 Desember 2026 | D-WF-09: nomor dokumen mengikuti seri (QD-OPS-11) (DOC-14 §3.68). |
 | 0.6.2 | 17 Desember 2026 | WFT-08: voucher jenis biaya langsung ke verifikasi Accounting (DOC-25 B6, K4); untuk barang tetap usulan (DOC-14 §3.69). |
 | 0.7 | 17 Desember 2026 | D-WF-01 diputuskan; OQ-WF-01, 07, 09, 11 ditutup; state Pending Cancellation dan aksi batal (§7.1, §10.0); WFT-01, 02, 03, 05, 08; WF-GAP-10/11; `scope_basis` COST_CENTER (usulan) (DOC-14 §3.70). |
+| 0.7.1 | 19 Desember 2026 | Isolasi tenant: satu database per tenant + `erp_master` (DOC-25 K28; DOC-14 §3.79). §11.3 DR-WF-06, §15 NFR-WF-05. |

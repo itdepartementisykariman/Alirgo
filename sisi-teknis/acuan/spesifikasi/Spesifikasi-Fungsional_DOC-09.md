@@ -5,8 +5,8 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft untuk review Product Owner, Finance, dan Engineering |
-| Versi | 0.21.1 |
-| Tanggal | 18 Desember 2026 |
+| Versi | 0.21.2 |
+| Tanggal | 19 Desember 2026 |
 | Penyusun | Functional Consultant (draft) |
 | Sumber | `Kebutuhan-Bisnis_DOC-01.md`, `Kebutuhan-Sistem-Accounting_DOC-02.md`, `User-Story-dan-Kriteria-Uji_DOC-03.md`, `Alur-Proses-Lama-dan-Baru_DOC-05.md`, `Model-Data-Accounting_DOC-06.md`, `Diagram-Sistem-Lengkap_DOC-07.md`, `Struktur-Organisasi_DOC-13.md`, `Penyelarasan-Mockup_DOC-16.md`, `Kebutuhan-Modul-Operasional_DOC-18.md` (DOC-18), `Katalog-Master-Data_DOC-19.md` (DOC-19), `Model-Data-Operasional_DOC-20.md` (DOC-20) |
 | Dokumen turunan | `Buku-Kerja-Konfigurasi_DOC-10.md`, `SOP-dan-Panduan-Pengguna_DOC-11.md`; `UAT-Test-Scripts.md` (ditunda, kolom "Area UAT" di §11 menjadi acuan penyusunannya) |
@@ -66,7 +66,7 @@ Kode area UAT: `TEN` tenant dan akses, `SET` initial setup/Company/periode, `MST
 
 ### 2.1 Gambaran
 
-Modul Accounting adalah bagian dari aplikasi ERP monolith. Setiap tenant memiliki schema database sendiri; Company adalah entitas pembukuan di dalam tenant. Pada organisasi berjenjang, seluruh organisasi adalah satu tenant, setiap **PT** (badan hukum) adalah satu Company, sedangkan **Bisnis Unit dan Project** (termasuk sub-project) adalah hierarki manajemen (D-ORG-16). Project menjadi dimensi wajib di setiap baris jurnal sehingga laporan dapat disusun per Project dan dijumlahkan ke atas lintas PT (D-ORG-01). Semua transaksi, baik manual maupun dari modul operasional ERP, melewati **satu jalur**: draft → validasi → approval (bila berlaku) → posting → GL immutable. Arsitektur komponen ada pada `Diagram-Sistem-Lengkap_DOC-07.md` CMP-01, model data pada `Model-Data-Accounting_DOC-06.md`.
+Modul Accounting adalah bagian dari aplikasi ERP monolith. Setiap tenant memiliki database sendiri (DOC-06 §3, MT-02); Company adalah entitas pembukuan di dalam tenant. Pada organisasi berjenjang, seluruh organisasi adalah satu tenant, setiap **PT** (badan hukum) adalah satu Company, sedangkan **Bisnis Unit dan Project** (termasuk sub-project) adalah hierarki manajemen (D-ORG-16). Project menjadi dimensi wajib di setiap baris jurnal sehingga laporan dapat disusun per Project dan dijumlahkan ke atas lintas PT (D-ORG-01). Semua transaksi, baik manual maupun dari modul operasional ERP, melewati **satu jalur**: draft → validasi → approval (bila berlaku) → posting → GL immutable. Arsitektur komponen ada pada `Diagram-Sistem-Lengkap_DOC-07.md` CMP-01, model data pada `Model-Data-Accounting_DOC-06.md`.
 
 ### 2.2 Prinsip desain fungsional
 
@@ -88,7 +88,7 @@ Keputusan stakeholder yang sudah ditetapkan:
 | ID | Keputusan | Dampak fungsional |
 |---|---|---|
 | D-01 | Dimensi pola ERPNext: kolom key ke master, filter seperti tag | Grid voucher dan filter laporan menampilkan satu kolom/filter per dimensi aktif (FD-06, FD-08, FD-15) |
-| D-02 | Satu database, schema per tenant, monolith | Login menentukan tenant; tidak ada pemilih tenant di UI (FD-01) |
+| D-02 | ~~Satu database, schema per tenant, monolith~~ **Diganti 19 Des 2026 (DOC-25 K28)**: satu database per tenant + `erp_master`, tetap monolith (DOC-06 §3, MT-01–MT-10) | Login menentukan tenant; tidak ada pemilih tenant di UI (FD-01) |
 | QD-003 | Presisi dan pembulatan sebagai parameter initial setup | Setup Wizard wajib diselesaikan sebelum posting (FD-02) |
 | QD-005 | Penomoran pola ERPNext/Odoo | Nomor final muncul saat posting; draft memakai referensi sementara (FD-07) |
 | D-ORG-01 | PT = badan hukum (Company) dengan rekening dan pajak sendiri; BU/Project = unit manajemen (tingkat Sub BU dihapus oleh D-ORG-16) | Project dimensi wajib; laporan berjenjang lintas PT (FD-22, FD-28) |
@@ -1812,7 +1812,7 @@ Contoh rata-rata bergerak: saldo (MNM-0001, C1A-UTAMA, C1) 100 @ Rp 3.000; masuk
 |---|---|
 | Bahasa P0 | `en-US` (bahasa sumber) dan `id-ID`. Bahasa lain dapat ditambah sebagai paket terjemahan tanpa perubahan kode (P2). |
 | Bahasa sumber | Inggris. Nama resmi menu, layar (§4.0), field, status, dan kunci pesan ditulis dalam bahasa Inggris; terjemahan Indonesia dipetakan per kunci. |
-| Penentuan bahasa | Pilihan pengguna (`APP_USER.preferred_locale`) → default tenant (`TENANT.default_locale`, CFG-A07) → `en-US`. |
+| Penentuan bahasa | Pilihan pengguna (`APP_USER.preferred_locale`) → default tenant (`TENANTS.default_locale` di `erp_master`, CFG-A07) → `en-US`. |
 | Tempat mengganti | Pemilih bahasa di header (profil pengguna); default tenant di Setup Wizard (SCR-01) dan dapat diubah `TENANT_ADMIN` di Users & Roles (SCR-23). |
 
 | ID | Aturan |
@@ -2167,6 +2167,7 @@ Kode area `UAT-OPS` (modul operasional) adalah usulan untuk `UAT-Test-Scripts.md
 | 0.20.1 | 17 Desember 2026 | R-35.9 dan R-33.3 (uang muka, PPN saat uang diterima); GAP-10 dasar alokasi diputuskan (DOC-14 §3.71). |
 | 0.21 | 18 Desember 2026 | §3.1 `GROUP_TREASURY` dipegang Finance HO di Isykariman (DOC-25 K25); pembatasan transaksi per project lewat CFG-P08 dan ACC-VAL-044 (DOC-25 K26, Usulan) (DOC-14 §3.76). |
 | 0.21.1 | 18 Desember 2026 | FD-17 payload: cabang dibaca dari `project` (DOC-25 K27; DOC-14 §3.77). |
+| 0.21.2 | 19 Desember 2026 | Isolasi tenant: satu database per tenant + `erp_master` (DOC-25 K28; DOC-14 §3.79). §2.1 dan §2.3 D-02. |
 
 ## 13. Persetujuan
 

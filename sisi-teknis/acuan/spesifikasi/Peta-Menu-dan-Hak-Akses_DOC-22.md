@@ -6,8 +6,8 @@
 |---|---|
 | ID dokumen | DOC-22 |
 | Status | Draft. Usulan v0.1 **ditetapkan 8 Des 2026** dan diterapkan ke FSD v0.7, DOC-18 v0.3, DOC-19 v0.3, Workbook v0.6, SOP v0.6. Butir terbuka: F-10 (GAP-11), F-08. F-09 ditutup 17 Des 2026 |
-| Versi | 0.9.1 |
-| Tanggal | 17 Desember 2026 |
+| Versi | 0.9.2 |
+| Tanggal | 19 Desember 2026 |
 | Pemilik | System Analyst |
 | Pembaca | Product Owner, UI/UX Designer, Finance, Engineering Lead, QA |
 | Sumber | `Spesifikasi-Fungsional_DOC-09.md` (§3 role dan permission, §4.1 menu, FD-01–FD-41), `Kebutuhan-Modul-Operasional_DOC-18.md` (§3, §5, §8, §10, §12, §13), `Katalog-Master-Data_DOC-19.md` (§8), `Model-Data-Accounting_DOC-06.md` (SA-1) |
@@ -548,7 +548,7 @@ Sebelumnya hak master data diberikan **per role** tanpa kode permission, sehingg
 | `finance_default.manage` | Item Default (akun), Party Account, Mode of Payment, template pajak, Payment Terms | Ya | | | | | Y | | | | |
 | `ops_document.view` | Baca semua dokumen operasional (SO, DN, MR, PO, PR, Stock Entry, opname) dalam scope | Tidak | | | | | Y | | | | Y |
 
-Sudah diterapkan ke FSD §3.2/§3.3, DOC-18 §3.3, DOC-19 §8, dan Workbook CFG-J. Katalog `platform.PERMISSION` (ERD SA-0) adalah data, bukan struktur, sehingga ERD tidak berubah; seed katalog wajib memuat 11 kode baru.
+Sudah diterapkan ke FSD §3.2/§3.3, DOC-18 §3.3, DOC-19 §8, dan Workbook CFG-J. Katalog `PERMISSION` (ERD SA-0; katalog global yang disalin ke setiap database tenant, MT-09) adalah data, bukan struktur, sehingga ERD tidak berubah; seed katalog wajib memuat 11 kode baru dan disebarkan lewat runner sinkronisasi katalog.
 
 ### E.6 Aturan pemisahan tugas (ringkasan)
 
@@ -638,3 +638,4 @@ Sudah diterapkan ke FSD §3.2/§3.3, DOC-18 §3.3, DOC-19 §8, dan Workbook CFG-
 | 0.8.9 | 17 Desember 2026 | Belanja langsung per jenis; dokumen pendahulu; 3900 dan 2150/2155 lama hanya peringatan (DOC-14 §3.69). |
 | 0.9 | 17 Desember 2026 | F-09 ditutup; role departemen; item checklist tutup buku hanya peringatan (DOC-14 §3.70). |
 | 0.9.1 | 17 Desember 2026 | Dokumen pendahulu SI tanpa pengecualian penjualan (DOC-14 §3.71). |
+| 0.9.2 | 19 Desember 2026 | Isolasi tenant: satu database per tenant + `erp_master` (DOC-25 K28; DOC-14 §3.79). Catatan katalog `PERMISSION` disalin ke setiap database tenant (MT-09). |

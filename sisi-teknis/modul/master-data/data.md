@@ -208,7 +208,7 @@ erDiagram
         uuid represents_company_id FK "COMPANY yang diwakili, D-OPS-09"
         uuid primary_address_id FK "ADDRESS"
         uuid primary_contact_id FK "CONTACT"
-        string print_locale "ref platform.LOCALE; null = CFG-A09, P1 (FR-065)"
+        string print_locale "ref LOCALE, salinan katalog di database tenant (MT-09); null = CFG-A09, P1 (FR-065)"
         boolean disabled
     }
     SUPPLIER_GROUP {
@@ -237,7 +237,7 @@ erDiagram
         date release_date
         uuid primary_address_id FK "ADDRESS"
         uuid primary_contact_id FK "CONTACT"
-        string print_locale "ref platform.LOCALE; null = CFG-A09, P1 (FR-065)"
+        string print_locale "ref LOCALE, salinan katalog di database tenant (MT-09); null = CFG-A09, P1 (FR-065)"
         boolean disabled
     }
     PARTY_ACCOUNT {

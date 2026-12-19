@@ -6,9 +6,9 @@
 |---|---|
 | ID dokumen | DOC-20 |
 | Status | Ditetapkan (7 Des 2026, penerapan usulan) sebagai model data logis baseline |
-| Versi | 0.3.7 |
-| Tanggal | 17 Desember 2026 |
-| Tingkat model | Logis; target PostgreSQL (T2 Solution Blueprint, ditetapkan), satu database bersama dengan schema per tenant (D-02 ERD Accounting) — desain fisik (DDL) disusun tim engineering pada tahap berikutnya (§10) |
+| Versi | 0.3.8 |
+| Tanggal | 19 Desember 2026 |
+| Tingkat model | Logis; target PostgreSQL (T2 Solution Blueprint, ditetapkan), satu database per tenant ditambah database pusat `erp_master` (ERD Accounting §3, MT-01–MT-10; menggantikan "satu database bersama, schema per tenant" D-02 sejak 19 Des 2026, DOC-25 K28) — desain fisik (DDL) disusun tim engineering pada tahap berikutnya (§10) |
 | Pemilik | System Analyst / Data Architect |
 | Pembaca | Product Owner, Finance, tim Sales/Purchasing/Gudang, Engineering, QA |
 | Sumber | `Katalog-Master-Data_DOC-19.md` (DOC-19: D-OPS-01–10, MD-xxx, OPS-VAL-001–014, COA §6), `Kebutuhan-Modul-Operasional_DOC-18.md` (DOC-18: FR-MD/SL/PU/ST/IN, BR-OPS-004), `Model-Data-Accounting_DOC-06.md` (konvensi MT/MC, SA-0–SA-11, DR-001–DR-027), `Spesifikasi-Fungsional_DOC-09.md` (FD-17, FD-30, FD-33, FD-34–FD-41), `Struktur-Organisasi_DOC-13.md` (§1A, D-ORG-01–18), paket keputusan penerapan usulan 7 Des 2026 |
@@ -35,6 +35,7 @@
 | 0.3.5 | 17-12-2026 | PURCHASE_RECEIPT (CBD), SALES_INVOICE, DR-OPS-023, DR-OPS-036: pasangan SI ↔ PI antar-PT menunggu FR-SL-015 (P2). Struktur tabel tidak berubah (DOC-14 §3.69). |
 | 0.3.6 | 17-12-2026 | DOCUMENT_APPROVAL digantikan WORKFLOW_*; DISBURSEMENT_VOUCHER membentuk jurnal antar-PT saat otorisasi. DR-OPS-019 hanya peringatan. Struktur tabel tidak berubah (DOC-14 §3.70). |
 | 0.3.7 | 17-12-2026 | Catatan SALES_INVOICE: surat jalan selalu lebih dulu. Struktur tabel tidak berubah (DOC-14 §3.71). |
+| 0.3.8 | 19-12-2026 | Isolasi tenant: satu database per tenant + `erp_master` (DOC-25 K28; DOC-14 §3.79). Header, §1.2, `print_locale`, `sle_seq`, DR-OPS-001. Struktur tabel bisnis tidak berubah. |
 
 > ERD ini menurunkan katalog master DOC-19 dan kebutuhan modul DOC-18 menjadi entitas, atribut, kunci, kardinalitas, dan kendala integritas. Sejak v0.2 seluruh keputusan D-OPS (DOC-19), D-OPS-DM, dan QD-OPS di dokumen ini **ditetapkan (7 Des 2026, penerapan usulan)**. Format NPWP/NITKU ditetapkan 16 Des 2026 (standar DJP, OQ-OPS-11 ditutup). Entitas milik ERD Accounting (COMPANY, ACCOUNT, ORG_UNIT, APP_USER, VOUCHER, INTEGRATION_MESSAGE, ATTACHMENT, NUMBERING_SERIES, BANK_ACCOUNT, COST_CENTER, CURRENCY) **tidak didefinisikan ulang**; di diagram mereka hanya muncul sebagai ujung relasi.
 
@@ -57,13 +58,13 @@
 
 ### 1.2 Konvensi yang diwarisi dari ERD Accounting
 
-Seluruh konvensi **MT-01–MT-08** dan **MC-01–MC-10** pada `Model-Data-Accounting_DOC-06.md` §3–§4 berlaku tanpa perubahan. Yang paling relevan:
+Seluruh konvensi **MT-01–MT-10** dan **MC-01–MC-10** pada `Model-Data-Accounting_DOC-06.md` §3–§4 berlaku tanpa perubahan. Yang paling relevan:
 
 | ID | Konvensi | Penerapan di modul operasional |
 |---|---|---|
-| MT-02, MT-03 | Satu schema `tenant_<kode>` per tenant; tabel tenant **tidak** memiliki kolom `tenant_id` | Semua entitas SA-12–SA-19 berada di schema tenant. `tenant_id` hanya muncul di artefak yang keluar dari schema (pesan antrean, path file, cache key). |
+| MT-02, MT-03 | Satu database `tenant_<kode>_db` per tenant (diubah 19 Des 2026, DOC-25 K28); tabel tenant **tidak** memiliki kolom `tenant_id` | Semua entitas SA-12–SA-19 berada di database tenant. `tenant_id` hanya muncul di artefak yang keluar dari database tenant (pesan antrean/outbox, job, path file, cache key, log, file ekspor). |
 | MT-07, MC-02 | Data per PT memiliki `company_id NOT NULL`; FK ke data per PT memakai **FK komposit `(company_id, <id>)`** | Contoh: `DELIVERY_NOTE_ITEM (company_id, warehouse_id)` → `WAREHOUSE (company_id, warehouse_id)`; `ITEM_DEFAULT (company_id, income_account_id)` → `ACCOUNT (company_id, account_id)`. Gudang atau akun milik PT lain ditolak oleh database. |
-| MT-08 | Modul dalam monolith berbagi schema tenant sehingga FK nyata lintas modul dapat dipakai | Dokumen operasional memakai FK nyata ke ORG_UNIT (project), ACCOUNT, VOUCHER, NUMBERING_SERIES. |
+| MT-08 | Modul dalam monolith berbagi database tenant sehingga FK nyata lintas modul dapat dipakai | Dokumen operasional memakai FK nyata ke ORG_UNIT (project), ACCOUNT, VOUCHER, NUMBERING_SERIES. |
 | MC-01 | PK surrogate `uuid <nama>_id`; kode bisnis adalah unique key terpisah | `ITEM.item_id` PK, `ITEM.item_code` UK. |
 | MC-03 | Nominal `decimal(24,6)`, tanpa floating point | Nominal, qty, dan nilai stok `decimal(24,6)`; faktor konversi UOM dan rate valuasi `decimal(24,9)` (presisi lebih tinggi untuk mencegah akumulasi selisih pembulatan, pola ERPNext). Presisi tampilan dari ACCOUNTING_SETUP. |
 | MC-04 | `timestamptz` UTC; `posting_date` bertipe `date` | Dokumen stok menambah `posting_time` (waktu lokal tenant) untuk urutan buku stok. |
@@ -423,7 +424,7 @@ erDiagram
         uuid represents_company_id FK "COMPANY yang diwakili, D-OPS-09"
         uuid primary_address_id FK "ADDRESS"
         uuid primary_contact_id FK "CONTACT"
-        string print_locale "ref platform.LOCALE; null = CFG-A09, P1 (FR-065)"
+        string print_locale "ref LOCALE, salinan katalog di database tenant (MT-09); null = CFG-A09, P1 (FR-065)"
         boolean disabled
     }
     SUPPLIER_GROUP {
@@ -452,7 +453,7 @@ erDiagram
         date release_date
         uuid primary_address_id FK "ADDRESS"
         uuid primary_contact_id FK "CONTACT"
-        string print_locale "ref platform.LOCALE; null = CFG-A09, P1 (FR-065)"
+        string print_locale "ref LOCALE, salinan katalog di database tenant (MT-09); null = CFG-A09, P1 (FR-065)"
         boolean disabled
     }
     PARTY_ACCOUNT {
@@ -1690,7 +1691,7 @@ erDiagram
     }
     STOCK_LEDGER_ENTRY {
         uuid stock_ledger_entry_id PK
-        bigint sle_seq UK "urutan sisip monotonik per schema"
+        bigint sle_seq UK "urutan sisip monotonik per database tenant"
         uuid company_id FK
         uuid item_id FK
         uuid warehouse_id FK "FK komposit company"
@@ -1827,7 +1828,7 @@ Aturan DR-001–DR-027 ERD Accounting tetap berlaku untuk VOUCHER yang dibentuk 
 
 | ID | Aturan | Penegakan yang disarankan | Sumber |
 |---|---|---|---|
-| DR-OPS-001 | Seluruh entitas SA-12–SA-19 berada di schema tenant tanpa kolom `tenant_id`; job (reorder, repost, posting GL) wajib membawa konteks tenant. | `SET LOCAL search_path` per transaksi; job tanpa tenant ditolak. | MT-02–MT-04, DR-001 |
+| DR-OPS-001 | Seluruh entitas SA-12–SA-19 berada di database tenant tanpa kolom `tenant_id`; job (reorder, repost, posting GL) wajib membawa konteks tenant. | Request dan job mengambil rute serta status `ACTIVE` dari `erp_master`, lalu membuka koneksi ke database tenant dengan kredensial khusus tenant; job tanpa tenant atau tenant tidak `ACTIVE` ditolak. | MT-02–MT-05, DR-001 |
 | DR-OPS-002 | Gudang, akun, rekening bank, cost center, series, dan project pada dokumen dan barisnya milik PT dokumen. | FK komposit `(company_id, id)` ke WAREHOUSE, ACCOUNT, BANK_ACCOUNT, COST_CENTER, NUMBERING_SERIES; project lewat DR-OPS-004. | D-OPS-08, OPS-VAL-007, ACC-VAL-039 |
 | DR-OPS-003 | `company_id` baris = `company_id` header. | FK komposit `(company_id, <header>_id)` dari baris ke header. | MT-07 |
 | DR-OPS-004 | `project_id` (dan `target_project_id`) header wajib, bertipe PROJECT, aktif, dan ditugaskan ke PT dokumen pada `posting_date`; diwariskan ke SLE dan baris VOUCHER. | FK ke ORG_UNIT + validasi service terhadap PT_PROJECT_ASSIGNMENT. | ACC-VAL-033, DR-022, R-33.1 |

@@ -6,7 +6,7 @@
 | Milestone | M0 untuk audit writer dan kerangka bahasa, tanpa modul pendahulu. SCR-24 dan SCR-25 butuh user, role, dan Company dari M1, dan belum punya milestone ([terbuka 4](terbuka.md#2-ketergantungan-antar-milestone)) |
 | Cakupan | FD-20, FD-21, FD-42 |
 | Kebutuhan | FR-005 … (lihat tabel Kebutuhan) |
-| Selesai bila | Uji lintas tenant otomatis jalan di CI. Dua schema tenant dapat dibuat dan dimigrasi. |
+| Selesai bila | Uji lintas tenant otomatis jalan di CI. Dua database tenant dapat dibuat dari template dan dimigrasi. |
 | File lain | [data.md](data.md) · [terbuka.md](terbuka.md) |
 | Sisi bisnis | [Alur, aturan, dan keputusan](https://github.com/itdepartementisykariman/Alirgo/tree/amal-business-proses/sisi-bisnis/modul/platform) |
 

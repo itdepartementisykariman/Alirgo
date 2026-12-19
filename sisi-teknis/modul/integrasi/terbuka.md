@@ -43,7 +43,7 @@ Nomor yang tidak ada di tabel sudah dikoreksi di dokumen acuan pada 17 Des 2026 
 | No | Yang kurang | Default sementara |
 |---|---|---|
 | 16 | Aksi **Tandai Ditindaklanjuti** di SCR-21 tidak punya kolom untuk catatan, pelaku, dan waktunya. `follow_up_note` hanya ada di `RECONCILIATION_ITEM` | Tambah tiga kolom di `INTEGRATION_MESSAGE` |
-| 17 | Pesan dengan PT atau sumber tidak dikenal harus disimpan sebagai QUARANTINED di schema tenant (DOC-06 §5.6), tetapi `company_id` dan `source_system_id` adalah FK | Kedua kolom boleh kosong, ditambah kolom untuk kode mentah dari pengirim |
+| 17 | Pesan dengan PT atau sumber tidak dikenal harus disimpan sebagai QUARANTINED di database tenant (DOC-06 §5.6), tetapi `company_id` dan `source_system_id` adalah FK | Kedua kolom boleh kosong, ditambah kolom untuk kode mentah dari pengirim |
 | 18 | Kunci baru setelah VALIDATION_FAILED (R-17.2) tidak dikaitkan ke pesan lama, sehingga pesan lama tetap terlihat belum selesai. Kapan `posting_version` naik juga hanya ditulis "naik saat repost GL" (DOC-20) | Tambah tautan ke pesan pengganti. Naikkan `posting_version` hanya saat repost |
 | 19 | Layar untuk mendaftarkan sistem sumber. DOC-10 §4.4 menunjuk SCR-23 dan SCR-21, tetapi field-nya tidak dirancang. Tempat menyimpan CFG-K05 dan CFG-K06 juga belum ada | Isi lewat data seed. Jangan buat layar dulu |
 | 20 | Angka batas: jumlah percobaan ulang (NFR-009 hanya menulis "terbatas") dan masa simpan payload (QD-010, Q-014) | Batas percobaan dari konfigurasi. Jangan hapus payload otomatis |

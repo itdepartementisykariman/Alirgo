@@ -5,8 +5,8 @@
 | Atribut | Nilai |
 |---|---|
 | Status | **Disetujui dan diterapkan** ke dokumen baseline dan mockup v0.4 pada 2 Desember 2026 (§0) |
-| Versi | 1.2.2 |
-| Tanggal | 17 Desember 2026 |
+| Versi | 1.2.3 |
+| Tanggal | 19 Desember 2026 |
 | Acuan desain | `reference/user_mockup_frappe_erp_accounting_project_pt_traceability_dashboard.html` (mockup dari stakeholder, disimpan tanpa perubahan) |
 | Dokumen terkait | `Struktur-Organisasi_DOC-13.md`, `Spesifikasi-Fungsional_DOC-09.md` (FD-22–FD-28), `Mockup-Organisasi-dan-Accounting.html` |
 
@@ -68,7 +68,7 @@
 |---|---|
 | Kesesuaian konsep | **Sejalan.** Hierarki berjenjang, isolasi ke bawah, PT multi-project, kolom rincian per anak, drill-down ke GL, rekening per PT, dan pencocokan rekening koran bertanda project semuanya sudah ada di rancangan (D-ORG-01–09, FR-040–FR-052). |
 | Kesenjangan | **18 temuan** (§3). Lima di antaranya bertentangan dengan keputusan atau aturan akuntansi yang sudah disepakati dan perlu diperbaiki sebelum mockup acuan dipakai sebagai spesifikasi build: G-02, G-03, G-04, G-06, G-08. |
-| Keputusan terbesar | **Platform (G-01).** Mockup acuan bermerek ERPNext v15 / Frappe, sedangkan rancangan saat ini adalah monolith custom dengan schema per tenant (D-02). Keputusan ini mengubah sebagian besar rencana build. |
+| Keputusan terbesar | **Platform (G-01).** Mockup acuan bermerek ERPNext v15 / Frappe, sedangkan rancangan saat ini adalah monolith custom dengan satu database per tenant (D-02, diganti DOC-25 K28). Keputusan ini mengubah sebagian besar rencana build. |
 | Usulan | Mockup acuan dijadikan **acuan tampilan** dashboard (layar baru SCR-35). Aturan bisnis dan kontrol tetap mengikuti dokumen baseline. Spesifikasi dashboard ada di §4. |
 
 ---
@@ -95,7 +95,7 @@ Tingkat: **Tinggi** = bertentangan dengan keputusan atau aturan akuntansi. **Sed
 
 | ID | Temuan di mockup acuan | Dampak | Tingkat | Koreksi yang diusulkan | Rujukan |
 |---|---|---|---|---|---|
-| G-01 | Bermerek "ERPNext Accounting v15 / Frappe". Rancangan saat ini adalah monolith custom. | Menentukan arsitektur, model multi-tenant, dan rencana build. Frappe umumnya memakai satu database per site, berbeda dengan D-02 (schema per tenant). | **Tinggi** | Putuskan platform (OQ-DASH-01, §5). | D-02, AD-007 |
+| G-01 | Bermerek "ERPNext Accounting v15 / Frappe". Rancangan saat ini adalah monolith custom. | Menentukan arsitektur, model multi-tenant, dan rencana build. Frappe umumnya memakai satu database per site. Sejak DOC-25 K28 (19 Des 2026) rancangan juga memakai satu database per tenant, menggantikan schema per tenant (D-02). | **Tinggi** | Putuskan platform (OQ-DASH-01, §5). | D-02, K28, AD-007 |
 | G-02 | Tombol **Reconcile** dan **Auto-Match** tersedia untuk semua role scope, termasuk Manajer Project dan BU. | Bertentangan dengan keputusan rekonsiliasi hanya di tingkat Organisasi. | **Tinggi** | Aksi rekonsiliasi hanya untuk `GROUP_TREASURY` (scope Organisasi). Role lain melihat status saja. | D-ORG-03, BR-021, FD-26 |
 | G-03 | **Auto-Match** mengubah semua mutasi menjadi "Matched" tanpa memeriksa kecocokan. | Rekonsiliasi palsu. Selisih bank tidak terdeteksi. | **Tinggi** | Pencocokan otomatis berbasis aturan (nominal, tanggal ± toleransi, referensi, kode project). Yang tidak memenuhi tetap UNMATCHED. Usulan kandidat ditampilkan untuk dikonfirmasi. | FR-046, CFG-Q04 |
 | G-04 | Mutasi berstatus "Matched" walaupun nominalnya berbeda dari voucher (mis. STMT-001 Rp 2,45 M vs PE-2026-0830 Rp 5,12 M). | Saldo buku dan rekening koran tidak terbukti cocok. | **Tinggi** | Status MATCHED hanya bila nominal sama. Untuk satu voucher dengan beberapa mutasi (atau sebaliknya), dipakai pencocokan **1:N / N:1** dengan total yang sama. | FR-046, FR-047, DR-025 |
@@ -174,7 +174,7 @@ Bila sebagian PT dalam node belum menutup periodenya, header menampilkan "x dari
 
 | ID | Pertanyaan | Dampak | Usulan awal |
 |---|---|---|---|
-| OQ-DASH-01 | **Platform:** apakah sistem dibangun di atas **Frappe/ERPNext** (seperti merek di mockup acuan), atau tetap monolith custom sesuai dokumen saat ini? | Arsitektur, model multi-tenant (D-02), ERD, rencana build, kebutuhan tim. ERPNext sudah punya Company, Accounting Dimension, Bank Reconciliation, dan laporan konsolidasi, tetapi model multi-tenant dan scope berjenjangnya berbeda dan perlu diverifikasi. | Perlu keputusan sebelum build dimulai |
+| OQ-DASH-01 | **Platform:** apakah sistem dibangun di atas **Frappe/ERPNext** (seperti merek di mockup acuan), atau tetap monolith custom sesuai dokumen saat ini? | Arsitektur, model multi-tenant (D-02, diganti K28), ERD, rencana build, kebutuhan tim. ERPNext sudah punya Company, Accounting Dimension, Bank Reconciliation, dan laporan konsolidasi, tetapi model multi-tenant dan scope berjenjangnya berbeda dan perlu diverifikasi. | Perlu keputusan sebelum build dimulai |
 | OQ-DASH-02 | Dasar pembanding KPI: periode sebelumnya, periode sama tahun lalu, atau keduanya? | §4.3 | Periode sebelumnya |
 | OQ-DASH-03 | Toleransi tanggal untuk pencocokan otomatis (mis. ± 3 hari)? | CFG-Q04, FR-055 | ± 3 hari, nominal harus sama |
 | OQ-DASH-04 | Apakah dashboard butuh ekspor (PDF/XLSX) per tab? | FD-16 | XLSX dulu, sesuai FDD-09 |
@@ -184,7 +184,7 @@ Bila sebagian PT dalam node belum menutup periodenya, header menampilkan "x dari
 
 ## 6. Langkah berikutnya
 
-1. Jawab OQ-DASH-01 (platform). Bila Frappe/ERPNext dipilih, buat analisis pemetaan rancangan ke fitur bawaan ERPNext beserta kustomisasi yang dibutuhkan, dan revisi D-02 serta ERD.
+1. Jawab OQ-DASH-01 (platform). Bila Frappe/ERPNext dipilih, buat analisis pemetaan rancangan ke fitur bawaan ERPNext beserta kustomisasi yang dibutuhkan, dan revisi model multi-tenant (K28) serta ERD.
 2. Setujui koreksi G-01 sampai G-18 dan spesifikasi §4.
 3. Terapkan ke baseline: FR-053–FR-055 ke SRS dan RTM, SCR-35 dan FD dashboard ke FSD, user story ke User Stories, dan catat di `Daftar-Versi-Dokumen_DOC-14.md`.
 4. Opsional: perbarui mockup acuan agar mencerminkan koreksi tingkat Tinggi (G-02, G-03, G-04, G-06, G-08), sehingga bisa langsung dipakai tim build.
@@ -199,3 +199,4 @@ Bila sebagian PT dalam node belum menutup periodenya, header menampilkan "x dari
 | 1.2 | 5 Desember 2026 | Catatan v1.2: tingkat Sub BU dan role `SUB_BU_CONTROLLER` dihapus (D-ORG-16). Tujuan sistem, kesesuaian konsep §1–§2, tata letak §4.1 (pohon, kolom laporan, dimensi GL), perilaku per role §4.2, dan FR-053 disesuaikan. |
 | 1.2.1 | 10 Desember 2026 | Nomor versi dihapus dari rujukan ke dokumen lain (baris Dokumen terkait, termasuk versi mockup); versi terkini dibaca di DOC-14 §1 sesuai aturan rujukan DOC-21 §4. Isi tidak berubah. |
 | 1.2.2 | 17 Desember 2026 | §4.2: CFO Grup digabung ke Treasury / Finance Grup (DOC-14 §3.69). |
+| 1.2.3 | 19 Desember 2026 | Isolasi tenant: satu database per tenant + `erp_master` (DOC-25 K28; DOC-14 §3.79). |

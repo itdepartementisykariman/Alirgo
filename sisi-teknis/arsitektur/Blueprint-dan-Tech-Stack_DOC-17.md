@@ -5,8 +5,8 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft. Tech stack T1–T4 dan keputusan teknis T5–T7 **Ditetapkan sebagai baseline 7 Des 2026** (dapat ditinjau TSE); butir lain berstatus **Usulan** atau **Perlu konfirmasi** sesuai penanda di setiap bagian |
-| Versi | 0.5.3 |
-| Tanggal | 18 Desember 2026 |
+| Versi | 0.5.4 |
+| Tanggal | 19 Desember 2026 |
 | Penyusun | System Analyst |
 | Pembaca | Technical Solution Engineer, Tech Lead, Engineering Manager, tim developer (4 fullstack, §8.3) |
 | Sumber | Daftar dan versi terkini: lihat DOC-14 §1. Sumber utama: [DOC-06](../acuan/erd/Model-Data-Accounting_DOC-06.md), [DOC-09](../acuan/spesifikasi/Spesifikasi-Fungsional_DOC-09.md), [DOC-12](Panduan-Engineering_DOC-12.md), [DOC-13](https://github.com/itdepartementisykariman/Alirgo/blob/amal-business-proses/sisi-bisnis/acuan/kebutuhan/Struktur-Organisasi_DOC-13.md), [DOC-16](../acuan/mockup/Penyelarasan-Mockup_DOC-16.md), DOC-18–DOC-26 (modul operasional, master data, ERD operasional, glosarium, peta menu, review Finance, rancangan workflow, telaah gap wadah, notulen Procurement 15 Des 2026), `Mockup-Organisasi-dan-Accounting.html`, `ERD-Viewer.html`. Bagan struktur `isykariman_org_structure_v3.png` (folder `reference/`) **tidak ada di repositori ini**; minta ke System Analyst |
@@ -50,7 +50,7 @@ Hanya kebutuhan yang berpengaruh ke arsitektur. Daftar lengkap ada di SRS dan FS
 | K6 | Satu rekening bank boleh dipakai beberapa project; rekonsiliasi terpusat di Treasury Grup | D-ORG-02, D-ORG-03 | Baris bank wajib membawa rekening + project; modul rekonsiliasi dengan pencocokan otomatis 1:1 dan 1:N. |
 | K7 | Akses berjenjang: tingkat atas melihat ke bawah, tidak sebaliknya | FR-044, NFR-017 | Filter scope di query layer untuk layar, API, ekspor, dan job (*deny-by-default*). |
 | K8 | Perilaku akuntansi mengikuti ERPNext/Odoo, tetapi aplikasi dibangun sendiri | D-ORG-10 | Tidak memakai framework Frappe/Odoo. Perilaku dijadikan acuan uji. |
-| K9 | Platform ERP multi-tenant | D-02 | Satu database, satu schema per tenant. ISYKARIMAN GROUP = satu tenant. |
+| K9 | Platform ERP multi-tenant | D-02, DOC-25 K28 | ~~Satu database, satu schema per tenant.~~ **Diganti 19 Des 2026 (DOC-25 K28)**: satu database per tenant + `erp_master`. ISYKARIMAN GROUP = satu tenant. |
 | K10 | Dimensi akuntansi dapat ditambah admin tanpa deploy. Dimensi standar: Project (wajib) dan Cost Center; cabang = sub-project (DOC-25 K27); daftar dikunci sebelum go-live | NFR-016, D-01, DOC-25 A4 | DDL saat runtime oleh worker; form dan laporan dibangun dari metadata. Menghapus dimensi atau menjadikannya wajib setelah ada transaksi berdampak ke histori (FR-013), sehingga dimensi standar disiapkan sebelum posting pertama. |
 | K11 | Uang tidak boleh memakai floating-point; GL tidak dapat diubah | MC-03, DR-012 | `numeric(24,6)`, nominal dikirim sebagai string; tabel GL append-only. |
 
@@ -148,7 +148,7 @@ flowchart TB
     end
     subgraph App["Aplikasi monolith modular (stateless, ≥ 2 instance)"]
         API["API layer (REST/JSON + OpenAPI)<br/>validasi input, error ACC-VAL"]
-        CTX["Tenant context + AuthZ<br/>SET LOCAL search_path, RBAC,<br/>scope ORG_UNIT, SoD"]
+        CTX["Tenant context + AuthZ<br/>rute tenant dari erp_master, koneksi DB tenant,<br/>RBAC, scope ORG_UNIT, SoD"]
         subgraph Mods["Modul domain"]
             M1["Platform<br/>tenant, user, role, audit"]
             M2["Organisasi<br/>ORG_UNIT, closure,<br/>penugasan PT–Project"]
@@ -167,8 +167,8 @@ flowchart TB
     end
     EXT["Sumber eksternal<br/>(masa depan)"]
     subgraph Data["Data"]
-        PGB["Connection pooler"]
-        PG[("PostgreSQL primary<br/>schema platform + tenant_x")]
+        PGB["Connection pooler<br/>pool per database"]
+        PG[("PostgreSQL primary<br/>erp_master + DB tenant_x")]
         PGR[("Read replica<br/>laporan berat")]
         OBJ[("Object storage<br/>lampiran, ekspor, rekening koran")]
     end
@@ -213,7 +213,7 @@ Catatan diagram (17 Des 2026):
 
 | Modul | Tanggung jawab | Milestone (Handover §9) |
 |---|---|---|
-| Platform | Tenant provisioning, migrasi per schema, user/role/scope, audit, notifikasi | M0, M1 |
+| Platform | Tenant provisioning dari `erp_tenant_template`, migrasi per database tenant, user/role/scope, audit, notifikasi | M0, M1 |
 | Organisasi | Pohon ORG_UNIT + closure, penugasan PT–Project, template PT, parameter grup | M9 |
 | Accounting core | COA, cost center, dimensi (DDL runtime; dimensi standar Project dan Cost Center; cabang = sub-project, DOC-25 K27), tipe voucher, penomoran, voucher, approval, posting, reversal, periode, saldo awal, jurnal antar-PT, template jurnal | M2–M4, M6, M7 |
 | Workflow (DOC-24) | Definisi workflow per jenis dokumen (state, transisi, role + scope, syarat), Approval Inbox (SCR-13), delegasi, riwayat keputusan; tabel `WORKFLOW_*` dan template WFT. SoD tetap ditegakkan layanan domain | M4. Dipilih 17 Des 2026 (DOC-25 K5); menggantikan `APPROVAL_*` (FD-09) dan `DOCUMENT_APPROVAL` (DOC-20) |
@@ -235,10 +235,10 @@ Catatan diagram (17 Des 2026):
 
 | Lapisan | Isi |
 |---|---|
-| Schema `platform` | Tenant, katalog permission, mata uang, karantina integrasi |
-| Schema `tenant_<kode>` | Semua data satu grup: Company, ORG_UNIT, COA, voucher, GL, bank, laporan |
-| Konteks | `SET LOCAL search_path` di awal **setiap transaksi** (bukan per koneksi), agar aman dengan connection pool mode transaksi. Syarat prepared statement dan cache di §12.1 butir 2. Cara menentukan tenant dari token OIDC **Perlu konfirmasi** (§9.1) |
-| Template schema tenant | Kolom dimensi standar yang wajib sejak hari pertama (Project, yang juga memuat cabang, DOC-25 K27) sebaiknya ada di template schema, bukan menunggu DDL runtime (**Usulan**) |
+| Database `erp_master` | Metadata platform saja: `TENANTS` (status, `schema_version`), `TENANT_DB_ROUTES`, `TENANT_DOMAINS`, `PROVISIONING_AND_MIGRATION_LOGS`, versi katalog global, admin platform, sesi akses dukungan, audit platform, karantina integrasi. Tanpa tabel bisnis (MT-01) |
+| Database `tenant_<kode>_db` | Semua data satu grup: Company, ORG_UNIT, COA, voucher, GL, bank, laporan, ditambah salinan katalog global (`CURRENCY`, `LOCALE`, `PERMISSION`, `SYSTEM_MODULE`, MT-09). Schema standar yang sama untuk semua tenant; tabel tanpa `tenant_id` (MT-02, MT-03) |
+| Konteks | Setiap request/job mengambil rute dan status `ACTIVE` dari `erp_master` (atau cache tervalidasi), lalu membuka koneksi ke database tenant dengan kredensial khusus tenant. Pool koneksi dibatasi per database (MT-04, MT-05; §12.1 butir 2). Cara menentukan tenant dari token OIDC **Perlu konfirmasi** (§9.1) |
+| Database template tenant | Tenant baru dibuat dengan menyalin `erp_tenant_template`; migrasi dijalankan dulu di template, lalu bertahap ke database tenant `ACTIVE` (MT-06). Kolom dimensi standar yang wajib sejak hari pertama (Project, yang juga memuat cabang, DOC-25 K27) sebaiknya ada di template, bukan menunggu DDL runtime (**Usulan**) |
 
 ### 5.2 Entitas inti untuk struktur organisasi
 
@@ -273,7 +273,7 @@ Model lengkap: ERD §5 dan SA-10/SA-11.
 
 ### 5.4 Data modul operasional (DOC-20)
 
-Model data modul operasional melanjutkan area subjek ERD Accounting sebagai **SA-12–SA-19** di schema tenant yang sama (tanpa kolom `tenant_id`, DR-OPS-001). Detail entitas, aturan DR-OPS-001–037, dan keputusan D-OPS-DM-01–14 ada di DOC-20.
+Model data modul operasional melanjutkan area subjek ERD Accounting sebagai **SA-12–SA-19** di database tenant yang sama (tanpa kolom `tenant_id`, DR-OPS-001). Detail entitas, aturan DR-OPS-001–037, dan keputusan D-OPS-DM-01–14 ada di DOC-20.
 
 | Area | Isi | Grain |
 |---|---|---|
@@ -313,7 +313,7 @@ Model data modul operasional melanjutkan area subjek ERD Accounting sebagai **SA
 | Repost valuasi asinkron | Transaksi mundur tanggal atau pembatalan membuat STOCK_REPOST_REQUEST (satu permintaan aktif per kunci valuasi; permintaan lebih awal menggabungkan yang lama) → diproses job queue T5 berurutan per kunci → kolom turunan SLE dihitung ulang → selisih nilai diposting sebagai **voucher penyesuaian** GL (GL tetap immutable), idempotent. Status Antre/Berjalan/Selesai/Gagal terlihat di laporan stok. | D-OPS-DM-10, NFR-OPS-05, NFR-OPS-12 |
 | Transfer barang antar-PT | Stock Entry keluar di PT asal dan penerimaan di PT tujuan diposting **berpasangan** dalam satu transaksi beserta voucher antar-PT kedua sisi; tanpa approval terpisah di PT tujuan (D-ORG-18, OQ-OPS-18); dibatalkan berpasangan. Contoh: gudang `C1A-UTAMA` (PT C1a, Sub BU 2.1 - Project C1) ke gudang PT lain. | D-OPS-09, FD-30, FD-38 |
 | Otorisasi Voucher Pengeluaran multi-PT → jurnal per PT + pasangan antar-PT | Saat Voucher Pengeluaran diotorisasi `APPROVER`, layanan domain memecah baris alokasi per PT: PT pembayar (PT yang tertera di invoice/kontrak) mencatat seluruh utang/pembayaran ke vendor; porsi PT lain dipindahkan dengan pasangan jurnal antar-PT otomatis (contoh kode usulan: D 1130 / K akun porsi di PT pembayar; D akun porsi / K 2140 di PT lain). Semua voucher PT dibuat dalam **satu transaksi DB**, lock per jenis diurutkan menurut `company_id`, kunci idempotensi `EVENT = AUTHORIZE`. Item STOCK untuk PT lain lewat transfer antar-PT, bukan alokasi (OPS-VAL-047, usulan). **Perlu konfirmasi (DOC-12 §11): dokumen mana yang membentuk jurnal ini**, otorisasi Voucher Pengeluaran (aturan `DISBURSEMENT_VOUCHER_ALLOCATION`) atau Payment Entry (aturan `DISBURSEMENT_VOUCHER` di DOC-20 §4.6A menyebut voucher tidak membentuk GL). Jangan dibangun sebelum diputuskan (milestone M17 diblokir). | BR-OPS-031, FR-PU-021, DOC-25 B2, DOC-20 §4.6A, DOC-12 §6.7 |
-| Job terjadwal yang memposting (amortisasi biaya dibayar di muka) | Job cron (T5) per tenant: `SET LOCAL search_path`, ambil baris jadwal yang jatuh tempo, posting voucher amortisasi (contoh kode usulan: D beban / K 1170) lewat jalur posting yang sama, satu voucher per baris jadwal per periode, idempotent; periode CLOSED → gagal dan tampil di monitor job. Otomatis sesuai DOC-25 K2; **FR, entitas jadwal, dan nilai `EVENT` kunci idempotensinya belum dirancang** (DOC-25 §8, **Perlu konfirmasi**). | DOC-25 K2, FR-PU-031 |
+| Job terjadwal yang memposting (amortisasi biaya dibayar di muka) | Job cron (T5) per tenant: buka koneksi ke database tenant lewat rute `erp_master` (MT-04), ambil baris jadwal yang jatuh tempo, posting voucher amortisasi (contoh kode usulan: D beban / K 1170) lewat jalur posting yang sama, satu voucher per baris jadwal per periode, idempotent; periode CLOSED → gagal dan tampil di monitor job. Otomatis sesuai DOC-25 K2; **FR, entitas jadwal, dan nilai `EVENT` kunci idempotensinya belum dirancang** (DOC-25 §8, **Perlu konfirmasi**). | DOC-25 K2, FR-PU-031 |
 
 ### 6.1 Aturan baku posting (17 Des 2026)
 
@@ -334,7 +334,7 @@ Berlaku untuk semua alur posting di atas: voucher manual, AR/AP, dokumen stok, a
    - Unik per `(source_system, idempotency_key)` di `INTEGRATION_MESSAGE` dan per `company_id` di `POSTING_BATCH` (DR-011).
    - Key sama + payload sama → kembalikan hasil lama; key sama + payload beda → ACC-VAL-026.
    - Voucher penyesuaian repost memakai kunci per `(dokumen, recalc_version)` (DOC-12 §6.6); apakah disatukan ke format ini sebagai `EVENT` tambahan **Perlu konfirmasi**.
-3. **Integrasi in-process FD-17.** Modul operasional memanggil jalur posting Accounting secara **sinkron, dalam transaksi DB yang sama** dengan dokumen operasional. `INTEGRATION_MESSAGE` ditulis dalam transaksi itu sebagai jejak dan pengaman idempotensi, bukan sebagai antrean. Bila Accounting menolak atau terjadi galat, **seluruh transaksi di-rollback**, dokumen tetap pada status sebelumnya (mis. DRAFT), dan pemanggil menerima error ACC-VAL (tidak ada retry lewat inbox). Integration Inbox, karantina (`platform.INTEGRATION_QUARANTINE`), dan retry hanya berlaku untuk sumber **eksternal** di masa depan. Outbox hanya untuk notifikasi.
+3. **Integrasi in-process FD-17.** Modul operasional memanggil jalur posting Accounting secara **sinkron, dalam transaksi DB yang sama** dengan dokumen operasional. `INTEGRATION_MESSAGE` ditulis dalam transaksi itu sebagai jejak dan pengaman idempotensi, bukan sebagai antrean. Bila Accounting menolak atau terjadi galat, **seluruh transaksi di-rollback**, dokumen tetap pada status sebelumnya (mis. DRAFT), dan pemanggil menerima error ACC-VAL (tidak ada retry lewat inbox). Integration Inbox, karantina (`INTEGRATION_QUARANTINE` di `erp_master`, MT-01), dan retry hanya berlaku untuk sumber **eksternal** di masa depan. Outbox hanya untuk notifikasi.
 
 ---
 
@@ -344,7 +344,7 @@ Berlaku untuk semua alur posting di atas: voucher manual, AR/AP, dokumen stok, a
 
 | No | Syarat | Mengapa |
 |---|---|---|
-| S1 | PostgreSQL dengan kontrol transaksi eksplisit, `SET LOCAL`, dan SQL mentah saat perlu | Schema-per-tenant, lock posting, constraint |
+| S1 | PostgreSQL dengan kontrol transaksi eksplisit, koneksi ke banyak database (satu pool per database tenant), dan SQL mentah saat perlu | Satu database per tenant (DOC-25 K28), lock posting, constraint |
 | S2 | Query builder yang mendukung **kolom dinamis** (nama kolom dari metadata) | Dimensi ditambah saat runtime |
 | S3 | Tipe desimal presisi tetap di backend, nominal sebagai string di API | Tidak ada floating-point |
 | S4 | Job queue yang andal (retry, idempotent, terlihat statusnya) dan mendukung job terjadwal (cron) | DDL dimensi, impor, ekspor, auto-match; amortisasi otomatis bulanan (DOC-25 K2) |
@@ -358,10 +358,10 @@ Berlaku untuk semua alur posting di atas: voucher manual, AR/AP, dokumen stok, a
 | Backend | NestJS (Node.js LTS) | Spring Boot | Django + Django REST Framework |
 | Akses data | Kysely (query builder bertipe) atau Knex; SQL mentah untuk posting | jOOQ (sangat kuat untuk SQL dinamis) | Django ORM + SQLAlchemy Core / SQL mentah untuk kolom dinamis |
 | Desimal | `decimal.js`; driver `pg` mengembalikan `numeric` sebagai string | `BigDecimal` bawaan | `Decimal` bawaan |
-| Schema per tenant | Middleware sendiri (`SET LOCAL` per transaksi) | Hibernate multi-tenancy (schema) atau middleware sendiri | `django-tenants` (siap pakai) |
+| Database per tenant | Middleware sendiri (rute dari `erp_master`, instance Kysely per database tenant) | Hibernate multi-tenancy (database) atau middleware sendiri | Database router Django atau middleware sendiri |
 | Job queue | pg-boss atau Graphile Worker (memakai PostgreSQL, tanpa infrastruktur tambahan) | Spring Batch / JobRunr | Celery (butuh Redis/RabbitMQ) atau Procrastinate (PostgreSQL) |
 | Frontend | React + TypeScript (satu bahasa dengan backend) | React + TypeScript | React + TypeScript |
-| Kelebihan | Satu bahasa front–back cocok untuk tim fullstack; tipe dibagi bersama (kontrak API, kode ACC-VAL); cepat dikembangkan | Paling matang untuk sistem keuangan besar; `BigDecimal` dan transaksi sangat solid | Paling dekat dengan ERPNext/Odoo (keduanya Python), sehingga perilaku acuan mudah dibaca; schema-per-tenant siap pakai |
+| Kelebihan | Satu bahasa front–back cocok untuk tim fullstack; tipe dibagi bersama (kontrak API, kode ACC-VAL); cepat dikembangkan | Paling matang untuk sistem keuangan besar; `BigDecimal` dan transaksi sangat solid | Paling dekat dengan ERPNext/Odoo (keduanya Python), sehingga perilaku acuan mudah dibaca |
 | Risiko | Disiplin desimal wajib (jangan pakai `Number` untuk uang), harus dijaga lint dan review | Pengembangan lebih lambat; butuh tim Java berpengalaman | ORM kurang cocok untuk kolom dimensi dinamis; performa perlu perhatian di laporan besar |
 | Cocok bila | Tim mayoritas JavaScript/TypeScript fullstack | Tim punya pengalaman Java enterprise | Tim kuat di Python, atau ingin banyak merujuk kode ERPNext/Odoo |
 
@@ -372,16 +372,16 @@ Berlaku untuk semua alur posting di atas: voucher manual, AR/AP, dokumen stok, a
 | Lapisan | Rekomendasi | Alternatif | Catatan |
 |---|---|---|---|
 | Database | **PostgreSQL** (versi stabil terbaru saat proyek mulai) — Ditetapkan baseline (T2) | — | AD-007; desain bergantung pada fitur PostgreSQL |
-| Connection pooler | PgBouncer mode transaksi | Pool bawaan aplikasi | Aman karena konteks tenant memakai `SET LOCAL`, dengan syarat prepared statement di §12.1 butir 2 |
+| Connection pooler | PgBouncer mode transaksi, pool per database tenant | Pool bawaan aplikasi per database | Satu pool per database tenant (MT-05). Ukuran pool dan total koneksi terhadap `max_connections` di §12.1 butir 2 |
 | Frontend | React + TypeScript + Vite; TanStack Query (data), TanStack Table atau AG Grid (grid), React Hook Form + Zod (form dan validasi) | Vue 3 + TypeScript | Grid voucher dan COA butuh komponen grid yang kuat. Pilihan grid masih terbuka (§11.1) |
 | Komponen UI | Pustaka komponen dengan tema terang/gelap (mis. Ant Design atau MUI) | Design system internal | Mengikuti design system platform bila sudah ada (AS-05). Pilihan masih terbuka (§11.1) |
 | Identity | **Keycloak (OIDC, MFA, SSO)** — Ditetapkan baseline (T4) | Penyedia IAM cloud | Bila platform IAM sudah ada, pakai itu (AD-005). Butir terbuka di §9.1 |
-| Job queue | **Antrean berbasis PostgreSQL: pg-boss atau Graphile Worker** — Ditetapkan baseline (T5) | Message broker | DDL dimensi, impor, ekspor, auto-match, repost valuasi stok, notifikasi dari outbox. **Job terjadwal (cron):** amortisasi biaya dibayar di muka otomatis (DOC-25 K2, go-live); pengingat SLA workflow (FR-WF-021, P1, usulan DOC-24); jurnal berulang (GAP-03, P2). pg-boss dan Graphile Worker sama-sama mendukung cron; pilihan di antara keduanya masih terbuka (§11.1). Setiap job wajib membawa konteks tenant |
+| Job queue | **Antrean berbasis PostgreSQL: pg-boss atau Graphile Worker** — Ditetapkan baseline (T5) | Message broker | DDL dimensi, impor, ekspor, auto-match, repost valuasi stok, notifikasi dari outbox. **Job terjadwal (cron):** amortisasi biaya dibayar di muka otomatis (DOC-25 K2, go-live); pengingat SLA workflow (FR-WF-021, P1, usulan DOC-24); jurnal berulang (GAP-03, P2). pg-boss dan Graphile Worker sama-sama mendukung cron; pilihan di antara keduanya masih terbuka (§11.1). Setiap job wajib membawa `tenant_id`/`tenant_code` dan membuka koneksi ke database tenant yang dirutekan (MT-03, MT-04). Letak tabel antrean (di `erp_master` atau per database tenant) **Perlu konfirmasi** (§11.1) |
 | Cache / sesi | Redis (opsional) | — | Tidak wajib di awal; jangan simpan saldo di cache |
 | Object storage | **S3-compatible dari penyedia cloud** — Ditetapkan baseline (T7) | MinIO (on-premise / lokal dev) | Lampiran, ekspor, file rekening koran, foto bukti stok, foto Material On-Site (metode watermark **Perlu konfirmasi**, DOC-20 §4.6A), scan SPK bertanda tangan |
 | Ekspor | Excel: ExcelJS (TS) / Apache POI (Java) / openpyxl (Python). PDF: render HTML lewat headless Chromium | — | Total ekspor harus sama dengan tampilan |
 | Kontainer | Docker; orkestrasi Kubernetes, atau Docker Compose untuk awal | — | Lihat §8 |
-| CI/CD | GitHub Actions atau GitLab CI | — | Lint, uji unit, uji integrasi DB, migrasi per schema, build image. Pilihan masih terbuka (§11.1) |
+| CI/CD | GitHub Actions atau GitLab CI | — | Lint, uji unit, uji integrasi DB, migrasi per database tenant, build image. Pilihan masih terbuka (§11.1) |
 | Uji | Unit (Jest/Vitest, JUnit, pytest); integrasi dengan Testcontainers PostgreSQL; end-to-end Playwright | — | Tes minimum Handover §10 wajib ada |
 | Observability | OpenTelemetry → Prometheus + Grafana; log terpusat (Loki atau ELK) | Layanan APM cloud | Log memuat tenant, company, correlation ID |
 | Secret | Vault, atau secret manager cloud | — | Tidak ada secret di repo |
@@ -397,17 +397,17 @@ flowchart LR
     U["Pengguna<br/>(browser)"] --> LB["Load balancer<br/>TLS"]
     LB --> A1["App instance 1"]
     LB --> A2["App instance 2"]
-    A1 --> PB["PgBouncer"]
+    A1 --> PB["PgBouncer<br/>pool per database"]
     A2 --> PB
     W["Worker 1..n"] --> PB
-    PB --> P[("PostgreSQL primary")]
+    PB --> P[("PostgreSQL primary<br/>erp_master + satu DB per tenant")]
     P -. streaming replication .-> R[("Read replica")]
     A1 --> R
     A2 --> R
     A1 --> S[("Object storage")]
     W --> S
     A1 --> K["Identity Provider"]
-    P --> B[("Backup harian + WAL (PITR seluruh cluster)<br/>+ dump logis per schema tenant")]
+    P --> B[("Backup harian + WAL (PITR)<br/>+ backup per DB tenant (MT-10)")]
 ```
 
 | Komponen | Awal (Asumsi untuk 1 grup; data mockup 17 PT, daftar resmi menunggu DOC-25 TA-13) | Catatan |
@@ -452,7 +452,7 @@ Syarat memakai VPS 2 vCPU / 4 GB untuk Fase 0–2:
 |---|---|---|
 | Autentikasi | OIDC lewat Identity Provider (Keycloak, T4). MFA wajib (**Usulan**) untuk `APPROVER`, `FINANCE_OFFICER`, `ACCOUNTING_MANAGER`, `ACCOUNTANT`, `CONTROLLER`, `GROUP_TREASURY`, dan role admin `TENANT_ADMIN`, `FIN_ADMIN`, `PLATFORM_SUPPORT` (katalog role FSD §3.1) | AD-005 |
 | Otorisasi | RBAC + scope (Company dan ORG_UNIT) + SoD; dicek di server untuk setiap aksi, termasuk API, ekspor, dan job. Hak akses dibaca dari matriks permission, bukan nama role di kode | FSD §4.1, SOD-01–10 (FSD §3.4), OPS-SOD-01–10 (DOC-18 §10.1) |
-| Isolasi tenant | `SET LOCAL search_path` per transaksi; tidak ada referensi schema tenant lain | MT-04, MT-05 |
+| Isolasi tenant | Satu database per tenant; koneksi hanya ke database tenant yang dirutekan `erp_master`, dengan kredensial khusus tenant yang tidak dapat `CONNECT` ke database lain | MT-04, MT-05 |
 | Isolasi per PT | FK komposit `(company_id, id)`; voucher memuat akun PT lain ditolak | DR-002, ACC-VAL-039 |
 | Akses berjenjang | Filter scope di query layer; opsi tambahan: PostgreSQL Row-Level Security sebagai lapisan kedua | NFR-017 |
 | Integritas GL | Role DB aplikasi hanya INSERT/SELECT pada tabel append-only; koreksi lewat reversal | DR-012 |
@@ -466,10 +466,10 @@ Pemilik bertanda *(usulan)* belum disepakati; tetapkan pemilik dan tanggal targe
 | No | Butir | Status | Dibutuhkan sebelum | Pemilik |
 |---|---|---|---|---|
 | 1 | Apakah platform IAM sudah ada (AD-005). Bila memakai Keycloak: di mana dijalankan (terkelola/bersama, tidak di VPS dev, §8.3 syarat 3) dan siapa yang mengoperasikan | **Perlu konfirmasi** | M1 | Engineering Lead + Platform (DOC-12 §11) |
-| 2 | Cara menentukan tenant dari token OIDC: satu realm per tenant, atau satu realm dengan claim tenant. Middleware memetakan hasilnya ke `TENANT.schema_name`; token tanpa tenant valid ditolak | **Perlu konfirmasi** | M0–M1 (middleware tenant dibangun di M0) | Tech Lead + Platform *(usulan)* |
+| 2 | Cara menentukan tenant dari token OIDC: satu realm per tenant, atau satu realm dengan claim tenant. Middleware memetakan hasilnya ke `erp_master.TENANTS` dan rute di `TENANT_DB_ROUTES`; token tanpa tenant valid ditolak | **Perlu konfirmasi** | M0–M1 (middleware tenant dibangun di M0) | Tech Lead + Platform *(usulan)* |
 | 3 | Pemetaan user Keycloak ke `APP_USER` dan scope: **Usulan** `APP_USER.identity_ref` = claim `sub`; role dan scope (`USER_ROLE_ASSIGNMENT`, Company dan ORG_UNIT) tetap dikelola aplikasi, bukan di Keycloak (DOC-12 §3.2 T4). Cara provisioning user (undangan, sinkron, manual) **Perlu konfirmasi** | **Usulan** / **Perlu konfirmasi** | M1 | Tech Lead *(usulan)* |
 | 4 | Daftar role wajib MFA (baris Autentikasi di atas) dan metodenya (mis. TOTP atau WebAuthn) | **Usulan**; metode **Perlu konfirmasi** | Go-live (diuji di UAT) | Platform/Security + Finance *(usulan)* |
-| 5 | RPO/RTO dan retensi data (Q-014, DOC-02); menentukan strategi backup per schema (§12.1 butir 4) | **Perlu konfirmasi** | Go-live (DEP-01 final) | Platform/Security (DOC-12 §11) |
+| 5 | RPO/RTO dan retensi data (Q-014, DOC-02); menentukan strategi backup per database tenant (§12.1 butir 4) | **Perlu konfirmasi** | Go-live (DEP-01 final) | Platform/Security (DOC-12 §11) |
 
 ---
 
@@ -479,7 +479,7 @@ Mengikuti urutan milestone di Handover §9 (DOC-12 §9, M0–M17). Bila urutan d
 
 | Fase | Milestone (DOC-12 §9) | Isi | Hasil yang bisa didemokan |
 |---|---|---|---|
-| 0. Fondasi | M0 | Repo, CI/CD, schema template, migrasi per schema, middleware tenant, audit, library desimal dan pembulatan | Dua tenant terisolasi, uji lintas tenant di CI |
+| 0. Fondasi | M0 | Repo, CI/CD, `erp_master`, database template tenant, migrasi per database tenant, middleware tenant, audit, library desimal dan pembulatan | Dua tenant terisolasi, uji lintas tenant di CI |
 | 1. Struktur dan master | M1, M2, M9 (M9 bersamaan dengan M1–M2, sebelum M3) | Company dari template PT (data mockup 17 PT; daftar resmi menunggu DOC-25 TA-13), pohon organisasi, penugasan PT–Project, COA grup (kode usulan), cost center, periode, role dan scope | Struktur ISYKARIMAN dari bagan termuat; pengguna hanya melihat lingkupnya |
 | 2. Jurnal dan posting | M3, M4, M6, M8 | Voucher, validasi (seimbang per project, dimensi wajib), posting dengan aturan §6.1, penomoran, approval (modul workflow DOC-24), reversal, jurnal antar-PT, template. **M6 dimensi** (Cost Center dan dimensi tambahan, DDL runtime; cabang = sub-project, DOC-25 K27): **Usulan** dikerjakan paling lambat bersamaan dengan M3, karena Cabang wajib mengubah validasi posting sejak awal (alasan yang sama dengan M9). **M8 integrasi** (kontrak FD-17, idempotensi, monitor) selesai sebelum M12 | Jurnal manual dan antar-PT berpasangan berjalan; dimensi baru dipakai tanpa deploy; kirim ulang tidak menggandakan GL |
 | 3. Laporan | M5, M10 (laporan berjenjang) | GL, Neraca Saldo, Laba Rugi, Neraca per node × PT, penjelajah COA, ekspor | Laporan per PT, per project, per BU dari satu COA |
@@ -522,7 +522,7 @@ Pilihan di dalam baseline yang belum diambil. Status semua butir: **Perlu konfir
 
 | No | Butir | Opsi dan pertimbangan | Dibutuhkan sebelum | Pemilik |
 |---|---|---|---|---|
-| 1 | Job queue (T5) | pg-boss atau Graphile Worker. Keduanya berbasis PostgreSQL dan mendukung job terjadwal (cron). Periksa: job wajib membawa konteks tenant, jadwal tidak berjalan ganda bila worker > 1, status job terlihat, dan kebutuhan koneksi (fitur LISTEN/NOTIFY tidak dapat lewat PgBouncer mode transaksi, sehingga worker mungkin perlu koneksi langsung) | M1 (Fase 1) | Tech Lead *(usulan)* |
+| 1 | Job queue (T5) | pg-boss atau Graphile Worker. Keduanya berbasis PostgreSQL dan mendukung job terjadwal (cron). Periksa: job wajib membawa konteks tenant, letak tabel antrean (`erp_master` atau per database tenant), jadwal tidak berjalan ganda bila worker > 1, status job terlihat, dan kebutuhan koneksi (fitur LISTEN/NOTIFY tidak dapat lewat PgBouncer mode transaksi, sehingga worker mungkin perlu koneksi langsung) | M1 (Fase 1) | Tech Lead *(usulan)* |
 | 2 | Pustaka komponen UI | Ant Design atau MUI, atau design system platform bila sudah ada (AS-05) | Fase 0 (M0), sebelum layar pertama | Tech Lead + UI/UX *(usulan)* |
 | 3 | Komponen grid | TanStack Table (headless, tanpa lisensi) atau AG Grid (fitur grid lengkap; sebagian fitur berlisensi berbayar) | M1, paling lambat sebelum form voucher M3 | Tech Lead *(usulan)* |
 | 4 | CI/CD | GitHub Actions atau GitLab CI, mengikuti tempat repositori kode | Fase 0 (M0) | Tech Lead *(usulan)* |
@@ -536,7 +536,7 @@ Pilihan di dalam baseline yang belum diambil. Status semua butir: **Perlu konfir
 | Risiko | Dampak | Mitigasi |
 |---|---|---|
 | Uang dihitung dengan floating-point di salah satu lapisan | Selisih sen, laporan tidak seimbang | Lint rule, tipe desimal khusus, uji properti "total debit = total kredit" |
-| Konteks tenant bocor lewat connection pool | Data grup lain terlihat | `SET LOCAL` per transaksi; aturan prepared statement dan cache §12.1 butir 2; uji lintas tenant di CI |
+| Request diarahkan ke database tenant yang salah (rute keliru atau cache rute basi) | Data grup lain terlihat | Satu database dan kredensial per tenant (MT-05); cache rute diinvalidasi saat rute atau status berubah (§12.1 butir 2); uji lintas tenant di CI |
 | Kolom dimensi dinamis tidak terbaca ORM | Dimensi baru gagal dipakai | Query builder dengan kolom dinamis (§12.1 butir 5); uji migrasi dengan/tanpa kolom dimensi |
 | Contention pada nomor voucher | Posting lambat saat jam sibuk | Satu counter per series/PT; uji beban (ERD §14.3) |
 | Baris panas `ACCOUNT_BALANCE` karena saldo diperbarui sinkron (T6) | Posting antre atau timeout pada akun yang sering dipakai | Urutan lock §6.1; uji beban (§12.1 butir 6) sebelum M13 |
@@ -552,10 +552,10 @@ Pilihan di dalam baseline yang belum diambil. Status semua butir: **Perlu konfir
 
 | No | Topik | Catatan | Tindakan |
 |---|---|---|---|
-| 1 | Indeks pada tabel berpartisi (`GL_ENTRY`, SLE) | `CREATE INDEX CONCURRENTLY` tidak dapat dijalankan pada tabel induk berpartisi | Buat indeks induk dengan `CREATE INDEX … ON ONLY <induk>` (status belum valid), buat indeks `CONCURRENTLY` di setiap partisi, lalu `ALTER INDEX <indeks_induk> ATTACH PARTITION <indeks_partisi>`; indeks induk valid setelah semua partisi terpasang. Runner migrasi per schema harus mendukung pola ini |
-| 2 | PgBouncer mode transaksi + schema per tenant (`SET LOCAL search_path`) | Prepared statement bernama/sisi server dibuat pada satu koneksi server dan tidak terbawa ke koneksi lain dalam mode transaksi | Jangan pakai prepared statement bernama, **atau** pakai PgBouncer ≥ 1.21 dengan `max_prepared_statements` diaktifkan. PostgreSQL mem-parse ulang prepared statement bila `search_path` berubah, tetapi cache kueri/rencana di lapisan aplikasi atau driver wajib diberi kunci tenant agar tidak terpakai lintas `search_path`. Uji: dua tenant bergantian pada koneksi server yang sama |
+| 1 | Indeks pada tabel berpartisi (`GL_ENTRY`, SLE) | `CREATE INDEX CONCURRENTLY` tidak dapat dijalankan pada tabel induk berpartisi | Buat indeks induk dengan `CREATE INDEX … ON ONLY <induk>` (status belum valid), buat indeks `CONCURRENTLY` di setiap partisi, lalu `ALTER INDEX <indeks_induk> ATTACH PARTITION <indeks_partisi>`; indeks induk valid setelah semua partisi terpasang. Runner migrasi per database tenant harus mendukung pola ini |
+| 2 | Pool koneksi per database tenant dan cache rute | Setiap database tenant butuh pool sendiri, sehingga total koneksi naik seiring jumlah tenant dan bisa melampaui `max_connections`. Cache rute tenant yang basi dapat mengarahkan request ke rute lama atau ke tenant yang sudah `SUSPENDED` | Batasi ukuran maksimum dan *idle timeout* pool per database (MT-05); hitung total koneksi seluruh pool (aplikasi + worker) terhadap `max_connections`. Bila memakai PgBouncer mode transaksi, jangan pakai prepared statement bernama **atau** pakai PgBouncer ≥ 1.21 dengan `max_prepared_statements`. Cache rute dan status tenant diberi masa berlaku singkat dan diinvalidasi saat status atau rute berubah. Uji: dua tenant bergantian dalam satu instance aplikasi, dan tenant yang di-*suspend* langsung ditolak |
 | 3 | Laporan dari read replica | Replika tertinggal (lag) dari primary; laporan tepat setelah posting bisa belum memuat transaksi baru | Tetapkan batas lag yang dapat diterima (**Perlu konfirmasi**, Finance + Tech Lead) dan pantau. Bacaan "baru diposting" (tampilan voucher setelah posting, checklist tutup periode, rekonsiliasi persediaan vs GL) diarahkan ke primary |
-| 4 | Backup dan restore per tenant | WAL/PITR memulihkan **seluruh cluster**, tidak bisa satu schema saja | Pemulihan satu tenant: restore PITR ke instance terpisah lalu `pg_dump`/`pg_restore` schema tenant, atau simpan dump logis per schema secara berkala. Frekuensi dan retensi mengikuti RPO/RTO yang belum ditetapkan (Q-014, DOC-02; §9.1 butir 5) |
+| 4 | Backup dan restore per tenant | Setiap tenant punya database sendiri, sehingga backup dan restore dapat dilakukan per database tanpa mengganggu tenant lain (MT-10). WAL/PITR bawaan PostgreSQL tetap berlaku per cluster | Pemulihan satu tenant: `pg_restore` dari dump database tenant itu, atau restore PITR ke instance terpisah lalu salin database tenant itu. PITR langsung per tenant hanya bila database tenant ditempatkan di cluster sendiri (rute `TENANT_DB_ROUTES`). Backup `erp_master` juga wajib. Frekuensi dan retensi mengikuti RPO/RTO yang belum ditetapkan (Q-014, DOC-02; §9.1 butir 5) |
 | 5 | Tipe Kysely vs kolom dimensi runtime | Tipe yang dihasilkan dari schema (codegen) bersifat statis, sehingga kolom dimensi yang ditambah saat runtime (K10) tidak ada di tipe | Pola: inti bertipe statis + peta kolom dimensi dinamis yang divalidasi terhadap metadata dimensi (`DIMENSION_DEFINITION`). Nama kolom hanya dari metadata (whitelist) lewat referensi identifier, tidak pernah dari input pengguna |
 | 6 | Baris panas `ACCOUNT_BALANCE` | Pembaruan sinkron (T6) membuat banyak posting bersamaan mengantre pada baris yang sama, mis. akun bank per rekening × project, akun persediaan per project, akun utang usaha per PT | Uji beban dengan pola transaksi realistis sebelum M13 (target NFR-006, NFR-OPS-06). Bila gagal, opsi (mis. tabel delta saldo yang digabung berkala) **mengubah T6** dan perlu keputusan TSE |
 
@@ -599,3 +599,4 @@ Pilihan di dalam baseline yang belum diambil. Status semua butir: **Perlu konfir
 | 0.5.1 | 17 Desember 2026 | Penerimaan properti sementara (DOC-25 K19) diputuskan (DOC-14 §3.71). |
 | 0.5.2 | 18 Desember 2026 | Rujukan DOC-25 mencakup K24; risiko rancangan belum disetujui mencatat bahwa modul workflow sudah dipilih (ADR-007) (DOC-14 §3.75). |
 | 0.5.3 | 18 Desember 2026 | §2, §3.1, §5, §6, risiko: cabang = sub-project, bukan dimensi wajib; HD-08 ditutup (DOC-25 K27; DOC-14 §3.77). |
+| 0.5.4 | 19 Desember 2026 | Isolasi tenant: satu database per tenant + `erp_master` (DOC-25 K28; DOC-14 §3.79). §2 K9 diganti, §4.1 diagram, §4.3 Platform, §5.1 strategi multi-tenant, §5.4, §6 job terjadwal, §6.1 karantina, §7.1 S1, §7.2, §7.3 pooler/job queue/CI, §8.1 diagram backup, §9 isolasi tenant, §9.1 butir 2 dan 5, §10 fase 0, §11.1 butir 1, §12 risiko, §12.1 butir 1, 2, 4. |

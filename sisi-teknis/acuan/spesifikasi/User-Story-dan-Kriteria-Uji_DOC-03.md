@@ -3,8 +3,8 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft untuk review Product Owner dan Finance |
-| Versi | 0.12.4 |
-| Tanggal | 17 Desember 2026 |
+| Versi | 0.12.5 |
+| Tanggal | 19 Desember 2026 |
 | Sumber | `Kebutuhan-Sistem-Accounting_DOC-02.md` (FRD induk), `Kebutuhan-Modul-Operasional_DOC-18.md` (DOC-18, FR-MD/SL/PU/ST/IN), `Katalog-Master-Data_DOC-19.md` (DOC-19), `Model-Data-Operasional_DOC-20.md` (DOC-20) |
 
 ## Konvensi
@@ -416,7 +416,7 @@
 
 ## H. Kriteria lintas-story
 
-- **AC-X01 — Tenant boundary:** semua test case di atas harus diuji positif/negatif pada tenant scope; tidak cukup hanya menyembunyikan data di UI. Dengan model schema per tenant (BR-016), pengujian mencakup minimal dua schema tenant, request/job tanpa konteks tenant (harus ditolak), dan penggunaan ulang koneksi pool antar-tenant.
+- **AC-X01 — Tenant boundary:** semua test case di atas harus diuji positif/negatif pada tenant scope; tidak cukup hanya menyembunyikan data di UI. Dengan model database per tenant (BR-016), pengujian mencakup minimal dua database tenant, request/job tanpa konteks tenant atau dengan tenant tidak aktif (harus ditolak), kredensial tenant A yang mencoba masuk ke database tenant B (harus gagal), dan penggunaan ulang koneksi pool antar-tenant.
 - **AC-X02 — Audit:** perubahan konfigurasi dan tindakan finansial kritis mencatat actor/service, waktu, objek, hasil, alasan bila diwajibkan, dan correlation ID.
 - **AC-X03 — Atomicity:** validasi atau posting gagal tidak boleh meninggalkan GL entry/saldo parsial.
 - **AC-X04 — Historical integrity:** perubahan master tidak menghapus atau mengubah referensi historis tanpa proses migrasi terotorisasi.
@@ -1009,3 +1009,4 @@ Sumber: SRS §6.9 (FR-060–FR-065), FSD FD-42. Nama resmi layar memakai bahasa 
 | 0.12.2 | 17 Desember 2026 | AC-PU-030b (level RAB, usulan); AC-IN-008b (selisih persediaan hanya peringatan) (DOC-14 §3.70). |
 | 0.12.3 | 17 Desember 2026 | AC-SL-009c diganti (bayar dulu = uang muka, faktur setelah surat jalan); AC-SL-006c baru (PPN uang muka); AC-PU-030b diputuskan (DOC-14 §3.71). |
 | 0.12.4 | 17 Desember 2026 | AC-SL-009c: bagian uang muka ikut FR-SL-006 (P1) (DOC-14 §3.72). |
+| 0.12.5 | 19 Desember 2026 | Isolasi tenant: satu database per tenant + `erp_master` (DOC-25 K28; DOC-14 §3.79). |

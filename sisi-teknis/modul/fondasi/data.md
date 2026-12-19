@@ -6,16 +6,16 @@ Setelah coding dimulai, **file migrasi menjadi acuan** dan diagram ini dibuat ul
 
 ## Platform dan katalog
 
-Letak fisik tabel ini bergantung pada ADR-001 ([terbuka 1](terbuka.md#1-keputusan-yang-memblokir)): schema `platform` di database yang sama, atau database `erp_master` yang terpisah.
+Tabel tenant berada di database `erp_master`. Katalog `PERMISSION`, `CURRENCY`, dan `LOCALE` disalin ke setiap database tenant ([ADR-001](../../keputusan/ADR-001_Isolasi-Tenant.md); DOC-06 MT-01, MT-09).
 
 ```mermaid
 erDiagram
-    TENANT {
-        uuid tenant_id PK
-        string code UK
-        string name
-        string schema_name UK "bergantung ADR-001"
-        string status "PROVISIONING|ACTIVE|SUSPENDED|TERMINATED"
+    TENANTS {
+        uuid tenant_id PK "di erp_master; rute di TENANT_DB_ROUTES (modul platform)"
+        string tenant_code UK
+        string tenant_name
+        string status "PROVISIONING|ACTIVE|SUSPENDED|ARCHIVED|MIGRATION_FAILED"
+        string schema_version
         string default_locale FK "default id-ID"
         timestamptz created_at
     }
@@ -35,7 +35,7 @@ erDiagram
         boolean is_source "true hanya en-US"
         boolean is_active
     }
-    LOCALE ||--o{ TENANT : "bahasa default"
+    LOCALE ||--o{ TENANTS : "bahasa default"
 ```
 
 ## User dan role

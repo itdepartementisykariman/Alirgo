@@ -5,7 +5,7 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft untuk review Architecture, Finance, dan Engineering |
-| Versi | 0.9 |
+| Versi | 0.9.1 |
 | Tanggal | 19 Desember 2026 |
 | Tingkat model | Logis; target DBMS PostgreSQL — **Ditetapkan (7 Des 2026, penerapan usulan)**, Solution Blueprint T2 |
 | Sumber | `Kebutuhan-Sistem-Accounting_DOC-02.md` (§4, §7, §8), `Kebutuhan-Bisnis_DOC-01.md`, `Alur-Proses-Lama-dan-Baru_DOC-05.md`, `User-Story-dan-Kriteria-Uji_DOC-03.md`, `Matriks-Keterlacakan_DOC-04.md`, `Struktur-Organisasi_DOC-13.md` (struktur organisasi berjenjang, rekening bank, rekonsiliasi) |
@@ -34,6 +34,7 @@
 | 0.8.6 | 18-12-2026 | QD-022 ditutup (DOC-25 A2); `APPROVAL_*` di §5.4 dan tabel area subjek ditandai tidak dibangun (K5). Struktur diagram tidak berubah (DOC-14 §3.75). |
 | 0.8.7 | 18-12-2026 | MC-12: cabang = sub-project, bukan kolom dimensi (DOC-25 K27; DOC-14 §3.77). |
 | 0.9 | 19-12-2026 | Isolasi tenant: satu database per tenant + `erp_master` (DOC-25 K28, ADR-001 `miftah_branch`). §3 MT-01–MT-06 ditulis ulang, MT-09–MT-10 baru; D-02 diganti; DR-001, risiko, peta tabel. Diagram SA-0 §5.1 belum digambar ulang (DOC-14 §3.78). |
+| 0.9.1 | 19-12-2026 | Diagram SA-0 §5.1 digambar ulang menjadi tabel `erp_master` (`TENANTS`, `TENANT_DB_ROUTES`, `TENANT_DOMAINS`, `PROVISIONING_AND_MIGRATION_LOGS`); sisa rujukan schema `platform` dan schema tenant diselaraskan (DOC-25 K28; DOC-14 §3.79). |
 
 > ERD ini menurunkan model data konseptual pada spesifikasi sistem §8 menjadi entitas, atribut, kunci, kardinalitas, dan kendala integritas. Keputusan yang masih terbuka ditandai **Perlu konfirmasi**. Kolom yang bergantung pada keputusan terbuka (misalnya multi-currency) dimodelkan sebagai *nullable/reserved*.
 
@@ -76,12 +77,12 @@
 
 - **NFR-016 perlu direvisi.** Saat ini NFR-016 menyatakan penambahan dimensi "tidak memerlukan perubahan skema/kode". Dengan D-01, penambahan dimensi **mengubah skema** (menambah kolom), tetapi perubahan itu dilakukan otomatis oleh sistem, bukan oleh developer. Usulan rumusan baru: *"Penambahan Accounting Dimension tidak memerlukan perubahan kode aplikasi atau rilis; perubahan skema yang diperlukan dibuat otomatis, transaksional, dan teraudit oleh sistem."*
 - **BR-010 dan Q-010** terjawab sebagian oleh QD-005 (lihat §9).
-- **Q-002** terjawab oleh D-02. **BR-004/Q-004** (presisi dan pembulatan) terjawab oleh QD-003; kebijakan kurs tetap terbuka.
+- **Q-002** terjawab oleh D-02, yang diganti DOC-25 K28 (satu database per tenant). **BR-004/Q-004** (presisi dan pembulatan) terjawab oleh QD-003; kebijakan kurs tetap terbuka.
 - Pembaruan ini telah diterapkan ke `Kebutuhan-Sistem-Accounting_DOC-02.md` v0.2 (FR-037 initial setup, FR-038 provisioning dimensi, FR-039 penomoran voucher, BR-015, BR-016, revisi BR-004/BR-010/NFR-016), `User-Story-dan-Kriteria-Uji_DOC-03.md` (US-037–US-039), RTM, BRD, dan process flow setup.
 
 ## 3. Arsitektur penyimpanan multi-tenant (D-02)
 
-> **Diubah 19 Des 2026 (DOC-25 K28):** isolasi tenant memakai **satu database per tenant** ditambah database pusat `erp_master`, mengikuti ADR-001 di branch `miftah_branch` repo ERP_Architectures, `DOC/ADR-001_Database-per-Tenant.md`, commit `a44b369`, Miftahullafid, 16 Des 2026. Menggantikan model lama "satu database, schema per tenant". Penamaan tabel `erp_master` mengikuti skema minimal ADR tersebut (§3): `TENANTS`, `TENANT_DB_ROUTES`, `TENANT_DOMAINS`, `PROVISIONING_AND_MIGRATION_LOGS`. Entitas SA-0 di §5.1 (`TENANT`, `SCHEMA_MIGRATION_STATUS`, schema `platform`) belum digambar ulang: `TENANT` setara `TENANTS`, dan `SCHEMA_MIGRATION_STATUS` setara `TENANTS.schema_version` ditambah log migrasi.
+> **Diubah 19 Des 2026 (DOC-25 K28):** isolasi tenant memakai **satu database per tenant** ditambah database pusat `erp_master`, mengikuti ADR-001 di branch `miftah_branch` repo ERP_Architectures, `DOC/ADR-001_Database-per-Tenant.md`, commit `a44b369`, Miftahullafid, 16 Des 2026. Menggantikan model lama "satu database, schema per tenant". Penamaan tabel `erp_master` mengikuti skema minimal ADR tersebut (§3): `TENANTS`, `TENANT_DB_ROUTES`, `TENANT_DOMAINS`, `PROVISIONING_AND_MIGRATION_LOGS`. Entitas SA-0 di §5.1 sudah digambar ulang mengikuti tabel `erp_master` ini.
 
 ```mermaid
 flowchart LR
@@ -128,7 +129,7 @@ Notasi kardinalitas Mermaid: `||` tepat satu, `|o` nol atau satu, `}o` nol atau 
 
 | Kode | Area subjek | Schema | Entitas | Kebutuhan utama |
 |---|---|---|---|---|
-| SA-0 | Platform | platform | TENANT, PERMISSION, CURRENCY, LOCALE, SUPPORT_ACCESS_SESSION, PLATFORM_AUDIT_EVENT, INTEGRATION_QUARANTINE, SCHEMA_MIGRATION_STATUS | FR-001, FR-005, FR-033, FR-060 |
+| SA-0 | Platform | `erp_master`; katalog PERMISSION, CURRENCY, LOCALE juga disalin ke database tenant (MT-09) | TENANTS, TENANT_DB_ROUTES, TENANT_DOMAINS, PROVISIONING_AND_MIGRATION_LOGS, PERMISSION, CURRENCY, LOCALE, SUPPORT_ACCESS_SESSION, PLATFORM_AUDIT_EVENT, INTEGRATION_QUARANTINE | FR-001, FR-005, FR-033, FR-060 |
 | SA-1 | Pengguna dan akses | tenant | APP_USER, ROLE, ROLE_PERMISSION, USER_ROLE_ASSIGNMENT, TRANSLATION (P1) | FR-001–FR-004, FR-018, FR-060–FR-064 |
 | SA-2 | Setup, Company, kalender | tenant | ACCOUNTING_SETUP, COMPANY, COMPANY_DEFAULT_ACCOUNT, ACCOUNTING_POLICY, FISCAL_YEAR, ACCOUNTING_PERIOD, PERIOD_STATUS_EVENT, CLOSE_CHECKLIST_TEMPLATE, CLOSE_CHECKLIST_ITEM, PERIOD_CLOSE_RUN, PERIOD_CLOSE_RESULT | FR-006, FR-015, FR-024, FR-025, FR-027 |
 | SA-3 | Master analitis | tenant | ACCOUNT, COST_CENTER, DIMENSION_DEFINITION, DIMENSION_COMPANY_SETTING, DIMENSION_VALUE, DIMENSION_FILTER, DIMENSION_FILTER_ACCOUNT, DIMENSION_FILTER_VALUE, DIMENSION_COLUMN_TARGET | FR-007–FR-013 |
@@ -141,13 +142,13 @@ Notasi kardinalitas Mermaid: `||` tepat satu, `|o` nol atau satu, `}o` nol atau 
 | SA-10 | Struktur manajemen (v0.3) | tenant | ORG_UNIT, ORG_UNIT_CLOSURE, ORG_UNIT_PARENT_HISTORY, PT_PROJECT_ASSIGNMENT, GROUP_PARAMETER, JOURNAL_TEMPLATE, JOURNAL_TEMPLATE_LINE | FR-040–FR-044, FR-049, FR-052 |
 | SA-11 | Bank dan rekonsiliasi (v0.3) | tenant | BANK_ACCOUNT, BANK_STATEMENT, BANK_STATEMENT_LINE, BANK_RECON_MATCH, BANK_RECONCILIATION | FR-045–FR-047, FR-050, FR-051 |
 
-Semua PT dalam satu organisasi berada di **satu schema tenant** (D-ORG-09, OQ-ORG-02). Karena itu agregasi lintas PT untuk laporan manajemen adalah query biasa di dalam schema, bukan lintas schema.
+Semua PT dalam satu organisasi berada di **satu database tenant** (D-ORG-09, OQ-ORG-02). Karena itu agregasi lintas PT untuk laporan manajemen adalah query biasa di dalam satu database, bukan lintas database.
 
 ### 5.0a Hubungan dengan ERD modul operasional (DOC-20) (v0.6)
 
 | Topik | Ketentuan |
 |---|---|
-| Lokasi model | Area subjek **SA-12–SA-19** (master data operasional, penjualan, pembelian, stok, valuasi, dokumen tagihan/pembayaran) dimodelkan di `Model-Data-Operasional_DOC-20.md` (DOC-20), dalam schema tenant yang sama. ERD ini tidak menduplikasi entitasnya. |
+| Lokasi model | Area subjek **SA-12–SA-19** (master data operasional, penjualan, pembelian, stok, valuasi, dokumen tagihan/pembayaran) dimodelkan di `Model-Data-Operasional_DOC-20.md` (DOC-20), dalam database tenant yang sama. ERD ini tidak menduplikasi entitasnya. |
 | Pembentukan jurnal | Dokumen operasional (DN, PR, SI, PI, Stock Entry, Stock Reconciliation, Payment Entry) membentuk **VOUCHER** + VOUCHER_LINE lewat FD-17 (posting), dengan tautan dokumen sumber. SI/PI/PE milik Accounting (D-OPS-07); model dokumennya ada di DOC-20 SA-18. Posting tanpa approval voucher kecuali Payment Entry (BR-OPS-012). |
 | Akun | Akun persediaan dan penampung — 1150 Persediaan barang, 2150 Barang diterima belum ditagih, 2155 Aset diterima belum ditagih — berasal dari **COA tunggal** grup (D-13), bukan master terpisah. |
 
@@ -157,11 +158,11 @@ Contoh: Purchase Receipt PT C1a untuk "Sub BU 2.1 - Project C1" ke gudang `C1A-U
 
 ```mermaid
 erDiagram
-    TENANT ||--|| TENANT_SCHEMA : "data bisnis di"
-    TENANT_SCHEMA ||--|| ACCOUNTING_SETUP : "initial setup"
-    TENANT_SCHEMA ||--o{ COMPANY : memiliki
-    TENANT_SCHEMA ||--o{ APP_USER : memiliki
-    TENANT_SCHEMA ||--o{ DIMENSION_DEFINITION : mendefinisikan
+    TENANTS ||--|| TENANT_DB : "data bisnis di"
+    TENANT_DB ||--|| ACCOUNTING_SETUP : "initial setup"
+    TENANT_DB ||--o{ COMPANY : memiliki
+    TENANT_DB ||--o{ APP_USER : memiliki
+    TENANT_DB ||--o{ DIMENSION_DEFINITION : mendefinisikan
     APP_USER ||--o{ USER_ROLE_ASSIGNMENT : menerima
     COMPANY |o--o{ USER_ROLE_ASSIGNMENT : "membatasi scope"
     COMPANY ||--o{ FISCAL_YEAR : memiliki
@@ -183,8 +184,8 @@ erDiagram
     VOUCHER |o--o{ VOUCHER : "direversal oleh"
     SOURCE_SYSTEM ||--o{ INTEGRATION_MESSAGE : mengirim
     INTEGRATION_MESSAGE |o--o| VOUCHER : membentuk
-    TENANT_SCHEMA ||--|| GROUP_PARAMETER : "parameter grup"
-    TENANT_SCHEMA ||--o{ ORG_UNIT : "struktur manajemen"
+    TENANT_DB ||--|| GROUP_PARAMETER : "parameter grup"
+    TENANT_DB ||--o{ ORG_UNIT : "struktur manajemen"
     ORG_UNIT |o--o{ ORG_UNIT : "induk dari"
     ORG_UNIT |o--o{ USER_ROLE_ASSIGNMENT : "scope baca"
     ORG_UNIT ||--o{ PT_PROJECT_ASSIGNMENT : "project"
@@ -198,27 +199,46 @@ erDiagram
     GL_ENTRY ||--o{ BANK_RECON_MATCH : dicocokkan
 ```
 
-`TENANT_SCHEMA` pada diagram adalah representasi konseptual schema `tenant_<kode>`, bukan tabel. Relasi kolom dimensi dinamis ke master referensi dijelaskan pada §5.3. Relasi ORG_UNIT ke VOUCHER_LINE/GL_ENTRY adalah kolom dimensi `project` (D-10). Struktur manajemen dan bank dirinci pada §5.10 dan §5.11.
+`TENANT_DB` pada diagram adalah representasi konseptual database tenant `tenant_<kode>_db`, bukan tabel; `TENANTS` berada di `erp_master` (MT-01, MT-02). Relasi kolom dimensi dinamis ke master referensi dijelaskan pada §5.3. Relasi ORG_UNIT ke VOUCHER_LINE/GL_ENTRY adalah kolom dimensi `project` (D-10). Struktur manajemen dan bank dirinci pada §5.10 dan §5.11.
 
 ### 5.1 SA-0 Platform dan SA-1 Pengguna/akses
 
 ```mermaid
 erDiagram
-    TENANT {
-        uuid tenant_id PK
-        string code UK
-        string name
-        string schema_name UK "tenant_<kode>, immutable"
-        string status "PROVISIONING|ACTIVE|SUSPENDED|TERMINATED"
+    TENANTS {
+        uuid tenant_id PK "di erp_master (MT-01)"
+        string tenant_code UK
+        string tenant_name
+        string status "PROVISIONING|ACTIVE|SUSPENDED|ARCHIVED|MIGRATION_FAILED"
+        string schema_version "versi skema database tenant (MT-06)"
         string default_locale FK "ref LOCALE, default id-ID (CFG-A07), v0.7"
         timestamptz created_at
     }
-    SCHEMA_MIGRATION_STATUS {
-        uuid tenant_id PK, FK
-        string schema_version
-        string status "CURRENT|MIGRATING|FAILED"
-        timestamptz last_migrated_at
-        text last_error
+    TENANT_DB_ROUTES {
+        uuid route_id PK
+        uuid tenant_id FK
+        string db_host
+        int db_port
+        string db_name UK "tenant_<kode>_db"
+        string db_user
+        string secret_ref "referensi secret manager, bukan password"
+        int pool_max_size
+        boolean is_primary
+    }
+    TENANT_DOMAINS {
+        uuid domain_id PK
+        uuid tenant_id FK
+        string domain_name UK
+        boolean is_primary
+    }
+    PROVISIONING_AND_MIGRATION_LOGS {
+        uuid log_id PK
+        uuid tenant_id FK
+        string operation_type "PROVISION|MIGRATE|SUSPEND|RESTORE"
+        string target_version
+        string status "PENDING|RUNNING|SUCCESS|FAILED"
+        text error_detail
+        timestamptz executed_at
     }
     PERMISSION {
         string permission_code PK "mis. voucher.post, period.reopen"
@@ -264,7 +284,7 @@ erDiagram
         string display_name
         boolean is_service_account
         string status "ACTIVE|LOCKED|INACTIVE"
-        string preferred_locale FK "ref platform.LOCALE; null = default tenant, v0.7"
+        string preferred_locale FK "ref LOCALE; null = default tenant, v0.7"
     }
     ROLE {
         uuid role_id PK
@@ -274,7 +294,7 @@ erDiagram
     }
     ROLE_PERMISSION {
         uuid role_id PK, FK
-        string permission_code PK "ref platform.PERMISSION"
+        string permission_code PK "ref PERMISSION"
     }
     USER_ROLE_ASSIGNMENT {
         uuid user_role_assignment_id PK
@@ -292,28 +312,30 @@ erDiagram
         string entity_type "ACCOUNT|ITEM|ITEM_GROUP|UOM|PAYMENT_TERMS|STOCK_ENTRY_TYPE|STOCK_ADJUSTMENT_REASON (P1)"
         uuid record_id "id record master"
         string field_name "mis. name"
-        string locale_code FK "ref platform.LOCALE"
+        string locale_code FK "ref LOCALE"
         string text
         timestamptz updated_at
     }
 
-    TENANT ||--|| SCHEMA_MIGRATION_STATUS : "status skema"
-    TENANT ||--o{ SUPPORT_ACCESS_SESSION : "diakses melalui"
+    TENANTS ||--o{ TENANT_DB_ROUTES : "rute database"
+    TENANTS ||--o{ TENANT_DOMAINS : domain
+    TENANTS ||--o{ PROVISIONING_AND_MIGRATION_LOGS : "log provisioning dan migrasi"
+    TENANTS ||--o{ SUPPORT_ACCESS_SESSION : "diakses melalui"
     SUPPORT_ACCESS_SESSION |o--o{ PLATFORM_AUDIT_EVENT : mencatat
     PERMISSION ||--o{ ROLE_PERMISSION : "diberikan ke"
     ROLE ||--o{ ROLE_PERMISSION : memberi
     APP_USER ||--o{ USER_ROLE_ASSIGNMENT : menerima
     ROLE ||--o{ USER_ROLE_ASSIGNMENT : ditugaskan
-    LOCALE ||--o{ TENANT : "bahasa default"
+    LOCALE ||--o{ TENANTS : "bahasa default"
     LOCALE |o--o{ APP_USER : "bahasa pilihan"
     LOCALE ||--o{ TRANSLATION : "bahasa terjemahan"
 ```
 
 Catatan:
 
-- TENANT, SCHEMA_MIGRATION_STATUS, PERMISSION, CURRENCY, LOCALE, SUPPORT_ACCESS_SESSION, PLATFORM_AUDIT_EVENT berada di schema `platform`; sisanya di schema tenant.
-- Referensi dari schema tenant ke `platform.PERMISSION`, `platform.CURRENCY`, dan `platform.LOCALE` boleh memakai FK lintas schema (didukung PostgreSQL) karena data tersebut bersifat katalog global read-only bagi tenant.
-- **Bahasa (v0.7, FR-060–FR-065, FSD FD-42):** `TENANT.default_locale` dan `APP_USER.preferred_locale` menentukan bahasa antarmuka. Teks antarmuka (menu, layar, pesan) **tidak** disimpan di database; katalog terjemahan dirilis bersama aplikasi (R-42.11). TRANSLATION (P1) hanya untuk nama alternatif data master; tanpa FK fisik ke record karena polimorfik, divalidasi service. Unik per (`entity_type`, `record_id`, `field_name`, `locale_code`). AUDIT_EVENT menyimpan kode pesan dan parameter, bukan teks (R-42.5).
+- TENANTS, TENANT_DB_ROUTES, TENANT_DOMAINS, PROVISIONING_AND_MIGRATION_LOGS, SUPPORT_ACCESS_SESSION, dan PLATFORM_AUDIT_EVENT berada di database `erp_master` (MT-01); sisanya di database tenant.
+- PERMISSION, CURRENCY, dan LOCALE adalah katalog global. Induknya di `erp_master`; salinannya ada di setiap database tenant dan menjadi tujuan FK tabel tenant, karena FK lintas database tidak didukung. Salinan hanya diubah runner sinkronisasi (MT-09).
+- **Bahasa (v0.7, FR-060–FR-065, FSD FD-42):** `TENANTS.default_locale` dan `APP_USER.preferred_locale` menentukan bahasa antarmuka. Teks antarmuka (menu, layar, pesan) **tidak** disimpan di database; katalog terjemahan dirilis bersama aplikasi (R-42.11). TRANSLATION (P1) hanya untuk nama alternatif data master; tanpa FK fisik ke record karena polimorfik, divalidasi service. Unik per (`entity_type`, `record_id`, `field_name`, `locale_code`). AUDIT_EVENT menyimpan kode pesan dan parameter, bukan teks (R-42.5).
 - Service account modul operasional ERP dimodelkan sebagai APP_USER `is_service_account = true` sehingga scope Company memakai mekanisme yang sama (BR-012).
 - Pemisahan tugas (FR-018) ditegakkan melalui permission per aksi (`voucher.create`, `voucher.approve`, `voucher.post`, `period.close`, `period.reopen`, `setup.change_precision`) dan aturan self-approval pada ACCOUNTING_POLICY. SOD-08 dan SOD-09 (v0.3) diaktifkan oleh GROUP_PARAMETER (§5.10).
 - **Scope ORG_UNIT (v0.3, FR-044, BR-019):** memberi hak **baca laporan** atas baris GL semua PT yang `project ∈ turunan(org_unit_id)` menurut ORG_UNIT_CLOSURE. Hak transaksi tetap per scope COMPANY. Pengecualian: role `GROUP_TREASURY` pada node Organisasi memegang permission rekonsiliasi bank untuk semua PT (BR-021), dan DBO menyetujui dokumen BU/project yang dipegangnya (D-ORG-19; mekanismenya lewat modul workflow DOC-24, OQ-WF-01 ditutup 17 Des 2026). Filter baris diterapkan di server untuk layar, API, ekspor, dan job (NFR-017).
@@ -323,7 +345,7 @@ Catatan:
 ```mermaid
 erDiagram
     ACCOUNTING_SETUP {
-        uuid setup_id PK "tepat satu baris per schema tenant"
+        uuid setup_id PK "tepat satu baris per database tenant"
         int currency_precision "jumlah desimal nominal, default 2"
         int rate_precision "desimal kurs, default 9"
         string rounding_method "HALF_UP|HALF_EVEN"
@@ -340,7 +362,7 @@ erDiagram
         uuid company_id PK
         string code UK
         string legal_name
-        string base_currency FK "ref platform.CURRENCY"
+        string base_currency FK "ref CURRENCY"
         uuid round_off_account_id FK
         uuid round_off_cost_center_id FK
         uuid default_cost_center_id FK "Cost Center utama, pola ERPNext Main, v0.8"
@@ -617,7 +639,7 @@ erDiagram
 | Custom field link yang dibuat otomatis pada GL Entry, Journal Entry Account, dll. | Kolom `<fieldname>` pada tabel di DIMENSION_COLUMN_TARGET | Satu kolom key per dimensi, tipe `uuid`, FK ke `reference_entity(reference_key_column)`, nullable. |
 | Accounting Dimension Detail (company, default, mandatory for BS/PL) | DIMENSION_COMPANY_SETTING | Aktivasi, nilai default, dan kewajiban per Company untuk akun neraca atau laba rugi (FR-011). |
 | Accounting Dimension Filter (akun, allow/restrict nilai, mandatory) | DIMENSION_FILTER, DIMENSION_FILTER_ACCOUNT, DIMENSION_FILTER_VALUE | Kombinasi akun–nilai dimensi yang diizinkan (FR-012) dan kewajiban per akun (FR-011). |
-| DocType master (Project, Branch, Department) | Tabel master modul lain di schema tenant yang sama, atau DIMENSION_VALUE | Bila dimensi belum memiliki master, nilainya dikelola pada DIMENSION_VALUE generik (filter `dimension_id`). |
+| DocType master (Project, Branch, Department) | Tabel master modul lain di database tenant yang sama, atau DIMENSION_VALUE | Bila dimensi belum memiliki master, nilainya dikelola pada DIMENSION_VALUE generik (filter `dimension_id`). |
 | Cost Center (dimensi bawaan) | Kolom tetap `cost_center_id` | Diperlakukan sebagai dimensi bawaan dengan aturan sendiri (BR-008). |
 
 **Tabel target kolom dimensi** (DIMENSION_COLUMN_TARGET, baseline): `VOUCHER_LINE`, `GL_ENTRY`, `OPENING_BALANCE_IMPORT_LINE`. Modul operasional ERP dalam monolith (mis. baris invoice) dapat didaftarkan agar dimensi mengalir dari dokumen sumber.
@@ -628,7 +650,7 @@ erDiagram
 flowchart TD
     A[Admin membuat DIMENSION_DEFINITION<br/>label, fieldname, reference_entity] --> B{fieldname valid?<br/>snake_case, tidak reserved, unik}
     B -- Tidak --> X[Tolak konfigurasi]
-    B -- Ya --> C[Job provisioning per schema tenant]
+    B -- Ya --> C[Job provisioning per database tenant]
     C --> D[Dalam satu transaksi DDL:<br/>ALTER TABLE ADD COLUMN fieldname uuid NULL<br/>+ FK ke master<br/>untuk setiap DIMENSION_COLUMN_TARGET]
     D --> E{Berhasil?}
     E -- Tidak --> F[Rollback, column_status = FAILED, audit]
@@ -661,7 +683,7 @@ flowchart TD
 
 | Aspek | Ketentuan |
 |---|---|
-| Definisi | DIMENSION_DEFINITION dengan `fieldname = project`, `reference_entity = ORG_UNIT`, `is_hierarchical = true`. Diprovisikan otomatis saat schema tenant dibuat (bagian template), bukan oleh admin. `fieldname` ini masuk daftar reserved (D-01d) sehingga tidak dapat dibuat ulang atau dinonaktifkan. |
+| Definisi | DIMENSION_DEFINITION dengan `fieldname = project`, `reference_entity = ORG_UNIT`, `is_hierarchical = true`. Diprovisikan otomatis saat database tenant dibuat (bagian template), bukan oleh admin. `fieldname` ini masuk daftar reserved (D-01d) sehingga tidak dapat dibuat ulang atau dinonaktifkan. |
 | Nilai yang dapat dipilih | Hanya ORG_UNIT `unit_type = PROJECT` yang aktif pada `posting_date`. Node BU/Organisasi hanya dipakai sebagai filter laporan "termasuk turunan" (§5.3.3). |
 | Kewajiban | DIMENSION_COMPANY_SETTING setiap PT: `mandatory_for_balance_sheet = true` dan `mandatory_for_profit_loss = true` (FR-042). Tanpa ini, Neraca per project tidak dapat disusun. |
 | Filter otomatis | DIMENSION_FILTER per Company (`filter_mode = ALLOW`, `apply_to_all_accounts = true`) dibuat dan diperbarui otomatis dari PT_PROJECT_ASSIGNMENT yang berlaku (BR-018). Pengguna tidak menyunting filter ini secara manual. Ditegakkan juga oleh DR-022. |
@@ -868,7 +890,7 @@ erDiagram
     }
     GL_ENTRY {
         uuid gl_entry_id PK
-        bigint gl_seq UK "urutan monotonik per schema"
+        bigint gl_seq UK "urutan monotonik per database tenant"
         uuid company_id FK
         uuid posting_batch_id FK
         uuid voucher_id FK
@@ -1014,7 +1036,7 @@ erDiagram
 
 Catatan:
 
-- INTEGRATION_QUARANTINE berada di schema `platform` untuk pesan yang tenant-nya tidak dapat diverifikasi (tidak ada schema tujuan yang sah). Pesan dengan tenant sah tetapi Company/source tidak valid disimpan di schema tenant dengan status `QUARANTINED`.
+- INTEGRATION_QUARANTINE berada di `erp_master` untuk pesan yang tenant-nya tidak dapat diverifikasi (tidak ada database tujuan yang sah). Pesan dengan tenant sah tetapi Company/source tidak valid disimpan di database tenant dengan status `QUARANTINED`.
 - Idempotency dua lapis: `INTEGRATION_MESSAGE (source_system_id, idempotency_key)` dan `POSTING_BATCH (company_id, idempotency_key)` (FR-019, FR-035). Key sama dengan `payload_hash` berbeda ditolak sebagai konflik.
 - Karena monolith, modul operasional ERP dapat memanggil service Accounting secara in-process; kontrak dan idempotency tetap berlaku sama agar retry dan rekonsiliasi konsisten.
 
@@ -1126,7 +1148,7 @@ erDiagram
         uuid company_id FK
         string actor_type "USER|SERVICE|PLATFORM_OPERATOR|SYSTEM"
         string actor_id
-        uuid support_session_id "ref platform.SUPPORT_ACCESS_SESSION"
+        uuid support_session_id "ref erp_master.SUPPORT_ACCESS_SESSION"
         string entity_type
         uuid entity_id
         string action
@@ -1140,7 +1162,7 @@ erDiagram
     }
 ```
 
-- AUDIT_EVENT di schema tenant mencatat aksi bisnis dan konfigurasi, termasuk provisioning kolom dimensi dan perubahan parameter ACCOUNTING_SETUP. Event platform (provisioning tenant, migrasi, sesi dukungan) dicatat di PLATFORM_AUDIT_EVENT.
+- AUDIT_EVENT di database tenant mencatat aksi bisnis dan konfigurasi, termasuk provisioning kolom dimensi dan perubahan parameter ACCOUNTING_SETUP. Event platform (provisioning tenant, migrasi, sesi dukungan) dicatat di PLATFORM_AUDIT_EVENT.
 - Ditulis dalam transaksi yang sama dengan perubahan bisnis (atau outbox transaksional); append-only; tanpa secret (NFR-003, NFR-010).
 
 ### 5.10 SA-10 Struktur manajemen (v0.3, direvisi v0.4)
@@ -1184,7 +1206,7 @@ erDiagram
         timestamptz created_at
     }
     GROUP_PARAMETER {
-        uuid parameter_id PK "tepat satu baris aktif per schema tenant"
+        uuid parameter_id PK "tepat satu baris aktif per database tenant"
         string je_from_statement_mode "CFG-P01: PREPARE|PREPARE_POST"
         boolean same_maker_poster_allowed "CFG-P02, false = SOD-08 aktif"
         boolean same_preparer_signer_allowed "CFG-P03, false = SOD-09 aktif"
@@ -1354,10 +1376,10 @@ Catatan:
 |---|---|---|
 | Struktur schema antar-tenant berbeda | Tenant A dapat memiliki kolom `project`, tenant B tidak. | Struktur inti dikelola migrasi versi (MT-06); kolom dimensi dikelola metadata DIMENSION_DEFINITION. ORM/query builder harus membaca metadata dimensi saat runtime. |
 | DDL saat runtime | Penambahan dimensi menjalankan `ALTER TABLE` pada tabel besar (GL_ENTRY). | Kolom nullable tanpa default (operasi metadata cepat di PostgreSQL); indeks dibuat `CONCURRENTLY` di luar transaksi dan dipantau; jadwalkan di luar jam sibuk bila GL besar. |
-| Migrasi versi aplikasi | Migrasi harus diterapkan ke N schema. | Runner migrasi per schema dengan status di SCHEMA_MIGRATION_STATUS; uji migrasi pada schema dengan dan tanpa kolom dimensi. |
+| Migrasi versi aplikasi | Migrasi harus diterapkan ke N database tenant. | Dijalankan dulu di `erp_tenant_template`, lalu bertahap ke semua database tenant `ACTIVE`; versi di `TENANTS.schema_version` (MT-06); uji migrasi pada database dengan dan tanpa kolom dimensi. |
 | Jumlah tenant tinggi | Ribuan schema memperbesar katalog database dan durasi migrasi. | Tetapkan batas tenant per database (Q-013); siapkan strategi sharding ke database kedua bila batas tercapai. |
-| Backup/restore per tenant | Restore satu tenant tanpa memengaruhi tenant lain lebih mudah per schema. | Prosedur dump/restore per schema; uji terhadap RPO/RTO (NFR-011). |
-| Dimensi `project` wajib (v0.3) | Kolom `project` ada di semua schema tenant, tidak bergantung pada konfigurasi admin. | Diprovisikan sebagai bagian template schema tenant (§5.3.5), bukan lewat provisioning runtime. |
+| Backup/restore per tenant | Restore satu tenant tanpa memengaruhi tenant lain. | Backup dan restore per database tenant (MT-10); uji terhadap RPO/RTO (NFR-011). |
+| Dimensi `project` wajib (v0.3) | Kolom `project` ada di semua database tenant, tidak bergantung pada konfigurasi admin. | Diprovisikan sebagai bagian template database tenant (§5.3.5), bukan lewat provisioning runtime. |
 | Inisiasi PT berkala (v0.3) | Company baru dibuat setiap ada project baru (D-ORG-05). | Inisiasi dari template grup dalam satu transaksi (FR-049); tidak ada DDL, karena Company adalah baris data. |
 
 ## 7. Siklus status pada entitas
@@ -1538,9 +1560,9 @@ Catatan kinerja: penguncian baris counter menserialisasi posting per series per 
 
 | Entitas konseptual | Entitas logis pada ERD | Perubahan / penyempurnaan |
 |---|---|---|
-| Tenant | erp_master.TENANTS, TENANT_DB_ROUTES (§5.1: TENANT, SCHEMA_MIGRATION_STATUS) | Tenant = database (DOC-25 K28) |
-| User / Role Assignment | APP_USER, ROLE, platform.PERMISSION, ROLE_PERMISSION, USER_ROLE_ASSIGNMENT | Permission per aksi untuk SoD |
-| Company | ACCOUNTING_SETUP, COMPANY, ACCOUNTING_POLICY, platform.CURRENCY | Presisi/pembulatan sebagai initial setup (QD-003) |
+| Tenant | erp_master.TENANTS, TENANT_DB_ROUTES | Tenant = database (DOC-25 K28) |
+| User / Role Assignment | APP_USER, ROLE, PERMISSION, ROLE_PERMISSION, USER_ROLE_ASSIGNMENT | Permission per aksi untuk SoD |
+| Company | ACCOUNTING_SETUP, COMPANY, ACCOUNTING_POLICY, CURRENCY | Presisi/pembulatan sebagai initial setup (QD-003) |
 | Fiscal Year / Period | FISCAL_YEAR, ACCOUNTING_PERIOD, PERIOD_STATUS_EVENT, CLOSE_CHECKLIST_*, PERIOD_CLOSE_* | Checklist dan riwayat close/reopen eksplisit |
 | Account | ACCOUNT | `root_type`, `report_type`, `cost_center_requirement` |
 | Cost Center | COST_CENTER | Dimensi bawaan berkolom tetap |
@@ -1552,8 +1574,8 @@ Catatan kinerja: penguncian baris counter menserialisasi posting per series per 
 | Voucher Line | VOUCHER_LINE | Kolom dimensi dinamis; baris round-off |
 | GL Entry | POSTING_BATCH, GL_ENTRY, ACCOUNT_BALANCE (opsional) | Batch posting atomik/idempotent |
 | Approval Action | APPROVAL_RULE, APPROVAL_REQUEST, APPROVAL_ACTION | Routing approval (FR-022). **Tidak dibangun**: digantikan `WORKFLOW_*` DOC-24 (K5) |
-| Audit Event | AUDIT_EVENT, platform.PLATFORM_AUDIT_EVENT, platform.SUPPORT_ACCESS_SESSION | Audit tenant vs platform dipisah |
-| Integration Message | SOURCE_SYSTEM, INTEGRATION_MESSAGE, INTEGRATION_ATTEMPT, RECONCILIATION_*, platform.INTEGRATION_QUARANTINE | Karantina tanpa tenant di platform |
+| Audit Event | AUDIT_EVENT, erp_master.PLATFORM_AUDIT_EVENT, erp_master.SUPPORT_ACCESS_SESSION | Audit tenant vs platform dipisah |
+| Integration Message | SOURCE_SYSTEM, INTEGRATION_MESSAGE, INTEGRATION_ATTEMPT, RECONCILIATION_*, erp_master.INTEGRATION_QUARANTINE | Karantina tanpa tenant di `erp_master` |
 | *(baru)* | ATTACHMENT, VOUCHER_COMMENT, OPENING_BALANCE_IMPORT*, REPORT_* | FR-023, FR-026, FR-029, FR-032 |
 | *(baru v0.3)* Struktur organisasi | ORG_UNIT, ORG_UNIT_PARENT_HISTORY, ORG_UNIT_CLOSURE, PT_PROJECT_ASSIGNMENT, GROUP_PARAMETER | Hierarki manajemen BU/Project/sub-project, penugasan PT–Project, parameter grup |
 | *(baru v0.3)* Bank | BANK_ACCOUNT, BANK_STATEMENT, BANK_STATEMENT_LINE, BANK_RECON_MATCH, BANK_RECONCILIATION | Rekening per PT, rekening koran, rekonsiliasi di tingkat Organisasi |
@@ -1568,7 +1590,7 @@ Catatan kinerja: penguncian baris counter menserialisasi posting per series per 
 | D-04 | Representasi hierarki | Adjacency list + closure table untuk rollup | Usulan; diterapkan pada ORG_UNIT (v0.3) | Rollup cepat; pembaruan hierarki sederhana. |
 | D-05 | Waktu penomoran | `ON_POST` default (Odoo), `ON_SAVE` opsional (ERPNext) | **Ditetapkan** (QD-005) | Tanpa celah; draft tidak memiliki nomor final. |
 | D-06 | Multi-currency | Single-currency, kolom reserved | Usulan; menunggu Q-004 | Tidak perlu migrasi GL kelak. |
-| D-07 | Partisi GL_ENTRY | Tenant sudah terpisah per schema; partisi per `posting_date` di dalam schema bila volume besar | Ditunda ke Q-013 | — |
+| D-07 | Partisi GL_ENTRY | Tenant sudah terpisah per database; partisi per `posting_date` di dalam database tenant bila volume besar | Ditunda ke Q-013 | — |
 | D-08 | Presisi dan pembulatan | Parameter ACCOUNTING_SETUP; skala penyimpanan tetap `decimal(24,6)` | **Ditetapkan** (QD-003) | Ubah presisi tanpa DDL; dikunci setelah posting pertama. |
 | D-09 | Dua sumbu organisasi | PT = COMPANY (sumbu legal: buku besar, rekening, pajak). Organisasi/BU/Project = ORG_UNIT (sumbu manajemen, tanpa buku besar). Relasi PT–Project *many-to-many* lewat PT_PROJECT_ASSIGNMENT. Catatan v0.5: tingkat Sub BU dihapus (D-ORG-16); pengelompokan dicatat di nama project. | **Ditetapkan** (D-ORG-01, D-ORG-05, D-ORG-16) | Laporan Project ke atas = agregasi lintas Company, berlabel "laporan manajemen" (BR-020). Model akses mendapat scope ORG_UNIT. |
 | D-10 | Project sebagai dimensi wajib | Dimensi `project` dengan `reference_entity = ORG_UNIT`, wajib untuk akun Neraca dan Laba Rugi, filter otomatis dari penugasan (§5.3.5). | **Ditetapkan** | Neraca per project dapat disusun dan seimbang (DR-021). Bergantung pada disiplin pengisian project, ditegakkan validasi DR-022. |
@@ -1583,8 +1605,8 @@ Catatan kinerja: penguncian baris counter menserialisasi posting per series per 
 
 | Entitas | FR | BR | NFR | User Story |
 |---|---|---|---|---|
-| TENANT, SCHEMA_MIGRATION_STATUS, APP_USER, ROLE, PERMISSION, USER_ROLE_ASSIGNMENT | FR-001–FR-004, FR-018 | BR-001, BR-011, BR-016 | NFR-001, NFR-002, NFR-011 | US-001–US-004, US-018 |
-| platform.LOCALE, TENANT.default_locale, APP_USER.preferred_locale, TRANSLATION (P1) | FR-060–FR-064 | BR-024 | NFR-015, NFR-019 | US-060–US-064 |
+| TENANTS, TENANT_DB_ROUTES, APP_USER, ROLE, PERMISSION, USER_ROLE_ASSIGNMENT | FR-001–FR-004, FR-018 | BR-001, BR-011, BR-016 | NFR-001, NFR-002, NFR-011 | US-001–US-004, US-018 |
+| LOCALE, TENANTS.default_locale, APP_USER.preferred_locale, TRANSLATION (P1) | FR-060–FR-064 | BR-024 | NFR-015, NFR-019 | US-060–US-064 |
 | SUPPORT_ACCESS_SESSION, PLATFORM_AUDIT_EVENT | FR-005 | — | NFR-003 | US-005 |
 | ACCOUNTING_SETUP | FR-006, FR-015, FR-037 | BR-004 | NFR-008, NFR-015 | US-006, US-015, US-037 |
 | COMPANY, ACCOUNTING_POLICY, CURRENCY | FR-002, FR-006, FR-013 | BR-002, BR-005, BR-011 | — | US-002, US-006, US-013 |
@@ -1630,7 +1652,7 @@ Seluruh FR P0 memiliki entitas pendukung. FR-001/FR-003 dan NFR-001 juga membutu
 - **AD-009 (v0.3):** Seluruh organisasi (semua PT) berada dalam satu tenant/schema (OQ-ORG-02).
 - **AD-010 (v0.3):** Partisipasi PT di project tidak berbasis persentase kepemilikan; laporan project menjumlahkan 100% transaksi bertanda project (OQ-ORG-11).
 - **AD-011 (v0.4):** Satu voucher hanya untuk satu PT. Transaksi yang menyangkut PT lain selalu dicatat sebagai pasangan jurnal antar-PT (D-ORG-15, DR-027).
-- **AD-002:** Accounting Dimension didefinisikan per tenant (kolom berlaku untuk schema tenant), lalu diaktifkan dan diatur per Company.
+- **AD-002:** Accounting Dimension didefinisikan per tenant (kolom berlaku untuk database tenant), lalu diaktifkan dan diatur per Company.
 - **AD-003:** Satu Cost Center dan satu nilai per dimensi per baris; konsekuensi alami dari pola kolom ERPNext.
 - **AD-004:** Single-currency per Company pada baseline.
 - **AD-005:** Identitas dan autentikasi dikelola platform IAM.
@@ -1643,7 +1665,7 @@ Seluruh FR P0 memiliki entitas pendukung. FR-001/FR-003 dan NFR-001 juga membutu
 | ID | Pertanyaan | Entitas terdampak | Status |
 |---|---|---|---|
 | QD-001 | Apakah ada grup/holding di atas tenant atau Company? | TENANT, COMPANY, USER_ROLE_ASSIGNMENT | **Closed** → D-09 (Organisasi → BU → Project di atas PT, dalam satu tenant; tingkat Sub BU dihapus oleh D-ORG-16) |
-| QD-002 | Model isolasi tenant | Semua | **Closed** → D-02 |
+| QD-002 | Model isolasi tenant | Semua | **Closed** → D-02, diganti DOC-25 K28 |
 | QD-003 | Presisi nominal dan pembulatan | ACCOUNTING_SETUP, VOUCHER_LINE, GL_ENTRY | **Closed** → §8; `max_auto_round_off` ditetapkan 7 Des 2026 (CFG-A05) |
 | QD-004 | Multi-value dimensi per baris | — | **Closed** → tidak didukung (konsekuensi D-01) |
 | QD-005 | Format dan scope nomor voucher | NUMBERING_SERIES, NUMBERING_SEQUENCE, VOUCHER | **Closed** → §9; default pattern per tipe ditetapkan 7 Des 2026 (CFG-G04) |
@@ -1662,7 +1684,7 @@ Seluruh FR P0 memiliki entitas pendukung. FR-001/FR-003 dan NFR-001 juga membutu
 | QD-011 | Mapping P&L/BS cukup dari `root_type` COA? | REPORT_* | **Closed** (7 Des 2026, FDD-08): ya, dari hierarki COA; Definisi Laporan kustom (SCR-26) P1 |
 | QD-012 | Kolom dimensi menyimpan uuid atau kode master (D-01a)? | VOUCHER_LINE, GL_ENTRY | **Closed** v0.6 — Ditetapkan (7 Des 2026, penerapan usulan): **uuid** (usulan D-01a) |
 | QD-013 | Batas jumlah dimensi aktif per tenant (D-01b)? | DIMENSION_DEFINITION | **Closed** (7 Des 2026): maksimum 15 (CFG-F08) |
-| QD-014 | Target jumlah tenant per database dan strategi bila terlampaui? | TENANT, operasi skema | Baru — **Perlu konfirmasi** (Q-013) |
+| QD-014 | Berapa database tenant per server PostgreSQL, dan batas koneksi per database? (sejak DOC-25 K28 satu tenant = satu database) | TENANTS, TENANT_DB_ROUTES | Baru — **Perlu konfirmasi** (Q-013) |
 | QD-015 | Reversal memakai series REVERSAL atau series voucher asal (VN-007)? | NUMBERING_SERIES | **Closed** v0.6 — Ditetapkan (7 Des 2026, penerapan usulan): default series tipe REVERSAL (VN-007); opsi series voucher asal tidak diaktifkan pada baseline |
 
 ### 14.3 Risiko model
@@ -1681,7 +1703,7 @@ Seluruh FR P0 memiliki entitas pendukung. FR-001/FR-003 dan NFR-001 juga membutu
 1. Konfirmasi QD-014 (QD-012 dan QD-015 ditetapkan v0.6; QD-011, QD-013, default pattern nomor, dan `max_auto_round_off` sudah ditetapkan 7 Des 2026).
 2. ~~Revisi spesifikasi (NFR-016, BR-004, BR-010, Q-002/Q-010)~~ — selesai pada spesifikasi v0.2.
 3. ~~Tambahkan user story initial setup, provisioning dimensi, dan penomoran; perbarui RTM~~ — selesai (US-037–US-039, RTM §6A).
-4. Turunkan ERD menjadi skema fisik PostgreSQL: DDL schema `platform` dan template schema tenant, indeks, grant append-only, job provisioning dimensi, serta runner migrasi per schema.
+4. Turunkan ERD menjadi skema fisik PostgreSQL: DDL database `erp_master` dan database template `erp_tenant_template`, indeks, grant append-only, job provisioning dimensi, serta runner migrasi ke semua database tenant.
 5. Siapkan dataset uji multi-tenant (≥ 2 schema) dan multi-Company, termasuk tenant dengan jumlah dimensi berbeda.
 6. (v0.3) Tambahkan ke skema fisik: ORG_UNIT + closure, PT_PROJECT_ASSIGNMENT dengan exclusion constraint masa berlaku, GROUP_PARAMETER, entitas SA-11, kolom baru VOUCHER_LINE/GL_ENTRY, dan indeks laporan berjenjang. Putuskan QD-016.
 7. (v0.3) Dataset uji struktur organisasi: PT di beberapa project lintas BU, rekening bersama, pemindahan dana antar-project, mutasi tanpa project, dan pengguna dengan scope BU/Project/PT (termasuk satu pengguna dengan beberapa scope project) (mengacu pada `Mockup-Organisasi-dan-Accounting.html`).

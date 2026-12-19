@@ -5,8 +5,8 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft untuk review stakeholder dan tim implementasi |
-| Versi | 0.6.3 |
-| Tanggal | 17 Desember 2026 |
+| Versi | 0.6.4 |
+| Tanggal | 19 Desember 2026 |
 | Sumber | `Kebutuhan-Sistem-Accounting_DOC-02.md`, `User-Story-dan-Kriteria-Uji_DOC-03.md`, `Alur-Proses-Lama-dan-Baru_DOC-05.md`, `Model-Data-Accounting_DOC-06.md`, `Spesifikasi-Fungsional_DOC-09.md` (FSD), `Struktur-Organisasi_DOC-13.md`, `Penyelarasan-Mockup_DOC-16.md`, `Blueprint-dan-Tech-Stack_DOC-17.md` (bab 5), `Kebutuhan-Modul-Operasional_DOC-18.md` dan `Usulan-Modul-Workflow_DOC-24.md` (Payment Entry, Voucher Pengeluaran). Versi terkini setiap dokumen dibaca di `Daftar-Versi-Dokumen_DOC-14.md` §1 |
 | Versi ringkas | `Diagram-Sistem-Ringkas_DOC-08.md` (Use Case, Activity, Sequence, Class). **Baca versi ringkas terlebih dahulu.** |
 | Cakupan | **Modul Accounting.** Alur procurement, modul operasional, dan persetujuan dokumen operasional ada di [DOC-18 §5.3, §5.3A, §5.4](../acuan/spesifikasi/Kebutuhan-Modul-Operasional_DOC-18.md) dan [DOC-24 §10](Usulan-Modul-Workflow_DOC-24.md). Keputusan 12–16 Des 2026 baru **sebagian** digambar di sini: Payment Entry oleh Finance Officer dan verifikasi Accounting (UCD-02, SWL-02, SD-02), Voucher Pengeluaran (SWL-17, usulan), dan alokasi antar-PT dari Voucher Pengeluaran (SWL-16). Yang **tidak** digambar di sini: MR disetujui PM, PO dua tingkat (SPV, lalu Kepala Procurement bila ≥ CFG-PU10), pengeluaran non-PO jenis biaya (staf → SPV → DBO), dan opname (Staf Gudang → Kepala Gudang → Manager Accounting); rujuk DOC-18 dan DOC-24 untuk alur tersebut |
@@ -1240,29 +1240,29 @@ sequenceDiagram
     autonumber
     participant U as Pengguna / Service
     participant MW as Tenant Context Middleware
-    participant P as schema platform
+    participant P as erp_master
     participant AZ as Authorization
     participant S as Service Accounting
-    participant DB as schema tenant_x
+    participant DB as DB tenant_x
 
     U->>MW: Request + kredensial
-    MW->>P: Resolve tenant dan schema_name dari sesi
-    alt Tenant tidak dikenal, nonaktif, atau konteks kosong
+    MW->>P: Resolve tenant, status, dan rute DB dari sesi (atau cache tervalidasi)
+    alt Tenant tidak dikenal, status bukan ACTIVE, atau konteks kosong
         MW-->>U: Ditolak + correlation ID
-    else Tenant valid
-        MW->>DB: BEGIN dan SET LOCAL search_path = tenant_x
+    else Tenant ACTIVE
+        MW->>DB: Ambil koneksi dari pool DB tenant_x (kredensial khusus tenant), BEGIN
         MW->>AZ: Cek permission aksi dan scope Company
         alt Tidak berwenang
             AZ->>DB: Audit event DENIED
             AZ-->>U: Ditolak tanpa membocorkan data
         else Berwenang
             AZ->>S: Teruskan perintah
-            S->>DB: Query / command di schema tenant
+            S->>DB: Query / command di DB tenant
             S->>DB: COMMIT
             S-->>U: Respons
         end
     end
-    Note over MW,DB: search_path hanya berlaku dalam transaksi, koneksi pool kembali bersih
+    Note over MW,DB: Satu database per tenant (MT-02, MT-04, MT-05). Koneksi hanya ke DB tenant yang dirutekan, pool dibatasi per database
 ```
 
 ### 4.2 SD-02 Voucher manual: draft, submit, approval, posting
@@ -1278,7 +1278,7 @@ sequenceDiagram
     actor APR as Approver
     participant PE as Posting Engine
     participant NUM as Numbering Service
-    participant DB as schema tenant
+    participant DB as DB tenant
 
     Note over PB,ACC: Pembuat = Accountant untuk jurnal manual, Finance Officer untuk Payment Entry
     PB->>VS: Simpan draft (header + baris)
@@ -1330,7 +1330,7 @@ sequenceDiagram
     participant IN as Integration Inbox
     participant VS as Voucher Service
     participant PE as Posting Engine
-    participant DB as schema tenant
+    participant DB as DB tenant
 
     SRC->>IN: Kirim transaksi + idempotency_key + schema_version
     IN->>DB: Cari INTEGRATION_MESSAGE by source + key
@@ -1372,7 +1372,7 @@ sequenceDiagram
     actor CT as Controller
     participant PS as Period Service
     participant CK as Checklist Runner
-    participant DB as schema tenant
+    participant DB as DB tenant
 
     CT->>PS: Mulai pre-close periode
     PS->>DB: INSERT PERIOD_CLOSE_RUN
@@ -1408,7 +1408,7 @@ sequenceDiagram
     actor FA as Finance Administrator
     participant DS as Dimension Service
     participant JOB as Background Worker
-    participant DB as schema tenant
+    participant DB as DB tenant
 
     FA->>DS: Buat dimensi (label, fieldname, reference_entity)
     DS->>DS: Validasi fieldname snake_case, unik, tidak reserved
@@ -1441,7 +1441,7 @@ sequenceDiagram
     participant VS as Voucher Service
     participant WF as Approval Workflow
     participant PE as Posting Engine
-    participant DB as schema tenant
+    participant DB as DB tenant
 
     ACC->>VS: Minta reversal voucher POSTED + alasan
     VS->>DB: Cek voucher asal POSTED dan belum direversal
@@ -1465,7 +1465,7 @@ sequenceDiagram
     autonumber
     actor FM as Finance Manager
     participant RS as Reporting Service
-    participant DB as schema tenant
+    participant DB as DB tenant
 
     FM->>RS: Pilih laporan, Company, periode
     FM->>RS: Pilih dimensi Project, ketik kode atau nama
@@ -1489,7 +1489,7 @@ sequenceDiagram
     participant BS as Bank Reconciliation Service
     participant VS as Voucher Service
     participant PE as Posting Engine
-    participant DB as schema tenant
+    participant DB as DB tenant
     actor FP as Finance PT
 
     TG->>BS: Unggah CSV rekening koran satu rekening PT
@@ -1528,7 +1528,7 @@ sequenceDiagram
     participant MW as Tenant Context Middleware
     participant AZ as Authorization
     participant RS as Reporting Service
-    participant DB as schema tenant
+    participant DB as DB tenant
 
     U->>MW: Buka Laba Rugi node Sub BU 2.1 - Project C1
     MW->>AZ: Cek report.view dan scope ORG_UNIT pengguna
@@ -1567,7 +1567,7 @@ flowchart TB
     end
     subgraph App["Aplikasi monolith modular (stateless, minimal 2 instance)"]
         API["API layer REST/JSON + OpenAPI<br/>validasi input, kode ACC-VAL"]
-        CTX["Tenant context + AuthZ<br/>SET LOCAL search_path, RBAC,<br/>scope Company dan ORG_UNIT, SoD"]
+        CTX["Tenant context + AuthZ<br/>rute tenant dari erp_master, koneksi DB tenant,<br/>RBAC, scope Company dan ORG_UNIT, SoD"]
         subgraph Mods["Modul domain"]
             PLT["Platform<br/>tenant, user, role, scope,<br/>audit, notifikasi"]
             ORGM["Organisasi<br/>ORG_UNIT + closure,<br/>penugasan PT–Project,<br/>template PT, parameter grup"]
@@ -1592,8 +1592,8 @@ flowchart TB
         WRK["Worker job queue (T5)<br/>DDL dimensi, ekspor, impor rekening koran,<br/>auto-match, repost valuasi stok,<br/>kirim notifikasi, job terjadwal"]
     end
     subgraph Data["Data"]
-        PGB["Connection pooler<br/>PgBouncer mode transaksi"]
-        PG[("PostgreSQL primary<br/>schema platform + tenant_x")]
+        PGB["Connection pooler<br/>PgBouncer mode transaksi,<br/>pool dibatasi per database"]
+        PG[("PostgreSQL primary<br/>erp_master + DB tenant_x")]
         JQ[("Job queue T5<br/>tabel antrean di PostgreSQL<br/>pg-boss atau Graphile Worker")]
         PGR[("Read replica<br/>laporan berat dan dashboard")]
         OBJ[("Object storage S3-compatible (T7)<br/>lampiran, ekspor, rekening koran")]
@@ -1644,8 +1644,8 @@ flowchart TB
 | Load balancer / reverse proxy | TLS, rate limit, meneruskan ke instance aplikasi stateless | DOC-17 §8.1 |
 | Identity Provider OIDC | Login, MFA, SSO; aplikasi memverifikasi token. Keycloak, kecuali platform IAM sudah tersedia (T4). Hosting dan cara menentukan tenant dari token **Perlu konfirmasi** | DOC-17 §7.3, §9.1, §11 (T4); AD-005 |
 | API layer | REST/JSON + OpenAPI, validasi input, kode pesan ACC-VAL | DOC-17 §4.1; FSD §6 |
-| Tenant context + AuthZ | Resolve tenant, `SET LOCAL search_path` per transaksi, tolak request tanpa konteks; RBAC, scope Company dan ORG_UNIT, SoD | FR-001, FR-003, FR-018, BR-016, NFR-001, NFR-017; SD-01 |
-| Platform | Tenant provisioning, migrasi per schema, user/role/scope, audit event dalam transaksi yang sama, notifikasi | FR-004, NFR-003; DOC-17 §4.3 |
+| Tenant context + AuthZ | Resolve tenant dan rute DB dari `erp_master` (atau cache tervalidasi), buka koneksi ke DB tenant dengan kredensial khusus tenant, tolak request tanpa konteks atau tenant bukan `ACTIVE` (MT-04, MT-05); RBAC, scope Company dan ORG_UNIT, SoD | FR-001, FR-003, FR-018, BR-016, NFR-001, NFR-017; SD-01 |
+| Platform | Tenant provisioning dari `erp_tenant_template`, migrasi per database tenant (MT-06), user/role/scope, audit event dalam transaksi yang sama, notifikasi | FR-004, NFR-003; DOC-17 §4.3 |
 | Organisasi | Pohon ORG_UNIT + closure, penugasan PT–Project, template PT, parameter grup | FR-040, FR-041, FR-049, FR-052 |
 | Accounting core: setup dan master | Initial setup presisi/pembulatan, Company, fiscal year, periode, COA, Cost Center, dimensi (DDL runtime oleh worker) | FR-002, FR-006–FR-013, FR-037, FR-038 |
 | Accounting core: voucher dan validasi | Draft, submit, validasi (termasuk project wajib per baris dan penanda PT lawan), reversal/koreksi, saldo awal, jurnal antar-PT, template jurnal | FR-014–FR-016, FR-021, FR-026, FR-042, FR-048, FR-056, FR-058 |
@@ -1661,7 +1661,7 @@ flowchart TB
 | Integration Inbox | Penerimaan pesan dari sumber **eksternal** (masa depan): idempotency, karantina, retry, status. Tidak dipakai sebagai antrean untuk modul operasional di dalam monolith (DOC-17 §6.1) | FR-033–FR-036 |
 | Outbox notifikasi | Notifikasi ditulis dalam transaksi bisnis, lalu dikirim worker setelah commit. Outbox hanya untuk notifikasi | DOC-17 §4.1; DOC-24 §7.2 |
 | Job queue dan Worker | Antrean berbasis PostgreSQL (T5; pg-boss **atau** Graphile Worker masih dipilih tim teknis); worker terpisah dari instance aplikasi | DOC-17 §7.3, §11 (T5) |
-| PostgreSQL, pooler, read replica | Satu database, schema platform + schema per tenant (T2); PgBouncer mode transaksi; read replica untuk laporan berat | DOC-17 §5, §8.1 |
+| PostgreSQL, pooler, read replica | Database pusat `erp_master` + satu database per tenant (T2; DOC-25 K28; MT-01, MT-02); PgBouncer mode transaksi dengan pool dibatasi per database (MT-05); read replica untuk laporan berat | DOC-17 §5, §8.1 |
 | Object storage | S3-compatible dari penyedia cloud (T7) untuk lampiran, ekspor, rekening koran | DOC-17 §7.3; NFR-010 |
 
 ### 5.2 DEP-01 Deployment logis
@@ -1675,17 +1675,17 @@ flowchart LR
     A1 -.->|"verifikasi token"| IDP
     A2 -.->|"verifikasi token"| IDP
     W["Worker job queue 1..n (T5)<br/>pg-boss atau Graphile Worker"]
-    A1 --> POOL["Connection pool<br/>PgBouncer mode transaksi"]
+    A1 --> POOL["Connection pool<br/>PgBouncer mode transaksi,<br/>pool per database"]
     A2 --> POOL
     W -->|"ambil job dari antrean"| POOL
-    POOL --> PG[("PostgreSQL primary<br/>schema platform + schema per tenant<br/>+ tabel antrean job T5")]
+    POOL --> PG[("PostgreSQL primary<br/>erp_master + satu DB per tenant<br/>+ tabel antrean job T5")]
     PG -.->|"streaming replication"| REP[("Read replica untuk laporan<br/>ukuran Perlu konfirmasi")]
     A1 --> REP
     A2 --> REP
     A1 --> OS[("Object storage S3-compatible<br/>terenkripsi (T7)")]
     A2 --> OS
     W --> OS
-    PG --> BK[("Backup per schema<br/>sesuai RPO/RTO")]
+    PG --> BK[("Backup dan restore per DB tenant<br/>(MT-10) sesuai RPO/RTO")]
     A1 --> OBS["Log, metric, trace<br/>correlation ID"]
     A2 --> OBS
     W --> OBS
@@ -1715,3 +1715,4 @@ flowchart LR
 | 0.6.1 | 17 Desember 2026 | SWL-01 pemosting; SWL-08 dan SD-04 mengikuti FD-14 (CL-07–CL-12, pengecualian hanya item manual, periode berurutan); label laporan manajemen (DOC-14 §3.68). |
 | 0.6.2 | 17 Desember 2026 | Aktor UC-30: CFO Grup diganti Treasury / Finance Grup (DOC-14 §3.69). |
 | 0.6.3 | 17 Desember 2026 | Workflow engine dipilih; Payment Entry dari voucher tidak disetujui ulang (DOC-14 §3.70). |
+| 0.6.4 | 19 Desember 2026 | Isolasi tenant: satu database per tenant + `erp_master` (DOC-25 K28; DOC-14 §3.79). SD-01 (resolusi rute tenant dari `erp_master`, koneksi ke DB tenant), peserta DB di SD-02–SD-09, CMP-01 dan tabel komponen, DEP-01 (pool per database, backup per DB tenant). |

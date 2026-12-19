@@ -1,6 +1,6 @@
 # Data: Integrasi dan rekonsiliasi transaksi (M8)
 
-Tabel yang dibuat di M8: sistem sumber, pesan dan percobaannya, karantina, dan rekonsiliasi. `INTEGRATION_QUARANTINE` berada di schema `platform`, yang lain di schema tenant. Voucher dan buku besar berasal dari [M3](../voucher/data.md).
+Tabel yang dibuat di M8: sistem sumber, pesan dan percobaannya, karantina, dan rekonsiliasi. `INTEGRATION_QUARANTINE` berada di `erp_master`, yang lain di database tenant (DOC-06 MT-01). Voucher dan buku besar berasal dari [M3](../voucher/data.md).
 
 Kolom audit standar (`created_at`, `created_by`, `updated_at`, `updated_by`, `row_version`) ada di semua tabel yang dapat diubah dan tidak digambar.
 
