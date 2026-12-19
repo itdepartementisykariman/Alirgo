@@ -6,8 +6,8 @@
 |---|---|
 | ID dokumen | DOC-25 |
 | Status | **Siap Review (`1.2.1`)** — Cakupan 1.2.1 = **wadah** data (struktur, field, format, template), bukan isi data. Gap wadah ditelaah 16 Des 2026 (§5): sebagian diputuskan, sisanya hold (§6) dan pertanyaan ke atasan (§7). Pengumpulan dataset riil, PIC bisnis, *control total*, dan sign-off Finance masuk tahap migrasi (`2.4.1` / `4.3.1` / `5.3.1` / `6.1.1`) |
-| Versi | 0.16 |
-| Tanggal | 18 Desember 2026 |
+| Versi | 0.17 |
+| Tanggal | 19 Desember 2026 |
 | Pemilik tugas | Konsultan Senior & Konsultan Junior (`Miftahullafid` & `Ahmad Maulana Shibghotulloh`) |
 | Rujukan PM | [01-Katalog-fitur](https://github.com/itdepartementisykariman/ERP_Architectures/blob/main/Reference%20PM/01-Katalog-fitur), [02-alur-dan-aturan](https://github.com/itdepartementisykariman/ERP_Architectures/blob/main/Reference%20PM/02-alur-dan-aturan), [06-backlog-dan-qa](https://github.com/itdepartementisykariman/ERP_Architectures/blob/main/Reference%20PM/06-backlog-dan-qa), [Monitoring Go-Live 29 Maret](https://github.com/itdepartementisykariman/ERP_Architectures/blob/main/Reference%20PM/Monitoring%20Finance%20Accounting%20Go%20Lice%2029%20Maret) (Tugas `1.2.1`, Risiko `R-01`, Keputusan `D-01`/`D-08`) |
 | Rujukan DOC | `DOC-01` s.d. `DOC-24`, `Buku-Kerja-Konfigurasi_DOC-10.md`, `Katalog-Master-Data_DOC-19.md`, `Kebutuhan-Modul-Operasional_DOC-18.md`, `Spesifikasi-Fungsional_DOC-09.md`, `Review-Proses-Finance_DOC-23.md` |
@@ -25,6 +25,7 @@
 - **Inventaris 7 Objek Data:** Struktur skema, aturan validasi, template impor CSV (`SCR-57`, `FD-13`), dan *role* pengelola di sistem **sudah selesai** di `DOC-19` & `DOC-10`. Untuk **pengumpulan dataset riil dari unit non-GFC**, **penetapan nama PIC bisnis**, **angka pembanding (*control total*)**, dan **sign-off verifikasi Finance** (`R-01`), eksekusinya **di-hold** dulu karena masuk ke phase-phase selanjutnya pada Task List (`2.2.1`, `2.4.1`, `4.3.1`, `5.3.1`, `6.1.1`).
 - **Jawaban 17 Des 2026 (§5.1 K5–K24):** 20 keputusan; K18, K19, K21, K22, dan K23 mengikuti standar industri. Pengumpulan data dilakukan setelah fase development (K17).
 - **Keputusan 18 Des 2026 (§5.1 K25–K27):** Treasury Grup adalah role wadah yang di Isykariman dipegang Finance HO (K25); transaksi staf Finance BU dan project dapat dibatasi ke project-nya lewat parameter CFG-P08 (K26, rincian Usulan); cabang adalah sub-project di bawah Project (K27).
+- **Keputusan 19 Des 2026 (§5.1 K28):** isolasi tenant memakai satu database per tenant ditambah `erp_master`, mengikuti ADR-001 di `miftah_branch`.
 - **Telaah gap wadah (16 Des 2026, §5):** 17 butir ditelaah: 15 diputuskan (format rekening, 1 rekening = 1 PT, NPWP/NITKU, UOM, periode, opname beserta role Manager Accounting, penomoran, cabang, backlog vendor, aging, status COA, kategori non-PO, pemisahan batas PO, dimensi standar sementara, alokasi antar-PT otomatis), 2 masih usulan/menunggu (default per Item Group untuk pengembangan, nilai batas write-off); slot akun §5.2 disetujui (TA-02); 5 butir hold aktif (`HD-04` dibuka 16 Des 2026) (§6); 13 pertanyaan ke atasan `TA-01`–`TA-13` (§7). **Seluruh kode akun di DOC kini berstatus Usulan** sampai workshop COA.
 
 ---
@@ -99,7 +100,7 @@ Tabel di bawah memetakan 7 objek data yang diminta pada subtugas PM beserta **su
 
 ID lokal dokumen ini: `A1`–`B9` = butir telaah gap wadah, `HD-nn` = butir hold, `TA-nn` = pertanyaan ke atasan.
 
-Penanda: **Diputuskan** = disepakati System Analyst pada telaah 16 Des 2026 atau jawaban 17 Des 2026 (K5–K24), atau keputusan 18 Des 2026 (K25–K27) (dapat dikoreksi atasan lewat §7). **Usulan** = rancangan yang menunggu persetujuan Finance/Accounting.
+Penanda: **Diputuskan** = disepakati System Analyst pada telaah 16 Des 2026 atau jawaban 17 Des 2026 (K5–K24), atau keputusan 18–19 Des 2026 (K25–K28) (dapat dikoreksi atasan lewat §7). **Usulan** = rancangan yang menunggu persetujuan Finance/Accounting.
 
 ### 5.1 Keputusan
 
@@ -148,6 +149,7 @@ Penanda: **Diputuskan** = disepakati System Analyst pada telaah 16 Des 2026 atau
 | K25 | Treasury Grup | `GROUP_TREASURY` adalah **role wadah** standar produk, bukan departemen. **Di Isykariman role ini dipegang Finance HO**: impor rekening koran, pencocokan, jurnal dari rekening koran, serta rekonsiliasi dan tanda tangannya untuk semua rekening semua PT (D-ORG-03 tetap berlaku). Staf Finance HO menyiapkan, atasannya di Finance HO menandatangani, sehingga CFG-P02 dan CFG-P03 tetap Tidak (SOD-08 dan SOD-09 aktif). Finance BU dan Finance project tidak merekonsiliasi; mereka menjelaskan dan melengkapi bukti mutasi yang belum cocok. Alasan: pencatat pembayaran tidak memeriksa pekerjaannya sendiri, dan rekening yang dipakai beberapa project dilihat utuh. Perusahaan lain yang memakai ERP ini dapat memberikan role ini ke tim treasury tersendiri | **Diputuskan** (18 Des 2026) | DOC-09 §3.1, DOC-10 §2.P, §6.2, DOC-13 §3.6 |
 | K26 | Pembatasan transaksi per project | Satu PT dapat memegang beberapa project yang dipegang staf Finance berbeda, padahal hak transaksi diberikan per PT. Parameter grup baru **CFG-P08**: bila Ya, user yang punya penugasan role ber-scope BU atau Project hanya dapat membuat, mengubah, dan melihat dokumen transaksi yang **setiap barisnya** ber-project di dalam scope tersebut beserta turunannya; baris di luar scope ditolak (ACC-VAL-044, blokir karena menyangkut hak akses). User tanpa scope BU atau Project, mis. Finance HO, tetap bertransaksi untuk semua project PT-nya. Default produk Tidak; **nilai Isykariman Ya**. Contoh: PT A memegang Griya 1 dan Griya 2; Finance Griya 1 hanya dapat membuat voucher dan pembayaran untuk Griya 1 | **Diputuskan** (18 Des 2026); rincian penerapan: **Usulan**, menunggu persetujuan Finance | DOC-09 §3.1, §6 ACC-VAL-044; DOC-10 CFG-P08; DOC-13 §3.6, §3.13 |
 | K27 | Cabang | **Cabang = sub-project di bawah Project** di struktur organisasi (`ORG_UNIT` tipe PROJECT), bukan dimensi atau master tersendiri. Contoh: BU Gym → Project Gym Reguler → Cabang 1 dan Cabang 2; gym franchise yang direncanakan menjadi project baru dengan cabangnya sendiri. Hanya project yang memang punya cabang yang memakainya. PT, laporan bertingkat (FD-28), dan pembatasan akses (K26) mengikuti project induk tanpa aturan baru. Di layar, sub-project dapat diberi label tampilan "Cabang" (**Usulan**: label per node). Dimensi standar tinggal **Project** (wajib) dan **Cost Center**; Unit Bisnis (K14) dan Cabang dibaca dari posisi project di pohon. Perusahaan lain yang memakai ERP ini tetap dapat menambah dimensi Cabang sendiri bila strukturnya berbeda (FR-010). Menggantikan A4 (bagian Cabang dan Unit Bisnis) dan B4; HD-08 ditutup | **Diputuskan** (18 Des 2026) | DOC-10 CFG-F01, F03; DOC-12 §2, §11; DOC-13 A-ORG-04; DOC-17; DOC-19 §9.1; DOC-23 FIN-G-15, OQ-FIN-05 |
+| K28 | Isolasi data antar-tenant | **Satu database per tenant** ditambah database pusat `erp_master` untuk registri, rute, dan siklus hidup tenant. Mengikuti ADR-001 di branch `miftah_branch` repo ERP_Architectures, `DOC/ADR-001_Database-per-Tenant.md`, commit `a44b369`, Miftahullafid, 16 Des 2026 (status di sumbernya: disetujui dan wajib diterapkan). Menggantikan D-02 (satu database, schema per tenant) di DOC-06. Alasan: ERP dijual ke grup perusahaan lain, sehingga pemisahan fisik, backup dan restore per pelanggan, dan pemindahan pelanggan ke server sendiri lebih mudah; pola yang sama dipakai ERPNext/Frappe. Biaya: katalog disalin ke setiap database, migrasi ke banyak database, pool koneksi per database. Tabel, aturan bisnis, dan layar tidak berubah. ADR-001 di Alirgo ditetapkan | **Diputuskan** (19 Des 2026) | DOC-06 §3, D-02, DR-001 |
 | — | Status COA | Label "Ditetapkan" pada akun di DOC-10 §2.D.1, DOC-16 §4.2, dan DOC-19 §6 diubah menjadi **Usulan**: belum ada COA yang disepakati Accounting; isi mockup hanya contoh | Diputuskan | DOC-10, DOC-16, DOC-19 |
 
 #### Dasar standar K18–K23
@@ -353,6 +355,10 @@ Hasil inventaris audit 16 Des 2026 atas seluruh dokumen. Butir di bawah tidak te
   - DOC-12 rujukan rentang ACC-VAL-001–043 belum mencakup ACC-VAL-044.
   - Label tampilan "Cabang" untuk sub-project (K27) belum punya kolom di `ORG_UNIT` (DOC-06) dan field di SCR-27.
   - Gym franchise dengan konsep partnership (K27): bila gym dimiliki badan usaha partner di luar grup, transaksinya tidak masuk buku Isykariman dan yang dicatat hanya royalti atau bagi hasil. Ditanyakan saat project franchise dimulai.
+- **Belum dikerjakan dari keputusan 19 Des 2026 (K28):**
+  - Diagram SA-0 di DOC-06 §5.1 (`TENANT`, `SCHEMA_MIGRATION_STATUS`, schema `platform`) belum digambar ulang menjadi tabel `erp_master`.
+  - Teks yang masih memakai model lama (schema per tenant, `SET LOCAL search_path`, schema `platform`) di DOC-01, 02, 03, 04, 07, 08, 09, 10, 11, 12, 13, 15, 17, 18, 20, 21, 22, 24 belum diselaraskan.
+  - ADR-001 di `miftah_branch` memakai dua penamaan tabel: `TENANT_REGISTRY` dan `TENANT_DB_ROUTE` di aturannya, `TENANTS` dan `TENANT_DB_ROUTES` di skemanya. DOC-06 mengikuti skemanya.
 - **Belum dikerjakan (temuan audit):**
   - Amortisasi otomatis (K2): FR di DOC-02 dan entitas jadwal amortisasi di DOC-06 belum ada.
   - Mitigasi cek bayar ganda dengan nomor kontrak berupa teks (K1) belum dirancang (format nomor, peringatan kemiripan).
@@ -391,3 +397,4 @@ Hasil inventaris audit 16 Des 2026 atas seluruh dokumen. Butir di bawah tidak te
 | 0.14.2 | 18 Desember 2026 | §7.4: WF-GAP-06 dihapus karena tidak relevan lagi sejak semua MR disetujui PM (DOC-24); §8 mencakup K24 dan status penanda `APPROVAL_*` di DOC-06 (DOC-14 §3.75). |
 | 0.15 | 18 Desember 2026 | K25: Treasury Grup adalah role wadah, di Isykariman dipegang Finance HO; K26: pembatasan transaksi per project lewat CFG-P08 (rincian Usulan); §8 (DOC-14 §3.76). |
 | 0.16 | 18 Desember 2026 | K27: cabang = sub-project di bawah Project; A4, B4 diubah; HD-08 ditutup; TA-13 dan §8 (DOC-14 §3.77). |
+| 0.17 | 19 Desember 2026 | K28: satu database per tenant + `erp_master` (ADR-001 `miftah_branch`); §8 daftar penyelarasan (DOC-14 §3.78). |
