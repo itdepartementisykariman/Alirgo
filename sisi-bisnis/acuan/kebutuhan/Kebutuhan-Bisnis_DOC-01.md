@@ -5,7 +5,7 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft untuk validasi stakeholder |
-| Versi | 0.8.19 |
+| Versi | 0.8.20 |
 | Tanggal | 19 Desember 2026 |
 | Pemilik bisnis | Belum ditetapkan |
 | Sumber kebutuhan | `Kebutuhan-Sistem-Accounting_DOC-02.md`, `Kebutuhan-Modul-Operasional_DOC-18.md` (DOC-18), `Katalog-Master-Data_DOC-19.md` (DOC-19), `Model-Data-Operasional_DOC-20.md` (DOC-20), `Struktur-Organisasi_DOC-13.md`, `Penyelarasan-Mockup_DOC-16.md` |
@@ -139,6 +139,7 @@ Batas kepemilikan yang **belum diputuskan**: budgeting, konsolidasi statutory, P
 - Multi-currency lanjutan, termasuk revaluation dan realized/unrealized FX.
 - Implementasi proses operasional di luar Sales, Purchase, Gudang/Stok, dan Inventory (mis. payroll, manufaktur) selain kebutuhan integrasi.
 - Migrasi historis menyeluruh tanpa mapping, rekonsiliasi, cutover, dan sign-off.
+- Fitur produk Alirgo untuk lini bisnis lain (katalog Reference PM di luar Accounting, Sales, Purchase, Gudang/Stok, dan Inventory) beserta core khususnya: dikembangkan setelah go-live 29 Maret 2027 (DOC-25 K29, 19 Des 2026). Core platform dan core bisnis yang dipakai modul baseline tetap dibangun dari awal; integrasi di §10 tidak berubah.
 
 ### 5.4 Ruang lingkup modul operasional (DOC-18 §2)
 
@@ -456,6 +457,7 @@ BRD dianggap siap untuk persetujuan bisnis ketika:
 | 0.8.17 | 17 Desember 2026 | R-BRD-OPS-02: faktur sebelum barang datang hanya untuk PO bertermin CBD (DOC-14 §3.69). |
 | 0.8.18 | 17 Desember 2026 | BREQ-028: laporan arus kas aktual menjadi Must untuk go-live (DOC-14 §3.70). |
 | 0.8.19 | 19 Desember 2026 | Isolasi tenant: satu database per tenant + `erp_master` (DOC-25 K28; DOC-14 §3.79). |
+| 0.8.20 | 19 Desember 2026 | §5.3: fitur produk Alirgo untuk lini bisnis lain dan core khususnya setelah go-live (DOC-25 K29; DOC-14 §3.80). |
 
 ## 14. Persetujuan
 

@@ -5,7 +5,7 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Aktif. Diperbarui setiap kali dokumen atau file proyek berubah |
-| Versi | 2.72 |
+| Versi | 2.73 |
 | Tanggal | 19 Desember 2026 |
 | Pemilik | System Analyst / Functional Consultant |
 
@@ -20,7 +20,7 @@
 | ID | File | Judul | Versi | Tanggal | Status | Pembaca utama |
 |---|---|---|---|---|---|---|
 | DOC-00 | `README.md` | Panduan folder: mulai dari sini, file mana untuk kebutuhan apa | — | 12 Des 2026 | Aktif | Semua |
-| DOC-01 | `Kebutuhan-Bisnis_DOC-01.md` | Business Requirements Document (BRD) — Akuntansi + Operasional (§6.2 usulan BREQ-026–033) | 0.8.19 | 19 Des 2026 | Draft | Sponsor, Finance, Product Owner |
+| DOC-01 | `Kebutuhan-Bisnis_DOC-01.md` | Business Requirements Document (BRD) — Akuntansi + Operasional (§6.2 usulan BREQ-026–033) | 0.8.20 | 19 Des 2026 | Draft | Sponsor, Finance, Product Owner |
 | DOC-02 | `Kebutuhan-Sistem-Accounting_DOC-02.md` | Spesifikasi Kebutuhan Sistem (SRS, FRD induk; indeks FR operasional §6.8) | 0.8.10 | 19 Des 2026 | Draft | Product Owner, System Analyst, Engineering |
 | DOC-03 | `User-Story-dan-Kriteria-Uji_DOC-03.md` | User Stories dan Acceptance Criteria (termasuk US-MD/SL/PU/ST/IN) | 0.12.5 | 19 Des 2026 | Draft | Product Owner, QA, Engineering |
 | DOC-04 | `Matriks-Keterlacakan_DOC-04.md` | Requirement Traceability Matrix (RTM) | 0.8.10 | 19 Des 2026 | Draft | QA, System Analyst |
@@ -31,9 +31,9 @@
 | DOC-09 | `Spesifikasi-Fungsional_DOC-09.md` | Functional Specification (FSD) / Solution Design (termasuk FD-34–FD-41, SCR-40–SCR-58) | 0.21.2 | 19 Des 2026 | Draft | Product Owner, Finance, Engineering |
 | DOC-10 | `Buku-Kerja-Konfigurasi_DOC-10.md` | Configuration Workbook / Setup Guide (termasuk §2.R CFG-SL/PU/ST) | 0.21.2 | 19 Des 2026 | Draft | Tim implementasi, Finance Admin |
 | DOC-11 | `SOP-dan-Panduan-Pengguna_DOC-11.md` | SOP / User Manual (termasuk SOP-27–SOP-37; SOP-34–37 draft) | 0.12.1 | 17 Des 2026 | Draft | Pengguna Finance, Sales, Purchasing, Gudang |
-| DOC-12 | `Panduan-Engineering_DOC-12.md` | Engineering Handover Guide (pintu masuk developer; §11 butir Perlu konfirmasi/Ditahan) | 0.10.4 | 19 Des 2026 | Draft, siap dibaca developer dengan catatan §11 | Tim Fullstack Engineering |
+| DOC-12 | `Panduan-Engineering_DOC-12.md` | Engineering Handover Guide (pintu masuk developer; §11 butir Perlu konfirmasi/Ditahan) | 0.10.5 | 19 Des 2026 | Draft, siap dibaca developer dengan catatan §11 | Tim Fullstack Engineering |
 | DOC-13 | `Struktur-Organisasi_DOC-13.md` | Catatan Teknis Struktur Organisasi Berjenjang (D-ORG-01–19) | 1.7.2 | 19 Des 2026 | **Disetujui**, diterapkan ke baseline | Product Owner, Finance, Engineering |
-| DOC-14 | `Daftar-Versi-Dokumen_DOC-14.md` | Document Register dan Riwayat Versi (dokumen ini) | 2.72 | 19 Des 2026 | Aktif | Semua |
+| DOC-14 | `Daftar-Versi-Dokumen_DOC-14.md` | Document Register dan Riwayat Versi (dokumen ini) | 2.73 | 19 Des 2026 | Aktif | Semua |
 | DOC-15 | `Analisis-Dashboard-Grup_DOC-15.md` | Analisis Kesenjangan dan Spesifikasi Dashboard Konsol Grup | 1.2.3 | 19 Des 2026 | **Disetujui**, diterapkan ke baseline | Product Owner, Finance, Engineering |
 | DOC-16 | `Penyelarasan-Mockup_DOC-16.md` | Penyelarasan Mockup ISYKARIMAN GROUP dengan Rancangan (COA tunggal lengkap §4.2) | 1.4.4 | 17 Des 2026 | Diterapkan ke baseline. OQ-IKG tertutup | Product Owner, Finance, Engineering |
 | DOC-17 | `Blueprint-dan-Tech-Stack_DOC-17.md` | Solution Blueprint dan Tech Stack (TRD utama) | 0.5.4 | 19 Des 2026 | Draft. T1–T7 ditetapkan sebagai baseline (dapat ditinjau TSE) | Technical Solution Engineer, Tech Lead |
@@ -44,7 +44,7 @@
 | DOC-22 | `Peta-Menu-dan-Hak-Akses_DOC-22.md` | Peta menu, fitur per menu, kaitan antar modul, alur integrasi, matriks hak akses (acuan Odoo/ERPNext/Accurate) | 0.9.2 | 19 Des 2026 | Draft; usulan ditetapkan, F-08–F-10 terbuka | Product Owner, UI/UX, Finance, Engineering, QA |
 | DOC-23 | `Review-Proses-Finance_DOC-23.md` | Finance & Accounting Business Process Review: As-Is Finance, masalah, kesenjangan terhadap baseline, usulan BREQ-026–033, OQ-FIN-01–34 | 0.8.3 | 18 Des 2026 | Draft discovery, **belum disetujui** | Finance, Accounting, Product Owner, Management |
 | DOC-24 | `Usulan-Modul-Workflow_DOC-24.md` | Rancangan Modul Workflow berpola Frappe Workflow: celah rancangan persetujuan saat ini, keputusan usulan D-WF, FR-WF, template WFT-01–08, model data WORKFLOW_*, OQ-WF-01–11 | 0.7.1 | 19 Des 2026 | Draft; **modul dipilih 17 Des 2026**, rancangan rinci masih ditinjau | Product Owner, Finance, Engineering |
-| DOC-25 | `Keputusan-dan-Pertanyaan-Terbuka_DOC-25.md` | Register telaah AL-20..35, inventaris wadah 7 objek data, keputusan gap wadah, hold, dan pertanyaan ke atasan (subtugas 1.2.1) | 0.17.1 | 19 Des 2026 | Siap review | System Analyst, Finance |
+| DOC-25 | `Keputusan-dan-Pertanyaan-Terbuka_DOC-25.md` | Register telaah AL-20..35, inventaris wadah 7 objek data, keputusan gap wadah, hold, dan pertanyaan ke atasan (subtugas 1.2.1) | 0.18 | 19 Des 2026 | Siap review | System Analyst, Finance |
 | DOC-26 | `Notulen-Procurement-15-Des-2026_DOC-26.md` | Notulen Meeting Procurement 15 Des 2026: alur material dan SPK, matriks persetujuan, Voucher Pengeluaran, OQ-PRC-01–20 | 1.8 | 17 Des 2026 | Final notulen; butir Perlu konfirmasi/Hold belum mengikat | Procurement, Finance, Product Owner, System Analyst |
 | — | `UAT-Test-Scripts.md` | UAT Test Scripts | — | — | **Ditunda** atas permintaan, belum dibuat | QA, Finance |
 
@@ -1412,6 +1412,17 @@ Lanjutan §3.78. Semua dokumen yang masih memakai model lama (satu database bers
 | DOC-09 | 0.21.1 → 0.21.2 | §2.1, §2.3 D-02 diganti; bahasa default di `erp_master` |
 | FILE-16, FILE-17 | *generated* | Dibangun ulang dengan TOOL-09 |
 
+### 3.80 19 Desember 2026 — Lingkup sampai go-live dan core produk
+
+Keputusan baru DOC-25 K29: sampai go-live 29 Maret 2027, Alirgo dibangun hanya untuk kebutuhan Isykariman di Finance & Accounting, Procurement, Sales, dan Inventory. Core platform dan core bisnis yang dipakai keempat modul tetap dibangun dari awal. Core khusus fitur produk untuk lini bisnis lain (setara aplikasi Odoo di luar keempat modul, mis. aktivasi modul per tenant, master karyawan, aplikasi POS, modul HR/payroll, CRM, manufaktur) dikembangkan setelah go-live. Aturan emas DOC-12, termasuk seimbang per project, tetap berlaku. Pertanyaan lingkup tugas 1.3.1 di DOC-25 §4 butir 1 terjawab; `AL-32` settlement EDC tetap di luar go-live sampai ada CR.
+
+| Dokumen | Versi | Perubahan |
+|---|---|---|
+| DOC-25 | 0.17.1 → 0.18 | K29; §1; §4 butir 1 terjawab |
+| DOC-12 | 0.10.4 → 0.10.5 | §11.1 |
+| DOC-01 | 0.8.19 → 0.8.20 | §5.3 |
+| FILE-16, FILE-17 | *generated* | Dibangun ulang dengan TOOL-09 |
+
 ## 4. Arsip versi lama
 
 | Folder | Tanggal | Isi | Alasan |
@@ -1534,3 +1545,4 @@ Versi sebelum 1 Desember 2026 tidak diarsipkan sebagai file terpisah. Isinya han
 | 2.70 | 18 Desember 2026 | §3.77: K27 cabang = sub-project; DOC-06, 09, 10, 12, 13, 17, 19, 23, 25. |
 | 2.71 | 19 Desember 2026 | §3.78: K28 satu database per tenant (ADR-001 `miftah_branch`); DOC-06, 25. |
 | 2.72 | 19 Desember 2026 | §3.79: penyelarasan K28 (satu database per tenant) di 18 dokumen. |
+| 2.73 | 19 Desember 2026 | §3.80: K29 lingkup sampai go-live dan core produk; DOC-01, 12, 25. |
