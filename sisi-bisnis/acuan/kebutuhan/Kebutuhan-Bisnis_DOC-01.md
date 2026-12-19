@@ -5,8 +5,8 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft untuk validasi stakeholder |
-| Versi | 0.8.18 |
-| Tanggal | 17 Desember 2026 |
+| Versi | 0.8.19 |
+| Tanggal | 19 Desember 2026 |
 | Pemilik bisnis | Belum ditetapkan |
 | Sumber kebutuhan | `Kebutuhan-Sistem-Accounting_DOC-02.md`, `Kebutuhan-Modul-Operasional_DOC-18.md` (DOC-18), `Katalog-Master-Data_DOC-19.md` (DOC-19), `Model-Data-Operasional_DOC-20.md` (DOC-20), `Struktur-Organisasi_DOC-13.md`, `Penyelarasan-Mockup_DOC-16.md` |
 | Referensi pola | Konsep umum ERPNext/Odoo; bukan spesifikasi kesetaraan produk |
@@ -301,7 +301,7 @@ Semua integrasi harus menyepakati schema/versioning, source reference, idempoten
 | ID | Keputusan | Dampak bisnis |
 |---|---|---|
 | D-01 | Accounting Dimension mengikuti pola ERPNext: setiap dimensi merujuk ke master yang sudah didefinisikan dan dipakai sebagai filter seperti *tag*. | Finance dapat menambah dimensi analisis tanpa menunggu rilis aplikasi; satu baris transaksi memiliki satu nilai per dimensi. |
-| D-02 | Satu database bersama dengan schema per tenant (aplikasi monolith). | Isolasi data pelanggan lebih kuat; backup/restore dapat dilakukan per tenant. |
+| D-02 | ~~Satu database bersama dengan schema per tenant~~ **Diganti 19 Des 2026 (DOC-25 K28)**: satu database per tenant + `erp_master` (aplikasi monolith). | Isolasi data pelanggan lebih kuat; backup/restore dapat dilakukan per tenant. |
 | QD-003 | Presisi angka dan pembulatan ditetapkan sebagai parameter *initial setup*. | Seluruh Company dalam tenant memakai aturan pembulatan yang sama; parameter dikunci setelah posting pertama. |
 | QD-005 | Format dan cakupan nomor voucher mengikuti pola ERPNext/Odoo. | Nomor voucher unik per Company, berurutan per tipe dan periode, tanpa celah. |
 
@@ -368,7 +368,7 @@ Penambahan modul operasional menambah milestone build M12–M16 (master data ope
 ### Pertanyaan terbuka prioritas
 
 1. ~~Apakah satu customer sama dengan satu tenant? Adakah parent holding/grup tenant?~~ Terjawab D-ORG-09: satu tenant untuk seluruh organisasi, dengan struktur BU/Project di dalamnya.
-2. ~~Apa strategi isolasi database/schema/row-level?~~ Terjawab D-02; sisa: batas jumlah tenant per database.
+2. ~~Apa strategi isolasi database/schema/row-level?~~ Terjawab D-02, diganti K28 (satu database per tenant); sisa: berapa database tenant per server PostgreSQL dan batas koneksi per database.
 3. Negara, yurisdiksi pajak, dan standar akuntansi untuk rilis pertama? (PPN sudah berupa parameter CFG-P07 default 11%; standar akuntansi belum diputuskan.)
 4. Single atau multi-currency? Bagaimana kurs, revaluation, dan FX? (Rounding terjawab QD-003; baseline IDR masih **Asumsi** A-ORG-06.)
 5. ~~Apakah AR/AP, tax, fixed assets, budget, dan consolidation statutory masuk ruang lingkup?~~ Sebagian terjawab: bank reconciliation masuk (D-ORG-03); AR/AP masuk dan milik Accounting (D-OPS-07); pajak terbatas PPN parameter; aset tetap terbatas pengakuan awal. Sisa: **budget dan konsolidasi statutory**.
@@ -455,6 +455,7 @@ BRD dianggap siap untuk persetujuan bisnis ketika:
 | 0.8.16 | 17 Desember 2026 | Lingkup Purchase: Supplier Quotation P0 dan uang muka hanya untuk SPK (keputusan 15 Des 2026) (DOC-14 §3.68). |
 | 0.8.17 | 17 Desember 2026 | R-BRD-OPS-02: faktur sebelum barang datang hanya untuk PO bertermin CBD (DOC-14 §3.69). |
 | 0.8.18 | 17 Desember 2026 | BREQ-028: laporan arus kas aktual menjadi Must untuk go-live (DOC-14 §3.70). |
+| 0.8.19 | 19 Desember 2026 | Isolasi tenant: satu database per tenant + `erp_master` (DOC-25 K28; DOC-14 §3.79). |
 
 ## 14. Persetujuan
 

@@ -5,8 +5,8 @@
 | Atribut | Nilai |
 |---|---|
 | Status | **Disetujui dan diterapkan** ke dokumen baseline pada 1 Desember 2026 (lihat `Daftar-Versi-Dokumen_DOC-14.md`) |
-| Versi | 1.7.1 |
-| Tanggal | 18 Desember 2026 |
+| Versi | 1.7.2 |
+| Tanggal | 19 Desember 2026 |
 | Keputusan | D-ORG-01 sampai D-ORG-09 ditetapkan 1 Desember 2026, D-ORG-10 dan D-ORG-11 ditetapkan 2 Desember 2026, D-ORG-12 sampai D-ORG-15 ditetapkan 3 Desember 2026, D-ORG-16 ditetapkan 5 Desember 2026, D-ORG-17 dan D-ORG-18 ditetapkan 7 Desember 2026, D-ORG-19 ditetapkan 8 Desember 2026 (§1A) |
 | Dokumen terkait | `Penyelarasan-Mockup_DOC-16.md` (COA tunggal §4.2), `Katalog-Master-Data_DOC-19.md` (DOC-19) (D-OPS-01–10), `Kebutuhan-Modul-Operasional_DOC-18.md` (DOC-18) |
 | Pembaca | Product Owner, Finance/Accounting (pemangku kebijakan), System Analyst, Engineering Lead |
@@ -59,7 +59,7 @@
 
 | ID | Asumsi | Status |
 |---|---|---|
-| A-ORG-01 | Seluruh organisasi adalah **satu tenant**. Semua PT berada di schema tenant yang sama (sesuai D-02). | **Ditetapkan** (D-ORG-09, OQ-ORG-02) |
+| A-ORG-01 | Seluruh organisasi adalah **satu tenant**. Semua PT berada di database tenant yang sama (satu database per tenant, DOC-25 K28). | **Ditetapkan** (D-ORG-09, OQ-ORG-02) |
 | A-ORG-02 | **PT = badan hukum = Company** di sistem. Setiap PT punya buku besar, periode, penomoran, rekening bank, dan pelaporan pajak sendiri. | **Ditetapkan** (D-ORG-01) |
 | A-ORG-03 | **BU dan Project adalah unit manajemen**, bukan badan hukum. Unit ini tidak punya buku besar sendiri. Laporannya adalah agregasi transaksi PT yang ditandai project di bawahnya. | **Ditetapkan** (D-ORG-01) |
 | A-ORG-04 | Struktur manajemen berbentuk pohon dengan **kedalaman fleksibel** (D-ORG-12, D-ORG-16): ORG → BU; BU → Project; Project → sub-project. Pengelompokan setara Sub BU dicatat di nama project (`<Sub BU> - <Project>`). Setiap node punya tepat satu induk, sehingga tidak ada angka ganda di tingkat atas. Sub-project dapat dipakai sebagai **cabang** project dan diberi label tampilan "Cabang" (DOC-25 K27). | **Ditetapkan** (D-ORG-12, D-ORG-16). K1 langsung di BU 6 (OQ-IKG-07 ditutup) |
@@ -214,7 +214,7 @@ Project bisa pindah BU, dan PT bisa keluar atau masuk project. Usulannya:
 
 ### 3.11 Kinerja
 
-- Semua PT berada di satu schema tenant (D-02), sehingga agregasi lintas Company adalah query biasa, bukan lintas schema.
+- Semua PT berada di satu database tenant (DOC-25 K28), sehingga agregasi lintas Company adalah query biasa, bukan lintas database.
 - Grain `ACCOUNT_BALANCE` ditetapkan `(company, periode, akun, Cost Center, project)` dan diperbarui sinkron saat posting (7 Des 2026, DOC-06 D-03, QD-008 ditutup). Laporan tingkat Organisasi menjumlahkannya per PT, periode, akun, dan project.
 - Tabel bantu `ORG_UNIT_CLOSURE` (ancestor, descendant) dipakai untuk query "semua turunan" yang cepat.
 
@@ -479,3 +479,4 @@ Sumber tunggal ID baru yang dipakai saat revisi diterapkan ke dokumen baseline. 
 | 1.6.3 | 17 Desember 2026 | §3.11 grain ACCOUNT_BALANCE sesuai DOC-06 D-03 (DOC-14 §3.68). |
 | 1.7 | 18 Desember 2026 | §3.6 dan §3.13: Treasury Grup dipegang Finance HO (DOC-25 K25); CFG-P08 pembatasan transaksi per project (DOC-25 K26) (DOC-14 §3.76). |
 | 1.7.1 | 18 Desember 2026 | A-ORG-04: sub-project dapat dipakai sebagai cabang (DOC-25 K27; DOC-14 §3.77). |
+| 1.7.2 | 19 Desember 2026 | Isolasi tenant: satu database per tenant + `erp_master` (DOC-25 K28; DOC-14 §3.79). |

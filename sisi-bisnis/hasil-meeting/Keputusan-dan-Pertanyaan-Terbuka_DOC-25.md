@@ -6,7 +6,7 @@
 |---|---|
 | ID dokumen | DOC-25 |
 | Status | **Siap Review (`1.2.1`)** — Cakupan 1.2.1 = **wadah** data (struktur, field, format, template), bukan isi data. Gap wadah ditelaah 16 Des 2026 (§5): sebagian diputuskan, sisanya hold (§6) dan pertanyaan ke atasan (§7). Pengumpulan dataset riil, PIC bisnis, *control total*, dan sign-off Finance masuk tahap migrasi (`2.4.1` / `4.3.1` / `5.3.1` / `6.1.1`) |
-| Versi | 0.17 |
+| Versi | 0.17.1 |
 | Tanggal | 19 Desember 2026 |
 | Pemilik tugas | Konsultan Senior & Konsultan Junior (`Miftahullafid` & `Ahmad Maulana Shibghotulloh`) |
 | Rujukan PM | [01-Katalog-fitur](https://github.com/itdepartementisykariman/ERP_Architectures/blob/main/Reference%20PM/01-Katalog-fitur), [02-alur-dan-aturan](https://github.com/itdepartementisykariman/ERP_Architectures/blob/main/Reference%20PM/02-alur-dan-aturan), [06-backlog-dan-qa](https://github.com/itdepartementisykariman/ERP_Architectures/blob/main/Reference%20PM/06-backlog-dan-qa), [Monitoring Go-Live 29 Maret](https://github.com/itdepartementisykariman/ERP_Architectures/blob/main/Reference%20PM/Monitoring%20Finance%20Accounting%20Go%20Lice%2029%20Maret) (Tugas `1.2.1`, Risiko `R-01`, Keputusan `D-01`/`D-08`) |
@@ -356,8 +356,10 @@ Hasil inventaris audit 16 Des 2026 atas seluruh dokumen. Butir di bawah tidak te
   - Label tampilan "Cabang" untuk sub-project (K27) belum punya kolom di `ORG_UNIT` (DOC-06) dan field di SCR-27.
   - Gym franchise dengan konsep partnership (K27): bila gym dimiliki badan usaha partner di luar grup, transaksinya tidak masuk buku Isykariman dan yang dicatat hanya royalti atau bagi hasil. Ditanyakan saat project franchise dimulai.
 - **Belum dikerjakan dari keputusan 19 Des 2026 (K28):**
-  - Diagram SA-0 di DOC-06 §5.1 (`TENANT`, `SCHEMA_MIGRATION_STATUS`, schema `platform`) belum digambar ulang menjadi tabel `erp_master`.
-  - Teks yang masih memakai model lama (schema per tenant, `SET LOCAL search_path`, schema `platform`) di DOC-01, 02, 03, 04, 07, 08, 09, 10, 11, 12, 13, 15, 17, 18, 20, 21, 22, 24 belum diselaraskan.
+  - Kolom dimensi dibuat saat runtime per tenant (D-01, FR-038, DOC-12 §3.2) bisa bertentangan dengan MT-02 (schema standar yang sama untuk semua tenant) dan MT-06 (migrasi lewat template). Perlu dipastikan: kolom dimensi tambahan tetap boleh berbeda per database tenant, atau ikut template.
+  - Tabel antrean job (pg-boss/Graphile, T5) disimpan di `erp_master` atau di setiap database tenant: **Perlu konfirmasi** (DOC-12 T5, DOC-17 §7.3, §11.1).
+  - Katalog Country dan State/Province (DOC-20 `ADDRESS`) belum masuk daftar katalog global MT-09.
+  - Pemulihan PITR tetap per cluster PostgreSQL; pemulihan satu tenant memakai `pg_restore` database tenant itu, atau PITR ke instance terpisah lalu menyalin database-nya (DOC-17 §12.1).
   - ADR-001 di `miftah_branch` memakai dua penamaan tabel: `TENANT_REGISTRY` dan `TENANT_DB_ROUTE` di aturannya, `TENANTS` dan `TENANT_DB_ROUTES` di skemanya. DOC-06 mengikuti skemanya.
 - **Belum dikerjakan (temuan audit):**
   - Amortisasi otomatis (K2): FR di DOC-02 dan entitas jadwal amortisasi di DOC-06 belum ada.
@@ -398,3 +400,4 @@ Hasil inventaris audit 16 Des 2026 atas seluruh dokumen. Butir di bawah tidak te
 | 0.15 | 18 Desember 2026 | K25: Treasury Grup adalah role wadah, di Isykariman dipegang Finance HO; K26: pembatasan transaksi per project lewat CFG-P08 (rincian Usulan); §8 (DOC-14 §3.76). |
 | 0.16 | 18 Desember 2026 | K27: cabang = sub-project di bawah Project; A4, B4 diubah; HD-08 ditutup; TA-13 dan §8 (DOC-14 §3.77). |
 | 0.17 | 19 Desember 2026 | K28: satu database per tenant + `erp_master` (ADR-001 `miftah_branch`); §8 daftar penyelarasan (DOC-14 §3.78). |
+| 0.17.1 | 19 Desember 2026 | §8: penyelarasan K28 selesai di 18 dokumen; sisa pertanyaan teknis dicatat (DOC-14 §3.79). |

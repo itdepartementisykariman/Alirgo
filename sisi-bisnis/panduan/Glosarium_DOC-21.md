@@ -5,8 +5,8 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Aktif. Diperbarui bila ada awalan ID atau dokumen baru |
-| Versi | 1.9.2 |
-| Tanggal | 17 Desember 2026 |
+| Versi | 1.9.3 |
+| Tanggal | 19 Desember 2026 |
 | ID dokumen | DOC-21 |
 | Pemilik | System Analyst |
 | Pembaca | Semua: sponsor, Finance, Product Owner, QA, Technical Solution Engineer, developer |
@@ -158,7 +158,7 @@ Kolom **Di mana** menunjukkan tempat definisi resmi. Dokumen lain hanya merujuk.
 | Awalan | Kepanjangan / arti | Di mana | Contoh |
 |---|---|---|---|
 | **SA** | Subject Area: area subjek data. SA-0–SA-11 akuntansi, SA-12–SA-19 operasional | ERD Accounting §5, DOC-20 §2 | SA-19 Buku stok |
-| **MT** | Multi-Tenant rule: aturan isolasi tenant/schema | ERD Accounting §3 | MT-04 `SET LOCAL search_path` |
+| **MT** | Multi-Tenant rule: aturan isolasi tenant (satu database per tenant + `erp_master`) | ERD Accounting §3 | MT-04 rute dan status tenant dari `erp_master` |
 | **MC** | Modeling Convention: konvensi pemodelan (uuid, decimal, append-only) | ERD Accounting §4 | MC-03 tanpa floating-point |
 | **OC** | Operations Convention: konvensi tambahan modul operasional | DOC-20 §1.3 | OC-04 nama FK berperan |
 | **DR / DR-OPS** | Data Rule: aturan integritas data (constraint, trigger), akuntansi / operasional | ERD Accounting §10 / DOC-20 §5 | DR-026 aturan induk, DR-OPS-016 |
@@ -296,6 +296,7 @@ Kode berikut muncul di contoh dan data, **bukan** nomor butir dokumen:
 
 | Versi | Tanggal | Perubahan |
 |---|---|---|
+| 1.9.3 | 19 Desember 2026 | Isolasi tenant: satu database per tenant + `erp_master` (DOC-25 K28; DOC-14 §3.79). §3.5 awalan MT. |
 | 1.9.2 | 17 Desember 2026 | Contoh D-WF dan GAP mengikuti keputusan 17 Des 2026 (DOC-14 §3.70). |
 | 1.9 | 16 Desember 2026 | Rentang OPS-VAL-015–047; contoh WFT-03 dua tingkat; urutan riwayat diperbaiki (audit 16 Des 2026). |
 | 1.9.1 | 17 Desember 2026 | Aturan emas DOC-12 menjadi 1–22 (aturan 22: jangan hardcode kode akun); milestone DOC-12 M0–M17. |

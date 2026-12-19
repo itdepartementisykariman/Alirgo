@@ -5,8 +5,8 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft untuk workshop konfigurasi |
-| Versi | 0.21.1 |
-| Tanggal | 18 Desember 2026 |
+| Versi | 0.21.2 |
+| Tanggal | 19 Desember 2026 |
 | Penyusun | Functional Consultant (draft) |
 | Pembaca | Tim implementasi / functional consultant, Finance Administrator klien, Treasury Grup, pemilik modul Sales/Purchase/Gudang, Data Owner master data |
 | Sumber | `Spesifikasi-Fungsional_DOC-09.md`, `Model-Data-Accounting_DOC-06.md`, `Kebutuhan-Sistem-Accounting_DOC-02.md`, `Struktur-Organisasi_DOC-13.md`, `Penyelarasan-Mockup_DOC-16.md`, `Kebutuhan-Modul-Operasional_DOC-18.md` (DOC-18), `Katalog-Master-Data_DOC-19.md` (DOC-19), `Model-Data-Operasional_DOC-20.md` (DOC-20) |
@@ -65,6 +65,7 @@
 | 0.20.1 | 17-12-2026 | CFG-SL02 tanpa pengecualian penjualan; akun 2121 dan ADVANCE_RECEIVED; butir 26 ditutup (DOC-14 §3.71). | Functional Consultant |
 | 0.21 | 18-12-2026 | CFG-P08 baru (total 146), nilai Isykariman Ya (Usulan); Treasury Grup dipegang Finance HO (DOC-25 K25, K26; DOC-14 §3.76). | Functional Consultant |
 | 0.21.1 | 18-12-2026 | CFG-F01, CFG-F03, isu terbuka 6: cabang = sub-project, dimensi standar Project dan Cost Center (DOC-25 K27; DOC-14 §3.77). | Functional Consultant |
+| 0.21.2 | 19-12-2026 | Isolasi tenant: satu database per tenant + `erp_master` (DOC-25 K28; DOC-14 §3.79). | Functional Consultant |
 
 ## 1. Ringkasan parameter
 
@@ -992,7 +993,7 @@ flowchart TD
 | A3 | Muat struktur Organisasi › BU › Project › sub-project | Settings › Organization Tree (SCR-27) | FIN_ADMIN | CFG-Q01, template §3.8 | Pohon sesuai template, tanpa siklus; masa berlaku terisi | ACC-VAL-040 |
 | A4 | Isi parameter grup | Settings › Group Parameters (SCR-29) | FIN_ADMIN (departemen Finance) | CFG-P01–P06 | Nilai tersimpan dan tercatat di audit trail | ACC-VAL-014 |
 | A5 | Muat COA grup | Settings › Chart of Accounts (SCR-04) | Tim implementasi | CFG-D01–D07, template §3.1 | Akun khusus CFG-D07, akun Rekening antar-project, dan akun antar-perusahaan (`is_intercompany`) ada | ACC-VAL-019, ACC-VAL-020 |
-| A6 | Definisikan Accounting Dimension tambahan, lalu tunggu PROVISIONED. `project` (master ORG_UNIT, wajib Neraca dan Laba Rugi) sudah tersedia sejak schema tenant dibuat dan tidak dibuat di sini (DOC-06 §5.3.5) | Settings › Accounting Dimension (SCR-06) | FIN_ADMIN | CFG-F01–F09, template §3.3 | Status PROVISIONED; kolom project tampil di Voucher form | ACC-VAL-024 |
+| A6 | Definisikan Accounting Dimension tambahan, lalu tunggu PROVISIONED. `project` (master ORG_UNIT, wajib Neraca dan Laba Rugi) sudah tersedia sejak database tenant dibuat dan tidak dibuat di sini (DOC-06 §5.3.5) | Settings › Accounting Dimension (SCR-06) | FIN_ADMIN | CFG-F01–F09, template §3.3 | Status PROVISIONED; kolom project tampil di Voucher form | ACC-VAL-024 |
 | A7 | Susun template PT grup | Company Setup from Template (SCR-34) | Finance Controller grup | CFG-Q07, CFG-B, CFG-G, CFG-H, CFG-I | Template lengkap dan disetujui | — |
 
 ### 4.3 Bagian B – inisiasi PT dan penugasan project (per PT)
@@ -1081,11 +1082,11 @@ Urutan saldo awal saat cut-over per PT: (1) impor saldo awal GL FD-13 **tanpa** 
 
 ### 5.1 Tenant dan Company
 
-| Tenant | Schema | Company | Nama | Singkatan | Mata uang |
+| Tenant | Database | Company | Nama | Singkatan | Mata uang |
 |---|---|---|---|---|---|
-| UAT-A | tenant_uata | CMP-A1 | PT Contoh Satu | CS1 | IDR |
-| UAT-A | tenant_uata | CMP-A2 | PT Contoh Dua | CS2 | IDR |
-| UAT-B | tenant_uatb | CMP-B1 | PT Contoh Bravo | CB1 | IDR |
+| UAT-A | tenant_uata_db | CMP-A1 | PT Contoh Satu | CS1 | IDR |
+| UAT-A | tenant_uata_db | CMP-A2 | PT Contoh Dua | CS2 | IDR |
+| UAT-B | tenant_uatb_db | CMP-B1 | PT Contoh Bravo | CB1 | IDR |
 
 Tenant UAT-B hanya dipakai untuk uji isolasi tenant.
 
