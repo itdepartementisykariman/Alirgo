@@ -4,6 +4,8 @@ Dokumen bisnis Alirgo untuk Finance, Accounting, Manajemen, dan kepala divisi. D
 
 Untuk mereview dokumen ini, ikuti [Panduan review](PANDUAN-REVIEW.md). Di dalamnya ada modul untuk tiap divisi.
 
+Sampai go-live 29 Maret 2027, Alirgo dibangun hanya untuk kebutuhan Isykariman di Finance & Accounting, Procurement, Sales, dan Inventory ([DOC-25](hasil-meeting/Keputusan-dan-Pertanyaan-Terbuka_DOC-25.md) §5.1 K29). Bagian core yang belum lengkap, keputusan yang ditunggu, dan dampaknya bagi bisnis dirangkum di [CORE-BELUM-LENGKAP.md](https://github.com/itdepartementisykariman/Alirgo/blob/functional-architectures/sisi-teknis/CORE-BELUM-LENGKAP.md) di branch `functional-architectures`.
+
 ## Per modul
 
 Mulai dari modul yang berhubungan dengan pekerjaan Anda. Kolom **Perlu dijawab** menunjukkan pertanyaan yang dibutuhkan sekarang. Kolom **Setelah development** menunjukkan data yang dikumpulkan belakangan.
