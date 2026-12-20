@@ -12,16 +12,18 @@ Untuk mereview dokumen ini, ikuti [Panduan review](PANDUAN-REVIEW.md).
 
 ## Status modul
 
-Angka di tabel adalah jumlah bagian di tiap modul. Dari 85 bagian, 32 siap dibangun, 39 sebagian, dan 14 ditahan. Rinciannya ada di tabel **Kesiapan per bagian** di tiap `spec.md`.
+Angka di tabel adalah jumlah bagian di tiap modul. Dari 85 bagian, 33 siap dibangun, 38 sebagian, dan 14 ditahan. Di luar itu, 3 bagian sengaja tidak dibangun dan 1 diusulkan pindah modul. Rinciannya ada di tabel **Kesiapan per bagian** di tiap `spec.md`.
+
+Bagian core yang belum lengkap, keputusan yang ditunggu, dan dampaknya bagi bisnis dirangkum di [CORE-BELUM-LENGKAP.md](CORE-BELUM-LENGKAP.md).
 
 | Modul | Milestone | Siap | Sebagian | Ditahan | Penahan utama | Buka |
 |---|---|---|---|---|---|---|
 | Platform: audit, bahasa, dan akses dukungan | M0 | 1 | 2 | 0 | Kolom kode pesan di audit, rancangan akses dukungan | [spec](modul/platform/spec.md) · [data](modul/platform/data.md) · [terbuka](modul/platform/terbuka.md) |
 | Fondasi: login, setup awal, PT, tahun buku, dan akses user | M1 | 5 | 1 | 1 | [ADR-001](keputusan/ADR-001_Isolasi-Tenant.md), [ADR-008](keputusan/ADR-008_Login-dan-IAM.md) | [spec](modul/fondasi/spec.md) · [data](modul/fondasi/data.md) · [terbuka](modul/fondasi/terbuka.md) |
-| Akun, Cost Center, dimensi, dan penomoran | M2, M6 | 1 | 4 | 0 | Master Cabang (HD-08), template COA grup (QD-016) | [spec](modul/akun-dimensi/spec.md) · [data](modul/akun-dimensi/data.md) · [terbuka](modul/akun-dimensi/terbuka.md) |
-| Struktur organisasi dan PT baru | M9 | 2 | 2 | 0 | Master Cabang (HD-08), bentuk template PT (QD-016) | [spec](modul/organisasi/spec.md) · [data](modul/organisasi/data.md) · [terbuka](modul/organisasi/terbuka.md) |
-| Voucher, persetujuan, dan posting | M3, M4 | 3 | 4 | 0 | Tabel `WORKFLOW_*` belum masuk ERD ([ADR-007](keputusan/ADR-007_Model-Persetujuan.md)), Master Cabang (HD-08) | [spec](modul/voucher/spec.md) · [data](modul/voucher/data.md) · [terbuka](modul/voucher/terbuka.md) |
-| Laporan dan dashboard | M5, M10 | 2 | 2 | 0 | Data dari M6 dan M11, Master Cabang (HD-08) | [spec](modul/laporan/spec.md) · [data](modul/laporan/data.md) · [terbuka](modul/laporan/terbuka.md) |
+| Akun, Cost Center, dimensi, dan penomoran | M2, M6 | 1 | 4 | 0 | Template COA grup (QD-016), master referensi dimensi (QD-009), series dokumen operasional | [spec](modul/akun-dimensi/spec.md) · [data](modul/akun-dimensi/data.md) · [terbuka](modul/akun-dimensi/terbuka.md) |
+| Struktur organisasi dan PT baru | M9 | 3 | 1 | 0 | Bentuk template PT (QD-016) | [spec](modul/organisasi/spec.md) · [data](modul/organisasi/data.md) · [terbuka](modul/organisasi/terbuka.md) |
+| Voucher, persetujuan, dan posting | M3, M4 | 3 | 4 | 0 | Tabel `WORKFLOW_*` belum masuk ERD ([ADR-007](keputusan/ADR-007_Model-Persetujuan.md)), jurnal antar-PT belum punya milestone | [spec](modul/voucher/spec.md) · [data](modul/voucher/data.md) · [terbuka](modul/voucher/terbuka.md) |
+| Laporan dan dashboard | M5, M10 | 2 | 2 | 0 | Data dari M6 dan M11 | [spec](modul/laporan/spec.md) · [data](modul/laporan/data.md) · [terbuka](modul/laporan/terbuka.md) |
 | Saldo awal dan tutup buku | M7 | 0 | 2 | 0 | Kolom template saldo awal, kebutuhan jurnal penutup tahun belum ditulis (GAP-01) | [spec](modul/tutup-buku/spec.md) · [data](modul/tutup-buku/data.md) · [terbuka](modul/tutup-buku/terbuka.md) |
 | Integrasi dan rekonsiliasi transaksi | M8 | 0 | 2 | 0 | Daftar sistem luar (Q-005), data pembanding rekonsiliasi | [spec](modul/integrasi/spec.md) · [data](modul/integrasi/data.md) · [terbuka](modul/integrasi/terbuka.md) |
 | Rekening bank dan rekonsiliasi | M11 | 2 | 1 | 2 | Contoh file CSV bank, model kas kecil (TA-18) | [spec](modul/bank/spec.md) · [data](modul/bank/data.md) · [terbuka](modul/bank/terbuka.md) |
