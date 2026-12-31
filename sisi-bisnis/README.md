@@ -48,7 +48,7 @@ Banyak nilai di `aturan.md` berstatus *Rekomendasi*. Sistem dibangun dengan nila
 | [alur-proses](alur-proses) | Alur lama dan baru, lima Kartu Alur, perbandingan alur procurement, kartu alur GFC |
 | [hasil-meeting](hasil-meeting) | Review proses Finance, notulen Procurement, daftar keputusan dan pertanyaan terbuka |
 | [panduan](panduan) | SOP dan panduan pengguna, buku kerja konfigurasi, glosarium, daftar versi dokumen |
-| [ringkasan-awam](ringkasan-awam) | Ringkasan PDF per 9 Desember 2026. Sebagian keputusan sesudah tanggal itu belum masuk, jadi pakai `keputusan.md` untuk yang terbaru |
+| [ringkasan-awam](ringkasan-awam) | Ringkasan PDF per 31 Desember 2026. Dua PDF masih per 9 Desember: Gambaran Sistem ERP dan Peta Dokumen. Isi ringkasan lebih baru daripada dokumen lain di folder ini |
 | [acuan](acuan/README.md) | Kebutuhan bisnis, struktur organisasi, bahan dari tim Procurement, dan daftar asal dokumen |
 | [rencana-kerja](rencana-kerja) | Daftar tugas Alirgo |
 
