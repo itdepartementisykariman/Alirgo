@@ -26,6 +26,7 @@ erDiagram
         string group_account_code "kode akun COA grup, D-12, v0.3"
         boolean is_intercompany "wajib PT lawan bila CFG-P06, v0.3"
         string system_role "INTER_PROJECT untuk akun Rekening antar-project, v0.3"
+        string cash_flow_line "CUSTOMER|SUPPLIER|OPERATING_EXPENSE|TAX|UNIDENTIFIED|FIXED_ASSET|EQUITY|FINANCING|INTERCOMPANY_LENT|INTERCOMPANY_BORROWED (baris arus kas; kosong = belum dikelompokkan, DR-036)"
         string status "ACTIVE|INACTIVE"
         date valid_from
         date valid_to
@@ -120,9 +121,9 @@ erDiagram
 erDiagram
     VOUCHER_TYPE {
         uuid voucher_type_id PK
-        string code UK "JOURNAL|OPENING|REVERSAL|SALES|PURCHASE|..."
+        string code UK "JOURNAL|OPENING|REVERSAL|CLOSING|SALES|PURCHASE|..."
         string name
-        boolean requires_approval
+        boolean requires_approval "diisi dari alur yang berlaku, SCR-59 (DOC-25 K73)"
         boolean auto_post_after_approval "FDD-01, default false"
         boolean allow_manual_entry
         string status
@@ -133,6 +134,7 @@ erDiagram
         uuid voucher_type_id FK
         string prefix "mis. JV"
         string pattern "mis. {PREFIX}/{FY}/{#####}"
+        string pattern_without_source "opsional; pola untuk dokumen tanpa dokumen asal, mis. PO tanpa Purchase Request (K90)"
         int padding "jumlah digit counter"
         string reset_policy "NEVER|FISCAL_YEAR|MONTHLY"
         string assign_at "ON_POST (default)|ON_SAVE"
@@ -142,7 +144,7 @@ erDiagram
     NUMBERING_SEQUENCE {
         uuid sequence_id PK
         uuid series_id FK
-        string bucket_key UK "unik per series, mis. 2026 atau 2026-11"
+        string bucket_key UK "unik per series, mis. 2026, 2026-11, atau 2027/ABC (per cabang, VN-010)"
         date date_from
         date date_to
         bigint next_number
@@ -169,6 +171,7 @@ erDiagram
 | `PARTY_ACCOUNT` | [master-data](../master-data/data.md) | `ACCOUNT` |
 | `MODE_OF_PAYMENT_ACCOUNT` | [master-data](../master-data/data.md) | `ACCOUNT` |
 | `WAREHOUSE` | [master-data](../master-data/data.md) | `ACCOUNT` |
+| `PROPERTY_SALE` | [penjualan-unit](../penjualan-unit/data.md) | `NUMBERING_SERIES` |
 | `MATERIAL_REQUEST` | [pembelian](../pembelian/data.md) | `NUMBERING_SERIES` |
 | `PURCHASE_ORDER` | [pembelian](../pembelian/data.md) | `NUMBERING_SERIES` |
 | `PURCHASE_RECEIPT` | [pembelian](../pembelian/data.md) | `NUMBERING_SERIES` |
@@ -194,9 +197,10 @@ erDiagram
 | DR-016 | Dimensi wajib terpenuhi menurut DIMENSION_COMPANY_SETTING (`mandatory_for_balance_sheet/profit_loss` sesuai `report_type` akun) dan DIMENSION_FILTER `is_mandatory`. | Validasi service saat submit/posting. |
 | DR-017 | Nilai dimensi pada baris harus lolos DIMENSION_FILTER untuk akun baris (ALLOW: harus termasuk daftar; RESTRICT: tidak boleh termasuk). | Validasi service. |
 | DR-022 | `project` pada setiap baris VOUCHER_LINE/GL_ENTRY wajib diisi, bertipe PROJECT, dan ditugaskan ke Company voucher pada `posting_date` menurut PT_PROJECT_ASSIGNMENT. | FK ke ORG_UNIT + validasi service + DIMENSION_FILTER otomatis (ACC-VAL-033, ACC-VAL-010). |
+| DR-036 | **Baris arus kas** (kode **Usulan**). `ACCOUNT.cash_flow_line` hanya diisi pada akun posting selain kas dan bank. Kosong berarti "Belum dikelompokkan". Akun INTER_PROJECT tidak ditandai, karena punya baris sendiri. | CHECK: bukan akun grup, bukan `account_type` BANK atau CASH, dan bukan akun INTER_PROJECT. Dana antar-PT memakai dua kode: `INTERCOMPANY_LENT` (dipinjamkan) dan `INTERCOMPANY_BORROWED` (dipinjam) (DOC-25 K84). |
 | DR-OPS-002 | Gudang, akun, rekening bank, cost center, series, dan project pada dokumen dan barisnya milik PT dokumen. | FK komposit `(company_id, id)` ke WAREHOUSE, ACCOUNT, BANK_ACCOUNT, COST_CENTER, NUMBERING_SERIES; project lewat DR-OPS-004. |
-| DR-OPS-007 | `document_number` unik per `(company_id, series_id)` dan diberikan oleh NUMBERING_SERIES (counter per bucket, tanpa celah bila `assign_at = ON_POST`). | Unique index + lock NUMBERING_SEQUENCE. |
+| DR-OPS-007 | `document_number` unik **per PT**, bukan per seri (DOC-25 K98), karena dokumen dicari lewat nomornya, dan diberikan oleh NUMBERING_SERIES (counter per bucket, tanpa celah bila `assign_at = ON_POST`). | Unique index + lock NUMBERING_SEQUENCE. |
 
 ## Sumber
 
-[DOC-06](../../acuan/erd/Model-Data-Accounting_DOC-06.md) §5 dan §10. Lihat bergambar: [ERD-Viewer](../../acuan/erd/ERD-Viewer.html).
+[DOC-06](../../acuan/erd/Model-Data-Accounting_DOC-06.md) §5, §9, dan §10. Lihat bergambar: [ERD-Viewer](../../acuan/erd/ERD-Viewer.html).

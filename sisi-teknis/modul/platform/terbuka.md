@@ -2,7 +2,7 @@
 
 Semua yang belum pasti di modul ini. Butir yang harus dijawab Manajemen, Finance, dan Security juga ditulis dengan bahasa bisnis di [keputusan.md](https://github.com/itdepartementisykariman/Alirgo/blob/amal-business-proses/sisi-bisnis/modul/platform/keputusan.md). Kolom **Default sementara** boleh dipakai agar pekerjaan tidak berhenti, asalkan mudah diubah. Saran dan default di bagian 2–4 adalah **usulan** dan belum disetujui.
 
-Pilihan schema atau database per tenant (ADR-001) dan IAM dicatat di [Fondasi](../fondasi/terbuka.md#1-keputusan-yang-memblokir), tidak diulang di sini.
+Isolasi tenant ([ADR-001](../../keputusan/ADR-001_Isolasi-Tenant.md)) dan login di aplikasi ([ADR-008](../../keputusan/ADR-008_Login-dan-IAM.md)) sudah ditetapkan. Sisa pertanyaannya ada di [Fondasi](../fondasi/terbuka.md#1-keputusan-yang-memblokir), tidak diulang di sini.
 
 ## 1. Keputusan yang memblokir
 
@@ -57,7 +57,7 @@ Nomor yang tidak ada di tabel sudah dikoreksi di dokumen acuan pada 17 Des 2026 
 
 | Pilihan | Perlu sebelum | Sumber |
 |---|---|---|
-| Pustaka terjemahan, format berkas katalog, dan alat CI untuk mencari teks yang ditulis langsung, kunci yang hilang, dan uji pseudo-locale. Belum disebut di DOC-17 | M0 | NFR-019, R-42.11 |
+| Pustaka terjemahan, format berkas katalog, dan alat CI untuk mencari teks yang ditulis langsung, kunci yang hilang, dan uji pseudo-locale. Belum disebut di DOC-17, termasuk setelah stack Go dan React ditetapkan ([ADR-009](../../keputusan/ADR-009_Stack-Go.md)) | M0 | NFR-019, R-42.11 |
 | Volume transaksi per PT per bulan (voucher, baris GL, SLE, pengguna aktif) untuk partisi `GL_ENTRY`/SLE dan target uji beban | M3 | DOC-17 §11.1 no. 6, QD-OPS-10 |
 
-Bila sebuah butir sudah diputuskan, perbarui `spec.md` atau `data.md`, lalu hapus barisnya dari sini. Riwayatnya tersimpan di Git.
+Bila sebuah butir sudah diputuskan, perbarui `spec.md` atau `data.md`, lalu catat di tabel **Sudah dijawab** di bagian 1 beserta kode keputusannya. Buat tabelnya bila belum ada.

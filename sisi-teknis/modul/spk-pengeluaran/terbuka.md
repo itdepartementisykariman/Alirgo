@@ -1,63 +1,66 @@
-# Terbuka: SPK dan Voucher Pengeluaran (M17)
+# Terbuka: Voucher Pengeluaran, Jenis Biaya, dan SPK (M17)
 
-Semua yang belum pasti di modul ini. Butir yang harus dijawab Procurement, Finance, dan Manajemen juga ditulis dengan bahasa bisnis di [keputusan.md](https://github.com/itdepartementisykariman/Alirgo/blob/amal-business-proses/sisi-bisnis/modul/spk-pengeluaran/keputusan.md). Kolom **Default sementara** dipakai untuk menulis desain, bukan untuk membangun: seluruh modul **Ditahan** (DOC-12 §9, M17). Saran dan default di bagian 2–4 adalah **usulan** dan belum disetujui.
+Semua yang belum pasti di modul ini. Butir yang harus dijawab Procurement, Finance, dan Manajemen juga ditulis dengan bahasa bisnis di [keputusan.md](https://github.com/itdepartementisykariman/Alirgo/blob/amal-business-proses/sisi-bisnis/modul/spk-pengeluaran/keputusan.md). Voucher Pengeluaran dan Jenis Biaya boleh dibangun dengan **Default sementara** di bawah. Untuk SPK, default itu hanya dipakai menulis desain. Saran dan default di bagian 2–4 adalah **usulan** dan belum disetujui.
 
 ## 1. Keputusan yang memblokir
 
 | No | Pertanyaan | Yang tertahan | Perlu sebelum | Pemilik |
 |---|---|---|---|---|
-| 1 | **Desain belum ada.** FR-PU-016–030 belum punya FD dan layar. Entitas DOC-20 §4.6A baru berupa relasi dan daftar atribut utama, "belum boleh dibangun". FR-PU-031 memakai FD-37 dan SCR-52 (DOC-04), tetapi master Jenis Biaya belum dimodelkan | Seluruh modul | M17 | System Analyst |
-| 4 | **OQ-WF-10:** apakah penyetuju SPK berurutan atau bersamaan? Sementara berurutan (A-WF-04). Persetujuan bersamaan butuh fitur yang belum ada di rancangan workflow. Sudah dijawab 17 Des 2026 (DOC-25 K10): `SPK_APPROVER` = Manager Finance (Bu Meta); DBO cukup menandatangani dokumen SPK (**Usulan**) | Template WFT-SPK | M17 | Procurement, Finance |
-| 7 | **TA-09, HD-07:** apa daftar jenis biaya, akun defaultnya, dan bukti wajibnya? | Master Jenis Biaya dan FR-PU-031 | M17 | Finance, Accounting |
-| 8 | **TA-06:** apakah SPK memakai retensi, berapa persen, dan kapan dilepas? Kapan DP boleh dibayar dan bagaimana dipotong dari termin? Retensi masih dikonfirmasi dan DP **ditahan** (17 Des 2026). Slot akun 2165 sudah disiapkan (kode usulan) | Perhitungan termin dan BAST | M17 | Finance, Accounting, Procurement |
-| 9 | **HD-10:** entitas anggaran (RAB) dan impornya belum dirancang. Aturannya sudah dijawab 17 Des 2026 (DOC-25 K21): dikontrol per project dan kategori pekerjaan, angkanya diimpor dari tim proyek, dicek sejak Purchase Request, PO, dan SPK, dan melebihi RAB hanya diperingatkan | FR-PU-030 (P1) | M17 | System Analyst |
+| 1 | **Desain SPK belum ada.** FR-PU-022–029 belum punya FD dan layar. Entitas SPK di DOC-20 §4.6A baru berupa relasi dan daftar atribut utama, "belum boleh dibangun". Pembuatan SPK di sistem dikerjakan setelah go-live (DOC-25 K66) | Seluruh bagian SPK | Paket pertama setelah go-live | System Analyst |
+| 4 | **OQ-WF-10:** apakah penyetuju SPK berurutan atau bersamaan? **Ditahan** (DOC-25 K95, K98). Yang sudah pasti hanya siapa penyetujunya: Kepala Procurement dan Manager Finance, ditambah Dirut Grup bila ≥ CFG-PU07 | Template WFT-SPK | Paket pertama setelah go-live | Procurement, Finance |
+| 8 | **TA-06:** apakah SPK memakai retensi, berapa persen, dan kapan dilepas? Kapan DP boleh dibayar dan bagaimana dipotong dari termin? **Ditahan** (DOC-25 K98). Akun 1161 dan 2165 serta baris potongan minus sudah disiapkan (K84) | Mengaktifkan jenis biaya uang muka dan retensi kontraktor. Rumus termin dan BAST | Pembayaran kontraktor pertama di sistem (April 2027) | Finance, Accounting, Procurement |
 
-### Sudah dijawab (17 Des 2026)
+### Sudah dijawab
 
-Jawabannya dicatat di DOC-25 §5.1 (kode K). Nomor lama dipertahankan agar rujukan tetap berlaku.
+Jawabannya dicatat di DOC-25 §5.1 (kode K). Yang bertanda K98 **diputuskan tim proyek, terbuka untuk koreksi**, bukan persetujuan Finance, Accounting, atau Procurement. Nomor lama dipertahankan agar rujukan tetap berlaku.
 
 | No | Keputusan | Yang masih perlu dikerjakan |
 |---|---|---|
-| 2 | Persetujuan memakai modul workflow DOC-24 (K5) | Masukkan tabel `WORKFLOW_*` ([DOC-24](../../arsitektur/Usulan-Modul-Workflow_DOC-24.md) §11) ke ERD, dan rancang template WFT-SPK |
-| 3 | Jurnal per PT dan pasangan antar-PT dibentuk saat **otorisasi voucher** (K20, BR-OPS-031) | Kolom `voucher_id`, `integration_message_id`, dan `posting_version` di `DISBURSEMENT_VOUCHER`; akun kredit PT pembayar untuk voucher tanpa Purchase Invoice |
-| 5 | Payment Entry dari voucher yang sudah diotorisasi tidak diverifikasi dan tidak disetujui lagi (OQ-WF-11, K6) | Nilai Payment Entry tidak boleh melebihi nilai voucher (**Usulan**) |
-| 6 | BU/project: SPV atau PM, lalu DBO. HO: SPV, lalu Manager departemen (OQ-WF-09, K7). Nama role `DEPT_SUPERVISOR` dan `DEPT_MANAGER` **Usulan** | Tambah `scope_basis` COST_CENTER dan kolom kedua role di matriks permission |
+| 2 | Persetujuan memakai modul workflow DOC-24 (17 Des 2026, K5). Tabel `WORKFLOW_*` sudah masuk ERD (K50) dan batas nilainya diatur di layar alur persetujuan (K73) | Rancang template WFT-SPK setelah nomor 4 dijawab |
+| 3 | Jurnal per PT dan pasangan antar-PT dibentuk saat **otorisasi terakhir** (17 Des 2026, K20, BR-OPS-031). Voucher selalu menunjuk satu tagihan, dan utangnya dicatat ke 2110 (31 Des 2026, K96, K98) | Kolom posting ada di `DISBURSEMENT_VOUCHER`. Kunci idempotensi ditambah kode PT penanggung (DR-OPS-070) |
+| 5 | Payment Entry dari voucher yang sudah diotorisasi tidak diverifikasi dan tidak disetujui lagi (17 Des 2026, OQ-WF-11, K6). Nilainya tidak boleh melebihi sisa voucher (OPS-VAL-050, K96) | – |
+| 6 | BU atau project: SPV atau PM, lalu DBO. HO: SPV, lalu Manager departemen (17 Des 2026, OQ-WF-09, K7) | Cara mengenali pengajuan HO masih **Usulan** (WFT-05) |
+| 7 | Daftar awal 11 jenis biaya aktif dan 2 nonaktif dipakai (31 Des 2026, TA-09, HD-07, K93, K94, K98) | Dimuat sebagai data awal. Koreksi dari Finance dimasukkan lewat SCR-67. Akun perbaikan garansi dan jawaban soal gaji menyusul |
+| 9 | Penyimpanan RAB dan layarnya sudah dirancang (28 dan 29 Des 2026, K47, K72) | Dibangun di [pembelian](../pembelian/spec.md), SCR-74 |
+| 21 | PPh kontraktor dipotong saat dibayar, di Payment Entry (28 Des 2026, K48; K98) | Dibangun di [faktur-pembayaran](../faktur-pembayaran/spec.md). Tarif dan kewajibannya posisi aman ([terbuka 21 di sana](../faktur-pembayaran/terbuka.md#1-keputusan-yang-memblokir)) |
+| 23 | Nomor kontrak dan periode ditulis di `PURCHASE_INVOICE`, dan nomornya dirapikan ke `contract_no_key` sebelum dibandingkan (31 Des 2026, K94). Nomor yang hanya mirip diperingatkan (OPS-VAL-052, K96) | – |
 
 ## 2. Ketergantungan antar-milestone
 
-**10. Sebagian isi M17 milik dokumen lain.** FR-PU-016–020 mengubah Purchase Request, PO, penerimaan, dan master harga. Usulan pemindahannya ada di [terbuka 4 Pembelian](../pembelian/terbuka.md#2-ketergantungan-antar-milestone). Sebaliknya, M17 membutuhkan:
+**10. Sebagian isi M17 milik dokumen lain.** FR-PU-016–020 mengubah Purchase Request, PO, penerimaan, dan master harga. Usulan pemindahannya ada di [terbuka 4 Pembelian](../pembelian/terbuka.md#2-ketergantungan-antar-milestone). Sebaliknya, Voucher Pengeluaran membutuhkan:
 
 | Dibutuhkan | Dari |
 |---|---|
-| Purchase Request jenis SPK. DOC-20 `material_request_type` belum memuatnya | [Pembelian](../pembelian/terbuka.md#3-pertentangan-antar-dokumen), nomor 12 |
-| Faktur jasa, uang muka (FR-PU-007), dan Payment Entry | [Faktur dan pembayaran](../faktur-pembayaran/spec.md) |
-| Pasangan jurnal antar-PT (FD-30) | [Voucher](../voucher/spec.md) |
-| Layar Belanja Langsung SCR-52 | [Pembelian](../pembelian/spec.md) |
+| Faktur pembelian terverifikasi dan Payment Entry. Keduanya dibangun **bersamaan** dengan voucher, karena tagihan hanya bisa dibayar dari voucher (OPS-VAL-050) | [Faktur dan pembayaran](../faktur-pembayaran/terbuka.md#2-ketergantungan-antar-milestone), nomor 6 |
+| Pasangan jurnal antar-PT (FD-30) dan alur persetujuan | [Voucher](../voucher/spec.md) |
+| Layar Belanja Langsung SCR-52, serta RAB dan nilai SPK SCR-74 | [Pembelian](../pembelian/spec.md) |
+| Unit properti, untuk membagi biaya upah dan kontraktor | [Penjualan unit](../penjualan-unit/spec.md) |
 
-Selama M17 belum ada, pembayaran M14 berjalan tanpa Voucher Pengeluaran. Saat M17 aktif, tentukan mulai tanggal berapa voucher wajib, supaya tagihan lama tidak tertahan.
+SPK nanti juga butuh Purchase Request jenis SPK, yang belum dipakai saat go-live.
 
-**11. Sewa dibayar di muka butuh amortisasi otomatis yang belum punya milestone.** DOC-25 K2 memutuskan amortisasi bulanan otomatis dari akun 1170 (usulan). FR, entitas jadwal, dan job-nya belum ada (DOC-12 §11.2: setelah M7). **Default sementara:** catat ke 1170 dan amortisasi dengan jurnal manual.
+**11. Sewa dibayar di muka butuh amortisasi otomatis yang belum punya milestone.** DOC-25 K2 memutuskan amortisasi bulanan otomatis dari akun 1170. FR, entitas jadwal, dan job-nya belum ada. **Default sementara:** catat ke 1170, lalu amortisasi dengan jurnal manual tiap bulan.
 
 ## 3. Pertentangan antar-dokumen
 
-Nomor yang tidak ada di tabel sudah dikoreksi di dokumen acuan pada 17 Des 2026 (DOC-14 §3.68 dan §3.69).
+Nomor yang tidak ada di tabel sudah dikoreksi di dokumen acuan atau dijawab di atas. Nomor 18 (nama status voucher) selesai: status persetujuan memakai WFT-08, dan status bayar dihitung dari Payment Entry (R-43.11 dan DR-OPS-070).
 
 | No | Topik | Dokumen A | Dokumen B | Default sementara |
 |---|---|---|---|---|
-| 12 | Rujukan faktur termin SPK ke opname | Sudah seragam (17 Des 2026): faktur termin berdasar Opname Progres dan tidak terkena CFG-PU08 (DOC-26 S-09, FR-PU-011) | Belum ada jawaban: `PURCHASE_INVOICE_ITEM` belum punya rujukan ke Opname Progres | Tambahkan kolom rujukan ke opname di `PURCHASE_INVOICE_ITEM` |
-| 13 | Peran akun default untuk uang muka kontraktor | Sudah seragam (17 Des 2026): akun terpisah 1161, kodenya menunggu workshop COA (FR-PU-007, OQ-PRC-10) | Belum ada jawaban: `COMPANY_DEFAULT_ACCOUNT` hanya punya satu peran `ADVANCE_PAID`, yang menunjuk 1160 | Tambah peran khusus, jangan menulis kode akun di program. Tanyakan juga apakah 1160 masih dipakai |
-| 14 | Jurnal biaya yang dibayar lewat transfer | Sudah seragam (17 Des 2026): sumber dana: kas kecil, transfer, atau uang pribadi (FD-37, SOP-30) | Belum ada jawaban: AC-PU-031a membentuk K 1112.nn saat disetujui, padahal uang baru keluar setelah voucher diotorisasi dan Payment Entry dibuat (R-37.5) | Kredit bank hanya dibentuk Payment Entry, supaya tidak tercatat dua kali. Akun lawan sebelum dibayar minta ditetapkan Accounting |
-| 18 | Nama status Voucher Pengeluaran | DOC-18 (BR-OPS-026): Menunggu Otorisasi, Diotorisasi, Dibayar Sebagian, Dibayar | DOC-24 WFT-08: Pending Approval, Approved, tanpa status bayar | Persetujuan memakai nama DOC-24. Status bayar turunan dari Payment Entry |
+| 14 | Akun kredit tagihan yang dibayar transfer | Diputuskan tim proyek: 2110, dan bank baru berkurang saat Payment Entry (DOC-25 K96, K98) | AC-PU-031a dan FD-43 masih menulis "menunggu Accounting" | Pakai 2110, diambil dari peran akun. Terbuka untuk koreksi Accounting |
+| 25 | Periode pada jenis biaya berbasis kontrak | R-44.6 dan DR-OPS-072: periode hanya wajib bila jenisnya meminta periode. Tanpa periode, satu nomor kontrak hanya dapat ditagih sekali | AC-PU-031b dan SOP-30: nomor kontrak **dan** periode wajib | Ikuti R-44.6. Uang muka dan retensi kontraktor memang tanpa periode |
+| 26 | Opname progres pada tagihan kontraktor | AC-PU-021b: voucher SPK tanpa Opname Progres ditolak | BR-OPS-042 dan daftar jenis biaya: tagihan DP dan retensi tanpa opname | Bukti wajib dibaca dari jenis biayanya (`EXPENSE_TYPE_DOCUMENT`), jangan ditulis di program |
+| 28 | Status M17 | DOC-12 §9 dan §11 masih menulis M17 diblokir, termasuk isi jenis biaya "ditunggu" | DOC-25 K94, K96, K98: voucher dan jenis biaya sudah dirancang dan dipakai | Yang ditahan hanya SPK serta DP dan retensi |
 
 ## 4. Yang belum ada di dokumen
 
 | No | Yang kurang | Default sementara |
 |---|---|---|
-| 19 | **DP SPK tidak punya jalan keluar.** FR-PU-026 membolehkan termin dengan DP, tetapi voucher SPK tanpa Opname Progres ditolak (OPS-VAL-042, AC-PU-021b), dan tagihan di atas progres × nilai SPK ditolak (OPS-VAL-044). Sebelum pekerjaan mulai, progresnya nol. `source_type` voucher juga tidak memuat uang muka. Rumus potongan DP per termin belum ada, hanya kata "proporsional" (DOC-10 akun 1161) | Jenis voucher **uang muka SPK** tersendiri: lampiran SPK bertanda tangan, dibatasi persentase DP di SPK, tanpa cek progres. Potongan per termin = persentase DP × nilai termin |
-| 20 | Akhir yang tidak normal:<br>• Status `Terminated` ada di DOC-18, tetapi tidak ada aturan siapa, kapan, dan bagaimana sisa DP atau termin<br>• Addendum kurang yang membuat nilai SPK di bawah termin yang sudah dibayar<br>• Pembatalan voucher yang sudah diotorisasi. WFT-08 hanya membatalkan dari Draft dan Rejected | Jangan buat aksi Terminate dulu. Tolak addendum yang nilainya di bawah total termin. Pembatalan voucher harus membalik jurnal semua PT bersamaan (DOC-12 §6.7) |
-| 21 | Potongan PPh jasa kontraktor. Sistem tidak mencatat PPh saat go-live dan utangnya dijurnal manual (DOC-25 K1). Belum ditulis bagaimana faktur lunas bila yang ditransfer sudah dipotong PPh | Minta contoh perhitungan ke Accounting sebelum menulis FD pembayaran termin |
-| 22 | Bahan dari bisnis yang belum diterima: template SPK (pasal mutlak dan fleksibel), form verifikasi vendor, template Opname Progres (DOC-26 T-04), kolom template Voucher Pengeluaran (OQ-PRC-07). Nomor SPK, addendum, BAST, dan voucher belum punya pola. Masa berlaku hasil verifikasi vendor belum ditentukan, begitu pula cakupannya: satu PT atau seluruh grup | Seri per PT di `NUMBERING_SERIES` (DOC-25 B3). Verifikasi berlaku untuk seluruh grup, karena pemasok adalah master grup (R-34.1), tanpa kedaluwarsa |
-| 23 | Kolom untuk non-PO belum ada di `PURCHASE_INVOICE`: jenis (`expense_kind` di WFT-05), jenis biaya, nomor kontrak, dan periode. Nomor kontrak berupa teks, sehingga salah ketik lolos dari OPS-VAL-046 (DOC-25 K1) | Bandingkan jenis biaya + nomor kontrak + periode setelah nomornya dirapikan (huruf besar, tanpa spasi dan tanda baca). Peringatkan bila jenis biaya dan periodenya sama tetapi nomornya hanya mirip |
-| 24 | Isi ulang kas kecil lewat voucher (FR-PU-012). Satu voucher = satu tagihan, sedangkan isi ulang mencakup banyak nota. Model kas kecil cabang ditahan (TA-18, HD-11) | Jangan dibangun. Go-live memakai jurnal kas-bank biasa |
+| 12 | Rujukan dari faktur termin ke Opname Progres belum ada di `PURCHASE_INVOICE_ITEM`. Saat go-live opname berupa lampiran | Lampiran saja untuk go-live. Kolom rujukan ditambah bersama SPK |
+| 13 | Peran akun untuk uang muka kontraktor (1161) dan retensi (2165). `ADVANCE_PAID` menunjuk 1160 | Ambil akunnya dari jenis biaya (`EXPENSE_TYPE_ACCOUNT`), jangan menulis kode akun di program |
+| 19 | **Rumus DP dan retensi per termin** belum ada, menunggu nomor 8. Saat go-live potongannya diketik sebagai baris minus (K84), jadi sistem belum memeriksa sisa DP | Jangan membuat perhitungan otomatis. Untuk desain SPK: potongan per termin = persentase DP × nilai termin |
+| 20 | Akhir SPK yang tidak normal:<br>• Status `Terminated` ada di DOC-18, tetapi belum ada aturan siapa, kapan, dan bagaimana sisa DP atau termin<br>• Addendum kurang yang membuat nilai SPK di bawah termin yang sudah dibayar<br><br>Pembatalan voucher yang sudah diotorisasi sudah diatur (WFT-08, K96) | Jangan buat aksi Terminate dulu. Tolak addendum yang nilainya di bawah total termin |
+| 22 | Bahan dari bisnis yang belum diterima:<br>• Contoh Voucher Pengeluaran (OQ-PRC-07), untuk susunan cetaknya<br>• Template SPK, form verifikasi vendor, dan template Opname Progres (DOC-26 T-04)<br>• Nomor SPK, addendum, dan BAST, serta masa berlaku dan cakupan hasil verifikasi vendor | Cetak voucher memakai kolom di FD-43. Nomor voucher `DV/{FY}/{#####}` (**Usulan**). Verifikasi vendor berlaku untuk seluruh grup, karena pemasok adalah master grup (R-34.1) |
+| 24 | Isi ulang kas kecil lewat voucher (FR-PU-012). Satu voucher = satu tagihan, sedangkan isi ulang mencakup banyak nota. Model kas kecil cabang di-hold (TA-18, HD-11) | Jangan dibangun. Go-live memakai jurnal kas-bank biasa |
+| 27 | `workflow_state` dan `workflow_instance_id` belum tergambar di `DISBURSEMENT_VOUCHER`, padahal DR-OPS-055 mewajibkannya | Tambahkan sesuai DR-OPS-055 |
 
 Bila sebuah butir sudah diputuskan, perbarui `spec.md` atau `data.md`, lalu hapus barisnya dari sini. Riwayatnya tersimpan di Git.

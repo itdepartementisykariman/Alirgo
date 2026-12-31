@@ -1,8 +1,10 @@
 # Data: Penjualan (M15)
 
-Tabel yang dibuat di M15: penawaran, pesanan, dan surat jalan beserta barisnya. Faktur, baris pajak, dan jadwal bayar ada di [faktur-pembayaran](../faktur-pembayaran/data.md). Retur bukan tabel sendiri: dokumen itu adalah `DELIVERY_NOTE` dengan `is_return = true`.
+> **Setelah go-live (DOC-25 K35).** Enam tabel di halaman ini tetap dibuat lewat migrasi sebagai wadah dan **dibiarkan kosong**. Strukturnya tidak berubah, karena faktur, jadwal bayar, dan pembayaran punya kunci asing opsional ke sini. Hanya `DELIVERY_NOTE` yang bisa terisi lebih awal, lewat transfer antar-PT.
 
-Persetujuan disimpan di modul workflow, bukan `DOCUMENT_APPROVAL` ([terbuka 4](terbuka.md#1-keputusan-yang-memblokir)). Yang bisa berubah: status dan hasil cek SO ([terbuka 9](terbuka.md#3-pertentangan-antar-dokumen)). `DELIVERY_NOTE` dibutuhkan lebih awal oleh transfer antar-PT di M13 ([terbuka 6](terbuka.md#2-ketergantungan-antar-milestone)).
+Tabel untuk M15: penawaran, pesanan, dan surat jalan beserta barisnya. Faktur, baris pajak, dan jadwal bayar ada di [faktur-pembayaran](../faktur-pembayaran/data.md). Retur bukan tabel sendiri: dokumen itu adalah `DELIVERY_NOTE` dengan `is_return = true`.
+
+Persetujuan disimpan di modul workflow (`WORKFLOW_*`, DOC-06 §5.4A), bukan di dokumen ini. Yang bisa berubah: status dan hasil cek SO ([terbuka 9](terbuka.md#3-pertentangan-antar-dokumen)). `DELIVERY_NOTE` dipakai lebih awal oleh transfer antar-PT ([terbuka 6](terbuka.md#2-ketergantungan-antar-milestone)).
 
 Kolom audit standar (`created_at`, `created_by`, `updated_at`, `updated_by`, `row_version`) ada di semua tabel yang dapat diubah dan tidak digambar.
 
@@ -215,7 +217,7 @@ erDiagram
 | `SERIAL_NO` | [master-data](../master-data/data.md) | `DELIVERY_NOTE_ITEM` |
 | `ORG_UNIT` | [organisasi](../organisasi/data.md) | `SALES_ORDER`, `QUOTATION`, `DELIVERY_NOTE` |
 | `PURCHASE_RECEIPT` | [pembelian](../pembelian/data.md) | `DELIVERY_NOTE` |
-| `DOCUMENT_APPROVAL` | [pembelian](../pembelian/data.md) | `SALES_ORDER` |
+| `WORKFLOW_INSTANCE` | [voucher](../voucher/data.md) | `SALES_ORDER` (WFT-06, setelah go-live) |
 | `STOCK_LEDGER_ENTRY` | [stok](../stok/data.md) | `DELIVERY_NOTE` |
 | `VOUCHER` | [voucher](../voucher/data.md) | `DELIVERY_NOTE` |
 
@@ -226,13 +228,13 @@ erDiagram
 | DR-OPS-002 | Gudang, akun, rekening bank, cost center, series, dan project pada dokumen dan barisnya milik PT dokumen. | FK komposit `(company_id, id)` ke WAREHOUSE, ACCOUNT, BANK_ACCOUNT, COST_CENTER, NUMBERING_SERIES; project lewat DR-OPS-004. |
 | DR-OPS-003 | `company_id` baris = `company_id` header. | FK komposit `(company_id, <header>_id)` dari baris ke header. |
 | DR-OPS-004 | `project_id` (dan `target_project_id`) header wajib, bertipe PROJECT, aktif, dan ditugaskan ke PT dokumen pada `posting_date`; diwariskan ke SLE dan baris VOUCHER. | FK ke ORG_UNIT + validasi service terhadap PT_PROJECT_ASSIGNMENT. |
-| DR-OPS-006 | Status dokumen `DRAFT → SUBMITTED → CANCELLED`. Dokumen SUBMITTED tidak dapat diubah kecuali kolom turunan (per_*, status turunan, outstanding, advance_paid) oleh sistem. Perubahan = batalkan lalu **amend** menjadi dokumen baru dengan `amended_from`. CANCELLED tidak dapat kembali. | Trigger guard per kolom; role aplikasi tidak memiliki hak UPDATE kolom non-turunan bila status ≠ DRAFT. |
-| DR-OPS-007 | `document_number` unik per `(company_id, series_id)` dan diberikan oleh NUMBERING_SERIES (counter per bucket, tanpa celah bila `assign_at = ON_POST`). | Unique index + lock NUMBERING_SEQUENCE. |
-| DR-OPS-008 | Per baris: `qty > 0` (negatif hanya pada dokumen `is_return`), `conversion_factor > 0`, `stock_qty = qty × conversion_factor`, `amount = qty × rate` setelah pembulatan RP-002. | CHECK constraint + library pembulatan bersama. |
+| DR-OPS-006 | Status dokumen `DRAFT → SUBMITTED → CANCELLED`. Dokumen SUBMITTED tidak dapat diubah kecuali kolom turunan (per_*, status turunan, outstanding, advance_paid) oleh sistem. Perubahan = batalkan lalu **amend** menjadi dokumen baru dengan `amended_from`. CANCELLED tidak dapat kembali. Baris baru juga tidak dapat ditambahkan ke dokumen di luar DRAFT (DOC-25 K98), jadi layanan menyimpan kepala sebagai DRAFT, menulis barisnya, lalu mengubah status dalam satu transaksi. | Trigger guard per kolom; role aplikasi tidak memiliki hak UPDATE kolom non-turunan bila status ≠ DRAFT. |
+| DR-OPS-007 | `document_number` unik per PT, bukan per seri (DOC-25 K98), karena dokumen dicari lewat nomornya, dan diberikan oleh NUMBERING_SERIES (counter per bucket, tanpa celah bila `assign_at = ON_POST`). | Unique index + lock NUMBERING_SEQUENCE. |
+| DR-OPS-008 | Per baris: `qty > 0` (negatif hanya pada dokumen `is_return`, dan pada **baris potongan** di tagihan kontraktor ke akun uang muka 1161 atau retensi 2165, DOC-25 K84), `conversion_factor > 0`, `stock_qty = qty × conversion_factor`, `amount = qty × rate` setelah pembulatan RP-002. | CHECK constraint + library pembulatan bersama. |
 | DR-OPS-022 | Referensi baris hilir ke hulu (QI→SOI, SOI→DNI, DNI/SOI→SII, MRI→POI, POI→PRI, PRI/POI→PII): PT, pihak, dan item sama; kumulatif qty/nilai hilir SUBMITTED ≤ qty/nilai hulu × (1 + toleransi CFG-PU04 atau CFG-SL). Kolom turunan hulu diperbarui saat submit/cancel hilir. | Lock baris hulu `FOR UPDATE` saat submit hilir + validasi service. |
 | DR-OPS-023 | Pasangan antar-PT: DN ↔ PR dan SI ↔ PI saling menunjuk lewat `inter_company_ref_id`; `counterparty_company_id` sisi asal = PT sisi tujuan dan sebaliknya, = `represents_company_id` pihak internal; item, qty, dan nilai (harga pokok untuk DN ↔ PR) sama. GL memakai 1130/2140 berpasangan (DR-027). Pembatalan satu sisi membatalkan pasangannya; pasangan gagal dibuat → posting sisi asal dibatalkan. Di baseline hanya DN ↔ PR (transfer antar-PT, FD-38) yang dipakai; SI ↔ PI menunggu FR-SL-015 (P2). | Dibuat dan diposting dalam satu transaksi; CHECK `counterparty_company_id <> company_id`. |
 | DR-OPS-024 | Retur (`is_return = true`): `return_against` wajib, PT dan pihak sama, qty negatif, kumulatif retur ≤ qty asal − retur sebelumnya; valuasi retur penjualan memakai `incoming_rate` DN asal. | Validasi service + kolom turunan `returned_qty`. |
-| DR-OPS-029 | Cek batas kredit saat submit SO (dan SI bila `bypass_credit_limit_check_at_sales_order`): piutang terbuka + SO belum ditagih + dokumen ini ≤ `credit_limit` PT; hasil `WARNED`/`BLOCKED` sesuai CFG-SL03; bypass memerlukan DOCUMENT_APPROVAL. | Validasi service; hasil disimpan di `credit_check_result`. |
+| DR-OPS-029 | Cek batas kredit saat submit SO (dan SI bila `bypass_credit_limit_check_at_sales_order`): piutang terbuka + SO belum ditagih + dokumen ini ≤ `credit_limit` PT; hasil `WARNED`/`BLOCKED` sesuai CFG-SL03; bypass memerlukan persetujuan lewat modul workflow (WFT-06). | Validasi service; hasil disimpan di `credit_check_result`. |
 | DR-OPS-035 | `reserved_qty`, `ordered_qty`, `requested_qty` di STOCK_BALANCE diperbarui saat submit/cancel/close SO, PO, MR dan saat dokumen hilir mengurangi sisa terbuka. | Dalam transaksi yang sama dengan perubahan status dokumen. |
 | DR-OPS-036 | Pihak internal (`represents_company_id`) tidak boleh mewakili PT pemilik dokumen; dokumen dengan pihak internal wajib membentuk pasangan antar-PT. Di baseline hanya pasangan DN ↔ PR lewat transfer antar-PT (FD-38); SO dan SI ke pihak internal menunggu FR-SL-015 (P2). | CHECK saat submit. |
 

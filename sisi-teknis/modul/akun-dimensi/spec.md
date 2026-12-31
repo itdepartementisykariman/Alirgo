@@ -14,13 +14,13 @@
 
 | Bagian | Status | Catatan |
 |---|---|---|
-| A. Chart of Accounts | **Sebagian** | Layar dan aturan per Company siap. Salin akun ke semua PT ditahan ([terbuka 3](terbuka.md#1-keputusan-yang-memblokir)). Isi COA masih Usulan, tidak menahan kode ([terbuka 4](terbuka.md#1-keputusan-yang-memblokir)) |
+| A. Chart of Accounts | **Sebagian** | Layar, aturan per Company, dan baris arus kas siap. Salin akun ke semua PT ditahan ([terbuka 3](terbuka.md#1-keputusan-yang-memblokir)). Isi COA sudah dipakai sejak DOC-25 K98 dan terbuka untuk koreksi, tidak menahan kode ([terbuka 4](terbuka.md#1-keputusan-yang-memblokir)) |
 | B. Cost Center | Siap dibangun | Kolom tetap, bukan Accounting Dimension ([terbuka 9](terbuka.md#3-pertentangan-antar-dokumen)) |
 | C. Accounting Dimension, pengaturan Company, dan filter | **Sebagian** | `project`, provisioning, pengaturan, dan filter siap. Master referensi menunggu ([terbuka 2](terbuka.md#1-keputusan-yang-memblokir)). Cabang dan Unit Bisnis bukan dimensi: keduanya dibaca dari `project` (DOC-25 K27). Sebagian harus maju ke M3 ([terbuka 5](terbuka.md#2-ketergantungan-antar-milestone)) |
-| D. Tipe voucher dan series penomoran | **Sebagian** | Series voucher siap. Series dokumen operasional belum punya kolom jenis dokumen ([terbuka 16–17](terbuka.md#4-yang-belum-ada-di-dokumen)) |
+| D. Tipe voucher dan series penomoran | **Sebagian** | Series voucher siap, dan format nomor Purchase Request serta PO sudah diputuskan (DOC-25 K90, K98). Series dokumen operasional belum punya kolom jenis dokumen ([terbuka 16](terbuka.md#4-yang-belum-ada-di-dokumen)) |
 | E. Penjelajah COA dan slicer dimensi | **Sebagian** | Prioritas P1. Aturannya lengkap, tetapi belum dijadwalkan ([terbuka 6](terbuka.md#2-ketergantungan-antar-milestone)) |
 
-**Di luar modul ini:** pengambilan nomor saat posting dan aturan approval SCR-09 ([voucher](../voucher/spec.md), M3–M4); akun default per PT di SCR-58 ([master-data](../master-data/spec.md), M12); rekening bank dan akun `1112.nn`-nya ([bank](../bank/spec.md), M11); struktur organisasi, penugasan PT–Project, dan PT baru dari template ([organisasi](../organisasi/spec.md), M9); laporan Dimension Analysis SCR-19 ([laporan](../laporan/spec.md), M5).
+**Di luar modul ini:** pengambilan nomor saat posting dan alur persetujuan SCR-59 ([voucher](../voucher/spec.md), M3–M4); akun default per PT dan tarif pajak di SCR-58 ([master-data](../master-data/spec.md), M12); rekening bank dan akun `1112.nn`-nya ([bank](../bank/spec.md), M11); struktur organisasi, penugasan PT–Project, dan PT baru dari template ([organisasi](../organisasi/spec.md), M9); jurnal penutup tahun ([tutup-buku](../tutup-buku/spec.md)); laporan arus kas FR-067 dan laporan Dimension Analysis SCR-19 ([laporan](../laporan/spec.md), M5).
 
 ## Kebutuhan
 
@@ -33,7 +33,7 @@
 | FR-011 | P0 | Setiap dimensi dapat dikonfigurasi sebagai wajib/opsional menurut Company dan/atau aturan akun, periode, atau tipe transaksi. [⚠19](terbuka.md#4-yang-belum-ada-di-dokumen) |
 | FR-012 | P1 | Sistem dapat memvalidasi kombinasi dimensi, Cost Center, akun, dan Company berdasarkan aturan yang dikonfigurasi. |
 | FR-013 | P1 | Perubahan konfigurasi yang memengaruhi transaksi baru harus memiliki tanggal efektif atau aturan migrasi yang eksplisit. |
-| FR-038 | P0 | Saat Accounting Dimension didefinisikan (label, `fieldname`, master referensi), sistem secara otomatis menambahkan kolom key dimensi pada tabel baris voucher, GL, dan impor saldo awal di database tenant, secara transaksional dan teraudit, tanpa perubahan kode atau rilis aplikasi. Dimensi yang pernah dipakai hanya dapat dinonaktifkan, tidak dihapus. | Given dimensi baru dengan `fieldname` valid, when disimpan, then dimensi dapat diisi pada voucher dan dipakai sebagai filter laporan. Given provisioning kolom gagal, when proses selesai, then tidak ada perubahan skema parsial dan status kegagalan tercatat. |
+| FR-038 | P0 | Saat Accounting Dimension didefinisikan (label, `fieldname`, master referensi), sistem secara otomatis menambahkan kolom key dimensi pada tabel baris voucher, GL, dan impor saldo awal di database tenant, secara transaksional dan teraudit, tanpa perubahan kode atau rilis aplikasi. Dimensi yang pernah dipakai hanya dapat dinonaktifkan, tidak dihapus. |
 | FR-039 | P0 | Sistem menyediakan series penomoran voucher per Company dan tipe voucher dengan pola token (mis. `JV/{FY}/{#####}`), kebijakan reset (tidak pernah, per fiscal year, atau bulanan), dan pemberian nomor saat posting tanpa celah. Draft diidentifikasi dengan referensi sementara. |
 | FR-057 | P1 | Penjelajah COA tunggal grup dalam tampilan tree dan tabel, dengan filter node organisasi dan PT, serta slicer dimensi yang memecah saldo satu akun per Project × PT. **D-ORG-17 (Ditetapkan (7 Des 2026, penerapan usulan)):** PT tampil sebagai dimensi laporan yang terisi otomatis dari header voucher (tidak diisi pengguna); COA tunggal dapat difilter per PT, per project, per BU, dan kombinasinya; filter yang sama berlaku di laporan standar FR-028/FR-043 (FD-31). [⚠6](terbuka.md#2-ketergantungan-antar-milestone) |
 
@@ -52,7 +52,7 @@
 | `master.manage` | Kelola COA dan Cost Center | `FIN_ADMIN` |
 | `dimension.manage` | Kelola Accounting Dimension, pengaturan Company, filter | `FIN_ADMIN` |
 | `numbering.manage` | Kelola tipe voucher dan series penomoran | `FIN_ADMIN` |
-| `report.view` | Menjalankan laporan dan drill-down | `FIN_ADMIN`, `ACCOUNTANT`, `APPROVER`, `CONTROLLER`, `AUDITOR`, `GROUP_TREASURY`, `BU_HEAD`, `PROJECT_FINANCE` |
+| `report.view` | Menjalankan laporan dan drill-down | `FIN_ADMIN`, `ACCOUNTANT`, `FINANCE_OFFICER`, `APPROVER`, `CONTROLLER`, `AUDITOR`, `GROUP_TREASURY`, `BU_HEAD`, `PROJECT_FINANCE`, `BU_APPROVER` |
 
 Server memeriksa **permission**, bukan nama role.
 
@@ -66,7 +66,19 @@ _FD-04_
 
 **Tampilan:** dua mode, **Tree** (pohon akun, gaya nested set) dan **Tabel** (daftar datar). Kolom kode, nama, tipe (Grup/Posting), root type, account type, status, dan saldo terfilter. [⚠6](terbuka.md#2-ketergantungan-antar-milestone) Panel kanan menampilkan detail akun dan slicer dimensi (FD-31).
 
-**COA tunggal grup (D-ORG-13):** satu master COA dipakai semua PT, disalin ke setiap Company melalui template PT (FD-23). Kode akun mengikuti `Penyelarasan-Mockup_DOC-16.md` §4.2, antara lain 1112.nn Bank per rekening, 1120 Piutang usaha, 1130 Piutang antar-PT, 1140 PPN masukan, 1190 Rekening antar-project, 2110 Utang usaha, 2130 Utang pajak, 2140 Utang antar-PT, 3100 Modal disetor, 3200 Laba ditahan, 4110/4120 Pendapatan, 5110/5210/5220 Beban. Daftar final ditetapkan di workshop COA (CFG-D). [⚠4](terbuka.md#1-keputusan-yang-memblokir) [⚠13](terbuka.md#3-pertentangan-antar-dokumen)
+**COA tunggal grup (D-ORG-13):** satu master COA dipakai semua PT, disalin ke setiap Company melalui template PT (FD-23). Kode akun mengikuti `Penyelarasan-Mockup_DOC-16.md` §4.2, antara lain 1112.nn Bank per rekening, 1120 Piutang usaha, 1130 Piutang antar-PT, 1140 PPN masukan, 1190 Rekening antar-project, 2110 Utang usaha, 2130 Utang pajak, 2140 Utang antar-PT, 3100 Modal disetor, 3200 Laba ditahan, 4110/4120 Pendapatan, 5110/5210/5220 Beban. Kode dan nama akunnya sudah dipakai dan masih dapat dikoreksi Accounting sampai saldo awal dimuat, 1 April 2027 (CFG-D, DOC-25 K98). [⚠4](terbuka.md#1-keputusan-yang-memblokir) [⚠13](terbuka.md#3-pertentangan-antar-dokumen)
+
+**Akun yang ditambah atau berubah 31 Des 2026** (kode **Usulan**, dipakai sejak DOC-25 K98; daftar lengkapnya di [DOC-10](https://github.com/itdepartementisykariman/Alirgo/blob/amal-business-proses/sisi-bisnis/panduan/Buku-Kerja-Konfigurasi_DOC-10.md) §2.D.1):
+
+| Kelompok | Akun |
+|---|---|
+| Uang muka pelanggan | **2120 menjadi akun grup** dan tidak dapat dijurnal. Anaknya: 2121 Titipan booking fee (`UNIT_DEPOSIT`), 2122 Uang muka PPJB (`UNIT_ADVANCE`), 2123 Uang muka pelanggan lainnya (`ADVANCE_RECEIVED`, menggantikan 2120; juga untuk kelebihan bayar), 2124 Margin cicilan ditangguhkan |
+| Persediaan real estat | 1450 Persediaan tanah; 1460 grup dengan 1461 bahan, 1462 upah, 1463 subkontraktor, 1464 alat dan overhead; 1470 Unit siap jual; 5130 HPP unit properti (K45) |
+| Pajak | 1145 PPh dibayar di muka; 2135 Utang PPh, 2136 PPh karyawan, 2137 PPh final penjualan unit, 2138 PPh badan; 5310 Beban PPh final; 5320 Beban pajak penghasilan. 1140 hanya untuk PT yang sudah PKP dengan faktur pajak (K75) |
+| Akrual dan gaji | 1180 Uang muka karyawan; 2156 Pekerjaan kontraktor belum ditagih (hanya saldo awal); 2157 Biaya yang masih harus dibayar; 2158 Taksiran biaya kawasan; 2161 Utang gaji; 2162 Utang BPJS; 5270 Beban gaji dan BPJS |
+| Aset tetap | 1220 Akumulasi penyusutan; 5280 Beban penyusutan |
+| Modal dan pembiayaan | 2180 Utang dividen; 2210 dan 2220 Pembiayaan bank; 2230 Pinjaman pemegang saham; 3210 Cadangan wajib; 5300 Beban margin pembiayaan bank |
+| Lain-lain | 1151 Persediaan di luar sistem stok (K91), bukan akun `STOCK`; 4140 Pendapatan margin cicilan; 4190 Pendapatan lain-lain (`UNIT_CANCELLATION_INCOME`); 5290 Beban pemasaran dan komisi |
 
 | Field | Tipe | Wajib | Aturan |
 |---|---|---|---|
@@ -79,6 +91,7 @@ _FD-04_
 | Saldo normal | DEBIT / CREDIT | Ya | Default dari root type |
 | Account type | Opsional (BANK, CASH, RECEIVABLE, PAYABLE, ...) | Tidak | Untuk pengelompokan/integrasi |
 | Kewajiban Cost Center | REQUIRED / OPTIONAL / NOT_ALLOWED | Ya | Default FDD-12 |
+| Baris arus kas | Pilihan (CFG-D10) | Tidak | Hanya akun Posting selain kas dan bank (R-04.9) |
 | Berlaku dari/sampai | Tanggal | Tidak | |
 | Status | ACTIVE / INACTIVE | Ya | |
 
@@ -92,6 +105,9 @@ _FD-04_
 | R-04.6 | Struktur akun dan kode sama di semua PT (COA tunggal grup). Penambahan akun grup dilakukan di template dan disebarkan ke semua PT; akun lokal PT wajib dipetakan ke akun grup. [⚠3](terbuka.md#1-keputusan-yang-memblokir) [⚠14](terbuka.md#4-yang-belum-ada-di-dokumen) |
 | R-04.7 | Setiap rekening bank memiliki satu akun GL posting sendiri di bawah 1110 (mis. 1112.01) di buku PT pemilik rekening. Satu akun GL bank tidak boleh dipakai lebih dari satu rekening atau lebih dari satu PT (K-05). |
 | R-04.8 | Akun 1130 Piutang antar-PT dan 2140 Utang antar-PT bertanda `is_intercompany`; akun 1190 Rekening antar-project adalah akun sistem. [⚠14](terbuka.md#4-yang-belum-ada-di-dokumen) |
+| R-04.9 | **Baris arus kas** (DOC-25 K79, DR-036) menentukan di baris mana uang tampil bila akun ini menjadi lawan kas atau bank. Isinya dari template COA dan sama di semua PT. Mengubahnya pada akun yang sudah punya transaksi ikut mengubah laporan periode lama, jadi muncul peringatan dan alasan wajib diisi. |
+
+Kode barisnya (`cash_flow_line`): `CUSTOMER`, `SUPPLIER`, `OPERATING_EXPENSE`, `TAX`, `UNIDENTIFIED`, `FIXED_ASSET`, `EQUITY`, `FINANCING`, `INTERCOMPANY_LENT`, `INTERCOMPANY_BORROWED`. Isi per akun ada di DOC-10 §2.D.2. Akun 1190 tidak ditandai karena punya baris sendiri. Laporannya dibangun di [laporan](../laporan/spec.md) (FR-067).
 
 ## B. Cost Center (SCR-05)
 
@@ -156,17 +172,28 @@ _FD-07_
 | JOURNAL | Jurnal Umum | Ya | Ya | Tidak |
 | OPENING | Saldo Awal | Tidak (melalui impor) | Ya (impor) | Ya |
 | REVERSAL | Reversal | Tidak (dari voucher asal) | Ya | Tidak |
+| CLOSING | Jurnal Penutup Tahun (P1, DOC-25 K78) | Tidak (disusun sistem) | Tidak, diperiksa dan diposting Controller (R-14.8) | — |
 | SALES, PURCHASE, INVENTORY, PAYROLL, ... | Per modul operasional ERP | Tidak | Tidak (FDD-02) [⚠16](terbuka.md#4-yang-belum-ada-di-dokumen) | — |
 
-**Field series:** Company, tipe voucher, prefix, pattern (token `{PREFIX}`, `{COMPANY}`, `{FY}`, `{YYYY}`, `{MM}`, `{#…#}`), reset (NEVER / FISCAL_YEAR / MONTHLY), waktu pemberian nomor (ON_POST default / ON_SAVE), default (Ya/Tidak), status. Layar menampilkan **pratinjau nomor berikutnya**. [⚠16](terbuka.md#4-yang-belum-ada-di-dokumen) [⚠17](terbuka.md#4-yang-belum-ada-di-dokumen) [⚠18](terbuka.md#4-yang-belum-ada-di-dokumen)
+**Perlu approval** hanya dibaca di layar ini. Nilainya mengikuti alur persetujuan yang berlaku dan diubah di SCR-59 (R-49.6, DOC-25 K73).
+
+**Field series:** Company, tipe voucher, prefix, pattern (token `{PREFIX}`, `{COMPANY}`, `{FY}`, `{YYYY}`, `{MM}`, `{#…#}`, `{M}`, `{BRANCH}`, `{SOURCE}`, `{SPLIT}`), pattern tanpa dokumen asal (tampil bila memakai `{SOURCE}`), reset (NEVER / FISCAL_YEAR / MONTHLY), waktu pemberian nomor (ON_POST default / ON_SAVE), default (Ya/Tidak), status. Layar menampilkan **pratinjau nomor berikutnya**. [⚠16](terbuka.md#4-yang-belum-ada-di-dokumen) [⚠18](terbuka.md#4-yang-belum-ada-di-dokumen)
+
+| Token baru (DOC-25 K90) | Arti | Contoh |
+|---|---|---|
+| `{M}` | Bulan kalender tanpa nol di depan | `7` |
+| `{BRANCH}` | Kode cabang, dari `ORG_UNIT.code` project dokumen | `ABC` |
+| `{SOURCE}` | Nomor dokumen asal, dengan kode dokumennya diganti `{PREFIX}` seri ini | `001/7/PR/ABC/2026` menjadi `001/7/PO/ABC/2026` |
+| `{SPLIT}` | Urutan dokumen dari dokumen asal yang sama, mulai 1; yang batal tetap dihitung | `1` |
 
 | Aturan | Deskripsi |
 |---|---|
 | R-07.1 | Setiap tipe voucher aktif wajib memiliki tepat satu series default per Company (ACC-VAL-018). |
 | R-07.2 | Dengan ON_POST, voucher draft menampilkan referensi sementara `Draft/<kode pendek>`; nomor final diberikan saat posting. |
-| R-07.3 | Nomor unik per Company, berurutan dalam series dan periode reset, tanpa celah (VN-001–VN-002 ERD). [⚠12](terbuka.md#3-pertentangan-antar-dokumen) |
+| R-07.3 | Nomor unik per Company, berurutan dalam series dan periode reset, tanpa celah (VN-001–VN-002 ERD). Nomor dokumen operasional juga unik per PT (DR-OPS-007). |
 | R-07.4 | Perubahan pattern hanya berlaku untuk nomor berikutnya; reset tidak dapat diubah di tengah periode reset yang sudah dipakai. [⚠20](terbuka.md#4-yang-belum-ada-di-dokumen) |
 | R-07.5 | Voucher bertanggal mundur mengambil nomor dari periode reset sesuai tanggal posting. |
+| R-07.6 | **Nomor yang mengikuti dokumen asal** (DOC-25 K90; DOC-06 VN-009). Seri PO memakai `{SOURCE}-{SPLIT}`: nomornya mengikuti Purchase Request dengan kode `PO` dan akhiran urut sejak PO pertama. PO tanpa Purchase Request memakai pattern kedua dengan urutan sendiri, misalnya `L001/7/PO/ABC/2026`. PO yang menggabungkan beberapa Purchase Request mengikuti yang pertama. Kode cabang diambil dari project dokumen. Urutannya dihitung per PT dan cabang, dan dimulai ulang tiap tahun buku; bulan di nomor hanya keterangan (DOC-06 VN-010). Bentuk ini diputuskan tim proyek 31 Des 2026 (DOC-25 K98), terbuka untuk koreksi (OQ-PRC-04, TA-57). |
 
 ## E. Penjelajah COA dan slicer dimensi (SCR-04)
 
@@ -272,6 +299,8 @@ Pesan selalu tampil sebagai kode + teks, lewat kunci terjemahan. Tanda — berar
 | VN-006 | Perubahan `pattern` hanya berlaku untuk nomor berikutnya; `reset_policy` tidak boleh diubah di tengah bucket yang sudah dipakai. Perubahan series diaudit. |
 | VN-007 | Reversal memakai series tipe REVERSAL secara default; opsi memakai series voucher asal (pola Odoo) tidak diaktifkan pada baseline. **Ditetapkan (7 Des 2026, penerapan usulan)** (QD-015). |
 | VN-008 | Nomor dokumen sumber (mis. nomor invoice) tetap milik modul operasional ERP dan disimpan di `source_document_id`; tidak menggantikan `voucher_number`. |
+| VN-009 | **Nomor yang mengikuti dokumen asal** (DOC-25 K90; nama kolom **Usulan**). Bila `pattern` memuat `{SOURCE}`, nomornya disalin dari dokumen asal dan counter tidak dipakai. Dokumen tanpa asal memakai `pattern_without_source` dengan counter seri itu. Kolom itu terisi hanya bila `pattern` memuat `{SOURCE}`, dijaga CHECK. Dokumen yang menggabungkan beberapa asal mengikuti asal pertama. Awalan yang berbeda (mis. `L`) membuat kedua bentuk tidak bertabrakan. |
+| VN-010 | **Urutan nomor Purchase Request dan PO** (DOC-25 K98). Dihitung per PT **dan** kode cabang, dan dimulai ulang tiap tahun buku. Bulan di nomor hanya keterangan, tidak memulai ulang urutan. Caranya: `reset_policy = FISCAL_YEAR`, dan bila pola memuat `{BRANCH}`, `bucket_key` memuat tahun dan kode cabang, misalnya `2027/ABC`. Tanpa kolom baru. Contoh: PR ketiga cabang ABC di bulan Juli 2027 adalah `003/7/PR/ABC/2027`, walaupun bulan sebelumnya sudah ada dua. |
 
 ## Sumber
 

@@ -2,8 +2,10 @@
 
 | | |
 |---|---|
-| Status | **Ditetapkan** sebagai baseline 7 Des 2026 (T1–T7). Boleh ditinjau Technical Solution Engineer |
+| Status | **Sebagian digantikan.** Monolith, PostgreSQL, hosting, dan object storage tetap berlaku. Bahasa, framework, dan antrean digantikan [ADR-009](ADR-009_Stack-Go.md) (T1, T5; 20 Des 2026). Login digantikan [ADR-008](ADR-008_Login-dan-IAM.md) (T4) |
 | Kode | D-ORG-10, T1–T7 |
+
+> Isi di bawah adalah catatan baseline 7 Des 2026. Jangan dipakai untuk memilih bahasa, framework, antrean, atau login.
 
 ## Keputusan
 

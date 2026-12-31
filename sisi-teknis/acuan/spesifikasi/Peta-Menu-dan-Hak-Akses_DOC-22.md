@@ -6,8 +6,8 @@
 |---|---|
 | ID dokumen | DOC-22 |
 | Status | Draft. Usulan v0.1 **ditetapkan 8 Des 2026** dan diterapkan ke FSD v0.7, DOC-18 v0.3, DOC-19 v0.3, Workbook v0.6, SOP v0.6. Butir terbuka: F-10 (GAP-11), F-08. F-09 ditutup 17 Des 2026 |
-| Versi | 0.9.2 |
-| Tanggal | 19 Desember 2026 |
+| Versi | 0.10.23 |
+| Tanggal | 31 Desember 2026 |
 | Pemilik | System Analyst |
 | Pembaca | Product Owner, UI/UX Designer, Finance, Engineering Lead, QA |
 | Sumber | `Spesifikasi-Fungsional_DOC-09.md` (§3 role dan permission, §4.1 menu, FD-01–FD-41), `Kebutuhan-Modul-Operasional_DOC-18.md` (§3, §5, §8, §10, §12, §13), `Katalog-Master-Data_DOC-19.md` (§8), `Model-Data-Accounting_DOC-06.md` (SA-1) |
@@ -43,15 +43,26 @@
 | **Master data berada di modul pemiliknya** (Pelanggan di Penjualan, Pemasok di Pembelian, Barang dan Gudang di Persediaan) | Pemilik master = pengelola modul (DOC-19 §8) | Odoo: menu *Products/Customers* di tiap app; Accurate: "Daftar" di tiap modul |
 | Faktur dan pembayaran **dimiliki Keuangan**, tetapi muncul sebagai **pintasan** di Penjualan/Pembelian | D-OPS-07: SI, PI, PE milik Accounting; staf operasional perlu melihat status tagihan | Odoo: tombol *Create Invoice* di SO; ERPNext: *Make › Sales Invoice* dari DN |
 | Semua pengaturan sistem dan parameter di satu menu **Settings**; pengguna, role, audit di **Administration** | Memisahkan konfigurasi (FIN_ADMIN) dari keamanan (TENANT_ADMIN), SOD-04 | Odoo: *Settings*; ERPNext: *Setup*; Accurate: *Perusahaan › Preferensi / Pengguna* |
+| Pengaturan tetap satu layar, dengan **pintasan** di menu modulnya. Pintasan tidak memberi hak akses | Pemilik modul melihat aturan yang berlaku tanpa mencari di 18 layar pengaturan (DOC-25 K76) | Odoo: *Configuration* di tiap app |
 | Menu yang tidak diizinkan **tidak ditampilkan**; akses langsung URL/API tetap ditolak server (ACC-VAL-014) | Sudah ditetapkan FSD §4.1 | — |
 
 ### A.2 Pohon menu (ditetapkan 8 Des 2026; nama resmi bahasa Inggris, label Indonesia setelah tanda —; sumber resmi FSD §4.0–§4.1)
+
+> **Penjualan unit properti** (SCR-68–SCR-73) ditambahkan 28 Des 2026 (DOC-25 K53) dan tampil saat go-live. Rinciannya di FSD FD-45–FD-47.
+>
+> **Tidak tampil saat go-live:** Quotation (SCR-46), Sales Order (SCR-47), dan Delivery Note (SCR-48). Sales umum ditunda sampai setelah go-live (26 Des 2026, DOC-25 K35). Menu Sales saat go-live berisi penjualan unit properti, pintasan faktur dan pembayaran, pelanggan, dan daftar harga.
 
 ```text
 1. Home (Beranda)
    ├─ Group Dashboard .... SCR-35 — Dashboard Grup
    ├─ Approval Inbox .... SCR-13 — Kotak Persetujuan
 2. Sales (Penjualan)
+   ├─ [Property] Unit Stock .... SCR-68 — Stok Unit
+   ├─ Project Sales Approval .... SCR-69 — Persetujuan Proyek
+   ├─ Unit Sale .... SCR-70 — Penjualan Unit
+   ├─ Payment Proof Review .... SCR-71 — Pemeriksaan Bukti Bayar
+   ├─ Unit Cancellation .... SCR-72 — Pembatalan Unit
+   ├─ Property Reports .... SCR-73 — Laporan Properti
    ├─ [Transactions] Quotation .... SCR-46 — Penawaran
    ├─ Sales Order .... SCR-47 — Pesanan Penjualan
    ├─ Delivery Note .... SCR-48 — Surat Jalan
@@ -60,16 +71,20 @@
    ├─ [Masters] Customer .... SCR-42 — Pelanggan
    ├─ Price List & Item Price (selling) .... SCR-44 — Daftar Harga & Harga Barang
    ├─ [Reports] Sales Reports (RPT-OPS-04, 06, 10, 13) .... — (GAP-11)
+   ├─ [Settings (shortcut)] Operations Settings (property) .... SCR-56 — Pengaturan Operasional (properti)
 3. Purchasing (Pembelian)
    ├─ [Transactions] Material Request .... SCR-49 — Permintaan Barang
    ├─ Purchase Order .... SCR-50 — Pesanan Pembelian
    ├─ Purchase Receipt .... SCR-51 — Penerimaan Barang
    ├─ Direct Purchase .... SCR-52 — Belanja Langsung
+   ├─ [Budget] Project Budget .... SCR-74 — Anggaran Proyek
    ├─ [Billing (shortcut)] Purchase Invoice .... SCR-38 — Faktur Pembelian
+   ├─ Disbursement Voucher .... SCR-66 — Voucher Pengeluaran
    ├─ Payment Entry .... SCR-39 — Pembayaran
    ├─ [Masters] Supplier .... SCR-43 — Pemasok
    ├─ Price List & Item Price (buying) .... SCR-44 — Daftar Harga & Harga Barang
    ├─ [Reports] Purchasing Reports (RPT-OPS-05, 07, 08, 12) .... — (GAP-11)
+   ├─ [Settings (shortcut)] Operations Settings (purchasing) .... SCR-56 — Pengaturan Operasional (pembelian)
 4. Inventory (Persediaan)
    ├─ [Transactions] Stock Entry .... SCR-53 — Mutasi Stok
    ├─ Stock Reconciliation .... SCR-54 — Stok Opname
@@ -77,12 +92,14 @@
    ├─ [Masters] Item .... SCR-40 — Barang
    ├─ Item Group & UOM .... SCR-41 — Kelompok Barang & Satuan
    ├─ Warehouse .... SCR-45 — Gudang
+   ├─ [Settings (shortcut)] Operations Settings (stock) .... SCR-56 — Pengaturan Operasional (stok)
 5. Accounting (Keuangan)
    ├─ [Journal] Voucher List .... SCR-11 — Daftar Voucher
    ├─ Voucher .... SCR-12 — Voucher
    ├─ Journal Template .... SCR-36 — Template Jurnal
    ├─ [Receivables & Payables] Sales Invoice .... SCR-37 — Faktur Penjualan
    ├─ Purchase Invoice .... SCR-38 — Faktur Pembelian
+   ├─ Disbursement Voucher .... SCR-66 — Voucher Pengeluaran
    ├─ Payment Entry .... SCR-39 — Pembayaran
    ├─ [Opening Balance] Opening Balance Import .... SCR-14 — Impor Saldo Awal
    ├─ [Period Closing] Period Closing .... SCR-15 — Tutup Periode
@@ -114,10 +131,11 @@
    ├─ Accounting Dimension .... SCR-06 — Dimensi Akuntansi
    ├─ Dimension Filter .... SCR-07 — Filter Dimensi
    ├─ Voucher Type & Numbering Series .... SCR-08 — Tipe Voucher & Seri Penomoran
-   ├─ Approval Rule .... SCR-09 — Aturan Persetujuan
+   ├─ Workflow .... SCR-59 — Alur Persetujuan
    ├─ Closing Checklist Template .... SCR-10 — Template Checklist Tutup Buku
    ├─ Report Definition .... SCR-26 — Definisi Laporan
    ├─ Default Accounts & Finance Settings .... SCR-58 — Akun Default & Pengaturan Keuangan
+   ├─ Expense Type .... SCR-67 — Jenis Biaya
    ├─ [Operations] Operations Settings .... SCR-56 — Pengaturan Operasional
    ├─ Master Data Import .... SCR-57 — Impor Master Data
 10. Administration (Administrasi)
@@ -153,12 +171,20 @@ Kolom **Acuan**: O = Odoo, E = ERPNext, A = Accurate. P0 = rilis pertama, P1 = s
 | Screen (official name) | Fitur utama | Rujukan | Acuan |
 |---|---|---|---|
 | Group Dashboard (SCR-35) | KPI per node organisasi (Organisasi, BU, Project, PT); saldo kas per project dengan peringatan negatif; drill-down ke laporan; aksi rekonsiliasi untuk Treasury | SCR-35, FD-29 | O dashboard Accounting, E workspace chart |
-| Approval Inbox (SCR-13) | Antrean terpadu (ditetapkan 8 Des 2026): voucher termasuk Payment Entry, MR, PO, verifikasi PI, belanja langsung, SO harga/kredit, opname. Approve, Reject (alasan wajib), Buka dokumen, Delegasi (P1). Persetujuan dari layar dokumen tetap bisa | SCR-13, FD-09, DOC-18 §10.2 | O *Activities*, E *Workflow Action* |
+| Approval Inbox (SCR-13) | Antrean terpadu (ditetapkan 8 Des 2026): voucher termasuk Payment Entry, MR, PO, verifikasi PI, belanja langsung, SO harga/kredit, opname; sejak 28 Des 2026 juga persetujuan proyek, harga, diskon, PPJB, pembatalan, dan addendum unit, RAB, serta saldo awal (DOC-25 K50). Approve, Reject (alasan wajib), Buka dokumen, Delegasi (P1). Persetujuan dari layar dokumen tetap bisa | SCR-13, FD-09, DOC-18 §10.2 | O *Activities*, E *Workflow Action* |
 
 ### B.2 Sales (Penjualan)
 
+> SCR-46, SCR-47, dan SCR-48 dibangun setelah go-live (DOC-25 K35).
+
 | Screen (official name) | Fitur utama | Rujukan | Acuan |
 |---|---|---|---|
+| Unit Stock (SCR-68) | Satu daftar unit; keep dan booking dari HP; perpanjang satu kali oleh Supervisor atau DBO (DOC-25 K90); ajukan ubah harga, tahan, dan lepas untuk banyak unit | FD-45, OPS-VAL-058/061/087 | — |
+| Project Sales Approval (SCR-69) | Butir periksa, harga terendah, HPP anggaran, dan titik impas per tipe (DOC-25 K89), pengajuan per tahap, persetujuan DBO | FD-45, WFT-09 | — |
+| Unit Sale (SCR-70) | Satu halaman per pembelian: jadwal bayar, diskon, PPJB, addendum, ganti nama pembeli, pindah unit, tanda menunggak dan tindak lanjutnya (DOC-25 K88), riwayat | FD-46, OPS-VAL-059, 081, 082, 090, 091 | — |
+| Payment Proof Review (SCR-71) | Bukti di kiri, mutasi bank dan tagihan di kanan; terima membentuk Payment Entry | FD-46, OPS-VAL-060 | — |
+| Unit Cancellation (SCR-72) | Alasan, usulan potongan (kosong untuk unit selain rumah dan rukos, DOC-25 K91), persetujuan Supervisor atau DBO, pengembalian uang | FD-47, OPS-VAL-062, 083, 084 | — |
+| Property Reports (SCR-73) | Stok unit, umur tagihan, uang pembeli dibanding 2121 dan 2122 | FD-47 | — |
 | Quotation (SCR-46, P1) | Penawaran per PT dan project; konversi ke SO | SCR-46, FD-35 | O Quotation, E Quotation, A Penawaran |
 | Sales Order (SCR-47) | Header PT, project, gudang, price list; cek harga vs price list (persetujuan `price.override`); cek batas kredit per PT (`credit_limit.override`); status To Deliver and Bill; tutup sisa SO | SCR-47, FD-35, OPS-VAL-021/022 | O/E Sales Order, A Pesanan Penjualan |
 | Delivery Note (SCR-48) | Kirim parsial dari SO; cek stok per item + gudang + project; posting HPP otomatis; retur merujuk DN asal ke gudang asal atau gudang DAMAGED | SCR-48, FD-35, OPS-VAL-017/018/034 | O Delivery, E Delivery Note, A Pengiriman Pesanan |
@@ -174,12 +200,14 @@ Kolom **Acuan**: O = Odoo, E = ERPNext, A = Accurate. P0 = rilis pertama, P1 = s
 | Material Request (SCR-49) | Purchase Request material atau SPK per PT, project, gudang; jenis Pembelian/Transfer; disetujui PM (diubah 15 Des 2026); MR otomatis dari pesan ulang (P1) | SCR-49, FD-36, OPS-SOD-01 | E Material Request, A Permintaan Pembelian |
 | Purchase Order (SCR-50) | Bandingkan penawaran (P0; minimal 3 untuk vendor baru, CFG-PU11); PO per vendor dengan termin CBD/COD/TOP tanpa DP (CFG-PU12); persetujuan SPV, lalu Kepala Procurement bila ≥ CFG-PU10 = Rp 5.000.000 (tanpa tingkat Dirut sejak 15 Des 2026); status kirim Di Vendor/Delivery/On-Site; blokir pemasok `on_hold` | SCR-50, FD-36, OPS-SOD-02 | O RFQ/PO, E Purchase Order, A Pesanan Pembelian |
 | Purchase Receipt (SCR-51) | Terima bertahap, foto bukti wajib, toleransi CFG-PU04; barang STOCK → 2150, aset → 2155; retur merujuk PR asal | SCR-51, FD-36 | O Receipt, E Purchase Receipt, A Penerimaan Barang |
-| Direct Purchase (SCR-52) | Pengeluaran non-PO (barang kecil ≤ CFG-PU02, reimburse, petty cash, recurring/kontrak) per Jenis Biaya, kas kecil/transfer/uang pribadi, foto nota wajib; barang diketahui Kepala Procurement, jenis biaya disetujui SPV lalu DBO; penggantian lewat Voucher Pengeluaran (diubah 15–16 Des 2026), stok langsung bertambah | SCR-52, FD-37, OPS-SOD-04 | Padanan GFC; mirip A Faktur Pembelian tunai |
+| Direct Purchase (SCR-52) | Pengeluaran non-PO (barang kecil; di atas CFG-PU02 dengan alasan wajib, DOC-25 K85; reimburse, petty cash, recurring/kontrak) per Jenis Biaya, kas kecil/transfer/uang pribadi, foto nota wajib; barang diketahui Kepala Procurement, jenis biaya disetujui SPV lalu DBO; penggantian lewat Voucher Pengeluaran (diubah 15–16 Des 2026), stok langsung bertambah | SCR-52, FD-37, OPS-SOD-04 | Padanan GFC; mirip A Faktur Pembelian tunai |
+| Project Budget (SCR-74) | RAB per kategori pekerjaan yang disetujui DBO, nilai SPK, dan belanja sebelum go-live. Sisa RAB dan daftar kelebihan menyusul (DOC-25 K72) | SCR-74, FD-48, SOD-13 | E Budget |
 | SPK / Kontrak Jasa (usulan, SCR belum ada) | PR SPK dengan RAB/BOQ/DED, verifikasi vendor, template SPK, persetujuan Kepala Procurement + Bu Meta (+ Pak Gun ≥ CFG-PU07), scan tanda tangan, Opname Progres, Addendum, BAST | DOC-18 §5.3A, FR-PU-022–029 | DOC-26 |
-| Voucher Pengeluaran (usulan, SCR belum ada) | Dokumen internal Finance per tagihan dengan alokasi per PT (jurnal per PT dan pasangan antar-PT otomatis saat otorisasi, 16 Des 2026, DOC-25 TA-08, DOC-24 WFT-08) dan per unit: diketahui Kepala Procurement, verifikasi Accounting, otorisasi Finance, lalu Payment Entry | DOC-18 FR-PU-021, BR-OPS-031 | DOC-26 |
+| Disbursement Voucher (SCR-66) | Dokumen internal Finance per tagihan dengan alokasi per PT (jurnal per PT dan pasangan antar-PT otomatis saat otorisasi, 16 Des 2026, DOC-25 TA-08, DOC-24 WFT-08) dan per unit: diketahui Kepala Procurement, verifikasi Accounting, otorisasi Finance, dan Finance Controller bila mencapai batas, lalu Payment Entry. Tab Bukti belum lengkap, bayar beberapa voucher sekaligus (DOC-25 K96) | SCR-66, FD-43, DOC-18 FR-PU-021, BR-OPS-031 | DOC-26 |
+| Expense Type (SCR-67, Settings › Accounting) | Daftar jenis biaya tanpa PO untuk semua PT: akun per PT, syarat, dan bukti beserta waktunya. Perubahan yang dijaga disetujui Finance Controller (DOC-25 K96) | SCR-67, FD-44, SOD-16 | E Expense Claim Type |
 | Purchase Invoice (SCR-38, shortcut) | Input oleh Purchasing atau Accounting; verifikasi tiga arah PO–PR–faktur oleh pemeriksa ≠ penginput | SCR-38, FD-33, OPS-SOD-03 | O Vendor Bill, E Purchase Invoice, A Faktur Pembelian |
 | Payment Entry (SCR-39, shortcut) | Payment Entry pembayaran bertahap, uang muka kontraktor (SPK), penggantian karyawan | SCR-39 | O Register Payment, A Pembayaran Pembelian |
-| Supplier (SCR-43) | Supplier, Supplier Group, Item Supplier, status `on_hold`, Party Account | SCR-43, FD-34 | O Vendors, E Supplier, A Pemasok |
+| Supplier (SCR-43) | Supplier, Supplier Group, Item Supplier, status `on_hold`, Party Account. Data yang kurang ditandai menurut jenis pemasok, dan NIK tertutup (DOC-25 K91) | SCR-43, FD-34 | O Vendors, E Supplier, A Pemasok |
 | Price List & Item Price (SCR-44, buying) | Harga beli per pemasok/item | SCR-44 | E Buying Price List |
 
 ### B.4 Inventory (Persediaan)
@@ -202,8 +230,8 @@ Kolom **Acuan**: O = Odoo, E = ERPNext, A = Accurate. P0 = rilis pertama, P1 = s
 | Voucher — reversal (SCR-12) | Voucher POSTED tidak diubah; koreksi lewat reversal | FD-11 | E Cancel + Amend |
 | Journal Template (SCR-36) | Jurnal berulang/standar | SCR-36, FD-32 | O Recurring (modul), A Jurnal berulang |
 | Sales Invoice / Purchase Invoice / Payment Entry (SCR-37–39) | Dokumen milik Accounting (D-OPS-07), alokasi pembayaran, uang muka, status pelunasan | SCR-37–39, FD-33 | O Invoices/Bills/Payments, E SI/PI/PE |
-| Opening Balance Import (SCR-14) | Unggah, validasi, persetujuan pihak berbeda (SOD-03) | SCR-14, FD-13 | E Opening Invoice/Journal, A Saldo Awal |
-| Period Closing (SCR-15) | Checklist tutup buku (dokumen operasional Draft, repost gagal, selisih persediaan vs GL, saldo 3900, dan 2150/2155 lama hanya peringatan, DOC-25 K11), close/reopen dengan alasan | SCR-15, FD-14 | E Period Closing Voucher, O Lock Dates |
+| Opening Balance Import (SCR-14) | Unggah, validasi, persetujuan pihak berbeda (SOD-03); saldo per akun, rinci per pihak, biaya awal unit, dan pembeli unit berjalan (K97) | SCR-14, FD-13 | E Opening Invoice/Journal, A Saldo Awal |
+| Period Closing (SCR-15) | Checklist tutup buku (dokumen operasional Draft, repost gagal, selisih persediaan vs GL, saldo 3900, dan 2150/2155 lama hanya peringatan, DOC-25 K11), close/reopen dengan alasan; tutup tahun dengan jurnal penutup yang disusun sistem (P1, DOC-25 K78) | SCR-15, FD-14 | E Period Closing Voucher, O Lock Dates |
 
 ### B.6 Cash & Bank (Kas & Bank)
 
@@ -217,8 +245,8 @@ Kolom **Acuan**: O = Odoo, E = ERPNext, A = Accurate. P0 = rilis pertama, P1 = s
 
 | Screen (official name) | Fitur utama | Rujukan |
 |---|---|---|
-| General Ledger, Trial Balance, Profit & Loss and Balance Sheet, Dimension Analysis (SCR-16–19) | Filter PT, project, dimensi; drill-down ke voucher dan dokumen sumber | SCR-16–19, FD-15 |
-| Hierarchical Reports (SCR-33) | Node switcher Organisasi/BU/Project/PT; hanya node dalam scope dan turunannya | SCR-33, FD-28 |
+| General Ledger, Trial Balance, Profit & Loss and Balance Sheet, Dimension Analysis (SCR-16–19) | Filter PT, project, dimensi; drill-down ke voucher dan dokumen sumber. Arus Kas menjadi tab di SCR-18 (FR-067, DOC-25 K79) | SCR-16–19, FD-15 |
+| Hierarchical Reports (SCR-33) | Node switcher Organisasi/BU/Project/PT; hanya node dalam scope dan turunannya; termasuk Arus Kas (DOC-25 K79) | SCR-33, FD-28 |
 | Operational Reports | RPT-OPS-01–18 (lihat B.2–B.4) | DOC-18 §12 |
 | My Exports (SCR-20) | Ekspor asinkron, mengikuti scope pengguna | SCR-20, FD-16 |
 
@@ -229,10 +257,10 @@ Kolom **Acuan**: O = Odoo, E = ERPNext, A = Accurate. P0 = rilis pertama, P1 = s
 | Integration | Integration Monitor (SCR-21) | Status pesan FD-17 (POSTED, VALIDATION_FAILED, TECHNICAL_FAILURE, QUARANTINED), retry aman dengan idempotency key | SCR-21, FD-18 |
 | | Integration Reconciliation (SCR-22) | Dokumen sumber vs voucher: POSTED, PENDING, MISSING, AMOUNT_MISMATCH | SCR-22 |
 | Settings | Company & Organization | Setup wizard, Company, periode, pohon organisasi, penugasan PT–Project bertanggal, inisiasi PT dari template, parameter grup CFG-P | SCR-01–03, 27–29, 34 |
-| | Accounting | COA tunggal, Cost Center, dimensi, series penomoran, aturan approval, checklist, akun default | SCR-04–10, 26 |
-| | Operations Settings (SCR-56) | CFG-SL/PU/ST | SCR-56 |
-| | Master Data Import (SCR-57) | Urutan impor DOC-19 §9, validasi OPS-VAL-001–014 | SCR-57 |
-| Administration | Users & Roles (SCR-23) | Role, scope (Tenant/Company/ORG_UNIT), masa berlaku, status; tolak kombinasi terlarang; ekspor "Hak akses per user" | SCR-23, FD-19 |
+| | Accounting | COA tunggal, Cost Center, dimensi, series penomoran, alur persetujuan beserta batas nilainya (SCR-59, DOC-25 K73), checklist, akun default | SCR-04–08, 10, 26, 58, 59 |
+| | Operations Settings (SCR-56) | Pengaturan pembelian, stok, dan properti per grup, PT, atau project; yang dijaga disetujui orang kedua (DOC-25 K74). Pemilik modul melihat kelompoknya, dan DBO mengubah empat pengaturan properti untuk project-nya (DOC-25 K76, K86). Batas persetujuan diubah di SCR-59 | SCR-56 |
+| | Master Data Import (SCR-57) | Urutan impor DOC-19 §9, termasuk tipe unit dan unit properti (K97), validasi OPS-VAL-001–014 | SCR-57 |
+| Administration | Users & Roles (SCR-23) | Role, scope (Tenant/Company/ORG_UNIT), masa berlaku, pengganti sementara (DOC-25 K87), status; tolak kombinasi terlarang; ekspor "Hak akses per user" | SCR-23, FD-19 |
 | | Support Access (SCR-24) | Sesi operator platform dengan persetujuan Tenant Admin, maks. 4 jam | SCR-24, FD-20 |
 | | Audit Trail (SCR-25) | Filter pelaku, objek, aksi, hasil, correlation ID; nilai sebelum/sesudah | SCR-25, FD-21 |
 
@@ -244,7 +272,7 @@ Kolom **Acuan**: O = Odoo, E = ERPNext, A = Accurate. P0 = rilis pertama, P1 = s
 | POS kasir | O, E, A | Lewat `INTEGRATION_SERVICE` bila ada (OQ-OPS-20) |
 | Multi-mata uang | O, E, A | Di luar lingkup (AS-03 single-currency) |
 | Cetak dokumen dan kirim email (format cetak SO, PO, faktur) | O, E, A | **Perlu konfirmasi**: belum ada FR format cetak; email bergantung GAP-05 |
-| Anggaran (budget) per project | O, E | Belum dibahas — **Pertanyaan terbuka** |
+| Anggaran (budget) per project | O, E | **Masuk lingkup:** RAB per kategori pekerjaan di SCR-74 (DOC-25 K21, K47, K72) |
 | Portal pelanggan/pemasok | O, E | Di luar lingkup |
 
 ---
@@ -306,6 +334,8 @@ Notasi: **→** dokumen berikut dibuat dari dokumen sebelumnya (data diwariskan:
 
 ### D.1 Penjualan — Order to Cash
 
+> **Setelah go-live (26 Des 2026, [DOC-25](https://github.com/itdepartementisykariman/Alirgo/blob/amal-business-proses/sisi-bisnis/hasil-meeting/Keputusan-dan-Pertanyaan-Terbuka_DOC-25.md) K35).** Alur ini dikerjakan setelah go-live, kecuali langkah Sales Invoice dan Payment Entry. Ringkasannya di [Pasca Go-Live 07](https://github.com/itdepartementisykariman/ERP_Architectures/blob/main/Pasca%20Go-Live/07-Sales-Umum-dan-Toko.md).
+
 ```mermaid
 flowchart LR
     Q["Quotation (P1)"] --> SO["Sales Order<br/>cek harga & kredit"]
@@ -319,7 +349,7 @@ flowchart LR
 
 | Langkah | Diwariskan dari sebelumnya | Efek stok | Efek GL | Kontrol utama |
 |---|---|---|---|---|
-| Quotation → SO | Pelanggan, item, harga, PT, project | — | — | `price.override` bila di bawah price list (OPS-SOD-06); `credit_limit.override` (OPS-SOD-07) |
+| Quotation → SO | Pelanggan, item, harga, PT, project | — | — | `price.override` bila di bawah price list: Supervisor Lokasi, lalu DBO di atas batas CFG-SL08 (OPS-SOD-06); `credit_limit.override`: DBO (OPS-SOD-07) |
 | SO → DN | Sisa qty belum dikirim, gudang | Keluar | D 5120 · K 1150 | Stok cukup (OPS-VAL-017); qty ≤ sisa SO + CFG-SL06 |
 | DN → SI | Qty terkirim belum ditagih | — | D 1120 · K pendapatan · K 2130 | DN wajib untuk barang stok (CFG-SL02), juga bila pelanggan sudah membayar (17 Des 2026, DOC-25 K22) |
 | SI → PE | Outstanding faktur | — | D 1112.nn · K 1120 | Approval PE mengikuti FD-09; alokasi ≤ outstanding (OPS-VAL-038) |
@@ -345,14 +375,14 @@ flowchart LR
 | PO → PR | Sisa qty belum diterima | Masuk | Stok: D 1150 · K 2150; aset: D 1210 · K 2155 | Foto bukti wajib; qty ≤ sisa PO + CFG-PU04; OPS-SOD-08 bila aktif |
 | PR → PI | Qty diterima belum ditagih, rate PO | — | D 2150/2155 · D 1140 · K 2110; PI termin SPK, alokasi DP: D 2110 · K 1161 | Verifikasi ≠ penginput (OPS-SOD-03); toleransi rate CFG-PU06 |
 | PI → PE | Outstanding | — | D 2110 · K 1112.nn | Pemasok `on_hold` ditolak (OPS-VAL-035) |
-| Belanja langsung (jalur pendek) | — | Masuk | D 1150/beban · D 1140 · K 1111, 1112.nn, atau 2160 | Barang ≤ CFG-PU02; jenis biaya tanpa batas (peringatan CFG-PU13); penyetuju ≠ pembelanja (OPS-SOD-04) |
+| Belanja langsung (jalur pendek) | — | Masuk | D 1150/beban · D 1140 · K 1111, 1112.nn, atau 2160 | Barang di atas CFG-PU02: alasan wajib bila sudah dibayar, ditolak bila transfer (OPS-VAL-080, OPS-VAL-023); jenis biaya tanpa batas (peringatan CFG-PU13); penyetuju ≠ pembelanja (OPS-SOD-04) |
 
 ### D.3 Persediaan
 
 | Proses | Rangkaian | Efek GL | Kontrol utama |
 |---|---|---|---|
 | Penerimaan lain | Stock Entry (Penerimaan) | D 1150 · K akun Stock Entry Type (default 5230) | Alasan wajib bila tipe mewajibkan |
-| Pemakaian | Stock Entry (Pemakaian) | D beban Item Default · K 1150 | Stok cukup |
+| Pemakaian | Stock Entry (Pemakaian) | Operasional: D beban Item Default · K 1150. Proyek properti: D 1461 · K 1150 (**Usulan**, DOC-25 K45) | Stok cukup |
 | Transfer antar-project | Stock Entry (Transfer project) | Asal D 1190 · K 1150; tujuan D 1150 · K 1190 | Seimbang per project (BR-017) |
 | Transfer antar-PT (P1) | Stock Entry → pasangan DN (PT asal) ↔ PR (PT tujuan) | PT asal D 1130 · K 1150; PT tujuan D 1150 · K 2140 | `stock_transfer.intercompany`; tanpa approval PT tujuan (D-ORG-18) |
 | Opname | Jadwal → snapshot → hitung → selisih → persetujuan | Lebih D 1150 · K 5230; kurang sebaliknya | Penyetuju ≠ penghitung (OPS-SOD-05); verifikasi kepala gudang, persetujuan Manager Accounting `ACCOUNTING_MANAGER` (16 Des 2026, DOC-25 §5 A10, TA-07b); eskalasi bila > CFG-ST08 (**Perlu konfirmasi** nilai) |
@@ -406,9 +436,10 @@ flowchart LR
 |---|---|---|---|
 | Administrasi | `TENANT_ADMIN`, `PLATFORM_SUPPORT` (sesi) | Tenant / sesi | FSD §3.1 |
 | Keuangan | `FIN_ADMIN`, `ACCOUNTANT`, `FINANCE_OFFICER` (usulan), `APPROVER`, `CONTROLLER`, `AUDITOR` | Company (FIN_ADMIN untuk fungsi organisasi: scope Organisasi) | FSD §3.1 |
-| Grup / berjenjang | `GROUP_TREASURY`, `BU_HEAD`, `PROJECT_FINANCE` | ORG_UNIT | FSD §3.1 |
-| Operasional transaksi | `SALES_USER`, `SALES_MANAGER`, `PURCHASE_USER`, `PURCHASE_SUPERVISOR`, `PURCHASE_MANAGER`, `STOCK_USER`, `STOCK_MANAGER` | Company | DOC-18 §3.1 |
-| Persetujuan grup | `GROUP_DIRECTOR` (Dirut Grup; hanya SPK ≥ CFG-PU07 sejak 15 Des 2026), `SPK_APPROVER` (Manager Finance, Bu Meta; nama role usulan) | Grup (tenant) | DOC-18 §3.1 |
+| Grup / berjenjang | `GROUP_TREASURY`, `BU_HEAD`, `PROJECT_FINANCE`, `BU_APPROVER` (DBO, 30 Des 2026, DOC-25 K77; kode **Usulan**) | ORG_UNIT; `BU_APPROVER` hanya BU atau project | FSD §3.1 |
+| Operasional transaksi | `SALES_USER`, `SALES_MANAGER` (nama tampilan: Supervisor Lokasi (Sales Manager)), `PURCHASE_USER`, `PURCHASE_SUPERVISOR`, `PURCHASE_MANAGER`, `STOCK_USER`, `STOCK_MANAGER` | Company | DOC-18 §3.1 |
+| Penjualan unit (nama role **Usulan**, 28 Des 2026) | `SALES_ADMIN` (Admin Properti). Peran lain memakai role yang ada: `SALES_USER`, `SALES_MANAGER` (Supervisor Lokasi), Finance proyek (`FINANCE_OFFICER` + `PROJECT_FINANCE`), DBO (`BU_APPROVER`) | Company, dibatasi project | FSD §3.1, DOC-25 K53 |
+| Persetujuan grup | `GROUP_DIRECTOR` (Dirut Grup; SPK ≥ CFG-PU07; tidak lagi menyetujui PO), `SPK_APPROVER` (Manager Finance, Bu Meta; nama role usulan) | Grup (tenant) | DOC-18 §3.1 |
 | Proyek (usulan 15 Des 2026) | `PROJECT_MANAGER`, `QC`, `LOGISTICS_ADMIN` | Company | DOC-18 §3.1 |
 | Departemen (usulan nama role, 17 Des 2026) | `DEPT_SUPERVISOR`, `DEPT_MANAGER` | Company, dibatasi Cost Center departemen | DOC-18 §3.1, DOC-25 K7 |
 | Pengelola master | `ITEM_MANAGER`, `SALES_MASTER_MANAGER`, `PURCHASE_MASTER_MANAGER` | Grup (tenant) | DOC-19 §8 |
@@ -420,45 +451,62 @@ Versi interaktif yang **dihitung langsung** dari FSD §3.3 dan §4.1: [Mockup-Me
 
 Notasi: **K** = kelola/konfigurasi, **B** = buat/ubah draft, **S** = submit/posting, **A** = setujui, **L** = lihat, **V** = verifikasi. Kosong = menu tidak tampil. Sejak 16 Des 2026 Manager Accounting (`ACCOUNTING_MANAGER`) menyetujui Stock Reconciliation dan SPV lalu DBO menyetujui Direct Purchase jenis biaya (DOC-25 K4); kolom `ACCOUNTING_MGR`, `PURCH_SPV` (SPV Procurement), dan `PROJECT_MGR` ditambahkan pada v0.8.5 (DOC-25 §8). Penyetuju departemen belum punya kolom: `DEPT_SUPERVISOR` (SPV) dan `DEPT_MANAGER` (Manager, untuk HO) menyetujui Purchase Request HO dan Direct Purchase jenis biaya (17 Des 2026, DOC-25 K7); DBO memakai role penyetuju DBO per BU/project (D-ORG-19). Diturunkan dari matriks permission E.4; bila berbeda, E.4 yang berlaku.
 
-| Menu / screen (official name) | TENANT_ADMIN | FIN_ADMIN | ACCOUNTANT | FINANCE_OFFICER | APPROVER | CONTROLLER | AUDITOR | GROUP_TREASURY | BU_HEAD / PROJECT_FIN | SALES_USER | SALES_MGR | PURCH_USER | PURCH_MGR | STOCK_USER | STOCK_MGR | ACCOUNTING_MGR | PURCH_SPV | PROJECT_MGR | Pengelola master |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Group Dashboard (SCR-35) | | L | L | | L | L | L | L, A (rekonsiliasi) | L (node sendiri) | | | | | | | | | | |
-| Approval Inbox (SCR-13) | | | | | A | | | | | | A (harga/kredit) | | A (PO ≥ CFG-PU10, SPK; mengetahui belanja barang) | | V (opname) | A (opname) | A (PO) | A (MR/PR SPK) | |
-| Quotation / Sales Order (SCR-46, SCR-47) | | | | | A (kredit) | L | L | | | B, S | B, S, A | | | | | | | | |
-| Delivery Note (SCR-48) | | | | | | L | L | | | | S (retur) | | | S | S | | | | |
-| Material Request (SCR-49) | | | | | | L | L | | | B | B | B | B | B | B | | B | A | |
-| Purchase Order (SCR-50) | | | | | | L | L | | | | | B, S | B, S, A | | | | B, S, A | | |
-| Purchase Receipt (SCR-51) | | | | | | L | L | | | | | S | | S | S | | S | | |
-| Direct Purchase (SCR-52) | | | | | | L | L | | | B | | B | A (barang) | B | B | | B | | |
-| Stock Entry (SCR-53) | | | | | | L | L | | | | | | | B, S | B, S, A (antar-PT, backdate) | | | | |
-| Stock Reconciliation (SCR-54) | | | | | A (eskalasi > CFG-ST08) | L | L | | | | | | | B | B, V | A | | | |
-| Stock Reports & Valuation (SCR-55) | | L | L | | | L | L | | | | | | | | K (repost) | | | | |
-| Voucher (SCR-11, SCR-12) | | L | B, S | L | A, S | L | L | B (rekening koran), S* | L | | | | | | | | | | |
-| Sales Invoice (SCR-37) | | L | B, S | L | L | L | L | | | | | | | | | | | | |
-| Purchase Invoice (SCR-38) | | L | B, A (verifikasi) | L | L | L | L | | | | | B | | | | | B | | |
-| Payment Entry (SCR-39) | | L | A (verifikasi) | B, S | A | L | L | | | | | | | | | | | | |
-| Opening Balance Import (SCR-14) | | B | | | | A | L | | | | | | | | | | | | |
-| Period Closing (SCR-15) | | | | | | K | L | | | | | | | | | | | | |
-| Bank Account (SCR-30) | | K | L | | | | L | L | | | | | | | | | | | |
-| Bank Statement & Matching / Bank Reconciliation (SCR-31, SCR-32) | | | | | | | | B, S, A (tanda tangan) | | | | | | | | | | | |
-| Financial & Hierarchical Reports (SCR-16–19, SCR-33) | | L | L | L | L | L | L | L | L (node sendiri) | | | | | | | | | | |
-| Operational Reports | | L | L | | L | L | L | | L (node sendiri) | L | L | L | L | L | L | L | L | L | L |
-| My Exports (SCR-20) | | L | L | | L | L | L | L | L | | | | | | | | | | |
-| Integration Monitor / Integration Reconciliation (SCR-21, SCR-22) | | L, K (retry) | L | | | L, K (rekonsiliasi) | L | | | | | | | | | | | | |
-| Item, Item Group & UOM (SCR-40, SCR-41) | | K (akun default) | L | | | | L | | | L | L | L | L | L | L | | | | K (`ITEM_MANAGER`) |
-| Customer, Price List selling (SCR-42, SCR-44) | | K (Party Account) | L | | | | L | | | L, B (draft) | L | | | | | | | | K (`SALES_MASTER_MANAGER`) |
-| Supplier, Price List buying (SCR-43, SCR-44) | | K (Party Account) | L | | | | L | | | | | L, B (draft) | L | | | | L | | K (`PURCHASE_MASTER_MANAGER`) |
-| Warehouse (SCR-45) | | | | | | | L | | | L | | L | | L | K | | L | | |
-| Settings: Company & Organization (SCR-01–03, SCR-27–29, SCR-34) | | K | | | | | L | | | | | | | | | | | | |
-| Settings: Accounting (SCR-04–10, SCR-26, SCR-58) | | K | | | | K (checklist) | L | | | | | | | | | | | | |
-| Operations Settings (SCR-56) | | K | | | | | L | | | | | | | | | | | | |
-| Users & Roles (SCR-23) | K | | | | | | | | | | | | | | | | | | |
-| Support Access (SCR-24) | K | | | | | | | | | | | | | | | | | | |
-| Audit Trail (SCR-25) | L | | | | | L | L | L | | | | | | | | | | | |
+| Menu / screen (official name) | TENANT_ADMIN | FIN_ADMIN | ACCOUNTANT | FINANCE_OFFICER | APPROVER | BU_APPROVER (DBO) | CONTROLLER | AUDITOR | GROUP_TREASURY | BU_HEAD / PROJECT_FIN | SALES_USER | SALES_MGR | PURCH_USER | PURCH_MGR | STOCK_USER | STOCK_MGR | ACCOUNTING_MGR | PURCH_SPV | PROJECT_MGR | Pengelola master |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Group Dashboard (SCR-35) | | L | L | | L | L (node sendiri) | L | L | L, A (rekonsiliasi) | L (node sendiri) | | | | | | | | | | |
+| Approval Inbox (SCR-13) | | | | | A | A | A (tingkat 2, opname > CFG-ST08) | | | | | A (harga/kredit) | | A (PO ≥ CFG-PU10, SPK; mengetahui belanja barang) | | V (opname) | A (opname) | A (PO) | A (MR/PR SPK) | |
+| Quotation / Sales Order (SCR-46, SCR-47) | | | | | L | L, A (harga, kredit) | L | L | | | B, S | B, S, A | | | | | | | | |
+| Delivery Note (SCR-48) | | | | | | L | L | L | | | | S (retur) | | | S | S | | | | |
+| Material Request (SCR-49) | | | | | | L, B | L | L | | | B | B | B | B | B | B | | B | A | |
+| Purchase Order (SCR-50) | | | | | | L | L | L | | | | | B, S | B, S, A | | | | B, S, A | | |
+| Purchase Receipt (SCR-51) | | | | | | L | L | L | | | | | S | | S | S | | S | | |
+| Direct Purchase (SCR-52) | | | | | | L, B, A (biaya) | L | L | | | B | | B | A (barang) | B | B | | B | | |
+| Project Budget (SCR-74); juga L untuk Direktur Utama | | | L | B, S | L | L, A | L | L | | L (Finance proyek) | | | L | L | | | | L | L | |
+| Stock Entry (SCR-53) | | | | | | L | L | L | | | | | | | B, S | B, S, A (antar-PT, backdate) | | | | |
+| Stock Reconciliation (SCR-54) | | | | | L | L | L, A (eskalasi > CFG-ST08) | L | | | | | | | B | B, V | A | | | |
+| Stock Reports & Valuation (SCR-55) | | L | L | | | | L | L | | | | | | | | K (repost) | | | | |
+| Voucher (SCR-11, SCR-12) | | L | B, S | L | A, S | L | L | L | B (rekening koran), S* | L | | | | | | | | | | |
+| Sales Invoice (SCR-37) | | L | B, S | L | L | | L | L | | | | | | | | | | | | |
+| Purchase Invoice (SCR-38) | | L | B, A (verifikasi) | L | L | | L | L | | | | | B | | | | | B | | |
+| Payment Entry (SCR-39) | | L | A (verifikasi) | B, S | A | | L | L | | | | | | | | | | | | |
+| Disbursement Voucher (SCR-66) | | L | V | B, S | A | L | A (tingkat 2) | L | | | | | B, S | A (mengetahui) | | | | | | |
+| Opening Balance Import (SCR-14) | | B | | | | | A | L | | | | | | | | | | | | |
+| Period Closing (SCR-15) | | | | | | | K | L | | | | | | | | | | | | |
+| Bank Account (SCR-30) | | K | L | | | | | L | L | | | | | | | | | | | |
+| Bank Statement & Matching / Bank Reconciliation (SCR-31, SCR-32) | | | | | | | | | B, S, A (tanda tangan) | | | | | | | | | | | |
+| Financial & Hierarchical Reports (SCR-16–19, SCR-33) | | L | L | L | L | L (node sendiri) | L | L | L | L (node sendiri) | | | | | | | | | | |
+| Operational Reports | | L | L | | L | L (node sendiri) | L | L | | L (node sendiri) | L | L | L | L | L | L | L | L | L | L |
+| My Exports (SCR-20) | | L | L | | L | L | L | L | L | L | | | | | | | | | | |
+| Integration Monitor / Integration Reconciliation (SCR-21, SCR-22) | | L, K (retry) | L | | | | L, K (rekonsiliasi) | L | | | | | | | | | | | | |
+| Item, Item Group & UOM (SCR-40, SCR-41) | | K (akun default) | L | | | L | | L | | | L | L | L | L | L | L | | | | K (`ITEM_MANAGER`) |
+| Customer, Price List selling (SCR-42, SCR-44) | | K (Party Account) | L | | | L | | L | | | L, B (draft) | L | | | | | | | | K (`SALES_MASTER_MANAGER`) |
+| Supplier, Price List buying (SCR-43, SCR-44) | | K (Party Account) | L | | | L | | L | | | | | L, B (draft) | L | | | | L | | K (`PURCHASE_MASTER_MANAGER`) |
+| Warehouse (SCR-45) | | | | | | L | | L | | | L | | L | | L | K | | L | | |
+| Settings: Company & Organization (SCR-01–03, SCR-27–29, SCR-34) | | K | | | | | A (parameter grup SCR-29 dan kebijakan PT SCR-02) | L | | | | | | | | | | | | |
+| Settings: Accounting (SCR-04–08, SCR-10, SCR-26, SCR-58, SCR-59) | | K | | | | | K (checklist), A (alur persetujuan) | L | | | | | | | | | | | | |
+| Expense Type (SCR-67) | | K | L | L | | | A (perubahan yang dijaga) | L | | | | | | | | | | | | |
+| Operations Settings (SCR-56) | | K | | | | L, K (properti, §E.3.1) | A | L | | | | | | L (pembelian, stok) | | | | | | |
+| Users & Roles (SCR-23) | K | | | | | | | | | | | | | | | | | | | |
+| Support Access (SCR-24) | K | | | | | | | | | | | | | | | | | | | |
+| Audit Trail (SCR-25) | L | | | | | | L | L | L | | | | | | | | | | | |
 
 \* `voucher.post` untuk GROUP_TREASURY hanya bila CFG-P01 = `PREPARE_POST` (FSD §3.3).
 
-**Catatan:** kolom L untuk AUDITOR, CONTROLLER, ACCOUNTANT, APPROVER, dan FIN_ADMIN di dokumen operasional memakai `ops_document.view` (E.5); kolom L master data memakai `master_data.view`.
+**Catatan:** kolom L untuk AUDITOR, CONTROLLER, ACCOUNTANT, APPROVER, BU_APPROVER, dan FIN_ADMIN di dokumen operasional memakai `ops_document.view` (E.5); kolom L master data memakai `master_data.view`.
+
+**E.3.1 Penjualan unit properti** (28 Des 2026, DOC-25 K53). Notasi sama dengan tabel di atas. Hak setiap orang terbatas pada project yang dipegangnya.
+
+| Menu / screen (official name) | SALES_USER | SALES_ADMIN | Supervisor Lokasi | Finance proyek | DBO (`BU_APPROVER`) | ACCOUNTANT, APPROVER, CONTROLLER, AUDITOR | BU_HEAD |
+|---|---|---|---|---|---|---|---|
+| Unit Stock (SCR-68) | L, S (keep, booking) | L, S (keep, booking, ajukan ubah harga) | L, S (perpanjang) | L | L, S (perpanjang) | L | |
+| Project Sales Approval (SCR-69) | | B, S | L | B (harga terendah, HPP anggaran, titik impas) | A | L | |
+| Unit Sale (SCR-70) | L, B (miliknya; ajukan diskon) | B, S | L, S (perpanjang) | V (PPJB, bukti pajak ganti nama) | L, S (perpanjang), A (diskon, addendum) | L | |
+| Payment Proof Review (SCR-71) | | | | V | | | |
+| Unit Cancellation (SCR-72) | | B, S | A (sebelum PPJB) | B (potongan, pengembalian) | A (setelah PPJB) | L | |
+| Property Reports (SCR-73) | | | | L | L | L | L (node sendiri) |
+| Operations Settings (SCR-56), pengaturan properti | | | | | L, K (empat pengaturan, project-nya) | L (AUDITOR), A (CONTROLLER) | |
+
+**Data pembeli:** Sales melihat pembeli pada penjualannya sendiri. Admin, Supervisor Lokasi, Finance proyek, dan DBO melihat semua pembeli di project-nya. NIK dan berkas PPJB hanya untuk Admin dan Finance proyek, dan setiap pembukaan dicatat (FSD R-45.1–R-45.3).
 
 ### E.4 Matriks role × permission (rinci)
 
@@ -466,75 +514,85 @@ Notasi: **K** = kelola/konfigurasi, **B** = buat/ubah draft, **S** = submit/post
 
 **E.4.1 Administrasi, pengaturan, dan keuangan** (salinan FSD §3.3, disusun ulang per menu)
 
-| Menu | Permission | TENANT_ADMIN | FIN_ADMIN | ACCOUNTANT | FINANCE_OFFICER | APPROVER | CONTROLLER | AUDITOR | INTEGRATION_SERVICE | GROUP_TREASURY | BU_HEAD | PROJECT_FINANCE |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Administrasi | user.manage | Y | | | | | | | | | | |
-| | support.approve | Y | | | | | | | | | | |
-| | audit.view | Y | | | | | Y | Y | | Y | | |
-| Pengaturan | setup.manage, setup.change_precision | | Y | | | | | | | | | |
-| | company.manage | | Y | | | | | | | | | |
-| | master.manage (COA, Cost Center) | | Y | | | | | | | | | |
-| | dimension.manage, numbering.manage, approval_rule.manage | | Y | | | | | | | | | |
-| | checklist.manage | | Y | | | | Y | | | | | |
-| | org.manage, pt_assignment.manage, pt.initiate, group_param.manage | | Y | | | | | | | | | |
-| | ops_settings.manage | | Y | | | | | | | | | |
-| Keuangan | voucher.view | | Y | Y | Y | Y | Y | Y | | Y | Y | Y |
-| | voucher.create | | | Y | | | | | | Y (rekening koran) | | |
-| | voucher.submit | | | Y | | | | | | | | |
-| | voucher.cancel_any | | Y | | | | | | | | | |
-| | voucher.approve | | | | | Y | | | | | | |
-| | voucher.post | | | Y | | Y | | | | Y (CFG-P01) | | |
-| | voucher.reverse | | | Y | | | | | | | | |
-| | opening_balance.import | | Y | | | | | | | | | |
-| | opening_balance.approve | | | | | | Y | | | | | |
-| | period.close, period.reopen | | | | | | Y | | | | | |
-| | sales_invoice.submit | | | Y | | | | | | | | |
-| | purchase_invoice.verify | | | Y | | | | | | | | |
-| | payment_entry.create / submit (APPROVER menyetujui lewat voucher.approve; ditetapkan 12 Des 2026, OQ-FIN-08) | | | | Y | | | | | | | |
-| | payment_entry.verify (semua pengeluaran; ditetapkan 12 Des 2026, OQ-FIN-08) | | | Y | | | | | | | | |
-| Kas & Bank | bank_account.manage | | Y | | | | | | | | | |
-| | bank.statement.import, bank.reconcile, bank.reconciliation.sign | | | | | | | | | Y | | |
-| | bank.internal_transfer | | | Y | | | | | | | | |
-| Laporan | report.view, report.export | | Y | Y | Y | Y | Y | Y | | Y | Y | Y |
-| Integrasi | integration.submit | | | | | | | | Y | | | |
-| | integration.monitor | | Y | Y | | | Y | Y | Y | | | |
-| | integration.retry | | Y | | | | | | | | | |
-| | integration.reconcile | | | | | | Y | | | | | |
+| Menu | Permission | TENANT_ADMIN | FIN_ADMIN | ACCOUNTANT | FINANCE_OFFICER | APPROVER | CONTROLLER | AUDITOR | INTEGRATION_SERVICE | GROUP_TREASURY | BU_HEAD | PROJECT_FINANCE | BU_APPROVER |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Administrasi | user.manage | Y | | | | | | | | | | | |
+| | support.approve | Y | | | | | | | | | | | |
+| | audit.view | Y | | | | | Y | Y | | Y | | | |
+| Pengaturan | setup.manage, setup.change_precision | | Y | | | | | | | | | | |
+| | company.manage | | Y | | | | | | | | | | |
+| | master.manage (COA, Cost Center) | | Y | | | | | | | | | | |
+| | dimension.manage, numbering.manage, workflow.manage | | Y | | | | | | | | | | |
+| | workflow.approve | | | | | | Y | | | | | | |
+| | workflow.view | | Y | | | | Y | Y | | | | | |
+| | checklist.manage | | Y | | | | Y | | | | | | |
+| | org.manage, pt_assignment.manage, pt.initiate, group_param.manage | | Y | | | | | | | | | | |
+| | ops_settings.manage | | Y | | | | | | | | | | |
+| | ops_settings.approve | | | | | | Y | | | | | | |
+| | ops_settings.view | | | | | | | Y | | | | | |
+| Keuangan | voucher.view | | Y | Y | Y | Y | Y | Y | | Y | Y | Y | Y |
+| | voucher.create | | | Y | | | | | | Y (rekening koran) | | | |
+| | voucher.submit | | | Y | | | | | | | | | |
+| | voucher.cancel_any | | Y | | | | | | | | | | |
+| | voucher.approve | | | | | Y | Y (tingkat 2) | | | | | | |
+| | voucher.post | | | Y | | Y | | | | Y (CFG-P01) | | | |
+| | voucher.reverse | | | Y | | | | | | | | | |
+| | opening_balance.import | | Y | | | | | | | | | | |
+| | opening_balance.approve | | | | | | Y | | | | | | |
+| | period.close, period.reopen | | | | | | Y | | | | | | |
+| | sales_invoice.submit | | | Y | | | | | | | | | |
+| | purchase_invoice.verify | | | Y | | | | | | | | | |
+| | payment_entry.create / submit (APPROVER menyetujui lewat voucher.approve; ditetapkan 12 Des 2026, OQ-FIN-08) | | | | Y | | | | | | | | |
+| | payment_entry.verify (semua pengeluaran; ditetapkan 12 Des 2026, OQ-FIN-08) | | | Y | | | | | | | | | |
+| Kas & Bank | bank_account.manage | | Y | | | | | | | | | | |
+| | bank.statement.import, bank.reconcile, bank.reconciliation.sign | | | | | | | | | Y | | | |
+| | bank.internal_transfer | | | Y | | | | | | | | | |
+| Laporan | report.view, report.export | | Y | Y | Y | Y | Y | Y | | Y | Y | Y | Y |
+| Integrasi | integration.submit | | | | | | | | Y | | | | |
+| | integration.monitor | | Y | Y | | | Y | Y | Y | | | | |
+| | integration.retry | | Y | | | | | | | | | | |
+| | integration.reconcile | | | | | | Y | | | | | | |
 
 **E.4.2 Operasional** (salinan DOC-18 §3.3, ditambah kolom yang tersirat di catatannya)
 
-| Menu | Permission | SALES_USER | SALES_MGR | PURCH_USER | PURCH_SPV | PURCH_MGR | GROUP_DIR | STOCK_USER | STOCK_MGR | ACCOUNTANT | APPROVER | ACCOUNTING_MGR | FIN_ADMIN |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Penjualan | quotation.manage | Y | Y | |  | |  | | | | | | |
-| | sales_order.create / submit | Y | Y | |  | |  | | | | | | |
-| | sales_order.close | | Y | |  | |  | | | | | | |
-| | price.override | | Y | |  | |  | | | | | | |
-| | credit_limit.override | | Y | |  | |  | | | | Y | | |
-| | delivery_note.submit | | | |  | |  | Y | Y | | | | |
-| | sales_return.submit | | Y | |  | |  | | Y | | | | |
-| Pembelian | material_request.create | Y | Y | Y | Y | Y |  | Y | Y | | | | |
-| | material_request.approve (PROJECT_MANAGER, kolom DOC-18 §3.4) | | | |  | |  | | | | | | |
-| | supplier_quotation.manage | | | Y | Y | Y |  | | | | | | |
-| | purchase_order.create | | | Y | Y | Y |  | | | | | | |
-| | purchase_order.approve | | | | Y | Y |  | | | | | | |
-| | purchase_receipt.submit | | | Y | Y | |  | Y | Y | | | | |
-| | purchase_invoice.create | | | Y | Y | |  | | | Y | | | |
-| | direct_purchase.create | Y | | Y | Y | |  | Y | Y | | | | |
-| | direct_purchase.approve | | | |  | Y |  | | | | Y | | |
-| | Permission procurement baru (SPK, Voucher Pengeluaran, Material On-Site) | lihat DOC-18 §3.4 | | | | | | | | | | | |
-| Persediaan | stock_entry.create / submit | | | |  | |  | Y | Y | | | | |
-| | stock_transfer.intercompany | | | |  | |  | | Y | | | | |
-| | stock_reconciliation.create | | | |  | |  | Y | Y | | | | |
-| | stock_reconciliation.verify | | | | | | | | Y | | | | |
-| | stock_reconciliation.approve | | | |  | |  | | | | Y | Y | |
-| | stock.backdate, stock.repost | | | |  | |  | | Y | | | | |
-| Pengaturan | ops_settings.manage | | | |  | |  | | | | | | Y |
+| Menu | Permission | SALES_USER | SALES_MGR | PURCH_USER | PURCH_SPV | PURCH_MGR | GROUP_DIR | STOCK_USER | STOCK_MGR | ACCOUNTANT | APPROVER | BU_APPROVER | ACCOUNTING_MGR | FIN_ADMIN |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Penjualan | quotation.manage | Y | Y | |  | |  | | | | | | | |
+| | sales_order.create / submit | Y | Y | |  | |  | | | | | | | |
+| | sales_order.close | | Y | |  | |  | | | | | | | |
+| | price.override | | Y | |  | |  | | | | | Y | | |
+| | credit_limit.override | | | |  | |  | | | | | Y | | |
+| | delivery_note.submit | | | |  | |  | Y | Y | | | | | |
+| | sales_return.submit | | Y | |  | |  | | Y | | | | | |
+| Pembelian | material_request.create | Y | Y | Y | Y | Y |  | Y | Y | | | Y | | |
+| | material_request.approve (PROJECT_MANAGER, kolom DOC-18 §3.4; departemen HO: DEPT_SUPERVISOR lalu DEPT_MANAGER) | | | |  | |  | | | | | | | |
+| | supplier_quotation.manage | | | Y | Y | Y |  | | | | | | | |
+| | purchase_order.create | | | Y | Y | Y |  | | | | | | | |
+| | purchase_order.approve | | | | Y | Y |  | | | | | | | |
+| | purchase_receipt.submit | | | Y | Y | |  | Y | Y | | | | | |
+| | purchase_invoice.create | | | Y | Y | |  | | | Y | | | | |
+| | direct_purchase.create | Y | | Y | Y | |  | Y | Y | | | Y | | |
+| | direct_purchase.approve (jenis biaya: juga DEPT_SUPERVISOR dan DEPT_MANAGER, DOC-18 §3.4) | | | |  | Y |  | | | | | Y (jenis biaya) | | |
+| | Permission procurement baru (SPK, Voucher Pengeluaran, Material On-Site) | lihat DOC-18 §3.4 | | | | | | | | | | | | |
+| | purchase_invoice.allocate_unit (`LOGISTICS_ADMIN`) | lihat DOC-18 §3.4 | | | | | | | | | | | | |
+| Persediaan | stock_entry.create / submit | | | |  | |  | Y | Y | | | | | |
+| | stock_entry.allocate_unit (`LOGISTICS_ADMIN`) | lihat DOC-18 §3.4 | | | | | | | | | | | | |
+| Pembelian | budget.view, budget.manage (`FINANCE_OFFICER`), budget.approve (`BU_APPROVER`, DBO), usulan | lihat DOC-18 §3.2 | | | | | | | | | | | | |
+| | stock_transfer.intercompany | | | |  | |  | | Y | | | | | |
+| | stock_reconciliation.create | | | |  | |  | Y | Y | | | | | |
+| | stock_reconciliation.verify | | | | | | | | Y | | | | | |
+| | stock_reconciliation.approve (tingkat tambahan: `CONTROLLER`) | | | |  | |  | | | | | | Y | |
+| | stock.backdate, stock.repost | | | |  | |  | | Y | | | | | |
+| Pengaturan | ops_settings.manage | | | |  | |  | | | | | | | Y |
+| | ops_settings.view | | | |  | Y |  | | | | | | | |
+
+**E.4.3 Penjualan unit properti:** 18 kode (**Usulan**, DOC-25 K53), ditambah `property_settings.view` dan `property_settings.manage` (**Usulan**, DOC-25 K76). Daftar dan matriksnya di FSD §3.2 dan §3.3.
 
 ### E.5 Kode permission master data dan baca dokumen (ditetapkan 8 Des 2026, menutup celah G-1)
 
 Sebelumnya hak master data diberikan **per role** tanpa kode permission, sehingga role kustom tidak bisa diberi hak master dan server harus mengecek nama role. Kode berikut mengikuti pola `objek.aksi`; **kode lama tidak diubah** (`master.manage` tetap berarti COA dan Cost Center). Sumber resmi: FSD §3.2 (definisi) dan §3.3 (matriks), DOC-19 §8.
 
-| Permission | Cakupan | Sensitif | ITEM_MGR | SALES_MASTER_MGR | PURCH_MASTER_MGR | STOCK_MGR | FIN_ADMIN | SALES_USER | PURCH_USER | STOCK_USER | ACCOUNTANT, APPROVER, CONTROLLER, AUDITOR |
+| Permission | Cakupan | Sensitif | ITEM_MGR | SALES_MASTER_MGR | PURCH_MASTER_MGR | STOCK_MGR | FIN_ADMIN | SALES_USER | PURCH_USER | STOCK_USER | ACCOUNTANT, APPROVER, BU_APPROVER, CONTROLLER, AUDITOR |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | `master_data.view` | Baca semua master operasional | Tidak | Y | Y | Y | Y | Y | Y | Y | Y | Y |
 | `item.manage` | Item, Item Group, Brand, UOM, Item Price, Batch | Tidak | Y | | | | | | | | |
@@ -545,7 +603,8 @@ Sebelumnya hak master data diberikan **per role** tanpa kode permission, sehingg
 | `supplier.draft` | Buat pemasok baru sebagai draft | Tidak | | | | | | | Y | | |
 | `purchase_price.manage` | Price List beli | Ya | | | Y | | | | | | |
 | `warehouse.manage` | Warehouse, Warehouse Type, Stock Entry Type, Item Reorder | Tidak | | | | Y | | | | | |
-| `finance_default.manage` | Item Default (akun), Party Account, Mode of Payment, template pajak, Payment Terms | Ya | | | | | Y | | | | |
+| `finance_default.manage` | Item Default (akun), Party Account, Mode of Payment, template pajak, Payment Terms; pengajuan tarif pajak (DOC-25 K75) | Ya | | | | | Y | | | | |
+| `expense_type.manage` | Jenis biaya; perubahan akun, bukti, dan syaratnya disetujui `ops_settings.approve` (DOC-25 K96) | Ya | | | | | Y | | | | |
 | `ops_document.view` | Baca semua dokumen operasional (SO, DN, MR, PO, PR, Stock Entry, opname) dalam scope | Tidak | | | | | Y | | | | Y |
 
 Sudah diterapkan ke FSD §3.2/§3.3, DOC-18 §3.3, DOC-19 §8, dan Workbook CFG-J. Katalog `PERMISSION` (ERD SA-0; katalog global yang disalin ke setiap database tenant, MT-09) adalah data, bukan struktur, sehingga ERD tidak berubah; seed katalog wajib memuat 11 kode baru dan disebarkan lewat runner sinkronisasi katalog.
@@ -562,9 +621,10 @@ Sudah diterapkan ke FSD §3.2/§3.3, DOC-18 §3.3, DOC-19 §8, dan Workbook CFG-
 | SOD-07 | `voucher.create` + `voucher.approve` pada satu user hanya bila SOD-01 aktif, dengan peringatan | Keuangan |
 | SOD-08 / SOD-09 | Pembuat jurnal rekening koran ≠ pemosting; penyiap rekonsiliasi ≠ penanda tangan | Kas & Bank |
 | SOD-10 | Pembuat Payment Entry ≠ pemverifikasi Payment Entry (R-33.7) | Keuangan |
+| SOD-11 – SOD-14 | Pengisi harga terendah atau HPP anggaran ≠ penyetuju proyek; pengaju perubahan harga, pembatalan, dan addendum ≠ penyetujunya; pengunggah bukti bayar ≠ penerimanya (SOD-14 **Usulan**) | Penjualan unit properti |
 | OPS-SOD-01–08 | Pengaju ≠ penyetuju untuk MR, PO, PI, belanja langsung, opname, harga/kredit SO, PR atas PO | Operasional |
 
-**Kombinasi role yang perlu diwaspadai** (peringatan saat penugasan, ditetapkan 8 Des 2026 di Workbook CFG-J04): `PURCHASE_MANAGER` + `STOCK_MANAGER` (dapat memesan sekaligus menerima dan memverifikasi opname), `ACCOUNTANT` + `APPROVER` (hanya bila SOD-01 aktif), `SALES_MANAGER` + `ACCOUNTANT` (dapat memberi harga khusus dan menerbitkan faktur), `FIN_ADMIN` + `ACCOUNTANT` (mengubah akun default sekaligus memposting); usulan 12 Des 2026: `FINANCE_OFFICER` + `ACCOUNTANT` (membayar sekaligus mencatat) dan `FINANCE_OFFICER` + `APPROVER` (hanya bila SOD-01 aktif). `FINANCE_OFFICER` juga memegang `ops_document.view` dan `master_data.view` (E.5).
+**Kombinasi role yang perlu diwaspadai** (peringatan saat penugasan, ditetapkan 8 Des 2026 di Workbook CFG-J04): `PURCHASE_MANAGER` + `STOCK_MANAGER` (dapat memesan sekaligus menerima dan memverifikasi opname), `ACCOUNTANT` + `APPROVER` (hanya bila SOD-01 aktif), `SALES_MANAGER` + `ACCOUNTANT` (dapat memberi harga khusus dan menerbitkan faktur), `FIN_ADMIN` + `ACCOUNTANT` (mengubah akun default sekaligus memposting); usulan 12 Des 2026: `FINANCE_OFFICER` + `ACCOUNTANT` (membayar sekaligus mencatat) dan `FINANCE_OFFICER` + `APPROVER` (hanya bila SOD-01 aktif); usulan 30 Des 2026 (DOC-25 K77): `BU_APPROVER` + `APPROVER` (menyetujui biaya lalu mengotorisasi pembayarannya) dan `BU_APPROVER` + `PROJECT_FINANCE` (mengisi harga terendah lalu menyetujui proyeknya, ditahan SOD-11). `FINANCE_OFFICER` juga memegang `ops_document.view` dan `master_data.view` (E.5).
 
 ### E.7 Scope data (record-level)
 
@@ -572,7 +632,7 @@ Sudah diterapkan ke FSD §3.2/§3.3, DOC-18 §3.3, DOC-19 §8, dan Workbook CFG-
 |---|---|---|---|
 | TENANT | `TENANT_ADMIN`, pengelola master | Seluruh tenant; master Grup berlaku untuk semua PT | ERPNext role tanpa User Permission |
 | COMPANY | Semua role transaksi | Hak transaksi hanya di PT yang ditugaskan; satu user boleh banyak PT | Odoo allowed companies; ERPNext User Permission Company; Accurate cabang |
-| ORG_UNIT | `GROUP_TREASURY`, `BU_HEAD`, `PROJECT_FINANCE`, FIN_ADMIN (fungsi organisasi) | Baca laporan node dan turunannya; transaksi tidak (kecuali rekonsiliasi bank Treasury) | Tidak ada padanan langsung |
+| ORG_UNIT | `GROUP_TREASURY`, `BU_HEAD`, `PROJECT_FINANCE`, FIN_ADMIN (fungsi organisasi) | Baca laporan node dan turunannya; transaksi tidak (kecuali rekonsiliasi bank Treasury, dan harga terendah unit properti oleh Finance proyek, DOC-25 K36) | Tidak ada padanan langsung |
 | Gudang per user (P1) | `STOCK_USER` | Transaksi stok hanya di gudang tertentu | ERPNext User Permission Warehouse; Accurate gudang per pengguna. **Belum ada entitasnya di ERD** (G-2) |
 | "Grup" di DOC-18/DOC-19 | Pengelola master | **Perlu konfirmasi** pemetaan ke `scope_type` TENANT (G-3) | — |
 
@@ -639,3 +699,34 @@ Sudah diterapkan ke FSD §3.2/§3.3, DOC-18 §3.3, DOC-19 §8, dan Workbook CFG-
 | 0.9 | 17 Desember 2026 | F-09 ditutup; role departemen; item checklist tutup buku hanya peringatan (DOC-14 §3.70). |
 | 0.9.1 | 17 Desember 2026 | Dokumen pendahulu SI tanpa pengecualian penjualan (DOC-14 §3.71). |
 | 0.9.2 | 19 Desember 2026 | Isolasi tenant: satu database per tenant + `erp_master` (DOC-25 K28; DOC-14 §3.79). Catatan katalog `PERMISSION` disalin ke setiap database tenant (MT-09). |
+| 0.9.3 | 25 Desember 2026 | §A.2: catatan layar penjualan unit properti (DOC-25 K30; DOC-14 §3.82). |
+| 0.9.4 | 26 Desember 2026 | §E.4.2 dan alur penjualan: Supervisor Lokasi dan DBO (DOC-25 K32; DOC-14 §3.84). |
+| 0.9.5 | 26 Desember 2026 | §A.2, §B.2, §D.1: SCR-46–SCR-48 tidak tampil saat go-live (DOC-25 K35; DOC-14 §3.85). |
+| 0.9.6 | 26 Desember 2026 | §E: scope ORG_UNIT, harga terendah unit properti oleh Finance proyek (DOC-25 K36; DOC-14 §3.86). |
+| 0.9.7 | 28 Desember 2026 | §E.4.2: permission `stock_entry.allocate_unit` (DOC-25 K44; DOC-14 §3.94). |
+| 0.9.8 | 28 Desember 2026 | §E.4: permission RAB (DOC-25 K47; DOC-14 §3.97). |
+| 0.9.9 | 28 Desember 2026 | Isi Approval Inbox: penjualan unit, RAB, dan saldo awal (DOC-25 K50; DOC-14 §3.100). |
+| 0.10 | 28 Desember 2026 | Enam layar penjualan unit: §A.2, §B.2, role `SALES_ADMIN` §E.2, matriks §E.3.1, §E.4.3, §E.6 (DOC-25 K53; DOC-14 §3.103). |
+| 0.10.1 | 28 Desember 2026 | §E.2 `GROUP_DIRECTOR`: harga unit di bawah HPP anggaran (DOC-25 K55; DOC-14 §3.105). |
+| 0.10.2 | 29 Desember 2026 | SCR-69: isian HPP anggaran; §E.4.3 dan §E.6 (DOC-25 K56; DOC-14 §3.106). |
+| 0.10.3 | 29 Desember 2026 | §D.3: jurnal pemakaian untuk proyek properti (DOC-25 K45; DOC-14 §3.107). |
+| 0.10.4 | 29 Desember 2026 | §E: `voucher.approve` untuk `CONTROLLER`, persetujuan tingkat 2 (DOC-25 K67; DOC-14 §3.123). |
+| 0.10.5 | 29 Desember 2026 | Project Budget (SCR-74) di menu Purchasing; `budget.view`; anggaran per project masuk lingkup (DOC-25 K72; DOC-14 §3.128). |
+| 0.10.6 | 29 Desember 2026 | Approval Rule (SCR-09) diganti Workflow (SCR-59); `workflow.*`; penyetuju departemen (DOC-25 K73; DOC-14 §3.129). |
+| 0.10.7 | 30 Desember 2026 | Operations Settings: `ops_settings.approve` untuk Finance Controller, dan pengaturan properti (DOC-25 K74; DOC-14 §3.130). |
+| 0.10.8 | 30 Desember 2026 | SCR-58: pengajuan tarif pajak lewat `finance_default.manage`, disetujui `ops_settings.approve` (DOC-25 K75; DOC-14 §3.131). |
+| 0.10.9 | 30 Desember 2026 | §A.1, §A.2: pintasan pengaturan di Sales, Purchasing, dan Inventory; §B.8, §E: akses pengaturan per pengelola (DOC-25 K76; DOC-14 §3.132). |
+| 0.10.10 | 30 Desember 2026 | §E.2–§E.6: role DBO `BU_APPROVER` dengan kolom sendiri; opname di atas CFG-ST08 ke `CONTROLLER` (DOC-25 K77; DOC-14 §3.133). |
+| 0.10.11 | 30 Desember 2026 | Period Closing (SCR-15): tutup tahun dan jurnal penutup, P1 (DOC-25 K78; DOC-14 §3.134). |
+| 0.10.12 | 30 Desember 2026 | B.7: tab Arus Kas di SCR-18 dan SCR-33 (DOC-25 K79; DOC-14 §3.135). |
+| 0.10.13 | 31 Desember 2026 | §E.2 `GROUP_DIRECTOR`: hak menyetujui harga di bawah HPP anggaran dihapus (DOC-25 K82; DOC-14 §3.138). |
+| 0.10.14 | 31 Desember 2026 | Belanja langsung: barang di atas batas yang sudah dibayar dengan alasan wajib (DOC-25 K85; DOC-14 §3.142). |
+| 0.10.15 | 31 Desember 2026 | SCR-56: DBO mengubah empat pengaturan properti; SCR-70: ganti nama dan pindah unit (DOC-25 K86; DOC-14 §3.143). |
+| 0.10.16 | 31 Desember 2026 | SCR-23: pengganti sementara (DOC-25 K87; DOC-14 §3.144). |
+| 0.10.17 | 31 Desember 2026 | SCR-70: tanda menunggak; SCR-72: batal karena menunggak (DOC-25 K88; DOC-14 §3.145). |
+| 0.10.18 | 31 Desember 2026 | SCR-69: titik impas (DOC-25 K89; DOC-14 §3.146). |
+| 0.10.19 | 31 Desember 2026 | SCR-68, SCR-70: perpanjang keep dan booking (DOC-25 K90; DOC-14 §3.147). |
+| 0.10.20 | 31 Desember 2026 | SCR-43 (data menurut jenis pemasok, NIK tertutup), SCR-70 (batas 80%), SCR-72 (DOC-25 K91; DOC-14 §3.148). |
+| 0.10.21 | 31 Desember 2026 | §E: Finance Controller menyetujui perubahan parameter grup dan kebijakan PT (DOC-25 K93; DOC-14 §3.150). |
+| 0.10.22 | 31 Desember 2026 | Disbursement Voucher (SCR-66) dan Expense Type (SCR-67) masuk menu, daftar fitur, dan matriks (DOC-25 K96; DOC-14 §3.153). |
+| 0.10.23 | 31 Desember 2026 | SCR-14: pembeli berjalan; SCR-57: tipe unit dan unit (DOC-25 K97; DOC-14 §3.154). |

@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| Status | **Sebagian.** Mutasi, valuasi, dan jurnal siap; persetujuan opname ditahan. Lihat tabel kesiapan di bawah |
-| Milestone | M13, M16. M13 butuh M3 (posting), M8 (kontrak integrasi), dan M12 (barang, gudang, akun default). M16 butuh M14, M15, dan M7 (checklist tutup buku) |
+| Status | **Sebagian.** Mutasi, valuasi, dan jurnal siap. Kolom pemeriksa opname, pembagian bahan ke unit, dan repost di periode tertutup belum lengkap. Lihat tabel kesiapan di bawah |
+| Milestone | M13, M16. M13 butuh M3 (posting), M8 (kontrak integrasi), dan M12 (barang, gudang, akun default). M16 butuh M14 dan M7 (checklist tutup buku). M15 dibangun setelah go-live (DOC-25 K35), jadi uji yang memakai Delivery Note ikut mundur ([terbuka 4](terbuka.md#2-ketergantungan-antar-milestone)) |
 | Cakupan | FD-38, FD-39, FD-40, FD-41 |
 | Kebutuhan | FR-ST-002 … (lihat tabel Kebutuhan) |
 | Selesai bila | **M13:** Stock Entry dan transfer project menghasilkan SLE + voucher dalam satu transaksi. **Nilai persediaan (Σ SLE) = saldo GL 1150 per PT/project** (DR-OPS-019). Uji konkurensi 50 pengeluaran paralel atas saldo 10 lulus (NFR-OPS-01).<br>**M16:** **Opname disetujui oleh pengguna berbeda dari penghitung** (OPS-SOD-05) dan selisih ke 5230. Saldo awal stok tidak ganda dengan saldo awal GL (BR-OPS-028). **Repost mundur tanggal konsisten**: hasil repost = hasil posting ulang berurutan, voucher penyesuaian idempotent, rekonsiliasi FR-IN-008 = 0. |
@@ -14,16 +14,19 @@
 
 | Bagian | Status | Catatan |
 |---|---|---|
-| A. Penerimaan lain, pemakaian, dan transfer dalam satu PT | Siap dibangun | Cegah stok negatif ikut dibangun di sini ([terbuka 5](terbuka.md#2-ketergantungan-antar-milestone)) |
-| A. Transfer antar-PT (P1) | **Ditahan** | Butuh Delivery Note (M15) dan Purchase Receipt (M14) ([terbuka 4](terbuka.md#2-ketergantungan-antar-milestone)) |
-| B. Opname: jadwal, lembar hitung, dan selisih | **Sebagian** | Tabelnya belum memuat snapshot, penghitung, dan alasan per baris ([terbuka 10, 11](terbuka.md#3-pertentangan-antar-dokumen), [terbuka 19](terbuka.md#4-yang-belum-ada-di-dokumen)) |
-| B. Verifikasi, persetujuan, dan posting opname serta Opening | **Sebagian** | Memakai modul workflow WFT-07; tabelnya belum masuk ERD ([terbuka 1](terbuka.md#1-keputusan-yang-memblokir)) |
+| A. Penerimaan lain, pemakaian, dan transfer dalam satu PT | Siap dibangun | Tanpa langkah persetujuan (OQ-WF-02 ditutup, DOC-25 K50). Cegah stok negatif ikut dibangun di sini ([terbuka 5](terbuka.md#2-ketergantungan-antar-milestone)) |
+| A. Bagi pemakaian bahan ke unit atau Kawasan (FR-ST-016) | **Sebagian** | Tabel dan aturannya ada. Belum tercantum di milestone mana pun dan butuh daftar unit ([terbuka 23](terbuka.md#2-ketergantungan-antar-milestone)) |
+| A. Jenis pemakaian proyek properti (1461) | Siap dibangun | Diputuskan tim proyek 31 Des 2026, terbuka untuk koreksi Accounting (DOC-25 K45, K98). Akunnya pengaturan di Stock Entry Type |
+| A. Transfer antar-PT (P1) | **Ditahan** | Butuh Delivery Note, yang layarnya dibangun setelah go-live ([terbuka 4](terbuka.md#2-ketergantungan-antar-milestone)) |
+| B. Opname: jadwal, lembar hitung, dan selisih | **Sebagian** | Tabelnya belum memuat snapshot, penghitung, dan alasan per baris ([terbuka 11](terbuka.md#3-pertentangan-antar-dokumen), [terbuka 19](terbuka.md#4-yang-belum-ada-di-dokumen)) |
+| B. Verifikasi, persetujuan, dan posting opname serta Opening | **Sebagian** | Alur WFT-07 dan tabel `WORKFLOW_*` sudah ada (DOC-06 §5.4A). Kolom pemeriksa dan penyetuju di `STOCK_RECONCILIATION` belum ada ([terbuka 19](terbuka.md#4-yang-belum-ada-di-dokumen)) |
 | C. Valuasi rata-rata bergerak, kartu stok, dan saldo stok | Siap dibangun | Kunci item + gudang + project seragam di semua dokumen |
 | C. Repost transaksi mundur tanggal | **Sebagian** | Perlakuan periode tertutup belum jelas ([terbuka 20](terbuka.md#4-yang-belum-ada-di-dokumen)) |
 | C. Laporan nilai persediaan vs GL | Siap dibangun | Dibutuhkan sejak M13 ([terbuka 5](terbuka.md#2-ketergantungan-antar-milestone)) |
 | D. Integrasi dokumen operasional ke GL | Siap dibangun | M13 mengerjakan jalur posting dan jurnal Stock Entry. Jurnal tiap dokumen lain ikut modul dokumennya |
+| Stok gym | Tidak dibangun untuk go-live | Tetap di sistem GFC sampai ringkasan kasir harian siap (DOC-25 K43, [terbuka 24](terbuka.md#2-ketergantungan-antar-milestone)) |
 
-**Di luar modul ini:** master barang, gudang, dan alasan penyesuaian (M12, [master-data](../master-data/spec.md)); Purchase Receipt dan Material Request (M14, [pembelian](../pembelian/spec.md)); Delivery Note dan retur jual (M15, [penjualan](../penjualan/spec.md)); jurnal antar-PT berpasangan (FD-30, [voucher](../voucher/spec.md)); kontrak integrasi dan monitornya (M8, [integrasi](../integrasi/spec.md)); checklist tutup buku (M7, [tutup-buku](../tutup-buku/spec.md)); opname progres SPK (M17, [spk-pengeluaran](../spk-pengeluaran/spec.md)), yang bukan opname stok.
+**Di luar modul ini:** master barang, gudang, dan alasan penyesuaian (M12, [master-data](../master-data/spec.md)); Purchase Receipt dan Material Request (M14, [pembelian](../pembelian/spec.md)); Delivery Note dan retur jual (M15, setelah go-live, [penjualan](../penjualan/spec.md)); pembagian upah, kontraktor, dan alat ke unit ([spk-pengeluaran](../spk-pengeluaran/spec.md)); biaya awal unit saat cut-over (FR-MD-010, [tutup-buku](../tutup-buku/spec.md)); daftar unit ([penjualan-unit](../penjualan-unit/spec.md)); jurnal antar-PT berpasangan (FD-30, [voucher](../voucher/spec.md)); kontrak integrasi dan monitornya (M8, [integrasi](../integrasi/spec.md)); checklist tutup buku (M7, [tutup-buku](../tutup-buku/spec.md)); opname progres SPK (M17, [spk-pengeluaran](../spk-pengeluaran/spec.md)), yang bukan opname stok.
 
 ## Kebutuhan
 
@@ -36,13 +39,14 @@
 | FR-ST-006 | P0 | Transfer intra-PT beda project (termasuk **transfer project dalam gudang yang sama**, karena saldo dipisah per project, BR-OPS-004) memakai 1190 agar seimbang per project (BR-017). |
 | FR-ST-007 | P1 | Transfer antar-PT berpasangan (D-OPS-09): Stock Entry Type "Transfer antar-PT" adalah pintasan UI yang membentuk pasangan Delivery Note di PT asal dan Purchase Receipt di PT tujuan dalam satu transaksi (QD-OPS-04, DOC-20 DR-OPS-023), senilai harga pokok, jurnal 1130/2140 lewat FD-30, diposting otomatis tanpa persetujuan PT tujuan (D-ORG-18); pembatalan membalik keduanya. [⚠4](terbuka.md#2-ketergantungan-antar-milestone) |
 | FR-ST-008 | P2 | Transfer dua langkah lewat gudang transit (kirim, lalu terima) untuk jarak jauh. [⚠6](terbuka.md#2-ketergantungan-antar-milestone) [⚠21](terbuka.md#4-yang-belum-ada-di-dokumen) |
-| FR-ST-009 | P0 | STOCK_RECONCILIATION (opname): snapshot qty sistem, input qty hitung, selisih qty/nilai, alasan (STOCK_ADJUSTMENT_REASON) wajib bila ada selisih, persetujuan `stock_reconciliation.approve` oleh selain penghitung (OPS-SOD-05). **Diputuskan 16 Des 2026:** penghitung = petugas gudang, verifikasi hitung = kepala gudang (tanpa posting), penyetuju dan posting = **Manager Accounting**; role `ACCOUNTING_MANAGER` (`stock_reconciliation.approve`), verifikasi kepala gudang `stock_reconciliation.verify` (DOC-25 TA-07b, DOC-24 WFT-07). [⚠1](terbuka.md#1-keputusan-yang-memblokir) |
+| FR-ST-009 | P0 | STOCK_RECONCILIATION (opname): snapshot qty sistem, input qty hitung, selisih qty/nilai, alasan (STOCK_ADJUSTMENT_REASON) wajib bila ada selisih, persetujuan `stock_reconciliation.approve` oleh selain penghitung (OPS-SOD-05). **Diputuskan 16 Des 2026:** penghitung = petugas gudang, verifikasi hitung = kepala gudang (tanpa posting), penyetuju dan posting = **Manager Accounting**; role `ACCOUNTING_MANAGER` (`stock_reconciliation.approve`), verifikasi kepala gudang `stock_reconciliation.verify` (DOC-25 TA-07b, DOC-24 WFT-07). |
 | FR-ST-010 | P1 | Pembekuan gudang selama opname (CFG-ST05), lembar hitung (cetak/ekspor), hitung buta (qty sistem disembunyikan dari penghitung). |
 | FR-ST-011 | P0 | Pencegahan stok negatif (CFG-ST02 = Tidak) pada tanggal posting dan pada setiap tanggal sesudahnya (transaksi mundur tanggal tidak boleh membuat saldo masa depan negatif). [⚠5](terbuka.md#2-ketergantungan-antar-milestone) |
 | FR-ST-012 | P1 | Batch dan kedaluwarsa (BATCH, MD-070): wajib untuk barang ber-batch; peringatan/blokir kedaluwarsa (CFG-ST06). [⚠6](terbuka.md#2-ketergantungan-antar-milestone) |
 | FR-ST-013 | P1 | Pesan ulang otomatis (ITEM_REORDER) membentuk MR Draft per gudang (§5.7). [⚠6](terbuka.md#2-ketergantungan-antar-milestone) |
 | FR-ST-014 | P1 | Gudang barang pinjaman (handuk, kunci loker) sebagai gudang khusus; pemakaian/kerusakan lewat Stock Entry. [⚠6](terbuka.md#2-ketergantungan-antar-milestone) |
 | FR-ST-015 | P2 | Nomor seri (SERIAL_NO) untuk barang bernilai: qty per serial = 1, status dan lokasi terkini. [⚠6](terbuka.md#2-ketergantungan-antar-milestone) [⚠21](terbuka.md#4-yang-belum-ada-di-dokumen) |
+| FR-ST-016 | P0 | Pembagian pemakaian bahan bangunan ke unit (28 Des 2026, DOC-25 K44). Setiap baris Stock Entry Pemakaian pada project properti dibagi ke satu atau beberapa PROPERTY_UNIT, atau ke Kawasan, dalam STOCK_ENTRY_ITEM_ALLOCATION: qty, pengisi, waktu, dan alasan bila diubah. Nilainya dihitung dari nilai buku stok, tidak diketik. Boleh diisi setelah dokumen Submitted, dan perubahannya tidak menyentuh stok maupun jurnal. Unit pada Purchase Receipt hanya rencana dan menjadi isian awal pembagian. Barang yang langsung dipakai dapat diterima dan dicatat pemakaiannya dalam satu langkah; dokumennya tetap dua. [⚠23](terbuka.md#2-ketergantungan-antar-milestone) |
 | FR-MD-006 | P0 | Saldo awal stok diimpor sebagai STOCK_RECONCILIATION jenis Opening per gudang (qty, nilai/rate, batch), membentuk jurnal D 1150 / K 3900 Saldo awal sementara (FD-13 R-13.3; 3900 wajib nol setelah cut-over). Akun 1150 tidak boleh diisi lewat impor saldo awal GL agar tidak ganda (BR-OPS-028). [⚠5](terbuka.md#2-ketergantungan-antar-milestone) |
 | FR-IN-001 | P0 | Valuasi rata-rata bergerak per kunci valuasi (BR-OPS-004): rate baru = (nilai lama + nilai masuk) / (qty lama + qty masuk); pengeluaran memakai rate berjalan. |
 | FR-IN-002 | P1 | FIFO per barang (D-OPS-04) memakai STOCK_VALUATION_LAYER; metode dikunci setelah transaksi pertama (OPS-VAL-003). |
@@ -71,13 +75,14 @@
 |---|---|---|
 | `stock_entry.create` | Membuat Stock Entry intra-PT, termasuk transfer project | `STOCK_USER`, `STOCK_MANAGER` |
 | `stock_entry.submit` | Submit Stock Entry intra-PT, termasuk transfer project | `STOCK_USER`, `STOCK_MANAGER` |
+| `stock_entry.allocate_unit` | Membagi pemakaian bahan bangunan ke unit properti atau Kawasan, tanpa mengubah stok (DOC-25 K44) | `LOGISTICS_ADMIN` |
 | `stock_transfer.intercompany` | Submit transfer barang antar-PT | `STOCK_MANAGER` |
 | `stock_reconciliation.create` | Input hitung opname | `STOCK_USER`, `STOCK_MANAGER` [⚠8](terbuka.md#3-pertentangan-antar-dokumen) |
 | `stock_reconciliation.verify` | Verifikasi hitung (kepala gudang, tanpa posting) | `STOCK_MANAGER` |
-| `stock_reconciliation.approve` | Menyetujui dan memposting opname | `APPROVER`, `ACCOUNTING_MANAGER` |
+| `stock_reconciliation.approve` | Menyetujui dan memposting opname | `ACCOUNTING_MANAGER`; `CONTROLLER` hanya untuk tingkat tambahan di atas CFG-ST08 (DOC-25 K77) |
 | `stock.backdate` | Submit transaksi stok lebih mundur dari CFG-ST07 | `STOCK_MANAGER` |
 | `stock.repost` | Menjalankan ulang repost valuasi secara manual | `STOCK_MANAGER` |
-| `report.view` | Menjalankan laporan dan drill-down | `FIN_ADMIN`, `ACCOUNTANT`, `APPROVER`, `CONTROLLER`, `AUDITOR`, `GROUP_TREASURY`, `BU_HEAD`, `PROJECT_FINANCE` |
+| `report.view` | Menjalankan laporan dan drill-down | `FIN_ADMIN`, `ACCOUNTANT`, `APPROVER`, `CONTROLLER`, `AUDITOR`, `GROUP_TREASURY`, `BU_HEAD`, `PROJECT_FINANCE`, `BU_APPROVER` |
 
 Server memeriksa **permission**, bukan nama role.
 
@@ -87,7 +92,7 @@ Server memeriksa **permission**, bukan nama role.
 
 _FD-38_
 
-**Referensi:** FR-ST-001–FR-ST-008, FR-ST-011, FR-ST-014 (DOC-18 §6.4), DOC-18 §5.6, BR-OPS-004, BR-OPS-007, BR-OPS-018, BR-OPS-019, BR-OPS-021, D-OPS-09, D-ORG-18, FD-30. Acuan perilaku: ERPNext *Stock Entry* (Material Receipt, Material Issue, Material Transfer) dan *inter-company* Delivery Note ↔ Purchase Receipt.
+**Referensi:** FR-ST-001–FR-ST-008, FR-ST-011, FR-ST-014, FR-ST-016 (DOC-18 §6.4), DOC-18 §5.6, BR-OPS-004, BR-OPS-007, BR-OPS-018, BR-OPS-019, BR-OPS-021, D-OPS-09, D-ORG-18, FD-30. Acuan perilaku: ERPNext *Stock Entry* (Material Receipt, Material Issue, Material Transfer) dan *inter-company* Delivery Note ↔ Purchase Receipt.
 
 **Tujuan:** mencatat mutasi stok di luar jual-beli (penerimaan lain, pemakaian, transfer antar-gudang, transfer antar-project, dan transfer antar-PT) sehingga buku stok per kunci item + gudang + project dan GL 1150 per project selalu sama.
 
@@ -100,7 +105,7 @@ _FD-38_
 | Jenis | Perilaku stok | Jurnal |
 |---|---|---|
 | Penerimaan lain (Material Receipt) | Stok masuk pada rate yang diinput | D 1150 · K akun lawan Stock Entry Type (default 5230 dengan alasan) |
-| Pemakaian (Material Issue) | Stok keluar pada rate rata-rata bergerak | D beban Item Default/Stock Entry Type (5210 operasional / 5110 proyek) · K 1150 |
+| Pemakaian (Material Issue) | Stok keluar pada rate rata-rata bergerak | D beban Item Default/Stock Entry Type (5210 operasional / 5110 proyek; 1461 pembangunan unit yang dijual, **Usulan** K45) · K 1150 |
 | Transfer antar-gudang, project sama | Kunci gudang asal berkurang, gudang tujuan bertambah | Tidak ada, kecuali akun persediaan gudang berbeda: D 1150 (tujuan) · K 1150 (asal) |
 | Transfer antar-project (boleh dalam gudang yang sama) | Kunci project asal berkurang, project tujuan bertambah | Project asal D 1190 · K 1150; project tujuan D 1150 · K 1190 |
 | Transfer antar-PT (P1, pintasan) | Membentuk pasangan DN di PT asal dan PR di PT tujuan | PT asal D 1130 (PT lawan) · K 1150; PT tujuan D 1150 · K 2140 (PT lawan), lewat FD-30 |
@@ -122,6 +127,10 @@ _FD-38_
 | R-38.9 | Gudang yang sedang dibekukan karena opname menolak Stock Entry (CFG-ST05, OPS-VAL-032). |
 | R-38.10 | Gudang barang pinjaman (mis. `A1-PINJAMAN`) diperlakukan sebagai gudang biasa; kerusakan atau kehilangan dicatat sebagai Stock Entry Pemakaian dengan alasan (FR-ST-014). Transfer dua langkah lewat gudang transit di luar baseline (FR-ST-008, P2). |
 | R-38.11 | Cancel membuat SLE pembalik dan reversal voucher (termasuk pasangan antar-PT) hanya dalam periode terbuka (BR-OPS-013, OPS-VAL-026). |
+| R-38.12 | Baris Pemakaian di project properti punya tombol **Bagi ke unit** (`stock_entry.allocate_unit`, default `LOGISTICS_ADMIN`). Layar menampilkan qty baris, qty yang belum dibagi, dan pilihan unit atau Kawasan. Isian awal diambil dari rencana unit di Purchase Receipt bila ada. Pembagian boleh dilakukan setelah Submitted dan tidak mengubah stok maupun voucher (FR-ST-016, OPS-VAL-048). |
+| R-38.13 | Mengubah pembagian wajib alasan; pembagian lama tetap terlihat di riwayat. Daftar "belum dibagi" tersedia per project dan dipakai CL-13. |
+| R-38.14 | **Terima lalu langsung pakai:** pengguna yang memegang hak penerimaan dan pemakaian dapat membuat Purchase Receipt dan Stock Entry Pemakaian dalam satu langkah. Keduanya tetap dokumen terpisah. |
+| R-38.15 | **Usulan, menunggu Accounting (DOC-25 K45):** Stock Entry Type memisahkan *Pemakaian proyek properti* (akun lawan 1461) dan *Pemakaian operasional* (5210). Di project properti jenis pertama terisi otomatis; menggantinya memunculkan peringatan. Akun Stock Entry Type didahulukan daripada Item Default (R-38.2), sehingga barang yang sama dapat masuk persediaan atau beban menurut pemakaiannya. |
 
 **Validasi:** OPS-VAL-007, 015–017, 028–033, 037; ACC-VAL-033, ACC-VAL-034.
 
@@ -167,7 +176,7 @@ _FD-39_
 | R-39.3 | Selisih dibukukan ke 5230 Selisih dan penyesuaian persediaan, atau ke akun yang terkait alasan bila diatur (BR-OPS-020). Nilai selisih memakai rate valuasi kunci item + gudang + project pada jam snapshot. |
 | R-39.4 | Selama gudang dibekukan (CFG-ST05), DN, PR, Stock Entry, dan dokumen stok lain ke gudang tersebut ditolak (OPS-VAL-032). Pembekuan dibuka otomatis saat opname disetujui atau dibatalkan. |
 | R-39.5 | **Asumsi (perlu konfirmasi Stock Manager):** bila pembekuan tidak aktif, transaksi stok yang tercatat setelah jam snapshot tetapi sebelum persetujuan diperhitungkan sistem (selisih dihitung terhadap qty pada jam snapshot) agar selisih tidak ganda. [⚠22](terbuka.md#4-yang-belum-ada-di-dokumen) |
-| R-39.6 | Ambang nilai selisih yang butuh persetujuan `APPROVER` tambahan (CFG-ST08) diisi user dan boleh kosong (DOC-25 K17); bila kosong, cukup satu penyetuju. `APPROVER` memegang `stock_reconciliation.approve` hanya untuk tingkat tambahan itu. **Diputuskan 16 Des 2026:** penyetuju tingkat pertama = **Manager Accounting**; kepala gudang (`STOCK_MANAGER`) memverifikasi hitung tanpa posting; CFG-ST08 menjadi ambang eskalasi. Role = `ACCOUNTING_MANAGER`; kepala gudang memegang `stock_reconciliation.verify` (DOC-25 TA-07b, DOC-24 WFT-07). |
+| R-39.6 | Ambang nilai selisih yang butuh persetujuan tambahan (CFG-ST08) dikosongkan dulu dan diisi setelah opname pertama (K98); selama kosong, cukup satu penyetuju. Tingkat tambahan itu disetujui `CONTROLLER` (30 Des 2026, DOC-25 K77; tanpa Direksi, K98), yang memegang `stock_reconciliation.approve` hanya untuk itu. **Diputuskan 16 Des 2026:** penyetuju tingkat pertama = **Manager Accounting**; kepala gudang (`STOCK_MANAGER`) memverifikasi hitung tanpa posting; CFG-ST08 menjadi ambang eskalasi. Role = `ACCOUNTING_MANAGER`; kepala gudang memegang `stock_reconciliation.verify` (DOC-25 TA-07b, DOC-24 WFT-07). |
 | R-39.7 | Saldo awal persediaan hanya lewat Stock Reconciliation jenis Opening dengan jurnal D 1150 / K 3900; impor saldo awal GL (FD-13) tidak boleh memuat akun 1150 (BR-OPS-028). Saldo 3900 wajib nol setelah cut-over dan diperiksa CL-05 pada tutup periode pertama (peringatan, tidak menahan; CFG-I05, masih rekomendasi). |
 | R-39.8 | **Asumsi:** Opening hanya diizinkan untuk kunci item + gudang + project yang belum memiliki transaksi stok; koreksi setelah ada transaksi memakai opname biasa. [⚠22](terbuka.md#4-yang-belum-ada-di-dokumen) |
 | R-39.9 | Opname yang sudah disetujui tidak dapat diubah (OPS-VAL-027); koreksi lewat opname baru atau Cancel dalam periode terbuka (BR-OPS-013). |
@@ -239,7 +248,7 @@ _FD-41_
 
 **Tujuan:** memastikan setiap dokumen operasional bernilai membentuk voucher GL yang benar, seimbang per project, dan idempotent dalam transaksi yang sama dengan buku stok, sehingga saldo persediaan, penampung 2150/2155, piutang, dan utang di GL selalu sama dengan modul operasional.
 
-**Layar dan aktor:** tidak ada layar baru. Pratinjau jurnal tampil di tab "Jurnal" setiap dokumen (SCR-37–SCR-39, SCR-48, SCR-51–SCR-54) dan identik dengan hasil posting (koreksi K-06). Pesan integrasi dipantau di Integration Monitor (SCR-21) dan direkonsiliasi di SCR-22 oleh `CONTROLLER` (`integration.reconcile`, §3.3); posting berjalan sebagai proses sistem dengan pembuat voucher = pengguna yang men-submit/menyetujui dokumen. Parameter yang memengaruhi jurnal (CFG-SL07, CFG-PU08, CFG-ST03, CFG-ST04) diatur di SCR-56 (FD-34).
+**Layar dan aktor:** tidak ada layar baru. Pratinjau jurnal tampil di tab "Jurnal" setiap dokumen (SCR-37–SCR-39, SCR-48, SCR-51–SCR-54) dan identik dengan hasil posting (koreksi K-06). Pesan integrasi dipantau di Integration Monitor (SCR-21) dan direkonsiliasi di SCR-22 oleh `CONTROLLER` (`integration.reconcile`, §3.3); posting berjalan sebagai proses sistem dengan pembuat voucher = pengguna yang men-submit/menyetujui dokumen. Parameter yang memengaruhi jurnal (CFG-PU08 dan CFG-ST04, serta CFG-SL07 setelah go-live) diatur di SCR-56 dan perubahannya disetujui `CONTROLLER` (R-34.18). CFG-ST03 adalah aturan tetap: persediaan selalu perpetual.
 
 **Alur posting:**
 
@@ -265,8 +274,9 @@ _FD-41_
 | PR NON_STOCK / aset < ambang (CFG-PU08 = Ya) | Submit | D beban · K 2150 | FD-36 |
 | PR retur | Submit | D 2150 · K 1150 (rate PR asal) | FD-36 |
 | Purchase Invoice atas PR / tanpa PR / retur | Verifikasi-submit | D 2150 atau 2155 (atau beban) · D 1140 · K 2110; retur D 2110 · K 2150 · K 1140 | FD-33, FD-36 |
-| PI Belanja Langsung | Disetujui | D 1150/beban · D 1140 · K 1111 atau K 2160 | FD-37 |
-| Payment Entry terima / bayar / penggantian / uang muka | Submit + approval FD-09 | D 1112.nn · K 1120; D 2110 · K 1112.nn; D 2160 · K 1112.nn; uang muka pelanggan 2120 (dan 2130 bila PT PKP) / kontraktor 1161 | FD-33, FD-37 |
+| PI Belanja Langsung | Disetujui | D 1150/beban · D 1140 · K 1111, K 2160, atau K 2110 (transfer) | FD-37 |
+| Payment Entry terima / bayar / penggantian / uang muka | Submit + approval FD-09 | D 1112.nn · K 1120; D 2110 · K 1112.nn; D 2160 · K 1112.nn; uang muka pelanggan 2123 (dan 2130 bila PT PKP) / kontraktor 1161 | FD-33, FD-37 |
+| Voucher Pengeluaran yang biayanya dibagi | Otorisasi terakhir | Ke PT lain: D 1130 · K biaya, dan D biaya · K 2140. Ke project lain: D 1190 · K biaya, dan D biaya · K 1190 | FD-43 |
 | Stock Entry penerimaan lain / pemakaian | Submit | D 1150 · K akun lawan (default 5230); D beban · K 1150 | FD-38 |
 | Transfer intra-PT beda project | Submit | Project asal D 1190 · K 1150; project tujuan D 1150 · K 1190 | FD-38 |
 | Transfer antar-PT (pasangan DN ↔ PR) | Submit | PT asal D 1130 · K 1150; PT tujuan D 1150 · K 2140 | FD-38, FD-30 |
@@ -320,6 +330,7 @@ Pesan selalu tampil sebagai kode + teks, lewat kunci terjemahan. Tanda — berar
 | OPS-VAL-032 | Opname: alasan selisih wajib; gudang sedang dibekukan menolak transaksi lain; qty hitung ≥ 0 | — |
 | OPS-VAL-033 | Akun persediaan, HPP, beban, pendapatan, atau penampung tidak ditemukan di semua tingkat default | — |
 | OPS-VAL-037 | Posting GL ditolak Accounting; dokumen tetap Draft, kode ACC-VAL asal ditampilkan | — |
+| OPS-VAL-048 | Jumlah qty pembagian melebihi qty pemakaian barisnya, unit bukan milik PT dan project pemakaian itu, atau alasan kosong saat pembagian diubah (28 Des 2026, DOC-25 K44) | — |
 
 ## Kriteria uji
 
@@ -341,7 +352,7 @@ Pesan selalu tampil sebagai kode + teks, lewat kunci terjemahan. Tanda — berar
 | AC-ST-007b | FR-ST-007, P1 | Given gudang tujuan bukan milik PT tujuan atau project tidak ditugaskan ke PT tujuan, then ditolak (OPS-VAL-029); given dokumen dibatalkan, then kedua sisi dibalik bersama. |
 | AC-ST-009a | FR-ST-009, P0 | Given sistem 100, hitung 97 @ Rp 3.200, alasan "Hilang", when disetujui, then D 5230 / K 1150 Rp 9.600. |
 | AC-ST-009b | FR-ST-009, P0 | Given selisih tanpa alasan, then ditolak (OPS-VAL-032); given penghitung menyetujui sendiri, then ditolak (ACC-VAL-013, OPS-SOD-05). [⚠11](terbuka.md#3-pertentangan-antar-dokumen) |
-| AC-ST-009c (16 Des 2026) | FR-ST-009, P0 | Given hitung diajukan petugas gudang, when kepala gudang (`stock_reconciliation.verify`) memverifikasi, then status Pending Approval dan belum ada jurnal; when Manager Accounting (`ACCOUNTING_MANAGER`) menyetujui, then jurnal terposting; given selisih > CFG-ST08, then menunggu APPROVER (DOC-24 WFT-07). [⚠12](terbuka.md#3-pertentangan-antar-dokumen) |
+| AC-ST-009c (16 Des 2026) | FR-ST-009, P0 | Given hitung diajukan petugas gudang, when kepala gudang (`stock_reconciliation.verify`) memverifikasi, then status Pending Approval dan belum ada jurnal; when Manager Accounting (`ACCOUNTING_MANAGER`) menyetujui, then jurnal terposting; given selisih > CFG-ST08, then menunggu CONTROLLER (DOC-24 WFT-07, DOC-25 K77). |
 | AC-ST-010a | FR-ST-010, P1 | Given gudang `A1-UTAMA` dibekukan (CFG-ST05), when DN ke gudang itu di-submit, then ditolak (OPS-VAL-032). |
 | AC-ST-010b | FR-ST-010, P1 | Given hitung buta aktif, when penghitung membuka lembar hitung, then kolom qty sistem tidak tampil. |
 | AC-ST-011a | FR-ST-011, P0 | Given saldo 10 pada 5 Des dan DN 8 pada 6 Des, when pemakaian 5 bertanggal 4 Des di-submit, then ditolak (OPS-VAL-017) karena saldo 6 Des menjadi −3. |
@@ -352,6 +363,9 @@ Pesan selalu tampil sebagai kode + teks, lewat kunci terjemahan. Tanda — berar
 | AC-ST-013b | FR-ST-013, P1 | Given MR terbuka untuk item dan gudang yang sama sudah ada, when job berjalan lagi, then tidak ada MR baru. |
 | AC-ST-014a | FR-ST-014, P1 | Given 5 handuk rusak di `A1-PINJAMAN`, when Stock Entry Pemakaian alasan "Rusak" di-submit, then stok berkurang 5 dan beban tercatat ke project A1. |
 | AC-ST-014b | FR-ST-014, P1 | Given saldo `A1-PINJAMAN`, when laporan saldo stok dibuka, then gudang tampil terpisah dari gudang dagang. |
+| AC-ST-016a | FR-ST-016, P0 | Given pemakaian semen 100 sak @ Rp 60.000 sudah Submitted, when saya membagi 60 ke unit A1 dan 40 ke unit A2, then biaya bahan A1 bertambah Rp 3.600.000 dan A2 Rp 2.400.000, sedangkan stok dan voucher tidak berubah. |
+| AC-ST-016b | FR-ST-016, P0 | Given pembagian itu, when saya memindahkan 10 sak dari A1 ke A2 tanpa alasan, then ditolak OPS-VAL-048; when alasan diisi, then pembagian berubah dan yang lama tetap terlihat di riwayat. |
+| AC-ST-016c | FR-ST-016, P0 | Given masih ada pemakaian yang belum dibagi, when checklist tutup buku dijalankan, then CL-13 menampilkan peringatan dan daftarnya, dan periode tetap dapat ditutup. |
 | AC-IN-001a | FR-IN-001, P0 | Given saldo 100 @ Rp 3.000, when masuk 50 @ Rp 3.600, then rate menjadi Rp 3.200 dan DN 60 bernilai Rp 192.000. |
 | AC-IN-001b | FR-IN-001, P0 | Given `MNM-0001` di `C1A-UTAMA` punya saldo project C1 @ Rp 3.200 dan project C2 @ Rp 3.500, when DN project C2, then rate yang dipakai Rp 3.500. |
 | AC-IN-002a | FR-IN-002, P1 | Given layer 100 @ 3.000 dan 50 @ 3.600, when keluar 120, then HPP = 100 × 3.000 + 20 × 3.600 = Rp 372.000. |
@@ -384,7 +398,7 @@ Belum punya kriteria uji di DOC-03: FR-ST-008, FR-ST-015. [⚠21](terbuka.md#4-y
 | Kode | Aturan |
 |---|---|
 | BR-017 | Setiap voucher harus seimbang **per project**. Selisih antar-project hanya boleh lewat akun Rekening antar-project yang saldonya nol di tingkat PT. |
-| BR-019 | Scope ORG_UNIT memberi hak baca laporan saja. Hak transaksi tetap per Company. Pengecualian: (a) rekonsiliasi bank di scope Organisasi (BR-021); (b) langkah persetujuan DBO atas BU atau project yang dipegangnya (D-ORG-19). Mekanisme sistem untuk (b): modul workflow DOC-24 (OQ-WF-01 ditutup 17 Des 2026, DOC-25 K5). |
+| BR-019 | Scope ORG_UNIT memberi hak baca laporan saja. Hak transaksi tetap per Company. Pengecualian: (a) rekonsiliasi bank di scope Organisasi (BR-021); (b) DBO (`BU_APPROVER`) menyetujui, serta mengajukan Purchase Request, pengeluaran, dan diskon, untuk BU atau project yang dipegangnya (D-ORG-19, DOC-25 K77). Pengganti sementaranya memegang hak yang sama sampai tanggal berakhirnya, tetapi pengajuannya sendiri tidak disetujui otomatis (DOC-25 K87). Mekanisme sistem untuk (b): modul workflow DOC-24 (OQ-WF-01 ditutup 17 Des 2026, DOC-25 K5). |
 | BR-020 | Laporan Project ke atas diberi label "laporan manajemen" sampai eliminasi antar-PT tersedia. |
 | BR-OPS-004 | **Ditetapkan (7 Des 2026):** kunci saldo dan valuasi stok = **item + gudang + project**; batch/serial dilacak sebagai rincian di dalam kunci itu (bukan bagian kunci valuasi). STOCK_BALANCE, STOCK_LEDGER_ENTRY, dan STOCK_VALUATION_LAYER memakai kunci `(item_id, warehouse_id, project_id)` (DOC-20 D-OPS-DM-12); rata-rata bergerak dihitung per kombinasi itu. Perpindahan antar-project dalam gudang yang sama = Stock Entry transfer project dengan 1190 (FR-ST-006). Tujuannya agar saldo 1150 per project tidak negatif dan sama dengan buku stok (OQ-OPS-13 ditutup). |
 | BR-OPS-005 | Valuasi default rata-rata bergerak (CFG-ST01); FIFO per barang bila dipilih sebelum transaksi pertama. |
@@ -398,9 +412,11 @@ Belum punya kriteria uji di DOC-03: FR-ST-008, FR-ST-015. [⚠21](terbuka.md#4-y
 | BR-OPS-020 | Opname dan penyesuaian membukukan selisih ke 5230 (atau akun dari STOCK_ADJUSTMENT_REASON). |
 | BR-OPS-021 | Transaksi stok bertanggal masa depan ditolak; mundur lebih dari CFG-ST07 hari butuh `stock.backdate`; transaksi mundur memicu repost. |
 | BR-OPS-022 | Repost tidak mengubah GL lama; selisih dibukukan sebagai jurnal penyesuaian baru. Repost yang mengenai periode tertutup dihentikan dan dilaporkan ke Controller. |
-| BR-OPS-026 | Status dokumen: `docstatus` Draft / Submitted / Cancelled; status turunan dihitung sistem (tabel di bawah). [⚠12](terbuka.md#3-pertentangan-antar-dokumen) |
+| BR-OPS-026 | Status dokumen: `docstatus` Draft / Submitted / Cancelled; status turunan dihitung sistem (tabel di bawah). |
 | BR-OPS-028 | Saldo awal persediaan hanya lewat Stock Reconciliation Opening (D 1150 / K 3900); impor saldo awal GL (FD-13) tidak boleh berisi akun persediaan; saldo 3900 wajib nol setelah cut-over. |
-| BR-OPS-031 | **Diputuskan 16 Des 2026 (DOC-25 TA-08, OQ-PRC-01 ditutup):** Voucher Pengeluaran adalah pengecualian BR-OPS-001. Satu voucher boleh memuat alokasi ke beberapa PT/sumber dana; jurnal tetap dibuat per PT. Saat diotorisasi, layanan domain memecah voucher per PT dari baris alokasi: PT pembayar (PT yang tertera di invoice/kontrak) mencatat seluruh utang/pembayaran ke vendor; porsi PT lain dipindahkan dengan pasangan jurnal antar-PT otomatis (FR-056, D-ORG-18): di PT pembayar D 1130 Piutang antar-PT (PT lawan) / K akun porsi, di PT lain D akun porsi / K 2140 Utang antar-PT (PT pembayar). Pelunasan antar-PT lewat Payment Entry antar-PT. Alokasi ke PT lain hanya untuk beban/jasa/non-stok; barang STOCK yang dipakai PT lain dipindah lewat transfer antar-PT (FR-ST-007), bukan jurnal (OPS-VAL-047, **Usulan**). |
+| BR-OPS-031 | **Diputuskan 16 Des 2026 (DOC-25 TA-08, OQ-PRC-01 ditutup):** Voucher Pengeluaran adalah pengecualian BR-OPS-001. Satu voucher boleh memuat alokasi ke beberapa PT/sumber dana; jurnal tetap dibuat per PT. Saat diotorisasi, layanan domain memecah voucher per PT dari baris alokasi: PT pembayar (PT yang tertera di invoice/kontrak) mencatat seluruh utang/pembayaran ke vendor; porsi PT lain dipindahkan dengan pasangan jurnal antar-PT otomatis (FR-056, D-ORG-18): di PT pembayar D 1130 Piutang antar-PT (PT lawan) / K akun porsi, di PT lain D akun porsi / K 2140 Utang antar-PT (PT pembayar). Pelunasan antar-PT lewat Payment Entry antar-PT. Alokasi ke PT lain hanya untuk beban/jasa/non-stok; barang STOCK yang dipakai PT lain dipindah lewat transfer antar-PT (FR-ST-007), bukan jurnal (OPS-VAL-047, **Usulan**). **Yang ditulis hanya bagian yang dipindah** (31 Des 2026, DOC-25 K94). Batasnya nilai biaya di baris tagihan, bukan nilai voucher, karena voucher sudah dikurangi potongan uang muka dan retensi. Sisanya otomatis ditanggung PT pembayar. |
+| BR-OPS-034 | Biaya bahan per unit dihitung dari **pemakaian yang sudah dibagi**, bukan dari penerimaan atau rencana. Alokasi unit pada Voucher Pengeluaran hanya untuk upah dan jasa, supaya bahan tidak terhitung dua kali. Semua bahan bangunan berjenis STOCK. Selisih opname tetap ke 5230 dan tidak dibagi ke unit (28 Des 2026, DOC-25 K44). |
+| BR-OPS-035 | **Usulan, menunggu Accounting (28 Des 2026, DOC-25 K45):** biaya membangun unit yang akan dijual dicatat sebagai persediaan (1461–1464), bukan beban. Akunnya ditentukan jenis pemakaian atau jenis biaya, bukan barangnya. Di project properti sistem mengisi *Pemakaian proyek properti* dan memperingatkan bila diganti. Diputuskan tim proyek 31 Des 2026 (DOC-25 K98), terbuka untuk koreksi. |
 | OPS-SOD-05 | Penghitung (pengisi qty hitung) tidak dapat memverifikasi atau menyetujui Stock Reconciliation; kepala gudang yang hanya membuat jadwal opname (SOP-32) tetap boleh memverifikasi (**Usulan**, Perlu konfirmasi System Analyst); verifikator (kepala gudang) dan penyetuju (Manager Accounting) harus orang berbeda (16 Des 2026). |
 
 **Parameter.** Nilai di bawah adalah default; jangan ditulis langsung di kode.
@@ -408,17 +424,18 @@ Belum punya kriteria uji di DOC-03: FR-ST-008, FR-ST-015. [⚠21](terbuka.md#4-y
 | Kode | Parameter | Default |
 |---|---|---|
 | CFG-PU06 | Toleransi selisih harga PI terhadap PO/PR | 0% — **Ditetapkan (7 Des 2026, penerapan usulan)**; selisih dalam toleransi menyesuaikan persediaan, sisa ke 5120 (OQ-OPS-16) |
-| CFG-PU08 | Akrual beban barang non-stok saat penerimaan (D beban / K 2150) | Ya, mengikuti GFC — **Ditetapkan (7 Des 2026, penerapan usulan)** (OQ-OPS-15) |
+| CFG-PU08 | Akrual beban barang non-stok saat penerimaan (D beban / K 2150); tidak berlaku untuk termin SPK (dasar: Opname Progres, FR-PU-011) | Ya, mengikuti GFC — **Ditetapkan (7 Des 2026, penerapan usulan)** (OQ-OPS-15) |
 | CFG-SL03 | Cek batas kredit di Sales Order | Peringatan; blokir opsional per PT — **Ditetapkan (7 Des 2026, penerapan usulan)** (OQ-OPS-09) |
 | CFG-SL04 | Jual di bawah harga price list / diskon di atas batas | Tidak tanpa persetujuan `price.override` — **Ditetapkan (7 Des 2026, penerapan usulan)** |
-| CFG-SL07 | Sales Invoice dengan update stok (penjualan kounter) | Tidak; Ya untuk PT unit gym bila POS terintegrasi (ringkasan harian per gudang, OQ-OPS-20) — **Ditetapkan (7 Des 2026, penerapan usulan)** |
+| CFG-SL07 | Sales Invoice dengan update stok (penjualan kounter) | Tidak; Ya untuk PT unit gym bila POS terintegrasi (ringkasan harian per gudang, OQ-OPS-20) — **Ditetapkan (7 Des 2026, penerapan usulan)**. Untuk PT Gym diubah ke Ya saat stok gym pindah dari GFC (DOC-25 K43) |
 | CFG-ST01 🔒 | Metode valuasi default | Rata-rata bergerak; FIFO boleh per barang sebelum transaksi pertama (P1) — **Ditetapkan (7 Des 2026, penerapan usulan)** (OQ-OPS-01). Kunci saldo dan valuasi = item + gudang + project (BR-OPS-004) |
 | CFG-ST02 | Izinkan stok negatif | Tidak — **Ditetapkan (7 Des 2026, penerapan usulan)** (OQ-OPS-06) |
 | CFG-ST04 | Batas kapitalisasi barang FIXED_ASSET per unit | **Rp 500.000 — Ditetapkan (7 Des 2026, penerapan usulan)**, mengikuti praktik GFC; boleh diubah klien. ≥ batas: D 1210 / K 2155; < batas: beban |
 | CFG-ST05 | Frekuensi opname dan pembekuan transaksi saat opname | Pembekuan dapat diaktifkan per opname (P1, FR-ST-010); frekuensi opname — **Perlu konfirmasi** (tidak ada nilai usulan) [⚠3](terbuka.md#1-keputusan-yang-memblokir) |
 | CFG-ST06 | Lacak batch dan serial | Batch mulai P1, serial P2, baris per serial (OQ-OPS-03, QD-OPS-09) — **Ditetapkan (7 Des 2026, penerapan usulan)**; batch kedaluwarsa memblokir pengeluaran |
 | CFG-ST07 | Batas hari transaksi stok mundur tanggal tanpa `stock.backdate` | 7 hari; pemegang `stock.backdate` = `STOCK_MANAGER` — **Ditetapkan (7 Des 2026, penerapan usulan)** (OQ-OPS-22) |
-| CFG-ST08 | Ambang nilai selisih opname yang butuh persetujuan `APPROVER` tambahan | Wadah parameter, boleh kosong. Penyetuju opname tingkat pertama = **Manager Accounting** (diputuskan 16 Des 2026, DOC-25 §5 A10); ambang ini untuk eskalasi ke Controller/Direksi; nilai diisi user |
+| CFG-ST08 | Ambang nilai selisih opname yang butuh persetujuan tambahan `CONTROLLER` | Wadah parameter, boleh kosong. Penyetuju opname tingkat pertama = **Manager Accounting** (diputuskan 16 Des 2026, DOC-25 §5 A10); ambang ini untuk eskalasi ke Finance Controller (DOC-25 K77). Cukup Finance Controller, tanpa Direksi: diputuskan tim proyek 31 Des 2026 (DOC-25 K98), terbuka untuk koreksi. Nilainya diisi setelah opname pertama. Diubah di SCR-59 (DOC-25 K73) |
+| CFG-I15 | CL-13 Tidak ada pemakaian bahan bangunan yang belum dibagi ke unit atau Kawasan | Aktif di PT properti, **tidak blocking (peringatan)** — Ditetapkan 28 Des 2026 (DOC-25 K44) |
 
 ## Sumber
 
@@ -428,4 +445,5 @@ Belum punya kriteria uji di DOC-03: FR-ST-008, FR-ST-015. [⚠21](terbuka.md#4-y
 | Kebutuhan | [DOC-18](../../acuan/spesifikasi/Kebutuhan-Modul-Operasional_DOC-18.md) §6, §7, §9 |
 | Kriteria uji | [DOC-03](../../acuan/spesifikasi/User-Story-dan-Kriteria-Uji_DOC-03.md) |
 | Parameter | [DOC-10](https://github.com/itdepartementisykariman/Alirgo/blob/amal-business-proses/sisi-bisnis/panduan/Buku-Kerja-Konfigurasi_DOC-10.md) §2 |
+| Keputusan 26–31 Des 2026 | [DOC-25](https://github.com/itdepartementisykariman/Alirgo/blob/amal-business-proses/sisi-bisnis/hasil-meeting/Keputusan-dan-Pertanyaan-Terbuka_DOC-25.md) §5.1 K35, K43–K45, K50, K77, K98 |
 | Contoh tampilan | [Mockup menu](../../acuan/mockup/Mockup-Menu.html) |

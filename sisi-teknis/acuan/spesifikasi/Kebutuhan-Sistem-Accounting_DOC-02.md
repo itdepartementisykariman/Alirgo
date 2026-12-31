@@ -5,8 +5,8 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft untuk validasi stakeholder |
-| Versi | 0.8.10 |
-| Tanggal | 19 Desember 2026 |
+| Versi | 0.8.30 |
+| Tanggal | 31 Desember 2026 |
 | Bahasa | Indonesia |
 | Referensi pola | Perilaku core accounting mengikuti **ERPNext/Odoo sebagai acuan standar industri**, bukan sebagai platform (D-ORG-10): Company, Chart of Accounts, Fiscal Year, Cost Center, Accounting Dimensions, General Ledger, period closing, rekonsiliasi bank; penomoran voucher mengacu ERPNext/Odoo. Aplikasi dibangun sebagai monolith custom (D-02). |
 | Dokumen terkait | `Model-Data-Accounting_DOC-06.md` (model data logis), `Struktur-Organisasi_DOC-13.md` (struktur organisasi berjenjang, D-ORG-01–18), `Kebutuhan-Modul-Operasional_DOC-18.md` (DOC-18, rincian FR modul operasional), `Katalog-Master-Data_DOC-19.md` (DOC-19, master data dan D-OPS-01–10), `Model-Data-Operasional_DOC-20.md` (DOC-20), `Kebutuhan-Bisnis_DOC-01.md` (BREQ-001–024), `Daftar-Versi-Dokumen_DOC-14.md` (daftar dokumen dan versi) |
@@ -34,6 +34,26 @@
 | 0.8.8 | 17-12-2026 | BR-019: persetujuan DBO lewat modul workflow DOC-24 (DOC-14 §3.70). |
 | 0.8.9 | 18-12-2026 | Q-011 ditandai terjawab oleh CFG-B08 (DOC-14 §3.75). |
 | 0.8.10 | 19-12-2026 | Isolasi tenant: satu database per tenant + `erp_master` (DOC-25 K28; DOC-14 §3.79). |
+| 0.8.11 | 26-12-2026 | §6.8: Sales umum (FR-SL kecuali 009 dan 011) setelah go-live (DOC-25 K35; DOC-14 §3.85). |
+| 0.8.12 | 28 Desember 2026 | Daftar kebutuhan operasional: FR-ST-016, FR-MD-010 (DOC-25 K44, K46; DOC-14 §3.96). |
+| 0.8.13 | 28 Desember 2026 | Daftar kebutuhan operasional: FR-PU-032 (DOC-25 K47; DOC-14 §3.97). |
+| 0.8.14 | 28 Desember 2026 | Daftar kebutuhan operasional: FR-PU-033 (DOC-25 K48; DOC-14 §3.98). |
+| 0.8.15 | 28 Desember 2026 | Daftar kebutuhan operasional: FR-MD-011 (DOC-25 K49; DOC-14 §3.99). |
+| 0.8.16 | 29 Desember 2026 | Daftar kebutuhan operasional: FR-MD-012 (DOC-25 K57; DOC-14 §3.108). |
+| 0.8.17 | 29 Desember 2026 | FR-046: rekening koran yang tumpang tindih (DOC-25 K58; DOC-14 §3.109). |
+| 0.8.18 | 29 Desember 2026 | FR-032 menjadi P0; FR-046: satu mutasi untuk beberapa jurnal; FR-055: usulan otomatisnya tetap P1 (DOC-25 K59, K61; DOC-14 §3.111). |
+| 0.8.19 | 29 Desember 2026 | Daftar kebutuhan operasional: FR-MD-011 mencakup faktur yang dicicil (DOC-25 K63; DOC-14 §3.116). |
+| 0.8.20 | 29 Desember 2026 | FR-022 menjadi P0; Q-006: aturan lewat alur persetujuan SCR-59 (DOC-25 K73; DOC-14 §3.129). |
+| 0.8.21 | 30 Desember 2026 | Daftar kebutuhan operasional: FR-MD-013 (DOC-25 K74; DOC-14 §3.130). |
+| 0.8.22 | 30 Desember 2026 | FR-059; daftar kebutuhan operasional: FR-MD-014, FR-PU-034 (DOC-25 K75; DOC-14 §3.131). |
+| 0.8.23 | 30 Desember 2026 | FR-MD-013: akses per pengelola (DOC-25 K76; DOC-14 §3.132). |
+| 0.8.24 | 30 Desember 2026 | BR-019: tugas DBO lewat role `BU_APPROVER`; FR-003: cakupan mengikuti role (DOC-25 K77; DOC-14 §3.133). |
+| 0.8.25 | 30 Desember 2026 | FR-066 baru (P1): tutup tahun dan jurnal penutup; FR-029: laba tahun lalu di Neraca; BR-007: pengecualian jurnal penutup (DOC-25 K78; DOC-14 §3.134). |
+| 0.8.26 | 30 Desember 2026 | FR-067 baru (P0): laporan arus kas; FR-043: Arus Kas per node (DOC-25 K79; DOC-14 §3.135). |
+| 0.8.27 | 31 Desember 2026 | FR-PU-005: belanja yang sudah dibayar staf dikecualikan (DOC-25 K85; DOC-14 §3.142). |
+| 0.8.28 | 31 Desember 2026 | BR-019: pengganti DBO tidak mendapat persetujuan otomatis (DOC-25 K87; DOC-14 §3.144). |
+| 0.8.29 | 31 Desember 2026 | FR-052: perubahan parameter grup yang melonggarkan pemeriksaan disetujui orang kedua (DOC-25 K93; DOC-14 §3.150). |
+| 0.8.30 | 31 Desember 2026 | FR-SL-006: uang muka pelanggan memakai 2123 (DOC-25 K98; DOC-14 §3.155). |
 
 > Dokumen ini adalah baseline kebutuhan, bukan pernyataan kepatuhan terhadap standar akuntansi atau implementasi ERPNext. Yurisdiksi, standar akuntansi, kebijakan perusahaan, dan keputusan arsitektur yang belum diketahui ditandai sebagai **Asumsi** atau **Pertanyaan terbuka**.
 
@@ -194,7 +214,7 @@ Prioritas: **P0** = wajib untuk rilis awal; **P1** = penting setelah baseline; *
 |---|---|---|---|
 | FR-001 | P0 | Sistem harus mengikat setiap operasi bisnis pada tenant aktif yang tervalidasi di sisi server. | Given pengguna tenant A, when ia meminta ID voucher milik tenant B, then sistem menolak tanpa mengungkap data voucher. |
 | FR-002 | P0 | Tenant dapat memiliki satu atau lebih Company; setiap transaksi accounting wajib terikat pada tepat satu Company. | Given Company tidak berada di tenant aktif, when dipilih pada voucher, then validasi gagal dan tidak ada data yang tersimpan. |
-| FR-003 | P0 | Sistem harus mengatur akses berbasis role dan scope tenant/Company. | Given pengguna hanya memiliki akses Company A, when ia meminta laporan Company B, then akses ditolak melalui UI maupun API. |
+| FR-003 | P0 | Sistem harus mengatur akses berbasis role dan scope tenant/Company. Cakupan yang boleh dipilih mengikuti role: role DBO hanya untuk BU atau project, dan role Finance Manager hanya untuk PT (DOC-25 K77). | Given pengguna hanya memiliki akses Company A, when ia meminta laporan Company B, then akses ditolak melalui UI maupun API. |
 | FR-004 | P0 | Perubahan role, scope, status pengguna, dan akses administratif harus diaudit. | Given hak pengguna diubah, when perubahan disimpan, then audit trail mencatat pelaku, waktu, nilai sebelum/sesudah, dan scope. |
 | FR-005 | P1 | Platform administrator dapat melakukan akses dukungan terbatas melalui mekanisme terotorisasi dan tercatat. | Given akses dukungan dimulai, when data tenant dibaca/diubah, then identitas operator, alasan, waktu, scope, dan tindakan tercatat. |
 
@@ -225,7 +245,7 @@ Prioritas: **P0** = wajib untuk rilis awal; **P1** = penting setelah baseline; *
 | FR-019 | P0 | Posting harus bersifat atomik dan idempotent untuk mencegah GL entry ganda akibat retry atau permintaan berulang. | Given permintaan posting yang sama dikirim ulang dengan idempotency key/source reference yang sama, when diproses, then hanya satu posting efektif tercatat. |
 | FR-020 | P0 | Posting menghasilkan GL entries yang immutable dan dapat ditelusuri ke voucher, baris, pengguna/proses, dan source document. | Given GL entry ditampilkan, when auditor membuka referensi, then sistem dapat menavigasi ke voucher dan sumber yang diizinkan. |
 | FR-021 | P0 | Voucher posted tidak dapat diedit atau dihapus langsung; koreksi menggunakan reversal/koreksi dengan relasi ke voucher asal. | Given voucher telah posted, when pengguna mencoba mengubah jumlah atau menghapusnya, then sistem menolak dan menyediakan alur koreksi yang sah. |
-| FR-022 | P1 | Workflow persetujuan mendukung aturan berdasarkan Company, nilai, jenis voucher, akun, atau dimensi sesuai konfigurasi yang disepakati. | Given voucher memenuhi dua aturan approval, when diajukan, then urutan/kelompok approver yang berlaku ditentukan konsisten dan tercatat. |
+| FR-022 | P0 | Workflow persetujuan mendukung aturan berdasarkan Company, nilai, jenis voucher, akun, atau dimensi sesuai konfigurasi yang disepakati. P0 sejak 29 Des 2026, karena batas PO dan pembayaran dipakai saat go-live (DOC-25 K67, K73); rinciannya FR-WF di DOC-24 §8. | Given voucher memenuhi dua aturan approval, when diajukan, then urutan/kelompok approver yang berlaku ditentukan konsisten dan tercatat. |
 | FR-023 | P1 | Sistem mendukung lampiran dan komentar/justifikasi yang mengikuti kontrol akses dan retensi tenant. | Given lampiran ditambahkan, when pengguna tanpa scope mengakses voucher, then lampiran tidak dapat diakses melalui endpoint langsung. |
 | FR-039 | P0 | Sistem menyediakan series penomoran voucher per Company dan tipe voucher dengan pola token (mis. `JV/{FY}/{#####}`), kebijakan reset (tidak pernah, per fiscal year, atau bulanan), dan pemberian nomor saat posting tanpa celah. Draft diidentifikasi dengan referensi sementara. | Given dua voucher diposting bersamaan pada series dan periode reset yang sama, when posting selesai, then keduanya menerima nomor unik berurutan. Given posting gagal, when transaksi dibatalkan, then nomor tidak terpakai dan tidak ada celah. |
 
@@ -237,16 +257,18 @@ Prioritas: **P0** = wajib untuk rilis awal; **P1** = penting setelah baseline; *
 | FR-025 | P0 | Tutup dan buka kembali periode hanya dapat dilakukan oleh role berwenang dengan alasan dan checklist yang tercatat. | Given pengguna tidak memiliki izin close/reopen, when ia mencoba aksi, then akses ditolak dan tidak ada status periode yang berubah. |
 | FR-026 | P1 | Sistem menyediakan proses impor saldo awal dengan preview, validasi, rekonsiliasi, persetujuan, dan audit trail. | Given impor tidak seimbang atau berisi akun/dimensi tidak valid, when preview dijalankan, then sistem menampilkan error per baris dan tidak memposting data. |
 | FR-027 | P1 | Perubahan periode, kalender, dan saldo awal tidak boleh mengubah posting historis secara diam-diam. | Given konfigurasi periode diubah, when laporan historis dijalankan, then hasil tetap dapat ditelusuri dan setiap perubahan saldo berasal dari voucher tercatat. |
+| FR-066 | P1 | Tahun buku ditutup lewat langkah terpisah dari tutup periode (DOC-25 K12, K78). Sistem menyusun jurnal penutup yang memindahkan pendapatan dan beban ke laba ditahan per project. Controller memeriksa lalu memposting, dan angkanya tidak dapat diubah. Laba Rugi tidak menghitung jurnal ini. Koreksi sesudahnya menghasilkan jurnal penutup tambahan. Dibangun setelah go-live, sebelum Desember 2027. | Given seluruh periode 2027 CLOSED, when Controller menutup tahun buku 2027, then laba atau rugi 2027 pindah ke laba ditahan per project, Laba Rugi 2027 tetap sama, dan tahun bukunya CLOSED. |
 
 ### 6.5 Laporan dan penelusuran
 
 | ID | Prioritas | Kebutuhan | Kriteria penerimaan ringkas |
 |---|---|---|---|
 | FR-028 | P0 | Sistem menyediakan General Ledger dan Trial Balance dengan filter Company, rentang tanggal/periode, akun, Cost Center, dimensi, dan mata uang sesuai data. | Given filter valid, when laporan dijalankan, then hasil hanya memuat data yang diizinkan dan total Trial Balance memenuhi aturan debit/kredit. |
-| FR-029 | P0 | Sistem menyediakan Profit and Loss dan Balance Sheet yang dipetakan dari COA atau konfigurasi laporan yang disetujui. | Given laporan dijalankan untuk Company/periode yang sama, when saldo akun ditelusuri, then nilai dapat ditelusuri ke GL entries sumber. |
+| FR-029 | P0 | Sistem menyediakan Profit and Loss dan Balance Sheet yang dipetakan dari COA atau konfigurasi laporan yang disetujui. Neraca memuat laba tahun lalu yang belum ditutup, sehingga seimbang sebelum tahun lalu ditutup (DOC-25 K78). | Given laporan dijalankan untuk Company/periode yang sama, when saldo akun ditelusuri, then nilai dapat ditelusuri ke GL entries sumber. Given tahun 2027 belum ditutup, when Neraca per 31 Januari 2028 dijalankan, then Neraca seimbang. |
 | FR-030 | P0 | Sistem menyediakan drill-down dari agregat laporan ke akun, GL entry, voucher, dan sumber sesuai izin. | Given nilai laporan dipilih, when drill-down dilakukan, then setiap tingkat mempertahankan filter tenant/Company/periode dan otorisasi. |
 | FR-031 | P1 | Laporan manajemen dapat dikelompokkan atau difilter berdasarkan Cost Center dan Accounting Dimensions. | Given pengguna memilih dimensi tertentu, when laporan dijalankan, then hanya baris yang cocok dihitung dan total dapat direkonsiliasi terhadap laporan tanpa filter. |
-| FR-032 | P1 | Ekspor laporan harus mengikuti filter, scope akses, zona waktu/tanggal, format angka, serta kebijakan data tenant. | Given laporan diekspor, when file dibuka, then konten dan totalnya sesuai tampilan/filter yang sama dan tidak memuat data di luar scope. |
+| FR-032 | P0 | Ekspor laporan harus mengikuti filter, scope akses, zona waktu/tanggal, format angka, serta kebijakan data tenant. Berlaku untuk laporan yang tersedia saat go-live, termasuk umur piutang dan utang (29 Des 2026, DOC-25 K61); daftarnya di DOC-09 R-16.5. | Given laporan diekspor, when file dibuka, then konten dan totalnya sesuai tampilan/filter yang sama dan tidak memuat data di luar scope. |
+| FR-067 | P0 | Laporan Arus Kas aktual dengan metode langsung (BREQ-028, DOC-25 K13, K79), per PT, unit bisnis, project, dan cabang. Uang masuk dan keluar dikelompokkan ke Operasi, Investasi, dan Pendanaan menurut tanda akun lawannya. Pindah dana antar-rekening PT yang sama tidak dihitung. Uang yang belum dikelompokkan tetap tampil dengan peringatan. | Given saldo awal Rp 1.000 juta, operasi Rp 150 juta, investasi −Rp 60 juta, dan pendanaan Rp 100 juta, when Arus Kas April 2027 dijalankan, then saldo akhirnya Rp 1.190 juta dan sama dengan kas dan bank di Neraca per 30 April 2027. |
 
 ### 6.6 Integrasi dan operasional data
 
@@ -266,23 +288,23 @@ Rincian konsep: `Struktur-Organisasi_DOC-13.md`.
 | FR-040 | P0 | Sistem menyimpan hierarki manajemen Organisasi → BU → Project (→ sub-project) dengan masa berlaku (D-ORG-12, D-ORG-16): tipe node `ORG`, `BU`, `PROJECT`; aturan induk ORG → BU; BU → Project; Project → Project (sub-project); satu node satu induk pada satu tanggal. Tingkat Sub BU tidak ada; pengelompokannya dicatat di nama project ("Sub BU 2.1 - Project C1"). | Given project dipindah ke BU lain, when perubahan disimpan dengan tanggal efektif, then laporan sebelum tanggal itu tetap memakai struktur lama. Given BU dibuat di bawah Project, when disimpan, then ditolak (ACC-VAL-040). Given laporan project, then mencakup seluruh sub-project-nya. |
 | FR-041 | P0 | Sistem menyimpan penugasan PT ke satu atau lebih project, termasuk lintas BU, dengan masa berlaku. | Given PT tidak ditugaskan ke project X pada tanggal posting, when jurnal PT memakai project X, then sistem menolak (ACC-VAL-033). |
 | FR-042 | P0 | Setiap baris jurnal wajib bertanda project, termasuk akun Neraca, dan setiap voucher seimbang per project. | Given baris tanpa project atau voucher tidak seimbang per project, when disubmit, then ditolak (ACC-VAL-010, ACC-VAL-034). |
-| FR-043 | P0 | Laporan standar (Neraca, Laba Rugi, Neraca Saldo, Buku Besar) tersedia per node manajemen dan per porsi PT–Project, dengan drill-down sampai jurnal. | Given laporan BU, when dibandingkan dengan jumlah laporan project di bawahnya, then totalnya sama dan Neraca setiap node seimbang. |
+| FR-043 | P0 | Laporan standar (Neraca, Laba Rugi, Arus Kas, Neraca Saldo, Buku Besar) tersedia per node manajemen dan per porsi PT–Project, dengan drill-down sampai jurnal. | Given laporan BU, when dibandingkan dengan jumlah laporan project di bawahnya, then totalnya sama dan Neraca setiap node seimbang. |
 | FR-044 | P0 | Scope akses baca per node manajemen: pengguna melihat node dan turunannya, tidak ke atas. Mutasi rekening koran milik project di luar scope disamarkan. | Given pengguna scope BU 2, when meminta laporan BU 3 lewat UI, API, atau ekspor, then akses ditolak. |
 | FR-045 | P0 | Master rekening bank per PT yang terhubung ke akun GL, dengan daftar project pemakai. | Given baris jurnal akun bank tanpa rekening atau dengan project yang tidak terdaftar di rekening, when disubmit, then ditolak (ACC-VAL-035). |
-| FR-046 | P0 | Impor rekening koran, pencocokan otomatis/manual ke baris jurnal bank, dan pembuatan jurnal dari baris rekening koran oleh pengguna scope Organisasi. Mode posting diatur parameter CFG-P01. | Given baris rekening koran belum punya jurnal, when Treasury Grup membuat jurnal darinya, then project wajib dipilih dan jurnal diposting sesuai mode CFG-P01. |
+| FR-046 | P0 | Impor rekening koran, pencocokan otomatis/manual ke baris jurnal bank, dan pembuatan jurnal dari baris rekening koran oleh pengguna scope Organisasi. Mode posting diatur parameter CFG-P01. File yang tumpang tindih boleh dimuat: baris yang sudah ada dilewati, baris baru dimuat, dan saldonya diperiksa (DOC-25 K58). Satu mutasi dapat dicocokkan manual dengan beberapa jurnal, atau sebaliknya, bila totalnya sama (DOC-25 K59). | Given baris rekening koran belum punya jurnal, when Treasury Grup membuat jurnal darinya, then project wajib dipilih dan jurnal diposting sesuai mode CFG-P01. Given file memuat satu baris lama dan dua baris baru, when diimpor, then hanya dua baris yang bertambah. |
 | FR-047 | P0 | Laporan rekonsiliasi bank per rekening per periode, termasuk saldo per project, ditandatangani di tingkat Organisasi. | Given masih ada mutasi UNMATCHED atau tanpa project, when tanda tangan diminta, then ditolak (ACC-VAL-038). |
 | FR-048 | P1 | Penanda transaksi antar-PT (PT lawan) wajib sejak awal. Tanpa eliminasi di fase pertama. | Given baris ke akun antar-perusahaan tanpa PT lawan, when disubmit dan CFG-P06 = Ya, then ditolak (ACC-VAL-036). |
 | FR-049 | P0 | Inisiasi Company PT baru dari template grup saat project dimulai. | Given template grup tersedia, when PT baru diinisiasi, then COA, kebijakan, tipe voucher, series, aturan approval, dan checklist tersalin tanpa setup ulang. |
 | FR-050 | P0 | Pemindahan dana antar-project dalam satu rekening tanpa mutasi bank. | Given dana dipindah dari project A ke B di rekening yang sama, when diposting, then saldo per project berubah, akun Rekening antar-project nol di tingkat PT, dan baris tidak menjadi item rekonsiliasi. |
 | FR-051 | P1 | Saldo rekening per project dengan peringatan dini dua tingkat dan blokir opsional. | Given saldo project turun di bawah CFG-P04, when posting, then muncul ACC-WARN-001. Given saldo negatif dan CFG-P05 = Ya, then posting ditolak (ACC-VAL-037). |
-| FR-052 | P0 | Parameter grup CFG-P01–P07 dikelola di tingkat Organisasi, termasuk pemisahan tugas yang dapat diaktifkan (SOD-08, SOD-09). | Given parameter diubah, when transaksi berikutnya diproses, then nilai baru berlaku dan perubahan tercatat di audit trail. |
+| FR-052 | P0 | Parameter grup CFG-P01–P07 dikelola di tingkat Organisasi, termasuk pemisahan tugas yang dapat diaktifkan (SOD-08, SOD-09). Perubahan yang melonggarkan pemeriksaan, termasuk empat kebijakan PT (CFG-B07, B08, B09, B13), berlaku setelah disetujui orang kedua (DOC-25 K93). | Given parameter diubah, when transaksi berikutnya diproses, then nilai baru berlaku dan perubahan tercatat di audit trail. Given Finance Administrator mengajukan CFG-P02 = Ya, when belum disetujui Finance Controller, then SOD-08 tetap aktif. |
 | FR-053 | P0 | Group Dashboard (SCR-35) dengan pohon Organisasi › BU › Project (› sub-project) › PT, toggle PT multi-project (porsi per project atau konsolidasi lintas project), KPI, dan tiga tab (laporan, rekonsiliasi, GL). Isi dan aksi mengikuti role scope; aksi rekonsiliasi hanya untuk Treasury Grup. Node Project ke atas diberi label laporan manajemen. | Given pengguna scope BU, when membuka dashboard, then pohon dimulai dari BU-nya, total kolom anak = total node, dan tombol rekonsiliasi tidak tersedia. |
 | FR-054 | P0 | KPI dan periode dashboard: Laba Rugi = mutasi dalam rentang (bulan, YTD, rentang bebas); Neraca dan saldo kas = saldo kumulatif per tanggal akhir; pembanding = periode sebelumnya; waktu data ditampilkan. | Given periode YTD Januari–November, when Neraca dijalankan, then nilainya sama dengan Neraca per 30 November (bukan penjumlahan bulanan) dan KPI menampilkan selisih terhadap periode sebelumnya. |
-| FR-055 | P1 | Pencocokan rekening koran berbasis aturan: nominal sama, tanggal ± 3 hari, rekening sama; mendukung 1:N dan N:1 dengan total sama; usulan kandidat dikonfirmasi Treasury Grup. | Given mutasi dengan nominal berbeda dari kandidat jurnal, when pencocokan otomatis dijalankan, then mutasi tetap UNMATCHED dan selisihnya ditampilkan. |
+| FR-055 | P1 | Pencocokan rekening koran berbasis aturan: nominal sama, tanggal ± 3 hari, rekening sama; usulan kandidat, termasuk 1:N dan N:1 dengan total sama, dikonfirmasi Treasury Grup. Pencocokan 1:N dan N:1 secara manual ada di FR-046 (P0, DOC-25 K59). | Given mutasi dengan nominal berbeda dari kandidat jurnal, when pencocokan otomatis dijalankan, then mutasi tetap UNMATCHED dan selisihnya ditampilkan. |
 | FR-056 | P0 | Jurnal antar-PT berpasangan otomatis (pola *Inter Company Journal Entry* ERPNext): satu voucher satu PT; baris ke akun antar-PT wajib PT lawan serta akun dan project di sisi lawan; sistem membuat voucher pasangan di PT lawan yang saling bertaut. **D-ORG-18 (Ditetapkan (7 Des 2026, penerapan usulan)):** voucher pasangan diposting otomatis bersama voucher asal tanpa approval terpisah di PT lawan; tetap terlihat di buku PT lawan dan dibatalkan berpasangan (menutup R-30.2). | Given transfer kas PT A1 → PT B1a, when voucher diposting, then terbentuk dua voucher bertaut: Dr Piutang antar-PT / Cr Bank di PT A1, dan Dr Bank / Cr Utang antar-PT di PT B1a. Given voucher asal disetujui di PT A1, when diposting, then voucher PT B1a berstatus Posted tanpa menunggu approval PT B1a dan tampil di Buku Besar PT B1a. Given salah satu voucher dibatalkan, then pasangannya ikut direversal. Given voucher memuat akun atau rekening milik PT lain, when disubmit, then ditolak (ACC-VAL-039). |
 | FR-057 | P1 | Penjelajah COA tunggal grup dalam tampilan tree dan tabel, dengan filter node organisasi dan PT, serta slicer dimensi yang memecah saldo satu akun per Project × PT. **D-ORG-17 (Ditetapkan (7 Des 2026, penerapan usulan)):** PT tampil sebagai dimensi laporan yang terisi otomatis dari header voucher (tidak diisi pengguna); COA tunggal dapat difilter per PT, per project, per BU, dan kombinasinya; filter yang sama berlaku di laporan standar FR-028/FR-043 (FD-31). | Given filter dan periode yang sama, when saldo akun di penjelajah dibandingkan dengan Neraca/Laba Rugi, then nilainya sama. Given filter PT C1a + "Sub BU 2.1 - Project C1", when akun 1150 dibuka, then saldo = jumlah GL PT C1a bertanda project C1; given filter BU 2 saja, then saldo = jumlah semua PT dan project di bawah BU 2. Given form voucher, then tidak ada field PT terpisah yang dapat diisi pengguna. Akses mengikuti scope pengguna (FR-044). |
 | FR-058 | P1 | Template jurnal: pola baris (akun, project, PT lawan, proporsi) yang dapat dipakai ulang untuk jurnal manual, termasuk alokasi biaya bersama dan transfer kas antar-PT. Jurnal berulang terjadwal tetap P2 (GAP-03). | Given template alokasi Project E2 60/40, when diterapkan pada nominal Rp 50 jt, then terbentuk beban Rp 30 jt dan piutang antar-PT Rp 20 jt di PT C3a, serta pasangan beban Rp 20 jt dan utang antar-PT di PT C3b. |
-| FR-059 | P0 | Alur dokumen AR/AP pola ERPNext/Odoo (D-ORG-14): Sales Invoice, Purchase Invoice, dan Payment Entry memposting jurnal berpasangan lengkap, dengan PT dan project diwariskan dari header dokumen. Kepemilikan: SI, PI, dan PE milik **Accounting** (D-OPS-07, Ditetapkan (7 Des 2026, penerapan usulan)); Purchase Receipt (modul Purchase/Stok) mengkredit akun penampung **2150** (aset: 2155), dan PI atas PR mendebit akun penampung tersebut (D-OPS-06). PPN dari parameter CFG-P07 (default 11%). Rincian alur operasional di §6.8 dan DOC-18. | Given Sales Invoice DPP Rp 25 jt dengan PPN, when diposting, then Dr Piutang usaha / Cr Pendapatan + Cr PPN keluaran. Given Purchase Receipt PT A1 Rp 3 jt barang stok, when disubmit, then D 1150 / K 2150; when PI atas PR diverifikasi dan diposting, then D 2150 Rp 3 jt + D PPN masukan / K Utang usaha. Given Payment Entry pelunasan, when diposting, then Dr Bank / Cr Piutang dan baris bank tercatat "dalam perjalanan" sampai dicocokkan Treasury Grup (FR-055). |
+| FR-059 | P0 | Alur dokumen AR/AP pola ERPNext/Odoo (D-ORG-14): Sales Invoice, Purchase Invoice, dan Payment Entry memposting jurnal berpasangan lengkap, dengan PT dan project diwariskan dari header dokumen. Kepemilikan: SI, PI, dan PE milik **Accounting** (D-OPS-07, Ditetapkan (7 Des 2026, penerapan usulan)); Purchase Receipt (modul Purchase/Stok) mengkredit akun penampung **2150** (aset: 2155), dan PI atas PR mendebit akun penampung tersebut (D-OPS-06). PPN dari parameter CFG-P07 (default 11%), dibaca menurut tanggal pajak (FR-MD-014). Rincian alur operasional di §6.8 dan DOC-18. | Given Sales Invoice DPP Rp 25 jt dengan PPN, when diposting, then Dr Piutang usaha / Cr Pendapatan + Cr PPN keluaran. Given Purchase Receipt PT A1 Rp 3 jt barang stok, when disubmit, then D 1150 / K 2150; when PI atas PR diverifikasi dan diposting, then D 2150 Rp 3 jt + D PPN masukan / K Utang usaha. Given Payment Entry pelunasan, when diposting, then Dr Bank / Cr Piutang dan baris bank tercatat "dalam perjalanan" sampai dicocokkan Treasury Grup (FR-055). |
 
 ### 6.8 Modul operasional (Sales, Purchase, Gudang/Stok, Inventory)
 
@@ -293,7 +315,7 @@ Bagian ini adalah **indeks** kebutuhan modul operasional. Deskripsi lengkap, atu
 | Modul | Cakupan ringkas | Kebutuhan bisnis |
 |---|---|---|
 | Master data | Item, UOM, Item Group, Customer, Supplier, Price List, Warehouse, pengaturan per PT, impor dan migrasi GFC | BREQ-019 |
-| Sales | Quotation → Sales Order → Delivery Note → Sales Invoice* → Payment Entry*; retur penjualan; harga dan batas kredit | BREQ-020 |
+| Sales | Quotation → Sales Order → Delivery Note → Sales Invoice* → Payment Entry*; retur penjualan; harga dan batas kredit. **Setelah go-live, kecuali faktur dan penerimaan (DOC-25 K35)** | BREQ-020 |
 | Purchase | Material Request → Supplier Quotation → Purchase Order → Purchase Receipt → Purchase Invoice* → Payment Entry*; belanja langsung; retur pembelian | BREQ-021 |
 | Gudang/Stok | Gudang per PT, Stock Entry (penerimaan lain, pemakaian, transfer intra-PT dan antar-PT), opname, saldo awal stok | BREQ-022 |
 | Inventory | Valuasi rata-rata bergerak/FIFO, HPP, repost, kartu stok, rekonsiliasi persediaan vs GL | BREQ-023 |
@@ -338,8 +360,15 @@ Prioritas mengikuti DOC-18 (P0 go-live operasional, P1 segera setelah go-live, P
 | FR-MD-007 | P0 | Migrasi master dan saldo dari GFC dengan laporan duplikasi |
 | FR-MD-008 | P1 | Resolusi harga (Pricing Rule → Item Price → price list default) |
 | FR-MD-009 | P1 | Customer/Supplier draft oleh pengguna transaksi, aktif setelah disetujui |
+| FR-MD-010 | P0 | Biaya awal unit yang sedang dibangun per unit dan Kawasan, tanpa jurnal (DOC-25 K46) |
+| FR-MD-011 | P0 | Saldo awal utang, piutang, retensi, dan uang muka vendor per faktur, kontrak, atau orang, termasuk faktur yang dicicil (DOC-25 K49, K63) |
+| FR-MD-012 | P0 | Saldo awal yang sama tidak dapat dimuat dua kali; impor yang salah dapat dibatalkan utuh (DOC-25 K57) |
+| FR-MD-013 | P0 | Pengaturan operasional per grup, PT, atau project; perubahan yang melonggarkan pemeriksaan disetujui orang kedua, dan setiap pengaturan hanya dapat diubah pengelolanya atau Finance Administrator (DOC-25 K74, K76) |
+| FR-MD-014 | P0 | Tarif PPN dan PPh menurut kelas dan masa berlaku, disetujui orang kedua (DOC-25 K75) |
 
 **Sales (FR-SL)**
+
+> **Setelah go-live (26 Des 2026, [DOC-25](https://github.com/itdepartementisykariman/Alirgo/blob/amal-business-proses/sisi-bisnis/hasil-meeting/Keputusan-dan-Pertanyaan-Terbuka_DOC-25.md) K35).** Seluruh FR-SL kecuali FR-SL-009 dan FR-SL-011 dikerjakan setelah go-live; prioritas P0/P1 di tabel ini berlaku untuk rilis itu. Ringkasannya di [Pasca Go-Live 07](https://github.com/itdepartementisykariman/ERP_Architectures/blob/main/Pasca%20Go-Live/07-Sales-Umum-dan-Toko.md).
 
 | ID | Prioritas | Judul singkat |
 |---|---|---|
@@ -348,7 +377,7 @@ Prioritas mengikuti DOC-18 (P0 go-live operasional, P1 segera setelah go-live, P
 | FR-SL-003 | P0 | Validasi header dokumen penjualan (project, gudang, pihak) |
 | FR-SL-004 | P0 | Persetujuan harga di bawah price list (`price.override`) |
 | FR-SL-005 | P1 | Cek batas kredit per PT |
-| FR-SL-006 | P1 | Uang muka pelanggan (2120) dan alokasinya |
+| FR-SL-006 | P1 | Uang muka pelanggan (2123) dan alokasinya |
 | FR-SL-007 | P0 | Delivery Note memotong stok dan membentuk HPP |
 | FR-SL-008 | P0 | Batas qty kirim dan pencegahan stok tidak cukup |
 | FR-SL-009 | P0 | Sales Invoice (Accounting) dari DN/SO |
@@ -367,7 +396,7 @@ Prioritas mengikuti DOC-18 (P0 go-live operasional, P1 segera setelah go-live, P
 | FR-PU-002 | P0 | Persetujuan MR oleh selain pengaju |
 | FR-PU-003 | P0 | Supplier Quotation dan pembanding (P0 sejak 15 Des 2026) |
 | FR-PU-004 | P0 | Purchase Order dengan Payment Terms (CBD/COD/TOP, tanpa DP) dan pajak |
-| FR-PU-005 | P0 | Kewajiban PO dan MR di atas CFG-PU02 |
+| FR-PU-005 | P0 | Kewajiban PO dan MR di atas CFG-PU02, kecuali barang yang sudah dibayar staf (alasan wajib, DOC-25 K85) |
 | FR-PU-006 | P0 | Persetujuan PO dua tingkat (SPV Procurement; Kepala Procurement bila ≥ CFG-PU10), tanpa tingkat Dirut (15 Des 2026) |
 | FR-PU-007 | P1 | Uang muka kontraktor untuk SPK (1161, kode usulan) dan alokasinya; PO material tanpa DP |
 | FR-PU-008 | P0 | Purchase Receipt bertahap dengan foto (D 1150 / K 2150) |
@@ -378,6 +407,9 @@ Prioritas mengikuti DOC-18 (P0 go-live operasional, P1 segera setelah go-live, P
 | FR-PU-013 | P0 | Payment Entry pembayaran bertahap |
 | FR-PU-014 | P0 | Retur pembelian (PR retur, debit note) |
 | FR-PU-015 | P1 | Penutupan PO dan MR |
+| FR-PU-032 | P0 (usulan) | Penyimpanan RAB per project per kategori pekerjaan (DOC-25 K47). FR-PU-016–031 ada di DOC-18 §6.3 |
+| FR-PU-033 | P0 (usulan) | Potongan PPh saat membayar kontraktor, dicatat di Payment Entry (DOC-25 K48) |
+| FR-PU-034 | P0 | PPN pembelian masuk 1140 hanya bila PT sudah PKP dan ada faktur pajak; selain itu menjadi biaya (DOC-25 K75) |
 
 **Gudang/Stok (FR-ST)**
 
@@ -398,6 +430,7 @@ Prioritas mengikuti DOC-18 (P0 go-live operasional, P1 segera setelah go-live, P
 | FR-ST-013 | P1 | Pesan ulang otomatis membentuk MR Draft |
 | FR-ST-014 | P1 | Gudang barang pinjaman |
 | FR-ST-015 | P2 | Nomor seri |
+| FR-ST-016 | P0 | Pembagian pemakaian bahan bangunan ke unit atau Kawasan (DOC-25 K44) |
 
 **Inventory (FR-IN)**
 
@@ -441,7 +474,7 @@ Ditetapkan 8 Des 2026 (BREQ-025). Bahasa sumber dan nama resmi semua menu, layar
 | BR-004 | Voucher hanya boleh diposting jika debit dan kredit seimbang dalam mata uang pembukuan setelah pembulatan menurut parameter *initial setup* (presisi, metode pembulatan, toleransi). Selisih pembulatan dalam batas round-off otomatis hanya boleh dibukukan sistem ke akun round-off Company untuk origin yang diizinkan (FR-037; ERD §8). |
 | BR-005 | Mata uang transaksi, nilai tukar, tanggal penetapan kurs, dan perlakuan selisih kurs memerlukan kebijakan eksplisit sebelum multi-currency dinyatakan siap produksi. |
 | BR-006 | Voucher posted dan GL entries tidak dihapus atau diubah secara in-place; koreksi dilakukan melalui dokumen koreksi/reversal yang mempertahankan jejak asal. |
-| BR-007 | Periode tertutup memblokir posting baru ke periode tersebut. Reopen memerlukan izin khusus, alasan, dan audit trail. |
+| BR-007 | Periode tertutup memblokir posting baru ke periode tersebut. Reopen memerlukan izin khusus, alasan, dan audit trail. Satu pengecualian: jurnal penutup tahun yang disusun sistem (FR-066), selama tahun bukunya belum ditutup. |
 | BR-008 | Cost Center dan Accounting Dimensions adalah atribut analitis yang berbeda dari akun COA. Kewajiban dan validitas masing-masing dikonfigurasi; jangan mengasumsikan semua akun memakai semua dimensi. |
 | BR-009 | Penonaktifan master mencegah penggunaan baru sesuai aturan, tetapi tidak menghapus label maupun referensi dari transaksi historis. |
 | BR-010 | Nomor voucher unik per Company dan dihasilkan dari series per tipe voucher dengan periode reset yang dikonfigurasi (pola ERPNext Naming Series dan Odoo sequence). Nomor diberikan saat posting di dalam transaksi posting sehingga tidak ada celah; draft yang dibatalkan tidak pernah bernomor (FR-039; ERD §9). Default pattern per tipe voucher ditetapkan 7 Des 2026 (CFG-G04). |
@@ -453,7 +486,7 @@ Ditetapkan 8 Des 2026 (BREQ-025). Bahasa sumber dan nama resmi semua menu, layar
 | BR-016 | Data bisnis setiap tenant disimpan pada database tersendiri. Database pusat `erp_master` hanya menyimpan data platform (registri dan rute tenant). Server menentukan database tenant untuk setiap request atau job dari `erp_master`; permintaan atau job tanpa konteks tenant yang sah, atau tenant yang tidak aktif, ditolak. |
 | BR-017 | Setiap voucher harus seimbang **per project**. Selisih antar-project hanya boleh lewat akun Rekening antar-project yang saldonya nol di tingkat PT. |
 | BR-018 | PT hanya boleh memakai project yang ditugaskan kepadanya pada tanggal posting. |
-| BR-019 | Scope ORG_UNIT memberi hak baca laporan saja. Hak transaksi tetap per Company. Pengecualian: (a) rekonsiliasi bank di scope Organisasi (BR-021); (b) langkah persetujuan DBO atas BU atau project yang dipegangnya (D-ORG-19). Mekanisme sistem untuk (b): modul workflow DOC-24 (OQ-WF-01 ditutup 17 Des 2026, DOC-25 K5). |
+| BR-019 | Scope ORG_UNIT memberi hak baca laporan saja. Hak transaksi tetap per Company. Pengecualian: (a) rekonsiliasi bank di scope Organisasi (BR-021); (b) DBO (`BU_APPROVER`) menyetujui, serta mengajukan Purchase Request, pengeluaran, dan diskon, untuk BU atau project yang dipegangnya (D-ORG-19, DOC-25 K77). Pengganti sementaranya memegang hak yang sama sampai tanggal berakhirnya, tetapi pengajuannya sendiri tidak disetujui otomatis (DOC-25 K87). Mekanisme sistem untuk (b): modul workflow DOC-24 (OQ-WF-01 ditutup 17 Des 2026, DOC-25 K5). |
 | BR-020 | Laporan Project ke atas diberi label "laporan manajemen" sampai eliminasi antar-PT tersedia. |
 | BR-021 | Rekonsiliasi semua rekening bank semua PT dilakukan dan ditandatangani oleh role di scope Organisasi. |
 | BR-022 | Setiap baris jurnal akun bank wajib memilih rekening dan project yang terdaftar untuk rekening itu. |
@@ -597,7 +630,7 @@ Respons Accounting setidaknya memuat:
 | Q-003 | Negara/yurisdiksi dan standar akuntansi apa yang wajib didukung pada rilis pertama? | Menentukan kalender, pajak, format laporan, nomor dokumen, retensi, dan compliance. |
 | Q-004 | Apakah targetnya single-currency atau multi-currency? Jika multi-currency, bagaimana kurs, revaluation, realized/unrealized FX? **Rounding terjawab (QD-003):** parameter initial setup (FR-037). | Berdampak pada model GL, saldo mata uang, jurnal selisih, laporan, dan rekonsiliasi. |
 | Q-005 | **Sebagian terjawab:** rekonsiliasi bank masuk modul ini (FR-045–FR-047). Alur AR/AP mengikuti pola ERPNext/Odoo (D-ORG-14, FR-059). Kepemilikan **diputuskan D-OPS-07** (Ditetapkan (7 Des 2026, penerapan usulan)): Sales Invoice, Purchase Invoice, dan Payment Entry milik Accounting; Purchase Receipt milik Purchase/Stok dan memakai akun penampung 2150 (aset 2155, D-OPS-06). PPN = parameter CFG-P07 default 11% (OQ-IKG-05 ditutup). Modul Sales/Purchase/Inventory diindeks di §6.8. Sisa: modul pajak lengkap (e-Faktur/Coretax; format NPWP/NITKU sudah ditetapkan 16 Des 2026), register aset tetap, budgeting, dan konsolidasi statutory. | Menentukan batas tanggung jawab, skema data, roadmap, dan integrasi. |
-| Q-006 | **Sebagian terjawab (FD-09, BR-011):** approval hanya untuk tipe voucher yang `perlu approval = Ya`; limit lewat Approval Rule (nominal min–max, akun, dimensi, step, role approver). Sisa: delegasi approver, yang baru berupa usulan (SCR-60 Approval Delegation, P1, DOC-24 D-WF-01). Pertanyaan semula: apakah workflow approval wajib untuk semua jurnal atau hanya jurnal tertentu? Bagaimana limit dan delegasi approver? | Menentukan state machine, kontrol fraud, dan segregation of duties. |
+| Q-006 | **Sebagian terjawab (FD-09, BR-011):** approval hanya untuk tipe voucher yang `perlu approval = Ya`; limit lewat alur persetujuan SCR-59 (nilai, akun, dimensi, langkah, role approver). Sisa: delegasi approver, yang baru berupa usulan (SCR-60 Approval Delegation, P1, DOC-24 D-WF-01). Pertanyaan semula: apakah workflow approval wajib untuk semua jurnal atau hanya jurnal tertentu? Bagaimana limit dan delegasi approver? | Menentukan state machine, kontrol fraud, dan segregation of duties. |
 | Q-007 | **Terjawab (FDD-12, R-05.4, BR-015):** kewajiban Cost Center ditentukan per akun (REQUIRED / OPTIONAL / NOT_ALLOWED); akun Laba Rugi default wajib, akun neraca default opsional. Satu baris memiliki satu Cost Center (kolom tetap `cost_center_id`) dan satu nilai per dimensi. Pertanyaan semula: apakah Cost Center wajib untuk seluruh akun, akun tertentu, atau transaksi tertentu? Apakah setiap baris hanya boleh memiliki satu Cost Center? | Menentukan validasi posting dan model alokasi. |
 | Q-008 | **Sebagian terjawab (D-01):** nilai dimensi berasal dari master yang telah didefinisikan dan satu baris memiliki satu nilai per dimensi (BR-015). Sisa: daftar dimensi awal, master yang boleh dirujuk, dan batas jumlah dimensi aktif. | Menentukan model konfigurasi, referential integrity, dan pelaporan. |
 | Q-009 | **Terjawab (D-ORG-09):** COA grup seragam untuk semua PT, dengan akun lokal yang wajib dipetakan ke akun grup. PT baru disalin dari template grup (FR-049). | Menentukan provisioning, governance, dan konsolidasi. |

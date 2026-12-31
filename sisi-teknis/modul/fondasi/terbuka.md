@@ -6,13 +6,20 @@ Semua yang belum pasti di modul ini. Butir yang harus dijawab Finance dan Manaje
 
 | No | Pertanyaan | Yang tertahan | Perlu sebelum | Pemilik |
 |---|---|---|---|---|
-| 2 | ([ADR-008](../../keputusan/ADR-008_Login-dan-IAM.md)) Apakah platform IAM sudah ada? Bila tidak, baseline-nya Keycloak: di mana dijalankan dan siapa yang mengoperasikan? (AD-005, DOC-17 §9.1 no. 1) | Login | M1 | Tim developer (Engineering Lead + Platform); data dari IT Isykariman. Masukan SA di ADR-008 |
-| 3 | Tenant dibaca dari token dengan cara apa: satu realm per tenant, atau satu realm dengan claim tenant? (DOC-17 §9.1 no. 2) | Middleware tenant | M0–M1 | Tim developer. Masukan SA: realm per tenant (ADR-008) |
-| 4 | User baru masuk lewat undangan, sinkronisasi, atau manual? (DOC-17 §9.1 no. 3) | Pembuatan user di SCR-23 | M1 | Tim developer. Masukan SA: undangan (ADR-008) |
+| 3 | Bagaimana bila satu akun terdaftar di lebih dari satu tenant? Cara menentukan tenant sendiri sudah ada sebagai **Usulan**: dari sesi login dan `TENANT_MEMBERSHIP`, lalu `TENANT_DB_ROUTES` ([ADR-008](../../keputusan/ADR-008_Login-dan-IAM.md) no. 2, DOC-17 §9.1 no. 2) | Tidak menahan go-live, karena seluruh grup satu tenant (AD-009). Sesi tanpa tenant yang sah ditolak | M0–M1 | Tech Lead *(usulan)* |
+| 4 | Bagaimana user baru mendapat akun, dan bagaimana sandi yang lupa diganti: undangan lewat email, atau dibuat admin? (ADR-008 no. 4, DOC-17 §9.1 no. 3, **Perlu konfirmasi**) | Pembuatan akun dari SCR-23 dan layar lupa sandi. Penghubung akun ke user sudah ada sebagai **Usulan**: `APP_USER.identity_ref` = `IDENTITY.identity_id` | M1 | Tech Lead *(usulan)* |
 
-Perbandingan lengkapnya ada di ADR-001.
+Bagian B sampai F di `spec.md` tidak berubah dengan pilihan mana pun, kecuali pembuatan akun di bagian F.
 
-Bagian C sampai F di `spec.md` tidak berubah dengan pilihan mana pun.
+### Sudah dijawab (17–31 Des 2026)
+
+Jawabannya dicatat di DOC-25 §5.1 (kode K). Nomor lama dipertahankan agar rujukan tetap berlaku.
+
+| No | Keputusan | Yang masih perlu dikerjakan |
+|---|---|---|
+| 2 | Login dibuat di aplikasi, tanpa Keycloak dan tanpa platform IAM. Akun dan sesi di `erp_master`, sandi Argon2id, sesi lewat cookie (K51, [ADR-008](../../keputusan/ADR-008_Login-dan-IAM.md)) | Ganti sandi, pencabutan sesi, penguncian akun, dan login dua langkah dibangun tim sendiri |
+| – | Login dua langkah wajib untuk role keuangan dan admin sejak go-live, memakai kode dari aplikasi autentikator (TOTP), kode cadangan, dan reset oleh dua orang (K84). Diputuskan tim proyek (K98), terbuka untuk koreksi (OQ-TECH-09, TA-27) | Kolom tabelnya, lihat butir 20. Desain dikunci 15 Januari 2027 |
+| – | Persetujuan sendiri dikunci Tidak (K73). Empat kebijakan PT lewat persetujuan orang kedua (K93). Role DBO terpisah dan cakupannya dikunci (K77). Pengganti DBO bertanggal (K87) | Bentuk kolomnya **Usulan**, dipakai sejak K98, terbuka untuk koreksi Tech Lead |
 
 ## 2. Ketergantungan antar-milestone
 
@@ -30,6 +37,8 @@ Voucher di M3 ditolak bila Company belum aktif (ACC-VAL-032). M9 memang dijadwal
 
 **Saran:** pindahkan tab **Company Accounts** di SCR-58 ke M2, dan master rekening bank minimal (`BANK_ACCOUNT` tanpa rekening koran) ke M9. **Default sementara:** M1 selesai bila Company tersimpan sebagai `DRAFT` dan checklist menampilkan kekurangannya. Aktivasi diuji dengan data seed.
 
+**21. Empat kebijakan PT butuh `SETTING_DEFINITION` dan `SETTING_VALUE` sejak M1.** R-03.7 menyimpan CFG-B07, B08, B09, dan B13 di sana. DOC-12 §9 menempatkan parameter grup (SCR-29) di M9 dan Pengaturan Operasional (SCR-56) di M12. **Saran:** buat kedua tabel dan fungsi baca berjenjangnya di M1, lalu layar lain memakainya. **Default sementara:** di M1 semua PT memakai nilai bawaan, dan tombol **Ajukan** menyusul bersama persetujuannya.
+
 ## 3. Pertentangan antar-dokumen
 
 Nomor yang tidak ada di tabel sudah dikoreksi di dokumen acuan pada 17 Des 2026 (DOC-14 §3.68).
@@ -43,24 +52,24 @@ Nomor yang tidak ada di tabel sudah dikoreksi di dokumen acuan pada 17 Des 2026 
 
 | No | Yang kurang | Default sementara |
 |---|---|---|
-| 11 | Pilihan backdating "Tolak lebih dari N hari" (CFG-B08) tidak punya tempat menyimpan N. Kode nilai `backdating_policy` juga belum ditentukan | `ALLOW`, `WARN`, `REJECT_AFTER_DAYS`, ditambah kolom `backdating_max_days` |
+| 11 | Tempat batas harinya sudah ditetapkan: ikut di nilai teks `BACKDATING_POLICY` di `SETTING_VALUE` (DOC-25 K98). Yang belum ada: format teks itu dan kode nilainya | `ALLOW`, `WARN`, dan `REJECT_AFTER_DAYS:<hari>` |
 | 13 | Pesan yang tidak cocok atau belum ada:<br>• ACC-VAL-002 dipakai untuk fiscal year tumpang tindih, tetapi teksnya tentang tanggal posting<br>• ACC-VAL-019 berbunyi "sudah dipakai di Company ini", padahal kode Company unik per tenant<br>• Belum ada kode untuk aktivasi tanpa fiscal year, aktivasi tanpa Cost Center default, dan penolakan SOD-05 | Minta kode baru ke System Analyst. Jangan membuat kode sendiri |
-| 14 | Kolom NPWP (`COMPANY.tax_id`) ada di DOC-06, tetapi tidak ada di daftar field SCR-02. Formatnya sudah ditetapkan 16 digit (OQ-OPS-11, DOC-25 A6) dan sudah tertulis di DOC-09 FD-23 | Tampilkan sebagai field opsional 16 digit |
+| 14 | Kolom NPWP (`COMPANY.tax_id`) ada di DOC-06, tetapi tidak ada di daftar field SCR-02. Formatnya sudah ditetapkan 16 digit (OQ-OPS-11, DOC-25 A6) dan sudah tertulis di DOC-09 FD-23. Status PKP sudah ditambahkan ke SCR-02 (K68), NPWP belum | Tampilkan sebagai field opsional 16 digit |
 | 15 | Siapa dan kapan Company boleh diubah ke `INACTIVE`, dan apakah bisa diaktifkan lagi | Jangan buat tombolnya dulu |
-| 16 | Fiscal year hanya boleh ditutup bila semua periodenya `CLOSED` (DOC-09 R-14.5). Fiturnya baru dibangun di [tutup-buku](../tutup-buku/spec.md), M7 | Di M1 statusnya selalu `OPEN` |
+| 16 | Fiscal year hanya boleh ditutup bila semua periodenya `CLOSED` (DOC-09 R-14.5), lewat jurnal penutup tahun (FR-066, DOC-25 K78). Keduanya dibangun di [tutup-buku](../tutup-buku/spec.md) | Di M1 statusnya selalu `OPEN` |
 | 17 | Role kustom boleh dipakai (CFG-J01), tetapi cara membuat role dan mengubah permission-nya belum ditulis | Pakai role default dulu |
 | 18 | `COMPANY_DEFAULT_ACCOUNT` masih **Usulan** (DOC-06 D-16), padahal sudah menjadi syarat aktivasi di R-03.1 | Bangun sesuai usulan |
-| 19 | Rincian pembatasan transaksi per project (R-19.6, CFG-P08, DOC-25 K26 **Usulan**):<br>• Daftar layar dokumen yang dibatasi: voucher, Voucher Pengeluaran, Payment Entry, PO, SPK, dokumen stok dan penjualan<br>• Filter daftar dokumen dan pencarian<br>• Dokumen yang dibuat Finance HO untuk project tersebut: boleh dilihat staf project atau tidak | Pemeriksaan dibuat satu fungsi bersama di server yang dipanggil saat simpan, submit, dan posting; daftar dokumen difilter dengan aturan yang sama |
+| 19 | Rincian pembatasan transaksi per project (CFG-P08, DOC-25 K26 **Usulan**):<br>• Aturannya tidak lagi punya nomor R sejak R-19.6 dipakai untuk cakupan role; kini hanya ada di DOC-09 §3.1 dan ACC-VAL-044<br>• Daftar layar dokumen yang dibatasi: voucher, Voucher Pengeluaran, Payment Entry, PO, SPK, dokumen stok dan penjualan<br>• Filter daftar dokumen dan pencarian<br>• Dokumen yang dibuat Finance HO untuk project tersebut: boleh dilihat staf project atau tidak | Pemeriksaan dibuat satu fungsi bersama di server yang dipanggil saat simpan, submit, dan posting; daftar dokumen difilter dengan aturan yang sama |
+| 20 | Kolom `IDENTITY`, tabel sesi, `TENANT_MEMBERSHIP`, `IDENTITY_MFA_FACTOR`, dan `IDENTITY_RECOVERY_CODE` di `erp_master` belum ada di DOC-06, begitu juga `TENANTS.migration_status`. Aturan jumlah gagal login, lama sesi, dan panjang sandi juga belum bernilai | Rancang di migrasi `erp_master` pada M0–M1 mengikuti ADR-008 dan DOC-17 §9, lalu minta System Analyst memperbarui DOC-06 |
 
 ## 5. Pilihan teknis
 
 | Pilihan | Perlu sebelum | Sumber |
 |---|---|---|
-| Pustaka komponen UI: Ant Design, MUI, atau design system yang sudah ada | M0 | DOC-17 §11.1 no. 2 |
-| Komponen grid: TanStack Table atau AG Grid | M1, paling lambat sebelum form voucher M3 | DOC-17 §11.1 no. 3 |
-| Job queue: pg-boss atau Graphile Worker | M1 | DOC-17 §11.1 no. 1 |
 | CI/CD: GitHub Actions atau GitLab CI, mengikuti tempat repositori kode | M0 | DOC-17 §11.1 no. 4 |
-| Penyedia dan region cloud, termasuk object storage dan Keycloak terkelola | M0 untuk object storage, sebelum go-live untuk region production | DOC-17 §11.1 no. 5 |
-| Metode MFA (mis. TOTP atau WebAuthn) dan daftar role yang wajib MFA | Go-live, diuji di UAT | DOC-17 §9.1 no. 4 |
+| Penyedia dan region cloud, termasuk object storage | M1 untuk object storage, sebelum go-live untuk region production | DOC-17 §11.1 no. 5 |
+| RPO, RTO, dan lama penyimpanan data | Sebelum go-live | DOC-17 §9.1 no. 5, Q-014 |
 
-Bila sebuah butir sudah diputuskan, perbarui `spec.md` atau `data.md`, lalu hapus barisnya dari sini. Riwayatnya tersimpan di Git.
+Yang sudah ditetapkan: backend Go dan web React ([ADR-009](../../keputusan/ADR-009_Stack-Go.md), DOC-25 K51), komponen UI shadcn/ui, grid AG Grid Community, dan antrean River di `erp_master` dengan outbox di tiap database tenant. Letak River serta pembagian sqlc dan GORM diputuskan tim proyek (DOC-25 K98), terbuka untuk koreksi Tech Lead.
+
+Bila sebuah butir sudah diputuskan, perbarui `spec.md` atau `data.md`, lalu pindahkan ke **Sudah dijawab** beserta kode keputusannya.

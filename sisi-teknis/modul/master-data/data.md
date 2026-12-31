@@ -1,6 +1,8 @@
 # Data: Master data operasional (M12)
 
-Tabel master barang, pihak, harga, dan gudang yang dibuat di M12. Master tingkat grup tidak punya `company_id`; pengaturan per PT ada di tabel anaknya. Dari modul lain dipakai `COMPANY`, `ACCOUNT`, `COST_CENTER`, `ORG_UNIT` (project), dan `BANK_ACCOUNT`. Yang masih bermasalah pada tabel ini: kategori satuan ([terbuka 12](terbuka.md#3-pertentangan-antar-dokumen)), NIK pemasok ([terbuka 16](terbuka.md#4-yang-belum-ada-di-dokumen)), dan status draft ([terbuka 17](terbuka.md#4-yang-belum-ada-di-dokumen)).
+Tabel master barang, pihak, harga, dan gudang yang dibuat di M12. Master tingkat grup tidak punya `company_id`; pengaturan per PT ada di tabel anaknya. Dari modul lain dipakai `COMPANY`, `ACCOUNT`, `COST_CENTER`, `ORG_UNIT` (project), dan `BANK_ACCOUNT`. Yang masih bermasalah pada tabel ini: kategori satuan ([terbuka 12](terbuka.md#3-pertentangan-antar-dokumen)), kolom NIK pemasok ([terbuka 16](terbuka.md#4-yang-belum-ada-di-dokumen)), dan status draft ([terbuka 17](terbuka.md#4-yang-belum-ada-di-dokumen)).
+
+Tabel pengaturan operasional (`SETTING_DEFINITION`, `SETTING_VALUE`) ada di [organisasi](../organisasi/data.md), karena dipakai bersama parameter grup. Tarif pajak (`TAX_RATE`) dan sertifikat kontraktor (`SUPPLIER_CERTIFICATE`) ada di [faktur-pembayaran](../faktur-pembayaran/data.md). Layarnya tetap di modul ini: SCR-56, SCR-58, dan SCR-43. Strukturnya **Usulan**, dipakai mulai sekarang dan dikunci 15 Januari 2027 (DOC-25 K98).
 
 Kolom audit standar (`created_at`, `created_by`, `updated_at`, `updated_by`, `row_version`) ada di semua tabel yang dapat diubah dan tidak digambar.
 
@@ -225,8 +227,10 @@ erDiagram
         string supplier_code UK "SUP-.#####"
         string supplier_name
         string supplier_type "COMPANY|INDIVIDUAL"
+        string contractor_kind "BUSINESS_ENTITY|PIECEWORK_CREW|DAILY_WORKER (badan usaha, mandor borongan, tukang harian); kosong = belum diisi atau bukan kontraktor (K84)"
         uuid supplier_group_id FK "node daun"
         string tax_id "NPWP"
+        boolean is_vat_registered "PKP (DOC-25 K48)"
         uuid tax_template_id FK "template pajak pembelian default"
         uuid payment_terms_template_id FK
         uuid default_price_list_id FK "PRICE_LIST buying"
@@ -391,7 +395,9 @@ erDiagram
         uuid payment_terms_template_id FK
         int line_no
         string description
-        decimal invoice_portion "persen; total per template = 100"
+        decimal invoice_portion "persen; total per template = 100, kecuali ada fixed_amount"
+        decimal fixed_amount "nominal tetap, mis. booking fee; opsional"
+        string line_type "KEEP|BOOKING|DP|INSTALLMENT|SETTLEMENT; opsional, untuk penjualan unit"
         string due_date_based_on "DAYS_AFTER_INVOICE|DAYS_AFTER_MONTH_END|MONTHS_AFTER_MONTH_END"
         int credit_days
         int credit_months
@@ -428,8 +434,9 @@ erDiagram
         string tax_type "PPN|PPH|LAINNYA"
         string charge_type "ON_NET_TOTAL|ON_PREVIOUS_ROW_TOTAL|ACTUAL"
         string group_account_code "kode COA tunggal grup, mis. 2130 atau 1140; diterjemahkan ke ACCOUNT per PT"
-        decimal rate "kosong = ambil CFG-P07"
-        string rate_parameter_code "mis. CFG-P07"
+        decimal rate "kosong = ambil dari TAX_RATE"
+        string tax_code "kosong = pakai rate; mis. PPN (CFG-P07)"
+        string rate_class "kosong = pakai rate; mis. UMUM atau JASA_PENGIRIMAN"
         boolean included_in_price
         string add_deduct "ADD|DEDUCT"
     }
@@ -512,6 +519,7 @@ erDiagram
 | Tabel | Modul | Terhubung ke |
 |---|---|---|
 | `ACCOUNT` | [akun-dimensi](../akun-dimensi/data.md) | `ITEM_DEFAULT`, `ITEM_GROUP_DEFAULT`, `PARTY_ACCOUNT`, `MODE_OF_PAYMENT_ACCOUNT`, `WAREHOUSE` |
+| `SETTING_DEFINITION`, `SETTING_VALUE` | [organisasi](../organisasi/data.md) | Pengaturan Operasional (SCR-56) |
 | `BANK_ACCOUNT` | [bank](../bank/data.md) | `MODE_OF_PAYMENT_ACCOUNT` |
 | `SALES_INVOICE` | [faktur-pembayaran](../faktur-pembayaran/data.md) | `CUSTOMER` |
 | `SALES_INVOICE_ITEM` | [faktur-pembayaran](../faktur-pembayaran/data.md) | `ITEM` |
@@ -520,6 +528,8 @@ erDiagram
 | `PAYMENT_ENTRY` | [faktur-pembayaran](../faktur-pembayaran/data.md) | `CUSTOMER`, `SUPPLIER`, `MODE_OF_PAYMENT` |
 | `PAYMENT_SCHEDULE` | [faktur-pembayaran](../faktur-pembayaran/data.md) | `PAYMENT_TERMS_LINE` |
 | `DOCUMENT_TAX_LINE` | [faktur-pembayaran](../faktur-pembayaran/data.md) | `TAX_TEMPLATE_LINE` |
+| `TAX_RATE` | [faktur-pembayaran](../faktur-pembayaran/data.md) | `TAX_TEMPLATE_LINE` (lewat `tax_code` dan `rate_class`) |
+| `SUPPLIER_CERTIFICATE` | [faktur-pembayaran](../faktur-pembayaran/data.md) | `SUPPLIER` |
 | `COMPANY` | [fondasi](../fondasi/data.md) | `WAREHOUSE`, `ITEM_DEFAULT`, `PARTY_ACCOUNT`, `MASTER_COMPANY_RESTRICTION`, `ITEM_GROUP_DEFAULT`, `CUSTOMER`, `SUPPLIER`, `CUSTOMER_CREDIT_LIMIT`, `MODE_OF_PAYMENT_ACCOUNT`, `ITEM_REORDER` |
 | `APP_USER` | [fondasi](../fondasi/data.md) | `SALES_PERSON` |
 | `CURRENCY` | [fondasi](../fondasi/data.md) | `PRICE_LIST` |
@@ -554,6 +564,10 @@ erDiagram
 | Kode | Aturan | Penegakan |
 |---|---|---|
 | DR-028 | COMPANY_DEFAULT_ACCOUNT: satu baris per (`company_id`, `account_role`); akun milik Company yang sama, `is_group = false`, berstatus ACTIVE, dan memenuhi syarat akun peran (§5.2.1). `DEFAULT_BANK` harus akun yang terhubung ke BANK_ACCOUNT milik Company tersebut. | Unique index + composite FK `(company_id, account_id)` + validasi service saat simpan. |
+| DR-032 | **Nilai pengaturan** (struktur **Usulan**). Paling banyak satu baris `ACTIVE` dan satu baris `PENDING_APPROVAL` per `setting_key`, PT, dan project. Project hanya diisi bersama PT. `follows_parent` hanya untuk baris PT atau project, tanpa nilai. Penyetuju bukan pengajunya. Baris lama menjadi `SUPERSEDED`, tidak diubah nilainya dan tidak dihapus. | UK parsial `NULLS NOT DISTINCT` per status + CHECK. Jenis nilai, tingkat terendah, alasan, dan kewajiban orang kedua diperiksa service (OPS-VAL-074). |
+| DR-033 | **Pengelola pengaturan** (struktur **Usulan**). Setiap baris SETTING_DEFINITION menunjuk satu kode hak akses yang boleh mengubah nilainya. Pengaturan yang dijaga hanya dikelola `ops_settings.manage`, `group_param.manage` (CFG-P), atau `company.manage` (CFG-B), yang ketiganya dipegang Finance Administrator (DOC-25 K93), sehingga pemilik modul tidak dapat mengubahnya. | FK ke PERMISSION + CHECK. Cakupan project pengubah diperiksa service (ACC-VAL-014). |
+| DR-038 | **Pengaturan yang melonggarkan pemeriksaan keuangan dijaga** (DOC-25 K93; nama kunci **Usulan**). CFG-P01, P02, P03, P05, P06, P08 dan CFG-B07, B08, B09, B13 memakai `requires_second_approval = true`. CFG-P04 tidak dijaga, karena hanya peringatan. CFG-P terendah di tingkat grup dan CFG-B di tingkat PT. Tanpa nilai yang berlaku, sistem memakai nilai bawaan di SETTING_DEFINITION, sehingga pemisahan tugas menyala sejak awal. | CHECK pengelola (DR-033) dan penyetuju bukan pengaju (DR-032); kewajiban orang kedua diperiksa service (OPS-VAL-074, ACC-VAL-013). |
+| DR-039 | **File master tingkat grup disimpan sekali** (DOC-25 K98). `IMPORT_BATCH.company_id` kosong untuk master yang berlaku di semua PT (barang, pemasok, pelanggan, satuan), dan kosong dianggap nilai yang sama. File yang isinya sama tidak dapat disimpan dua kali lewat PT berbeda. Jenis master mana yang tingkat grup ditentukan layanan, mengikuti DOC-19. | UK dan indeks unik parsial dengan NULLS NOT DISTINCT; sisanya service. |
 | DR-OPS-002 | Gudang, akun, rekening bank, cost center, series, dan project pada dokumen dan barisnya milik PT dokumen. | FK komposit `(company_id, id)` ke WAREHOUSE, ACCOUNT, BANK_ACCOUNT, COST_CENTER, NUMBERING_SERIES; project lewat DR-OPS-004. |
 | DR-OPS-005 | Master grup yang memiliki baris MASTER_COMPANY_RESTRICTION hanya dapat dipakai dokumen PT yang terdaftar. | Validasi service saat simpan/submit. |
 | DR-OPS-009 | Konversi UOM > 0 dan dalam kategori sama; satuan baris harus memiliki konversi ke `stock_uom_id` (ITEM_UOM atau UOM_CONVERSION); `must_be_whole_number` menolak qty pecahan. | CHECK + validasi service. |
@@ -562,12 +576,13 @@ erDiagram
 | DR-OPS-012 | Pohon (ITEM_GROUP, CUSTOMER_GROUP, SUPPLIER_GROUP, TERRITORY, SALES_PERSON, WAREHOUSE) tanpa siklus; induk `is_group = true`; WAREHOUSE induk di PT sama; node grup tidak dapat dipilih di dokumen/master anak. | Trigger + FK komposit untuk WAREHOUSE. |
 | DR-OPS-013 | Master yang sudah dipakai tidak dihapus; kolom terkunci (ITEM: `item_kind`, `stock_uom_id`, `valuation_method`, `has_batch_no`, `has_serial_no`; WAREHOUSE: `company_id`) tidak dapat diubah setelah ada SLE. | FK `ON DELETE RESTRICT` + trigger guard yang mengecek keberadaan SLE. |
 | DR-OPS-025 | Barang `has_batch_no` wajib `batch_id` di setiap baris stok dan SLE; batch kedaluwarsa memblokir pengeluaran (peringatan bila CFG-ST06). Barang `has_serial_no` wajib `serial_no_id`, satu baris per serial (`stock_qty = 1`); serial hanya dapat dikeluarkan dari gudang tempatnya berada. | Validasi service; status SERIAL_NO diperbarui dalam transaksi posting. |
-| DR-OPS-027 | Σ `PAYMENT_TERMS_LINE.invoice_portion` = 100 per template; Σ `PAYMENT_SCHEDULE.payment_amount` = `grand_total` dan Σ `invoice_portion` = 100 per dokumen. | Validasi service saat simpan. |
+| DR-OPS-027 | Σ `PAYMENT_TERMS_LINE.invoice_portion` = 100 per template; Σ `PAYMENT_SCHEDULE.payment_amount` = `grand_total` dan Σ `invoice_portion` = 100 per dokumen. Pengecualian (K30): template dengan `fixed_amount`, dan jadwal PROPERTY_SALE yang mengikuti DR-OPS-040. | Validasi service saat simpan. |
 | DR-OPS-030 | Referensi polimorfik (`master_type`+`master_id`, `link_type`+`link_id`, `document_type`+`document_id`, `document_line_id`) harus menunjuk record yang ada, di PT yang sama bila record per PT. | Trigger validasi per tipe; tidak ada FK fisik. |
 | DR-OPS-031 | Kolom pihak eksplisit: tepat satu kolom pihak terisi sesuai `party_type` (PARTY_ACCOUNT, PARTY_BANK_ACCOUNT, PAYMENT_ENTRY); tepat satu `address_id`/`contact_id` di PARTY_ADDRESS_LINK. | CHECK `num_nonnulls(...) = 1`. |
 | DR-OPS-032 | Hanya ITEM `STOCK` yang membentuk SLE dan STOCK_BALANCE; NON_STOCK dibebankan langsung; FIXED_ASSET wajib Asset Category dan diteruskan ke modul aset (P2). Barang `is_sales_item = false` tidak dapat di dokumen jual, `is_purchase_item = false` tidak dapat di dokumen beli. | Validasi service. |
 | DR-OPS-033 | Gudang pada baris dokumen adalah node daun, aktif, bukan tipe transit kecuali langkah transit; gudang dengan saldo ≠ 0 tidak dapat dinonaktifkan. | Validasi service + cek STOCK_BALANCE. |
+| DR-OPS-061 | **Tarif pajak** (struktur **Usulan**). Per `tax_code` dan `rate_class` hanya satu tarif `APPROVED` yang berlaku pada satu tanggal, dan paling banyak satu yang menunggu persetujuan. Tarif 0–100 dan pengali tidak lebih dari 1. `group_account_code` wajib untuk PPh. Baris `APPROVED` punya penyetuju yang bukan pengajunya, dan sesudahnya hanya `valid_until` yang terisi. | EXCLUDE masa berlaku untuk baris `APPROVED`, UK parsial untuk baris menunggu, CHECK; pengisian `valid_until` oleh service. |
 
 ## Sumber
 
-[DOC-20](../../acuan/erd/Model-Data-Operasional_DOC-20.md) §4 dan §5. Lihat bergambar: [ERD-Viewer](../../acuan/erd/ERD-Viewer.html).
+[DOC-20](../../acuan/erd/Model-Data-Operasional_DOC-20.md) §4 dan §5; [DOC-06](../../acuan/erd/Model-Data-Accounting_DOC-06.md) §5.10 untuk pengaturan dan DR-032, DR-033, DR-038, DR-039. Lihat bergambar: [ERD-Viewer](../../acuan/erd/ERD-Viewer.html).

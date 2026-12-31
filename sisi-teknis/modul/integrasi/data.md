@@ -91,13 +91,15 @@ erDiagram
     RECONCILIATION_RUN ||--|{ RECONCILIATION_ITEM : berisi
 ```
 
+`SOURCE_SYSTEM` punya banyak `RECONCILIATION_RUN`, dan `INTEGRATION_MESSAGE` dicocokkan ke banyak `RECONCILIATION_ITEM` (DOC-06 §5.6).
+
 ## Hubungan ke tabel modul lain
 
 | Tabel | Modul | Terhubung ke |
 |---|---|---|
 | `SALES_INVOICE` | [faktur-pembayaran](../faktur-pembayaran/data.md) | `INTEGRATION_MESSAGE` |
 | `PURCHASE_RECEIPT` | [pembelian](../pembelian/data.md) | `INTEGRATION_MESSAGE` |
-| `DELIVERY_NOTE` | [penjualan](../penjualan/data.md) | `INTEGRATION_MESSAGE` |
+| `DELIVERY_NOTE` | [penjualan](../penjualan/data.md), dipakai setelah go-live (DOC-25 K35) | `INTEGRATION_MESSAGE` |
 | `VOUCHER` | [voucher](../voucher/data.md) | `INTEGRATION_MESSAGE`, `RECONCILIATION_ITEM` |
 
 ## Constraint wajib

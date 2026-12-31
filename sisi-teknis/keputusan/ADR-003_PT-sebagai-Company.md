@@ -29,9 +29,9 @@ Laporan pajak dibaca per PT, sedangkan kinerja dibaca per BU dan project. Karena
 - PT tidak diinput per baris. Nilainya diambil dari header voucher.
 - Tidak ada COA terpisah per PT.
 
-## Masih terbuka
+## Cabang dan Unit Bisnis
 
-Posisi Cabang dan Unit Bisnis (TA-17, HD-08) di [DOC-25](https://github.com/itdepartementisykariman/Alirgo/blob/amal-business-proses/sisi-bisnis/hasil-meeting/Keputusan-dan-Pertanyaan-Terbuka_DOC-25.md) §7.
+Sudah diputuskan di [DOC-25](https://github.com/itdepartementisykariman/Alirgo/blob/amal-business-proses/sisi-bisnis/hasil-meeting/Keputusan-dan-Pertanyaan-Terbuka_DOC-25.md) §5.1: Unit Bisnis sama dengan BU (K14), dan cabang adalah sub-project di bawah Project (K27). Keduanya tidak menjadi dimensi atau master tersendiri.
 
 ## Sumber
 

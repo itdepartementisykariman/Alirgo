@@ -18,7 +18,7 @@
 | B. Audit trail | **Sebagian** | Audit writer siap setelah kolom kode pesan ditambahkan ([terbuka 11](terbuka.md#4-yang-belum-ada-di-dokumen)). Batas lihat di SCR-25 dan lama simpan belum ditetapkan ([terbuka 16](terbuka.md#4-yang-belum-ada-di-dokumen), [terbuka 1](terbuka.md#1-keputusan-yang-memblokir)) |
 | C. Bahasa antarmuka dan lokalisasi (multi-bahasa) | Siap dibangun | Untuk P0 (FR-060–FR-063). Bagian P1 menunggu daftar master ([terbuka 3](terbuka.md#1-keputusan-yang-memblokir)) |
 
-**Di luar modul ini:** isolasi tenant, login, user, dan role ([fondasi](../fondasi/spec.md), M1); ekspor laporan SCR-20 ([laporan](../laporan/spec.md), M5); riwayat status voucher ([voucher](../voucher/spec.md), M3); log pesan integrasi SCR-21 ([integrasi](../integrasi/spec.md), M8); format cetak dokumen ke pelanggan dan pemasok ([penjualan](../penjualan/spec.md), [pembelian](../pembelian/spec.md)).
+**Di luar modul ini:** isolasi tenant, login, login dua langkah, user, dan role ([fondasi](../fondasi/spec.md), M1); ekspor laporan SCR-20 ([laporan](../laporan/spec.md), M5); riwayat status voucher ([voucher](../voucher/spec.md), M3); log pesan integrasi SCR-21 ([integrasi](../integrasi/spec.md), M8); format cetak dokumen ke pelanggan dan pemasok ([penjualan](../penjualan/spec.md), [pembelian](../pembelian/spec.md)).
 
 ## Kebutuhan
 
@@ -43,7 +43,7 @@
 |---|---|---|
 | `support.approve` | Menyetujui/mengakhiri sesi akses dukungan | `TENANT_ADMIN` [⚠12](terbuka.md#4-yang-belum-ada-di-dokumen) [⚠14](terbuka.md#4-yang-belum-ada-di-dokumen) |
 | `audit.view` | Melihat audit trail | `TENANT_ADMIN`, `CONTROLLER`, `AUDITOR`, `GROUP_TREASURY` [⚠7](terbuka.md#3-pertentangan-antar-dokumen) [⚠16](terbuka.md#4-yang-belum-ada-di-dokumen) |
-| `report.export` | Mengekspor laporan | `FIN_ADMIN`, `ACCOUNTANT`, `APPROVER`, `CONTROLLER`, `AUDITOR`, `GROUP_TREASURY`, `BU_HEAD`, `PROJECT_FINANCE` |
+| `report.export` | Mengekspor laporan | `FIN_ADMIN`, `ACCOUNTANT`, `FINANCE_OFFICER`, `APPROVER`, `CONTROLLER`, `AUDITOR`, `GROUP_TREASURY`, `BU_HEAD`, `PROJECT_FINANCE`, `BU_APPROVER` |
 
 Server memeriksa **permission**, bukan nama role.
 
@@ -55,7 +55,7 @@ _FD-20_
 
 **Referensi:** FR-005, SOD-06, SWL-12.
 
-Alur: operator platform mengajukan sesi (alasan, scope Company, mode baca/baca-tulis, durasi) → Tenant Administrator menyetujui/menolak → sesi aktif sampai kedaluwarsa atau diakhiri → semua aksi selama sesi tercatat dan dapat dilihat Tenant Administrator. [⚠8](terbuka.md#3-pertentangan-antar-dokumen) [⚠13](terbuka.md#4-yang-belum-ada-di-dokumen) [⚠15](terbuka.md#4-yang-belum-ada-di-dokumen) Durasi maksimum default 4 jam (**Ditetapkan (7 Des 2026, penerapan usulan)**; dapat ditinjau Security).
+Alur: operator platform mengajukan sesi (alasan, scope Company, mode baca/baca-tulis, durasi) → Tenant Administrator menyetujui/menolak → sesi aktif sampai kedaluwarsa atau diakhiri → semua aksi selama sesi tercatat dan dapat dilihat Tenant Administrator. [⚠8](terbuka.md#3-pertentangan-antar-dokumen) [⚠13](terbuka.md#4-yang-belum-ada-di-dokumen) [⚠15](terbuka.md#4-yang-belum-ada-di-dokumen) Durasi maksimum default 4 jam (**Ditetapkan (7 Des 2026, penerapan usulan)**; dapat ditinjau Security). Role `PLATFORM_SUPPORT` wajib login dua langkah (DOC-17 §9, DOC-25 K84).
 
 ## B. Audit trail (SCR-25)
 
@@ -64,6 +64,15 @@ _FD-21_
 **Referensi:** FR-004, FR-020, NFR-003.
 
 Filter: rentang waktu, pelaku (user/service/operator), tipe objek, ID/nomor objek, aksi, hasil (SUCCESS/DENIED/FAILED), correlation ID. Detail menampilkan nilai sebelum/sesudah (data sensitif dimasking). [⚠16](terbuka.md#4-yang-belum-ada-di-dokumen) Audit trail read-only dan dapat diekspor oleh pemegang `audit.view` + `report.export`. [⚠1](terbuka.md#1-keputusan-yang-memblokir)
+
+Selain perubahan data, kejadian berikut wajib masuk audit:
+
+| Kejadian | Sumber |
+|---|---|
+| NIK pemasok perorangan dibuka (`supplier.identity`) | R-34.27, DOC-25 K91 |
+| NIK atau berkas PPJB pembeli unit dibuka (`property_buyer.identity`): siapa, kapan, dan penjualan mana | R-45.3, DOC-25 K53 |
+| Reset perangkat login dua langkah: pengajuan, persetujuan, dan penghentian sesi | R-19.7, DOC-25 K84 |
+| Perubahan parameter grup dan kebijakan PT yang dijaga: pengaju, alasan, penyetuju, serta nilai lama dan baru | R-24.3, R-24.4, R-03.7, DOC-25 K93 |
 
 ## C. Bahasa antarmuka dan lokalisasi (multi-bahasa)
 
@@ -77,7 +86,7 @@ _FD-42_
 |---|---|
 | Bahasa P0 | `en-US` (bahasa sumber) dan `id-ID`. Bahasa lain dapat ditambah sebagai paket terjemahan tanpa perubahan kode (P2). |
 | Bahasa sumber | Inggris. Nama resmi menu, layar (§4.0), field, status, dan kunci pesan ditulis dalam bahasa Inggris; terjemahan Indonesia dipetakan per kunci. |
-| Penentuan bahasa | Pilihan pengguna (`APP_USER.preferred_locale`) → default tenant (`TENANT.default_locale`, CFG-A07) → `en-US`. |
+| Penentuan bahasa | Pilihan pengguna (`APP_USER.preferred_locale`) → default tenant (`TENANTS.default_locale` di `erp_master`, CFG-A07) → `en-US`. |
 | Tempat mengganti | Pemilih bahasa di header (profil pengguna); default tenant di Setup Wizard (SCR-01) dan dapat diubah `TENANT_ADMIN` di Users & Roles (SCR-23). [⚠6](terbuka.md#3-pertentangan-antar-dokumen) |
 
 | ID | Aturan |

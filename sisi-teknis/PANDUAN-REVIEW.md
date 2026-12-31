@@ -27,7 +27,7 @@ Untuk developer dan reviewer tim IT. Panduan untuk Finance, Accounting, dan divi
 | `terbuka.md` | Apakah default sementaranya aman dipakai sampai ada jawaban? |
 | | Adakah hal yang menahan pekerjaan Anda tetapi belum tercatat? |
 
-Untuk [keputusan arsitektur](keputusan/README.md), periksa dua yang masih **Perlu diputuskan**: [ADR-001 isolasi tenant](keputusan/ADR-001_Isolasi-Tenant.md) dan [ADR-008 login](keputusan/ADR-008_Login-dan-IAM.md). Keduanya menahan sebagian modul Fondasi.
+Untuk [keputusan arsitektur](keputusan/README.md), dahulukan dua yang terbaru: [ADR-008 login di aplikasi](keputusan/ADR-008_Login-dan-IAM.md) dan [ADR-009 stack Go](keputusan/ADR-009_Stack-Go.md). Periksa juga usulan yang sudah dipakai tetapi masih terbuka untuk koreksi (DOC-25 K98), terutama bentuk tabel di `data.md`. Koreksinya perlu masuk sebelum desain dikunci 15 Januari 2027.
 
 ## Cara mencatat temuan
 

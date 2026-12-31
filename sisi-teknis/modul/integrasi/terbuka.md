@@ -6,13 +6,15 @@ Semua yang belum pasti di modul ini. Butir yang harus dijawab Finance dan Manaje
 
 | No | Pertanyaan | Yang tertahan | Perlu sebelum | Pemilik |
 |---|---|---|---|---|
-| 1 | **Q-005 dan CFG-K01: sistem sumber apa yang aktif saat go-live, dan apakah ada yang di luar ERP?** CFG-K01 berisi SALES, PROCUREMENT, INVENTORY, PAYROLL dengan status **Perlu konfirmasi**. Tiga yang pertama adalah modul ERP sendiri dan diposting in-process. PAYROLL tidak punya modul di ERP, karena penggajian di luar lingkup (DOC-06 §5.2.1). | Isi `SOURCE_SYSTEM`, dan apakah API luar, karantina, serta Coba Ulang perlu dibangun untuk go-live | M8 | Product Owner |
-| 2 | **OQ-FIN-12: sistem Gym menyediakan API, atau hanya ekspor data?** Penjualan kounternya sudah ditetapkan masuk sebagai Sales Invoice ringkasan harian per gudang (OQ-OPS-20, 7 Des 2026), bukan sebagai jurnal lewat FD-17. Kontrak untuk cara itu belum dirancang. Penerimaan gym lainnya masih usulan (BREQ-033). | Kontrak untuk sumber luar pertama | M8, bila Gym masuk go-live | IT Gym |
+| 1 | **Q-005 dan CFG-K01: sistem sumber apa yang aktif saat go-live, dan apakah ada yang di luar ERP?** CFG-K01 berisi SALES, PROCUREMENT, INVENTORY, PAYROLL dengan status **Perlu konfirmasi**. Tiga yang pertama adalah modul ERP sendiri dan diposting in-process. Untuk SALES, saat go-live isinya Sales Invoice milik Accounting dan penjualan unit; Delivery Note dan penjualan umum menyusul (DOC-25 K35). PAYROLL tidak punya modul di ERP, karena penggajian di luar lingkup (DOC-06 §5.2.1). | Isi `SOURCE_SYSTEM`, dan apakah API luar, karantina, serta Coba Ulang perlu dibangun untuk go-live | M8 | Product Owner |
+| 2 | **OQ-FIN-12: sistem Gym menyediakan API, atau hanya ekspor data?** Penjualan kounternya sudah ditetapkan masuk sebagai Sales Invoice ringkasan harian per gudang (OQ-OPS-20, 7 Des 2026), bukan sebagai jurnal lewat FD-17. Kontrak untuk cara itu belum dirancang. **Sejak 28 Des 2026 (DOC-25 K43)** stok gym tetap di sistem GFC sampai ringkasan itu siap, jadi butir ini tidak menahan go-live. Jadwal ringkasannya juga belum ada (KP-4). Penerimaan gym lainnya masih usulan (BREQ-033). | Kontrak untuk sumber luar pertama, dan pindahnya stok gym ke sistem grup | Sebelum stok gym dipindah | IT Gym |
 | 3 | **GAP-07: data pembanding rekonsiliasi per modul apa saja?** Daftar dokumen, nilai yang dibandingkan, dan toleransinya belum disepakati. AC-036a juga hanya menyebut empat hasil, sedangkan FD-18 enam (tambah MISSING dan AMOUNT_MISMATCH). | SCR-22 dengan data nyata, dan CL-04 saat tutup buku | M8 untuk kontraknya, M13 untuk datanya | Pemilik modul operasional |
 
 ## 2. Ketergantungan antar-milestone
 
 **4. Belum ada dokumen nyata yang bisa dipantau sampai M13.** M8 selesai lebih dulu, karena M12–M17 baru dimulai setelah M3 dan M8 stabil (DOC-12 §9).
+
+Selama masa tunggu gym (DOC-25 K43), Accounting HO menjurnal rekap persediaan gym per bulan ke akun 1151, bukan 1150, dengan voucher biasa. Cara ini **Usulan** dan tidak memakai `INTEGRATION_MESSAGE`.
 
 **Default sementara:** uji M8 dengan satu `SOURCE_SYSTEM` tiruan yang memanggil service FD-17. Uji ulang kriteria "MISSING/MISMATCH" di M13 dengan dokumen asli.
 
@@ -20,7 +22,7 @@ Semua yang belum pasti di modul ini. Butir yang harus dijawab Finance dan Manaje
 
 | Bagian | Butuh | Tersedia di |
 |---|---|---|
-| Status PENDING_APPROVAL dan REJECTED | Persetujuan voucher | M4. Modelnya sudah ditetapkan: modul workflow ([ADR-007](../../keputusan/ADR-007_Model-Persetujuan.md), DOC-25 K5); tabel `WORKFLOW_*` belum masuk ERD ([terbuka voucher](../voucher/terbuka.md#1-keputusan-yang-memblokir)) |
+| Status PENDING_APPROVAL dan REJECTED | Persetujuan voucher | M4. Memakai modul workflow ([ADR-007](../../keputusan/ADR-007_Model-Persetujuan.md), DOC-25 K5); tabel `WORKFLOW_*` sudah masuk ERD sejak 28 Des 2026 (K50), lihat [voucher](../voucher/data.md#persetujuan) |
 | Jurnal Sales Invoice, Purchase Invoice, Payment Entry | FD-33 | Tidak punya milestone sendiri di DOC-12 §9. DOC-17 §10 mengusulkan dasarnya dibangun di Fase 4 |
 
 **Default sementara:** uji M8 dengan tipe voucher tanpa persetujuan, yaitu default untuk tipe modul operasional (CFG-G02).

@@ -2,10 +2,10 @@
 
 | | |
 |---|---|
-| Status | **Sebagian.** Jalur untuk modul ERP sendiri bisa dibangun. Jalur untuk sistem luar dan data pembanding rekonsiliasi menunggu keputusan |
+| Status | **Sebagian.** Jalur untuk modul ERP sendiri bisa dibangun. Jalur untuk sistem luar dan data pembanding rekonsiliasi menunggu keputusan. Gym belum tersambung saat go-live kecuali ringkasan kasirnya siap (DOC-25 K43) |
 | Milestone | M8. Butuh M3 (voucher dan posting). M4 untuk status PENDING_APPROVAL |
 | Cakupan | FD-17, FD-18 |
-| Kebutuhan | FR-033 … (lihat tabel Kebutuhan) |
+| Kebutuhan | FR-033–FR-036 |
 | Selesai bila | Retry tidak menggandakan GL. Rekonsiliasi menampilkan MISSING/MISMATCH. |
 | File lain | [data.md](data.md) · [terbuka.md](terbuka.md) |
 | Sisi bisnis | [Alur, aturan, dan keputusan](https://github.com/itdepartementisykariman/Alirgo/tree/amal-business-proses/sisi-bisnis/modul/integrasi) |
@@ -15,9 +15,9 @@
 | Bagian | Status | Catatan |
 |---|---|---|
 | A. API integrasi modul operasional ERP | **Sebagian** | Kontrak dan pemanggilan in-process bisa dibangun, dengan aturan R-17.7 dan DOC-17 §6.1. API untuk sistem luar menunggu daftar sistem sumber ([terbuka 1, 2](terbuka.md#1-keputusan-yang-memblokir)) |
-| B. Monitor integrasi dan rekonsiliasi | **Sebagian** | Monitor bisa dibangun. Rekonsiliasi menunggu data pembanding per modul ([terbuka 3](terbuka.md#1-keputusan-yang-memblokir)), dan baru punya data nyata di M13 ([terbuka 4](terbuka.md#2-ketergantungan-antar-milestone)) |
+| B. Monitor integrasi dan rekonsiliasi | **Sebagian** | Monitor bisa dibangun. Rekonsiliasi menunggu data pembanding per modul ([terbuka 3](terbuka.md#1-keputusan-yang-memblokir)), dan baru punya data nyata di M13 ([terbuka 4](terbuka.md#2-ketergantungan-antar-milestone)). Dokumen penjualan umum (Delivery Note ke pelanggan) baru ada setelah go-live (DOC-25 K35) |
 
-**Di luar modul ini:** isi jurnal tiap dokumen gudang, pembelian, dan penjualan ([M13, M16](../stok/spec.md), [M14](../pembelian/spec.md), [M15](../penjualan/spec.md)); faktur dan Payment Entry ([M14, M15](../faktur-pembayaran/spec.md)); hitung ulang nilai stok ([M16](../stok/spec.md)); rekonsiliasi bank ([M11](../bank/spec.md)); checklist tutup buku ([M7](../tutup-buku/spec.md)); impor saldo awal ([M7](../tutup-buku/spec.md)) dan impor master ([M12](../master-data/spec.md)).
+**Di luar modul ini:** isi jurnal tiap dokumen gudang, pembelian, dan penjualan ([M13, M16](../stok/spec.md), [M14](../pembelian/spec.md), [M15](../penjualan/spec.md), yang setelah go-live); jurnal penjualan unit properti ([M18](../penjualan-unit/spec.md)); faktur dan Payment Entry ([M14, M15](../faktur-pembayaran/spec.md)); hitung ulang nilai stok ([M16](../stok/spec.md)); rekonsiliasi bank ([M11](../bank/spec.md)); checklist tutup buku ([M7](../tutup-buku/spec.md)); impor saldo awal ([M7](../tutup-buku/spec.md)) dan impor master ([M12](../master-data/spec.md)).
 
 ## Kebutuhan
 

@@ -5,8 +5,8 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft untuk review stakeholder dan tim implementasi |
-| Versi | 0.6.4 |
-| Tanggal | 19 Desember 2026 |
+| Versi | 0.6.10 |
+| Tanggal | 31 Desember 2026 |
 | Sumber | `Kebutuhan-Sistem-Accounting_DOC-02.md`, `User-Story-dan-Kriteria-Uji_DOC-03.md`, `Alur-Proses-Lama-dan-Baru_DOC-05.md`, `Model-Data-Accounting_DOC-06.md`, `Spesifikasi-Fungsional_DOC-09.md` (FSD), `Struktur-Organisasi_DOC-13.md`, `Penyelarasan-Mockup_DOC-16.md`, `Blueprint-dan-Tech-Stack_DOC-17.md` (bab 5), `Kebutuhan-Modul-Operasional_DOC-18.md` dan `Usulan-Modul-Workflow_DOC-24.md` (Payment Entry, Voucher Pengeluaran). Versi terkini setiap dokumen dibaca di `Daftar-Versi-Dokumen_DOC-14.md` §1 |
 | Versi ringkas | `Diagram-Sistem-Ringkas_DOC-08.md` (Use Case, Activity, Sequence, Class). **Baca versi ringkas terlebih dahulu.** |
 | Cakupan | **Modul Accounting.** Alur procurement, modul operasional, dan persetujuan dokumen operasional ada di [DOC-18 §5.3, §5.3A, §5.4](../acuan/spesifikasi/Kebutuhan-Modul-Operasional_DOC-18.md) dan [DOC-24 §10](Usulan-Modul-Workflow_DOC-24.md). Keputusan 12–16 Des 2026 baru **sebagian** digambar di sini: Payment Entry oleh Finance Officer dan verifikasi Accounting (UCD-02, SWL-02, SD-02), Voucher Pengeluaran (SWL-17, usulan), dan alokasi antar-PT dari Voucher Pengeluaran (SWL-16). Yang **tidak** digambar di sini: MR disetujui PM, PO dua tingkat (SPV, lalu Kepala Procurement bila ≥ CFG-PU10), pengeluaran non-PO jenis biaya (staf → SPV → DBO), dan opname (Staf Gudang → Kepala Gudang → Manager Accounting); rujuk DOC-18 dan DOC-24 untuk alur tersebut |
@@ -55,7 +55,7 @@ Bab disusun dari gambaran bisnis (bab 1–3) ke rincian teknis (bab 4–5).
 | 3.14 | SWL-14 | Inisiasi PT untuk project baru |
 | 3.15 | SWL-15 | Pemindahan dana antar-project dan pemantauan saldo |
 | 3.16 | SWL-16 | Jurnal antar-PT berpasangan |
-| 3.17 | SWL-17 | Voucher Pengeluaran (WFT-08, usulan) |
+| 3.17 | SWL-17 | Voucher Pengeluaran (WFT-08) |
 | 4.1 | SD-01 | Resolusi konteks tenant pada setiap request |
 | 4.2 | SD-02 | Voucher manual: draft, submit, approval, posting |
 | 4.3 | SD-03 | Transaksi modul operasional ERP dengan idempotency dan retry |
@@ -101,7 +101,7 @@ flowchart LR
         AU["Auditor"]
     end
     PA["Platform Administrator"]
-    IAM["Platform IAM"]
+    IAM["Login aplikasi<br/>(akun di erp_master)"]
     subgraph Sumber["Modul operasional ERP"]
         SAL["Sales / Billing"]
         PRC["Procurement / AP"]
@@ -401,7 +401,7 @@ Setiap swimlane memakai lane per role/komponen sesuai FSD §3.1. Setiap penolaka
 | SWL-14 | Inisiasi PT untuk project baru | Manajemen, Admin Grup, Accounting Service, Finance PT | SOP-23 |
 | SWL-15 | Pemindahan dana antar-project dan pemantauan saldo | Finance PT, Accounting Service, Treasury Grup | SOP-22 |
 | SWL-16 | Jurnal antar-PT berpasangan | Accountant PT asal, Approver (Voucher Pengeluaran, usulan), Sistem, PT lawan, Treasury Grup | SOP-26 |
-| SWL-17 | Voucher Pengeluaran (WFT-08, usulan) | Pembuat (Staf Procurement atau Finance Officer), Kepala Procurement, Accountant, Approver, Sistem, Finance Officer | SOP-29, SOP-30, SOP-34 (draft) |
+| SWL-17 | Voucher Pengeluaran (WFT-08) | Pembuat (Staf Procurement atau Finance Officer), Kepala Procurement, Accountant, Approver, Finance Controller, Sistem, Finance Officer | SOP-41, SOP-29, SOP-30, SOP-34 (draft) |
 
 ### 3.1 SWL-01 Siklus bulanan end-to-end
 
@@ -1165,17 +1165,17 @@ flowchart LR
 
 Catatan: kode pesan untuk "PT lawan wajib diisi" mengikuti penanda antar-PT CFG-P06 (ACC-VAL-036). Voucher pasangan di PT lawan **tidak** memerlukan approval terpisah (D-ORG-18, ditetapkan 7 Des 2026): keduanya diposting bersamaan setelah voucher PT asal disetujui.
 
-Jalur kedua (lane Approver, diputuskan 16 Des 2026, DOC-25 B2/TA-08): pasangan antar-PT juga **dibentuk otomatis** dari Voucher Pengeluaran yang dialokasikan ke beberapa PT (BR-OPS-031, FR-PU-021). Saat voucher diotorisasi, layanan domain memecah alokasi per PT: PT pembayar (PT yang tertera di invoice/kontrak) mencatat seluruh utang/pembayaran ke vendor, sedangkan porsi PT lain dipindahkan dengan pasangan 1130/2140 tanpa approval PT lawan (D-ORG-18). Alokasi ke PT lain hanya untuk beban, jasa, dan non-stok; barang STOCK dipindah lewat transfer antar-PT (OPS-VAL-047, usulan). **Perlu konfirmasi:** dokumen mana yang memposting jurnal tersebut, otorisasi Voucher Pengeluaran (DOC-24 WFT-08, DOC-18 BR-OPS-031) atau Payment Entry (DOC-20 §4.6A menulis voucher tidak membentuk GL); lihat [DOC-12 §11](Panduan-Engineering_DOC-12.md). Penanganan bila validasi posting gagal pada jalur ini belum dirancang. Alur lengkap voucher ada di SWL-17.
+Jalur kedua (lane Approver, diputuskan 16 Des 2026, DOC-25 B2/TA-08): pasangan antar-PT juga **dibentuk otomatis** dari Voucher Pengeluaran yang dialokasikan ke beberapa PT (BR-OPS-031, FR-PU-021). Saat voucher diotorisasi, layanan domain memecah alokasi per PT: PT pembayar (PT yang tertera di invoice/kontrak) mencatat seluruh utang/pembayaran ke vendor, sedangkan porsi PT lain dipindahkan dengan pasangan 1130/2140 tanpa approval PT lawan (D-ORG-18). Alokasi ke PT lain hanya untuk beban, jasa, dan non-stok; barang STOCK dipindah lewat transfer antar-PT (OPS-VAL-047, usulan). Jurnalnya dibentuk saat otorisasi terakhir voucher (DOC-25 K20). Bila satu PT gagal, misalnya periodenya tertutup, semuanya dibatalkan dan voucher tetap menunggu otorisasi (FSD R-30.3). Alur lengkap voucher ada di SWL-17.
 
-### 3.17 SWL-17 Voucher Pengeluaran (WFT-08, usulan)
+### 3.17 SWL-17 Voucher Pengeluaran (WFT-08)
 
-> **Usulan.** Swimlane ini menggambar template WFT-08 di [DOC-24 §10.9](Usulan-Modul-Workflow_DOC-24.md) (modul workflow dipilih 17 Des 2026, OQ-WF-01 ditutup, DOC-25 K5), serta FR-PU-021 dan BR-OPS-031 di [DOC-18](../acuan/spesifikasi/Kebutuhan-Modul-Operasional_DOC-18.md). Voucher Pengeluaran (`DISBURSEMENT_VOUCHER`) adalah dokumen internal Finance per tagihan; entitasnya masih usulan (DOC-20 §4.6A). Entitasnya masih perlu rancangan fisik sebelum dibangun.
+> Layarnya disetujui 31 Des 2026 (DOC-25 K96, DOC-09 FD-43). Swimlane ini menggambar template WFT-08 di [DOC-24 §10.9](Usulan-Modul-Workflow_DOC-24.md) (modul workflow dipilih 17 Des 2026, OQ-WF-01 ditutup, DOC-25 K5), serta FR-PU-021 dan BR-OPS-031 di [DOC-18](../acuan/spesifikasi/Kebutuhan-Modul-Operasional_DOC-18.md). Voucher Pengeluaran (`DISBURSEMENT_VOUCHER`) adalah dokumen internal Finance per tagihan; entitasnya **Usulan** di DOC-20 §4.7C dan sudah ada di draf SQL (DOC-25 K94), menunggu telaah Tech Lead.
 
 ```mermaid
 flowchart LR
     %% layout: swimlane
     subgraph L1["Pembuat"]
-        P1["Staf Procurement: buat voucher dari PO/SPK<br/>lampiran invoice, SJ, foto atau Opname Progres,<br/>alokasi per PT (wajib bila lebih dari satu PT)"]
+        P1["Staf Procurement: buat voucher dari tagihan PO<br/>lampiran invoice, SJ, foto,<br/>bagian yang ditanggung PT lain bila ada"]
         P2["Finance Officer: buat voucher penggantian<br/>Belanja Langsung / non-PO yang sudah Approved (WFT-05)"]
         P3["Perbaiki dan ajukan ulang"]
     end
@@ -1188,12 +1188,16 @@ flowchart LR
     subgraph L4["Approver / Finance"]
         Z1{"Authorize?<br/>Pending Approval"}
     end
+    subgraph L7["Finance Controller"]
+        Z2{"Authorize?<br/>Pending Level 2 Approval"}
+    end
     subgraph L5["Sistem"]
         S1{"Validasi layanan domain lolos?"}
         S2["Tolak: kode pesan sesuai penyebab<br/>(OPS-SOD-09, OPS-VAL-042, 044, 047)"]
         S3{"Sumber voucher?"}
         S4{"Alokasi ke lebih dari satu PT?"}
-        S5["Pecah alokasi per PT dan bentuk pasangan<br/>antar-PT 1130/2140 (BR-OPS-031, SWL-16)<br/>dokumen pemosting: Perlu konfirmasi"]
+        S5["Pecah alokasi per PT dan bentuk pasangan<br/>antar-PT 1130/2140 (BR-OPS-031, SWL-16)"]
+        S8{"Nilai tagihan mencapai<br/>batas CFG-H01?"}
         S6["Voucher Approved"]
         S7["Voucher Rejected"]
     end
@@ -1207,13 +1211,18 @@ flowchart LR
     S1 -->|"Tidak"| S2
     S2 --> P3
     S1 -->|"Ya"| S3
-    S3 -->|"PO / SPK"| K1
-    S3 -->|"Belanja Langsung / non-PO"| V1
+    S3 -->|"PO, atau jenis biaya<br/>diketahui Procurement"| K1
+    S3 -->|"Belanja Langsung / non-PO lainnya"| V1
     K1 -->|"Acknowledge, bukan pembuat"| V1
     K1 -->|"Return, alasan wajib"| P3
     V1 -->|"Verify, bukan pembuat<br/>atau yang mengetahui"| Z1
     V1 -->|"Return, alasan wajib"| P3
-    Z1 -->|"Authorize, berbeda dari semua<br/>pelaku sebelumnya (OPS-SOD-09)"| S4
+    Z1 -->|"Authorize, berbeda dari semua<br/>pelaku sebelumnya (OPS-SOD-09)"| S8
+    S8 -->|"Ya"| Z2
+    S8 -->|"Tidak"| S4
+    Z2 -->|"Authorize, orang berbeda"| S4
+    Z2 -->|"Return, alasan wajib"| P3
+    Z2 -->|"Reject, alasan wajib"| S7
     Z1 -->|"Return, alasan wajib"| P3
     Z1 -->|"Reject, alasan wajib"| S7
     S7 -->|"Revise"| P3
@@ -1225,11 +1234,12 @@ flowchart LR
 
 Catatan:
 
-- **Validasi layanan domain** saat submit (DOC-24 WFT-08): PO/SPK sumber sudah approved (OPS-SOD-09), lampiran wajib dan jumlah alokasi = total (OPS-VAL-042), termin SPK tidak melebihi progres (OPS-VAL-044), dan item STOCK tidak dialokasikan ke PT lain (OPS-VAL-047, usulan).
+- **Validasi layanan domain** saat submit (DOC-24 WFT-08): PO/SPK sumber sudah approved (OPS-SOD-09), bukti yang harus ada saat diajukan lengkap dan bagian yang dipindah tidak melebihi nilai biayanya (OPS-VAL-042), termin SPK tidak melebihi progres (OPS-VAL-044), dan item STOCK tidak dialokasikan ke PT lain (OPS-VAL-047, usulan).
 - **Pembuat.** Voucher sumber PO/SPK dibuat Staf Procurement. Voucher penggantian Belanja Langsung/non-PO dibuat Finance, termasuk Finance cabang di bawah HO (`FINANCE_OFFICER`, `disbursement_voucher.create`; DOC-25 K3) dan langsung ke verifikasi Accounting (**Usulan**).
-- **SoD.** Pembuat, yang mengetahui, verifikator, dan pengotorisasi harus orang berbeda (OPS-SOD-09). Finance pembuat voucher non-PO juga membuat Payment Entry-nya.
+- **SoD.** Pembuat, yang mengetahui, verifikator, dan pengotorisasi harus orang berbeda (OPS-SOD-09). Finance pembuat voucher non-PO boleh membuat Payment Entry-nya, sedangkan pengotorisasinya tidak boleh (OPS-SOD-11).
 - **Pembayaran.** Payment Entry dibuat Finance Officer setelah voucher Approved (FR-PU-021, FR-PU-013) dan mengikuti SWL-02. Payment Entry dari voucher yang sudah diverifikasi dan diotorisasi tidak diverifikasi atau disetujui ulang (OQ-WF-11 ditutup 17 Des 2026, DOC-25 K6).
 - **Jurnal antar-PT.** Lihat catatan jalur kedua di SWL-16.
+- **Batal.** Setelah Approved dan sebelum ada Payment Entry, pembuat mengajukan batal. Yang memutuskan pemegang hak otorisasi di tingkat terakhir, bukan harus orang yang sama (DOC-25 K96).
 
 ## 4. Sequence diagram
 
@@ -1298,15 +1308,15 @@ sequenceDiagram
             Note over ACC,VS: Return mengembalikan voucher ke DRAFT dan alur berhenti di sini
         end
         VS->>WF: Tentukan approval rule
-        WF->>DB: Status SUBMITTED + APPROVAL_REQUEST
+        WF->>DB: Status SUBMITTED + WORKFLOW_TASK
         WF-->>APR: Tugas approval
         APR->>WF: Keputusan
         alt Reject
-            WF->>DB: Status REJECTED + alasan + APPROVAL_ACTION
+            WF->>DB: Status REJECTED + alasan + WORKFLOW_ACTION_LOG
             WF-->>PB: Voucher ditolak, dapat direvisi sesuai policy
         else Approve
             WF->>WF: Cek SoD, approver bukan pembuat
-            WF->>DB: Status APPROVED + APPROVAL_ACTION
+            WF->>DB: Status APPROVED + WORKFLOW_ACTION_LOG
             ACC->>PE: Posting oleh pemegang voucher.post, atau sistem bila auto-post (FDD-01)
             PE->>DB: BEGIN, lock baris periode
             PE->>VE: Validasi ulang final
@@ -1563,10 +1573,10 @@ flowchart TB
     EXT["Sumber eksternal (masa depan)<br/>service account INTEGRATION_SERVICE"]
     subgraph Edge["Edge"]
         LB["Load balancer / reverse proxy<br/>TLS, rate limit"]
-        IAM["Identity Provider OIDC<br/>Keycloak (T4): login, MFA, SSO"]
     end
     subgraph App["Aplikasi monolith modular (stateless, minimal 2 instance)"]
         API["API layer REST/JSON + OpenAPI<br/>validasi input, kode ACC-VAL"]
+        AUTH["Login dan sesi aplikasi (T4)<br/>akun dan sesi di erp_master"]
         CTX["Tenant context + AuthZ<br/>rute tenant dari erp_master, koneksi DB tenant,<br/>RBAC, scope Company dan ORG_UNIT, SoD"]
         subgraph Mods["Modul domain"]
             PLT["Platform<br/>tenant, user, role, scope,<br/>audit, notifikasi"]
@@ -1574,14 +1584,14 @@ flowchart TB
             subgraph ACCC["Accounting core"]
                 ASET["Setup dan master<br/>Company, periode, COA,<br/>Cost Center, dimensi"]
                 AVCH["Voucher dan validasi<br/>draft, submit, reversal,<br/>saldo awal, antar-PT, template"]
-                AAPR["Approval voucher FD-09<br/>(baseline) APPROVAL_RULE,<br/>APPROVAL_REQUEST, APPROVAL_ACTION"]
+                AAPR["Approval voucher FD-09<br/>dijalankan modul workflow<br/>(WFT-01)"]
                 APST["Posting engine, satu jalur (P3)<br/>nomor tanpa celah, pembulatan,<br/>GL append-only, ACCOUNT_BALANCE"]
                 APER["Periode<br/>checklist, close, reopen"]
             end
             ARAP["AR / AP<br/>Sales Invoice, Purchase Invoice,<br/>Payment Entry"]
             BANK["Bank dan rekonsiliasi<br/>rekening, rekening koran,<br/>auto-match, tanda tangan"]
             RPT["Laporan dan Dashboard<br/>GL, TB, P&L, BS per node × PT,<br/>laporan berjenjang, ekspor"]
-            OPS["Modul operasional ERP (DOC-18)<br/>Master data operasional, Sales,<br/>Purchase, Stock, Inventory<br/>persetujuan baseline: DOCUMENT_APPROVAL"]
+            OPS["Modul operasional ERP (DOC-18)<br/>Master data operasional, Sales,<br/>Purchase, Stock, Inventory<br/>persetujuan lewat modul workflow"]
             WFE["Workflow engine (DOC-24)<br/>state, transisi, role + scope, tugas<br/>dipilih 17 Des 2026 (DOC-25 K5)"]
         end
         AINB["Approval Inbox SCR-13 (FD-09)<br/>antrean terpadu voucher<br/>dan dokumen operasional"]
@@ -1594,7 +1604,7 @@ flowchart TB
     subgraph Data["Data"]
         PGB["Connection pooler<br/>PgBouncer mode transaksi,<br/>pool dibatasi per database"]
         PG[("PostgreSQL primary<br/>erp_master + DB tenant_x")]
-        JQ[("Job queue T5<br/>tabel antrean di PostgreSQL<br/>pg-boss atau Graphile Worker")]
+        JQ[("Job queue T5<br/>River, tabel antrean di PostgreSQL")]
         PGR[("Read replica<br/>laporan berat dan dashboard")]
         OBJ[("Object storage S3-compatible (T7)<br/>lampiran, ekspor, rekening koran")]
     end
@@ -1602,9 +1612,8 @@ flowchart TB
     WEB --> LB
     EXT -.->|"API FD-17"| LB
     LB --> API
-    WEB -.->|"login OIDC"| IAM
-    API -.->|"verifikasi token"| IAM
-    API --> CTX
+    API --> AUTH
+    AUTH -->|"sesi sah"| CTX
     CTX --> Mods
     CTX -.->|"pesan sumber eksternal"| INB
     INB -.-> AVCH
@@ -1615,9 +1624,8 @@ flowchart TB
     AVCH --> AAPR
     AAPR --> APST
     AVCH --> APST
-    AAPR --> AINB
-    OPS -->|"DOCUMENT_APPROVAL"| AINB
-    WFE -.->|"usulan: satu sumber tugas"| AINB
+    WFE -->|"satu sumber tugas"| AINB
+    WFE --> AAPR
     WFE -.->|"efek domain lewat<br/>layanan domain (D-WF-02)"| ACCC
     WFE -.-> OPS
     Mods -->|"ditulis dalam transaksi"| OUT
@@ -1642,7 +1650,7 @@ flowchart TB
 |---|---|---|
 | Web App (SPA) | Form dari metadata, grid voucher, pohon organisasi, Approval Inbox, dashboard | DOC-17 §4.1, §7.3 |
 | Load balancer / reverse proxy | TLS, rate limit, meneruskan ke instance aplikasi stateless | DOC-17 §8.1 |
-| Identity Provider OIDC | Login, MFA, SSO; aplikasi memverifikasi token. Keycloak, kecuali platform IAM sudah tersedia (T4). Hosting dan cara menentukan tenant dari token **Perlu konfirmasi** | DOC-17 §7.3, §9.1, §11 (T4); AD-005 |
+| Login dan sesi aplikasi | Login, ganti sandi, sesi, dan pencabutannya. Akun, keanggotaan tenant, dan sesi disimpan di `erp_master`; tenant ditentukan dari sesi. Login dua langkah wajib untuk role keuangan dan admin (DOC-25 K84, K98) | DOC-17 §7.1A, §9, §11 (T4); DOC-25 K51 |
 | API layer | REST/JSON + OpenAPI, validasi input, kode pesan ACC-VAL | DOC-17 §4.1; FSD §6 |
 | Tenant context + AuthZ | Resolve tenant dan rute DB dari `erp_master` (atau cache tervalidasi), buka koneksi ke DB tenant dengan kredensial khusus tenant, tolak request tanpa konteks atau tenant bukan `ACTIVE` (MT-04, MT-05); RBAC, scope Company dan ORG_UNIT, SoD | FR-001, FR-003, FR-018, BR-016, NFR-001, NFR-017; SD-01 |
 | Platform | Tenant provisioning dari `erp_tenant_template`, migrasi per database tenant (MT-06), user/role/scope, audit event dalam transaksi yang sama, notifikasi | FR-004, NFR-003; DOC-17 §4.3 |
@@ -1655,12 +1663,12 @@ flowchart TB
 | AR / AP | Sales Invoice, Purchase Invoice, Payment Entry (milik Accounting, D-OPS-07). Payment Entry dibuat Finance Officer dan diverifikasi Accountant sebelum approval bila R-33.7 berlaku | FR-059; FSD FD-33 |
 | Bank dan rekonsiliasi | Rekening, impor rekening koran, auto-match, rekonsiliasi dan tanda tangan di tingkat Organisasi | FR-045–FR-047, FR-050, FR-051 |
 | Laporan dan Dashboard | Laporan, drill-down, filter dimensi, laporan berjenjang, ekspor lewat worker; laporan berat dibaca dari read replica (P6) | FR-028–FR-032, FR-043, FR-044 |
-| Modul operasional ERP | Master data operasional, Sales, Purchase, Stock, Inventory. Dokumen bernilai GL memanggil jalur posting secara in-process dan sinkron dalam satu transaksi DB (FD-17, BR-OPS-012); persetujuan dokumen baseline lewat `DOCUMENT_APPROVAL` | DOC-18; FSD FD-41; DOC-17 §6.1 |
+| Modul operasional ERP | Master data operasional, Sales, Purchase, Stock, Inventory. Dokumen bernilai GL memanggil jalur posting secara in-process dan sinkron dalam satu transaksi DB (FD-17, BR-OPS-012); persetujuan dokumen lewat modul workflow (DOC-24) | DOC-18; FSD FD-41; DOC-17 §6.1 |
 | Approval Inbox | Antrean terpadu tugas persetujuan voucher (termasuk Payment Entry dan verifikasinya) dan dokumen operasional | FSD FD-09 |
-| Workflow engine | Satu mesin workflow untuk voucher dan dokumen operasional; menjadi sumber tugas Approval Inbox. Efek akuntansi tetap dijalankan layanan domain (D-WF-02). Dipilih untuk go-live 17 Des 2026 (DOC-25 K5); menggantikan FD-09 dan `DOCUMENT_APPROVAL` | DOC-24 §5, §7.2; DOC-17 §4.3 |
+| Workflow engine | Satu mesin workflow untuk voucher dan dokumen operasional; menjadi sumber tugas Approval Inbox. Efek akuntansi tetap dijalankan layanan domain (D-WF-02). Dipilih untuk go-live 17 Des 2026 (DOC-25 K5); menggantikan tabel persetujuan lama (K50) | DOC-24 §5, §7.2; DOC-17 §4.3 |
 | Integration Inbox | Penerimaan pesan dari sumber **eksternal** (masa depan): idempotency, karantina, retry, status. Tidak dipakai sebagai antrean untuk modul operasional di dalam monolith (DOC-17 §6.1) | FR-033–FR-036 |
 | Outbox notifikasi | Notifikasi ditulis dalam transaksi bisnis, lalu dikirim worker setelah commit. Outbox hanya untuk notifikasi | DOC-17 §4.1; DOC-24 §7.2 |
-| Job queue dan Worker | Antrean berbasis PostgreSQL (T5; pg-boss **atau** Graphile Worker masih dipilih tim teknis); worker terpisah dari instance aplikasi | DOC-17 §7.3, §11 (T5) |
+| Job queue dan Worker | Antrean River di PostgreSQL (T5; letaknya di `erp_master`, DOC-25 K98); worker terpisah dari instance aplikasi | DOC-17 §7.3, §11 (T5) |
 | PostgreSQL, pooler, read replica | Database pusat `erp_master` + satu database per tenant (T2; DOC-25 K28; MT-01, MT-02); PgBouncer mode transaksi dengan pool dibatasi per database (MT-05); read replica untuk laporan berat | DOC-17 §5, §8.1 |
 | Object storage | S3-compatible dari penyedia cloud (T7) untuk lampiran, ekspor, rekening koran | DOC-17 §7.3; NFR-010 |
 
@@ -1671,10 +1679,7 @@ flowchart LR
     U["Pengguna (browser) /<br/>sumber eksternal (masa depan)"] --> LB["Load balancer + TLS"]
     LB --> A1["Instance aplikasi monolith 1"]
     LB --> A2["Instance aplikasi monolith N"]
-    U -.->|"login OIDC"| IDP["Identity Provider OIDC<br/>Keycloak (T4)<br/>hosting: Perlu konfirmasi"]
-    A1 -.->|"verifikasi token"| IDP
-    A2 -.->|"verifikasi token"| IDP
-    W["Worker job queue 1..n (T5)<br/>pg-boss atau Graphile Worker"]
+    W["Worker River 1..n (T5)"]
     A1 --> POOL["Connection pool<br/>PgBouncer mode transaksi,<br/>pool per database"]
     A2 --> POOL
     W -->|"ambil job dari antrean"| POOL
@@ -1691,7 +1696,7 @@ flowchart LR
     W --> OBS
 ```
 
-**Asumsi:** topologi di atas mengikuti DOC-17 §8.1 dan masih usulan untuk diskusi Architecture. Jumlah instance, ukuran read replica, dan target RPO/RTO menunggu Q-013/Q-014. Job queue T5 memakai tabel di PostgreSQL yang sama, sehingga tidak ada message broker terpisah; worker berjalan sebagai proses terpisah dari instance aplikasi. **Perlu konfirmasi:** apakah platform IAM sudah tersedia atau Keycloak dipasang sendiri, dan di mana Keycloak di-hosting untuk production (T3/T4, DOC-17 §9.1 butir 1, DOC-12 §11). Untuk dev, Keycloak tidak dijalankan di VPS dev tetapi memakai Keycloak bersama/terkelola (DOC-17 §8.3).
+**Asumsi:** topologi di atas mengikuti DOC-17 §8.1 dan masih usulan untuk diskusi Architecture. Jumlah instance, ukuran read replica, dan target RPO/RTO menunggu Q-013/Q-014. Job queue T5 memakai tabel di PostgreSQL yang sama, sehingga tidak ada message broker terpisah; worker berjalan sebagai proses terpisah dari instance aplikasi. Login berjalan di dalam instance aplikasi, dengan akun dan sesi di `erp_master`, sehingga tidak ada server login terpisah (T4, DOC-25 K51).
 
 ## Cara melihat diagram
 
@@ -1716,3 +1721,9 @@ flowchart LR
 | 0.6.2 | 17 Desember 2026 | Aktor UC-30: CFO Grup diganti Treasury / Finance Grup (DOC-14 §3.69). |
 | 0.6.3 | 17 Desember 2026 | Workflow engine dipilih; Payment Entry dari voucher tidak disetujui ulang (DOC-14 §3.70). |
 | 0.6.4 | 19 Desember 2026 | Isolasi tenant: satu database per tenant + `erp_master` (DOC-25 K28; DOC-14 §3.79). SD-01 (resolusi rute tenant dari `erp_master`, koneksi ke DB tenant), peserta DB di SD-02–SD-09, CMP-01 dan tabel komponen, DEP-01 (pool per database, backup per DB tenant). |
+| 0.6.5 | 28 Desember 2026 | Sequence voucher dan CMP: tabel persetujuan lama diganti modul workflow (DOC-25 K50; DOC-14 §3.100). |
+| 0.6.6 | 28 Desember 2026 | Diagram konteks, CMP-01, DEP-01: Keycloak diganti login aplikasi, pg-boss diganti River (DOC-25 K51; DOC-14 §3.101). |
+| 0.6.7 | 31 Desember 2026 | Login dan sesi: login dua langkah dirancang (DOC-25 K84; DOC-14 §3.140). |
+| 0.6.8 | 31 Desember 2026 | Swimlane Voucher Pengeluaran: bagian yang dipindah dan bukti saat diajukan (DOC-25 K94; DOC-14 §3.151). |
+| 0.6.9 | 31 Desember 2026 | SWL-17: tingkat kedua, jenis biaya yang diketahui Procurement, dan sumber jurnal antar-PT; catatan SWL-16 (DOC-25 K96; DOC-14 §3.153). |
+| 0.6.10 | 31 Desember 2026 | Login dua langkah dan letak River tidak lagi menunggu jawaban (DOC-25 K98; DOC-14 §3.155). |

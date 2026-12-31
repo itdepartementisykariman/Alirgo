@@ -17,9 +17,9 @@
 | A. Struktur organisasi dan penugasan PT–Project | Siap dibangun | Perbaiki dulu kunci riwayat perpindahan ([terbuka 12](terbuka.md#4-yang-belum-ada-di-dokumen)) |
 | A. Cabang dan Unit Bisnis | Siap dibangun | Unit Bisnis memakai node BU (DOC-25 K14). Cabang = sub-project di bawah project (DOC-25 K27); label tampilan "Cabang" belum punya kolom ([terbuka 19](terbuka.md#4-yang-belum-ada-di-dokumen)) |
 | B. Inisiasi PT dari template | **Sebagian** | Bentuk template belum diputuskan ([terbuka 2](terbuka.md#1-keputusan-yang-memblokir)). Bergantung pada M2, M4, M6, M7, M11, dan M12 ([terbuka 3](terbuka.md#2-ketergantungan-antar-milestone)) |
-| C. Parameter grup | Siap dibangun | Pemegang haknya dan tempat CFG-P07 belum pasti ([terbuka 5 dan 10](terbuka.md#3-pertentangan-antar-dokumen)) |
+| C. Parameter grup | Siap dibangun | Nilainya disimpan di tabel pengaturan bersama (DOC-06 §5.10, DOC-25 K93). Tabel itu sebaiknya sudah ada sejak M1 ([fondasi, terbuka 21](../fondasi/terbuka.md#2-ketergantungan-antar-milestone)). CFG-P07 pindah ke SCR-58 (K75) |
 
-**Di luar modul ini:** project wajib di setiap baris dan seimbang per project, FR-042 (M3, [voucher](../voucher/spec.md)); jurnal antar-PT dan template jurnal (M3, voucher); laporan berjenjang per BU dan project (M10, [laporan](../laporan/spec.md)); rekening bank dan rekonsiliasi (M11, [bank](../bank/spec.md)); akun default di SCR-58 (M12, [master-data](../master-data/spec.md)); dimensi Cabang dan Cost Center (M2 dan M6, [akun-dimensi](../akun-dimensi/spec.md)); role dan scope user (M1, [fondasi](../fondasi/spec.md)).
+**Di luar modul ini:** project wajib di setiap baris dan seimbang per project, FR-042 (M3, [voucher](../voucher/spec.md)); jurnal antar-PT dan template jurnal (M3, voucher); laporan berjenjang per BU dan project (M10, [laporan](../laporan/spec.md)); rekening bank dan rekonsiliasi (M11, [bank](../bank/spec.md)); akun default dan tarif pajak di SCR-58, serta pengaturan operasional SCR-56 (M12, [master-data](../master-data/spec.md)); dimensi dan Cost Center (M2 dan M6, [akun-dimensi](../akun-dimensi/spec.md)); role, scope user, dan pengganti DBO (M1, [fondasi](../fondasi/spec.md)).
 
 ## Kebutuhan
 
@@ -28,7 +28,7 @@
 | FR-040 | P0 | Sistem menyimpan hierarki manajemen Organisasi → BU → Project (→ sub-project) dengan masa berlaku (D-ORG-12, D-ORG-16): tipe node `ORG`, `BU`, `PROJECT`; aturan induk ORG → BU; BU → Project; Project → Project (sub-project); satu node satu induk pada satu tanggal. Tingkat Sub BU tidak ada; pengelompokannya dicatat di nama project ("Sub BU 2.1 - Project C1"). |
 | FR-041 | P0 | Sistem menyimpan penugasan PT ke satu atau lebih project, termasuk lintas BU, dengan masa berlaku. |
 | FR-049 | P0 | Inisiasi Company PT baru dari template grup saat project dimulai. |
-| FR-052 | P0 | Parameter grup CFG-P01–P07 dikelola di tingkat Organisasi, termasuk pemisahan tugas yang dapat diaktifkan (SOD-08, SOD-09). |
+| FR-052 | P0 | Parameter grup CFG-P01–P07 dikelola di tingkat Organisasi, termasuk pemisahan tugas yang dapat diaktifkan (SOD-08, SOD-09). Perubahan yang melonggarkan pemeriksaan, termasuk empat kebijakan PT (CFG-B07, B08, B09, B13), berlaku setelah disetujui orang kedua (DOC-25 K93). |
 
 ## Layar dan hak akses
 
@@ -44,9 +44,12 @@
 | `org.manage` | Kelola struktur organisasi (BU, Project, sub-project) dan masa berlakunya | `FIN_ADMIN` |
 | `pt_assignment.manage` | Kelola penugasan PT ke project | `FIN_ADMIN` |
 | `pt.initiate` | Menginisiasi Company PT baru dari template grup | `FIN_ADMIN` |
-| `group_param.manage` | Kelola parameter grup CFG-P01–P07 | `FIN_ADMIN` (DOC-25 K8) |
+| `group_param.manage` | Kelola parameter grup CFG-P01–P06 dan CFG-P08; yang dijaga berlaku setelah disetujui `ops_settings.approve` (R-24.4) | `FIN_ADMIN` (DOC-25 K8) |
+| `ops_settings.approve` | Menyetujui perubahan parameter grup yang dijaga di SCR-29 (juga dipakai SCR-02, SCR-56, dan SCR-58) | `CONTROLLER` |
 
-Server memeriksa **permission**, bukan nama role. [⚠9](terbuka.md#3-pertentangan-antar-dokumen)
+Server memeriksa **permission**, bukan nama role.
+
+DBO bukan tingkat struktur dan bukan tipe node. Hak setujunya diberikan lewat role `BU_APPROVER` ber-scope `ORG_UNIT`, satu baris per BU atau project (DOC-25 K77, D-ORG-19). Jalur persetujuannya memakai modul workflow di [voucher](../voucher/spec.md). Pemberian role dan pengganti sementaranya ada di [fondasi](../fondasi/spec.md#f-user-dan-role-scr-23).
 
 ---
 
@@ -91,7 +94,7 @@ Wizard dijalankan saat project baru membutuhkan PT yang belum ada di sistem. [�
 
 | Langkah | Isi |
 |---|---|
-| 1. Identitas | Kode Company, nama legal, singkatan, NPWP (16 digit, standar DJP; DOC-25 A6, 16 Des 2026), mata uang dasar |
+| 1. Identitas | Kode Company, nama legal, singkatan, NPWP (16 digit, standar DJP; DOC-25 A6, 16 Des 2026), status PKP dan tanggal mulainya (DOC-25 K68), mata uang dasar |
 | 2. Template | Pilih template PT grup: COA grup, akun default per peran dan Cost Center default (v0.9, R-03.6), kebijakan, tipe voucher dan series, aturan approval, checklist tutup buku, pengaturan dimensi. Ringkasan akun default tampil untuk diperiksa [⚠2](terbuka.md#1-keputusan-yang-memblokir) [⚠3](terbuka.md#2-ketergantungan-antar-milestone) |
 | 3. Kalender | Fiscal year dan periode (default mengikuti kalender grup) |
 | 4. Rekening bank | Minimal satu rekening (FD-25), boleh ditambah kemudian. Akun GL rekening pertama menjadi akun default `DEFAULT_BANK` (R-23.5) [⚠3](terbuka.md#2-ketergantungan-antar-milestone) [⚠7](terbuka.md#3-pertentangan-antar-dokumen) |
@@ -120,14 +123,16 @@ _FD-24_
 | CFG-P04 | Batas peringatan saldo project di rekening bersama | Nominal Rp; opsi nilai khusus per rekening | Rp 100.000.000 (**Ditetapkan (7 Des 2026, penerapan usulan)**; dapat diubah per rekening) |
 | CFG-P05 | Blokir posting yang membuat saldo project negatif | Ya / Tidak | Tidak |
 | CFG-P06 | Penanda transaksi antar-PT wajib | Ya / Tidak | Ya |
-| CFG-P08 | Batasi transaksi user ber-scope BU atau Project ke project dalam scope-nya (DOC-25 K26) | Ya / Tidak | Tidak. Isykariman: Ya (**Usulan**). Penegakannya di R-19.6 ([fondasi](../fondasi/spec.md#f-user-dan-role-scr-23)) |
-| CFG-P07 | Tarif PPN default untuk faktur grup | Persentase + tanggal berlaku | 11% (OQ-IKG-05 ditutup; nilai efektif diubah tim pajak tanpa perubahan sistem, R-33.2) [⚠10](terbuka.md#3-pertentangan-antar-dokumen) |
+| CFG-P08 | Transaksi user ber-scope BU atau Project dibatasi ke project yang dipegangnya, termasuk bukti bayar dan PPJB unit properti (DOC-25 K26, K37) | Ya / Tidak | Tidak; nilai untuk Isykariman Ya (**Usulan**, DOC-25 K26). Penegakannya di [fondasi](../fondasi/spec.md#f-user-dan-role-scr-23), pembatasan transaksi per project |
+| CFG-P07 | Tarif PPN default untuk faktur grup | Persentase + tanggal berlaku | 11% efektif, yaitu 12% × 11/12 (OQ-IKG-05 ditutup). Diisi di SCR-58 tab Tarif pajak, bukan di SCR-29 (R-34.22, DOC-25 K75) |
 
 | Aturan | Deskripsi |
 |---|---|
-| R-24.1 | Parameter berlaku untuk seluruh PT dan hanya dapat diubah oleh pemegang `group_param.manage` pada scope Organisasi. |
-| R-24.2 | Perubahan berlaku untuk transaksi dan rekonsiliasi berikutnya; tidak mengubah data yang sudah diposting. |
+| R-24.1 | Parameter berlaku untuk seluruh PT dan hanya dapat diajukan perubahannya oleh pemegang `group_param.manage` pada scope Organisasi. |
+| R-24.2 | Perubahan yang sudah berlaku dipakai untuk transaksi dan rekonsiliasi berikutnya; tidak mengubah data yang sudah diposting. |
 | R-24.3 | Setiap perubahan tercatat di audit trail dengan nilai sebelum/sesudah dan alasan. |
+| R-24.4 | **Yang melonggarkan pemeriksaan disetujui orang kedua** (DOC-25 K93, SOD-16). Berlaku untuk CFG-P01, P02, P03, P05, P06, dan P08. Finance Administrator mengajukan dengan alasan, lalu Finance Controller menyetujui atau menolak. Nilai lama berlaku sampai disetujui, dan selama satu perubahan menunggu, perubahan lain untuk parameter yang sama belum dapat diajukan. CFG-P04 langsung berlaku, karena hanya peringatan. **Contoh:** Finance Administrator mengajukan CFG-P02 = Ya pukul 09.00. Sampai Finance Controller menyetujui, pembuat jurnal rekening koran tetap tidak dapat memposting jurnalnya sendiri. |
+| R-24.5 | Nilainya disimpan bersama pengaturan lain (DOC-06 §5.10), tetapi layarnya tetap SCR-29. Layar menampilkan nilai yang berlaku, perubahan yang menunggu, dan riwayatnya. |
 
 ---
 
@@ -136,6 +141,8 @@ _FD-24_
 | Objek | Perubahan | Pemicu | Permission |
 |---|---|---|---|
 | Penugasan PT–Project | ACTIVE → ENDED | Akhiri penugasan (`valid_to`) | pt_assignment.manage |
+| Nilai parameter grup | PENDING_APPROVAL → ACTIVE / REJECTED | Setujui atau tolak | ops_settings.approve |
+| Nilai parameter grup | ACTIVE → SUPERSEDED | Nilai baru untuk kunci yang sama menjadi ACTIVE | Sistem |
 
 ## Notifikasi
 
@@ -149,6 +156,7 @@ Pesan selalu tampil sebagai kode + teks, lewat kunci terjemahan. Tanda — berar
 
 | Kode | Kondisi | Teks pesan |
 |---|---|---|
+| ACC-VAL-013 | Pengaju menyetujui perubahan parameter miliknya sendiri (SOD-16) | "Anda tidak dapat menyetujui transaksi yang Anda buat atau sudah Anda setujui pada step lain." |
 | ACC-VAL-014 | Tidak memiliki izin | "Anda tidak memiliki izin untuk aksi ini." |
 | ACC-VAL-033 | Project tidak ditugaskan ke PT pada tanggal posting | "Baris {n}: {project} tidak ditugaskan ke {PT} pada {tanggal}." |
 | ACC-VAL-040 | Node struktur tidak berada di bawah induk yang valid | "{tipe} {node} tidak dapat berada di bawah {tipe induk} {induk}. Induk yang diizinkan: {daftar}." Contoh: "BU BU 2 tidak dapat berada di bawah PROJECT Sub BU 2.1 - Project C1. Induk yang diizinkan: ORG." (aturan R-22.7: BU → ORG; PROJECT → BU atau PROJECT) |
@@ -166,14 +174,18 @@ Pesan selalu tampil sebagai kode + teks, lewat kunci terjemahan. Tanda — berar
 | AC-052a | FR-052, P0 | Given parameter diubah, when transaksi berikutnya diproses, then nilai baru berlaku. |
 | AC-052b | FR-052, P0 | Given parameter diubah, when audit trail dibuka, then nilai sebelum dan sesudah, pelaku, dan waktu tercatat. |
 | AC-052c | FR-052, P0 | Given pengguna di luar scope Organisasi, when mencoba mengubah parameter, then ditolak (ACC-VAL-014). |
+| AC-052d | FR-052, P0 | Given Finance Administrator mengajukan CFG-P02 = Ya dengan alasan, when Finance Controller belum menyetujui, then pembuat jurnal rekening koran tetap tidak dapat memposting jurnalnya (ACC-VAL-013), dan pengaju tidak dapat menyetujui pengajuannya sendiri (SOD-16, DOC-25 K93). |
+| AC-052e | FR-052, P0 | Given batas selisih pelunasan (CFG-B13) satu PT diajukan dari kosong menjadi nilai tertentu, when belum disetujui, then setiap penghapusan selisih di PT itu tetap memerlukan persetujuan (DOC-25 K93). Layarnya SCR-02 ([fondasi](../fondasi/spec.md)). |
 
 ## Aturan yang dirujuk
 
 | Kode | Aturan |
 |---|---|
 | BR-018 | PT hanya boleh memakai project yang ditugaskan kepadanya pada tanggal posting. |
+| BR-019 | Scope ORG_UNIT memberi hak baca laporan saja. Hak transaksi tetap per Company. Pengecualian: (a) rekonsiliasi bank di scope Organisasi (BR-021); (b) DBO (`BU_APPROVER`) menyetujui, serta mengajukan Purchase Request, pengeluaran, dan diskon, untuk BU atau project yang dipegangnya (D-ORG-19, DOC-25 K77). Pengganti sementaranya memegang hak yang sama sampai tanggal berakhirnya, tetapi pengajuannya sendiri tidak disetujui otomatis (DOC-25 K87). Mekanisme sistem untuk (b): modul workflow DOC-24 (OQ-WF-01 ditutup 17 Des 2026, DOC-25 K5). |
 | SOD-08 | Pembuat draft jurnal dari baris rekening koran tidak dapat memposting jurnal yang sama. Aktif bila CFG-P02 = Tidak. |
 | SOD-09 | Penyiap rekonsiliasi bank tidak dapat menandatangani rekonsiliasi yang sama. Aktif bila CFG-P03 = Tidak. |
+| SOD-16 | Pengaju perubahan parameter grup yang dijaga tidak dapat menyetujui perubahan itu. Blokir, ACC-VAL-013. |
 
 **Parameter.** Nilai di bawah adalah default; jangan ditulis langsung di kode.
 
@@ -185,8 +197,8 @@ Pesan selalu tampil sebagai kode + teks, lewat kunci terjemahan. Tanda — berar
 | CFG-P04 | Batas peringatan saldo project di rekening bersama | Rp 100.000.000 — **Ditetapkan (7 Des 2026, penerapan usulan)** |
 | CFG-P05 | Blokir posting yang membuat saldo project negatif | Tidak (cukup peringatan) |
 | CFG-P06 | Penanda transaksi antar-PT wajib | Ya |
-| CFG-P08 | Batasi transaksi user ber-scope BU atau Project ke project dalam scope-nya | Tidak (Isykariman: Ya, **Usulan**) |
-| CFG-P07 | Tarif PPN default untuk faktur grup | 11% — **Ditetapkan (7 Des 2026, penerapan usulan)** sebagai parameter; nilai efektif dan tanggal berlaku boleh diubah tim pajak tanpa perubahan sistem (OQ-IKG-05) |
+| CFG-P08 | Batasi transaksi user ber-scope BU atau Project ke project dalam scope-nya, termasuk bukti bayar dan PPJB unit properti | Tidak (Isykariman: Ya, **Usulan**) |
+| CFG-P07 | Tarif PPN default untuk faktur grup | 11% efektif, yaitu 12% × 11/12. Diisi di SCR-58 tab Tarif pajak ([master-data](../master-data/spec.md)), hanya dipakai PT yang sudah PKP (DOC-25 K68, K75) |
 | CFG-Q01 | Struktur BU, Project, dan sub-project | Isi template §3.8; contoh ISYKARIMAN di §5.15 |
 | CFG-Q02 | Penugasan PT–Project | Isi template §3.9; dibuat saat project dimulai |
 | CFG-Q07 | Template PT grup | Satu template grup; penyimpangan per PT tercatat [⚠2](terbuka.md#1-keputusan-yang-memblokir) |

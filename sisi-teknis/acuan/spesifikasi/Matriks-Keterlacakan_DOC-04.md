@@ -3,8 +3,8 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft |
-| Versi | 0.8.10 |
-| Tanggal | 19 Desember 2026 |
+| Versi | 0.8.53 |
+| Tanggal | 31 Desember 2026 |
 
 ## 1. Tujuan dan aturan pemetaan
 
@@ -22,9 +22,9 @@ RTM menghubungkan tujuan/kebutuhan bisnis, kebutuhan fungsional (FR), user stori
 | BIZ-001 — Isolasi dan akses | Data terisolasi per tenant/Company | BREQ-001, BREQ-012 | FR-001–FR-005; BR-016; NFR-001–NFR-003 |
 | BIZ-002 — Integritas ledger | Posting akurat, immutable, auditable | BREQ-002, BREQ-004, BREQ-005 | FR-014–FR-023, FR-027, FR-037, FR-039; BR-003–BR-006, BR-010, BR-012–BR-013; NFR-003–NFR-004, NFR-008 |
 | BIZ-003 — Analisis fleksibel | Cost Center/dimensi terkontrol | BREQ-003, BREQ-011 | FR-009–FR-013, FR-031, FR-038; BR-008–BR-009, BR-014–BR-015; NFR-016 |
-| BIZ-004 — Pelaporan konsisten | Laporan bisa direkonsiliasi ke GL | BREQ-007 | FR-028–FR-032; BR-013; NFR-008 |
+| BIZ-004 — Pelaporan konsisten | Laporan bisa direkonsiliasi ke GL | BREQ-007, BREQ-028 | FR-028–FR-032, FR-067; BR-013; NFR-008 |
 | BIZ-005 — Integrasi andal | Source-to-ledger dapat direkonsiliasi | BREQ-008 | FR-014, FR-019–FR-020, FR-033–FR-036; BR-012; NFR-004, NFR-009, NFR-013 |
-| BIZ-006 — Tutup buku terkendali | Close/reopen dan koreksi diaudit | BREQ-006 | FR-021, FR-024–FR-027; BR-006–BR-007; NFR-003–NFR-004 |
+| BIZ-006 — Tutup buku terkendali | Close/reopen dan koreksi diaudit | BREQ-006 | FR-021, FR-024–FR-027, FR-066; BR-006–BR-007; NFR-003–NFR-004 |
 | BIZ-007 — Traceability berjenjang (baru v0.3) | Laporan per Organisasi/BU/Project (termasuk sub-project)/PT dan penelusuran sampai rekening koran | BREQ-013–BREQ-018 | FR-040–FR-059; BR-017–BR-023; NFR-017–NFR-018 |
 | BIZ-008 — Operasional terintegrasi (baru v0.7) | Penjualan, pembelian, dan persediaan langsung tercatat di GL per PT dan project; nilai persediaan GL = buku stok; kontrol pengadaan setara GFC | BREQ-019–BREQ-024 | FR-MD-001–009, FR-SL-001–015, FR-PU-001–015, FR-ST-001–015, FR-IN-001–012 (DOC-18); BR-OPS-001–030; NFR-OPS-01–12 |
 
@@ -34,7 +34,7 @@ RTM menghubungkan tujuan/kebutuhan bisnis, kebutuhan fungsional (FR), user stori
 |---|---|---|---|---|---|
 | FR-001 | BREQ-001 / BIZ-001 | US-001 | AC-001a–AC-001b | Uji akses lintas tenant pada UI/API/job/export | Not assessed |
 | FR-002 | BREQ-001, BREQ-002 / BIZ-001 | US-002 | AC-002a–AC-002b | Uji validasi Company-terhadap-tenant | Not assessed |
-| FR-003 | BREQ-001 / BIZ-001 | US-003 | AC-003a–AC-003b | Uji role dan Company scope server-side | Not assessed |
+| FR-003 | BREQ-001 / BIZ-001 | US-003 | AC-003a–AC-003h | Uji role dan Company scope server-side; cakupan per role (ACC-VAL-048); pengganti sementara (ACC-VAL-050, DR-037); DBO tanpa hak otorisasi pembayaran | Not assessed |
 | FR-004 | BREQ-012 / BIZ-001, BIZ-006 | US-004 | AC-004a–AC-004b | Review audit perubahan hak akses | Not assessed |
 | FR-005 | BREQ-012 / BIZ-001 | US-005 | AC-005a–AC-005b | Uji approval dan audit sesi dukungan | Not assessed |
 | FR-006 | BREQ-002 / BIZ-002 | US-006 | AC-006a–AC-006b | Uji kalender fiskal dan tanggal posting | Not assessed |
@@ -53,17 +53,17 @@ RTM menghubungkan tujuan/kebutuhan bisnis, kebutuhan fungsional (FR), user stori
 | FR-019 | BREQ-004, BREQ-008 / BIZ-002, BIZ-005 | US-019 | AC-019a–AC-019b | Uji duplicate retry dan concurrency | Not assessed |
 | FR-020 | BREQ-004 / BIZ-002 | US-020 | AC-020a–AC-020b | Uji drill-down GL ke source dengan izin | Not assessed |
 | FR-021 | BREQ-004, BREQ-005 / BIZ-002, BIZ-006 | US-021 | AC-021a–AC-021b | Uji immutability dan reversal linkage | Not assessed |
-| FR-022 | BREQ-010 / BIZ-002 | US-022 | AC-022a–AC-022b | Uji routing dan aturan konflik | Not assessed |
+| FR-022 | BREQ-010 / BIZ-002 | US-022, US-WF-01–03 | AC-022a–AC-022b, AC-WF-01a–03c | Uji routing, aturan konflik, dan perubahan batas nilai | Not assessed |
 | FR-023 | BREQ-005 / BIZ-002 | US-023 | AC-023a–AC-023b | Uji lampiran, scope, dan akses langsung | Not assessed |
 | FR-024 | BREQ-002, BREQ-006 / BIZ-002, BIZ-006 | US-024 | AC-024a–AC-024b | Uji open/closed period | Not assessed |
 | FR-025 | BREQ-006 / BIZ-006 | US-025 | AC-025a–AC-025b | Uji close/reopen, role, reason, audit | Not assessed |
 | FR-026 | BREQ-009 / BIZ-002 | US-026 | AC-026a–AC-026b | Uji preview, unbalanced/invalid import | Not assessed |
 | FR-027 | BREQ-006 / BIZ-002, BIZ-006 | US-027 | AC-027a–AC-027b | Uji historical integrity dan authorization | Not assessed |
 | FR-028 | BREQ-007 / BIZ-004 | US-028 | AC-028a–AC-028b | Rekonsiliasi GL dan Trial Balance | Not assessed |
-| FR-029 | BREQ-007 / BIZ-004 | US-029 | AC-029a–AC-029b | Uji mapping dan tie-out laporan | Not assessed |
+| FR-029 | BREQ-007 / BIZ-004 | US-029 | AC-029a–AC-029c | Uji mapping dan tie-out laporan; Neraca sebelum tahun lalu ditutup | Not assessed |
 | FR-030 | BREQ-007 / BIZ-004 | US-030 | AC-030a–AC-030b | Uji drill-down dan authorization | Not assessed |
 | FR-031 | BREQ-011 / BIZ-003, BIZ-004 | US-031 | AC-031a–AC-031b | Uji filter/grouping dan rekonsiliasi total | Not assessed |
-| FR-032 | BREQ-007 / BIZ-001, BIZ-004 | US-032 | AC-032a–AC-032b | Uji ekspor terhadap filter dan scope | Not assessed |
+| FR-032 | BREQ-007 / BIZ-001, BIZ-004 | US-032 | AC-032a–AC-032c | Uji ekspor terhadap filter dan scope; umur piutang dan utang (RPT-OPS-09) | Not assessed |
 | FR-033 | BREQ-008 / BIZ-005 | US-033 | AC-033a–AC-033b | Contract test valid/invalid integration payload | Not assessed |
 | FR-034 | BREQ-008 / BIZ-005 | US-034 | AC-034a–AC-034b | Uji status/error API dan success semantics | Not assessed |
 | FR-035 | BREQ-008 / BIZ-005 | US-035 | AC-035a–AC-035b | Uji retry sementara/permanen tanpa duplicate | Not assessed |
@@ -77,13 +77,13 @@ RTM menghubungkan tujuan/kebutuhan bisnis, kebutuhan fungsional (FR), user stori
 | FR-043 | BREQ-013 / BIZ-007 | US-043 | AC-043a–AC-043c | Total node = jumlah anak; Neraca seimbang setiap node; label laporan manajemen | Not assessed |
 | FR-044 | BREQ-013 / BIZ-007 | US-044 | AC-044a–AC-044b | Uji akses negatif node atas/saudara via UI, API, ekspor; penyamaran mutasi | Not assessed |
 | FR-045 | BREQ-014 / BIZ-007 | US-045 | AC-045a–AC-045b | Baris bank wajib rekening dan project terdaftar | Not assessed |
-| FR-046 | BREQ-014, BREQ-015 / BIZ-007 | US-046 | AC-046a–AC-046c | Impor CSV, pencocokan otomatis, mode CFG-P01, SOD-08 | Not assessed |
+| FR-046 | BREQ-014, BREQ-015 / BIZ-007 | US-046 | AC-046a–AC-046m | Impor CSV, pencocokan otomatis, mode CFG-P01, SOD-08; tumpang tindih, baris mirip, saldo, dan pembatalan impor (ACC-VAL-045, ACC-VAL-046, ACC-WARN-003); satu mutasi untuk beberapa jurnal (ACC-VAL-047) | Not assessed |
 | FR-047 | BREQ-015 / BIZ-007 | US-047 | AC-047a–AC-047c | Tanda tangan ditolak bila ada UNMATCHED; SOD-09; rincian per project | Not assessed |
 | FR-048 | BREQ-013 / BIZ-007 | US-048 | AC-048a–AC-048b | PT lawan wajib dan berbeda dari PT pencatat | Not assessed |
 | FR-049 | BREQ-016 / BIZ-007 | US-049 | AC-049a–AC-049b | PT baru dari template siap posting | Not assessed |
 | FR-050 | BREQ-014 / BIZ-007 | US-050 | AC-050a–AC-050b | Saldo per project berpindah; akun antar-project nol di PT | Not assessed |
 | FR-051 | BREQ-014 / BIZ-007 | US-051 | AC-051a–AC-051c | ACC-WARN-001/002; blokir bila CFG-P05 = Ya | Not assessed |
-| FR-052 | BREQ-015 / BIZ-007 | US-052 | AC-052a–AC-052c | Parameter grup berlaku dan teraudit; hanya scope Organisasi | Not assessed |
+| FR-052 | BREQ-015 / BIZ-007 | US-052 | AC-052a–AC-052e | Parameter grup berlaku dan teraudit; hanya scope Organisasi; yang melonggarkan pemeriksaan disetujui orang kedua (SOD-16) | Not assessed |
 | FR-053 | BREQ-017 / BIZ-007 | US-053 | AC-053a–AC-053e | Dashboard per role scope; aksi rekonsiliasi hanya Treasury Grup; label laporan manajemen; penyamaran | Not assessed |
 | FR-054 | BREQ-017 / BIZ-007 | US-054 | AC-054a–AC-054d | Neraca YTD = saldo per tanggal; pembanding periode sebelumnya; waktu data; seimbang dari data | Not assessed |
 | FR-055 | BREQ-014, BREQ-017 / BIZ-007 | US-055 | AC-055a–AC-055d | Auto-match nominal sama ± 3 hari; nominal berbeda tetap UNMATCHED; 1:N/N:1 | Not assessed |
@@ -97,6 +97,8 @@ RTM menghubungkan tujuan/kebutuhan bisnis, kebutuhan fungsional (FR), user stori
 | FR-063 | BREQ-025 / BIZ-004* | US-063 | AC-063a–AC-063c | Rilis gagal bila cakupan P0 < 100%; fallback en-US | Not assessed |
 | FR-064 | BREQ-025 / BIZ-004* | US-064 | AC-064a–AC-064c | P1; daftar master perlu konfirmasi | Not assessed |
 | FR-065 | BREQ-025 / BIZ-004* | US-065 | AC-065a–AC-065b | P1; `print_locale` Customer/Supplier | Not assessed |
+| FR-066 | BREQ-006 / BIZ-006 | US-066 | AC-066a–AC-066f | P1, sebelum Desember 2027. Uji jurnal penutup per project, Laba Rugi tahun lama, dan koreksi setelah tutup tahun | Not assessed |
+| FR-067 | BREQ-007, BREQ-028 / BIZ-004 | US-067 | AC-067a–AC-067i | Uji nilai per baris, pindah dana, pembatalan, saldo awal, dan kecocokan dengan Neraca | Not assessed |
 
 \* BREQ-025 belum punya tujuan bisnis (BIZ) khusus; sementara dipetakan ke BIZ-004 (laporan dapat dipakai pengguna). **Perlu konfirmasi** sponsor apakah perlu BIZ adopsi pengguna tersendiri.
 
@@ -110,57 +112,65 @@ Baru v0.7. FR dan kriteria rinci di DOC-18 §6; story di User Stories §I; entit
 | FR-MD-002 | P0 | BREQ-019 / BIZ-008 | US-MD-002 / AC-MD-002a–b | ITEM, STOCK_LEDGER_ENTRY | FD-34 / SCR-40 | Ubah `stock_uom` ditolak OPS-VAL-003; hapus ditolak OPS-VAL-002 | Not assessed |
 | FR-MD-003 | P0 | BREQ-019, BREQ-024 / BIZ-008 | US-MD-003 / AC-MD-003a–b | ITEM_DEFAULT, ITEM_GROUP_DEFAULT, PARTY_ACCOUNT | FD-34 / SCR-40, SCR-41 | Default bertingkat menghasilkan akun 4130 | Not assessed |
 | FR-MD-004 | P0 | BREQ-019 / BIZ-008 | US-MD-004 / AC-MD-004a–b | MASTER_COMPANY_RESTRICTION | FD-34 / SCR-40, SCR-42–SCR-44 | Pihak terbatas PT ditolak OPS-VAL-014 | Not assessed |
-| FR-MD-005 | P0 | BREQ-019 / BIZ-008 | US-MD-005 / AC-MD-005a–b | Master SA-12–SA-15, AUDIT_EVENT | FD-34 / SCR-57 | Mode uji tanpa simpan; semua-atau-tidak | Not assessed |
+| FR-MD-005 | P0 | BREQ-019 / BIZ-008 | US-MD-005 / AC-MD-005a–c | Master SA-12–SA-15, IMPORT_BATCH, AUDIT_EVENT | FD-34 / SCR-57 | Mode uji tanpa simpan; semua-atau-tidak; file yang sama disimpan sekali (OPS-VAL-068) | Not assessed |
 | FR-MD-006 | P0 | BREQ-019, BREQ-023, BREQ-024 / BIZ-008 | US-MD-006 / AC-MD-006a–b | STOCK_RECONCILIATION (Opening), STOCK_LEDGER_ENTRY, STOCK_BALANCE | FD-39 / SCR-54, SCR-57 | STOCK_BALANCE = GL 1150 = Rp 45 jt; K 3900; 1150 di impor GL ditolak | Not assessed |
 | FR-MD-007 | P0 | BREQ-019 / BIZ-008 | US-MD-007 / AC-MD-007a–b | ITEM, SUPPLIER, WAREHOUSE, STOCK_RECONCILIATION | FD-34 / SCR-57 | Pemetaan GFC; laporan duplikasi NPWP | Not assessed |
 | FR-MD-008 | P1 | BREQ-019, BREQ-020 / BIZ-008 | US-MD-008 / AC-MD-008a–b | PRICING_RULE, ITEM_PRICE, PRICE_LIST, ITEM_UOM | FD-34 / SCR-44 | Harga 24 × 4.500 = Rp 108.000 | Not assessed |
 | FR-MD-009 | P1 | BREQ-019 / BIZ-008 | US-MD-009 / AC-MD-009a–b | CUSTOMER, SUPPLIER (status draft) | FD-34 / SCR-42, SCR-43 | Pihak draft ditolak di SO Submitted | Not assessed |
-| FR-SL-001 | P1 | BREQ-020 / BIZ-008 | US-SL-001 / AC-SL-001a–b | QUOTATION, QUOTATION_ITEM | FD-35 / SCR-46 | Status Expired; konversi ke SO | Not assessed |
-| FR-SL-002 | P0 | BREQ-020 / BIZ-008 | US-SL-002 / AC-SL-002a–b | SALES_ORDER, SALES_ORDER_ITEM, DOCUMENT_TAX_LINE, PAYMENT_SCHEDULE | FD-35 / SCR-47 | Harga, PPN CFG-P07, jadwal bayar | Not assessed |
-| FR-SL-003 | P0 | BREQ-020 / BIZ-008 | US-SL-003 / AC-SL-003a–b | SALES_ORDER, WAREHOUSE | FD-35 / SCR-47 | OPS-VAL-007, OPS-VAL-015 | Not assessed |
-| FR-SL-004 | P0 | BREQ-020 / BIZ-008 | US-SL-004 / AC-SL-004a–b | SALES_ORDER, DOCUMENT_APPROVAL | FD-35 / SCR-47, SCR-56 | Menunggu Persetujuan Harga; OPS-SOD-06 | Not assessed |
-| FR-SL-005 | P1 | BREQ-020 / BIZ-008 | US-SL-005 / AC-SL-005a–b | CUSTOMER_CREDIT_LIMIT, SALES_ORDER | FD-35 / SCR-47, SCR-56 | Blokir/peringatan CFG-SL03; OPS-VAL-022; OPS-SOD-07 | Not assessed |
-| FR-SL-006 | P1 | BREQ-020, BREQ-024 / BIZ-008 | US-SL-006 / AC-SL-006a–c | PAYMENT_ENTRY, PAYMENT_ENTRY_REFERENCE | FD-33 / SCR-37–SCR-39 | D 2120 / K 1120 saat alokasi; PPN 2130 saat uang diterima (DOC-25 K22) | Not assessed |
-| FR-SL-007 | P0 | BREQ-020, BREQ-024 / BIZ-008 | US-SL-007 / AC-SL-007a–b | DELIVERY_NOTE, DELIVERY_NOTE_ITEM, STOCK_LEDGER_ENTRY | FD-35, FD-41 / SCR-48 | D 5120 / K 1150 Rp 192.000 project C1 | Not assessed |
-| FR-SL-008 | P0 | BREQ-020, BREQ-022 / BIZ-008 | US-SL-008 / AC-SL-008a–b | DELIVERY_NOTE_ITEM, STOCK_BALANCE | FD-35 / SCR-48 | OPS-VAL-018, OPS-VAL-017 | Not assessed |
+| FR-MD-010 | P0 | BREQ-019, BREQ-024 / BIZ-008 | US-MD-010 / AC-MD-010a–e | UNIT_OPENING_COST, PROPERTY_UNIT | FD-13 / SCR-14 | Tanpa voucher; selisih terhadap 146x diperingatkan; 2156 menurut yang sudah ditagih (BR-OPS-048) | Not assessed |
+| FR-MD-011 | P0 | BREQ-009, BREQ-019 / BIZ-008 | US-MD-011 / AC-MD-011a–i | OPENING_PARTY_LINE, SALES_INVOICE, PURCHASE_INVOICE, PAYMENT_SCHEDULE, PAYMENT_ENTRY | FD-13 / SCR-14 | OPS-VAL-057, 069; 3900 nol setelah seluruh saldo awal dimuat | Not assessed |
+| FR-MD-012 | P0 | BREQ-009, BREQ-019 / BIZ-008 | US-MD-012 / AC-MD-012a–e | OPENING_BALANCE_IMPORT, OPENING_BALANCE_IMPORT_LINE, OPENING_PARTY_LINE | FD-13 / SCR-14 | OPS-VAL-065–067; saldo tidak berubah setelah impor kedua ditolak | Not assessed |
+| FR-MD-013 | P0 | BREQ-019 / BIZ-008 | US-MD-013 / AC-MD-013a–h | SETTING_DEFINITION, SETTING_VALUE (DOC-06) | FD-34 / SCR-56 | OPS-VAL-074; ACC-VAL-014; nilai bertingkat; persetujuan orang kedua; hak ubah per pengelola; saldo 2150 nol setelah faktur | Not assessed |
+| FR-MD-014 | P0 | DOC-25 K75 | US-MD-014 / AC-MD-014a–d | TAX_RATE, TAX_TEMPLATE_LINE | FD-34 (R-34.22) / SCR-58 | OPS-VAL-075; SOD-16; tarif menurut tanggal pajak | Not assessed |
+| FR-SL-001 | P1 | BREQ-020 / BIZ-008 | US-SL-001 / AC-SL-001a–b | QUOTATION, QUOTATION_ITEM | FD-35 / SCR-46 | Status Expired; konversi ke SO | Setelah go-live (K35) |
+| FR-SL-002 | P0 | BREQ-020 / BIZ-008 | US-SL-002 / AC-SL-002a–b | SALES_ORDER, SALES_ORDER_ITEM, DOCUMENT_TAX_LINE, PAYMENT_SCHEDULE | FD-35 / SCR-47 | Harga, PPN CFG-P07, jadwal bayar | Setelah go-live (K35) |
+| FR-SL-003 | P0 | BREQ-020 / BIZ-008 | US-SL-003 / AC-SL-003a–b | SALES_ORDER, WAREHOUSE | FD-35 / SCR-47 | OPS-VAL-007, OPS-VAL-015 | Setelah go-live (K35) |
+| FR-SL-004 | P0 | BREQ-020 / BIZ-008 | US-SL-004 / AC-SL-004a–e | SALES_ORDER, WORKFLOW_INSTANCE | FD-35 / SCR-47, SCR-56 | Menunggu Persetujuan Harga; OPS-SOD-06 | Setelah go-live (K35) |
+| FR-SL-005 | P1 | BREQ-020 / BIZ-008 | US-SL-005 / AC-SL-005a–b | CUSTOMER_CREDIT_LIMIT, SALES_ORDER | FD-35 / SCR-47, SCR-56 | Blokir/peringatan CFG-SL03; OPS-VAL-022; OPS-SOD-07 | Setelah go-live (K35) |
+| FR-SL-006 | P1 | BREQ-020, BREQ-024 / BIZ-008 | US-SL-006 / AC-SL-006a–c | PAYMENT_ENTRY, PAYMENT_ENTRY_REFERENCE | FD-33 / SCR-37–SCR-39 | D 2123 / K 1120 saat alokasi; PPN 2130 saat uang diterima (DOC-25 K22) | Setelah go-live (K24, K35) |
+| FR-SL-007 | P0 | BREQ-020, BREQ-024 / BIZ-008 | US-SL-007 / AC-SL-007a–b | DELIVERY_NOTE, DELIVERY_NOTE_ITEM, STOCK_LEDGER_ENTRY | FD-35, FD-41 / SCR-48 | D 5120 / K 1150 Rp 192.000 project C1 | Setelah go-live (K35) |
+| FR-SL-008 | P0 | BREQ-020, BREQ-022 / BIZ-008 | US-SL-008 / AC-SL-008a–b | DELIVERY_NOTE_ITEM, STOCK_BALANCE | FD-35 / SCR-48 | OPS-VAL-018, OPS-VAL-017 | Setelah go-live (K35) |
 | FR-SL-009 | P0 | BREQ-020, BREQ-024 / BIZ-008 | US-SL-009 / AC-SL-009a–c | SALES_INVOICE, SALES_INVOICE_ITEM | FD-33, FD-41 / SCR-37–SCR-39 | D 1120 / K 4130 / K 2130; OPS-VAL-025 | Not assessed |
-| FR-SL-010 | P1 | BREQ-020, BREQ-024 / BIZ-008 | US-SL-010 / AC-SL-010a–b | SALES_INVOICE (update stok), STOCK_LEDGER_ENTRY | FD-33, FD-41 / SCR-37–SCR-39, SCR-56 | Pendapatan + HPP satu voucher (CFG-SL07) | Not assessed |
+| FR-SL-010 | P1 | BREQ-020, BREQ-024 / BIZ-008 | US-SL-010 / AC-SL-010a–b | SALES_INVOICE (update stok), STOCK_LEDGER_ENTRY | FD-33, FD-41 / SCR-37–SCR-39, SCR-56 | Pendapatan + HPP satu voucher (CFG-SL07) | Setelah go-live (K35) |
 | FR-SL-011 | P0 | BREQ-020, BREQ-024 / BIZ-008 | US-SL-011 / AC-SL-011a–b | PAYMENT_ENTRY, PAYMENT_ENTRY_REFERENCE | FD-33 / SCR-37–SCR-39 | Paid/Partly Paid; ACC-VAL-035; OPS-VAL-038 | Not assessed |
-| FR-SL-012 | P0 | BREQ-020, BREQ-024 / BIZ-008 | US-SL-012 / AC-SL-012a–b | DELIVERY_NOTE (retur), SALES_INVOICE (credit note) | FD-35 / SCR-48 | D 1150 / K 5120 Rp 16.000; OPS-VAL-034 | Not assessed |
-| FR-SL-013 | P0 | BREQ-020 / BIZ-008 | US-SL-013 / AC-SL-013a–b | SALES_ORDER | FD-35 / SCR-47 | Cancel ditolak OPS-VAL-026; Close | Not assessed |
-| FR-SL-014 | P1 | BREQ-020, BREQ-022 / BIZ-008 | US-SL-014 / AC-SL-014a–b | BATCH, DELIVERY_NOTE_ITEM | FD-35 / SCR-48 | Saran FEFO; OPS-VAL-030 | Not assessed |
-| FR-SL-015 | P2 | BREQ-020 / BIZ-008 | US-SL-015 (tanpa AC) | SALES_ORDER, PURCHASE_RECEIPT, CUSTOMER (`represents_company_id`) | FD-35 (P2) | Ditetapkan bila opsi jual-beli dipilih | Pending scope |
+| FR-SL-012 | P0 | BREQ-020, BREQ-024 / BIZ-008 | US-SL-012 / AC-SL-012a–b | DELIVERY_NOTE (retur), SALES_INVOICE (credit note) | FD-35 / SCR-48 | D 1150 / K 5120 Rp 16.000; OPS-VAL-034 | Setelah go-live (K35) |
+| FR-SL-013 | P0 | BREQ-020 / BIZ-008 | US-SL-013 / AC-SL-013a–b | SALES_ORDER | FD-35 / SCR-47 | Cancel ditolak OPS-VAL-026; Close | Setelah go-live (K35) |
+| FR-SL-014 | P1 | BREQ-020, BREQ-022 / BIZ-008 | US-SL-014 / AC-SL-014a–b | BATCH, DELIVERY_NOTE_ITEM | FD-35 / SCR-48 | Saran FEFO; OPS-VAL-030 | Setelah go-live (K35) |
+| FR-SL-015 | P2 | BREQ-020 / BIZ-008 | US-SL-015 (tanpa AC) | SALES_ORDER, PURCHASE_RECEIPT, CUSTOMER (`represents_company_id`) | FD-35 (P2) | Ditetapkan bila opsi jual-beli dipilih | Pending scope; setelah go-live (K35) |
 | FR-PU-001 | P0 | BREQ-021 / BIZ-008 | US-PU-001 / AC-PU-001a–b | MATERIAL_REQUEST, MATERIAL_REQUEST_ITEM | FD-36 / SCR-49 | Nomor seri PT A1; OPS-VAL-015/028 | Not assessed |
-| FR-PU-002 | P0 | BREQ-021 / BIZ-008 | US-PU-002 / AC-PU-002a–c | MATERIAL_REQUEST, DOCUMENT_APPROVAL | FD-36 / SCR-49 | OPS-SOD-01 (ACC-VAL-013) | Not assessed |
+| FR-PU-002 | P0 | BREQ-021 / BIZ-008 | US-PU-002 / AC-PU-002a–c | MATERIAL_REQUEST, WORKFLOW_INSTANCE | FD-36 / SCR-49 | OPS-SOD-01 (ACC-VAL-013) | Not assessed |
 | FR-PU-003 | P0 | BREQ-021 / BIZ-008 | US-PU-003 / AC-PU-003a–b | SUPPLIER_QUOTATION, SUPPLIER_QUOTATION_ITEM | FD-36 / SCR-50 | Pembanding dan konversi ke PO | Not assessed |
 | FR-PU-004 | P0 | BREQ-021 / BIZ-008 | US-PU-004 / AC-PU-004a–b | PURCHASE_ORDER, PURCHASE_ORDER_ITEM, PAYMENT_SCHEDULE | FD-36 / SCR-50 | CBD/COD/TOP tanpa DP; OPS-VAL-041 | Not assessed |
 | FR-PU-005 | P0 | BREQ-021 / BIZ-008 | US-PU-005 / AC-PU-005a–b | PURCHASE_ORDER, MATERIAL_REQUEST | FD-36 / SCR-50, SCR-56 | OPS-VAL-024, OPS-VAL-023 | Not assessed |
-| FR-PU-006 | P0 | BREQ-021 / BIZ-008 | US-PU-006 / AC-PU-006a–d | PURCHASE_ORDER, DOCUMENT_APPROVAL, SUPPLIER (`on_hold`) | FD-36 / SCR-50 | Dua tingkat, CFG-PU10; OPS-SOD-02; OPS-VAL-035 | Not assessed |
+| FR-PU-006 | P0 | BREQ-021 / BIZ-008 | US-PU-006 / AC-PU-006a–d | PURCHASE_ORDER, WORKFLOW_INSTANCE, SUPPLIER (`on_hold`) | FD-36 / SCR-50 | Dua tingkat, CFG-PU10; OPS-SOD-02; OPS-VAL-035 | Not assessed |
 | FR-PU-007 | P1 | BREQ-021, BREQ-024 / BIZ-008 | US-PU-007 / AC-PU-007a–b | PAYMENT_ENTRY, PAYMENT_ENTRY_REFERENCE | FD-33 / SCR-37–SCR-39 | DP SPK: D 1161 / K bank; alokasi D 2110 / K 1161 | Not assessed |
 | FR-PU-008 | P0 | BREQ-021, BREQ-022, BREQ-024 / BIZ-008 | US-PU-008 / AC-PU-008a–b | PURCHASE_RECEIPT, PURCHASE_RECEIPT_ITEM, ATTACHMENT, STOCK_LEDGER_ENTRY | FD-36, FD-41 / SCR-51 | D 1150 / K 2150; OPS-VAL-036, OPS-VAL-019 | Not assessed |
 | FR-PU-009 | P0 | BREQ-021, BREQ-024 / BIZ-008 | US-PU-009 / AC-PU-009a–b | PURCHASE_RECEIPT_ITEM, ITEM (`item_kind`) | FD-36, FD-41 / SCR-51 | D 1210 / K 2155; di bawah ambang D beban / K 2150 | Not assessed |
-| FR-PU-010 | P0 | BREQ-021, BREQ-024 / BIZ-008 | US-PU-010 / AC-PU-010a–c | PURCHASE_INVOICE, PURCHASE_INVOICE_ITEM, ATTACHMENT | FD-33, FD-41 / SCR-37–SCR-39 | Tiga arah OPS-VAL-020; OPS-SOD-03; D 2150 / D 1140 / K 2110 | Not assessed |
+| FR-PU-010 | P0 | BREQ-021, BREQ-024 / BIZ-008 | US-PU-010 / AC-PU-010a–e | PURCHASE_INVOICE, PURCHASE_INVOICE_ITEM, ATTACHMENT | FD-33, FD-41 / SCR-37–SCR-39 | Tiga arah OPS-VAL-020; nomor faktur OPS-VAL-079; OPS-SOD-03; D 2150 / D 1140 / K 2110 | Not assessed |
 | FR-PU-011 | P0 | BREQ-021, BREQ-024 / BIZ-008 | US-PU-011 / AC-PU-011a–b | PURCHASE_INVOICE | FD-33 / SCR-37–SCR-39, SCR-56 | D 5210 / D 1140 / K 2110 (CFG-PU08) | Not assessed |
-| FR-PU-012 | P0 | BREQ-021, BREQ-024 / BIZ-008 | US-PU-012 / AC-PU-012a–b | PURCHASE_INVOICE (Belanja Langsung), STOCK_LEDGER_ENTRY, ATTACHMENT | FD-37 / SCR-52 | K 2160 (uang pribadi) / K 1111 (kas kecil); OPS-VAL-023; OPS-SOD-04 | Not assessed |
-| FR-PU-013 | P0 | BREQ-021, BREQ-024 / BIZ-008 | US-PU-013 / AC-PU-013a–c | PAYMENT_ENTRY, PAYMENT_SCHEDULE | FD-33 / SCR-37–SCR-39 | Partly Paid → Paid; OPS-VAL-035; verifikasi Accounting sebelum bayar (R-33.7, SOD-10) | Not assessed |
+| FR-PU-012 | P0 | BREQ-021, BREQ-024 / BIZ-008 | US-PU-012 / AC-PU-012a–d | PURCHASE_INVOICE (Belanja Langsung), STOCK_LEDGER_ENTRY, ATTACHMENT | FD-37 / SCR-52 | K 2160 (uang pribadi) / K 1111 (kas kecil); OPS-VAL-023, OPS-VAL-080; RPT-OPS-26; OPS-SOD-04 | Not assessed |
+| FR-PU-013 | P0 | BREQ-021, BREQ-024 / BIZ-008 | US-PU-013 / AC-PU-013a–e | PAYMENT_ENTRY, PAYMENT_SCHEDULE | FD-33, FD-43 / SCR-37–SCR-39, SCR-66 | Partly Paid → Paid; OPS-VAL-035, OPS-VAL-050, OPS-VAL-093; OPS-SOD-11; verifikasi Accounting sebelum bayar (R-33.7, SOD-10) | Not assessed |
 | FR-PU-014 | P0 | BREQ-021, BREQ-024 / BIZ-008 | US-PU-014 / AC-PU-014a–b | PURCHASE_RECEIPT (retur), PURCHASE_INVOICE (debit note) | FD-36 / SCR-51 | D 2150 / K 1150 Rp 250.000; OPS-VAL-034 | Not assessed |
 | FR-PU-015 | P1 | BREQ-021 / BIZ-008 | US-PU-015 / AC-PU-015a–b | PURCHASE_ORDER, MATERIAL_REQUEST | FD-36 / SCR-49, SCR-50 | Close dengan alasan; laporan outstanding | Not assessed |
 | FR-PU-016 | P0 | DOC-26 (meeting 15 Des 2026) | US-PU-016 / AC-PU-016a–b | PURCHASE_ORDER (`dispatch_status`), PURCHASE_RECEIPT | Belum dialokasikan | Status Di Vendor → Delivery → On-Site % | Not assessed |
 | FR-PU-017 | P0 | DOC-26 (meeting 15 Des 2026) | US-PU-017 / AC-PU-017a–b | PURCHASE_RECEIPT, ATTACHMENT (watermark) | Belum dialokasikan | OPS-VAL-036 | Not assessed |
 | FR-PU-018 | P0 | DOC-26 (meeting 15 Des 2026) | US-PU-018 / AC-PU-018a–b | SUPPLIER (jenis Perorangan) | Belum dialokasikan | PO tanpa NPWP badan; Hold OQ-PRC-05 | Not assessed |
 | FR-PU-019 | P0 | DOC-26 (meeting 15 Des 2026) | US-PU-019 / AC-PU-019a–b | ITEM_PRICE per kota (usulan) | Belum dialokasikan | Laporan HSP RPT-OPS-19 | Not assessed |
-| FR-PU-020 | P0 | DOC-26 (meeting 15 Des 2026) | US-PU-020 / AC-PU-020a–b | NUMBERING_SERIES | Belum dialokasikan | Format Perlu konfirmasi OQ-PRC-04 | Not assessed |
-| FR-PU-021 | P0 | DOC-26 (meeting 15 Des 2026) | US-PU-021 / AC-PU-021a–c | DISBURSEMENT_VOUCHER, DISBURSEMENT_VOUCHER_ALLOCATION | Belum dialokasikan | OPS-VAL-042, OPS-SOD-09, BR-OPS-031; DOC-24 WFT-08 | Not assessed |
-| FR-PU-022 | P0 | DOC-26 (meeting 15 Des 2026) | US-PU-022 / AC-PU-022a–b | MATERIAL_REQUEST (jenis SPK), ATTACHMENT | Belum dialokasikan | OPS-VAL-039 | Not assessed |
-| FR-PU-023 | P0 | DOC-26 (meeting 15 Des 2026) | US-PU-023 / AC-PU-023a–b | VENDOR_VERIFICATION | Belum dialokasikan | OPS-VAL-043 | Not assessed |
-| FR-PU-024 | P0 | DOC-26 (meeting 15 Des 2026) | US-PU-024 / AC-PU-024a–b | SERVICE_CONTRACT | Belum dialokasikan | CFG-PU07, OPS-SOD-10 | Not assessed |
-| FR-PU-025 | P0 | DOC-26 (meeting 15 Des 2026) | US-PU-025 / AC-PU-025a–b | SERVICE_CONTRACT, ATTACHMENT | Belum dialokasikan | OPS-VAL-036 | Not assessed |
-| FR-PU-026 | P0 | DOC-26 (meeting 15 Des 2026) | US-PU-026 / AC-PU-026a–b | PROGRESS_OPNAME, SERVICE_CONTRACT | Belum dialokasikan | OPS-VAL-044, OPS-SOD-10 | Not assessed |
-| FR-PU-027 | P0 | DOC-26 (meeting 15 Des 2026) | US-PU-027 / AC-PU-027a–b | SERVICE_CONTRACT_ADDENDUM | Belum dialokasikan | Persetujuan sesuai nilai baru | Not assessed |
-| FR-PU-028 | P0 | DOC-26 (meeting 15 Des 2026) | US-PU-028 / AC-PU-028a–b | HANDOVER_CERTIFICATE (BAST) | Belum dialokasikan | SPK Completed | Not assessed |
-| FR-PU-029 | P1 | DOC-26 (meeting 15 Des 2026) | US-PU-029 / AC-PU-029a–b | SERVICE_CONTRACT, PROGRESS_OPNAME | Belum dialokasikan | Laporan sisa SPK | Not assessed |
-| FR-PU-030 | P1 | DOC-26 (meeting 15 Des 2026) | US-PU-030 / AC-PU-030a–b | Entitas anggaran belum ada (DOC-25 HD-10) | Belum dialokasikan | Peringatan saja (TA-12); level project per kategori pekerjaan (DOC-25 K21) | Not assessed |
-| FR-PU-031 | P0 | DOC-25 §5 B6 | US-PU-031 / AC-PU-031a–d | PURCHASE_INVOICE (Belanja Langsung), DISBURSEMENT_VOUCHER; master Jenis Biaya/Kontrak belum dimodelkan (DOC-25 HD-07) | FD-37 / SCR-52 | OPS-VAL-045, OPS-VAL-046; DOC-24 WFT-05 | Not assessed |
+| FR-PU-020 | P0 | DOC-26 (meeting 15 Des 2026) | US-PU-020 / AC-PU-020a–d | NUMBERING_SERIES (DOC-06 VN-009, VN-010) | Belum dialokasikan | Format diputuskan tim proyek (DOC-25 K98) | Not assessed |
+| FR-PU-021 | P0 | DOC-26 (meeting 15 Des 2026) | US-PU-021 / AC-PU-021a–k | DISBURSEMENT_VOUCHER, DISBURSEMENT_VOUCHER_ALLOCATION, PURCHASE_INVOICE_ITEM_ALLOCATION | FD-43 / SCR-66; SOP-41 | OPS-VAL-042, OPS-VAL-047, OPS-VAL-049–053, OPS-VAL-055, OPS-VAL-093, OPS-SOD-09, OPS-SOD-11, BR-OPS-031, BR-OPS-036; DOC-24 WFT-08 | Not assessed |
+| FR-PU-022 | P0 | DOC-26 (meeting 15 Des 2026) | US-PU-022 / AC-PU-022a–b | MATERIAL_REQUEST (jenis SPK), ATTACHMENT | Belum dialokasikan | OPS-VAL-039 | Setelah go-live (K66) |
+| FR-PU-023 | P0 | DOC-26 (meeting 15 Des 2026) | US-PU-023 / AC-PU-023a–b | VENDOR_VERIFICATION | Belum dialokasikan | OPS-VAL-043 | Setelah go-live (K66) |
+| FR-PU-024 | P0 | DOC-26 (meeting 15 Des 2026) | US-PU-024 / AC-PU-024a–b | SERVICE_CONTRACT | Belum dialokasikan | CFG-PU07, OPS-SOD-10 | Setelah go-live (K66) |
+| FR-PU-025 | P0 | DOC-26 (meeting 15 Des 2026) | US-PU-025 / AC-PU-025a–b | SERVICE_CONTRACT, ATTACHMENT | Belum dialokasikan | OPS-VAL-036 | Setelah go-live (K66) |
+| FR-PU-026 | P0 | DOC-26 (meeting 15 Des 2026) | US-PU-026 / AC-PU-026a–b | PROGRESS_OPNAME, SERVICE_CONTRACT | Belum dialokasikan | OPS-VAL-044, OPS-SOD-10 | Setelah go-live (K66) |
+| FR-PU-027 | P0 | DOC-26 (meeting 15 Des 2026) | US-PU-027 / AC-PU-027a–b | SERVICE_CONTRACT_ADDENDUM | Belum dialokasikan | Persetujuan sesuai nilai baru | Setelah go-live (K66) |
+| FR-PU-028 | P0 | DOC-26 (meeting 15 Des 2026) | US-PU-028 / AC-PU-028a–b | HANDOVER_CERTIFICATE (BAST) | Belum dialokasikan | SPK Completed | Setelah go-live (K66) |
+| FR-PU-029 | P1 | DOC-26 (meeting 15 Des 2026) | US-PU-029 / AC-PU-029a–b | SERVICE_CONTRACT, PROGRESS_OPNAME | Belum dialokasikan | Laporan sisa SPK | Setelah go-live (K66) |
+| FR-PU-030 | P1 | DOC-26 (meeting 15 Des 2026) | US-PU-030 / AC-PU-030a–d, AC-PU-032a–b | BUDGET_OVERRUN_LOG (DOC-20 §4.6B) | FD-36 (R-36.14), FD-48 / SCR-74 | Peringatan dan alasan wajib, tidak memblokir (TA-12, K34); level project per kategori pekerjaan (DOC-25 K21, K72) | Not assessed |
+| FR-PU-031 | P0 | DOC-25 §5 B6 | US-PU-031 / AC-PU-031a–l | PURCHASE_INVOICE (Belanja Langsung), DISBURSEMENT_VOUCHER; EXPENSE_TYPE, EXPENSE_TYPE_ACCOUNT, EXPENSE_TYPE_DOCUMENT, EXPENSE_TYPE_CHANGE; master Kontrak belum dimodelkan (DOC-25 HD-07) | FD-37, FD-44 / SCR-52, SCR-67; SOP-41 | OPS-VAL-045, OPS-VAL-046, OPS-VAL-070, OPS-VAL-088, OPS-VAL-092; BR-OPS-051; DOC-24 WFT-05 | Not assessed |
+| FR-PU-032 | P0 (usulan) | DOC-25 K47, K72 | US-PU-032 / AC-PU-032c–g | BUDGET_CATEGORY, BUDGET_VERSION, BUDGET_LINE, BUDGET_MANUAL_USAGE | FD-48, FD-36 (R-36.14) / SCR-74 | OPS-VAL-054, 072, 073; DR-OPS-052; sisa RAB menurut BR-OPS-036 | Not assessed |
+| FR-PU-033 | P0 (usulan) | DOC-25 K48 | US-PU-033 / AC-PU-033a–g | PAYMENT_ENTRY_DEDUCTION, SUPPLIER_CERTIFICATE, TAX_RATE | FD-33 (R-33.9) / SCR-39 | OPS-VAL-056; daftar PPh = saldo utang PPh | Not assessed |
+| FR-PU-034 | P0 | DOC-25 K75 | US-PU-034 / AC-PU-034a–e | PURCHASE_INVOICE, DOCUMENT_TAX_LINE, TAX_RATE | FD-33 (R-33.10, R-33.11) / SCR-38 | OPS-VAL-076; 1140 hanya untuk PT yang sudah PKP dengan faktur pajak | Not assessed |
 | FR-ST-001 | P0 | BREQ-022 / BIZ-008 | US-ST-001 / AC-ST-001a–b | WAREHOUSE, WAREHOUSE_TYPE | FD-34 / SCR-45 | OPS-VAL-005, OPS-VAL-028 | Not assessed |
 | FR-ST-002 | P0 | BREQ-022, BREQ-023 / BIZ-008 | US-ST-002 / AC-ST-002a–b | STOCK_LEDGER_ENTRY, STOCK_BALANCE (kunci item + gudang + project) | FD-38 / SCR-55 | Baris pembalik; UPDATE/DELETE ditolak | Not assessed |
 | FR-ST-003 | P0 | BREQ-022, BREQ-024 / BIZ-008 | US-ST-003 / AC-ST-003a–b | STOCK_ENTRY, STOCK_ENTRY_ITEM, STOCK_ENTRY_TYPE | FD-38 / SCR-53 | D 1150 / K 5230 Rp 200.000 | Not assessed |
@@ -176,9 +186,10 @@ Baru v0.7. FR dan kriteria rinci di DOC-18 §6; story di User Stories §I; entit
 | FR-ST-013 | P1 | BREQ-022, BREQ-021 / BIZ-008 | US-ST-013 / AC-ST-013a–b | ITEM_REORDER, MATERIAL_REQUEST | FD-38, FD-36 / SCR-49 | Satu MR Draft per item/gudang | Not assessed |
 | FR-ST-014 | P1 | BREQ-022 / BIZ-008 | US-ST-014 / AC-ST-014a–b | WAREHOUSE (pinjaman), STOCK_ENTRY | FD-38 / SCR-45, SCR-53 | Pemakaian alasan "Rusak" | Not assessed |
 | FR-ST-015 | P2 | BREQ-022 / BIZ-008 | US-ST-015 (tanpa AC) | SERIAL_NO | FD-38 (P2) | — | Pending scope |
+| FR-ST-016 | P0 | BREQ-022 / BIZ-008 | US-ST-016 / AC-ST-016a–c | STOCK_ENTRY_ITEM_ALLOCATION, PROPERTY_UNIT | FD-38 / SCR-53 | Stok dan voucher tidak berubah; OPS-VAL-048; CL-13 | Not assessed |
 | FR-IN-001 | P0 | BREQ-023 / BIZ-008 | US-IN-001 / AC-IN-001a–b | STOCK_LEDGER_ENTRY, STOCK_BALANCE (kunci item + gudang + project) | FD-40 / SCR-55 | Rate Rp 3.200; rate per project berbeda | Not assessed |
 | FR-IN-002 | P1 | BREQ-023 / BIZ-008 | US-IN-002 / AC-IN-002a–b | STOCK_VALUATION_LAYER, ITEM | FD-40 / SCR-40 | HPP FIFO Rp 372.000; OPS-VAL-003 | Not assessed |
-| FR-IN-003 | P0 | BREQ-023, BREQ-024 / BIZ-008 | US-IN-003 / AC-IN-003a–b | DELIVERY_NOTE_ITEM, STOCK_LEDGER_ENTRY | FD-40 / SCR-48, SCR-55 | Laba kotor dari HPP DN; SI tanpa HPP ganda | Not assessed |
+| FR-IN-003 | P0 | BREQ-023, BREQ-024 / BIZ-008 | US-IN-003 / AC-IN-003a–b | DELIVERY_NOTE_ITEM, STOCK_LEDGER_ENTRY | FD-40 / SCR-48, SCR-55 | Laba kotor dari HPP DN; SI tanpa HPP ganda | Setelah go-live, mengikuti DN penjualan (K35) |
 | FR-IN-004 | P0 | BREQ-024 / BIZ-008 | US-IN-004 / AC-IN-004a–b | STOCK_LEDGER_ENTRY, INTEGRATION_MESSAGE, VOUCHER, GL_ENTRY | FD-41 | Periode tertutup ACC-VAL-003/OPS-VAL-037 tanpa SLE; auto-post BR-OPS-012 | Not assessed |
 | FR-IN-005 | P0 | BREQ-023, BREQ-024 / BIZ-008 | US-IN-005 / AC-IN-005a–b | WAREHOUSE, ITEM_DEFAULT, ITEM_GROUP_DEFAULT | FD-40, FD-41 / SCR-45, SCR-56 | Akun 1150 dari default PT; OPS-VAL-033 | Not assessed |
 | FR-IN-006 | P0 | BREQ-023, BREQ-024 / BIZ-008 | US-IN-006 / AC-IN-006a–b | STOCK_REPOST_REQUEST, STOCK_LEDGER_ENTRY, VOUCHER | FD-40 / SCR-55 | Jurnal penyesuaian baru; periode tertutup dihentikan; OPS-VAL-031 | Not assessed |
@@ -188,6 +199,11 @@ Baru v0.7. FR dan kriteria rinci di DOC-18 §6; story di User Stories §I; entit
 | FR-IN-010 | P1 | BREQ-023, BREQ-020 / BIZ-008 | US-IN-010 / AC-IN-010a–b | SALES_INVOICE_ITEM, DELIVERY_NOTE_ITEM | FD-40 / SCR-55 | Laba kotor Rp 108.000 (36%) | Not assessed |
 | FR-IN-011 | P1 | BREQ-023 / BIZ-008 | US-IN-011 / AC-IN-011a–b | STOCK_VALUATION_LAYER, BATCH | FD-40 / SCR-55 | Kelompok > 180 hari | Not assessed |
 | FR-IN-012 | P0 | BREQ-023 / BIZ-008 | US-IN-012 / AC-IN-012a–b | ITEM_UOM, UOM (`must_be_whole_number`) | FD-40 | OPS-VAL-016; decimal(24,6); round-off 5240 | Not assessed |
+| FR-WF-001–FR-WF-007, FR-WF-019, FR-WF-027 (DOC-24) | P0 | BREQ-005, BREQ-010 / BIZ-002 | US-WF-01, US-WF-02 / AC-WF-01a–d, AC-WF-02a–c | WORKFLOW, WORKFLOW_STATE, WORKFLOW_TRANSITION (DOC-06 §5.4A) | FD-49 / SCR-59 | WF-VAL-012, WF-VAL-013; dokumen berjalan memakai batas lama (BR-WF-08) | Not assessed |
+| FR-WF-008–FR-WF-013, FR-WF-015, FR-WF-017 (DOC-24) | P0 | BREQ-005, BREQ-010 / BIZ-002 | US-WF-04 / AC-WF-04a–c | WORKFLOW_INSTANCE, WORKFLOW_TASK | FD-09 / SCR-13 | SoD dan aksi bersamaan (WF-VAL-008) | Not assessed |
+| FR-WF-014, FR-WF-018 (DOC-24) | P0 | BREQ-005 / BIZ-002 | US-WF-06 / AC-WF-06a–b | WORKFLOW_ACTION_LOG, AUDIT_EVENT | FD-09, FD-49 / SCR-13, SCR-59 | Riwayat memuat nilai dan batas yang dipakai | Not assessed |
+| FR-WF-028 (DOC-24) | P0 | BREQ-010 / BIZ-002 | US-WF-03 / AC-WF-03a–c | WORKFLOW (`submitted_by`, `published_by`) | FD-49 / SCR-59 | SOD-15, DR-WF-08 | Not assessed |
+| FR-WF-029 (DOC-24) | P0 | BREQ-010 / BIZ-002 | US-WF-05 / AC-WF-05a–b | WORKFLOW_TASK, USER_ROLE_ASSIGNMENT | FD-49 / SCR-13 | Langkah wajib menunggu; langkah lain dilewati dan tercatat | Not assessed |
 
 ## 4. Business rule traceability
 
@@ -199,7 +215,7 @@ Baru v0.7. FR dan kriteria rinci di DOC-18 §6; story di User Stories §I; entit
 | BR-004 Debit = kredit setelah pembulatan initial setup | BREQ-004 / BIZ-002 | FR-015, FR-016, FR-037 | US-015, US-016, US-037 | Uji presisi, metode pembulatan, toleransi, dan round-off (ERD RP-001–RP-008) |
 | BR-005 Kebijakan multi-currency | BREQ-002 / BIZ-002 | FR-006, FR-014–FR-016 | US-006, US-014–US-016 | Pending: kurs/FX belum diputuskan; rounding sudah diatur FR-037 |
 | BR-006 Koreksi tanpa edit posted | BREQ-004, BREQ-006 / BIZ-002, BIZ-006 | FR-021, FR-027 | US-021, US-027 | Uji immutability dan reference reversal |
-| BR-007 Closed period/reopen | BREQ-006 / BIZ-006 | FR-024, FR-025 | US-024, US-025 | Uji izin, alasan, audit |
+| BR-007 Closed period/reopen | BREQ-006 / BIZ-006 | FR-024, FR-025, FR-066 | US-024, US-025, US-066 | Uji izin, alasan, audit; hanya jurnal penutup tahun yang dikecualikan |
 | BR-008 Cost Center dan dimensi terpisah | BREQ-003 / BIZ-003 | FR-009–FR-012 | US-009–US-012 | Uji field/rules masing-masing |
 | BR-009 Inactive master menjaga histori | BREQ-002, BREQ-003 / BIZ-002, BIZ-003 | FR-008, FR-009, FR-013 | US-008, US-009, US-013 | Uji transaksi historis dan transaksi baru |
 | BR-010 Nomor voucher per series, tanpa celah | BREQ-005 / BIZ-002 | FR-014, FR-039 | US-014, US-039 | Uji keunikan per Company, reset, dan konkurensi (ERD VN-001–VN-008); default pattern pending |
@@ -211,7 +227,7 @@ Baru v0.7. FR dan kriteria rinci di DOC-18 §6; story di User Stories §I; entit
 | BR-016 Database per tenant | BREQ-001 / BIZ-001 | FR-001, FR-003, FR-033 | US-001, US-003, US-033 | Uji routing database tenant dari `erp_master`, request tanpa konteks tenant atau tenant tidak aktif, kredensial lintas tenant ditolak, connection pool reuse |
 | BR-017 Seimbang per project | BREQ-013 / BIZ-007 | FR-042, FR-050 | US-042, US-050 | Voucher dua project tidak seimbang ditolak; akun antar-project nol di PT |
 | BR-018 Project sesuai penugasan PT | BREQ-013 / BIZ-007 | FR-041 | US-041 | Posting di luar masa penugasan ditolak |
-| BR-019 Scope ORG_UNIT hanya baca | BREQ-013 / BIZ-007 | FR-044 | US-044 | Pengguna scope BU tidak dapat posting tanpa role Company |
+| BR-019 Scope ORG_UNIT hanya baca | BREQ-013 / BIZ-007 | FR-044 | US-044 | Pengguna scope BU tidak dapat posting tanpa role Company; DBO (`BU_APPROVER`) menyetujui hanya di BU atau project-nya |
 | BR-020 Label laporan manajemen | BREQ-013 / BIZ-007 | FR-043 | US-043 | Label tampil di layar dan ekspor |
 | BR-021 Rekonsiliasi di tingkat Organisasi | BREQ-015 / BIZ-007 | FR-046, FR-047 | US-046, US-047 | Hanya role scope Organisasi yang dapat menandatangani |
 | BR-022 Rekening dan project pada baris bank | BREQ-014 / BIZ-007 | FR-045 | US-045 | Baris bank tanpa rekening atau project tak terdaftar ditolak |
@@ -250,8 +266,8 @@ Baru v0.7. FR dan kriteria rinci di DOC-18 §6; story di User Stories §I; entit
 | Source/manual transaction to GL | FR-001–FR-003, FR-014–FR-020, FR-033–FR-035, FR-039; US-001–US-003, US-014–US-020, US-033–US-035, US-039 |
 | Approval/rejection | FR-017–FR-018, FR-022–FR-023; US-017–US-018, US-022–US-023 |
 | Correction/reversal | FR-021, FR-024–FR-025, FR-027; US-021, US-024–US-025, US-027 |
-| Close/reopen | FR-024–FR-025, FR-027; US-024–US-025, US-027 |
-| Reporting/reconciliation | FR-028–FR-032, FR-036; US-028–US-032, US-036 |
+| Close/reopen | FR-024–FR-025, FR-027, FR-066; US-024–US-025, US-027, US-066 |
+| Reporting/reconciliation | FR-028–FR-032, FR-036, FR-067; US-028–US-032, US-036, US-067 |
 | Pelaporan berjenjang | FR-043–FR-044; US-043–US-044 |
 | Rekonsiliasi bank tingkat Organisasi | FR-045–FR-047, FR-050–FR-052; US-045–US-047, US-050–US-052 |
 | Inisiasi PT untuk project baru | FR-040–FR-041, FR-049; US-040–US-041, US-049 |
@@ -263,7 +279,7 @@ Baru v0.7. FR dan kriteria rinci di DOC-18 §6; story di User Stories §I; entit
 | Penjualan (DOC-18 §5.1–5.2, SOP-28) | FR-SL-001–014, FR-IN-003; US-SL-001–014, US-IN-003 |
 | Pembelian (DOC-18 §5.3, §5.5, SOP-29) | FR-PU-001–011, FR-PU-013–031; US-PU-001–011, US-PU-013–031 |
 | Belanja langsung (DOC-18 §5.4, SOP-30) | FR-PU-012; US-PU-012 |
-| Penerimaan dan mutasi stok (DOC-18 §5.6, SOP-31) | FR-ST-001–007, FR-ST-011–014; US-ST-001–007, US-ST-011–014 |
+| Penerimaan dan mutasi stok (DOC-18 §5.6, SOP-31) | FR-ST-001–007, FR-ST-011–014, FR-ST-016; US-ST-001–007, US-ST-011–014, US-ST-016 |
 | Opname, saldo awal, dan penyesuaian stok (DOC-18 §5.6, SOP-32) | FR-MD-006, FR-ST-009–010; US-MD-006, US-ST-009–010 |
 | Pengelolaan master data (DOC-19, SOP-27) | FR-MD-001–009; US-MD-001–009 |
 | Valuasi, repost, dan rekonsiliasi persediaan | FR-IN-001–012; US-IN-001–012 |
@@ -275,24 +291,25 @@ Rincian per entitas terdapat pada `Model-Data-Accounting_DOC-06.md` §13. Ringka
 | Kelompok FR | Entitas data utama | Aturan integritas ERD |
 |---|---|---|
 | FR-001–FR-005 | erp_master: TENANTS (`schema_version`), TENANT_DB_ROUTES, PROVISIONING_AND_MIGRATION_LOGS, SUPPORT_ACCESS_SESSION; database tenant: APP_USER, ROLE, PERMISSION (salinan katalog), USER_ROLE_ASSIGNMENT | MT-01–MT-10, DR-001 |
-| FR-006, FR-024–FR-027 | COMPANY, ACCOUNTING_POLICY, FISCAL_YEAR, ACCOUNTING_PERIOD, PERIOD_STATUS_EVENT, PERIOD_CLOSE_*, OPENING_BALANCE_IMPORT* | DR-008, DR-009 |
+| FR-006, FR-024–FR-027, FR-066 | COMPANY, ACCOUNTING_POLICY, FISCAL_YEAR, ACCOUNTING_PERIOD, PERIOD_STATUS_EVENT, PERIOD_CLOSE_*, OPENING_BALANCE_IMPORT* | DR-008, DR-009, DR-035 |
 | FR-007–FR-009 | ACCOUNT, COST_CENTER | DR-003–DR-005, DR-019 |
 | FR-010–FR-013, FR-038 | DIMENSION_DEFINITION, DIMENSION_COMPANY_SETTING, DIMENSION_VALUE, DIMENSION_FILTER*, DIMENSION_COLUMN_TARGET; kolom `<fieldname>` | DR-015–DR-017, D-01a–D-01d |
 | FR-014–FR-023, FR-039 | VOUCHER_TYPE, NUMBERING_SERIES, NUMBERING_SEQUENCE, VOUCHER, VOUCHER_LINE, VOUCHER_STATUS_HISTORY, APPROVAL_*, ATTACHMENT | DR-006, DR-007, DR-010–DR-014, DR-018, DR-020, VN-001–VN-008 |
 | FR-037 | ACCOUNTING_SETUP, COMPANY (akun round-off) | RP-001–RP-008 |
-| FR-028–FR-032 | GL_ENTRY, ACCOUNT_BALANCE, REPORT_*, REPORT_EXPORT_JOB | DR-012 |
+| FR-028–FR-032, FR-067 | GL_ENTRY, ACCOUNT_BALANCE, REPORT_*, REPORT_EXPORT_JOB | DR-012, DR-036 |
 | FR-033–FR-036 | SOURCE_SYSTEM, INTEGRATION_MESSAGE, INTEGRATION_ATTEMPT, RECONCILIATION_*, INTEGRATION_QUARANTINE (`erp_master`) | DR-011 |
 | FR-040–FR-044, FR-049 | ORG_UNIT, ORG_UNIT_CLOSURE, PT_PROJECT_ASSIGNMENT, USER_ROLE_ASSIGNMENT (scope ORG_UNIT), ACCOUNT_BALANCE (grain project) | DR-021–DR-025 (lihat ERD) |
 | FR-045–FR-047, FR-050–FR-051 | BANK_ACCOUNT, BANK_STATEMENT, BANK_STATEMENT_LINE, BANK_RECON_MATCH, BANK_RECONCILIATION; kolom `bank_account_id` | DR-021–DR-025 (lihat ERD) |
 | FR-048, FR-052 | ACCOUNT.is_intercompany, kolom `counterparty_company_id`; parameter grup CFG-P | DR-021–DR-025 (lihat ERD) |
 | FR-053–FR-054 | GL_ENTRY, ACCOUNT_BALANCE (grain + project), ORG_UNIT_CLOSURE, PT_PROJECT_ASSIGNMENT, ACCOUNTING_PERIOD | DR-021, DR-022 |
-| FR-055 | BANK_STATEMENT_LINE, BANK_RECON_MATCH (1:N / N:1), GL_ENTRY (`bank_account_id`) | DR-023, DR-025 |
+| FR-055 | BANK_STATEMENT_LINE, BANK_RECON_MATCH (1:N / N:1), GL_ENTRY (`bank_account_id`) | DR-023, DR-025, DR-031 |
 | FR-040 (revisi) | ORG_UNIT (`unit_type` = ORG/BU/PROJECT, D-ORG-16; project boleh berinduk project), ORG_UNIT_CLOSURE | DR-026 (aturan induk ORG_UNIT) |
 | FR-056, FR-058 | VOUCHER.`inter_company_ref_id`, JOURNAL_TEMPLATE, VOUCHER_LINE (`counterparty_company_id`) | DR-027 (konsistensi pasangan antar-PT); ERD D-13 |
 | FR-057 | ACCOUNT (COA tunggal grup), ACCOUNT_BALANCE (grain project × PT) | DR-021, DR-022 |
 | FR-059 | VOUCHER (SI/PI/PE), VOUCHER_LINE, GL_ENTRY (`bank_account_id`); dokumen sumber SALES_INVOICE, PURCHASE_INVOICE, PAYMENT_ENTRY (DOC-20 SA-18) | DR-023; SI/PI/PE milik Accounting (D-OPS-07, Ditetapkan 7 Des 2026) |
 | FR-060–FR-065 | LOCALE (katalog global, disalin ke database tenant), `erp_master`.TENANTS (`default_locale`), APP_USER (`preferred_locale`), TRANSLATION (P1); CUSTOMER/SUPPLIER `print_locale` (P1, DOC-20) | MT-01, MT-09 (LOCALE katalog global) |
 | FR-MD/SL/PU/ST/IN (DOC-18) | Entitas SA-12–SA-19 DOC-20 (rinci per FR di §3A); kunci STOCK_BALANCE, STOCK_LEDGER_ENTRY, STOCK_VALUATION_LAYER = (item_id, warehouse_id, project_id) | DR-OPS-001–037 (DOC-20 §5) |
+| FR-PROP-03, 09, 21–23, 25, 30, 31, 35, 42, 44 ([Property Modul 01](https://github.com/itdepartementisykariman/ERP_Architectures/blob/main/Property%20Modul/01-Rancangan-Modul-Properti.md); go-live, DOC-25 K30) | BREQ-026; entitas SA-20 DOC-20 §4.9 dan PAYMENT_SCHEDULE, PAYMENT_ENTRY_REFERENCE | DR-OPS-026, 027, 038–042, 056, 057, 060, 065–069, 074; OPS-VAL-081–087, 089–091, 094, 095. Cerita: US-PROP-01–10 (DOC-03 §I.7). Uji: seri UAT-PROP nomor 07–17, 29–43, dan 48–78 ([Property Modul 01](https://github.com/itdepartementisykariman/ERP_Architectures/blob/main/Property%20Modul/01-Rancangan-Modul-Properti.md) §10). Desain: FD-45–FD-47, SCR-68–SCR-73, serta FD-13 (SCR-14) dan FD-34 (SCR-57) untuk memuat data (DOC-09) |
 
 ## 7. Gap, keputusan, dan status
 
@@ -360,6 +377,49 @@ Requirement dianggap siap diuji jika:
 | 0.8.8 | 17 Desember 2026 | Catatan FR-PU-030: level kontrol RAB (usulan) (DOC-14 §3.70). |
 | 0.8.9 | 17 Desember 2026 | FR-SL-006 (AC-SL-006a–c, PPN saat uang diterima); FR-PU-030 level RAB diputuskan (DOC-14 §3.71). |
 | 0.8.10 | 19 Desember 2026 | Isolasi tenant: satu database per tenant + `erp_master` (DOC-25 K28; DOC-14 §3.79). |
+| 0.8.11 | 25 Desember 2026 | Baris penelusuran FR-PROP penjualan unit properti dan SA-20 (DOC-25 K30; DOC-14 §3.82). |
+| 0.8.12 | 26 Desember 2026 | FR-SL-004: rujukan AC-SL-004a–e; FR-PU-030: rujukan AC-PU-030a–c (DOC-25 K32, K34; DOC-14 §3.84). |
+| 0.8.13 | 26 Desember 2026 | Status FR-SL-001–008, 010, 012–015 dan FR-IN-003 menjadi "Setelah go-live"; FR-SL-009 dan 011 tetap (DOC-25 K35; DOC-14 §3.85). |
+| 0.8.14 | 28 Desember 2026 | Baris FR-ST-016 pembagian bahan bangunan ke unit (DOC-25 K44; DOC-14 §3.94). |
+| 0.8.15 | 28 Desember 2026 | Baris FR-MD-010 biaya awal unit (DOC-25 K46; DOC-14 §3.96). |
+| 0.8.16 | 28 Desember 2026 | Baris FR-PU-032 tempat menyimpan RAB; FR-PU-030 (DOC-25 K47; DOC-14 §3.97). |
+| 0.8.17 | 28 Desember 2026 | Baris FR-PU-033 potongan PPh kontraktor (DOC-25 K48; DOC-14 §3.98). |
+| 0.8.18 | 28 Desember 2026 | Baris FR-MD-011 saldo awal per faktur (DOC-25 K49; DOC-14 §3.99). |
+| 0.8.19 | 28 Desember 2026 | FR-SL-004, FR-PU-002, FR-PU-006: tabel persetujuan (DOC-25 K50; DOC-14 §3.100). |
+| 0.8.20 | 28 Desember 2026 | FR-PROP penjualan unit: FD-45–FD-47, SCR-68–SCR-73 (DOC-25 K53; DOC-14 §3.103). |
+| 0.8.21 | 28 Desember 2026 | FR-PROP: FR-PROP-35 (K39) dan FR-PROP-42 ditambahkan; cerita US-PROP dan kasus UAT-PROP (DOC-25 K54; DOC-14 §3.104). |
+| 0.8.22 | 29 Desember 2026 | FR-PROP: DR-OPS-057 dan kasus uji HPP anggaran (DOC-25 K56; DOC-14 §3.106). |
+| 0.8.23 | 29 Desember 2026 | FR-MD-012 (DOC-25 K57; DOC-14 §3.108). |
+| 0.8.24 | 29 Desember 2026 | FR-046: AC-046d–AC-046i (DOC-25 K58; DOC-14 §3.109). |
+| 0.8.25 | 29 Desember 2026 | FR-032: AC-032c; FR-046: AC-046j–AC-046l; FR-MD-005: AC-MD-005c; FR-055: DR-031 (DOC-25 K59–K61; DOC-14 §3.111). |
+| 0.8.26 | 29 Desember 2026 | FR-MD-011: AC-MD-011e–h, OPS-VAL-069 (DOC-25 K63; DOC-14 §3.116). |
+| 0.8.27 | 29 Desember 2026 | FR-MD-011: AC-MD-011i (DOC-25 K64; DOC-14 §3.117). |
+| 0.8.28 | 29 Desember 2026 | FR-PU-022–029 setelah go-live; FR-PU-031: AC-PU-031e–f (DOC-25 K66; DOC-14 §3.122). |
+| 0.8.29 | 29 Desember 2026 | FR-PU-013: AC-PU-013d–e (DOC-25 K67; DOC-14 §3.123). |
+| 0.8.30 | 29 Desember 2026 | FR-PROP-44, DR-OPS-060, dan tiga kasus uji PPN uang pembeli (DOC-25 K71; DOC-14 §3.127). |
+| 0.8.31 | 29 Desember 2026 | FR-PU-030, FR-PU-032: FD-48, SCR-74, kriteria dan validasi baru (DOC-25 K72; DOC-14 §3.128). |
+| 0.8.32 | 29 Desember 2026 | §3A: FR-WF-001–029 (US-WF, FD-49, SCR-59); FR-022 (DOC-25 K73; DOC-14 §3.129). |
+| 0.8.33 | 30 Desember 2026 | §3A: FR-MD-013 (DOC-25 K74; DOC-14 §3.130). |
+| 0.8.34 | 30 Desember 2026 | §3A: FR-MD-014, FR-PU-034 (DOC-25 K75; DOC-14 §3.131). |
+| 0.8.35 | 30 Desember 2026 | FR-MD-013: AC-MD-013f–h (DOC-25 K76; DOC-14 §3.132). |
+| 0.8.36 | 30 Desember 2026 | FR-003: AC-003c–e; BR-019 (DOC-25 K77; DOC-14 §3.133). |
+| 0.8.37 | 30 Desember 2026 | FR-066 (US-066, AC-066a–f), AC-029c, BR-007, DR-035 (DOC-25 K78; DOC-14 §3.134). |
+| 0.8.38 | 30 Desember 2026 | FR-067 (US-067, AC-067a–h), DR-036 (DOC-25 K79; DOC-14 §3.135). |
+| 0.8.39 | 30 Desember 2026 | FR-MD-010: AC-MD-010c dan AC-MD-010d (DOC-25 K81; DOC-14 §3.137). |
+| 0.8.40 | 31 Desember 2026 | AC-067i, AC-MD-010e, AC-PU-010d, AC-PU-010e (DOC-25 K84; DOC-14 §3.140). |
+| 0.8.41 | 31 Desember 2026 | FR-PU-012: AC-PU-012c, AC-PU-012d, OPS-VAL-080, RPT-OPS-26 (DOC-25 K85; DOC-14 §3.142). |
+| 0.8.42 | 31 Desember 2026 | FR-PROP: DR-OPS-065, OPS-VAL-081, OPS-VAL-082, dan kasus uji ganti nama serta pindah unit (DOC-25 K86; DOC-14 §3.143). |
+| 0.8.43 | 31 Desember 2026 | FR-003: AC-003f sampai AC-003h, DR-037, ACC-VAL-050 (DOC-25 K87; DOC-14 §3.144). |
+| 0.8.44 | 31 Desember 2026 | FR-PROP: DR-OPS-066, OPS-VAL-083, OPS-VAL-084, dan kasus uji pembeli menunggak (DOC-25 K88; DOC-14 §3.145). |
+| 0.8.45 | 31 Desember 2026 | FR-PROP: DR-OPS-067, OPS-VAL-085, OPS-VAL-086, dan kasus uji titik impas (DOC-25 K89; DOC-14 §3.146). |
+| 0.8.46 | 31 Desember 2026 | FR-PROP: DR-OPS-068, OPS-VAL-087, UAT-PROP-67–69; FR-PU-020: AC-PU-020c; FR-PU-031: AC-PU-031g, OPS-VAL-088 (DOC-25 K90; DOC-14 §3.147). |
+| 0.8.47 | 31 Desember 2026 | FR-PROP: DR-OPS-069, OPS-VAL-089–091, UAT-PROP-70–73; FR-PU-033: AC-PU-033e–f (DOC-25 K91; DOC-14 §3.148). |
+| 0.8.48 | 31 Desember 2026 | FR-046: AC-046m; FR-PU-033: AC-PU-033g (DOC-25 K92; DOC-14 §3.149). |
+| 0.8.49 | 31 Desember 2026 | FR-052: AC-052d dan AC-052e (DOC-25 K93; DOC-14 §3.150). |
+| 0.8.50 | 31 Desember 2026 | FR-PU-021 dan FR-PU-031: tabel DOC-20 §4.7C dan kriteria baru (DOC-25 K94; DOC-14 §3.151). |
+| 0.8.51 | 31 Desember 2026 | FR-PU-021 dan FR-PU-031: layar, desain fungsional, dan validasinya sudah dialokasikan (DOC-25 K96; DOC-14 §3.153). |
+| 0.8.52 | 31 Desember 2026 | FR-PROP-42: DR-OPS-074, OPS-VAL-094 dan 095, FD-13, FD-34, UAT-PROP-74–78 (DOC-25 K97; DOC-14 §3.154). |
+| 0.8.53 | 31 Desember 2026 | FR-PU-020: AC-PU-020d dan VN-010 (DOC-25 K98; DOC-14 §3.155). |
 
 ## 10. Approval dan baseline
 

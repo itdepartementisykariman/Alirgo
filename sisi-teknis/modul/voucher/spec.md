@@ -2,11 +2,11 @@
 
 | | |
 |---|---|
-| Status | **Sebagian.** Pencatatan dan posting bisa dimulai. Persetujuan memakai modul workflow DOC-24 (17 Des 2026); tabelnya belum masuk ERD |
+| Status | **Sebagian.** Pencatatan, posting, dan mesin persetujuan bisa dimulai. Tabel `WORKFLOW_*` sudah masuk ERD (DOC-06 §5.4A, 28 Des 2026, DOC-25 K50) dan layar SCR-59 sudah dirancang (FD-49, K73). Desain dikunci 15 Januari 2027; Tech Lead mengoreksi sambil jalan (K98) |
 | Milestone | M3, M4. Butuh M1 (PT, periode), M2 (akun, Cost Center, series), dan M9 (penugasan PT–Project). M6 dan M11 melengkapi validasinya |
-| Cakupan | FD-08, FD-09, FD-10, FD-11, FD-12, FD-30, FD-32 |
+| Cakupan | FD-08, FD-09, FD-10, FD-11, FD-12, FD-30, FD-32, FD-49 |
 | Kebutuhan | FR-014 … (lihat tabel Kebutuhan) |
-| Selesai bila | **M3:** Voucher manual bisa diposting. Nomor tanpa celah pada uji konkurensi. Contoh pembulatan AC-037b lulus.<br>**M4:** SOD-01/SOD-02 ditolak. Reversal menghasilkan GL berlawanan dan relasi ke voucher asal. |
+| Selesai bila | **M3:** Voucher manual bisa diposting. Nomor tanpa celah pada uji konkurensi. Contoh pembulatan AC-037b lulus.<br>**M4:** SOD-01/SOD-02 ditolak. Reversal menghasilkan GL berlawanan dan relasi ke voucher asal. PO yang sudah diajukan tetap memakai batas lama setelah batasnya diubah; pengaju versi alur tidak dapat menyetujuinya (SOD-15). |
 | File lain | [data.md](data.md) · [terbuka.md](terbuka.md) |
 | Sisi bisnis | [Alur, aturan, dan keputusan](https://github.com/itdepartementisykariman/Alirgo/tree/amal-business-proses/sisi-bisnis/modul/voucher) |
 
@@ -15,14 +15,16 @@
 | Bagian | Status | Catatan |
 |---|---|---|
 | A. Pencatatan voucher | **Sebagian** | Form dan validasi dasar bisa dibangun. Tidak ada kolom Cabang: cabang = sub-project di kolom `project` (DOC-25 K27). Dua field belum punya kolom ([terbuka 20](terbuka.md#4-yang-belum-ada-di-dokumen)). Baris bank diuji penuh setelah M11 ([terbuka 7](terbuka.md#2-ketergantungan-antar-milestone)) |
-| B. Workflow approval | **Sebagian** | Modul workflow DOC-24 sudah dipilih. Mulai dari inti mesin dan WFT-01; tabelnya perlu masuk ERD dulu ([terbuka 1](terbuka.md#1-keputusan-yang-memblokir)). Aturan DBO dan aturan dua tingkat juga perlu dipastikan ([terbuka 9, 11](terbuka.md#3-pertentangan-antar-dokumen)) |
+| B. Workflow approval | Siap dibangun | Mesin dan alur bawaan dulu (WFT-01), 1–5 Februari 2027 (DOC-25 K73). Tabelnya di DOC-06 §5.4A. Batas tingkat kedua Rp 50.000.000 (K67), diputuskan tim proyek (K98) dan terbuka untuk koreksi Finance. Tahap Pending Verification masih **Perlu konfirmasi** ([terbuka 28](terbuka.md#4-yang-belum-ada-di-dokumen)). Voucher APPROVED yang gagal diposting belum punya jalan keluar ([terbuka 10](terbuka.md#3-pertentangan-antar-dokumen)) |
 | C. Posting (dari SCR-12) | Siap dibangun | Ikuti urutan kunci DOC-17 §6.1. Round-off untuk voucher lebih dari satu project belum pasti ([terbuka 13](terbuka.md#3-pertentangan-antar-dokumen)) |
 | D. Koreksi dan reversal | **Sebagian** | Reversal voucher manual bisa dibangun. Reversal voucher dokumen operasional belum pasti ([terbuka 14](terbuka.md#3-pertentangan-antar-dokumen)) |
 | E. Lampiran dan komentar | Siap dibangun | Kolom tanda "tidak berlaku" belum ada ([terbuka 25](terbuka.md#4-yang-belum-ada-di-dokumen)) |
 | F. Jurnal antar-PT berpasangan | **Sebagian** | Belum punya milestone ([terbuka 8](terbuka.md#2-ketergantungan-antar-milestone)). Isian sisi PT lawan belum punya tempat simpan ([terbuka 21, 22](terbuka.md#4-yang-belum-ada-di-dokumen)) |
 | G. Template jurnal | Siap dibangun | Belum punya milestone ([terbuka 8](terbuka.md#2-ketergantungan-antar-milestone)). Template antar-PT butuh bagian F |
+| H. Alur Persetujuan (SCR-59) | **Sebagian** | Rancangan disetujui pengguna 29 Des 2026 (DOC-25 K73). Tombol tambah langkah, persetujuan orang kedua, dan jadwal layar (**Usulan** 22–26 Februari 2027) masih **Perlu konfirmasi** PM ([terbuka 27](terbuka.md#4-yang-belum-ada-di-dokumen)). Sampai layarnya jadi, perubahan batas dikerjakan developer dengan persetujuan Finance Controller |
+| Delegasi (SCR-60), simulasi, penyetuju tambahan, persetujuan bersamaan, pengingat | Tidak dibangun | Menyusul setelah go-live (DOC-25 K73, FD-49). Penyetuju berhalangan memakai penugasan role sementara (R-09.5) |
 
-**Di luar modul ini:** tipe voucher, series, COA, dan Cost Center ([M2](../akun-dimensi/spec.md)); dimensi dan filternya ([M6](../akun-dimensi/spec.md)); saldo awal dan tutup periode ([M7](../tutup-buku/spec.md)); jurnal dari rekening koran dan pemindahan dana antar-project ([M11](../bank/spec.md)); faktur dan Payment Entry ([M14, M15](../faktur-pembayaran/spec.md)); Voucher Pengeluaran ([M17](../spk-pengeluaran/spec.md)); jurnal otomatis dari dokumen operasional ([M8](../integrasi/spec.md), [M13](../stok/spec.md)). SCR-13 dibangun di sini, tetapi jenis item selain Voucher baru terisi di M13–M17.
+**Di luar modul ini:** tipe voucher, series, COA, dan Cost Center ([M2](../akun-dimensi/spec.md)); dimensi dan filternya ([M6](../akun-dimensi/spec.md)); saldo awal dan tutup periode ([M7](../tutup-buku/spec.md)); jurnal dari rekening koran dan pemindahan dana antar-project ([M11](../bank/spec.md)); faktur dan Payment Entry ([M14, M15](../faktur-pembayaran/spec.md)); Voucher Pengeluaran dan Jenis Biaya ([M17](../spk-pengeluaran/spec.md)); RAB ([M14](../pembelian/spec.md)); jurnal penutup tahun ([M7](../tutup-buku/spec.md)); jurnal otomatis dari dokumen operasional ([M8](../integrasi/spec.md), [M13](../stok/spec.md)). SCR-13 dibangun di sini, tetapi jenis item selain Voucher baru terisi di M7 dan M13–M18. Modul workflow di sini dipakai semua dokumen; isi alur tiap dokumen (WFT-02 dan seterusnya) ada di DOC-24 §10 dan di modul pemiliknya.
 
 **Tambahan untuk tabel di bawah:**
 
@@ -40,38 +42,48 @@
 | FR-019 | P0 | Posting harus bersifat atomik dan idempotent untuk mencegah GL entry ganda akibat retry atau permintaan berulang. |
 | FR-020 | P0 | Posting menghasilkan GL entries yang immutable dan dapat ditelusuri ke voucher, baris, pengguna/proses, dan source document. |
 | FR-021 | P0 | Voucher posted tidak dapat diedit atau dihapus langsung; koreksi menggunakan reversal/koreksi dengan relasi ke voucher asal. |
-| FR-022 | P1 | Workflow persetujuan mendukung aturan berdasarkan Company, nilai, jenis voucher, akun, atau dimensi sesuai konfigurasi yang disepakati. |
+| FR-022 | P0 | Workflow persetujuan mendukung aturan berdasarkan Company, nilai, jenis voucher, akun, atau dimensi sesuai konfigurasi yang disepakati. P0 sejak 29 Des 2026, karena batas PO dan pembayaran dipakai saat go-live (DOC-25 K67, K73); rinciannya FR-WF di DOC-24 §8. |
 | FR-023 | P1 | Sistem mendukung lampiran dan komentar/justifikasi yang mengikuti kontrol akses dan retensi tenant. |
 | FR-042 | P0 | Setiap baris jurnal wajib bertanda project, termasuk akun Neraca, dan setiap voucher seimbang per project. |
 | FR-048 | P1 | Penanda transaksi antar-PT (PT lawan) wajib sejak awal. Tanpa eliminasi di fase pertama. |
 | FR-056 | P0 | Jurnal antar-PT berpasangan otomatis (pola *Inter Company Journal Entry* ERPNext): satu voucher satu PT; baris ke akun antar-PT wajib PT lawan serta akun dan project di sisi lawan; sistem membuat voucher pasangan di PT lawan yang saling bertaut. **D-ORG-18 (Ditetapkan (7 Des 2026, penerapan usulan)):** voucher pasangan diposting otomatis bersama voucher asal tanpa approval terpisah di PT lawan; tetap terlihat di buku PT lawan dan dibatalkan berpasangan (menutup R-30.2). |
 | FR-058 | P1 | Template jurnal: pola baris (akun, project, PT lawan, proporsi) yang dapat dipakai ulang untuk jurnal manual, termasuk alokasi biaya bersama dan transfer kas antar-PT. Jurnal berulang terjadwal tetap P2 (GAP-03). |
 
+Kebutuhan modul workflow (FR-WF-001–031) ada di [DOC-24](../../arsitektur/Usulan-Modul-Workflow_DOC-24.md) §8. Tiga di antaranya khusus untuk layar Alur Persetujuan:
+
+| Kode | Prioritas | Kebutuhan |
+|---|---|---|
+| FR-WF-027 | P0 (DOC-25 K62, K73; **Perlu konfirmasi** PM) | Tampilan sederhana di SCR-59: daftar level berisi urutan, siapa, dan kapan dipakai, dengan tombol tambah level. Sistem menyusun state dan transisinya. Batas nilai tiap level hanya diubah di sini. Editor tabel state dan transisi, untuk alur yang tidak dapat ditulis sebagai daftar level, menyusul setelah go-live. |
+| FR-WF-028 | P0 (DOC-25 K62, K73; **Perlu konfirmasi** PM) | Versi alur baru berlaku setelah disetujui orang kedua (D-WF-12). Penyetuju melihat perbedaan dengan versi yang berlaku. |
+| FR-WF-029 | P0 (DOC-25 K62, K73, K98) | Bila tidak ada pemegang role suatu level pada scope dokumen, atau satu-satunya pemegangnya adalah pengaju, level itu dilewati ke level berikutnya dan tercatat di riwayat. Bila tidak ada level berikutnya, dokumen tidak dapat diajukan dan admin diberi tahu. **Langkah wajib tidak dilewati:** dokumen menunggu dan admin diberi tahu (D-WF-14). Pengecualian DBO (BR-WF-05) tidak berubah. **Pengajuan milik pengganti tidak dilewati:** bila ia satu-satunya pemegang langkah itu, dokumen menunggu dan admin diberi tahu (DOC-25 K87, **Usulan**). |
+
 ## Layar dan hak akses
 
 | Layar | Nama | Label Indonesia | Menu | Fitur |
 |---|---|---|---|---|
-| SCR-09 | Approval Rule | Aturan Persetujuan | Settings › Approval Rule. **Jangan dibangun**, digantikan SCR-59 | FD-09 [⚠1](terbuka.md#1-keputusan-yang-memblokir) |
+| SCR-09 | Approval Rule | Aturan Persetujuan | —. **Tidak dibangun.** Digantikan SCR-59 (DOC-25 K5, K73) | FD-09 |
 | SCR-11 | Voucher List | Daftar Voucher | Accounting › Voucher List | FD-08 |
 | SCR-12 | Voucher | Voucher | Accounting › Voucher | FD-08, FD-30 |
 | SCR-13 | Approval Inbox | Kotak Persetujuan | Home › Approval Inbox | FD-09 |
 | SCR-36 | Journal Template | Template Jurnal | Accounting › Journal Template | FD-32 |
-| SCR-59 | Workflow | Alur Persetujuan | Settings › Accounting › Workflow. Dipilih 17 Des 2026 (D-WF-01, DOC-25 K5); rancangan layar di DOC-24 §12 | FD-09 (usulan, DOC-24 §12) [⚠1](terbuka.md#1-keputusan-yang-memblokir) |
-| SCR-60 | Approval Delegation | Delegasi Persetujuan | Home › Approval Delegation. P1; modulnya dipilih 17 Des 2026 (D-WF-01, DOC-25 K5) | FD-09 (usulan, DOC-24 §12) [⚠1](terbuka.md#1-keputusan-yang-memblokir) |
+| SCR-59 | Workflow | Alur Persetujuan | Settings › Accounting › Workflow. Menggantikan SCR-09 (DOC-25 K5, K73) | FD-49 |
+| SCR-60 | Approval Delegation | Delegasi Persetujuan | Home › Approval Delegation. P1; menyusul setelah go-live | FD-09 (usulan, DOC-24 §12) |
 
 | Permission | Arti | Pemegang default |
 |---|---|---|
-| `approval_rule.manage` | Kelola aturan approval | `FIN_ADMIN` |
-| `voucher.view` | Melihat voucher | `FIN_ADMIN`, `ACCOUNTANT`, `APPROVER`, `CONTROLLER`, `AUDITOR`, `GROUP_TREASURY`, `BU_HEAD`, `PROJECT_FINANCE` |
+| `workflow.manage` | Menyusun dan mengajukan alur persetujuan beserta batas nilainya (SCR-59, DOC-25 K73) | `FIN_ADMIN` |
+| `workflow.approve` | Menyetujui atau mengembalikan perubahan alur; bukan pengajunya (SOD-15) | `CONTROLLER` |
+| `workflow.view` | Melihat alur, versi, dan riwayat perubahannya | `FIN_ADMIN`, `CONTROLLER`, `AUDITOR` |
+| `voucher.view` | Melihat voucher | `FIN_ADMIN`, `ACCOUNTANT`, `APPROVER`, `CONTROLLER`, `AUDITOR`, `GROUP_TREASURY`, `BU_HEAD`, `PROJECT_FINANCE`; `BU_APPROVER` (DBO) untuk BU atau project yang dipegangnya |
 | `voucher.create` | Membuat dan mengubah draft milik sendiri | `ACCOUNTANT`, `GROUP_TREASURY` |
 | `voucher.submit` | Mengajukan voucher | `ACCOUNTANT` |
 | `voucher.cancel_any` | Membatalkan draft milik pengguna lain | `FIN_ADMIN` |
-| `voucher.approve` | Approve/reject voucher | `APPROVER` |
+| `voucher.approve` | Approve/reject voucher | `APPROVER`; `CONTROLLER` untuk tingkat 2 (DOC-25 K67) |
 | `voucher.post` | Memposting voucher APPROVED | `ACCOUNTANT`, `APPROVER`; `GROUP_TREASURY` hanya bila CFG-P01 = `PREPARE_POST` |
 | `voucher.reverse` | Membuat reversal/koreksi voucher POSTED | `ACCOUNTANT` |
 | `master.manage` | Kelola COA dan Cost Center | `FIN_ADMIN` |
 
-Server memeriksa **permission**, bukan nama role.
+Server memeriksa **permission**, bukan nama role. DBO (`BU_APPROVER`) tidak memegang `voucher.approve` dan `voucher.post`; keduanya milik `APPROVER`, yang hanya dapat diberikan untuk PT (DOC-25 K77).
 
 ---
 
@@ -141,25 +153,27 @@ _FD-08_
 | R-08.8 | Bila CFG-P06 = Ya, baris ke akun antar-perusahaan (`is_intercompany`) wajib mengisi PT lawan yang berbeda dari Company voucher (ACC-VAL-036, BR-023). |
 | R-08.9 | Satu voucher hanya untuk satu PT (D-ORG-15). Semua baris memakai akun buku PT tersebut dan rekening bank milik PT tersebut. Baris yang memakai akun atau rekening milik PT lain ditolak (ACC-VAL-039); transaksi dengan PT lain dicatat lewat akun 1130/2140 dan pasangan jurnal antar-PT (FD-30). |
 | R-08.10 | Panel **Pasangan antar-PT** tampil bila ada baris akun `is_intercompany`. Panel memperlihatkan pratinjau voucher pasangan di PT lawan (akun lawan, project, jumlah) sebelum submit. [⚠21](terbuka.md#4-yang-belum-ada-di-dokumen) |
+| R-08.11 | **Status tidak dapat mundur** (DOC-25 K84, DR-013). Voucher POSTED hanya dapat menjadi REVERSED. SUBMITTED dan APPROVED tidak kembali ke tahap sebelumnya, dan REJECTED hanya kembali ke DRAFT untuk direvisi (R-08.4) atau dibatalkan. Database ikut menolaknya. Aturan yang sama berlaku untuk dokumen operasional (DR-OPS-006). |
+| R-08.12 | **Dokumen yang sudah diajukan tidak dapat diubah isinya, juga barisnya** (DOC-25 K98; DOC-20 DR-OPS-075; DOC-06 DR-013). Berlaku untuk voucher, dokumen operasional, RAB, biaya awal unit, persetujuan proyek, perubahan harga atau status unit, addendum, pembatalan penjualan, dan impor saldo awal. Koreksi lewat penolakan lalu draf, atau versi baru. Dua hal tetap dapat diisi: bukti pajak ganti nama selama menunggu pemeriksaan (R-46.24), dan potongan pembatalan setelah DBO menyetujui (R-47.2). Galat database EA004 tampil sebagai "dokumen sudah diajukan" (409 `INVALID_TRANSITION`). |
 
-## B. Workflow approval (SCR-09, SCR-13)
+## B. Workflow approval (SCR-13, WFT-01)
 
 _FD-09_
 
-> **17 Des 2026:** aturan di bawah dijalankan modul workflow DOC-24 (SCR-59, WFT-01). Layar SCR-09 dan tabel `APPROVAL_*` tidak dibangun. Kelompok aturan, syarat nilai, dan urutan tingkat di bawah tetap berlaku sebagai isi alurnya ([terbuka 1](terbuka.md#1-keputusan-yang-memblokir)).
-
 **Referensi:** FR-017, FR-018, FR-022, BR-011, CFG-H.
 
-**Approval Rule (SCR-09):** Company, tipe voucher (opsional), nominal min–max (berdasarkan total debit), akun (opsional, termasuk turunan bila grup), dimensi + nilai (opsional), step, role approver, prioritas (angka kecil = prioritas tinggi), berlaku dari/sampai, status.
+**Diganti modul workflow (17 dan 28 Des 2026, DOC-25 K5, K50).** Penentuan penyetuju dijalankan modul workflow DOC-24, dan layar SCR-09 digantikan SCR-59 (FD-49). Aturan di bawah menjelaskan perilaku voucher yang harus dihasilkan WFT-01, bukan tabel tersendiri. Datanya ada di DOC-06 §5.4A.
+
+**Isi aturan** (sekarang ditulis sebagai langkah di SCR-59): Company, tipe voucher (opsional), nominal min–max (berdasarkan total debit), akun (opsional, termasuk turunan bila grup), dimensi + nilai (opsional), step, role approver, prioritas (angka kecil = prioritas tinggi), berlaku dari/sampai, status.
 
 **Algoritma penentuan approver saat submit:**
 
 1. Bila tipe voucher `perlu approval = Tidak`, voucher langsung APPROVED (dan diposting otomatis bila FDD-02/auto-post berlaku). [⚠6](terbuka.md#2-ketergantungan-antar-milestone)
 2. Ambil aturan aktif yang cocok dengan Company, tipe voucher, total debit, akun (minimal satu baris cocok), dan dimensi (minimal satu baris cocok).
 3. Kelompokkan per prioritas; ambil kelompok prioritas tertinggi yang memiliki aturan cocok.
-4. Step disusun berurutan menurut `step`. Setiap step diselesaikan oleh satu user dengan role approver dalam scope Company. [⚠9](terbuka.md#3-pertentangan-antar-dokumen)
+4. Step disusun berurutan menurut `step`. Setiap step diselesaikan oleh satu user dengan role approver dalam scope Company.
 5. Bila tidak ada aturan cocok dan tipe voucher memerlukan approval, submit ditolak (ACC-VAL-030) agar Finance Administrator melengkapi aturan.
-6. Dua aturan dengan prioritas dan kondisi tumpang tindih tetapi step/role berbeda ditolak saat konfigurasi (ACC-VAL-027). [⚠11](terbuka.md#3-pertentangan-antar-dokumen)
+6. Dua aturan dengan prioritas dan kondisi tumpang tindih tetapi step/role berbeda ditolak saat konfigurasi (ACC-VAL-027).
 
 **Approval Inbox (SCR-13):** antrean terpadu (ditetapkan 8 Des 2026, DOC-22 F-05) berisi semua item yang menunggu keputusan user, di menu Home:
 
@@ -169,19 +183,65 @@ _FD-09_
 | Material Request | FD-36 | material_request.approve | OPS-SOD-01 |
 | Purchase Order (termasuk tingkat dua) | FD-36 | purchase_order.approve | OPS-SOD-02 |
 | Verifikasi Purchase Invoice | FD-36 | purchase_invoice.verify | OPS-SOD-03 |
-| Verifikasi Payment Entry pengeluaran tanpa PI (R-33.7) | FD-33 | payment_entry.verify | SOD-10 [⚠3](terbuka.md#1-keputusan-yang-memblokir) |
+| Verifikasi Payment Entry pengeluaran tanpa PI (R-33.7) | FD-33 | payment_entry.verify | SOD-10 [⚠28](terbuka.md#4-yang-belum-ada-di-dokumen) |
 | Belanja Langsung | FD-37 | direct_purchase.approve | OPS-SOD-04 |
+| Voucher Pengeluaran: mengetahui, verifikasi, otorisasi, keputusan batal | FD-43, DOC-24 WFT-08 | disbursement_voucher.acknowledge / .verify / .authorize | OPS-SOD-09 |
+| Perubahan jenis biaya | FD-44 | ops_settings.approve | SOD-16 |
 | Sales Order harga khusus / batas kredit | FD-35 | price.override / credit_limit.override | OPS-SOD-06, OPS-SOD-07 |
 | Stock Reconciliation | FD-39 | stock_reconciliation.verify, stock_reconciliation.approve | OPS-SOD-05 |
+| Persetujuan proyek, perubahan harga, dan diskon unit (DBO) | DOC-24 WFT-09–WFT-11 | kode di DOC-24 §10.11 (usulan) | SOD-11, SOD-12 |
+| Pemeriksaan PPJB (Finance proyek) | DOC-24 WFT-12 | kode di DOC-24 §10.11 (usulan) | — |
+| Pembatalan unit dan addendum | DOC-24 WFT-13, WFT-14 | kode di DOC-24 §10.11 (usulan) | SOD-13 |
+| RAB dan revisinya | FD-48, DOC-24 WFT-15 | budget.approve (usulan) | SOD-13 |
+| Saldo awal dan biaya awal unit | FD-13, DOC-24 WFT-16 | opening_balance.approve | SOD-03, SOD-13 |
 
 Kolom: jenis, nomor/draft ref, PT, project, tanggal, deskripsi, nilai, pembuat, umur antrean; filter per jenis dan PT. Aksi: **Approve**, **Reject** (alasan wajib, ACC-VAL-022), **Buka dokumen**, **Delegasi** (P1). Persetujuan tetap dapat dilakukan dari layar dokumen masing-masing; kedua jalur memakai aturan dan pencatatan yang sama (modul workflow DOC-24, 17 Des 2026). Item hanya tampil untuk user yang memegang permission penyetuju dan berada dalam scope Company dokumen; item milik user sendiri ditampilkan tanpa tombol Approve bila SoD terkait aktif.
 
 | Aturan | Deskripsi |
 |---|---|
-| R-09.1 | SOD-01 dan SOD-02 ditegakkan di UI dan API. [⚠9](terbuka.md#3-pertentangan-antar-dokumen) [⚠23](terbuka.md#4-yang-belum-ada-di-dokumen) |
+| R-09.1 | SOD-01 dan SOD-02 ditegakkan di UI dan API. |
 | R-09.2 | Reject mengubah status ke REJECTED dan menotifikasi pembuat. |
 | R-09.3 | Approve step terakhir mengubah status ke APPROVED; bila `auto_post_after_approval = Ya`, sistem langsung menjalankan posting (FD-10) atas nama approver. |
-| R-09.4 | Setiap keputusan tercatat (approval action, riwayat status, audit). [⚠23](terbuka.md#4-yang-belum-ada-di-dokumen) |
+| R-09.4 | Setiap keputusan tercatat (WORKFLOW_ACTION_LOG, riwayat status, audit). |
+| R-09.5 | **Penyetuju berhalangan** (DOC-25 K50, K87): fitur delegasi belum ada saat go-live. Tenant Administrator memberi role penyetuju ke pengganti pada PT atau project itu dengan tanggal mulai dan berakhir. Pengganti DBO mendapat `BU_APPROVER`, yang tidak dapat diberikan untuk PT (R-19.6), dan ditandai sebagai pengganti (R-19.8). Pengganti memutuskan pengajuan orang lain. Pengajuannya sendiri menunggu pemegang tetap, atau pemegang lain yang diberi hak di sana. Penugasannya tercatat di audit dan berhenti sendiri pada tanggal akhir. |
+
+### Alur bawaan voucher (WFT-01)
+
+_DOC-24 §10.2_
+
+Isian awal ambang diambil dari CFG-H01 (matriks limit), jumlah tingkat dari CFG-H02, dan role penyetuju dari CFG-H03 (default APPROVER). Tipe voucher yang tidak memerlukan persetujuan juga ditandai di alur ini (DOC-25 K73). Nilai go-live: 1 tingkat; 2 tingkat untuk nominal besar.
+
+| State | Label ID | Status inti | Opsional |
+|---|---|---|---|
+| Draft | Draf | DRAFT | — |
+| Pending Verification | Menunggu Verifikasi | SUBMITTED | Hanya Payment Entry pengeluaran tanpa PI terverifikasi |
+| Pending Approval | Menunggu Persetujuan | SUBMITTED | — |
+| Pending Level 2 Approval | Menunggu Persetujuan Tingkat 2 | SUBMITTED | — |
+| Approved | Disetujui | APPROVED | — |
+| Posted | Diposting | POSTED (dijaga sistem) | — |
+| Rejected | Ditolak | REJECTED | Ya |
+| Cancelled | Dibatalkan | CANCELLED | Ya |
+
+| Dari | Aksi | Ke | Role / permission | Syarat |
+|---|---|---|---|---|
+| Draft | Submit | Approved | Pembuat (`voucher.submit`) | Tipe voucher `requires_approval = Tidak` |
+| Draft | Submit | Pending Approval | Pembuat | `requires_approval = Ya`. Payment Entry dari Voucher Pengeluaran yang sudah diotorisasi langsung Approved (OQ-WF-11 ditutup 17 Des 2026, DOC-25 K6) |
+| Pending Approval | Approve | Approved | APPROVER (`voucher.approve`) | Nilai di bawah batas CFG-H01, atau batasnya kosong |
+| Pending Approval | Approve | Pending Level 2 Approval | APPROVER | Nilai ≥ batas CFG-H01 (usulan Rp 50.000.000, DOC-25 K67); nilai tepat ikut naik |
+| Pending Level 2 Approval | Approve | Approved | CONTROLLER / Finance Controller (`voucher.approve`, CFG-H03), bukan penyetuju tingkat 1 (BR-WF-06) | — |
+| Pending Approval, Pending Level 2 Approval | Reject | Rejected | Sama dengan Approve | Alasan wajib |
+| Draft | Submit | Pending Verification | Pembuat (`payment_entry.submit`) | Payment Entry `PAY` tanpa PI terverifikasi **dan tanpa Voucher Pengeluaran yang sudah diotorisasi** (FSD R-33.7; DOC-25 K6); menggantikan dua transisi Submit di atas |
+| Pending Verification | Verify | Pending Approval, atau Approved bila `requires_approval = Tidak` | ACCOUNTANT (`payment_entry.verify`), bukan pembuat (SOD-10) | — |
+| Pending Verification | Return | Draft | Sama dengan Verify | Alasan wajib |
+| Rejected | Revise | Draft | Pembuat | — |
+| Draft, Rejected | Cancel | Cancelled | Pembuat atau `voucher.cancel_any` | — |
+| Approved | Post | Posted | `voucher.post`, atau sistem bila `auto_post_after_approval = Ya` (FDD-01) | Transisi sistem; layanan posting FD-10 |
+
+Tahap **Pending Verification** adalah usulan pemodelan untuk FSD R-33.7, **Perlu konfirmasi**. [⚠28](terbuka.md#4-yang-belum-ada-di-dokumen)
+
+**Nilai yang dibandingkan dengan batas (DOC-25 K67, K98).** Jurnal manual memakai total debit. Pengembalian uang pelanggan memakai total yang dikembalikan untuk satu pembatalan (**Usulan**), jadi pengembalian Rp 60.000.000 yang dibayar dua kali Rp 30.000.000 tetap naik ke tingkat 2.
+
+Status REVERSED tetap diatur FD-11: voucher reversal punya workflow sendiri sesuai tipe REVERSAL (R-11.3). Kondisi tambahan per akun atau dimensi (CFG-H04) dapat ditulis sebagai syarat "ada baris dengan akun …".
 
 ## C. Posting (dari SCR-12)
 
@@ -220,6 +280,7 @@ _FD-11_
 | R-11.4 | Voucher yang sudah memiliki reversal POSTED tidak dapat direversal lagi (ACC-VAL-021); voucher yang memiliki reversal dalam proses menampilkan tautan ke reversal tersebut. |
 | R-11.5 | Opsi voucher koreksi membuat draft JOURNAL baru berisi salinan baris asal yang dapat diedit, dengan referensi "mengoreksi <nomor asal>". |
 | R-11.6 | Tanggal reversal tidak dapat berada di periode CLOSED (ACC-VAL-003). |
+| R-11.7 | Jurnal penutup tahun (CLOSING) tidak dapat direversal. Koreksinya lewat jurnal penutup tambahan (R-14.10). |
 
 ## E. Lampiran dan komentar
 
@@ -302,6 +363,62 @@ _FD-32_
 
 ---
 
+## H. Alur Persetujuan (SCR-59)
+
+_FD-49_
+
+**Referensi:** FR-017, FR-018, FR-022; DOC-24 FR-WF-001–FR-WF-007, FR-WF-019, FR-WF-027–FR-WF-029; DOC-06 §5.4A; DOC-25 K5, K50, K62, K67, K73; DOC-11 SOP-39. **Disetujui pengguna** 29 Des 2026. **Perlu konfirmasi** PM untuk tombol tambah langkah, persetujuan orang kedua, dan jadwal layar; nama kode **Usulan**. [⚠27](terbuka.md#4-yang-belum-ada-di-dokumen)
+
+**Tujuan:** siapa menyetujui apa, dan mulai nilai berapa, terlihat dan diubah di satu tempat.
+
+**Layar dan aktor:** Finance Administrator (`workflow.manage`) menyusun dan mengajukan. Finance Controller (`workflow.approve`) menyetujui. Auditor hanya melihat.
+
+| Bagian layar | Isi | Aksi |
+|---|---|---|
+| Daftar alur | Jenis dokumen, versi yang berlaku, jumlah langkah, PT dengan batas berbeda, status, jumlah peringatan | **Buka**, **Buat versi baru** |
+| Langkah | No., tindakan (mengetahui, memeriksa, menyetujui), siapa (jabatan dan cakupannya), kapan dipakai, pemegang sekarang, gembok langkah wajib | **Tambah langkah**, **Ubah**, **Hapus** |
+| Pemeriksaan | Kesalahan yang menahan pengajuan dan peringatannya | **Periksa**, **Ajukan** |
+| Yang berubah | Perbandingan dengan versi yang berlaku dan alasan perubahannya | **Setujui**, **Kembalikan** |
+| Riwayat | Versi, pengaju, penyetuju, waktu, alasan | **Buka** |
+
+**Contoh Purchase Order**
+
+| No. | Tindakan | Siapa | Kapan dipakai |
+|---|---|---|---|
+| 1 | Menyetujui | SPV Procurement, PT dokumen | Selalu |
+| 2 | Menyetujui | Kepala Procurement, PT dokumen | Nilai ≥ Rp 5.000.000 |
+
+Batasnya dinaikkan menjadi Rp 10.000.000 dan disetujui Finance Controller. PO Rp 8.000.000 yang sudah diajukan tetap ke Kepala Procurement. PO Rp 8.000.000 yang diajukan sesudahnya selesai di SPV.
+
+**Langkah wajib (bergembok)**
+
+| Alur | Langkah yang dikunci |
+|---|---|
+| WFT-01 Voucher | Persetujuan Finance pada tipe voucher yang perlu persetujuan; verifikasi Accounting untuk pengeluaran tanpa Purchase Invoice |
+| WFT-04 Purchase Invoice | Verifikasi Accounting |
+| WFT-08 Voucher Pengeluaran | Verifikasi Accounting dan otorisasi Finance |
+
+| ID | Aturan |
+|---|---|
+| R-49.1 | Satu alur berlaku per jenis dokumen. Alur khusus satu PT hanya dibuat bila langkahnya berbeda; bila hanya nilainya yang berbeda, nilai PT itu ditulis di langkah yang sama. |
+| R-49.2 | Admin hanya mengisi daftar langkah. Jalur tolak, revisi, dan batal dibuat sistem. |
+| R-49.3 | Beberapa baris boleh bernomor sama bila syaratnya berbeda. Contoh di Belanja Langsung: barang diketahui Kepala Procurement, sedangkan jenis biaya disetujui SPV. |
+| R-49.4 | Batas nilai hanya diubah di layar ini. Nilai yang tepat sama dengan batas masuk ke langkah yang lebih tinggi. CFG-PU02 dan CFG-PU13 bukan batas persetujuan dan tetap di SCR-56. |
+| R-49.5 | Dokumen memakai versi alur saat ia diajukan sampai selesai (BR-WF-08). |
+| R-49.6 | Untuk voucher, tanda **Perlu persetujuan** per tipe juga diatur di sini. Nilainya tampil di SCR-08 tanpa dapat diubah. |
+| R-49.7 | Langkah wajib tidak dapat dihapus, dilewati, atau diganti penyetujunya (WF-VAL-013). Batas nilainya, bila ada, tetap dapat diubah. |
+| R-49.8 | Langkah lain yang tidak punya pemegang dilewati dan tercatat (FR-WF-029). Di langkah wajib, dokumen menunggu dan admin diberi tahu (BR-WF-13). |
+| R-49.9 | Rentang nilai tanpa penyetuju menahan pengajuan (WF-VAL-012). Langkah tanpa pemegang, atau dua langkah dipegang orang yang sama, hanya diperingatkan (WF-VAL-014). |
+| R-49.10 | Versi baru berlaku setelah disetujui Finance Controller, dan alasan perubahan wajib diisi (SOD-15). Alur bawaan disetujui sekaligus dalam satu paket sebelum dokumen pertama. |
+
+**Menyusul setelah go-live:** simulasi, editor tabel status dan transisi, delegasi (SCR-60), penyetuju tambahan per dokumen, persetujuan bersamaan, dan pengingat batas waktu. Sampai layar ini selesai, perubahan batas dikerjakan developer dengan persetujuan Finance Controller.
+
+**Validasi:** WF-VAL-005–WF-VAL-007, WF-VAL-009–WF-VAL-014 (DOC-24 §13); ACC-VAL-013 (SOD-15), ACC-VAL-022. **Jurnal GL:** tidak ada.
+
+**Kriteria penerimaan (contoh):** Given langkah 1 hanya sampai Rp 5.000.000 dan langkah 2 mulai Rp 10.000.000, when versi diajukan, then ditolak WF-VAL-012 dengan rentang yang kosong. Given Finance Administrator mengajukan versi baru, when ia menyetujuinya sendiri, then ditolak ACC-VAL-013. Given verifikasi Accounting di Voucher Pengeluaran, when admin menghapusnya, then ditolak WF-VAL-013.
+
+Isi layar disimpan di tabel `WORKFLOW_*` yang sama, tanpa tabel baru. Pemetaannya di DOC-24 §11.1 dan [data.md](data.md#persetujuan).
+
 ## Perubahan status
 
 | Objek | Perubahan | Pemicu | Permission |
@@ -313,12 +430,16 @@ _FD-32_
 | Voucher | REJECTED → DRAFT | Revisi | pembuat |
 | Voucher | POSTED → REVERSED | Reversal POSTED | voucher.reverse + voucher.post |
 
+Voucher tidak pernah mundur: SUBMITTED dan APPROVED tidak kembali ke tahap sebelumnya, dan database ikut menolaknya (R-08.11, DR-013).
+
 ## Notifikasi
 
 | Kejadian | Penerima | Kanal |
 |---|---|---|
 | Voucher masuk antrean approval | User dengan role approver step aktif | In-app (email opsional, FDD-06) |
 | Voucher ditolak | Pembuat | In-app |
+| Versi alur persetujuan diajukan, disetujui, atau dikembalikan (SCR-59) | Diajukan: CONTROLLER; hasilnya: pengaju | In-app |
+| Dokumen menunggu di langkah wajib tanpa pemegang (BR-WF-13) | FIN_ADMIN, TENANT_ADMIN | In-app |
 | Voucher APPROVED menunggu posting | Pembuat dan pemegang `voucher.post` | In-app |
 | Posting gagal teknis | Pengguna yang memposting | In-app + correlation ID |
 
@@ -360,6 +481,20 @@ Pesan selalu tampil sebagai kode + teks, lewat kunci terjemahan. Tanda — berar
 | ACC-VAL-039 | Voucher memuat akun atau rekening milik PT lain | "Baris {n}: {akun/rekening} milik {PT lain}. Satu voucher hanya untuk {PT}. Gunakan akun antar-PT (1130/2140) dan isi pasangan di PT lawan." |
 | ACC-WARN-001 | Saldo project di rekening bersama di bawah batas CFG-P04 | "Saldo {project} di rekening {rekening} tinggal {saldo}, di bawah batas {batas}." |
 | ACC-WARN-002 | Saldo project di rekening bersama negatif | "Saldo {project} di rekening {rekening} negatif {saldo}: project memakai dana project lain." |
+| WF-VAL-001 | Tidak ada workflow aktif untuk jenis dokumen yang wajib workflow | "Belum ada alur persetujuan aktif untuk {jenis dokumen} di {PT}. Hubungi Finance Administrator." |
+| WF-VAL-002 | Pengguna tidak memenuhi role atau scope transisi | "Anda tidak memiliki hak untuk aksi {aksi} pada dokumen ini." |
+| WF-VAL-003 | Tidak ada transisi yang syaratnya terpenuhi (setara ACC-VAL-030) | "Tidak ada aturan persetujuan yang berlaku untuk dokumen ini. Hubungi Finance Administrator." |
+| WF-VAL-004 | Dokumen dikunci karena menunggu keputusan | "Dokumen sedang menunggu persetujuan dan tidak dapat diubah." |
+| WF-VAL-005 | Sudah ada workflow aktif lain untuk jenis dokumen dan scope yang sama | "Sudah ada alur aktif {nama} untuk {jenis dokumen} di {scope}." |
+| WF-VAL-006 | Role transisi (`actor_kind = ROLE`) tidak memegang permission persetujuan modul, atau permission transisi (`actor_kind = PERMISSION`) bukan permission modul untuk aksi tersebut | "Role {role} tidak memiliki permission {permission}." |
+| WF-VAL-007 | Ada state yang tidak terjangkau, atau state menunggu keputusan tanpa transisi keluar | "State {state} tidak terjangkau atau tidak punya jalan keluar." |
+| WF-VAL-008 | State dokumen sudah berubah karena aksi lain | "Dokumen sudah diproses oleh {pengguna}. Halaman dimuat ulang." |
+| WF-VAL-009 | Syarat tumpang tindih pada state asal, aksi, aktor, dan prioritas yang sama (setara ACC-VAL-027) | "Transisi bertabrakan dengan transisi {kode} pada prioritas yang sama." |
+| WF-VAL-010 | Field atau parameter syarat tidak dikenal | "Field atau parameter {nama} tidak tersedia untuk {jenis dokumen}." |
+| WF-VAL-011 | Transisi sistem diubah atau dihapus | "Transisi {aksi} dijaga sistem dan tidak dapat diubah." |
+| WF-VAL-012 | Ada rentang nilai yang tidak punya penyetuju (DOC-25 K73) | "Dokumen bernilai {dari} sampai {sampai} belum punya penyetuju di langkah {no}." |
+| WF-VAL-013 | Langkah wajib dihapus, dilewati, atau diganti penyetujunya | "Langkah {no} wajib dan tidak dapat dihapus atau diubah penyetujunya." |
+| WF-VAL-014 | **Peringatan, tidak memblokir.** Langkah tanpa pemegang di suatu PT atau project, atau dua langkah dipegang orang yang sama | "Langkah {no} belum punya pemegang di {PT/project}." / "Langkah {a} dan {b} dipegang orang yang sama: {nama}." |
 
 ## Kriteria uji
 
@@ -381,8 +516,8 @@ Pesan selalu tampil sebagai kode + teks, lewat kunci terjemahan. Tanda — berar
 | AC-020b | FR-020, P0 | Given pengguna tidak memiliki scope pada source document, when membuka referensi, then detail sumber tidak dibocorkan. |
 | AC-021a | FR-021, P0 | Given voucher berstatus Posted, when pengguna mencoba edit/delete langsung, then sistem menolak. |
 | AC-021b | FR-021, P0 | Given reversal disetujui dan diposting, when ditinjau, then reversal mengacu pada voucher asal dan dampak ledger terlihat. |
-| AC-022a | FR-022, P1 | Given voucher memenuhi satu aturan approval, when disubmit, then approver/urutan sesuai konfigurasi ditetapkan. |
-| AC-022b | FR-022, P1 | Given beberapa aturan bertabrakan, when workflow dievaluasi, then sistem menerapkan prioritas aturan yang terdokumentasi atau menolak konfigurasi ambigu. [⚠11](terbuka.md#3-pertentangan-antar-dokumen) |
+| AC-022a | FR-022, P0 | Given voucher memenuhi satu aturan approval, when disubmit, then approver/urutan sesuai konfigurasi ditetapkan. |
+| AC-022b | FR-022, P0 | Given beberapa aturan bertabrakan, when workflow dievaluasi, then sistem menerapkan prioritas aturan yang terdokumentasi atau menolak konfigurasi ambigu. |
 | AC-023a | FR-023, P1 | Given file memenuhi batas tipe/ukuran dan akses, when dilampirkan, then lampiran tertaut ke voucher dan tercatat. |
 | AC-023b | FR-023, P1 | Given pengguna di luar tenant/scope, when mengakses URL lampiran secara langsung, then sistem menolak akses. |
 | AC-037c [⚠13](terbuka.md#3-pertentangan-antar-dokumen) | FR-037, P0 | Given selisih debit/kredit voucher integrasi berada dalam batas round-off otomatis, when voucher diposting, then sistem menambahkan satu baris round-off ke akun round-off Company; given selisih melebihi batas atau voucher berasal dari input manual, then voucher ditolak. |
@@ -398,6 +533,23 @@ Pesan selalu tampil sebagai kode + teks, lewat kunci terjemahan. Tanda — berar
 | AC-058a | FR-058, P1 | Given template alokasi Project E2 60/40 dan nominal Rp 50 jt dibayar dari Bank PT C3a, when diterapkan dan diposting, then PT C3a mencatat Dr Beban Rp 30 jt + Dr Piutang antar-PT (PT C3b) Rp 20 jt / Cr Bank Rp 50 jt, dan PT C3b mencatat Dr Beban Rp 20 jt / Cr Utang antar-PT (PT C3a) Rp 20 jt. |
 | AC-058b | FR-058, P1 | Given template diterapkan, when voucher belum seimbang total atau per project, then panel validasi menampilkan ACC-VAL-006 atau ACC-VAL-034 sebelum posting. |
 | AC-058c | FR-058, P1 | Given template diubah, when audit trail dibuka, then perubahan tercatat dan voucher lama tidak berubah. |
+| AC-WF-01a | FR-WF-001–006, 019, 027, P0 | Given alur PO dua langkah, when langkah 3 ditambahkan dengan syarat nilai ≥ Rp 100.000.000 (angka contoh) dan versinya disetujui, then PO baru Rp 120.000.000 melewati tiga langkah dan PO Rp 80.000.000 tetap dua langkah. |
+| AC-WF-01b | FR-WF-001–006, 019, 027, P0 | Given langkah 1 sampai Rp 5.000.000 dan langkah 2 mulai Rp 10.000.000, when versi diajukan, then ditolak WF-VAL-012 dengan rentang yang kosong. |
+| AC-WF-01c | FR-WF-001–006, 019, 027, P0 | Given verifikasi Accounting di Voucher Pengeluaran, when langkah itu dihapus, then ditolak WF-VAL-013. |
+| AC-WF-01d | FR-WF-001–006, 019, 027, P0 | Given dua langkah dipegang orang yang sama, when versi diajukan, then peringatan WF-VAL-014 tampil dan versi tetap dapat diajukan. |
+| AC-WF-02a | FR-WF-005, 007, P0 | Given PO Rp 8.000.000 sudah diajukan saat batasnya Rp 5.000.000, when batas menjadi Rp 10.000.000, then PO itu tetap memerlukan Kepala Procurement, dan PO Rp 8.000.000 berikutnya selesai di SPV. |
+| AC-WF-02b | FR-WF-005, 007, P0 | Given batas PT GYM ditulis Rp 10.000.000 (angka contoh) di langkah yang sama, when PO Rp 8.000.000 diajukan di PT GYM dan di PT lain, then hanya PO PT lain yang naik ke Kepala Procurement. |
+| AC-WF-02c | FR-WF-005, 007, P0 | Given pengguna membuka Pengaturan Operasional (SCR-56), then batas PO, SPK, dan selisih opname tidak dapat diubah di sana. |
+| AC-WF-03a | FR-WF-028, P0 | Given versi baru diajukan, when Finance Controller membukanya, then yang berubah dari versi berlaku dan alasannya tampil. |
+| AC-WF-03b | FR-WF-028, P0 | Given pengaju mencoba menyetujui versinya sendiri, then ditolak ACC-VAL-013 (SOD-15). |
+| AC-WF-03c | FR-WF-028, P0 | Given versi dikembalikan dengan alasan, then statusnya kembali DRAFT dan versi lama tetap berlaku. |
+| AC-WF-04a | FR-WF-008–013, 015, 017, P0 | Given MR, PO, dan voucher menunggu pengguna yang sama, when ia membuka Approval Inbox, then ketiganya tampil beserta umur antreannya. |
+| AC-WF-04b | FR-WF-008–013, 015, 017, P0 | Given dua penyetuju menekan Approve bersamaan, then satu berhasil dan yang lain menerima WF-VAL-008. |
+| AC-WF-04c | FR-WF-008–013, 015, 017, P0 | Given pengguna sudah menyetujui PO di langkah 1, when membuka PO itu di langkah 2, then tombol Approve tidak tampil. |
+| AC-WF-05a | FR-WF-029, P0 | Given lokasi tanpa Supervisor, when staf mengajukan non-PO jenis biaya, then dokumen langsung menunggu DBO dan riwayat mencatat langkah 1 dilewati. |
+| AC-WF-05b | FR-WF-029, P0 | Given tidak ada pemegang verifikasi Accounting, when Voucher Pengeluaran diajukan, then voucher menunggu di langkah itu dan Finance Administrator diberi tahu. |
+| AC-WF-06a | FR-WF-014, 018, P0 | Given PO Rp 8.000.000 disetujui dua orang, when riwayatnya dibuka, then tampil dua keputusan dengan nama, jabatan, waktu, nilai dokumen, dan batas yang dipakai. |
+| AC-WF-06b | FR-WF-014, 018, P0 | Given batas pernah diubah, when riwayat alur dibuka, then tampil versi, pengaju, penyetuju, waktu, dan alasannya. |
 
 ## Aturan yang dirujuk
 
@@ -408,22 +560,36 @@ Pesan selalu tampil sebagai kode + teks, lewat kunci terjemahan. Tanda — berar
 | BR-004 | Voucher hanya boleh diposting jika debit dan kredit seimbang dalam mata uang pembukuan setelah pembulatan menurut parameter *initial setup* (presisi, metode pembulatan, toleransi). Selisih pembulatan dalam batas round-off otomatis hanya boleh dibukukan sistem ke akun round-off Company untuk origin yang diizinkan (FR-037; ERD §8). |
 | BR-005 | Mata uang transaksi, nilai tukar, tanggal penetapan kurs, dan perlakuan selisih kurs memerlukan kebijakan eksplisit sebelum multi-currency dinyatakan siap produksi. |
 | BR-006 | Voucher posted dan GL entries tidak dihapus atau diubah secara in-place; koreksi dilakukan melalui dokumen koreksi/reversal yang mempertahankan jejak asal. |
-| BR-007 | Periode tertutup memblokir posting baru ke periode tersebut. Reopen memerlukan izin khusus, alasan, dan audit trail. |
+| BR-007 | Periode tertutup memblokir posting baru ke periode tersebut. Reopen memerlukan izin khusus, alasan, dan audit trail. Satu pengecualian: jurnal penutup tahun yang disusun sistem (FR-066), selama tahun bukunya belum ditutup. |
 | BR-011 | Self-approval, limit persetujuan, dan pemisahan tugas mengikuti kebijakan organisasi; jika diaktifkan, aturan diterapkan konsisten pada UI dan API. |
 | BR-013 | Saldo laporan dihitung hanya dari posting efektif; draft/rejected/cancelled tidak ikut saldo GL. Reversal tercermin sesuai tanggal posting reversal yang sah. |
 | BR-017 | Setiap voucher harus seimbang **per project**. Selisih antar-project hanya boleh lewat akun Rekening antar-project yang saldonya nol di tingkat PT. |
+| BR-WF-05 | SoD (FSD §3.4) diperiksa pada setiap transisi yang ditandai sebagai keputusan persetujuan. Pengecualian DBO (OQ-FIN-34 ditutup 11 Des 2026): bila pengaju adalah DBO, langkah persetujuan DBO disetujui otomatis saat dokumen masuk state langkah DBO, dicatat dengan `actor_type = AUTO` atas nama DBO pengaju (§11.1); selain itu mesin memblokir. Pengecualian DBO **tidak berlaku** untuk persetujuan proyek, perubahan harga, pembatalan, addendum, dan RAB (SOD-11, SOD-12, SOD-13); jenis dokumen yang dikecualikan ditetapkan sistem, bukan definisi workflow (DOC-25 K50). Pengecualian ini hanya untuk pemegang tetap. Pengganti sementara (`substitute_for_user_id` terisi) tidak mendapatnya, sehingga pengajuannya menunggu pemegang tetap atau pemegang lain (DOC-25 K87). |
+| BR-WF-08 | Syarat dievaluasi saat aksi dijalankan, terhadap nilai dokumen dan batas di **versi alur dokumen itu**, bukan batas terbaru (diubah 29 Des 2026, DOC-25 K73). Nilai dan batas yang dipakai disimpan di log. |
+| BR-WF-09 | Pembatalan dokumen Submitted hanya lewat Request Cancel oleh pembuat dengan alasan, lalu Approve Cancel oleh penyetuju terakhir dokumen itu (17 Des 2026, DOC-25 K9). Untuk Voucher Pengeluaran, yang memutuskan adalah **pemegang hak** di tingkat terakhir yang dilewati, bukan harus orang yang sama (31 Des 2026, DOC-25 K96); pembalikan stok/GL dijalankan layanan domain. Dokumen CANCELLED tidak dapat kembali (DR-OPS-006). Voucher POSTED tidak dibatalkan; koreksinya lewat reversal (FD-11). |
+| BR-WF-13 | Langkah wajib tidak dapat dihapus, dilewati, atau diganti penyetujunya dari SCR-59 (D-WF-14, DOC-25 K73). Bila pemegangnya kosong, dokumen menunggu di langkah itu. |
 | BR-023 | Bila CFG-P06 = Ya, setiap baris jurnal ke akun antar-perusahaan wajib mengisi PT lawan transaksi, dan PT lawan harus berbeda dari PT pencatat. |
-| OPS-SOD-01 | Pengaju Material Request tidak dapat menyetujui MR yang sama (setara DBO GFC). **Pengecualian DBO (ditetapkan 11 Des 2026, OQ-FIN-34 ditutup):** bila pengaju adalah DBO, langkah persetujuan DBO disetujui otomatis atas nama DBO pengaju; langkah persetujuan berikutnya tetap berjalan. |
+| OPS-SOD-01 | Pengaju Material Request tidak dapat menyetujui MR yang sama (setara DBO GFC). **Pengecualian DBO (ditetapkan 11 Des 2026, OQ-FIN-34 ditutup):** bila pengaju adalah DBO, langkah persetujuan DBO disetujui otomatis atas nama DBO pengaju. Pengganti sementara tidak mendapat pengecualian ini (DOC-25 K87); langkah persetujuan berikutnya tetap berjalan. |
 | OPS-SOD-02 | Pembuat PO tidak dapat menyetujui PO yang sama; satu user tidak menyetujui dua tingkat pada PO yang sama (SPV, Kepala Procurement; diubah 15 Des 2026). |
 | OPS-SOD-03 | Penginput Purchase Invoice tidak dapat memverifikasi PI yang sama. |
 | OPS-SOD-04 | Pembuat belanja langsung tidak dapat menyetujuinya. |
 | OPS-SOD-05 | Penghitung (pengisi qty hitung) tidak dapat memverifikasi atau menyetujui Stock Reconciliation; kepala gudang yang hanya membuat jadwal opname (SOP-32) tetap boleh memverifikasi (**Usulan**, Perlu konfirmasi System Analyst); verifikator (kepala gudang) dan penyetuju (Manager Accounting) harus orang berbeda (16 Des 2026) |
 | OPS-SOD-06 | Pembuat SO tidak dapat menyetujui harga di bawah price list pada SO tersebut. |
 | OPS-SOD-07 | Pembuat SO tidak dapat meng-override batas kredit pada SO tersebut. |
-| SOD-01 | Pembuat voucher tidak dapat menyetujui voucher yang sama bila `self_approval_allowed = Tidak`. **Pengecualian DBO (ditetapkan 11 Des 2026, OQ-FIN-34 ditutup):** bila pengaju adalah DBO, langkah persetujuan DBO disetujui otomatis atas nama DBO pengaju; langkah persetujuan berikutnya tetap berjalan. [⚠9](terbuka.md#3-pertentangan-antar-dokumen) |
+| OPS-SOD-08 | Pembuat PO tidak dapat men-submit PR untuk PO yang sama; aktif bila CFG-PU09 = Tidak. |
+| OPS-SOD-09 | Pembuat, yang mengetahui, verifikator, dan semua pengotorisasi Voucher Pengeluaran adalah orang berbeda. |
+| OPS-SOD-11 | Pembuat Payment Entry bukan pengotorisasi voucher yang dibayarnya, di tingkat mana pun (31 Des 2026, DOC-25 K96). Pembuat voucher boleh membuat Payment Entry-nya (K3). |
+| SOD-01 | Pembuat voucher tidak dapat menyetujui voucher yang sama bila `self_approval_allowed = Tidak`. Nilainya dikunci Tidak (29 Des 2026, DOC-25 K73). **Pengecualian DBO (ditetapkan 11 Des 2026, OQ-FIN-34 ditutup):** bila pengaju adalah DBO (pemegang `BU_APPROVER` pada BU atau project dokumen, DOC-25 K77), langkah persetujuan DBO disetujui otomatis atas nama DBO pengaju. Pengganti sementara tidak mendapat pengecualian ini (31 Des 2026, DOC-25 K87); langkah persetujuan berikutnya tetap berjalan. |
 | SOD-02 | Pada approval bertingkat, satu user tidak dapat menyetujui lebih dari satu step pada voucher yang sama. |
 | SOD-06 | Sesi akses dukungan tidak dapat melakukan approve, post, reversal, close, atau reopen. |
 | SOD-10 | Pembuat Payment Entry tidak dapat memverifikasi Payment Entry yang sama. |
+| SOD-11 | Pengisi harga terendah, HPP anggaran, atau titik impas unit properti tidak dapat menyetujui proyek yang memuat harga itu. Pengecualian DBO di SOD-01 **tidak berlaku** (27 Des 2026). |
+| SOD-12 | Pengaju perubahan harga jual, harga terendah, HPP anggaran, atau titik impas unit properti tidak dapat menyetujui pengajuan itu. Pengecualian DBO di SOD-01 **tidak berlaku** (27 Des 2026). |
+| SOD-13 | Pengaju pembatalan unit, addendum (termasuk ganti nama dan pindah unit sebelum PPJB, K86), RAB, dan biaya awal unit tidak dapat menyetujui pengajuannya. Pengecualian DBO di SOD-01 **tidak berlaku** (28 Des 2026; untuk addendum dan RAB **Usulan**). |
+| SOD-14 | Pengunggah bukti bayar unit tidak dapat menerima bukti yang sama, dan pengaju PPJB atau ganti nama tidak dapat memeriksanya (28 dan 31 Des 2026, **Usulan**). |
+| SOD-15 | Pengaju perubahan alur persetujuan tidak dapat menyetujui perubahan itu. Pengecualian DBO di SOD-01 **tidak berlaku** (29 Des 2026). |
+| SOD-16 | Pengaju perubahan pengaturan operasional, parameter grup, atau kebijakan PT yang dijaga, pengaju tarif pajak, atau pengaju perubahan jenis biaya, tidak dapat menyetujui perubahan itu (30 Des 2026). |
+| SOD-17 | Penjual unit (Sales penanggung jawab atau pembuat penjualannya) tidak dapat memperpanjang keep atau booking-nya sendiri. Pengecualian DBO di SOD-01 **tidak berlaku** (31 Des 2026). |
 | RP-001 | Initial setup (`setup_status = COMPLETED`) dan akun round-off Company wajib tersedia sebelum voucher pertama dapat diposting di Company tersebut. |
 | RP-002 | Setiap nominal baris dibulatkan ke `currency_precision` dengan `rounding_method` **saat disimpan**; nilai tersimpan adalah nilai yang sudah dibulatkan (tidak ada pembulatan ulang saat laporan). |
 | RP-003 | Keseimbangan dihitung dari nilai baris yang sudah dibulatkan: `\|SUM(debit) − SUM(credit)\| ≤ balance_tolerance`. |
@@ -438,12 +604,16 @@ Pesan selalu tampil sebagai kode + teks, lewat kunci terjemahan. Tanda — berar
 | Kode | Parameter | Default |
 |---|---|---|
 | CFG-P06 | Penanda transaksi antar-PT wajib | Ya |
+| CFG-H01 | Matriks limit approval (rentang total debit per tipe) | Rp 50.000.000, sama untuk semua PT di awal. Isian awal WFT-01; sesudahnya diubah di SCR-59 (DOC-25 K67, K73) |
+| CFG-H02 | Jumlah step per rentang | 1 step di bawah batas; 2 step mulai batas CFG-H01 |
+| CFG-H03 | Role approver per step | Step 1 `APPROVER`; step 2 `CONTROLLER`, orang yang berbeda |
 
 ## Sumber
 
 | Isi | Dokumen |
 |---|---|
-| Desain fungsional FD-08, FD-09, FD-10, FD-11, FD-12, FD-30, FD-32 | [DOC-09](../../acuan/spesifikasi/Spesifikasi-Fungsional_DOC-09.md) §5; role §3; pesan §6 |
+| Desain fungsional FD-08, FD-09, FD-10, FD-11, FD-12, FD-30, FD-32, FD-49 | [DOC-09](../../acuan/spesifikasi/Spesifikasi-Fungsional_DOC-09.md) §5; role §3; pesan §6 |
+| Modul workflow: kebutuhan, WFT-01, aturan, pesan | [DOC-24](../../arsitektur/Usulan-Modul-Workflow_DOC-24.md) §8–§13 |
 | Kebutuhan | [DOC-02](../../acuan/spesifikasi/Kebutuhan-Sistem-Accounting_DOC-02.md) §6 |
 | Kriteria uji | [DOC-03](../../acuan/spesifikasi/User-Story-dan-Kriteria-Uji_DOC-03.md) |
 | Parameter | [DOC-10](https://github.com/itdepartementisykariman/Alirgo/blob/amal-business-proses/sisi-bisnis/panduan/Buku-Kerja-Konfigurasi_DOC-10.md) §2 |

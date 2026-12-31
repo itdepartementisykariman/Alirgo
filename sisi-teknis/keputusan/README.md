@@ -5,13 +5,14 @@ Satu file untuk setiap keputusan besar (ADR). Baca yang terkait sebelum mengubah
 | ADR | Keputusan | Status |
 |---|---|---|
 | [ADR-001](ADR-001_Isolasi-Tenant.md) | Isolasi data antar-tenant | **Ditetapkan** 19 Des 2026: satu database per tenant |
-| [ADR-002](ADR-002_Monolith-dan-Tech-Stack.md) | Monolith sendiri dan tech stack | **Ditetapkan** |
+| [ADR-002](ADR-002_Monolith-dan-Tech-Stack.md) | Monolith sendiri dan tech stack | **Sebagian digantikan** ADR-008 dan ADR-009 |
 | [ADR-003](ADR-003_PT-sebagai-Company.md) | PT sebagai Company, BU dan Project sebagai struktur manajemen | **Ditetapkan** |
 | [ADR-004](ADR-004_Dimensi-sebagai-Kolom.md) | Accounting Dimension disimpan sebagai kolom | **Ditetapkan** |
 | [ADR-005](ADR-005_Pembulatan-dan-Penomoran.md) | Pembulatan dari setup awal, nomor voucher saat posting | **Ditetapkan** |
 | [ADR-006](ADR-006_Persediaan-Perpetual.md) | Persediaan perpetual dan rata-rata bergerak | **Ditetapkan** |
 | [ADR-007](ADR-007_Model-Persetujuan.md) | Model persetujuan dokumen | **Ditetapkan** |
-| [ADR-008](ADR-008_Login-dan-IAM.md) | Login dan pengelolaan identitas | **Perlu diputuskan** oleh tim developer |
+| [ADR-008](ADR-008_Login-dan-IAM.md) | Login dan pengelolaan identitas | **Ditetapkan** 20 Des 2026: login dibuat di aplikasi |
+| [ADR-009](ADR-009_Stack-Go.md) | Stack Go dan React | **Ditetapkan** 20 Des 2026 |
 
 ## Cara memakai
 
@@ -27,11 +28,11 @@ Kode lama dari dokumen `DOC-xx`, supaya mudah dicari.
 
 | Kode | Keputusan | Status | ADR |
 |---|---|---|---|
-| T1 | Bahasa dan framework: TypeScript — NestJS + Kysely + React | Ditetapkan (baseline) | [ADR-002](ADR-002_Monolith-dan-Tech-Stack.md) |
+| T1 | Bahasa dan framework: Go (Gin, sqlc, GORM, goose) dan React + TypeScript + Vite | Ditetapkan (20 Des 2026, DOC-25 K51) | [ADR-009](ADR-009_Stack-Go.md) |
 | T2 | Database: PostgreSQL (AD-007) | Ditetapkan (baseline) | [ADR-002](ADR-002_Monolith-dan-Tech-Stack.md) |
 | T3 | Hosting: Cloud. Dev: VPS yang ada 2 vCPU / 4 GB untuk Fase 0–2, naik ke 4 vCPU / 8 GB / 80–100 GB di Fase 3–4; UAT server terpisah | Ditetapkan (baseline) | [ADR-002](ADR-002_Monolith-dan-Tech-Stack.md) |
-| T4 | Identity Provider: Keycloak (OIDC), kecuali platform IAM sudah tersedia | Ditetapkan (baseline) | [ADR-008](ADR-008_Login-dan-IAM.md) |
-| T5 | Mekanisme job queue: Antrean berbasis PostgreSQL: pg-boss atau Graphile Worker (dipakai juga untuk repost valuasi stok dan job terjadwal/cron, mis. amortisasi otomatis DOC-25 K2) | Ditetapkan (baseline) | [ADR-002](ADR-002_Monolith-dan-Tech-Stack.md) |
+| T4 | Login dibuat di aplikasi; akun dan sesi di `erp_master` | Ditetapkan (20 Des 2026, DOC-25 K51) | [ADR-008](ADR-008_Login-dan-IAM.md) |
+| T5 | Mekanisme job queue: River, antrean di PostgreSQL, dengan outbox (dipakai juga untuk repost valuasi stok dan job terjadwal/cron, mis. amortisasi otomatis DOC-25 K2) | Ditetapkan (20 Des 2026, DOC-25 K51) | [ADR-009](ADR-009_Stack-Go.md) |
 | T6 | Pembaruan saldo ringkasan: Sinkron dalam transaksi posting (menutup QD-008); berlaku juga untuk STOCK_BALANCE | Ditetapkan (baseline) | [ADR-005](ADR-005_Pembulatan-dan-Penomoran.md) |
 | T7 | Object storage: S3-compatible dari penyedia cloud | Ditetapkan (baseline) | [ADR-002](ADR-002_Monolith-dan-Tech-Stack.md) |
 
@@ -114,10 +115,11 @@ Sumber: [DOC-13](https://github.com/itdepartementisykariman/Alirgo/blob/amal-bus
 | D-OPS-DM-12 | Grain saldo dan valuasi stok | Ditetapkan | [ADR-006](ADR-006_Persediaan-Perpetual.md) |
 | D-OPS-DM-13 | Barang ber-serial | Ditetapkan |  |
 | D-OPS-DM-14 | `company_id` di baris dokumen | Ditetapkan |  |
+| D-OPS-DM-15 | Unit properti punya tabel sendiri, bukan ITEM dan bukan dimensi GL | Usulan (DOC-25 K30), menunggu telaah Tech Lead |  |
 
 Sumber: [DOC-19](../acuan/spesifikasi/Katalog-Master-Data_DOC-19.md) §1 dan [DOC-20](../acuan/erd/Model-Data-Operasional_DOC-20.md) §8.
 
-### Workflow (usulan)
+### Workflow
 
 | Kode | Keputusan | Status | ADR |
 |---|---|---|---|
@@ -127,8 +129,13 @@ Sumber: [DOC-19](../acuan/spesifikasi/Katalog-Master-Data_DOC-19.md) §1 dan [DO
 | D-WF-04 | Hak bertindak = aktor pada transisi (§11.1) dan scope: PT dokumen (default), Project dokumen, BU induk project, atau Grup (tenant) untuk role scope Grup seperti SPK_APPROVER dan GROUP_DIRECTOR | Usulan |  |
 | D-WF-05 | SoD ditegakkan mesin pada setiap keputusan persetujuan dan tidak dapat dimatikan dari definisi workflow | Usulan |  |
 | D-WF-06 | Definisi workflow berversi | Usulan |  |
-| D-WF-07 | Ambang nilai pada syarat merujuk parameter CFG per PT | Usulan |  |
+| D-WF-07 | Batas nilai disimpan di syarat langkahnya dan ikut versi alur | Diputuskan (29 Des 2026, DOC-25 K73) | [ADR-007](ADR-007_Model-Persetujuan.md) |
 | D-WF-08 | State yang menunggu keputusan mengunci isi dokumen | Usulan |  |
 | D-WF-09 | Dokumen operasional yang belum disetujui tetap docstatus Draft (0) | Usulan |  |
+| D-WF-10 | Level persetujuan diatur admin | Disetujui pengguna (DOC-25 K62), Perlu konfirmasi PM | [ADR-007](ADR-007_Model-Persetujuan.md) |
+| D-WF-11 | Pengaman (SoD, satu orang satu level, log, versi alur) tidak ikut diatur | Usulan, Perlu konfirmasi PM |  |
+| D-WF-12 | Penerbitan alur disetujui orang kedua | Disetujui pengguna (DOC-25 K73), Perlu konfirmasi PM | [ADR-007](ADR-007_Model-Persetujuan.md) |
+| D-WF-13 | Penyetuju tambahan per dokumen dan persetujuan bersamaan dibangun setelah go-live | Usulan, Perlu konfirmasi PM |  |
+| D-WF-14 | Pemeriksaan Accounting dan otorisasi Finance adalah langkah wajib | Diputuskan (29 Des 2026, DOC-25 K73) | [ADR-007](ADR-007_Model-Persetujuan.md) |
 
 Sumber: [DOC-24](../arsitektur/Usulan-Modul-Workflow_DOC-24.md) §5.

@@ -1,13 +1,13 @@
 # Entity Relationship Diagram (ERD) dan Model Data Logis
 
-## Modul Sales, Purchase, Warehouse/Stock, dan Inventory — ERP ISYKARIMAN GROUP
+## Modul Sales, Purchase, Warehouse/Stock, Inventory, dan Penjualan Unit Properti — ERP ISYKARIMAN GROUP
 
 | Atribut | Nilai |
 |---|---|
 | ID dokumen | DOC-20 |
 | Status | Ditetapkan (7 Des 2026, penerapan usulan) sebagai model data logis baseline |
-| Versi | 0.3.8 |
-| Tanggal | 19 Desember 2026 |
+| Versi | 0.4.39 |
+| Tanggal | 31 Desember 2026 |
 | Tingkat model | Logis; target PostgreSQL (T2 Solution Blueprint, ditetapkan), satu database per tenant ditambah database pusat `erp_master` (ERD Accounting §3, MT-01–MT-10; menggantikan "satu database bersama, schema per tenant" D-02 sejak 19 Des 2026, DOC-25 K28) — desain fisik (DDL) disusun tim engineering pada tahap berikutnya (§10) |
 | Pemilik | System Analyst / Data Architect |
 | Pembaca | Product Owner, Finance, tim Sales/Purchasing/Gudang, Engineering, QA |
@@ -36,6 +36,46 @@
 | 0.3.6 | 17-12-2026 | DOCUMENT_APPROVAL digantikan WORKFLOW_*; DISBURSEMENT_VOUCHER membentuk jurnal antar-PT saat otorisasi. DR-OPS-019 hanya peringatan. Struktur tabel tidak berubah (DOC-14 §3.70). |
 | 0.3.7 | 17-12-2026 | Catatan SALES_INVOICE: surat jalan selalu lebih dulu. Struktur tabel tidak berubah (DOC-14 §3.71). |
 | 0.3.8 | 19-12-2026 | Isolasi tenant: satu database per tenant + `erp_master` (DOC-25 K28; DOC-14 §3.79). Header, §1.2, `print_locale`, `sle_seq`, DR-OPS-001. Struktur tabel bisnis tidak berubah. |
+| 0.4 | 25-12-2026 | Penjualan unit properti masuk go-live (DOC-25 K30; DOC-14 §3.82). Area baru **SA-20** §4.9 dengan 13 entitas, sehingga total 85. PAYMENT_SCHEDULE, PAYMENT_ENTRY_REFERENCE, dan PAYMENT_TERMS_LINE bertambah kolom. DR-OPS-027, OC-07, dan D-OPS-DM-07 disesuaikan; DR-OPS-038–042 dan D-OPS-DM-15 baru. Struktur SA-20 berstatus Usulan sampai ditelaah Tech Lead. |
+| 0.4.1 | 26-12-2026 | PROPERTY_SALE: lima kolom pengajuan diskon; DR-OPS-043; penyetuju pembatalan di DR-OPS-042 (DOC-25 K31, K33; DOC-14 §3.84). |
+| 0.4.2 | 26-12-2026 | §1.1, SA-16, §4.5: tabel penjualan umum menjadi wadah, dipakai setelah go-live. Struktur tidak berubah (DOC-25 K35; DOC-14 §3.85). |
+| 0.4.3 | 26-12-2026 | PROJECT_SALES_APPROVAL: `stage_project_id`; DR-OPS-044; pengisi harga terendah (DOC-25 K36; DOC-14 §3.86). |
+| 0.4.4 | 27-12-2026 | Entitas baru UNIT_TYPE_PAYMENT_PLAN (SA-20 menjadi 14, total 86). PROPERTY_SALE: `unit_type_payment_plan_id`, `cash_price`. PAYMENT_PROOF: `accept_note`. DR-OPS-045, DR-OPS-046 (DOC-25 K37, K38; DOC-14 §3.87). |
+| 0.4.5 | 27-12-2026 | UNIT_CHANGE_REQUEST menjadi kepala pengajuan (`project_id`, `approved_at`, jenis baru); entitas baru UNIT_CHANGE_REQUEST_LINE (SA-20 menjadi 15, total 87). DR-OPS-047, DR-OPS-048 (DOC-25 K39; DOC-14 §3.88). |
+| 0.4.6 | 28-12-2026 | Entitas baru STOCK_ENTRY_ITEM_ALLOCATION (SA-19 menjadi 9, total 88); DR-OPS-049, DR-OPS-050: pembagian bahan bangunan ke unit (DOC-25 K44; DOC-14 §3.94). |
+| 0.4.7 | 28-12-2026 | §3.2: akun pemakaian untuk pembangunan unit, usulan. Struktur tabel tidak berubah (DOC-25 K45; DOC-14 §3.95). |
+| 0.4.8 | 28-12-2026 | Entitas baru UNIT_OPENING_COST (SA-20 menjadi 16, total 89); DR-OPS-051 (DOC-25 K46; DOC-14 §3.96). |
+| 0.4.9 | 28-12-2026 | §4.6B: BUDGET_CATEGORY, BUDGET_VERSION, BUDGET_LINE, BUDGET_MANUAL_USAGE, BUDGET_OVERRUN_LOG (SA-17 menjadi 14, total 94); kolom `budget_category_id` di baris MR, PO, dan PI; DR-OPS-052 (DOC-25 K47; DOC-14 §3.97). |
+| 0.4.10 | 28-12-2026 | §4.7A: SUPPLIER_CERTIFICATE (SA-13 menjadi 13), WITHHOLDING_TAX_RATE (SA-14 menjadi 11), PAYMENT_ENTRY_DEDUCTION (SA-18 menjadi 9), total 97; DR-OPS-053 dan penyesuaian DR-OPS-026 (DOC-25 K48; DOC-14 §3.98). |
+| 0.4.11 | 28-12-2026 | OPENING_PARTY_LINE (SA-18 menjadi 10, total 98); kolom `is_opening` di SI, PI, dan PE; DR-OPS-054 (DOC-25 K49; DOC-14 §3.99). |
+| 0.4.12 | 28-12-2026 | DOCUMENT_APPROVAL dihapus (SA-17 menjadi 13, total 97); `approved_by`, `approved_at`, dan `discount_approved_by` dilepas dari dokumen ber-workflow; DR-OPS-055, DR-OPS-043 (DOC-25 K50; DOC-14 §3.100). |
+| 0.4.13 | 28-12-2026 | PAYMENT_PROOF: `transfer_amount`; DR-OPS-056 (DOC-25 K54; DOC-14 §3.104). |
+| 0.4.14 | 28-12-2026 | DR-OPS-043: penyetuju harga di bawah HPP anggaran (DOC-25 K55; DOC-14 §3.105). |
+| 0.4.15 | 29-12-2026 | HPP anggaran: `UNIT_TYPE.budget_cost`, `PROPERTY_SALE.budget_cost_snapshot`, jenis pengajuan `BUDGET_COST`; DR-OPS-057 baru, DR-OPS-043, 044, 047, 048 disesuaikan (DOC-25 K56; DOC-14 §3.106). |
+| 0.4.16 | 29-12-2026 | DR-OPS-058: kunci unik faktur saldo awal; UK `bill_no` hanya untuk faktur biasa (DOC-25 K57; DOC-14 §3.108). |
+| 0.4.17 | 29-12-2026 | OPENING_PARTY_LINE: `installment_no`, beberapa baris menjadi satu faktur; DR-OPS-059 baru (DOC-25 K63; DOC-14 §3.116). |
+| 0.4.18 | 29-12-2026 | PAYMENT_ENTRY: `account_id` boleh 2120 untuk mengembalikan kelebihan bayar pelanggan (DOC-25 K64; DOC-14 §3.117). |
+| 0.4.19 | 29-12-2026 | Diselaraskan dengan draf SQL 0.7: `supplier_id` di PURCHASE_INVOICE kosong juga untuk utang karyawan; DR-OPS-028, 054, 058, 059 diperjelas (DOC-14 §3.118). |
+| 0.4.20 | 29-12-2026 | Diselaraskan dengan draf SQL 0.8: tarif PPh disimpan sebagai persen; DR-OPS-050, 052, 053, 055 dan SUPPLIER_CERTIFICATE diperjelas (DOC-14 §3.119). |
+| 0.4.21 | 29-12-2026 | PPN uang pembeli unit: `vat_treatment` di UNIT_TYPE dan PROPERTY_SALE, `vat_amount` di PAYMENT_SCHEDULE, `tax_invoice_number` di PAYMENT_ENTRY, `refund_vat_amount` di SALE_CANCELLATION; DOCUMENT_TAX_LINE menerima PAYMENT_ENTRY; DR-OPS-060 baru (DOC-25 K71; DOC-14 §3.127). |
+| 0.4.22 | 29-12-2026 | §4.6B: `source_total` di BUDGET_VERSION, daftar alasan di BUDGET_OVERRUN_LOG, lampiran BUDGET_MANUAL_USAGE; DR-OPS-052 per PT per project (DOC-25 K72; DOC-14 §3.128). |
+| 0.4.23 | 30-12-2026 | PROPERTY_SETTING diganti SETTING_VALUE di DOC-06 §5.10 (SA-20 menjadi 15, total 96) (DOC-25 K74; DOC-14 §3.130). |
+| 0.4.24 | 30-12-2026 | §4.7A: WITHHOLDING_TAX_RATE menjadi TAX_RATE untuk PPN dan PPh (total tetap 96); sumber tarif di TAX_TEMPLATE_LINE; tarif, tanggal pajak, nilai sebelum pajak, dan tanda biaya di DOCUMENT_TAX_LINE; nomor dan tanggal faktur pajak di PURCHASE_INVOICE; DR-OPS-053, 060, 061, 062 (DOC-25 K75; DOC-14 §3.131). |
+| 0.4.25 | 30-12-2026 | §4.9: pengaturan sampai P-18; `refund_due_date` memakai P-18 (DOC-25 K80; DOC-14 §3.136). |
+| 0.4.26 | 31-12-2026 | DR-OPS-043, DR-OPS-057, dan UNIT_CHANGE_REQUEST: harga di bawah HPP anggaran ditolak. Tabel dan kolom tidak berubah (DOC-25 K82; DOC-14 §3.138). |
+| 0.4.27 | 31-12-2026 | DR-OPS-044, DR-OPS-057: unit tanpa HPP anggaran belum dapat dijual. Tabel dan kolom tidak berubah (DOC-25 K83; DOC-14 §3.139). |
+| 0.4.28 | 31-12-2026 | Tambahan sebelum desain dikunci: baris potongan kontraktor boleh negatif (DR-OPS-008), `contractor_kind` di SUPPLIER, tiga tanggal rencana di PROPERTY_SALE, dua jenis SALE_ADDENDUM, UNIT_OPENING_COST per project dan per PT (DR-OPS-051), nomor faktur pemasok yang mirip (DR-OPS-063 baru) (DOC-25 K84; DOC-14 §3.140). |
+| 0.4.29 | 31-12-2026 | PURCHASE_INVOICE: kolom `over_limit_reason`; DR-OPS-064 baru (DOC-25 K85; DOC-14 §3.142). |
+| 0.4.30 | 31-12-2026 | SALE_ADDENDUM: empat kolom ganti nama pembeli, dan berlaku sejak booking; DR-OPS-065 baru (DOC-25 K86; DOC-14 §3.143). |
+| 0.4.31 | 31-12-2026 | CANCEL_REASON: `letter_source`; SALE_CANCELLATION: `final_warning_date`; DR-OPS-066 baru (DOC-25 K88; DOC-14 §3.145). |
+| 0.4.32 | 31-12-2026 | UNIT_TYPE: `break_even_price`; PROPERTY_SALE: `break_even_snapshot`; jenis pengajuan BREAK_EVEN; harga terendah cicilan yang kosong dihitung (DR-OPS-045); DR-OPS-067 baru (DOC-25 K89; DOC-14 §3.146). |
+| 0.4.33 | 31-12-2026 | PROPERTY_SALE: `extension_count`; DR-OPS-068 baru; nomor PO mengikuti DOC-06 VN-009 (DOC-25 K90; DOC-14 §3.147). |
+| 0.4.34 | 31-12-2026 | PROPERTY_REFERENCE: `check_scope`; DR-OPS-069 baru; DR-OPS-053 (arah pembulatan); contoh kode tarif jasa konsultansi; P-22 dan P-23 (DOC-25 K91; DOC-14 §3.148). |
+| 0.4.35 | 31-12-2026 | §4.7C baru: Voucher Pengeluaran, pembagiannya, rincian unit di baris tagihan, dan Jenis Biaya (SA-18 menjadi 16, total 102); kolom baru di PURCHASE_INVOICE, PURCHASE_INVOICE_ITEM, PAYMENT_ENTRY_REFERENCE; DR-OPS-070, 071, dan 072 baru (DOC-25 K94; DOC-14 §3.151). |
+| 0.4.36 | 31-12-2026 | §4.9: pengaturan sampai P-24; perkiraan denda telat mengembalikan dihitung layanan, tanpa kolom baru (DOC-25 K95; DOC-14 §3.152). |
+| 0.4.37 | 31-12-2026 | §4.7C: EXPENSE_TYPE_CHANGE, perubahan jenis biaya yang menunggu persetujuan (SA-18 menjadi 17, total 103); DR-OPS-073 baru; syarat voucher yang digabung dalam satu pembayaran di DR-OPS-070 (DOC-25 K96; DOC-14 §3.153). |
+| 0.4.38 | 31-12-2026 | Pembeli berjalan: PROPERTY_SALE `ob_import_id`, PAYMENT_SCHEDULE `opening_paid_amount` dan `opening_paid_vat_amount`; DR-OPS-074 baru; DR-OPS-039 dan DR-OPS-044: keadaan unit saat dimuat; hanya pemuatannya yang tanpa jurnal (DOC-25 K97; DOC-14 §3.154). |
+| 0.4.39 | 31-12-2026 | DR-OPS-075 baru: tujuh dokumen terkunci setelah diajukan dan wajib punya riwayat persetujuan; status REJECTED di BUDGET_VERSION dan UNIT_OPENING_COST; DR-OPS-006, 007, 051, 063 disesuaikan (DOC-25 K98; DOC-14 §3.155). Uang muka pelanggan memakai 2123. |
 
 > ERD ini menurunkan katalog master DOC-19 dan kebutuhan modul DOC-18 menjadi entitas, atribut, kunci, kardinalitas, dan kendala integritas. Sejak v0.2 seluruh keputusan D-OPS (DOC-19), D-OPS-DM, dan QD-OPS di dokumen ini **ditetapkan (7 Des 2026, penerapan usulan)**. Format NPWP/NITKU ditetapkan 16 Des 2026 (standar DJP, OQ-OPS-11 ditutup). Entitas milik ERD Accounting (COMPANY, ACCOUNT, ORG_UNIT, APP_USER, VOUCHER, INTEGRATION_MESSAGE, ATTACHMENT, NUMBERING_SERIES, BANK_ACCOUNT, COST_CENTER, CURRENCY) **tidak didefinisikan ulang**; di diagram mereka hanya muncul sebagai ujung relasi.
 
@@ -49,11 +89,12 @@
 |---|---|
 | Master barang, satuan, kelompok, merek, batch, serial (MD-001–003, MD-060–071 kecuali varian/bundle) | Varian barang, atribut, Product Bundle (MD-066–068, P2) |
 | Master pihak: pelanggan, pemasok, kelompok, wilayah, tenaga penjual, alamat, kontak, akun pihak, rekening pihak, batas kredit (MD-012–013, MD-020–027, MD-040–042) | Sales Partner, label pihak, Supplier Scorecard, Incoterm, template syarat (MD-010–011, MD-024, MD-028, MD-044) |
-| Harga, aturan harga, syarat bayar, cara bayar, template pajak (MD-004–008, MD-029–030, MD-064) | Modul pajak lengkap (e-Faktur/Coretax), PPh potong pungut |
+| Harga, aturan harga, syarat bayar, cara bayar, template pajak (MD-004–008, MD-029–030, MD-064) | Modul pajak lengkap (e-Faktur/Coretax), PPh potong pungut selain pencatatan potongan kontraktor (§4.7A, DOC-25 K48) |
 | Gudang, jenis gudang, jenis mutasi stok, alasan penyesuaian, titik pesan ulang (MD-069, MD-080–082, MD-087) | Putaway Rule, Quality Inspection, Driver/Vehicle, Delivery Trip (MD-083–085) |
-| Dokumen penjualan: Quotation, Sales Order, Delivery Note | CRM (Lead, Opportunity), POS |
+| Dokumen penjualan: Quotation, Sales Order, Delivery Note (**wadah**: tabel dibuat, dipakai setelah go-live, DOC-25 K35) | CRM (Lead, Opportunity), POS |
 | Dokumen pembelian: Material Request, Supplier Quotation, Purchase Order, Purchase Receipt | Landed cost, subcontracting, blanket order |
 | Dokumen Accounting dari alur operasional: Sales Invoice, Purchase Invoice, Payment Entry (D-OPS-07, FD-33) | Modul aset tetap (Asset Category MD-072 hanya dirujuk sebagai kolom cadangan) |
+| Penjualan unit properti: persetujuan proyek, unit, keep dan booking, PPJB, jadwal bayar, bukti bayar, pembatalan (DOC-25 K30) | Skema Produk, lahan dan site plan, AHSP dan RAB rinci, HPP per unit, serah terima (Property Modul, setelah go-live) |
 | Mutasi stok, opname, buku stok, saldo stok, lapisan valuasi FIFO, antrean repost | Manufaktur (BOM, Work Order), master karyawan (HR) |
 
 ### 1.2 Konvensi yang diwarisi dari ERD Accounting
@@ -62,7 +103,7 @@ Seluruh konvensi **MT-01–MT-10** dan **MC-01–MC-10** pada `Model-Data-Accoun
 
 | ID | Konvensi | Penerapan di modul operasional |
 |---|---|---|
-| MT-02, MT-03 | Satu database `tenant_<kode>_db` per tenant (diubah 19 Des 2026, DOC-25 K28); tabel tenant **tidak** memiliki kolom `tenant_id` | Semua entitas SA-12–SA-19 berada di database tenant. `tenant_id` hanya muncul di artefak yang keluar dari database tenant (pesan antrean/outbox, job, path file, cache key, log, file ekspor). |
+| MT-02, MT-03 | Satu database `tenant_<kode>_db` per tenant (diubah 19 Des 2026, DOC-25 K28); tabel tenant **tidak** memiliki kolom `tenant_id` | Semua entitas SA-12–SA-20 berada di database tenant. `tenant_id` hanya muncul di artefak yang keluar dari database tenant (pesan antrean/outbox, job, path file, cache key, log, file ekspor). |
 | MT-07, MC-02 | Data per PT memiliki `company_id NOT NULL`; FK ke data per PT memakai **FK komposit `(company_id, <id>)`** | Contoh: `DELIVERY_NOTE_ITEM (company_id, warehouse_id)` → `WAREHOUSE (company_id, warehouse_id)`; `ITEM_DEFAULT (company_id, income_account_id)` → `ACCOUNT (company_id, account_id)`. Gudang atau akun milik PT lain ditolak oleh database. |
 | MT-08 | Modul dalam monolith berbagi database tenant sehingga FK nyata lintas modul dapat dipakai | Dokumen operasional memakai FK nyata ke ORG_UNIT (project), ACCOUNT, VOUCHER, NUMBERING_SERIES. |
 | MC-01 | PK surrogate `uuid <nama>_id`; kode bisnis adalah unique key terpisah | `ITEM.item_id` PK, `ITEM.item_code` UK. |
@@ -83,7 +124,7 @@ Seluruh konvensi **MT-01–MT-10** dan **MC-01–MC-10** pada `Model-Data-Accoun
 | OC-04 | **Nama kolom FK = nama PK tujuan** (`item_id`, `warehouse_id`, `customer_id`, `account_id`, `company_id`, `series_id`, `voucher_id`). Pengecualian: `project_id` (FK ORG_UNIT tipe PROJECT), `parent_id` (pohon), kolom pengguna berakhiran `_by` atau `_user_id`, dan **FK berperan** bila satu tabel merujuk entitas yang sama lebih dari sekali atau perannya perlu dibedakan (mis. `stock_uom_id`, `income_account_id`, `source_warehouse_id`, `represents_company_id`); keterangannya selalu menyebut entitas tujuan. | Konsistensi dan penyambungan FK otomatis oleh alat viewer. |
 | OC-05 | **Header dokumen standar**: `company_id`, `project_id`, `series_id`, `document_number`, `posting_date`, `status`, status turunan, `amended_from`, `created_by`, `submitted_by`; dokumen yang membentuk GL juga `voucher_id`, `integration_message_id`, `posting_version`. | D-OPS-08, FD-17, FD-33. |
 | OC-06 | **Baris dokumen standar**: `item_id`, `uom_id`, `conversion_factor`, `qty`, `stock_qty`, `rate`, `amount`, `warehouse_id`, referensi baris dokumen sumber, `batch_id`/`serial_no_id` bila barang dilacak. | Pola ERPNext. |
-| OC-07 | Referensi ke beberapa kemungkinan induk: **FK eksplisit nullable + CHECK tepat satu** bila induk ≤ 4 jenis; **polimorfik** (`document_type` + `document_id`, divalidasi trigger) untuk entitas anak generik lintas banyak dokumen. | D-OPS-DM-07. |
+| OC-07 | Referensi ke beberapa kemungkinan induk: **FK eksplisit nullable + CHECK tepat satu** bila induk ≤ 4 jenis (5 jenis untuk PAYMENT_SCHEDULE dan PAYMENT_ENTRY_REFERENCE sejak SA-20); **polimorfik** (`document_type` + `document_id`, divalidasi trigger) untuk entitas anak generik lintas banyak dokumen. | D-OPS-DM-07. |
 
 ---
 
@@ -94,14 +135,15 @@ Penomoran melanjutkan ERD Accounting (SA-0–SA-11 sudah dipakai). Kolom **FR DO
 | Kode | Area subjek | Entitas | Jumlah | Tingkat | MD / keputusan | FR DOC-18 (FD FSD) |
 |---|---|---|---|---|---|---|
 | SA-12 | Master barang dan satuan | UOM, UOM_CATEGORY, UOM_CONVERSION, ITEM, ITEM_UOM, ITEM_GROUP, ITEM_GROUP_DEFAULT, ITEM_DEFAULT, ITEM_BARCODE, ITEM_SUPPLIER, BRAND, BATCH, SERIAL_NO, MASTER_COMPANY_RESTRICTION | 14 | Grup + anak per PT | MD-001–003, MD-042, MD-060–065, MD-070–071; D-OPS-01, D-OPS-02, D-OPS-04, D-OPS-10; OPS-VAL-001–005, 008, 010, 014 | FR-MD-001–005, FR-MD-007, FR-IN-012, FR-ST-012, FR-ST-015 (FD-34) |
-| SA-13 | Pihak (pelanggan, pemasok, alamat, kontak, akun pihak) | CUSTOMER, CUSTOMER_GROUP, TERRITORY, SALES_PERSON, SUPPLIER, SUPPLIER_GROUP, PARTY_ACCOUNT, CUSTOMER_CREDIT_LIMIT, PARTY_BANK_ACCOUNT, ADDRESS, CONTACT, PARTY_ADDRESS_LINK | 12 | Grup + anak per PT | MD-012–013, MD-020–023, MD-025–027, MD-040–041; D-OPS-01, D-OPS-02, D-OPS-09; OPS-VAL-006, 011, 013 | FR-MD-001, FR-MD-003–005, FR-MD-009, FR-SL-005 (FD-34, FD-35) |
-| SA-14 | Harga, syarat bayar, dan pajak | PRICE_LIST, ITEM_PRICE, PRICING_RULE, PAYMENT_TERMS_TEMPLATE, PAYMENT_TERMS_LINE, MODE_OF_PAYMENT, MODE_OF_PAYMENT_ACCOUNT, TAX_TEMPLATE, TAX_TEMPLATE_LINE, ITEM_TAX_TEMPLATE | 10 | Grup + anak per PT | MD-004–008, MD-029–030, MD-043, MD-064; OPS-VAL-009; CFG-P07 | FR-MD-008, FR-SL-002, FR-SL-004, FR-PU-004 (FD-34, FD-35, FD-36) |
+| SA-13 | Pihak (pelanggan, pemasok, alamat, kontak, akun pihak) | CUSTOMER, CUSTOMER_GROUP, TERRITORY, SALES_PERSON, SUPPLIER, SUPPLIER_GROUP, PARTY_ACCOUNT, CUSTOMER_CREDIT_LIMIT, PARTY_BANK_ACCOUNT, ADDRESS, CONTACT, PARTY_ADDRESS_LINK, SUPPLIER_CERTIFICATE | 13 | Grup + anak per PT | MD-012–013, MD-020–023, MD-025–027, MD-040–041; D-OPS-01, D-OPS-02, D-OPS-09; OPS-VAL-006, 011, 013 | FR-MD-001, FR-MD-003–005, FR-MD-009, FR-SL-005 (FD-34, FD-35) |
+| SA-14 | Harga, syarat bayar, dan pajak | PRICE_LIST, ITEM_PRICE, PRICING_RULE, PAYMENT_TERMS_TEMPLATE, PAYMENT_TERMS_LINE, MODE_OF_PAYMENT, MODE_OF_PAYMENT_ACCOUNT, TAX_TEMPLATE, TAX_TEMPLATE_LINE, ITEM_TAX_TEMPLATE, TAX_RATE | 11 | Grup + anak per PT | MD-004–008, MD-029–030, MD-043, MD-064; OPS-VAL-009; CFG-P07 | FR-MD-008, FR-MD-014, FR-SL-002, FR-SL-004, FR-PU-004 (FD-34, FD-35, FD-36) |
 | SA-15 | Gudang dan master stok | WAREHOUSE, WAREHOUSE_TYPE, STOCK_ENTRY_TYPE, STOCK_ADJUSTMENT_REASON, ITEM_REORDER | 5 | Per PT (gudang) + grup | MD-069, MD-080–082, MD-086–087; D-OPS-03; OPS-VAL-007, 012; CFG-ST | FR-ST-001, FR-ST-003–004, FR-ST-009, FR-ST-013–014 (FD-34, FD-38) |
-| SA-16 | Transaksi penjualan | QUOTATION, QUOTATION_ITEM, SALES_ORDER, SALES_ORDER_ITEM, DELIVERY_NOTE, DELIVERY_NOTE_ITEM | 6 | Per PT | D-OPS-05, D-OPS-07–09; CFG-SL01–SL07; FR-033–FR-035 (integrasi GL) | FR-SL-001–004, FR-SL-007–008, FR-SL-012–015, FR-ST-007 (sisi asal antar-PT), FR-IN-003 (FD-35, FD-38, FD-41) |
-| SA-17 | Transaksi pembelian | MATERIAL_REQUEST, MATERIAL_REQUEST_ITEM, SUPPLIER_QUOTATION, SUPPLIER_QUOTATION_ITEM, PURCHASE_ORDER, PURCHASE_ORDER_ITEM, PURCHASE_RECEIPT, PURCHASE_RECEIPT_ITEM, DOCUMENT_APPROVAL | 9 | Per PT | D-OPS-05–09; CFG-PU01–PU13; OQ-OPS-10 (ditutup) | FR-PU-001–006, FR-PU-008–009, FR-PU-014–015, FR-ST-007 (sisi tujuan antar-PT), FR-ST-013 (FD-36, FD-38, FD-41) |
-| SA-18 | Pembayaran dan dokumen Accounting (SI/PI/PE, milik Accounting, D-OPS-07) | SALES_INVOICE, SALES_INVOICE_ITEM, PURCHASE_INVOICE, PURCHASE_INVOICE_ITEM, PAYMENT_ENTRY, PAYMENT_ENTRY_REFERENCE, PAYMENT_SCHEDULE, DOCUMENT_TAX_LINE | 8 | Per PT | FR-059, FD-33, FD-30 (antar-PT), D-OPS-06, D-OPS-07; OQ-IKG-05, OQ-IKG-06 (ditutup) | FR-SL-006, FR-SL-009–011, FR-PU-007, FR-PU-010–013, FR-IN-007 (FD-33, FD-35, FD-36, FD-37) |
-| SA-19 | Buku stok dan valuasi | STOCK_ENTRY, STOCK_ENTRY_ITEM, STOCK_RECONCILIATION, STOCK_RECONCILIATION_ITEM, STOCK_LEDGER_ENTRY, STOCK_BALANCE, STOCK_VALUATION_LAYER, STOCK_REPOST_REQUEST | 8 | Per PT | D-OPS-04, D-OPS-05; BR-OPS-004 (kunci item + gudang + project); CFG-ST01–ST08; MD-082, MD-087 | FR-MD-006, FR-ST-002–011, FR-IN-001–002, FR-IN-004–006, FR-IN-008–011 (FD-38, FD-39, FD-40, FD-41) |
-| | **Total entitas kanonik** | | **72** | | | |
+| SA-16 | Transaksi penjualan umum (**dipakai setelah go-live**, DOC-25 K35) | QUOTATION, QUOTATION_ITEM, SALES_ORDER, SALES_ORDER_ITEM, DELIVERY_NOTE, DELIVERY_NOTE_ITEM | 6 | Per PT | D-OPS-05, D-OPS-07–09; CFG-SL01–SL08; FR-033–FR-035 (integrasi GL) | FR-SL-001–004, FR-SL-007–008, FR-SL-012–015, FR-ST-007 (sisi asal antar-PT), FR-IN-003 (FD-35, FD-38, FD-41) |
+| SA-17 | Transaksi pembelian | MATERIAL_REQUEST, MATERIAL_REQUEST_ITEM, SUPPLIER_QUOTATION, SUPPLIER_QUOTATION_ITEM, PURCHASE_ORDER, PURCHASE_ORDER_ITEM, PURCHASE_RECEIPT, PURCHASE_RECEIPT_ITEM, BUDGET_CATEGORY, BUDGET_VERSION, BUDGET_LINE, BUDGET_MANUAL_USAGE, BUDGET_OVERRUN_LOG (RAB, **Usulan**, §4.6B) | 13 | Per PT | D-OPS-05–09; CFG-PU01–PU13; OQ-OPS-10 (ditutup) | FR-PU-001–006, FR-PU-008–009, FR-PU-014–015, FR-PU-030, FR-PU-032, FR-ST-007 (sisi tujuan antar-PT), FR-ST-013 (FD-36, FD-38, FD-41) |
+| SA-18 | Pembayaran dan dokumen Accounting (SI/PI/PE, milik Accounting, D-OPS-07) | SALES_INVOICE, SALES_INVOICE_ITEM, PURCHASE_INVOICE, PURCHASE_INVOICE_ITEM, PAYMENT_ENTRY, PAYMENT_ENTRY_REFERENCE, PAYMENT_SCHEDULE, DOCUMENT_TAX_LINE, PAYMENT_ENTRY_DEDUCTION, OPENING_PARTY_LINE, DISBURSEMENT_VOUCHER, DISBURSEMENT_VOUCHER_ALLOCATION, PURCHASE_INVOICE_ITEM_ALLOCATION, EXPENSE_TYPE, EXPENSE_TYPE_ACCOUNT, EXPENSE_TYPE_DOCUMENT, EXPENSE_TYPE_CHANGE (**Usulan**, §4.7C) | 17 | Per PT | FR-059, FD-33, FD-30 (antar-PT), D-OPS-06, D-OPS-07; OQ-IKG-05, OQ-IKG-06 (ditutup) | FR-SL-006, FR-SL-009–011, FR-PU-007, FR-PU-010–013, FR-PU-033, FR-MD-011, FR-IN-007 (FD-33, FD-35, FD-36, FD-37) |
+| SA-19 | Buku stok dan valuasi | STOCK_ENTRY, STOCK_ENTRY_ITEM, STOCK_ENTRY_ITEM_ALLOCATION, STOCK_RECONCILIATION, STOCK_RECONCILIATION_ITEM, STOCK_LEDGER_ENTRY, STOCK_BALANCE, STOCK_VALUATION_LAYER, STOCK_REPOST_REQUEST | 9 | Per PT | D-OPS-04, D-OPS-05; BR-OPS-004 (kunci item + gudang + project); CFG-ST01–ST08; MD-082, MD-087 | FR-MD-006, FR-ST-002–011, FR-ST-016, FR-IN-001–002, FR-IN-004–006, FR-IN-008–011 (FD-38, FD-39, FD-40, FD-41) |
+| SA-20 | Penjualan unit properti (25 Des 2026, DOC-25 K30; struktur **Usulan**) | PROPERTY_REFERENCE, UNIT_TYPE, UNIT_TYPE_PAYMENT_PLAN, PROPERTY_UNIT, PROJECT_SALES_APPROVAL, UNIT_CHANGE_REQUEST, UNIT_CHANGE_REQUEST_LINE, PROPERTY_SALE, SALE_BUYER, SALE_ADDENDUM, SALE_STAGE_LOG, PAYMENT_PROOF, CANCEL_REASON, SALE_CANCELLATION, UNIT_OPENING_COST | 15 | Per PT + master grup (PROPERTY_REFERENCE, CANCEL_REASON) | DOC-25 K19, K30, K38; D-PROP-04–13 | FR-PROP-03, 09, 21–23, 25, 30, 31 ([Property Modul](https://github.com/itdepartementisykariman/ERP_Architectures/blob/main/Property%20Modul/01-Rancangan-Modul-Properti.md)); FD belum ditulis |
+| | **Total entitas kanonik** | | **103** | | | |
 
 ---
 
@@ -155,6 +197,10 @@ erDiagram
     PURCHASE_INVOICE |o--o| VOUCHER : "membentuk GL"
     PAYMENT_ENTRY |o--o| VOUCHER : "membentuk GL"
     INTEGRATION_MESSAGE |o--o| VOUCHER : membentuk
+    PROPERTY_UNIT ||--o{ PROPERTY_SALE : "unit dijual"
+    CUSTOMER ||--o{ PROPERTY_SALE : "membeli unit"
+    PROPERTY_SALE ||--o{ PAYMENT_ENTRY : "uang masuk"
+    PROPERTY_SALE |o--o| VOUCHER : "PPJB, 2121 ke 2122"
 ```
 
 Catatan:
@@ -175,12 +221,15 @@ Catatan:
 | Purchase Invoice barang NON_STOCK | Dr 5210 dsb. Beban / Dr 1140 / Cr 2110 | `ITEM_DEFAULT.expense_account_id` |
 | Delivery Note | Dr 5120 HPP / Cr 1150 Persediaan, senilai `stock_value_difference` | baris DN `account_id`; `WAREHOUSE.stock_account_id` |
 | Sales Invoice | Dr 1120 Piutang usaha / Cr 4130 (barang) atau 4110 (jasa) / Cr 2130 PPN keluaran | `SALES_INVOICE.account_id`; baris SI `account_id` |
-| Payment Entry | Terima: Dr 1112.nn / Cr 1120 (sisa → 2120). Bayar: Dr 2110 (sisa → 1160) / Cr 1112.nn | `BANK_ACCOUNT.gl_account_id`; `PAYMENT_ENTRY.account_id` |
-| Stock Entry (pemakaian/penerimaan lain) | Dr beban / Cr 1150 atau sebaliknya | baris SE `account_id` |
+| Payment Entry | Terima: Dr 1112.nn / Cr 1120 (sisa → 2123). Bayar: Dr 2110 (sisa → 1160) / Cr 1112.nn | `BANK_ACCOUNT.gl_account_id`; `PAYMENT_ENTRY.account_id` |
+| Stock Entry (pemakaian/penerimaan lain) | Dr beban (atau 1461 untuk pembangunan unit yang dijual, **Usulan** DOC-25 K45) / Cr 1150 atau sebaliknya | baris SE `account_id` |
 | Stock Entry (transfer antar-gudang beda akun / antar-project, termasuk transfer project dalam gudang yang sama) | Dr 1150 (gudang tujuan, project tujuan) / Cr 1150 (gudang asal, project asal) + baris INTER_PROJECT 1190 bila project berbeda | DR-021 Accounting, BR-OPS-004 |
 | Stock Reconciliation | Dr/Cr 1150 ↔ 5230 Selisih persediaan (opname) atau Cr 3900 Saldo awal sementara (cut-over, `purpose = OPENING_STOCK`) | `STOCK_RECONCILIATION.account_id` |
 | Semua dokumen pembentuk GL | Selisih pembulatan voucher Dr/Cr 5240 Selisih pembulatan | Akun round-off Company |
 | DN ↔ PR antar-PT (D-OPS-09) | PT asal: Dr 1130 Piutang antar-PT / Cr 1150. PT tujuan: Dr 1150 / Cr 2140 Utang antar-PT, senilai harga pokok | DR-027 Accounting, DR-OPS-023 |
+| Payment Entry atas penjualan unit (K30) | Sebelum PPJB: Dr 1112.nn / Cr 2121. Setelah PPJB: Dr 1112.nn / Cr 2122. Bila PPN dipungut, ditambah Cr 2130 sebesar PPN dan akun lain sebesar nilai tanpa PPN (K71) | Peran `UNIT_DEPOSIT` atau `UNIT_ADVANCE`, dipilih sistem dari `PROPERTY_SALE.status` |
+| PPJB ditandatangani | Dr 2121 / Cr 2122 sebesar saldo titipan penjualan itu | `PROPERTY_SALE.ppjb_voucher_id` |
+| Pembatalan penjualan unit (K19) | Dr 2121 atau 2122 / Cr 1112.nn (yang dikembalikan) dan Cr pendapatan lain-lain (potongan). PPN atas uang yang dikembalikan: Dr 2130 (K71) | Peran `UNIT_CANCELLATION_INCOME`; `SALE_CANCELLATION.deduction_voucher_id`, `refund_payment_entry_id` |
 
 Kode akun 1111, 1150, 1160, 2150, 2155, 2160, 3900, 4130, 5120, 5230, 5240 **ditetapkan (7 Des 2026)** di DOC-19 §6 (OQ-OPS-07 ditutup); kode dapat disesuaikan di workshop COA tanpa perubahan model. Matriks lengkap per dokumen: DOC-18 §8.
 
@@ -441,8 +490,10 @@ erDiagram
         string supplier_code UK "SUP-.#####"
         string supplier_name
         string supplier_type "COMPANY|INDIVIDUAL"
+        string contractor_kind "BUSINESS_ENTITY|PIECEWORK_CREW|DAILY_WORKER (badan usaha, mandor borongan, tukang harian); kosong = belum diisi atau bukan kontraktor (K84)"
         uuid supplier_group_id FK "node daun"
         string tax_id "NPWP"
+        boolean is_vat_registered "PKP (DOC-25 K48)"
         uuid tax_template_id FK "template pajak pembelian default"
         uuid payment_terms_template_id FK
         uuid default_price_list_id FK "PRICE_LIST buying"
@@ -632,7 +683,9 @@ erDiagram
         uuid payment_terms_template_id FK
         int line_no
         string description
-        decimal invoice_portion "persen; total per template = 100"
+        decimal invoice_portion "persen; total per template = 100, kecuali ada fixed_amount"
+        decimal fixed_amount "nominal tetap, mis. booking fee; opsional"
+        string line_type "KEEP|BOOKING|DP|INSTALLMENT|SETTLEMENT; opsional, untuk penjualan unit"
         string due_date_based_on "DAYS_AFTER_INVOICE|DAYS_AFTER_MONTH_END|MONTHS_AFTER_MONTH_END"
         int credit_days
         int credit_months
@@ -669,8 +722,9 @@ erDiagram
         string tax_type "PPN|PPH|LAINNYA"
         string charge_type "ON_NET_TOTAL|ON_PREVIOUS_ROW_TOTAL|ACTUAL"
         string group_account_code "kode COA tunggal grup, mis. 2130 atau 1140; diterjemahkan ke ACCOUNT per PT"
-        decimal rate "kosong = ambil CFG-P07"
-        string rate_parameter_code "mis. CFG-P07"
+        decimal rate "kosong = ambil dari TAX_RATE"
+        string tax_code "kosong = pakai rate; mis. PPN (CFG-P07)"
+        string rate_class "kosong = pakai rate; mis. UMUM atau JASA_PENGIRIMAN"
         boolean included_in_price
         string add_deduct "ADD|DEDUCT"
     }
@@ -715,11 +769,11 @@ erDiagram
 | ITEM_PRICE | Harga barang per price list, satuan, pihak khusus, dan masa berlaku (MD-064). | `rate >= 0`. Tanpa tumpang tindih masa berlaku untuk kombinasi `(item_id, price_list_id, uom_id, customer_id, supplier_id, batch_id)` — exclusion constraint `daterange` (OPS-VAL-009, DR-OPS-011). |
 | PRICING_RULE | Diskon atau harga khusus berdasarkan barang/kelompok/merek dan pelanggan/pemasok/wilayah, qty, nilai, periode (MD-030, P1). | Satu target per aturan (dirampingkan dari child table ERPNext; QD-OPS-15). Kolom FK yang terisi harus sesuai `apply_on` dan `applicable_for` (CHECK). Konflik prioritas sama ditolak saat simpan. |
 | PAYMENT_TERMS_TEMPLATE | Syarat bayar (MD-004): tunai, tempo, DP + pelunasan. | Wajib minimal satu baris; Σ `invoice_portion` = 100 (DR-OPS-027). |
-| PAYMENT_TERMS_LINE | Baris termin: porsi, dasar jatuh tempo, hari/bulan kredit. | `invoice_portion > 0`; diskon bayar cepat P2. Disalin ke PAYMENT_SCHEDULE saat dokumen dibuat. |
+| PAYMENT_TERMS_LINE | Baris termin: porsi, dasar jatuh tempo, hari/bulan kredit. | `invoice_portion > 0` atau `fixed_amount > 0` (penjualan unit, K30); diskon bayar cepat P2. Disalin ke PAYMENT_SCHEDULE saat dokumen dibuat. |
 | MODE_OF_PAYMENT | Cara bayar (MD-005), tingkat grup. | `mode_type` menentukan kolom wajib di MODE_OF_PAYMENT_ACCOUNT. |
 | MODE_OF_PAYMENT_ACCOUNT | Rekening/akun default cara bayar per PT. | UK `(mode_of_payment_id, company_id)`. BANK → `bank_account_id` wajib milik PT (ACC-VAL-039); CASH → `account_id` akun kas PT. FK komposit company. |
 | TAX_TEMPLATE | Template pajak dokumen penjualan atau pembelian (MD-007, MD-008), tingkat grup. | Maksimal satu `is_default = true` per `template_type`. |
-| TAX_TEMPLATE_LINE | Baris pajak: jenis, dasar, tarif, akun. | Akun disimpan sebagai `group_account_code` COA tunggal grup karena template tingkat grup sedangkan ACCOUNT milik PT; diterjemahkan ke `account_id` PT dokumen saat baris DOCUMENT_TAX_LINE dibentuk (D-OPS-DM-06). Tarif PPN dari CFG-P07 bila `rate` kosong (OQ-IKG-05). |
+| TAX_TEMPLATE_LINE | Baris pajak: jenis, dasar, tarif, akun. | Akun disimpan sebagai `group_account_code` COA tunggal grup karena template tingkat grup sedangkan ACCOUNT milik PT; diterjemahkan ke `account_id` PT dokumen saat baris DOCUMENT_TAX_LINE dibentuk (D-OPS-DM-06). Bila `rate` kosong, tarifnya dibaca dari TAX_RATE menurut `tax_code`, `rate_class`, dan tanggal pajak (CFG-P07, DOC-25 K75). Pemasok bertarif khusus memakai template dengan kelas tarifnya sendiri. |
 | ITEM_TAX_TEMPLATE | Perlakuan pajak khusus barang (MD-006): PPN normal, dibebaskan, tidak dipungut. | Mengalahkan tarif template dokumen untuk barang tersebut (DOC-19 §4.12). Satu baris per `tax_type` disederhanakan menjadi satu template satu jenis pajak (QD-OPS-15). |
 
 ### 4.4 SA-15 Gudang dan master stok
@@ -796,6 +850,8 @@ erDiagram
 | ITEM_REORDER | Titik pesan ulang dan qty pesan per gudang (MD-069), P1; memicu Material Request otomatis. | UK `(item_id, warehouse_id)`. Hanya untuk ITEM STOCK. Dievaluasi terhadap Σ `STOCK_BALANCE.projected_qty` semua project di gudang tersebut (kunci saldo item + gudang + project); MR yang terbentuk memakai project default gudang. |
 
 ### 4.5 SA-16 Transaksi penjualan
+
+> **Setelah go-live (26 Des 2026, [DOC-25](https://github.com/itdepartementisykariman/Alirgo/blob/amal-business-proses/sisi-bisnis/hasil-meeting/Keputusan-dan-Pertanyaan-Terbuka_DOC-25.md) K35).** Enam tabel di bagian ini tetap dibuat lewat migrasi sebagai wadah dan dibiarkan kosong. Strukturnya tidak berubah, karena tabel faktur, jadwal bayar, dan pembayaran punya kunci asing opsional ke sini. `DELIVERY_NOTE` juga dipakai transfer antar-PT (FR-ST-007, P1). Ringkasannya di [Pasca Go-Live 07](https://github.com/itdepartementisykariman/ERP_Architectures/blob/main/Pasca%20Go-Live/07-Sales-Umum-dan-Toko.md).
 
 ```mermaid
 erDiagram
@@ -1057,6 +1113,7 @@ erDiagram
         uuid warehouse_id FK "gudang tujuan, FK komposit"
         date schedule_date
         uuid item_reorder_id FK "sumber otomatis, opsional"
+        uuid budget_category_id FK "kategori pekerjaan (DOC-25 K47)"
         decimal ordered_qty "turunan"
         decimal received_qty "turunan"
     }
@@ -1137,6 +1194,7 @@ erDiagram
         int line_no
         uuid material_request_item_id FK "baris MR sumber"
         uuid supplier_quotation_item_id FK "baris SQ sumber"
+        uuid budget_category_id FK "ikut baris MR (DOC-25 K47)"
         uuid item_id FK
         string item_name
         uuid uom_id FK
@@ -1212,21 +1270,6 @@ erDiagram
         decimal billed_amount "turunan"
         decimal returned_qty "turunan"
     }
-    DOCUMENT_APPROVAL {
-        uuid document_approval_id PK
-        uuid company_id FK
-        string document_type "MATERIAL_REQUEST|PURCHASE_ORDER|SALES_ORDER|PURCHASE_INVOICE|PAYMENT_ENTRY"
-        uuid document_id "polimorfik"
-        int step_no
-        string rule_code "aturan approval yang berlaku"
-        string approver_role_code "mis. purchase.approve"
-        uuid approver_user_id FK "APP_USER yang ditugaskan atau memutuskan"
-        string decision "PENDING|APPROVED|REJECTED|CANCELLED"
-        text comment
-        timestamptz requested_at
-        timestamptz decided_at
-    }
-
     COMPANY ||--o{ MATERIAL_REQUEST : PT
     ORG_UNIT ||--o{ MATERIAL_REQUEST : project
     NUMBERING_SERIES ||--o{ MATERIAL_REQUEST : menomori
@@ -1267,24 +1310,18 @@ erDiagram
     INTEGRATION_MESSAGE |o--o| PURCHASE_RECEIPT : "pesan posting"
     PURCHASE_ORDER ||--o{ DOCUMENT_TAX_LINE : "pajak polimorfik"
     PURCHASE_ORDER ||--o{ PAYMENT_SCHEDULE : "jadwal bayar"
-    MATERIAL_REQUEST ||--o{ DOCUMENT_APPROVAL : "approval polimorfik"
-    PURCHASE_ORDER ||--o{ DOCUMENT_APPROVAL : "approval polimorfik"
-    SALES_ORDER ||--o{ DOCUMENT_APPROVAL : "approval polimorfik"
-    APP_USER |o--o{ DOCUMENT_APPROVAL : penyetuju
-    COMPANY ||--o{ DOCUMENT_APPROVAL : PT
 ```
 
 | ENTITAS | Deskripsi | Aturan/catatan |
 |---|---|---|
-| MATERIAL_REQUEST | Permintaan barang: pembelian, transfer, atau pemakaian. Tidak membentuk GL; menaikkan `STOCK_BALANCE.requested_qty`. | Wajib sebelum PO bila nilai > CFG-PU02 (CFG-PU01). Approval lewat DOCUMENT_APPROVAL; penyetuju = PM project (`PROJECT_MANAGER`, `material_request.approve`; diubah 15 Des 2026). Usulan: `request_type` MATERIAL/SPK dan lampiran RAB/BOQ/DED untuk SPK (FR-PU-001, FR-PU-021). Penyetuju ≠ pembuat bila aturan SoD aktif. |
+| MATERIAL_REQUEST | Permintaan barang: pembelian, transfer, atau pemakaian. Tidak membentuk GL; menaikkan `STOCK_BALANCE.requested_qty`. | Wajib sebelum PO bila nilai > CFG-PU02 (CFG-PU01). Approval lewat modul workflow (WFT-02); penyetuju = PM project (`PROJECT_MANAGER`, `material_request.approve`; diubah 15 Des 2026). Usulan: `request_type` MATERIAL/SPK dan lampiran RAB/BOQ/DED untuk SPK (FR-PU-001, FR-PU-021). Penyetuju ≠ pembuat bila aturan SoD aktif. |
 | MATERIAL_REQUEST_ITEM | Baris permintaan per gudang tujuan dan tanggal butuh. | `ordered_qty`/`received_qty` turunan; `item_reorder_id` terisi bila dibuat job reorder. |
 | SUPPLIER_QUOTATION | Penawaran harga dari pemasok untuk perbandingan sebelum PO. | Tidak membentuk GL. Pemasok `on_hold` tetap boleh menawar (peringatan). |
 | SUPPLIER_QUOTATION_ITEM | Baris penawaran pemasok, dapat menunjuk baris MR. | Sama dengan aturan baris standar (DR-OPS-008). |
 | PURCHASE_ORDER | Pesanan pembelian. Tidak membentuk GL; menaikkan `STOCK_BALANCE.ordered_qty`. | Pemasok `on_hold` dengan `hold_type` ALL/PURCHASE_ORDER ditolak. Approval selalu wajib: SPV (`PURCHASE_SUPERVISOR`), lalu Kepala Procurement bila ≥ CFG-PU10 (15 Des 2026, DOC-26); disimpan di modul workflow DOC-24 (17 Des 2026, DOC-25 K5). Kolom `per_received`, `per_billed`, `order_status`, `advance_paid` turunan (DR-OPS-006). |
 | PURCHASE_ORDER_ITEM | Baris pesanan beli. | `received_qty` ≤ `qty × (1 + CFG-PU04)`; `billed_amount` ≤ `amount` + toleransi (DR-OPS-022). |
 | PURCHASE_RECEIPT | Penerimaan barang; memasukkan stok (SLE) dan membentuk GL Dr persediaan / Cr 2150, atau Dr 1210 / Cr 2155 untuk aset tetap (D-OPS-06). Sisi tujuan pasangan antar-PT. | Wajib sebelum PI barang stok bila CFG-PU03 = Ya (kecuali belanja langsung, DR-OPS-028, dan PO bertermin CBD yang dibayar lebih dulu sehingga PR menyusul setelah PI, DOC-26 M-06). Retur dan antar-PT sama dengan DELIVERY_NOTE (DR-OPS-023, DR-OPS-024). |
-| PURCHASE_RECEIPT_ITEM | Baris penerimaan per gudang, batch, serial, dengan `valuation_rate` sebagai `incoming_rate` SLE. | Barang ber-batch wajib `batch_id` (batch dapat dibuat saat penerimaan). `valuation_rate` = `rate` netto per satuan stok (+ pajak yang tidak dapat dikreditkan, bila ada). |
-| DOCUMENT_APPROVAL | Langkah approval untuk dokumen operasional (MR, PO, SO di atas batas kredit, PI, PE). Polimorfik `document_type` + `document_id`. | Dokumen tidak dapat SUBMITTED selama ada langkah PENDING pada `step_no` wajib. Baris tidak dihapus; keputusan baru menambah baris (append-only secara logis). Alternatif memakai APPROVAL_REQUEST Accounting dicatat di QD-OPS-12. | **Digantikan `WORKFLOW_*`** (17 Des 2026, OQ-WF-01 ditutup, DOC-25 K5): jangan dibangun. Entitas ini masih digambar sampai `WORKFLOW_*` masuk ERD DOC-06 (DOC-24 §17).
+| PURCHASE_RECEIPT_ITEM | Baris penerimaan per gudang, batch, serial, dengan `valuation_rate` sebagai `incoming_rate` SLE. | Barang ber-batch wajib `batch_id` (batch dapat dibuat saat penerimaan). `valuation_rate` = `rate` netto per satuan stok, ditambah PPN bila PT belum PKP pada tanggal terima (DR-OPS-062, DOC-25 K75). |
 
 ### 4.6A Entitas usulan procurement (15 Des 2026, belum baseline)
 
@@ -1311,10 +1348,94 @@ erDiagram
 | SERVICE_CONTRACT_ADDENDUM | Perubahan nilai/waktu/lingkup SPK | `service_contract_id`, `addendum_no`, `value_delta`, `reason` | Mengikuti persetujuan SPK berdasarkan nilai baru |
 | PROGRESS_OPNAME | Opname progres untuk termin | `service_contract_id`, `period`, `progress_pct`, `amount`, `qc_by`, `pm_by` | Disetujui QC dan PM; dasar tagihan termin (FR-PU-026) |
 | HANDOVER_CERTIFICATE | BAST penutup SPK | `service_contract_id`, `handover_date`, lampiran | SPK selesai setelah BAST |
-| DISBURSEMENT_VOUCHER | Voucher Pengeluaran: dokumen internal Finance per tagihan | `source_type` (PI / belanja langsung / termin), `source_id`, `amount`, `acknowledged_by`, `verified_by`, `authorized_by`, `status` | Tiga langkah SoD (OPS-SOD-09). Voucher dengan satu PT tidak membentuk GL (Payment Entry yang membentuk GL). Untuk alokasi lintas PT, jurnal per PT dan pasangan antar-PT dibentuk saat **otorisasi voucher** (17 Des 2026, DOC-25 K20), sehingga entitas ini perlu kolom posting (`voucher_id`, `integration_message_id`, `posting_version`) |
-| DISBURSEMENT_VOUCHER_ALLOCATION | Alokasi per unit/blok/PT | `disbursement_voucher_id`, `company_id`, `project_id`, `unit_code`, `amount` | Total alokasi = `amount`; alokasi lintas PT diizinkan sebagai pengecualian BR-OPS-001 (BR-OPS-031, diputuskan 16 Des 2026); jurnal per PT dan pasangan antar-PT dibentuk saat otorisasi; item STOCK tidak boleh dialokasikan ke PT lain (OPS-VAL-047, usulan) |
+| DISBURSEMENT_VOUCHER | **Diganti §4.7C (31 Des 2026, DOC-25 K94).** Voucher Pengeluaran: dokumen internal Finance per tagihan | `source_type` (PI / belanja langsung / termin), `source_id`, `amount`, `acknowledged_by`, `verified_by`, `authorized_by`, `status` | Tiga langkah SoD (OPS-SOD-09). Voucher dengan satu PT tidak membentuk GL (Payment Entry yang membentuk GL). Untuk alokasi lintas PT, jurnal per PT dan pasangan antar-PT dibentuk saat **otorisasi voucher** (17 Des 2026, DOC-25 K20), sehingga entitas ini perlu kolom posting (`voucher_id`, `integration_message_id`, `posting_version`) |
+| DISBURSEMENT_VOUCHER_ALLOCATION | **Diganti §4.7C (31 Des 2026, DOC-25 K94).** Alokasi per unit/blok/PT | `disbursement_voucher_id`, `company_id`, `project_id`, `unit_code`, `amount` | Total alokasi = `amount`; alokasi lintas PT diizinkan sebagai pengecualian BR-OPS-001 (BR-OPS-031, diputuskan 16 Des 2026); jurnal per PT dan pasangan antar-PT dibentuk saat otorisasi; item STOCK tidak boleh dialokasikan ke PT lain (OPS-VAL-047, usulan) |
 | Atribut usulan PURCHASE_ORDER | Status kirim dan nomor | `dispatch_status` (AT_VENDOR / DELIVERY / ON_SITE), `delivery_note_no` (SJ), nomor mengikuti PR (FR-PU-020) | Termin CBD/COD/TOP (CFG-PU12) |
 | Atribut usulan PURCHASE_RECEIPT_ITEM | Material On-Site | foto ber-watermark (ATTACHMENT), `unit_code` alokasi Admin Logistik | Metode watermark **Perlu konfirmasi** |
+
+### 4.6B RAB per project (28 Des 2026, usulan)
+
+Dasar: DOC-25 K21, K34, K47, K72. Layarnya SCR-74 (DOC-09 FD-48). Nama BUDGET_VERSION dan BUDGET_LINE sama dengan [Property Modul 01](https://github.com/itdepartementisykariman/ERP_Architectures/blob/main/Property%20Modul/01-Rancangan-Modul-Properti.md). RAB rinci setelah go-live menambah kolom di BUDGET_LINE, bukan membuat tabel lain.
+
+```mermaid
+erDiagram
+    BUDGET_CATEGORY {
+        uuid budget_category_id PK
+        string code UK
+        string name
+        string scope "BUILDING|SITE"
+        int sort_order
+        string status "ACTIVE|INACTIVE"
+    }
+    BUDGET_VERSION {
+        uuid budget_version_id PK
+        uuid company_id FK
+        uuid project_id FK "ORG_UNIT tipe PROJECT"
+        int version_no
+        string status "DRAFT|SUBMITTED|APPROVED|REJECTED|SUPERSEDED"
+        string revision_reason "wajib mulai versi 2"
+        boolean tax_included "file asal termasuk PPN; amount tetap sebelum PPN"
+        decimal source_total "total di file asal, sebelum PPN; opsional (K72)"
+        uuid source_attachment_id FK "file RAB asal"
+    }
+    BUDGET_LINE {
+        uuid budget_line_id PK
+        uuid company_id FK
+        uuid budget_version_id FK
+        uuid budget_category_id FK
+        uuid sub_project_id FK "cluster atau blok, opsional"
+        decimal amount
+    }
+    BUDGET_MANUAL_USAGE {
+        uuid budget_manual_usage_id PK
+        uuid company_id FK
+        uuid project_id FK
+        uuid budget_category_id FK
+        string kind "BEFORE_GO_LIVE|CONTRACT"
+        string contract_no "wajib untuk CONTRACT"
+        string contract_no_key "nomor tanpa spasi dan tanda baca"
+        uuid supplier_id FK "opsional"
+        decimal amount "nilai penuh SPK dan addendum"
+        date usage_date
+        string note
+    }
+    BUDGET_OVERRUN_LOG {
+        uuid budget_overrun_log_id PK
+        uuid company_id FK
+        uuid project_id FK
+        uuid budget_version_id FK
+        uuid budget_category_id FK
+        string document_type "MATERIAL_REQUEST|PURCHASE_ORDER|PURCHASE_INVOICE|BUDGET_MANUAL_USAGE|DISBURSEMENT_VOUCHER"
+        uuid document_id "polimorfik"
+        decimal remaining_amount "sisa saat diajukan"
+        decimal document_amount
+        decimal overrun_amount
+        string reason_code "PRICE_INCREASE|VOLUME_INCREASE|ADDITIONAL_WORK|BUDGET_NOT_REVISED|OTHER"
+        string reason_note "opsional; diisi untuk OTHER (K72)"
+        uuid filled_by FK
+        timestamptz filled_at
+    }
+
+    ORG_UNIT ||--o{ BUDGET_VERSION : "RAB project"
+    BUDGET_VERSION ||--|{ BUDGET_LINE : berisi
+    BUDGET_CATEGORY ||--o{ BUDGET_LINE : kategori
+    BUDGET_CATEGORY ||--o{ BUDGET_MANUAL_USAGE : kategori
+    BUDGET_CATEGORY |o--o{ MATERIAL_REQUEST_ITEM : kategori
+    BUDGET_CATEGORY |o--o{ PURCHASE_ORDER_ITEM : kategori
+    BUDGET_CATEGORY |o--o{ PURCHASE_INVOICE_ITEM : "tanpa PO"
+    BUDGET_VERSION ||--o{ BUDGET_OVERRUN_LOG : "dilampaui"
+    BUDGET_CATEGORY ||--o{ BUDGET_OVERRUN_LOG : kategori
+```
+
+| ENTITAS | Deskripsi | Aturan/catatan |
+|---|---|---|
+| BUDGET_CATEGORY | Master kategori pekerjaan tingkat grup, delapan isi awal (DOC-25 K47). | Yang sudah dipakai dinonaktifkan, tidak dihapus. |
+| BUDGET_VERSION | RAB satu PT di satu project, berversi. | Satu versi APPROVED per PT per project (K72). Versi yang disetujui hanya-baca. `source_total` dibandingkan dengan jumlah baris; beda hanya diperingatkan (OPS-VAL-072). |
+| BUDGET_LINE | Nilai RAB per kategori, boleh per cluster atau blok. | Kontrol di tingkat project per kategori; cluster atau blok hanya untuk rincian. |
+| BUDGET_MANUAL_USAGE | Pemakaian yang tidak berasal dari dokumen di sistem: belanja sebelum go-live dan SPK di luar sistem. | Setelah SPK dibuat di sistem, baris CONTRACT digantikan SERVICE_CONTRACT. Baris CONTRACT wajib punya lampiran SPK; satu lampiran cukup untuk semua baris dengan PT dan nomor SPK yang sama. Baris tidak dihapus. Perubahan nilai dan alasannya dicatat di AUDIT_EVENT (K72). |
+| BUDGET_OVERRUN_LOG | Alasan dan angka saat dokumen melebihi sisa RAB (K34). | Tidak diubah setelah dokumen diajukan. Kelebihan yang bertambah membuat baris baru. `reason_note` wajib bila alasannya OTHER (K72). |
+
+Sisa RAB tidak disimpan. Nilainya dihitung dari dokumen (BR-OPS-036 di DOC-18), supaya tidak ada dua angka yang bisa berbeda.
 
 ### 4.7 SA-18 Pembayaran dan dokumen Accounting (SI, PI, PE)
 
@@ -1337,6 +1458,9 @@ erDiagram
         uuid sales_person_id FK
         boolean is_return "nota kredit"
         uuid return_against FK "SALES_INVOICE asal"
+        boolean is_opening "saldo awal (DOC-25 K49)"
+        boolean is_opening_summary "satu baris per pihak, tanpa rincian"
+        string original_invoice_no "nomor faktur di sistem lama"
         uuid counterparty_company_id FK "COMPANY lawan, antar-PT"
         uuid inter_company_ref_id FK "PURCHASE_INVOICE pasangan di PT lawan"
         string tax_invoice_number "nomor faktur pajak, cadangan modul pajak"
@@ -1385,17 +1509,21 @@ erDiagram
         string document_number UK
         date posting_date
         time posting_time "dipakai bila update_stock"
-        string bill_no "nomor faktur pemasok, UK supplier_id + bill_no"
+        string bill_no "nomor faktur pemasok, kunci unik di DR-OPS-058"
         date bill_date
+        string tax_invoice_number "nomor faktur pajak pemasok; opsional (K75)"
+        date tax_invoice_date "opsional; menentukan tarif PPN (K75)"
         date due_date
-        uuid supplier_id FK "wajib kecuali belanja langsung tanpa pemasok terdaftar"
+        uuid supplier_id FK "wajib kecuali belanja langsung tanpa pemasok terdaftar atau utang karyawan"
         string supplier_name_free "nama toko untuk belanja langsung"
-        uuid account_id FK "akun utang credit_to: 2110 atau 2160 utang karyawan, FK komposit"
+        uuid account_id FK "akun utang credit_to: 2110, 2160 utang karyawan, atau 2165 retensi saldo awal, FK komposit"
         string currency_code FK
         uuid tax_template_id FK
         uuid payment_terms_template_id FK
         boolean update_stock "PI sekaligus menerima stok"
         boolean is_direct_purchase "belanja langsung tanpa PO dan PR"
+        string expense_kind "GOODS|EXPENSE; kosong untuk faktur dari PO (DR-OPS-072)"
+        string over_limit_reason "alasan nilai di atas batas PO atau estimasi, hanya untuk belanja langsung, boleh kosong (DR-OPS-064)"
         boolean paid_by_employee "ditalangi karyawan, reimbursement"
         uuid payee_user_id FK "APP_USER karyawan penalang, bila terdaftar"
         string payee_name "nama karyawan atau penerima reimbursement"
@@ -1406,6 +1534,12 @@ erDiagram
         uuid warehouse_id FK "gudang default bila update_stock"
         boolean is_return "nota debit"
         uuid return_against FK "PURCHASE_INVOICE asal"
+        boolean is_opening "saldo awal (DOC-25 K49); nomor asli di bill_no"
+        boolean is_opening_summary "satu baris per pihak, tanpa rincian"
+        decimal opening_tax_amount "PPN di dalam sisa, untuk dasar PPh (K48)"
+        string contract_no "nomor SPK atau kontrak, opsional; satu tagihan satu kontrak"
+        string contract_no_key "nomor tanpa spasi dan tanda baca; kosong bila tanpa kontrak"
+        string over_contract_reason "alasan total tagihan melebihi nilai SPK, boleh kosong (K66)"
         uuid counterparty_company_id FK "COMPANY lawan, antar-PT"
         uuid inter_company_ref_id FK "SALES_INVOICE pasangan di PT lawan"
         decimal net_total
@@ -1444,7 +1578,12 @@ erDiagram
         uuid batch_id FK
         uuid serial_no_id FK
         uuid account_id FK "2150, 2155, 1150, atau beban, FK komposit"
+        uuid budget_category_id FK "hanya baris tanpa PO (DOC-25 K47)"
         uuid cost_center_id FK
+        uuid expense_type_id FK "jenis biaya, hanya baris tanpa barang dan tanpa PO"
+        date service_period_start "opsional"
+        date service_period_end "opsional"
+        decimal cost_amount "amount ditambah PPN yang masuk biaya (K75); kosong selama draf"
     }
     PAYMENT_ENTRY {
         uuid payment_entry_id PK
@@ -1459,14 +1598,17 @@ erDiagram
         uuid supplier_id FK
         uuid payee_user_id FK "APP_USER karyawan, reimbursement"
         string payee_name
-        uuid account_id FK "akun pihak: piutang, utang, atau 2160 utang karyawan"
+        uuid account_id FK "akun pihak: piutang, utang, 2160 utang karyawan, atau 2123 saat kelebihan bayar dikembalikan (K64)"
         uuid mode_of_payment_id FK
         uuid bank_account_id FK "rekening PT, FK komposit, ACC-VAL-035"
-        decimal paid_amount
+        decimal paid_amount "uang yang ditransfer, setelah potongan"
+        decimal total_deduction_amount "turunan, PAYMENT_ENTRY_DEDUCTION"
         decimal total_allocated_amount "turunan"
-        decimal unallocated_amount "menjadi uang muka 2120 atau 1160"
+        decimal unallocated_amount "menjadi uang muka 2123, 1160, atau 1161"
+        boolean is_opening "uang muka lama; bank kosong, lawan 3900 (DOC-25 K49)"
         string reference_no "nomor transfer atau cek"
         date reference_date
+        string tax_invoice_number "nomor faktur pajak dari Coretax; opsional, hanya penerimaan (K71)"
         string status "DRAFT|SUBMITTED|CANCELLED"
         int posting_version
         uuid voucher_id FK "VOUCHER kas atau bank"
@@ -1482,12 +1624,14 @@ erDiagram
         uuid payment_entry_reference_id PK
         uuid company_id FK
         uuid payment_entry_id FK
-        string reference_type "SALES_INVOICE|PURCHASE_INVOICE|SALES_ORDER|PURCHASE_ORDER"
+        string reference_type "SALES_INVOICE|PURCHASE_INVOICE|SALES_ORDER|PURCHASE_ORDER|PROPERTY_SALE"
         uuid sales_invoice_id FK
         uuid purchase_invoice_id FK
         uuid sales_order_id FK "uang muka"
         uuid purchase_order_id FK "uang muka"
+        uuid property_sale_id FK "penjualan unit (SA-20)"
         uuid payment_schedule_id FK "termin yang dilunasi, opsional"
+        uuid disbursement_voucher_id FK "opsional; voucher milik tagihan yang sama (DR-OPS-070)"
         decimal total_amount "salinan grand_total referensi"
         decimal outstanding_amount "sebelum alokasi"
         decimal allocated_amount "lebih dari 0"
@@ -1495,35 +1639,46 @@ erDiagram
     PAYMENT_SCHEDULE {
         uuid payment_schedule_id PK
         uuid company_id FK
-        string parent_type "SALES_ORDER|SALES_INVOICE|PURCHASE_ORDER|PURCHASE_INVOICE"
+        string parent_type "SALES_ORDER|SALES_INVOICE|PURCHASE_ORDER|PURCHASE_INVOICE|PROPERTY_SALE"
         uuid sales_order_id FK
         uuid sales_invoice_id FK
         uuid purchase_order_id FK
         uuid purchase_invoice_id FK
+        uuid property_sale_id FK "penjualan unit (SA-20)"
         uuid payment_terms_line_id FK "termin asal"
         int line_no
+        string line_type "KEEP|BOOKING|DP|INSTALLMENT|SETTLEMENT; opsional, hanya penjualan unit"
+        string trigger_type "DATE; opsional, nilai lain belum dipakai"
         date due_date
         decimal invoice_portion
         decimal payment_amount
+        decimal vat_amount "PPN di atas payment_amount, hanya penjualan unit; kosong = tidak dipungut (K71)"
+        decimal opening_paid_amount "dibayar sebelum go-live, tanpa PPN; hanya pembeli berjalan (K97)"
+        decimal opening_paid_vat_amount "PPN yang dibayar sebelum go-live; kosong = tidak ada (K97)"
         decimal paid_amount "turunan"
-        decimal outstanding "turunan"
+        decimal outstanding "turunan; untuk unit termasuk vat_amount"
+        string line_status "ACTIVE|VOID"
     }
     DOCUMENT_TAX_LINE {
         uuid document_tax_line_id PK
         uuid company_id FK
-        string document_type "QUOTATION|SALES_ORDER|SALES_INVOICE|SUPPLIER_QUOTATION|PURCHASE_ORDER|PURCHASE_RECEIPT|PURCHASE_INVOICE"
+        string document_type "QUOTATION|SALES_ORDER|SALES_INVOICE|SUPPLIER_QUOTATION|PURCHASE_ORDER|PURCHASE_RECEIPT|PURCHASE_INVOICE|PAYMENT_ENTRY"
         uuid document_id "polimorfik"
         int line_no
         uuid tax_template_line_id FK "baris template asal"
+        uuid tax_rate_id FK "tarif yang dipakai; kosong bila tarif khusus barang (K75)"
+        date tax_date "opsional; tanggal yang menentukan tarif"
         string tax_type "PPN|PPH|LAINNYA"
         string charge_type "ON_NET_TOTAL|ON_PREVIOUS_ROW_TOTAL|ACTUAL"
-        uuid account_id FK "akun pajak PT dokumen, 2130 atau 1140, FK komposit"
-        decimal rate
-        decimal tax_base_amount "DPP"
+        uuid account_id FK "akun pajak PT dokumen, 2130 atau 1140, FK komposit; kosong bila masuk biaya"
+        decimal rate "persen resmi, mis. 12"
+        decimal net_amount "nilai sebelum pajak"
+        decimal tax_base_amount "DPP, mis. 11/12 dari nilai sebelum pajak"
         decimal tax_amount
         decimal total "running total"
         boolean included_in_price
         string add_deduct "ADD|DEDUCT"
+        boolean is_in_cost "ya = PPN pembelian masuk biaya, bukan 1140 (K75)"
         uuid cost_center_id FK
         jsonb item_wise_tax_detail "rincian per baris barang"
     }
@@ -1579,6 +1734,8 @@ erDiagram
     PURCHASE_INVOICE ||--o{ PAYMENT_SCHEDULE : "jadwal bayar"
     SALES_ORDER |o--o{ PAYMENT_SCHEDULE : "jadwal bayar"
     PURCHASE_ORDER |o--o{ PAYMENT_SCHEDULE : "jadwal bayar"
+    PROPERTY_SALE |o--o{ PAYMENT_SCHEDULE : "jadwal bayar unit"
+    PROPERTY_SALE |o--o{ PAYMENT_ENTRY_REFERENCE : "uang muka unit"
     PAYMENT_TERMS_LINE |o--o{ PAYMENT_SCHEDULE : "termin asal"
     SALES_INVOICE ||--o{ DOCUMENT_TAX_LINE : "pajak polimorfik"
     PURCHASE_INVOICE ||--o{ DOCUMENT_TAX_LINE : "pajak polimorfik"
@@ -1591,12 +1748,256 @@ erDiagram
 |---|---|---|
 | SALES_INVOICE | Faktur penjualan; dokumen Accounting (D-OPS-07, FD-33) yang membentuk VOUCHER Dr 1120 / Cr 4130 atau 4110 / Cr 2130. Pasangan SI ↔ PI untuk pelanggan internal baru ada bersama penjualan antar-PT dengan margin (FR-SL-015, P2); di baseline barang dipindah lewat transfer antar-PT senilai harga pokok (OQ-OPS-04). | Header wajib PT dan project (R-33.1). Wajib DN lebih dulu untuk barang stok bila CFG-SL02 = Ya (cek lewat `delivery_note_item_id`), juga bila pelanggan sudah membayar (17 Des 2026, DOC-25 K22; penerimaannya menjadi uang muka di PAYMENT_ENTRY). `account_id` dari PARTY_ACCOUNT → default PT. `outstanding_amount`, `payment_status`, `due_date` turunan. Nota kredit: `is_return`, nilai negatif, `return_against` (DR-OPS-024). |
 | SALES_INVOICE_ITEM | Baris faktur dengan akun pendapatan dan cost center. | `account_id` dari ITEM_DEFAULT → ITEM_GROUP_DEFAULT → default PT. Kumulatif tagihan per baris SO/DN ≤ qty sumber (DR-OPS-022). |
-| PURCHASE_INVOICE | Faktur pembelian; dokumen Accounting yang membentuk VOUCHER Dr 2150/beban/persediaan / Dr 1140 / Cr 2110. Mendukung **belanja langsung**: `update_stock` (PI sekaligus menerima stok tanpa PR), `is_direct_purchase` (tanpa PO/PR), `paid_by_employee` + `payee_user_id`/`payee_name` (reimbursement karyawan), `is_paid` (dibayar tunai saat itu). | DR-OPS-028. UK `(company_id, supplier_id, bill_no)` mencegah faktur pemasok ganda (peringatan bila `supplier_id` kosong). `supplier_id` kosong hanya boleh bila `is_direct_purchase = true` (pemasok umum/toko, QD-OPS-07). Pemasok `on_hold` jenis PAYMENT memblokir pembayaran, bukan faktur. |
+| PURCHASE_INVOICE | Faktur pembelian; dokumen Accounting yang membentuk VOUCHER Dr 2150/beban/persediaan / Dr 1140 / Cr 2110. Dr 1140 hanya untuk PPN yang dapat dikreditkan (DR-OPS-062). Mendukung **belanja langsung**: `update_stock` (PI sekaligus menerima stok tanpa PR), `is_direct_purchase` (tanpa PO/PR), `paid_by_employee` + `payee_user_id`/`payee_name` (reimbursement karyawan), `is_paid` (dibayar tunai saat itu). Alasan belanja di atas batas disimpan di `over_limit_reason` (DOC-25 K85). | DR-OPS-028. Kunci unik nomor faktur per PT dan pemasok mencegah faktur ganda, termasuk yang ditulis sedikit berbeda (DR-OPS-063); saldo awal memakai kunci tersendiri (DR-OPS-058) (peringatan bila `supplier_id` kosong). `supplier_id` kosong hanya boleh bila `is_direct_purchase = true` (pemasok umum/toko, QD-OPS-07) atau `paid_by_employee = true` (saldo awal utang karyawan, DR-OPS-054). Pemasok `on_hold` jenis PAYMENT memblokir pembayaran, bukan faktur. |
 | PURCHASE_INVOICE_ITEM | Baris faktur pembelian. | Dengan PR: `account_id` = 2150 (stok/non-stok) atau 2155 (aset tetap). `update_stock`: barang STOCK wajib `warehouse_id`, `account_id` = akun persediaan gudang, membentuk SLE. NON_STOCK: akun beban. |
-| PAYMENT_ENTRY | Penerimaan/pembayaran kas-bank (FD-33) dengan alokasi ke faktur atau uang muka. Membentuk VOUCHER kas/bank. | `bank_account_id` milik PT dokumen dan project terdaftar sebagai pemakai rekening (ACC-VAL-035, ACC-VAL-039). Tepat satu dari `customer_id`/`supplier_id`/`payee_user_id`-atau-`payee_name` sesuai `party_type` (DR-OPS-031). `unallocated_amount` → uang muka 2120 (terima) atau 1160 (bayar). Tidak mengubah status rekonsiliasi bank (R-33.4). |
-| PAYMENT_ENTRY_REFERENCE | Alokasi pembayaran ke SI, PI, atau uang muka SO/PO. | Tepat satu FK referensi terisi sesuai `reference_type` (CHECK). `allocated_amount` ≤ `outstanding_amount`; Σ alokasi ≤ `paid_amount` (DR-OPS-026). Referensi harus PT dan pihak yang sama. |
-| PAYMENT_SCHEDULE | Jadwal jatuh tempo per dokumen, disalin dari PAYMENT_TERMS_LINE. | Tepat satu FK induk terisi sesuai `parent_type`. Σ `payment_amount` = `grand_total` dokumen; Σ `invoice_portion` = 100 (DR-OPS-027). |
-| DOCUMENT_TAX_LINE | Baris pajak dokumen penjualan/pembelian (polimorfik), hasil penerapan TAX_TEMPLATE dan ITEM_TAX_TEMPLATE. | `account_id` hasil terjemahan `group_account_code` ke akun PT dokumen (D-OPS-DM-06). Pada SI/PI menjadi baris VOUCHER pajak. Keberadaan dokumen induk divalidasi trigger (DR-OPS-030). |
+| PAYMENT_ENTRY | Penerimaan/pembayaran kas-bank (FD-33) dengan alokasi ke faktur atau uang muka. Membentuk VOUCHER kas/bank. | `bank_account_id` milik PT dokumen dan project terdaftar sebagai pemakai rekening (ACC-VAL-035, ACC-VAL-039). Tepat satu dari `customer_id`/`supplier_id`/`payee_user_id`-atau-`payee_name` sesuai `party_type` (DR-OPS-031). `unallocated_amount` → uang muka 2123 (terima) atau 1160 (bayar). Tidak mengubah status rekonsiliasi bank (R-33.4). |
+| PAYMENT_ENTRY_REFERENCE | Alokasi pembayaran ke SI, PI, uang muka SO/PO, atau penjualan unit (SA-20). | Tepat satu FK referensi terisi sesuai `reference_type` (CHECK). `allocated_amount` ≤ `outstanding_amount`; Σ alokasi ≤ `paid_amount` (DR-OPS-026). Referensi harus PT dan pihak yang sama. |
+| PAYMENT_SCHEDULE | Jadwal jatuh tempo per dokumen, disalin dari PAYMENT_TERMS_LINE. | Tepat satu FK induk terisi sesuai `parent_type`. Σ `payment_amount` = `grand_total` dokumen; Σ `invoice_portion` = 100 (DR-OPS-027). Untuk PROPERTY_SALE, Σ `payment_amount` baris ACTIVE = `net_price` dan `due_date` wajib. `vat_amount` ditulis terpisah, jadi tidak mengubah jumlah itu. `paid_amount` = kedua kolom `opening_paid_*` ditambah alokasi Payment Entry (DR-OPS-074). |
+| DOCUMENT_TAX_LINE | Baris pajak dokumen penjualan/pembelian (polimorfik), hasil penerapan TAX_TEMPLATE dan ITEM_TAX_TEMPLATE. | `account_id` hasil terjemahan `group_account_code` ke akun PT dokumen (D-OPS-DM-06). Pada SI/PI menjadi baris VOUCHER pajak. Keberadaan dokumen induk divalidasi trigger (DR-OPS-030). Untuk `PAYMENT_ENTRY` hanya memuat PPN atas uang yang diterima; potongan PPh tetap di PAYMENT_ENTRY_DEDUCTION (DR-OPS-060). `is_in_cost` menandai PPN pembelian yang menjadi biaya (DR-OPS-062). |
+
+### 4.7A Tarif pajak dan potongan PPh kontraktor (28 dan 30 Des 2026, usulan)
+
+Dasar: DOC-25 K48. Sistem hanya mencatat potongannya. Bukti potong dan pelaporan dikerjakan di luar sistem.
+
+```mermaid
+erDiagram
+    SUPPLIER_CERTIFICATE {
+        uuid supplier_certificate_id PK
+        uuid supplier_id FK
+        string certificate_type "SBU|SKK"
+        string qualification "SMALL|MEDIUM|LARGE|SPECIALIST|INDIVIDUAL"
+        string certificate_no
+        date valid_from
+        date valid_until
+        uuid attachment_id FK
+        uuid verified_by FK
+    }
+    TAX_RATE {
+        uuid tax_rate_id PK
+        string tax_type "PPN|PPH"
+        string tax_code "mis. PPN, PPH_KONSTRUKSI, atau PPH_KONSULTANSI_KONSTRUKSI"
+        string rate_class "PPN: umum, jasa pengiriman paket; PPh: kecil dan perorangan, menengah ke atas, tanpa sertifikat"
+        decimal rate "persen resmi, mis. 12 atau 1.75"
+        int base_numerator "pembilang pengali dasar pajak, mis. 11; 1 bila tanpa pengali"
+        int base_denominator "penyebutnya, mis. 12; 1 bila tanpa pengali"
+        date valid_from
+        date valid_until "kosong selama belum ada penggantinya"
+        string legal_basis "mis. PMK 131/2024 atau PP 9/2022"
+        string group_account_code "akun utang PPh di COA grup; kosong untuk PPN"
+        string status "PENDING_APPROVAL|APPROVED|REJECTED"
+        text change_reason "opsional"
+        uuid submitted_by FK
+        timestamptz submitted_at
+        uuid approved_by FK "opsional; penyetuju, bukan pengajunya (DR-OPS-061)"
+        timestamptz approved_at
+    }
+    PAYMENT_ENTRY_DEDUCTION {
+        uuid payment_entry_deduction_id PK
+        uuid company_id FK
+        uuid payment_entry_id FK
+        int line_no
+        uuid tax_rate_id FK "tarif rujukan"
+        uuid supplier_certificate_id FK "kosong = tanpa sertifikat"
+        string certificate_no "salinan saat dibayar"
+        decimal tax_base_amount "uang yang dilunasi, sebelum PPN"
+        decimal rate "persen, mis. 1.75"
+        decimal tax_amount
+        string override_reason
+        uuid account_id FK "akun utang PPh PT, FK komposit"
+        string slip_no "nomor bukti potong, diisi kemudian"
+        date slip_date
+    }
+
+    SUPPLIER ||--o{ SUPPLIER_CERTIFICATE : memiliki
+    PAYMENT_ENTRY ||--o{ PAYMENT_ENTRY_DEDUCTION : dipotong
+    TAX_RATE ||--o{ PAYMENT_ENTRY_DEDUCTION : tarif
+    TAX_RATE |o--o{ DOCUMENT_TAX_LINE : "tarif PPN"
+    SUPPLIER_CERTIFICATE |o--o{ PAYMENT_ENTRY_DEDUCTION : dasar
+```
+
+| ENTITAS | Deskripsi | Aturan/catatan |
+|---|---|---|
+| SUPPLIER_CERTIFICATE | Sertifikat usaha atau keahlian pemasok jasa konstruksi. | Yang berlaku pada tanggal bayar menentukan kelas tarif. Tidak ada yang berlaku = tanpa sertifikat. Lampirannya tercatat di PT yang mengunggah, tetapi dapat dibaca PT lain yang memakai pemasok itu (**Usulan**). |
+| TAX_RATE | Tarif PPN dan potongan PPh tingkat grup, berlaku menurut tanggal (CFG-P07 dan CFG-P09, DOC-25 K48, K75). | Tarif efektif = `rate` × `base_numerator` ÷ `base_denominator`; PPN umum 12 × 11 ÷ 12 = 11. Tarif lama tidak diubah. Tarif baru menjadi baris baru, dan tanggal akhir baris lama terisi saat baris baru disetujui (DR-OPS-061). |
+| PAYMENT_ENTRY_DEDUCTION | Baris potongan di pembayaran. | Masuk voucher Payment Entry yang sama sebagai kredit utang PPh (DR-OPS-053). |
+
+Status PKP pemasok menjadi kolom `is_vat_registered` di SUPPLIER.
+
+### 4.7B Saldo awal rinci per pihak (28 Des 2026, usulan)
+
+Dasar: DOC-25 K49. File yang diunggah memakai kepala impor yang sama dengan saldo awal GL (`OPENING_BALANCE_IMPORT`, DOC-06 §5.7) dengan `import_kind = PARTY`. Setelah disetujui, setiap baris menjadi satu dokumen, kecuali baris angsuran dari satu faktur yang digabung (DOC-25 K63, DR-OPS-059).
+
+```mermaid
+erDiagram
+    OPENING_PARTY_LINE {
+        uuid opening_party_line_id PK
+        uuid company_id FK
+        uuid ob_import_id FK "OPENING_BALANCE_IMPORT"
+        int row_no
+        string balance_kind "RECEIVABLE|PAYABLE|EMPLOYEE|RETENTION|SUPPLIER_ADVANCE"
+        uuid project_id FK
+        uuid customer_id FK
+        uuid supplier_id FK
+        uuid payee_user_id FK
+        string original_no "nomor faktur asli"
+        int installment_no "nomor angsuran asli; kosong bila tidak dicicil (K63)"
+        boolean is_summary "tanpa rincian"
+        date original_date
+        date due_date
+        decimal original_amount
+        decimal outstanding_amount "yang dimuat"
+        decimal tax_in_outstanding "PPN di dalam sisa"
+        string contract_no "nomor SPK, opsional"
+        uuid account_id FK "akun saldo, FK komposit"
+        uuid sales_invoice_id FK "hasil"
+        uuid purchase_invoice_id FK "hasil"
+        uuid payment_entry_id FK "hasil"
+        string validation_status "VALID|INVALID"
+        text validation_errors
+    }
+
+    CUSTOMER |o--o{ OPENING_PARTY_LINE : piutang
+    SUPPLIER |o--o{ OPENING_PARTY_LINE : "utang, retensi, uang muka"
+    OPENING_PARTY_LINE }o--o| SALES_INVOICE : menjadi
+    OPENING_PARTY_LINE }o--o| PURCHASE_INVOICE : menjadi
+    OPENING_PARTY_LINE |o--o| PAYMENT_ENTRY : menjadi
+```
+
+| `balance_kind` | Dokumen hasil | Jurnal |
+|---|---|---|
+| RECEIVABLE | Sales Invoice | D 1120 · K 3900 |
+| PAYABLE | Purchase Invoice | D 3900 · K 2110 |
+| EMPLOYEE | Purchase Invoice ke karyawan | D 3900 · K 2160 |
+| RETENTION | Purchase Invoice, jatuh tempo akhir masa pemeliharaan | D 3900 · K 2165 |
+| SUPPLIER_ADVANCE | Payment Entry yang belum dialokasikan, tanpa rekening bank | D 1160 atau 1161 · K 3900 |
+
+### 4.7C Voucher Pengeluaran dan Jenis Biaya (31 Des 2026, usulan)
+
+Dasar: DOC-25 K94 dan [usulan Voucher Pengeluaran](../spesifikasi/Usulan-Desain-Voucher-Pengeluaran.md) §6. Menggantikan baris DISBURSEMENT_VOUCHER di §4.6A. Struktur tabel **Usulan** sampai ditelaah Tech Lead; perlakuan jurnalnya menunggu Accounting.
+
+```mermaid
+erDiagram
+    DISBURSEMENT_VOUCHER {
+        uuid disbursement_voucher_id PK
+        uuid company_id FK "PT pembayar, sama dengan PT tagihan"
+        uuid project_id FK "project tagihan"
+        uuid series_id FK
+        string document_number UK
+        date document_date
+        uuid purchase_invoice_id FK "satu tagihan per voucher"
+        string source_type "PO_INVOICE|DIRECT_PURCHASE|EXPENSE|OTHER"
+        decimal amount "lebih dari 0"
+        decimal paid_amount "turunan, transfer ditambah PPh yang dipotong"
+        uuid mode_of_payment_id FK
+        date planned_payment_date "opsional"
+        string payee_name "harus terisi sebelum SUBMITTED"
+        uuid party_bank_account_id FK "rekening pemasok, opsional"
+        string payee_bank_name "salinan saat diajukan"
+        string payee_account_no "salinan saat diajukan"
+        string payee_account_holder "salinan saat diajukan"
+        text description
+        string status "DRAFT|SUBMITTED|CANCELLED"
+        string payment_status "UNPAID|PARTLY_PAID|PAID, turunan"
+        int posting_version
+        date posting_date "tanggal otorisasi, bila ada jurnal pemindahan"
+        timestamptz closed_at "sisa ditutup"
+        uuid closed_by FK
+        string close_reason
+        uuid created_by FK
+        uuid submitted_by FK
+        timestamptz submitted_at
+    }
+    DISBURSEMENT_VOUCHER_ALLOCATION {
+        uuid disbursement_voucher_allocation_id PK
+        uuid company_id FK "PT pembayar"
+        uuid disbursement_voucher_id FK
+        int line_no
+        uuid purchase_invoice_item_id FK "baris biaya yang dipindah"
+        uuid allocated_company_id FK "PT penanggung, boleh sama dengan PT pembayar"
+        uuid allocated_project_id FK "project penanggung"
+        uuid budget_category_id FK "untuk project properti"
+        uuid account_id FK "akun di PT penanggung"
+        uuid cost_center_id FK "milik PT penanggung"
+        decimal amount "bagian yang dipindah, lebih dari 0"
+    }
+    PURCHASE_INVOICE_ITEM_ALLOCATION {
+        uuid purchase_invoice_item_allocation_id PK
+        uuid company_id FK "PT tagihan"
+        uuid purchase_invoice_item_id FK
+        uuid allocated_company_id FK "PT penanggung"
+        uuid allocated_project_id FK "project penanggung"
+        string target_type "UNIT|SITE"
+        uuid property_unit_id FK "unit milik PT penanggung; kosong untuk SITE"
+        decimal amount "lebih dari 0"
+        string status "ACTIVE|REPLACED"
+        uuid replaced_by_id FK
+        string reason
+        uuid allocated_by FK
+        timestamptz allocated_at
+    }
+    EXPENSE_TYPE {
+        uuid expense_type_id PK
+        string code UK
+        string name
+        boolean is_contract_based "nomor kontrak diminta di tagihan"
+        boolean requires_period "periode awal dan akhir diminta di baris"
+        boolean allow_prepaid "boleh dicatat ke biaya dibayar di muka"
+        boolean requires_procurement_ack "vouchernya diketahui Kepala Procurement"
+        int sort_order
+        string status "ACTIVE|INACTIVE"
+    }
+    EXPENSE_TYPE_ACCOUNT {
+        uuid expense_type_account_id PK
+        uuid company_id FK
+        uuid expense_type_id FK
+        uuid account_id FK "FK komposit"
+    }
+    EXPENSE_TYPE_DOCUMENT {
+        uuid expense_type_document_id PK
+        uuid expense_type_id FK
+        string document_kind "INVOICE|DELIVERY_NOTE|PHOTO|SALES_SLIP|CONTRACT|BILLING_CODE|TAX_PAYMENT_PROOF|PROGRESS_OPNAME|WAGE_LIST|TRANSFER_PROOF|OTHER"
+        string required_stage "SUBMIT|AFTER_PAYMENT"
+        boolean is_required
+    }
+    EXPENSE_TYPE_CHANGE {
+        uuid expense_type_change_id PK
+        uuid expense_type_id FK
+        string change_type "CREATE|UPDATE|REACTIVATE"
+        jsonb before_values "kosong untuk jenis baru"
+        jsonb after_values "syarat, akun per PT, dan bukti yang diusulkan"
+        text reason "alasan pengaju"
+        string status "PENDING_APPROVAL|APPLIED|REJECTED|WITHDRAWN"
+        uuid submitted_by FK
+        timestamptz submitted_at
+        uuid decided_by FK "opsional; penyetuju atau penolak, bukan pengajunya"
+        timestamptz decided_at "opsional"
+        text decision_note "opsional; terisi bila ditolak"
+    }
+
+    PURCHASE_INVOICE ||--o{ DISBURSEMENT_VOUCHER : "diajukan bayar"
+    DISBURSEMENT_VOUCHER ||--o{ DISBURSEMENT_VOUCHER_ALLOCATION : "biaya dipindah"
+    PURCHASE_INVOICE_ITEM ||--o{ DISBURSEMENT_VOUCHER_ALLOCATION : "asal biaya"
+    DISBURSEMENT_VOUCHER |o--o{ PAYMENT_ENTRY_REFERENCE : dibayar
+    PURCHASE_INVOICE_ITEM ||--o{ PURCHASE_INVOICE_ITEM_ALLOCATION : "rincian unit"
+    PROPERTY_UNIT |o--o{ PURCHASE_INVOICE_ITEM_ALLOCATION : "menerima biaya"
+    BUDGET_CATEGORY |o--o{ DISBURSEMENT_VOUCHER_ALLOCATION : "kategori pekerjaan"
+    EXPENSE_TYPE ||--o{ EXPENSE_TYPE_ACCOUNT : "akun per PT"
+    EXPENSE_TYPE ||--o{ EXPENSE_TYPE_DOCUMENT : "bukti"
+    EXPENSE_TYPE ||--o{ EXPENSE_TYPE_CHANGE : "riwayat perubahan"
+    EXPENSE_TYPE |o--o{ PURCHASE_INVOICE_ITEM : "jenis biaya"
+```
+
+| Entitas | Arti | Aturan |
+|---|---|---|
+| DISBURSEMENT_VOUCHER | Pengajuan bayar untuk satu tagihan. Tagihan boleh punya beberapa voucher. | DR-OPS-070. Penyetuju dibaca dari WORKFLOW_ACTION_LOG, tidak disalin. Voucher GL hasil otorisasi dicari lewat `VOUCHER.source_document_type` dan `source_document_id`. |
+| DISBURSEMENT_VOUCHER_ALLOCATION | Bagian biaya yang dipindah ke PT atau project lain. | Hanya bagian yang dipindah; sisanya milik PT dan project tagihan. DR-OPS-071. |
+| PURCHASE_INVOICE_ITEM_ALLOCATION | Rincian biaya upah, kontraktor, dan alat per unit atau Kawasan. | Tidak membentuk jurnal. Pasangannya untuk bahan adalah STOCK_ENTRY_ITEM_ALLOCATION. DR-OPS-071. |
+| EXPENSE_TYPE | Jenis pengeluaran tanpa PO, sama untuk semua PT. | DR-OPS-072, DR-OPS-073. Jenis baru tersimpan INACTIVE sampai disetujui. Daftarnya diisi Finance (TA-09). |
+| EXPENSE_TYPE_ACCOUNT | Akun jenis biaya di satu PT. | Satu akun per jenis per PT. |
+| EXPENSE_TYPE_DOCUMENT | Bukti yang diminta dan kapan harus ada. | SUBMIT: sebelum voucher diajukan. AFTER_PAYMENT: menyusul setelah dibayar, misalnya bukti setor pajak (NTPN). |
+| EXPENSE_TYPE_CHANGE | Usulan perubahan jenis biaya, beserta pengaju, pemutus, dan alasannya (DOC-25 K96). | Isi EXPENSE_TYPE, EXPENSE_TYPE_ACCOUNT, dan EXPENSE_TYPE_DOCUMENT baru berubah saat disetujui. DR-OPS-073. |
+
+**Contoh pembagian (karangan, juta rupiah).** Pekerjaan 100, potongan uang muka dan retensi −25, tagihan dan voucher 75. PT B menanggung 40. Yang ditulis hanya satu baris pembagian: PT B 40. PT pembayar menanggung sisanya, 60.
 
 ### 4.8 SA-19 Buku stok dan valuasi
 
@@ -1650,6 +2051,19 @@ erDiagram
         decimal amount
         uuid account_id FK "akun lawan beban atau penerimaan, FK komposit"
         uuid cost_center_id FK
+    }
+    STOCK_ENTRY_ITEM_ALLOCATION {
+        uuid stock_entry_item_allocation_id PK
+        uuid company_id FK
+        uuid stock_entry_item_id FK "baris pemakaian"
+        string target_type "UNIT|SITE, SITE = Kawasan"
+        uuid property_unit_id FK "wajib bila UNIT"
+        decimal stock_qty "satuan stok, sama dengan baris pemakaian"
+        string status "ACTIVE|REPLACED"
+        uuid replaced_by_id FK "baris pengganti"
+        string reason "wajib bila mengganti"
+        uuid allocated_by FK
+        timestamptz allocated_at
     }
     STOCK_RECONCILIATION {
         uuid stock_reconciliation_id PK
@@ -1769,6 +2183,9 @@ erDiagram
     STOCK_ADJUSTMENT_REASON |o--o{ STOCK_ENTRY : alasan
     MATERIAL_REQUEST |o--o{ STOCK_ENTRY : "dipenuhi"
     STOCK_ENTRY ||--|{ STOCK_ENTRY_ITEM : berisi
+    STOCK_ENTRY_ITEM ||--o{ STOCK_ENTRY_ITEM_ALLOCATION : "dibagi ke unit"
+    PROPERTY_UNIT |o--o{ STOCK_ENTRY_ITEM_ALLOCATION : "menerima bahan"
+    STOCK_ENTRY_ITEM_ALLOCATION |o--o| STOCK_ENTRY_ITEM_ALLOCATION : "diganti oleh"
     STOCK_ENTRY |o--o{ STOCK_ENTRY : "amend dari"
     MATERIAL_REQUEST_ITEM |o--o{ STOCK_ENTRY_ITEM : "sumber baris"
     ITEM ||--o{ STOCK_ENTRY_ITEM : barang
@@ -1813,6 +2230,7 @@ erDiagram
 |---|---|---|
 | STOCK_ENTRY | Mutasi stok internal satu PT: penerimaan lain, pemakaian, transfer antar-gudang, transfer via gudang transit, transfer antar-project. | Semua gudang milik PT dokumen; perpindahan antar-PT ditolak dan diarahkan ke DN ↔ PR (DR-OPS-034, D-OPS-09). `target_project_id` diisi bila transfer antar-project (termasuk transfer project dalam gudang yang sama, BR-OPS-004 DOC-18); keduanya harus ditugaskan ke PT (DR-OPS-004) dan voucher seimbang per project lewat akun INTER_PROJECT 1190 (DR-021 Accounting). Jenis "Transfer antar-PT" di STOCK_ENTRY_TYPE hanya pintasan UI yang membentuk pasangan DN ↔ PR (QD-OPS-04). |
 | STOCK_ENTRY_ITEM | Baris mutasi dengan gudang asal dan/atau tujuan sesuai `purpose`. | MATERIAL_ISSUE: hanya asal; MATERIAL_RECEIPT: hanya tujuan; MATERIAL_TRANSFER: keduanya; kunci asal `(gudang asal, project_id)` ≠ kunci tujuan `(gudang tujuan, target_project_id atau project_id)` (CHECK), sehingga gudang sama diizinkan bila project berbeda. `account_id` wajib untuk ISSUE/RECEIPT. Rate transfer = rate valuasi kunci asal (item + gudang asal + project asal). |
+| STOCK_ENTRY_ITEM_ALLOCATION | Pembagian satu baris pemakaian bahan bangunan ke unit atau Kawasan (28 Des 2026, DOC-25 K44; struktur **Usulan**). | Hanya untuk `purpose` MATERIAL_ISSUE. Nilai tidak disimpan: `stock_qty` ÷ qty baris × nilai SLE baris itu, sehingga ikut berubah bila ada repost. Mengubah pembagian = baris lama REPLACED dan baris baru ACTIVE (DR-OPS-049, DR-OPS-050). |
 | STOCK_RECONCILIATION | Opname fisik atau input saldo awal stok cut-over (DOC-19 §9 urutan 8). | Project header menentukan kunci saldo yang dihitung. `purpose = OPENING_STOCK` hanya sebelum ada SLE lain untuk kunci item + gudang + project, membentuk Dr 1150 / Cr 3900 Saldo awal sementara (FD-13; impor saldo awal GL tidak memuat 1150, BR-OPS-028); `STOCK_RECONCILIATION` wajib alasan. Pembekuan transaksi selama opname mengikuti CFG-ST05. |
 | STOCK_RECONCILIATION_ITEM | Qty hitung fisik dan rate per item + gudang (+ project header), dirinci per batch bila dilacak. | `current_qty`/`current_valuation_rate` diambil pada **jam snapshot opname** (FR-ST-009, R-39.3) dan disimpan sebagai bukti; mutasi sesudah jam itu tidak mengubah selisih (R-39.5, **Asumsi**). SLE yang dibentuk berisi `qty_change = qty − current_qty`. |
 | STOCK_LEDGER_ENTRY | **Buku stok, sumber kebenaran** qty dan nilai persediaan (D-OPS-DM-01). Satu baris per baris dokumen × gudang (× batch/serial bila dilacak). | Append-only: baris tidak dihapus dan kolom fakta tidak diubah; pembatalan menambah baris pembalik `is_cancelled = true` + `reverses_stock_ledger_entry_id` (DR-OPS-014). Kolom turunan (`valuation_rate`, `stock_value_difference` baris keluar, `qty_after`, `value_after`) hanya ditulis ulang oleh job repost (D-OPS-DM-10). `qty_after`, `value_after`, dan `valuation_rate` dihitung per kunci **item + gudang + project** (BR-OPS-004); batch/serial hanya rincian. `qty_after ≥ 0` bila CFG-ST02 = Tidak (DR-OPS-016). Hanya ITEM `item_kind = STOCK`. |
@@ -1822,20 +2240,301 @@ erDiagram
 
 ---
 
+### 4.9 SA-20 Penjualan unit properti (25 Des 2026)
+
+Masuk lingkup go-live lewat DOC-25 K30. Kebutuhannya FR-PROP di [rancangan modul properti](https://github.com/itdepartementisykariman/ERP_Architectures/blob/main/Property%20Modul/01-Rancangan-Modul-Properti.md). Alur dan layarnya ada di [bedah go-live](https://github.com/itdepartementisykariman/ERP_Architectures/blob/main/Property%20Modul/07-Bedah-Go-Live-Penjualan-Unit.md), contoh isi dan jurnalnya di [isi ERD penjualan unit](https://github.com/itdepartementisykariman/ERP_Architectures/blob/main/Property%20Modul/08-Isi-ERD-Penjualan-Unit.md). Status struktur: **Usulan** sampai ditelaah Tech Lead.
+
+```mermaid
+erDiagram
+    PROPERTY_REFERENCE {
+        uuid property_reference_id PK
+        string kind "RIGHT_TYPE|AKAD|APPROVAL_CHECK|PPJB_CHECK"
+        string check_scope "PROJECT|BUYER; hanya untuk PPJB_CHECK, kosong = diperiksa per pembeli (K91)"
+        string code "unik per kind"
+        string name
+        boolean is_active
+    }
+    UNIT_TYPE {
+        uuid unit_type_id PK
+        uuid company_id FK
+        uuid project_id FK "ORG_UNIT tipe PROJECT"
+        string code "unik per project"
+        string name
+        string product_kind "HOUSE|BOARDING|LAND|KIOSK|TOURISM|CEMETERY"
+        uuid right_type_id FK "PROPERTY_REFERENCE kind RIGHT_TYPE; opsional"
+        decimal land_area "m2"
+        decimal building_area "m2"
+        decimal list_price "harga jual tunai awal"
+        decimal floor_price "harga terendah tunai; boleh kosong"
+        string floor_price_source "MANUAL|CALCULATED"
+        decimal budget_cost "HPP anggaran: tanah, bangunan, izin, sarana; boleh kosong"
+        decimal break_even_price "titik impas: harga jual saat laba nol; boleh kosong (K89)"
+        string vat_treatment "COLLECTED|GOVERNMENT_BORNE|EXEMPT; opsional, nilai awal untuk penjualan (K71)"
+    }
+    UNIT_TYPE_PAYMENT_PLAN {
+        uuid unit_type_payment_plan_id PK
+        uuid company_id FK
+        uuid unit_type_id FK
+        uuid payment_terms_template_id FK "cara bayar, mis. cicilan 12 bulan"
+        decimal price_addition "kenaikan dari harga tunai, rupiah"
+        decimal floor_price "harga terendah cara bayar ini; kosong = harga terendah tunai + price_addition (K89)"
+        boolean is_active
+    }
+    PROPERTY_UNIT {
+        uuid property_unit_id PK
+        uuid company_id FK
+        uuid stage_project_id FK "ORG_UNIT sub-project (tahap)"
+        uuid unit_type_id FK
+        string block_no
+        string unit_no
+        decimal land_area "kosong = ikut tipe"
+        decimal building_area "kosong = ikut tipe"
+        decimal price "harga tunai unit ini"
+        string status "PLANNED|AVAILABLE|RESERVED|SOLD|HOLD"
+    }
+    PROJECT_SALES_APPROVAL {
+        uuid project_sales_approval_id PK
+        uuid company_id FK
+        uuid project_id FK "ORG_UNIT tipe PROJECT"
+        uuid stage_project_id FK "ORG_UNIT sub-project (tahap); kosong = seluruh project"
+        int version_no
+        jsonb checklist "butir P-09 dan hasilnya"
+        string status "DRAFT|SUBMITTED|APPROVED|REJECTED|SUPERSEDED"
+    }
+    UNIT_CHANGE_REQUEST {
+        uuid unit_change_request_id PK
+        uuid company_id FK
+        uuid project_id FK "ORG_UNIT tipe PROJECT"
+        string change_type "SELLING_PRICE|FLOOR_PRICE|BUDGET_COST|BREAK_EVEN|HOLD|RELEASE"
+        text reason
+        string status "DRAFT|SUBMITTED|APPROVED|REJECTED"
+    }
+    UNIT_CHANGE_REQUEST_LINE {
+        uuid unit_change_request_line_id PK
+        uuid company_id FK
+        uuid unit_change_request_id FK
+        uuid property_unit_id FK "harga tunai unit, tahan, atau lepas"
+        uuid unit_type_id FK "harga terendah tunai, HPP anggaran, atau titik impas"
+        uuid unit_type_payment_plan_id FK "kenaikan atau harga terendah cicilan"
+        decimal old_amount "nilai saat diajukan; kosong bila belum pernah diisi"
+        decimal new_amount "wajib untuk perubahan harga; boleh kosong hanya untuk HOLD dan RELEASE"
+    }
+    PROPERTY_SALE {
+        uuid property_sale_id PK
+        uuid company_id FK
+        uuid project_id FK "ORG_UNIT tipe PROJECT; induk tahap unit, dipakai jurnal"
+        uuid series_id FK
+        string document_number UK "unik per PT"
+        uuid property_unit_id FK
+        uuid customer_id FK "pembeli utama"
+        uuid sales_person_id FK "opsional"
+        string sale_group_no "penghubung bila membeli beberapa unit"
+        string reservation_type "KEEP|BOOKING"
+        timestamptz reserved_until "kosong = tidak lepas otomatis"
+        int extension_count "berapa kali masa ini diperpanjang; kembali 0 saat keep naik ke booking (K90)"
+        uuid unit_type_payment_plan_id FK "cara bayar; kosong = tunai"
+        decimal cash_price "salinan harga tunai unit saat keep"
+        decimal price "harga jual sesuai cara bayar, terkunci"
+        decimal discount
+        decimal net_price "price - discount"
+        decimal requested_discount "diskon yang diajukan; disalin ke discount setelah disetujui"
+        text discount_reason "wajib bila diajukan"
+        string discount_status "NONE|PENDING|APPROVED|REJECTED"
+        decimal floor_price_snapshot "harga terendah saat diskon diajukan"
+        decimal budget_cost_snapshot "HPP anggaran saat diskon diajukan; kosong = belum diisi"
+        decimal break_even_snapshot "titik impas saat diskon diajukan; kosong = belum diisi (K89)"
+        string vat_treatment "COLLECTED|GOVERNMENT_BORNE|EXEMPT; opsional, kosong = belum ditetapkan (K71)"
+        uuid akad_id FK "PROPERTY_REFERENCE kind AKAD; opsional"
+        string ppjb_number
+        date planned_ppjb_date "rencana PPJB (K84)"
+        date ppjb_signed_at
+        date planned_deed_date "rencana akta jual beli (K84)"
+        date planned_handover_date "rencana serah terima (K84)"
+        jsonb ppjb_checklist "butir P-14 dan hasilnya"
+        uuid ppjb_voucher_id FK "jurnal 2121 ke 2122"
+        boolean has_rentback
+        text rentback_note
+        string status "RESERVED|PPJB_SUBMITTED|CONTRACT_SIGNED|PAID_OFF|EXPIRED|CANCELLED"
+        boolean is_opening "pembeli berjalan saat cut-over; pemuatannya tanpa jurnal"
+        uuid ob_import_id FK "OPENING_BALANCE_IMPORT; terisi hanya untuk pembeli berjalan (K97)"
+    }
+    SALE_BUYER {
+        uuid sale_buyer_id PK
+        uuid company_id FK
+        uuid property_sale_id FK
+        uuid customer_id FK
+        boolean is_primary
+    }
+    SALE_ADDENDUM {
+        uuid sale_addendum_id PK
+        uuid company_id FK
+        uuid property_sale_id FK
+        int addendum_no
+        string change_type "PRICE|SCHEDULE|BUYER|UNIT|VAT_TREATMENT|AKAD"
+        string buyer_change_reason "CORRECTION|INHERITANCE|PARENT_CHILD_GIFT|FAMILY; hanya untuk ganti nama (K86)"
+        jsonb before_values
+        jsonb after_values
+        text reason
+        string tax_doc_kind "PAYMENT_PROOF|EXEMPTION_LETTER; bukti pajak pembeli lama (K86)"
+        string tax_doc_no "nomor bukti setor atau surat keterangan bebas"
+        date tax_reported_at "tanggal ganti nama dilaporkan ke kantor pajak"
+        string status "DRAFT|SUBMITTED|APPROVED|REJECTED"
+    }
+    SALE_STAGE_LOG {
+        uuid sale_stage_log_id PK
+        uuid company_id FK
+        uuid property_sale_id FK
+        string from_status
+        string to_status
+        uuid changed_by FK "kosong = dilakukan sistem"
+        timestamptz changed_at
+        text note
+    }
+    PAYMENT_PROOF {
+        uuid payment_proof_id PK
+        uuid company_id FK
+        uuid property_sale_id FK
+        decimal amount "bagian untuk penjualan ini"
+        decimal transfer_amount "nilai transfer penuh, diisi bila dibagi ke beberapa penjualan"
+        date paid_at
+        string sender_name
+        string status "PENDING|ACCEPTED|REJECTED"
+        uuid verified_by FK "Finance"
+        text reject_reason "wajib bila ditolak"
+        text accept_note "alasan bila diterima tanpa mutasi yang cocok"
+        uuid payment_entry_id FK "terisi bila diterima"
+    }
+    CANCEL_REASON {
+        uuid cancel_reason_id PK
+        string code UK
+        string name
+        boolean applies_before_ppjb
+        string deduction_rule "NONE|PERCENT_OF_RECEIVED|PERCENT_OF_PRICE"
+        decimal deduction_percent
+        string letter_source "BUYER|COMPANY; pembuat surat batal (K88)"
+        boolean is_active
+    }
+    UNIT_OPENING_COST {
+        uuid unit_opening_cost_id PK
+        uuid company_id FK
+        uuid project_id FK "ORG_UNIT tipe PROJECT"
+        uuid property_unit_id FK "kosong = Kawasan"
+        date as_of_date "tanggal cut-over"
+        decimal progress_pct "progres fisik, kosong untuk Kawasan"
+        decimal material_amount
+        decimal labor_amount
+        decimal subcontract_amount
+        decimal overhead_amount
+        boolean is_estimated "hasil taksiran, bukan catatan per unit"
+        string source_note "asal angka"
+        string variance_reason "alasan bila berbeda dari saldo awal GL"
+        string status "DRAFT|SUBMITTED|APPROVED|REJECTED"
+    }
+    SALE_CANCELLATION {
+        uuid sale_cancellation_id PK
+        uuid company_id FK
+        uuid property_sale_id FK
+        uuid cancel_reason_id FK
+        date letter_date "tanggal surat batal"
+        date final_warning_date "tanggal surat peringatan terakhir; kosong bila suratnya dari pembeli (K88)"
+        date refund_due_date "letter_date + 30 hari"
+        decimal received_amount "uang yang diterima, tanpa PPN"
+        decimal deduction_amount "usulan sistem, ditetapkan Finance"
+        decimal refund_amount "received_amount - deduction_amount"
+        decimal refund_vat_amount "PPN yang ikut dikembalikan; kosong = tidak ada (K71)"
+        string status "DRAFT|SUBMITTED|APPROVED|REFUNDED|REJECTED"
+        uuid deduction_voucher_id FK "jurnal potongan"
+        uuid refund_payment_entry_id FK
+    }
+
+    ORG_UNIT ||--o{ UNIT_OPENING_COST : "biaya awal"
+    PROPERTY_UNIT |o--o{ UNIT_OPENING_COST : "biaya awal unit"
+    ORG_UNIT ||--o{ PROJECT_SALES_APPROVAL : "disetujui dijual"
+    ORG_UNIT ||--o{ UNIT_TYPE : project
+    ORG_UNIT ||--o{ PROPERTY_UNIT : tahap
+    COMPANY ||--o{ PROPERTY_UNIT : "PT pemilik"
+    PROPERTY_REFERENCE |o--o{ UNIT_TYPE : "jenis hak"
+    UNIT_TYPE ||--o{ PROPERTY_UNIT : tipe
+    UNIT_TYPE ||--o{ UNIT_TYPE_PAYMENT_PLAN : "harga per cara bayar"
+    PAYMENT_TERMS_TEMPLATE ||--o{ UNIT_TYPE_PAYMENT_PLAN : "jadwal bayar"
+    UNIT_TYPE_PAYMENT_PLAN |o--o{ PROPERTY_SALE : "cara bayar"
+    ORG_UNIT ||--o{ UNIT_CHANGE_REQUEST : project
+    UNIT_CHANGE_REQUEST ||--|{ UNIT_CHANGE_REQUEST_LINE : baris
+    PROPERTY_UNIT |o--o{ UNIT_CHANGE_REQUEST_LINE : "diubah lewat"
+    UNIT_TYPE |o--o{ UNIT_CHANGE_REQUEST_LINE : "harga terendah"
+    UNIT_TYPE_PAYMENT_PLAN |o--o{ UNIT_CHANGE_REQUEST_LINE : "harga cicilan"
+    PROPERTY_UNIT ||--o{ PROPERTY_SALE : dijual
+    CUSTOMER ||--o{ PROPERTY_SALE : "pembeli utama"
+    SALES_PERSON |o--o{ PROPERTY_SALE : penjual
+    NUMBERING_SERIES ||--o{ PROPERTY_SALE : menomori
+    PROPERTY_REFERENCE |o--o{ PROPERTY_SALE : akad
+    PROPERTY_SALE ||--|{ SALE_BUYER : pembeli
+    CUSTOMER ||--o{ SALE_BUYER : tercatat
+    PROPERTY_SALE ||--o{ SALE_ADDENDUM : perubahan
+    OPENING_BALANCE_IMPORT |o--o{ PROPERTY_SALE : "memuat pembeli berjalan"
+    PROPERTY_SALE ||--o{ SALE_STAGE_LOG : riwayat
+    PROPERTY_SALE ||--o{ PAYMENT_SCHEDULE : "jadwal bayar"
+    PROPERTY_SALE ||--o{ PAYMENT_PROOF : "bukti bayar"
+    PAYMENT_PROOF |o--o| PAYMENT_ENTRY : "diterima menjadi"
+    PROPERTY_SALE |o--o{ PAYMENT_ENTRY_REFERENCE : "uang muka"
+    PROPERTY_SALE ||--o{ SALE_CANCELLATION : dibatalkan
+    CANCEL_REASON ||--o{ SALE_CANCELLATION : alasan
+    SALE_CANCELLATION |o--o| PAYMENT_ENTRY : pengembalian
+    PROPERTY_SALE |o--o| VOUCHER : "jurnal PPJB"
+    SALE_CANCELLATION |o--o| VOUCHER : "jurnal potongan"
+```
+
+| ENTITAS | Deskripsi | Aturan/catatan |
+|---|---|---|
+| PROPERTY_REFERENCE | Master pilihan tingkat grup: jenis hak, jenis akad, butir periksa persetujuan proyek dan PPJB. | UK `(kind, code)`. `check_scope` membedakan butir tingkat proyek dan tingkat pembeli (K91). Yang sudah dipakai dinonaktifkan, tidak dihapus. |
+| UNIT_TYPE | Tipe unit per project beserta harga awal, harga terendah, HPP anggaran, dan titik impas. | UK `(project_id, code)`. `floor_price`, `budget_cost`, dan `break_even_price` diisi Finance proyek dan ditetapkan lewat persetujuan proyek (K36, K56, K89). Unit yang tanahnya lebih atau posisinya di sudut dibuat sebagai tipe tersendiri supaya HPP-nya benar. Kavling dan makam belum dibuka untuk dijual sampai Legal menjawab (UJ-12, UJ-13). |
+| UNIT_TYPE_PAYMENT_PLAN | Kenaikan harga dan harga terendah per cara bayar selain tunai (DOC-25 K38). | UK `(unit_type_id, payment_terms_template_id)`. Harga jual = `PROPERTY_UNIT.price + price_addition`. Tidak ada kolom persen bunga. Yang sudah dipakai dinonaktifkan, tidak dihapus. |
+| PROPERTY_UNIT | Satu unit yang dijual. Unit **bukan** ITEM dan bukan dimensi GL. | UK `(stage_project_id, block_no, unit_no)`. `status` mengikuti penjualannya (DR-OPS-039). |
+| UNIT_OPENING_COST | Biaya yang sudah masuk ke unit yang sedang dibangun saat cut-over (28 Des 2026, DOC-25 K46; struktur **Usulan**). | Satu baris per unit dan satu baris Kawasan, per project dan per PT (DOC-25 K84). Tidak pernah membentuk jurnal. Biaya unit setelah go-live = baris ini ditambah pembagian pemakaian bahan dan biaya jasanya (DR-OPS-051). |
+| PROJECT_SALES_APPROVAL | Persetujuan DBO sebelum unit di project dapat dipesan. | Satu versi APPROVED per project; versi lama menjadi SUPERSEDED saat versi baru disetujui. Tahap baru diajukan sebagai versi baru dengan `stage_project_id` terisi (DR-OPS-044). Langkah persetujuannya memakai modul workflow (DOC-24 WFT-09). |
+| UNIT_CHANGE_REQUEST | Pengajuan mengubah harga, menahan, atau melepas unit yang project-nya sudah disetujui (DOC-25 K39). | Satu pengajuan memuat satu jenis perubahan dan boleh banyak baris. Harga jual diajukan admin, harga terendah, HPP anggaran, dan titik impas diajukan Finance proyek, semuanya disetujui DBO (DR-OPS-047). Harga jual di bawah HPP anggaran ditolak (DR-OPS-057). |
+| UNIT_CHANGE_REQUEST_LINE | Satu harga atau satu unit yang diubah. | Tepat satu sasaran terisi. `SELLING_PRICE` + unit = `PROPERTY_UNIT.price`; `SELLING_PRICE` + cara bayar = `price_addition`; `FLOOR_PRICE` + tipe atau cara bayar = `floor_price`-nya; `BUDGET_COST` + tipe = `budget_cost`; `BREAK_EVEN` + tipe = `break_even_price`. UK `(unit_change_request_id, property_unit_id, unit_type_id, unit_type_payment_plan_id)`. |
+| PROPERTY_SALE | Satu pembelian satu unit, dari keep sampai lunas atau batal. | Satu penjualan aktif per unit (DR-OPS-038). Tidak membentuk Sales Order. `is_opening` = ya dimuat tanpa jurnal; sesudah itu berlaku seperti penjualan biasa, termasuk jurnal PPJB-nya (DR-OPS-074). Diskon baru masuk ke `discount` setelah disetujui DBO (DR-OPS-043). |
+| SALE_BUYER | Seluruh pembeli pada satu penjualan. | Tepat satu pembeli utama, sama dengan `PROPERTY_SALE.customer_id`. |
+| SALE_ADDENDUM | Perubahan penjualan yang disetujui. Ganti nama pembeli dan pindah unit boleh sejak booking; jenis lain setelah PPJB (DOC-25 K86). | UK `(property_sale_id, addendum_no)`. PPJB asli tidak diubah. Ganti nama baru APPROVED setelah bukti pajaknya terisi (DR-OPS-065). |
+| SALE_STAGE_LOG | Riwayat status penjualan. | Append-only (MC-06). Perpanjangan masa dicatat sebagai baris RESERVED ke RESERVED dengan batas lama, batas baru, dan alasannya di `note` (K90). |
+| PAYMENT_PROOF | Bukti bayar yang diunggah admin. | Bukan penerimaan. Tagihan berkurang setelah Finance menerima bukti dan Payment Entry terbentuk. Satu bukti menghasilkan satu Payment Entry. Satu transfer untuk beberapa unit menjadi satu bukti per penjualan (DR-OPS-056). "Belum cocok bank" dibaca dari baris bank Payment Entry-nya yang belum MATCHED, jadi tidak disimpan sebagai kolom (DR-OPS-046). |
+| CANCEL_REASON | Alasan batal dan aturan potongannya, tingkat grup. | Isi awal mengikuti DOC-25 K19. Hanya alasan "kelalaian pembeli" setelah PPJB yang memakai `letter_source = COMPANY` (DR-OPS-066). |
+| SALE_CANCELLATION | Pengajuan batal, hitungan potongan, dan pengembalian uang. | Satu pengajuan aktif per penjualan. Untuk `PERCENT_OF_PRICE`, potongan tidak melebihi uang yang diterima. |
+
+**Tabel lama yang ikut berubah**
+
+| Tabel | Perubahan |
+|---|---|
+| PAYMENT_SCHEDULE (§4.7) | Induk baru PROPERTY_SALE, ditambah `line_type`, `trigger_type`, dan `line_status`. Angsuran penjualan yang batal menjadi `VOID`, tidak dihapus |
+| PAYMENT_ENTRY_REFERENCE (§4.7) | Rujukan baru PROPERTY_SALE |
+| PAYMENT_TERMS_LINE (§4.3) | `line_type` dan `fixed_amount`, supaya template dapat memuat booking fee bernominal tetap |
+| ATTACHMENT (DOC-06 §5.4) | Pemilik lampiran baru: persetujuan proyek, bukti bayar, penjualan, addendum, pembatalan, serta SPK di pemakaian manual RAB (K72) |
+| PAYMENT_SCHEDULE, PAYMENT_ENTRY, DOCUMENT_TAX_LINE (§4.7) | `vat_amount`, `tax_invoice_number`, dan jenis dokumen `PAYMENT_ENTRY` untuk PPN uang pembeli (DOC-25 K71) |
+| PAYMENT_SCHEDULE (§4.7), OPENING_BALANCE_IMPORT (DOC-06 §5.7) | `opening_paid_amount`, `opening_paid_vat_amount`, dan jenis impor `BUYER` untuk pembeli berjalan (DOC-25 K97) |
+
+**Hanya data, tanpa perubahan tabel:** VOUCHER_TYPE dan NUMBERING_SERIES untuk nomor penjualan unit, serta tiga peran akun baru (DOC-06 §5.2.1).
+
+**PPN uang pembeli (DOC-25 K71):** `DOCUMENT_TAX_LINE.document_type` memuat `PAYMENT_ENTRY`. PPN dihitung bila PT sudah PKP pada tanggal terima, pengaturan P-16 menyala, dan `PROPERTY_SALE.vat_treatment` = `COLLECTED` (DR-OPS-060). Harga di `UNIT_TYPE` dan `PROPERTY_SALE` tetap tanpa PPN.
+
+**Pengaturan properti (P-01 sampai P-24)** disimpan di SETTING_VALUE bersama pengaturan pembelian dan stok, bukan di tabel sendiri ([DOC-06](Model-Data-Accounting_DOC-06.md) §5.10, DOC-25 K74). `SALE_CANCELLATION.refund_due_date` dihitung dari P-18 saat pembatalan diajukan; angka 30 di gambar adalah isian awalnya (DOC-25 K80). Perkiraan denda telat mengembalikan dihitung layanan dari `letter_date`, `refund_amount`, `refund_vat_amount`, dan P-24, tanpa kolom baru (DOC-25 K95).
+
+---
+
 ## 5. Aturan integritas data
 
 Aturan DR-001–DR-027 ERD Accounting tetap berlaku untuk VOUCHER yang dibentuk dokumen operasional. Seri baru:
 
 | ID | Aturan | Penegakan yang disarankan | Sumber |
 |---|---|---|---|
-| DR-OPS-001 | Seluruh entitas SA-12–SA-19 berada di database tenant tanpa kolom `tenant_id`; job (reorder, repost, posting GL) wajib membawa konteks tenant. | Request dan job mengambil rute serta status `ACTIVE` dari `erp_master`, lalu membuka koneksi ke database tenant dengan kredensial khusus tenant; job tanpa tenant atau tenant tidak `ACTIVE` ditolak. | MT-02–MT-05, DR-001 |
+| DR-OPS-001 | Seluruh entitas SA-12–SA-20 berada di database tenant tanpa kolom `tenant_id`; job (reorder, repost, posting GL) wajib membawa konteks tenant. | Request dan job mengambil rute serta status `ACTIVE` dari `erp_master`, lalu membuka koneksi ke database tenant dengan kredensial khusus tenant; job tanpa tenant atau tenant tidak `ACTIVE` ditolak. | MT-02–MT-05, DR-001 |
 | DR-OPS-002 | Gudang, akun, rekening bank, cost center, series, dan project pada dokumen dan barisnya milik PT dokumen. | FK komposit `(company_id, id)` ke WAREHOUSE, ACCOUNT, BANK_ACCOUNT, COST_CENTER, NUMBERING_SERIES; project lewat DR-OPS-004. | D-OPS-08, OPS-VAL-007, ACC-VAL-039 |
 | DR-OPS-003 | `company_id` baris = `company_id` header. | FK komposit `(company_id, <header>_id)` dari baris ke header. | MT-07 |
 | DR-OPS-004 | `project_id` (dan `target_project_id`) header wajib, bertipe PROJECT, aktif, dan ditugaskan ke PT dokumen pada `posting_date`; diwariskan ke SLE dan baris VOUCHER. | FK ke ORG_UNIT + validasi service terhadap PT_PROJECT_ASSIGNMENT. | ACC-VAL-033, DR-022, R-33.1 |
 | DR-OPS-005 | Master grup yang memiliki baris MASTER_COMPANY_RESTRICTION hanya dapat dipakai dokumen PT yang terdaftar. | Validasi service saat simpan/submit. | D-OPS-01, OPS-VAL-014 |
-| DR-OPS-006 | Status dokumen `DRAFT → SUBMITTED → CANCELLED`. Dokumen SUBMITTED tidak dapat diubah kecuali kolom turunan (per_*, status turunan, outstanding, advance_paid) oleh sistem. Perubahan = batalkan lalu **amend** menjadi dokumen baru dengan `amended_from`. CANCELLED tidak dapat kembali. | Trigger guard per kolom; role aplikasi tidak memiliki hak UPDATE kolom non-turunan bila status ≠ DRAFT. | Pola ERPNext docstatus, DR-013 |
-| DR-OPS-007 | `document_number` unik per `(company_id, series_id)` dan diberikan oleh NUMBERING_SERIES (counter per bucket, tanpa celah bila `assign_at = ON_POST`). | Unique index + lock NUMBERING_SEQUENCE. | QD-005 Accounting, DOC-19 §7 |
-| DR-OPS-008 | Per baris: `qty > 0` (negatif hanya pada dokumen `is_return`), `conversion_factor > 0`, `stock_qty = qty × conversion_factor`, `amount = qty × rate` setelah pembulatan RP-002. | CHECK constraint + library pembulatan bersama. | MC-03, RP-002 |
+| DR-OPS-006 | Status dokumen `DRAFT → SUBMITTED → CANCELLED`. Dokumen SUBMITTED tidak dapat diubah kecuali kolom turunan (per_*, status turunan, outstanding, advance_paid) oleh sistem. Perubahan = batalkan lalu **amend** menjadi dokumen baru dengan `amended_from`. CANCELLED tidak dapat kembali. Baris baru juga tidak dapat ditambahkan ke dokumen di luar DRAFT (DOC-25 K98), jadi layanan menyimpan kepala sebagai DRAFT, menulis barisnya, lalu mengubah status dalam satu transaksi. | Trigger guard per kolom; role aplikasi tidak memiliki hak UPDATE kolom non-turunan bila status ≠ DRAFT. | Pola ERPNext docstatus, DR-013 |
+| DR-OPS-007 | `document_number` unik per PT, bukan per seri (DOC-25 K98), karena dokumen dicari lewat nomornya, dan diberikan oleh NUMBERING_SERIES (counter per bucket, tanpa celah bila `assign_at = ON_POST`). | Unique index + lock NUMBERING_SEQUENCE. | QD-005 Accounting, DOC-19 §7; nomor PO: DOC-06 VN-009 (K90) |
+| DR-OPS-008 | Per baris: `qty > 0` (negatif hanya pada dokumen `is_return`, dan pada **baris potongan** di tagihan kontraktor ke akun uang muka 1161 atau retensi 2165, DOC-25 K84), `conversion_factor > 0`, `stock_qty = qty × conversion_factor`, `amount = qty × rate` setelah pembulatan RP-002. | CHECK constraint + library pembulatan bersama. | MC-03, RP-002 |
 | DR-OPS-009 | Konversi UOM > 0 dan dalam kategori sama; satuan baris harus memiliki konversi ke `stock_uom_id` (ITEM_UOM atau UOM_CONVERSION); `must_be_whole_number` menolak qty pecahan. | CHECK + validasi service. | OPS-VAL-004 |
 | DR-OPS-010 | Satu baris pengaturan per PT: ITEM_DEFAULT `(item_id, company_id)`, ITEM_GROUP_DEFAULT `(item_group_id, company_id)`, PARTY_ACCOUNT `(party_type, pihak, company_id)`, CUSTOMER_CREDIT_LIMIT `(customer_id, company_id)`, MODE_OF_PAYMENT_ACCOUNT `(mode_of_payment_id, company_id)`. | Unique index. | D-OPS-02 |
 | DR-OPS-011 | ITEM_PRICE tidak tumpang tindih untuk `(item_id, price_list_id, uom_id, customer_id, supplier_id, batch_id)` yang sama. | Exclusion constraint `EXCLUDE USING gist (... WITH =, daterange(valid_from, valid_to, '[]') WITH &&)` dengan `btree_gist`; kolom nullable dinormalisasi lewat `COALESCE` ke UUID nol. | OPS-VAL-009 |
@@ -1853,10 +2552,10 @@ Aturan DR-001–DR-027 ERD Accounting tetap berlaku untuk VOUCHER yang dibentuk 
 | DR-OPS-023 | Pasangan antar-PT: DN ↔ PR dan SI ↔ PI saling menunjuk lewat `inter_company_ref_id`; `counterparty_company_id` sisi asal = PT sisi tujuan dan sebaliknya, = `represents_company_id` pihak internal; item, qty, dan nilai (harga pokok untuk DN ↔ PR) sama. GL memakai 1130/2140 berpasangan (DR-027). Pembatalan satu sisi membatalkan pasangannya; pasangan gagal dibuat → posting sisi asal dibatalkan. Di baseline hanya DN ↔ PR (transfer antar-PT, FD-38) yang dipakai; SI ↔ PI menunggu FR-SL-015 (P2). | Dibuat dan diposting dalam satu transaksi; CHECK `counterparty_company_id <> company_id`. | D-OPS-09, FD-30 R-30.3, DR-027 |
 | DR-OPS-024 | Retur (`is_return = true`): `return_against` wajib, PT dan pihak sama, qty negatif, kumulatif retur ≤ qty asal − retur sebelumnya; valuasi retur penjualan memakai `incoming_rate` DN asal. | Validasi service + kolom turunan `returned_qty`. | Pola ERPNext |
 | DR-OPS-025 | Barang `has_batch_no` wajib `batch_id` di setiap baris stok dan SLE; batch kedaluwarsa memblokir pengeluaran (peringatan bila CFG-ST06). Barang `has_serial_no` wajib `serial_no_id`, satu baris per serial (`stock_qty = 1`); serial hanya dapat dikeluarkan dari gudang tempatnya berada. | Validasi service; status SERIAL_NO diperbarui dalam transaksi posting. | MD-070, MD-071 |
-| DR-OPS-026 | Alokasi Payment Entry: tepat satu FK referensi terisi; `0 < allocated_amount ≤ outstanding_amount`; Σ alokasi ≤ `paid_amount`; referensi PT dan pihak sama; `bank_account_id` milik PT dan project terdaftar sebagai pemakai rekening. | CHECK + lock baris faktur `FOR UPDATE` + ACC-VAL-035/039. | FD-33 R-33.3, R-33.5 |
-| DR-OPS-027 | Σ `PAYMENT_TERMS_LINE.invoice_portion` = 100 per template; Σ `PAYMENT_SCHEDULE.payment_amount` = `grand_total` dan Σ `invoice_portion` = 100 per dokumen. | Validasi service saat simpan. | DOC-19 §4.11 |
-| DR-OPS-028 | Belanja langsung: `update_stock = true` → baris STOCK wajib `warehouse_id` dan PI membentuk SLE (CFG-PU03 tidak berlaku); `is_direct_purchase = true` → tanpa `purchase_order_item_id`/`purchase_receipt_item_id`; `paid_by_employee = true` → `payee_user_id` atau `payee_name` wajib dan `account_id` = **2160** Utang penggantian karyawan (bukan 2110); `is_paid = true` → `mode_of_payment_id`, `bank_account_id` (atau akun kas kecil **1111** PT), `paid_amount = grand_total`. `paid_by_employee` dan `is_paid` tidak boleh keduanya true. | CHECK + validasi service. | Praktik GFC (DOC-19 §9.1), QD-OPS-07 |
-| DR-OPS-029 | Cek batas kredit saat submit SO (dan SI bila `bypass_credit_limit_check_at_sales_order`): piutang terbuka + SO belum ditagih + dokumen ini ≤ `credit_limit` PT; hasil `WARNED`/`BLOCKED` sesuai CFG-SL03; bypass memerlukan DOCUMENT_APPROVAL. | Validasi service; hasil disimpan di `credit_check_result`. | CFG-SL03, OQ-OPS-09 |
+| DR-OPS-026 | Alokasi Payment Entry: tepat satu FK referensi terisi; `0 < allocated_amount ≤ outstanding_amount`; Σ alokasi ≤ `paid_amount` + Σ potongan (PAYMENT_ENTRY_DEDUCTION, DR-OPS-053); referensi PT dan pihak sama; `bank_account_id` milik PT dan project terdaftar sebagai pemakai rekening. | CHECK + lock baris faktur `FOR UPDATE` + ACC-VAL-035/039. | FD-33 R-33.3, R-33.5 |
+| DR-OPS-027 | Σ `PAYMENT_TERMS_LINE.invoice_portion` = 100 per template; Σ `PAYMENT_SCHEDULE.payment_amount` = `grand_total` dan Σ `invoice_portion` = 100 per dokumen. Pengecualian (K30): template dengan `fixed_amount`, dan jadwal PROPERTY_SALE yang mengikuti DR-OPS-040. | Validasi service saat simpan. | DOC-19 §4.11 |
+| DR-OPS-028 | Belanja langsung: `update_stock = true` → baris STOCK wajib `warehouse_id` dan PI membentuk SLE (CFG-PU03 tidak berlaku); `is_direct_purchase = true` → tanpa `purchase_order_item_id`/`purchase_receipt_item_id`; `paid_by_employee = true` → `payee_user_id` atau `payee_name` wajib dan `account_id` = **2160** Utang penggantian karyawan (bukan 2110); `is_paid = true` → `mode_of_payment_id`, `bank_account_id` (atau akun kas kecil **1111** PT), `paid_amount = grand_total`. `paid_by_employee` dan `is_paid` tidak boleh keduanya true. `supplier_id` wajib kecuali salah satu dari `is_direct_purchase` atau `paid_by_employee` bernilai true. | CHECK + validasi service. | Praktik GFC (DOC-19 §9.1), QD-OPS-07 |
+| DR-OPS-029 | Cek batas kredit saat submit SO (dan SI bila `bypass_credit_limit_check_at_sales_order`): piutang terbuka + SO belum ditagih + dokumen ini ≤ `credit_limit` PT; hasil `WARNED`/`BLOCKED` sesuai CFG-SL03; bypass memerlukan persetujuan lewat modul workflow (WFT-06). | Validasi service; hasil disimpan di `credit_check_result`. | CFG-SL03, OQ-OPS-09 |
 | DR-OPS-030 | Referensi polimorfik (`master_type`+`master_id`, `link_type`+`link_id`, `document_type`+`document_id`, `document_line_id`) harus menunjuk record yang ada, di PT yang sama bila record per PT. | Trigger validasi per tipe; tidak ada FK fisik. | D-OPS-DM-07 |
 | DR-OPS-031 | Kolom pihak eksplisit: tepat satu kolom pihak terisi sesuai `party_type` (PARTY_ACCOUNT, PARTY_BANK_ACCOUNT, PAYMENT_ENTRY); tepat satu `address_id`/`contact_id` di PARTY_ADDRESS_LINK. | CHECK `num_nonnulls(...) = 1`. | D-OPS-DM-07 |
 | DR-OPS-032 | Hanya ITEM `STOCK` yang membentuk SLE dan STOCK_BALANCE; NON_STOCK dibebankan langsung; FIXED_ASSET wajib Asset Category dan diteruskan ke modul aset (P2). Barang `is_sales_item = false` tidak dapat di dokumen jual, `is_purchase_item = false` tidak dapat di dokumen beli. | Validasi service. | OPS-VAL-008, DOC-19 §4.1 |
@@ -1865,6 +2564,44 @@ Aturan DR-001–DR-027 ERD Accounting tetap berlaku untuk VOUCHER yang dibentuk 
 | DR-OPS-035 | `reserved_qty`, `ordered_qty`, `requested_qty` di STOCK_BALANCE diperbarui saat submit/cancel/close SO, PO, MR dan saat dokumen hilir mengurangi sisa terbuka. | Dalam transaksi yang sama dengan perubahan status dokumen. | Pola ERPNext Bin |
 | DR-OPS-036 | Pihak internal (`represents_company_id`) tidak boleh mewakili PT pemilik dokumen; dokumen dengan pihak internal wajib membentuk pasangan antar-PT. Di baseline hanya pasangan DN ↔ PR lewat transfer antar-PT (FD-38); SO dan SI ke pihak internal menunggu FR-SL-015 (P2). | CHECK saat submit. | OPS-VAL-013 |
 | DR-OPS-037 | `posting_date` dokumen yang membentuk GL berada di ACCOUNTING_PERIOD `OPEN` PT dokumen saat submit, cancel, dan repost; dokumen non-GL bebas tanggal. | Lock periode saat posting (DR-008). | ACC-VAL-003 |
+| DR-OPS-038 | Satu unit hanya punya satu PROPERTY_SALE berstatus RESERVED, PPJB_SUBMITTED, CONTRACT_SIGNED, atau PAID_OFF. | Unique index parsial pada `property_unit_id`. | DOC-25 K30; FR-PROP-21 |
+| DR-OPS-039 | `PROPERTY_UNIT.status` mengikuti penjualan aktifnya: RESERVED sampai PPJB ditandatangani, SOLD sesudahnya, AVAILABLE bila EXPIRED atau CANCELLED. Saat daftar unit dimuat, unit yang ditahan atau sudah terjual masuk sebagai HOLD, dan yang sudah diserahkan sebagai SOLD tanpa penjualan (DOC-25 K97). PT dan project penjualan = PT dan project induk unit. | Satu transaksi dengan perubahan status penjualan; FK komposit untuk PT. | Property Modul 07 §7.3 |
+| DR-OPS-040 | Σ `PAYMENT_SCHEDULE.payment_amount` baris ACTIVE = `net_price`; `net_price = price - discount`; setiap baris jadwal unit punya `due_date`. | CHECK untuk harga dan tanggal; validasi service untuk total. | BR-PROP-11, BR-PROP-18 |
+| DR-OPS-041 | PPJB hanya CONTRACT_SIGNED bila nomor dan tanggalnya terisi serta sudah diperiksa Finance. Perubahan status dan jurnal 2121 ke 2122 terjadi dalam satu transaksi. | CHECK + transaksi posting. | FR-PROP-22; DOC-25 K19 |
+| DR-OPS-042 | `refund_amount = received_amount - deduction_amount` dan tidak negatif; satu pengajuan batal aktif per penjualan; unit baru dilepas setelah pembatalan disetujui. Penyetuju ditentukan oleh `PROPERTY_SALE.ppjb_signed_at`: kosong = Supervisor Lokasi, terisi = DBO; bukan pengajunya sendiri. | CHECK + unique index parsial + workflow. | FR-PROP-25; DOC-25 K19, K33 |
+| DR-OPS-043 | `discount > 0` hanya bila `discount_status = APPROVED`, dan nilainya sama dengan `requested_discount`. Diskon yang disetujui punya alasan; penyetujunya ada di WORKFLOW_ACTION_LOG (WFT-11). Baris `is_opening` dikecualikan. Baris KEEP tidak naik menjadi BOOKING selama `discount_status = PENDING`. Harga di bawah `floor_price_snapshot` hanya memunculkan peringatan. Harga di bawah `budget_cost_snapshot` ditolak (DR-OPS-057). | CHECK; urutan booking dan peringatan dari service. | BR-PROP-19; DOC-25 K31, K82 |
+| DR-OPS-044 | Keep dan booking hanya untuk unit AVAILABLE yang `budget_cost` tipenya terisi (DR-OPS-057). Unit PLANNED menjadi AVAILABLE hanya saat PROJECT_SALES_APPROVAL yang mencakup tahapnya menjadi APPROVED, kecuali unit yang harganya di bawah HPP anggaran: menjadi HOLD (DR-OPS-057); versi baru tidak mengubah status unit lain. Unit HOLD dan SOLD hasil impor tidak ikut dilepas (DOC-25 K97). `stage_project_id` berada di bawah `project_id`. Pengisi `floor_price` atau `budget_cost` bukan penyetuju versi itu. Baris `is_opening` dikecualikan. Harga terendah yang kosong hanya memunculkan peringatan. | Satu transaksi dengan perubahan status persetujuan; validasi service. | FR-PROP-31; BR-PROP-20, BR-PROP-21; DOC-25 K36 |
+| DR-OPS-045 | `price = cash_price + price_addition` cara bayar yang dipilih; tanpa cara bayar, `price = cash_price`. Cara bayar milik tipe unit yang sama. Harga boleh dihitung ulang selama RESERVED karena pembeli mengganti cara bayar; setelah PPJB diajukan hanya lewat SALE_ADDENDUM. Harga tidak bertambah karena keterlambatan, dan perubahan UNIT_TYPE_PAYMENT_PLAN tidak mengubah penjualan yang sudah ada. Harga terendah yang dibandingkan mengikuti cara bayar; bila kosong, memakai `UNIT_TYPE.floor_price + price_addition` (DOC-25 K89). Bila harga terendah tunainya juga kosong, tidak ada pembanding dan sistem memperingatkan. Baris `is_opening` dikecualikan. | CHECK bahwa `cash_price` terisi bila cara bayar terisi; sisanya validasi service. | DOC-25 K38, K89; BR-PROP-22 |
+| DR-OPS-046 | Bukti bayar dapat diterima sebelum mutasinya diimpor. `accept_note` wajib bila mutasi rekening itu untuk tanggal bayarnya sudah diimpor tetapi tidak ada yang cocok. Pencocokan setelahnya mengikuti FD-26. | Validasi service. | DOC-25 K37; BR-PROP-23 |
+| DR-OPS-047 | Unit PLANNED dan tipe yang belum punya unit rilis diubah langsung atau lewat impor Excel. Selebihnya, `PROPERTY_UNIT.price`, `UNIT_TYPE.floor_price`, `UNIT_TYPE.budget_cost`, `UNIT_TYPE.break_even_price`, `price_addition`, dan `floor_price` cara bayar hanya berubah saat UNIT_CHANGE_REQUEST menjadi APPROVED. Pengaju bukan penyetuju, dan persetujuan otomatis untuk pengajuan DBO tidak berlaku. Baris hanya untuk unit, tipe, dan cara bayar di project pengajuan itu. Harga jual di bawah harga terendah hanya memunculkan peringatan. | CHECK satu sasaran per baris; sisanya validasi service. | DOC-25 K39; BR-PROP-24; SOD-12 |
+| DR-OPS-048 | `PROPERTY_UNIT.price` adalah harga untuk pembeli **berikutnya**. Persetujuan tidak mengubah `cash_price`, `price`, `floor_price_snapshot`, dan `budget_cost_snapshot` pada PROPERTY_SALE yang sudah ada; keep baru setelah masa sebelumnya habis memakai harga terbaru. Bila nilai sekarang sudah berbeda dari `old_amount`, persetujuan ditolak dan pengajuan diperbarui. | Satu transaksi dengan perubahan status pengajuan; baris unit dikunci. | DOC-25 K39; BR-PROP-25 |
+| DR-OPS-049 | Σ `stock_qty` baris ACTIVE per STOCK_ENTRY_ITEM ≤ `stock_qty` baris itu; sisanya dihitung "belum dibagi". Unit milik PT yang sama dan berada di project atau tahap project pemakaian. `property_unit_id` terisi bila dan hanya bila `target_type = UNIT`. | CHECK untuk sasaran, FK komposit untuk PT; jumlah dan project divalidasi service dengan baris pemakaian dikunci. | DOC-25 K44; OPS-VAL-048 |
+| DR-OPS-050 | Pembagian tidak membentuk SLE atau voucher dan tidak mengubah STOCK_ENTRY. Baris yang diganti tidak dihapus dan selalu menunjuk baris penggantinya. Selama Stock Entry masih Draft, pembagian belum masuk tabel ini; barisnya dibuat saat dokumen di-Submit (**Usulan**), supaya draf tetap bisa dihapus. Bila Stock Entry dibatalkan, pembagiannya tidak lagi dihitung. Pembagian unit yang sudah diserahkan tidak dapat diubah; aturan ini baru aktif setelah serah terima unit dibangun. | Trigger hanya-tambah + CHECK + validasi service; kolom selain `status` dan `replaced_by_id` tidak dapat diubah. | DOC-25 K44; DOC-18 Prinsip 4 |
+| DR-OPS-051 | UNIT_OPENING_COST: UK `(company_id, project_id, property_unit_id)` dengan NULLS NOT DISTINCT, karena satu project dapat dipakai beberapa PT (DOC-25 K84). Unit milik PT dan project yang sama. Σ biaya baris per project dan PT dibandingkan dengan saldo awal 146x; bila berbeda, `variance_reason` wajib sebelum diajukan dan tidak memblokir. Isinya terkunci sejak diajukan (DR-OPS-075); koreksi sebelum cut-over ditutup lewat pembukaan kembali oleh penyetuju: APPROVED → REJECTED → DRAFT (DOC-25 K98). | UK + validasi service. | DOC-25 K46; FR-MD-010 |
+| DR-OPS-052 | Satu BUDGET_VERSION berstatus APPROVED per PT per project (indeks unik parsial, diubah K72), dan `version_no` unik per PT per project. `project_id` selalu project induk; dokumen di sub-project dihitung ke induknya. UK `(budget_version_id, budget_category_id, sub_project_id)` di BUDGET_LINE dan `(company_id, project_id, contract_no_key, budget_category_id)` untuk BUDGET_MANUAL_USAGE jenis CONTRACT, keduanya NULLS NOT DISTINCT. `contract_no_key` = `contract_no` dalam huruf besar, tanpa spasi dan tanda baca. BUDGET_OVERRUN_LOG hanya bisa ditambah. `budget_category_id` pada baris MR, PO, dan PI tanpa PO wajib di project properti; kategori PO sama dengan baris MR asalnya kecuali diubah dengan alasan. | UK + validasi service. | DOC-25 K47, K72; BR-OPS-036; OPS-VAL-054 |
+| DR-OPS-053 | PAYMENT_ENTRY_DEDUCTION: hanya untuk `payment_type = PAY`; `tax_amount` = `tax_base_amount` × `rate` / 100, dibulatkan ke rupiah penuh; layanan membulatkan ke rupiah terdekat (DOC-25 K91, **perlu konfirmasi** tim pajak), dan CHECK menerima ke atas maupun ke bawah; `rate` berbeda dari tarif rujukan wajib `override_reason`; dasar ≤ nilai yang dilunasi. `certificate_no` tersimpan sebagai salinan. `slip_no` boleh diisi setelah SUBMITTED karena tidak mengubah jurnal. Tarifnya dari TAX_RATE jenis PPH (DR-OPS-061). | CHECK + validasi service. | DOC-25 K48; BR-OPS-037; OPS-VAL-056 |
+| DR-OPS-054 | OPENING_PARTY_LINE: tepat satu pihak terisi sesuai `balance_kind`; `outstanding_amount` lebih dari 0; `tax_in_outstanding` < `outstanding_amount`. Kecuali `is_summary`: `original_no`, `original_date`, dan `due_date` wajib, dan `outstanding_amount` ≤ `original_amount`. CHECK ini hanya berlaku untuk baris VALID, supaya baris yang salah tetap terlihat di pratinjau. Dokumen hasil sesuai `balance_kind`; EMPLOYEE menjadi PURCHASE_INVOICE dengan `paid_by_employee` dan `payee_user_id`, tanpa pemasok. Dokumen `is_opening` tidak membentuk SLE dan DOCUMENT_TAX_LINE, tidak merujuk DN, PR, atau PO, dan bertanggal CFG-M01. Semua dokumen satu impor terbentuk dalam satu transaksi. | CHECK + validasi service. | DOC-25 K49; BR-OPS-038; OPS-VAL-057 |
+| DR-OPS-055 | Dokumen ber-workflow (DOC-24 §10.1) punya kolom `workflow_state` (kode state) dan `workflow_instance_id`. Kolom status persetujuan (`status`, `approval_status`, `discount_status`) hanya diubah layanan domain saat transisi workflow dijalankan, dalam transaksi yang sama. Penyetuju, waktu, dan alasan keputusan dibaca dari WORKFLOW_ACTION_LOG (DOC-06 §5.4A), tidak disalin ke dokumen. `workflow_instance_id` menunjuk instance terakhir. PROPERTY_SALE dapat punya dua (diskon dan PPJB); yang lama dicari lewat `document_type` dan `document_id`. Untuk UNIT_OPENING_COST, satu pengajuan mencakup seluruh baris satu project **di satu PT** (DOC-25 K84), disetujui Finance Controller, dan semua barisnya menunjuk instance yang sama (**Usulan**). | FK komposit ke WORKFLOW_INSTANCE + validasi service; satu transaksi. | DOC-25 K5, K50; D-WF-02 |
+| DR-OPS-056 | `PAYMENT_PROOF.transfer_amount` bila terisi tidak kurang dari `amount`. Membatalkan penerimaan dilakukan dalam satu transaksi: Payment Entry dibalik, `payment_entry_id` dan `verified_by` dikosongkan, status kembali PENDING, dan alasannya masuk jejak audit. `property_sale_id` hanya dapat diganti selama PENDING. Alokasi Payment Entry hanya dapat dipindah antar-penjualan dengan pelanggan, PT, dan project yang sama. | CHECK untuk nilai transfer; validasi service; satu transaksi. | DOC-25 K54; BR-PROP-34, 35, 37 |
+| DR-OPS-057 | **HPP anggaran.** `UNIT_TYPE.budget_cost` boleh kosong dan berlaku untuk semua cara bayar. Diskon dengan `price − requested_discount` di bawah `budget_cost_snapshot`, dan pengajuan `SELLING_PRICE` atau `RELEASE` yang harga unitnya di bawah `budget_cost`, **ditolak** tanpa jalur persetujuan (OPS-VAL-077); nilai yang sama diterima. **Usulan:** keep dan booking baru pada unit seperti itu, serta addendum yang menurunkan harga ke bawahnya, juga ditolak. Bila `budget_cost` kosong, keep dan booking baru **ditolak** (OPS-VAL-078, K83); status unit tidak berubah, dan `budget_cost` yang sudah ditetapkan tidak dapat dikosongkan. Penetapan dan perubahan `budget_cost` memberi tahu `GROUP_DIRECTOR` angka lama dan barunya. Pengajuan yang sudah dikirim memakai angka saat dikirim. Baris `is_opening` dikecualikan. | CHECK `budget_cost > 0`; sisanya validasi service. | DOC-25 K56, K82, K83; BR-PROP-42 |
+| DR-OPS-058 | **Saldo awal tidak dimuat dua kali.** Kunci unik parsial untuk baris `is_opening` yang bukan CANCELLED dan bukan `is_opening_summary`: PURCHASE_INVOICE `(company_id, supplier_id, project_id, account_id, bill_no)` dan SALES_INVOICE `(company_id, customer_id, project_id, original_invoice_no)`. `account_id` ikut supaya sisa utang dan retensi dari satu faktur tidak dianggap ganda. Nomor dibandingkan tanpa spasi dan tanpa membedakan huruf besar. Kolom pembentuk kunci wajib terisi di baris itu (kecuali pemasok pada utang karyawan), karena nilai kosong tidak tertangkap kunci unik. Utang karyawan dan uang muka vendor diperiksa di service dengan pihak, project, akun, dan `original_no`. PURCHASE_INVOICE baru ditolak bila `bill_no`-nya sudah ada di saldo awal pemasok yang sama. Membatalkan impor membatalkan semua dokumen hasilnya dalam satu transaksi, dan ditolak bila ada yang sudah dialokasikan. | UK parsial + validasi service. | DOC-25 K57; BR-OPS-039; OPS-VAL-065–067 |
+| DR-OPS-059 | **Faktur lama yang dicicil.** `installment_no` hanya untuk RECEIVABLE dan PAYABLE. Baris dengan jenis saldo, pihak, `original_no`, dan project yang sama dalam satu impor membentuk satu SALES_INVOICE atau PURCHASE_INVOICE. Bila lebih dari satu baris, `installment_no` wajib dan unik (kunci unik per impor, jenis saldo, pihak, project, nomor faktur, dan angsuran), `original_date`, `original_amount`, dan `contract_no` sama, dan Σ `outstanding_amount` ≤ `original_amount`. Setiap baris menjadi satu PAYMENT_SCHEDULE: `payment_amount` = `outstanding_amount`, `line_no` = `installment_no` (1 bila kosong). `invoice_portion` dihitung dari total sisa, sehingga DR-OPS-027 tetap berlaku. Kunci faktur di DR-OPS-058 tidak berubah. | UK parsial + validasi service. | DOC-25 K63; BR-OPS-040; OPS-VAL-069 |
+| DR-OPS-060 | **PPN uang pembeli.** Baris `DOCUMENT_TAX_LINE` untuk `PAYMENT_ENTRY` hanya berjenis PPN dan hanya pada penerimaan. Baris itu dibuat bila PT sudah PKP pada `posting_date`, P-16 menyala, dan `vat_treatment` penjualannya `COLLECTED`. PPN = uang masuk × tarif efektif ÷ (100 + tarif efektif), dibulatkan ke rupiah penuh; `net_amount + tax_amount = paid_amount`. `tax_base_amount` memuat DPP di faktur pajak (K75). `vat_amount` hanya untuk jadwal PROPERTY_SALE. `tax_invoice_number` hanya untuk penerimaan. | CHECK untuk jenis pajak, jenis pembayaran, dan induk jadwal; validasi service untuk hitungannya. | DOC-25 K71; BR-PROP-44; OPS-VAL-071 |
+| DR-OPS-061 | **Tarif pajak** (struktur **Usulan**). Per `tax_code` dan `rate_class` hanya satu tarif `APPROVED` yang berlaku pada satu tanggal, dan paling banyak satu yang menunggu persetujuan. Tarif 0–100 dan pengali tidak lebih dari 1. `group_account_code` wajib untuk PPh. Baris `APPROVED` punya penyetuju yang bukan pengajunya, dan sesudahnya hanya `valid_until` yang terisi. | EXCLUDE masa berlaku untuk baris `APPROVED`, UK parsial untuk baris menunggu, CHECK; pengisian `valid_until` oleh service. | DOC-25 K48, K75; BR-OPS-045; OPS-VAL-075; SOD-16 |
+| DR-OPS-062 | **PPN pembelian.** `is_in_cost` hanya untuk PPN di dokumen pembelian. Nilainya ya bila PT belum PKP pada `tax_date`, faktur pajaknya kosong, atau Accounting menandainya. PPN itu menambah `valuation_rate`, nilai aset, atau beban, tidak masuk 1140, dan `account_id`-nya kosong. Bila statusnya berubah antara penerimaan dan faktur, selisihnya dikoreksi seperti selisih harga (1150 atau 5120, aset 1210). | CHECK untuk jenis pajak dan dokumennya; validasi service untuk selebihnya. | DOC-25 K75; BR-OPS-046; OPS-VAL-076 |
+| DR-OPS-063 | **Nomor faktur pemasok yang mirip dianggap sama** (cara menyimpannya **Usulan**). Untuk PURCHASE_INVOICE biasa, nomor faktur unik per PT dan pemasok dengan dua cara membandingkan, keduanya tanpa membedakan huruf besar: (1) tanpa spasi, sama seperti DR-OPS-058, sehingga `INV 01` = `INV01`; (2) spasi dan tanda baca dianggap pemisah yang sama, sehingga `INV-01` = `inv 01` = `INV/01`. Angkanya tidak digabung, jadi `1/12` dan `11/2` tetap berbeda. Yang hanya berbeda karena ada atau tidaknya tanda baca (`INV-01` dan `INV01`) **diperingatkan** layanan, tidak ditolak. | Dua UK parsial `WHERE NOT is_opening AND status <> 'CANCELLED'`, supaya faktur yang dibatalkan dapat dimasukkan ulang dengan nomor yang sama (DOC-25 K98); peringatan oleh service. | DOC-25 K84; BR-OPS-049 |
+| DR-OPS-064 | **Alasan belanja di atas batas** (DOC-25 K85). `PURCHASE_INVOICE.over_limit_reason` hanya boleh terisi bila `is_direct_purchase = true`, dan isinya tidak boleh kosong. Layanan mewajibkannya untuk dua peringatan: barang di atas CFG-PU02 yang sudah dibayar dengan kas kecil atau uang pribadi (OPS-VAL-080), dan jenis biaya di atas CFG-PU13 (OPS-VAL-045). Nilai batasnya dibaca saat dokumen diajukan (K74). | CHECK `ck_purchase_invoice_alasan_batas`; batasnya diperiksa layanan | DOC-09 R-37.8, R-37.9 |
+| DR-OPS-065 | **Ganti nama pembeli** (DOC-25 K86; nama kolom **Usulan**). `buyer_change_reason` terisi hanya untuk `change_type = BUYER`. Selain `CORRECTION`, status tidak dapat menjadi APPROVED sebelum `tax_doc_kind` dan `tax_doc_no` terisi. Selama itu status tetap SUBMITTED, dan `PROPERTY_SALE.customer_id` serta SALE_BUYER belum berubah. `tax_reported_at` baru boleh diisi setelah APPROVED. Uang yang sudah masuk tetap menunjuk PROPERTY_SALE yang sama, jadi tidak ada jurnal. | Empat CHECK di `sale_addendum`; kesesuaian jenis dokumen dengan alasannya diperiksa layanan | DOC-09 R-46.24–R-46.26 |
+| DR-OPS-066 | **Batal karena pembeli lalai** (DOC-25 K88; nama kolom **Usulan**). `CANCEL_REASON.letter_source` menentukan surat siapa yang dilampirkan. COMPANY hanya boleh untuk alasan yang dipakai setelah PPJB. Untuk alasan itu, `final_warning_date` terisi dan tidak lebih baru dari `letter_date`, serta lampirannya memuat surat peringatan terakhir, surat pembatalan perusahaan, dan bukti kirim keduanya. Umur tunggakan dan tenggat peringatan dibandingkan dengan P-19 dan P-20, dan hanya memunculkan peringatan. Catatan tindak lanjut ditulis di `SALE_STAGE_LOG.note` dengan status asal dan tujuan yang sama. | CHECK untuk jenis surat dan urutan tanggal; kelengkapan lampiran dan umur tunggakan diperiksa layanan (OPS-VAL-083, OPS-VAL-084) | DOC-09 R-47.11–R-47.15 |
+| DR-OPS-067 | **Titik impas** (DOC-25 K89; nama kolom **Usulan**). `UNIT_TYPE.break_even_price` satu angka per tipe untuk semua cara bayar, dan boleh kosong. Harga setelah diskon, tanpa PPN, yang lebih kecil dari `break_even_snapshot` hanya memunculkan peringatan rugi dan tidak ditolak. Harga yang sama dengan titik impas tidak diperingatkan. Nilainya semestinya di antara `budget_cost` dan `floor_price`; bila tidak, atau bila kosong, sistem memperingatkan pengisinya. Pengajuan yang sudah dikirim memakai angka saat dikirim. Baris `is_opening` dikecualikan. | CHECK `break_even_price > 0`; perbandingan dan peringatan dari layanan (OPS-VAL-085, OPS-VAL-086) | DOC-09 R-45.14, R-45.15, R-46.4; BR-PROP-49 |
+| DR-OPS-068 | **Perpanjangan masa keep dan booking** (DOC-25 K90; nama kolom **Usulan**). Hanya untuk penjualan RESERVED yang `reserved_until`-nya terisi. `reserved_until` baru = batas lama + P-01 (keep) atau P-02 (booking), `extension_count` bertambah satu, dan satu baris SALE_STAGE_LOG tertulis dalam transaksi yang sama. `extension_count` tidak boleh melewati P-21. Saat keep naik ke booking, `reserved_until` dihitung ulang dari P-02 dan `extension_count` kembali 0. Harga tidak berubah. | CHECK `extension_count >= 0` dan nol bila `reserved_until` kosong; batas P-21 dari layanan (OPS-VAL-087) | DOC-09 R-45.17; BR-PROP-51 |
+| DR-OPS-069 | **Butir periksa PPJB tingkat proyek** (DOC-25 K91; nama kolom **Usulan**). Saat pengajuan PPJB dibuat, butir `check_scope = PROJECT` disalin dari `ppjb_checklist` penjualan terakhir di project yang sama yang butir itu sudah diisi, beserta tanggal dan pemeriksanya. Hasil salinan bertanda "disalin" sampai diperiksa lagi. Butir tingkat pembeli selalu mulai kosong. | CHECK `check_scope` hanya terisi untuk `kind = PPJB_CHECK`; penyalinan oleh layanan | DOC-09 R-46.29; BR-PROP-53 |
+| DR-OPS-070 | **Voucher Pengeluaran** (DOC-25 K94; struktur **Usulan**). Satu voucher menunjuk satu PURCHASE_INVOICE dari PT yang sama. `amount` lebih dari 0; `payee_name` terisi sebelum SUBMITTED. Baris PAYMENT_ENTRY_REFERENCE yang menunjuk voucher harus menunjuk tagihan milik voucher itu. Beberapa voucher dalam satu PAYMENT_ENTRY harus dari PT, project, penerima, dan rekening tujuan yang sama, karena PAYMENT_ENTRY hanya menyimpan satu project (OPS-VAL-093, DOC-25 K96). Setelah SUBMITTED isinya tidak berubah, kecuali kolom turunan dan penutupan sisa; `closed_at`, `closed_by`, dan `close_reason` terisi bersama. Σ voucher yang belum batal ≤ nilai tagihan; yang sisanya ditutup dihitung sebesar yang dibayar. Kunci idempotensi jurnal pemindahan: format DR-OPS-020 ditambah kode PT penanggung di belakangnya, karena satu voucher dapat menghasilkan beberapa pasang jurnal. | FK gabungan (PT, tagihan, voucher), CHECK, trigger penjaga draf; jumlah terhadap tagihan oleh service dengan baris tagihan dikunci. | [Usulan voucher](../spesifikasi/Usulan-Desain-Voucher-Pengeluaran.md) §6, §8 |
+| DR-OPS-071 | **Pembagian biaya tagihan** (DOC-25 K94). (1) DISBURSEMENT_VOUCHER_ALLOCATION hanya memuat bagian yang **dipindah** ke PT atau project lain. Per baris tagihan, Σ bagian yang dipindah di semua voucher yang belum batal ≤ `cost_amount` baris itu, bukan nilai voucher. Baris potongan (1161, 2165) dan PPN yang dapat dikreditkan tidak dipindah. (2) PURCHASE_INVOICE_ITEM_ALLOCATION: Σ baris ACTIVE per PT dan project penanggung ≤ bagian yang ditanggungnya; sisanya dihitung "belum dibagi". Barisnya hanya ditambah atau diganti, seperti DR-OPS-050. (3) Akun, Cost Center, dan unit milik PT penanggung. (4) `cost_amount` = `amount` ditambah PPN dengan `is_in_cost` (DR-OPS-062), supaya total unit cocok dengan akun 146x. | FK gabungan ke PT penanggung, CHECK, trigger hanya-tambah; jumlah dan kesesuaian baris dengan tagihan vouchernya oleh service. | DOC-25 K20, K44, K45; OPS-VAL-042, OPS-VAL-047 |
+| DR-OPS-072 | **Jenis biaya** (DOC-25 K94). `expense_type_id` hanya untuk baris tanpa barang, tanpa PO, dan tanpa penerimaan barang. `expense_kind` hanya untuk Belanja Langsung. Nomor kontrak disimpan di tagihan, jadi satu tagihan satu kontrak; `contract_no_key` dihitung seperti DR-OPS-052. Bila `requires_period` ya, kedua tanggal periode terisi. Jenis, nomor kontrak, dan periode yang sama ditolak di **tagihan lain** yang belum batal; periode kosong dianggap sama, sehingga jenis tanpa periode hanya dapat ditagih sekali per kontrak. `allow_prepaid` hanya untuk jenis yang meminta periode. | CHECK untuk isi baris dan kunci kontrak, UK akun per PT dan bukti per jenis; pemeriksaan ganda oleh service. | DOC-25 B6, K1; OPS-VAL-046 |
+| DR-OPS-073 | **Perubahan jenis biaya disetujui orang kedua** (DOC-25 K96; struktur **Usulan**). Jenis baru, pengaktifan kembali, serta perubahan akun, bukti, dan keempat penanda (berbasis kontrak, minta periode, boleh dibayar di muka, diketahui Procurement) disimpan sebagai EXPENSE_TYPE_CHANGE. Selama menunggu, isi lama tetap dipakai. `decided_by` bukan `submitted_by`. Satu jenis hanya punya satu usulan yang menunggu. Isi usulan tidak dapat diubah; yang salah ditarik lalu diajukan lagi. Menolak perlu catatan. Nama, urutan, dan penonaktifan langsung berlaku. | CHECK, unik partial, trigger hanya-tambah; penerapan ke tabel jenis biaya oleh service dalam satu transaksi. | SOD-16; BR-OPS-051 |
+| DR-OPS-074 | **Pembeli berjalan** (DOC-25 K97; nama kolom **Usulan**). Penjualan `is_opening` lahir dari OPENING_BALANCE_IMPORT berjenis BUYER, satu impor per PT, dalam satu transaksi saat disetujui. Tidak ada voucher. Uang lama disimpan per angsuran: `opening_paid_amount` tanpa PPN dan `opening_paid_vat_amount` untuk PPN-nya, hanya untuk jadwal PROPERTY_SALE, dan tidak melebihi tagihannya. `paid_amount` = keduanya + alokasi Payment Entry, jadi hitung ulang tidak menghilangkan uang lama. Uang masuk penjualan, dasar potongan batal, dan RPT-OPS-24 ikut memuat uang lama. **Sesudah dimuat berlaku seperti penjualan biasa:** saat PPJB ditandatangani, seluruh uangnya, termasuk uang lama, pindah dari 2121 ke 2122. Membatalkan impor membuat penjualannya CANCELLED, jadwalnya VOID, dan unitnya kembali HOLD; ditolak bila sudah ada penerimaan, PPJB baru, addendum, atau pengajuan batal. | CHECK untuk pasangan `is_opening` dan `ob_import_id`, induk jadwal, dan batas nilai; sisanya validasi service. | FR-PROP-42; BR-PROP-55; OPS-VAL-094, 095 |
+| DR-OPS-075 | **Yang disetujui sama dengan yang tersimpan** (DOC-25 K98). Tujuh dokumen beserta barisnya terkunci sejak diajukan: BUDGET_VERSION, UNIT_OPENING_COST, PROJECT_SALES_APPROVAL, UNIT_CHANGE_REQUEST, SALE_ADDENDUM, SALE_CANCELLATION, dan OPENING_BALANCE_IMPORT. Yang tetap boleh berubah hanya kolom alur dan audit, serta: bukti pajak addendum **selama SUBMITTED**, `tax_reported_at`, potongan pembatalan **selama APPROVED** (Finance proyek menetapkannya setelah DBO menyetujui, R-47.2) beserta voucher dan Payment Entry pengembaliannya, voucher hasil impor, dan dokumen hasil di OPENING_PARTY_LINE. Koreksi: ditolak dulu (REJECTED), kembali ke DRAFT, lalu diajukan ulang; yang sudah APPROVED dikoreksi lewat versi atau pengajuan baru, kecuali UNIT_OPENING_COST (DR-OPS-051). Impor saldo awal terkunci sejak PENDING_APPROVAL, dan setelah POSTED hanya dapat menjadi REVERSED. Status disetujui dan sesudahnya wajib punya `workflow_instance_id`, supaya penyetujunya selalu dapat dilihat. PROPERTY_SALE tidak termasuk, karena tahapnya terus berjalan; harganya dijaga layanan. | Trigger `tg_draft_guard` dan `tg_opening_guard`, serta CHECK `riwayat`. Kecocokan riwayat dengan dokumennya diperiksa layanan. | DR-OPS-006, DR-OPS-055; DOC-25 K50 |
 
 ---
 
@@ -1881,7 +2618,11 @@ Aturan DR-001–DR-027 ERD Accounting tetap berlaku untuk VOUCHER yang dibentuk 
 | STOCK_REPOST_REQUEST | UK partial `(item_id, warehouse_id, project_id) WHERE status IN ('QUEUED','RUNNING')` | Satu permintaan aktif per kunci |
 | Header dokumen | UK `(company_id, document_number)`; indeks `(company_id, status, posting_date)`; `(customer_id, posting_date)` / `(supplier_id, posting_date)`; `(voucher_id)` | Daftar dokumen, laporan pihak, penelusuran GL ke dokumen |
 | Baris dokumen | `(<header>_id, line_no)` UK; indeks pada setiap FK baris sumber (`sales_order_item_id`, `purchase_order_item_id`, dsb.) | Hitung kolom turunan per_* |
-| SALES_INVOICE / PURCHASE_INVOICE | partial `(company_id, customer_id / supplier_id) WHERE outstanding_amount <> 0`; UK `(company_id, supplier_id, bill_no)` | Aging piutang/utang, cegah faktur ganda |
+| SALES_INVOICE / PURCHASE_INVOICE | partial `(company_id, customer_id / supplier_id) WHERE outstanding_amount <> 0`; dua UK nomor faktur pemasok `WHERE NOT is_opening` (DR-OPS-063); untuk saldo awal lihat DR-OPS-058 | Aging piutang/utang, cegah faktur ganda |
+| DISBURSEMENT_VOUCHER | UK `(company_id, purchase_invoice_id, disbursement_voucher_id)`; indeks tagihan `(company_id, contract_no_key)` partial `WHERE contract_no_key IS NOT NULL` di PURCHASE_INVOICE | Tujuan FK gabungan dari pembayaran; hitung total tagihan per SPK |
+| EXPENSE_TYPE_CHANGE | UK partial `(expense_type_id) WHERE status = 'PENDING_APPROVAL'` | Satu usulan menunggu per jenis biaya |
+| PROPERTY_SALE | UK partial `(property_unit_id) WHERE status IN (RESERVED, PPJB_SUBMITTED, CONTRACT_SIGNED, PAID_OFF)`; `(reserved_until)` partial `WHERE status = RESERVED` | Cegah unit dijual dua kali; job lepas otomatis |
+| PAYMENT_PROOF | `(status, paid_at)` partial `WHERE status = PENDING`; UK `payment_entry_id` | Antrean bukti bayar Finance |
 | ITEM_PRICE | Exclusion constraint DR-OPS-011; indeks `(price_list_id, item_id, uom_id)` | Ambil harga |
 | Master | UK kode (`item_code`, `customer_code`, `supplier_code`, `warehouse_code`, `code`); `ITEM_BARCODE.barcode`; indeks trigram pada nama untuk pencarian dan deteksi duplikat (OPS-VAL-011) | Pencarian cepat |
 
@@ -1933,6 +2674,7 @@ Nama ERPNext/Odoo sebagai pembanding perilaku; dapat berbeda antar-versi.
 | MODE_OF_PAYMENT, MODE_OF_PAYMENT_ACCOUNT | Mode of Payment, Mode of Payment Account | `account.payment.method.line` / journal |
 | TAX_TEMPLATE, TAX_TEMPLATE_LINE | Sales/Purchase Taxes and Charges Template + baris | `account.tax`, `account.fiscal.position` |
 | ITEM_TAX_TEMPLATE | Item Tax Template | `taxes_id` / `supplier_taxes_id` pada produk |
+| TAX_RATE | Tax Withholding Rate (PPh); tarif di Item Tax Template (PPN) | `account.tax` |
 | WAREHOUSE, WAREHOUSE_TYPE | Warehouse, Warehouse Type | `stock.warehouse` + `stock.location` (`usage`) |
 | STOCK_ENTRY_TYPE | Stock Entry Type | `stock.picking.type` |
 | STOCK_ADJUSTMENT_REASON | — (remarks) | scrap/adjustment reason |
@@ -1948,7 +2690,7 @@ Nama ERPNext/Odoo sebagai pembanding perilaku; dapat berbeda antar-versi.
 | PAYMENT_ENTRY, PAYMENT_ENTRY_REFERENCE | Payment Entry, Payment Entry Reference | `account.payment`, `account.partial.reconcile` |
 | PAYMENT_SCHEDULE | Payment Schedule | `account.move.line` per jatuh tempo |
 | DOCUMENT_TAX_LINE | Sales/Purchase Taxes and Charges (anak dokumen) | baris pajak `account.move.line` |
-| DOCUMENT_APPROVAL | Workflow / Authorization Rule | `approval.request` / tier validation |
+| WORKFLOW_* (DOC-06 §5.4A) | Workflow / Authorization Rule | `approval.request` / tier validation |
 | STOCK_ENTRY, STOCK_ENTRY_ITEM | Stock Entry, Stock Entry Detail | `stock.picking` (internal), `stock.scrap` |
 | STOCK_RECONCILIATION (+ ITEM) | Stock Reconciliation (+ Item) | inventory adjustment pada `stock.quant` |
 | STOCK_LEDGER_ENTRY | Stock Ledger Entry | `stock.move.line` + `stock.valuation.layer` |
@@ -1968,7 +2710,7 @@ Nama ERPNext/Odoo sebagai pembanding perilaku; dapat berbeda antar-versi.
 | D-OPS-DM-04 | Pembatasan master grup ke PT | Satu tabel polimorfik MASTER_COMPANY_RESTRICTION untuk semua master grup, bukan tabel join per master. | Ditetapkan (7 Des 2026, penerapan usulan; D-OPS-01) | Sederhana dan seragam; integritas `master_id` lewat trigger (DR-OPS-030). |
 | D-OPS-DM-05 | Pengaturan per PT | Baris anak dengan `company_id` + FK komposit (ITEM_DEFAULT, ITEM_GROUP_DEFAULT, PARTY_ACCOUNT, CUSTOMER_CREDIT_LIMIT, MODE_OF_PAYMENT_ACCOUNT, ITEM_REORDER). | Ditetapkan (7 Des 2026, penerapan usulan; D-OPS-02) | Master tetap satu untuk grup; akun dan gudang tetap tervalidasi milik PT. |
 | D-OPS-DM-06 | Akun pada master tingkat grup | Master grup yang memerlukan akun (TAX_TEMPLATE_LINE, STOCK_ENTRY_TYPE, STOCK_ADJUSTMENT_REASON) menyimpan **kode akun COA tunggal grup** (`group_account_code`), diterjemahkan ke `account_id` PT dokumen saat transaksi. | Ditetapkan (7 Des 2026, penerapan usulan; QD-OPS-03 ditutup) | Karena ACCOUNT ber-`company_id` di ERD Accounting. Tanpa FK fisik; validasi bahwa kode ada di COA setiap PT pemakai. |
-| D-OPS-DM-07 | Referensi ke beberapa jenis induk | FK eksplisit nullable + CHECK tepat satu untuk ≤ 4 jenis induk (pihak, PAYMENT_ENTRY_REFERENCE, PAYMENT_SCHEDULE); polimorfik `type` + `id` untuk entitas generik (DOCUMENT_TAX_LINE, DOCUMENT_APPROVAL, SLE, MASTER_COMPANY_RESTRICTION, PARTY_ADDRESS_LINK). | Ditetapkan (7 Des 2026, penerapan usulan) | FK nyata di tempat paling kritis (uang); fleksibel di entitas generik. DOC-19 v0.2 §4.9 sudah diselaraskan (`party_type` + `customer_id`/`supplier_id`, QD-OPS-13 ditutup). |
+| D-OPS-DM-07 | Referensi ke beberapa jenis induk | FK eksplisit nullable + CHECK tepat satu untuk ≤ 4 jenis induk (pihak, PAYMENT_ENTRY_REFERENCE, PAYMENT_SCHEDULE; dua yang terakhir menjadi 5 jenis sejak SA-20); polimorfik `type` + `id` untuk entitas generik (DOCUMENT_TAX_LINE, WORKFLOW_INSTANCE, SLE, MASTER_COMPANY_RESTRICTION, PARTY_ADDRESS_LINK). | Ditetapkan (7 Des 2026, penerapan usulan) | FK nyata di tempat paling kritis (uang); fleksibel di entitas generik. DOC-19 v0.2 §4.9 sudah diselaraskan (`party_type` + `customer_id`/`supplier_id`, QD-OPS-13 ditutup). |
 | D-OPS-DM-08 | Model status dokumen | `status` DRAFT/SUBMITTED/CANCELLED + kolom status turunan per dokumen; perubahan setelah submit lewat cancel + amend (`amended_from`). | Ditetapkan (7 Des 2026, penerapan usulan; pola ERPNext) | Riwayat tidak pernah ditimpa; nomor amend mengikuti series (mis. sufiks `-1`). |
 | D-OPS-DM-09 | Valuasi | Rata-rata bergerak per item + gudang + project dihitung di SLE; FIFO opsional per item dengan STOCK_VALUATION_LAYER pada kunci yang sama. | Ditetapkan (7 Des 2026, penerapan usulan; D-OPS-04, OQ-OPS-01 ditutup) | Satu library valuasi untuk posting dan repost. |
 | D-OPS-DM-10 | Transaksi mundur tanggal | Kolom fakta SLE immutable; kolom turunan dihitung ulang asinkron oleh repost (STOCK_REPOST_REQUEST); selisih GL diposting sebagai **voucher penyesuaian** (GL tetap immutable), bukan menghapus GL lama seperti ERPNext. | Ditetapkan (7 Des 2026, penerapan usulan; QD-OPS-06 ditutup) | Konsisten dengan GL append-only Accounting. SLE tidak append-only murni untuk kolom turunan; dibatasi column-level grant dan diaudit lewat `recalc_version`. |
@@ -1976,6 +2718,7 @@ Nama ERPNext/Odoo sebagai pembanding perilaku; dapat berbeda antar-versi.
 | D-OPS-DM-12 | Grain saldo dan valuasi stok | **Per item + gudang + project** (BR-OPS-004 DOC-18). STOCK_BALANCE, STOCK_LEDGER_ENTRY, STOCK_VALUATION_LAYER (dan STOCK_REPOST_REQUEST) memakai kunci `(item_id, warehouse_id, project_id)`; batch/serial dilacak sebagai rincian di dalam kunci. Perpindahan antar-project dalam gudang yang sama = Stock Entry transfer project dengan 1190. | **Ditetapkan (7 Des 2026)**, mengganti usulan v0.1 "per item+gudang" (QD-OPS-02 ditutup) | Saldo GL 1150 per project selalu sama dengan buku stok per project dan tidak negatif; rate valuasi dapat berbeda antar-project dalam satu gudang; jumlah baris STOCK_BALANCE bertambah sebanding jumlah project per gudang. |
 | D-OPS-DM-13 | Barang ber-serial | Satu baris dokumen/SLE per serial (`stock_qty = 1`), bukan *Serial and Batch Bundle*. | Ditetapkan (7 Des 2026, penerapan usulan; serial P2) | Sederhana; dokumen dengan banyak serial menjadi banyak baris (QD-OPS-09). |
 | D-OPS-DM-14 | `company_id` di baris dokumen | Disalin dari header untuk FK komposit baris ke gudang/akun PT. | Ditetapkan (7 Des 2026, penerapan usulan; MT-07) | Redundansi kecil, integritas lintas PT ditegakkan database. |
+| D-OPS-DM-15 | Unit properti | Unit punya tabel sendiri (PROPERTY_UNIT), bukan ITEM dan bukan dimensi GL. Uang pembeli memakai PAYMENT_ENTRY yang sudah ada, bukan tabel uang baru. | **Usulan** (25 Des 2026, DOC-25 K30), menunggu telaah Tech Lead | Setiap unit unik dan tidak punya kuantitas. Saldo per pembeli dibaca dari PAYMENT_ENTRY_REFERENCE dan dicocokkan dengan GL 2121 dan 2122 lewat laporan. |
 
 ---
 
@@ -1996,7 +2739,7 @@ Semua QD-OPS ditutup dengan nilai usulan v0.1, **kecuali QD-OPS-02** yang diputu
 | QD-OPS-09 | Kebutuhan batch/serial dan bentuk penyimpanan serial | BATCH, SERIAL_NO, baris dokumen | **Ditutup (7 Des 2026):** batch P1, serial P2 baris per serial (OQ-OPS-03). |
 | QD-OPS-10 | Volume transaksi per tenant untuk partisi SLE | SLE | **Ditutup (7 Des 2026):** partisi per tahun bila > ±10 juta baris (Q-013). |
 | QD-OPS-11 | Penomoran dokumen operasional: saat simpan atau saat submit? | Semua header dokumen | **Ditutup (7 Des 2026):** `ON_SAVE` untuk Quotation/SO/PO/MR, `ON_POST` untuk dokumen GL; diatur per NUMBERING_SERIES. |
-| QD-OPS-12 | Approval memakai DOCUMENT_APPROVAL tersendiri atau APPROVAL_RULE Accounting? Siapa penyetuju? | DOCUMENT_APPROVAL | **Ditutup (7 Des 2026):** DOCUMENT_APPROVAL dengan aturan serupa APPROVAL_RULE; penyetuju per OQ-OPS-10 (pemegang permission per PT). Diubah 15 Des 2026 (DOC-26): MR disetujui PM; PO dua tingkat (SPV, Kepala Procurement ≥ CFG-PU10 = Rp 5.000.000); CFG-PU07 = Rp 50.000.000 kini untuk SPK. DOCUMENT_APPROVAL juga dipakai SPK dan Voucher Pengeluaran (usulan). |
+| QD-OPS-12 | Approval memakai DOCUMENT_APPROVAL tersendiri atau APPROVAL_RULE Accounting? Siapa penyetuju? | DOCUMENT_APPROVAL | **Ditutup (7 Des 2026):** DOCUMENT_APPROVAL dengan aturan serupa APPROVAL_RULE; penyetuju per OQ-OPS-10 (pemegang permission per PT). Diubah 15 Des 2026 (DOC-26): MR disetujui PM; PO dua tingkat (SPV, Kepala Procurement ≥ CFG-PU10 = Rp 5.000.000); CFG-PU07 = Rp 50.000.000 kini untuk SPK. DOCUMENT_APPROVAL juga dipakai SPK dan Voucher Pengeluaran (usulan). **Diganti 17 dan 28 Des 2026 (DOC-25 K5, K50):** semua persetujuan memakai `WORKFLOW_*`. |
 | QD-OPS-13 | Nama kolom pihak: `party_id` atau `customer_id`/`supplier_id` eksplisit? | PARTY_ACCOUNT, PARTY_BANK_ACCOUNT, PAYMENT_ENTRY | **Ditutup (7 Des 2026):** FK eksplisit (D-OPS-DM-07); DOC-19 v0.2 sudah disesuaikan. |
 | QD-OPS-14 | Reservasi stok SO: lunak atau keras? | STOCK_BALANCE | **Ditutup (7 Des 2026):** lunak (`reserved_qty` per kunci). |
 | QD-OPS-15 | Pricing Rule multi-barang dan Item Tax Template multi-jenis pajak? | PRICING_RULE, ITEM_TAX_TEMPLATE | **Ditutup (7 Des 2026):** satu target / satu jenis pajak. |

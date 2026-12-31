@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Status | **Ditetapkan** 19 Des 2026: **Pilihan B**, satu database per tenant ditambah database pusat `erp_master` |
-| Sumber | ADR-001 di branch `miftah_branch` repo ERP_Architectures, `DOC/ADR-001_Database-per-Tenant.md` (commit `a44b369`, 16 Des 2026), status "DISETUJUI & WAJIB DITERAPKAN" |
+| Sumber | [ADR-001 Database per Tenant](https://github.com/itdepartementisykariman/ERP_Architectures/blob/main/DOC/06-Teknis/ADR-001_Database-per-Tenant.md) di repo ERP_Architectures (semula di branch `miftah_branch`, 16 Des 2026) |
 | Yang memutuskan | Miftahullafid (Konsultan Senior); dicatat System Analyst di DOC-25 K28 |
 | Aturan yang berlaku | [DOC-06](../acuan/erd/Model-Data-Accounting_DOC-06.md) §3, MT-01–MT-10 |
 
@@ -45,11 +45,3 @@ Tabel, aturan bisnis, dan layar di folder `modul/` tidak berubah dengan pilihan 
 - Berapa tenant yang direncanakan (QD-014). Seluruh ISYKARIMAN GROUP adalah satu tenant (D-ORG-09). Jawabannya bergantung pada rencana melayani grup lain.
 - Kebutuhan pemulihan per tenant: RPO, RTO, dan retensi belum ditetapkan (Q-014).
 - Pilihan ini jauh lebih murah diambil sebelum M0 daripada sesudahnya.
-
-## Bila memilih B
-
-Beberapa bagian ADR di `miftah_branch` perlu dirapikan dulu: nama tabelnya tidak seragam (`TENANT_REGISTRY` dan `TENANT_DB_ROUTE` di aturan, `TENANTS` dan `TENANT_DB_ROUTES` di skema), dan daftar periksanya meminta DOC-06 dan DOC-09 diperbarui. DOC-07, DOC-12, dan DOC-17 juga memakai `search_path`.
-
-## Setelah diputuskan
-
-Ubah status di atas, isi tanggal dan pemutusnya, lalu hapus butir 1 di [terbuka.md Fondasi](../modul/fondasi/terbuka.md).
