@@ -5,7 +5,7 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft untuk review Architecture, Finance, dan Engineering |
-| Versi | 0.9.28 |
+| Versi | 0.9.29 |
 | Tanggal | 31 Desember 2026 |
 | Tingkat model | Logis; target DBMS PostgreSQL — **Ditetapkan (7 Des 2026, penerapan usulan)**, Solution Blueprint T2 |
 | Sumber | `Kebutuhan-Sistem-Accounting_DOC-02.md` (§4, §7, §8), `Kebutuhan-Bisnis_DOC-01.md`, `Alur-Proses-Lama-dan-Baru_DOC-05.md`, `User-Story-dan-Kriteria-Uji_DOC-03.md`, `Matriks-Keterlacakan_DOC-04.md`, `Struktur-Organisasi_DOC-13.md` (struktur organisasi berjenjang, rekening bank, rekonsiliasi) |
@@ -62,6 +62,7 @@
 | 0.9.26 | 31-12-2026 | ATTACHMENT: `document_kind`, dan pemilik DISBURSEMENT_VOUCHER (DOC-25 K94; DOC-14 §3.151). |
 | 0.9.27 | 31-12-2026 | §5.7: `import_kind` BUYER untuk pembeli berjalan (DOC-25 K97; DOC-14 §3.154). |
 | 0.9.28 | 31-12-2026 | MIGRATION_FAILED dipindah dari `TENANTS.status` ke `migration_status`; `row_version` bigint; DR-013: baris baru ditolak di luar DRAFT; VN-010 baru; DR-039 baru (DOC-25 K98; DOC-14 §3.155). `ADVANCE_RECEIVED` memakai 2123. |
+| 0.9.29 | 31-12-2026 | §9.2: urutan nomor Purchase Request dan PO; §5.1: `TENANTS.migration_status` dan catatan tabel login; `UNIT_CANCELLATION_INCOME` = 4190 (DOC-14 §3.157). |
 
 > ERD ini menurunkan model data konseptual pada spesifikasi sistem §8 menjadi entitas, atribut, kunci, kardinalitas, dan kendala integritas. Keputusan yang masih terbuka ditandai **Perlu konfirmasi**. Kolom yang bergantung pada keputusan terbuka (misalnya multi-currency) dimodelkan sebagai *nullable/reserved*.
 
@@ -238,6 +239,7 @@ erDiagram
         string tenant_name
         string status "PROVISIONING|ACTIVE|SUSPENDED|ARCHIVED"
         string schema_version "versi skema database tenant (MT-06)"
+        string migration_status "MIGRATING|READY|MIGRATION_FAILED (MT-04, MT-06, K98)"
         string default_locale FK "ref LOCALE, default id-ID (CFG-A07), v0.7"
         timestamptz created_at
     }
@@ -365,6 +367,7 @@ erDiagram
 Catatan:
 
 - TENANTS, TENANT_DB_ROUTES, TENANT_DOMAINS, PROVISIONING_AND_MIGRATION_LOGS, SUPPORT_ACCESS_SESSION, dan PLATFORM_AUDIT_EVENT berada di database `erp_master` (MT-01); sisanya di database tenant.
+- **Tabel login** (DOC-25 K51, K84, K98) juga di `erp_master` dan belum digambar di sini: IDENTITY, TENANT_MEMBERSHIP, USER_SESSION, IDENTITY_MFA_FACTOR, dan IDENTITY_RECOVERY_CODE. Kolomnya ada di draf SQL `00004_identitas_dan_sesi.sql` (**Usulan**, terbuka untuk koreksi Tech Lead).
 - PERMISSION, CURRENCY, dan LOCALE adalah katalog global. Induknya di `erp_master`; salinannya ada di setiap database tenant dan menjadi tujuan FK tabel tenant, karena FK lintas database tidak didukung. Salinan hanya diubah runner sinkronisasi (MT-09).
 - **Bahasa (v0.7, FR-060–FR-065, FSD FD-42):** `TENANTS.default_locale` dan `APP_USER.preferred_locale` menentukan bahasa antarmuka. Teks antarmuka (menu, layar, pesan) **tidak** disimpan di database; katalog terjemahan dirilis bersama aplikasi (R-42.11). TRANSLATION (P1) hanya untuk nama alternatif data master; tanpa FK fisik ke record karena polimorfik, divalidasi service. Unik per (`entity_type`, `record_id`, `field_name`, `locale_code`). AUDIT_EVENT menyimpan kode pesan dan parameter, bukan teks (R-42.5).
 - Service account modul operasional ERP dimodelkan sebagai APP_USER `is_service_account = true` sehingga scope Company memakai mekanisme yang sama (BR-012).
@@ -537,7 +540,7 @@ Catatan:
 | `ADVANCE_RECEIVED` | Default Advance Received Account | 2123 Uang muka pelanggan lainnya | `root_type` LIABILITY | Ya | Uang muka pelanggan (FR-SL-006) |
 | `UNIT_DEPOSIT` | — (khusus proyek ini) | 2121 Titipan booking (kode usulan, DOC-25 B9) | `root_type` LIABILITY | Ya bila modul penjualan unit aktif | Payment Entry penjualan unit sebelum PPJB (DOC-20 §4.9, DOC-25 K30) |
 | `UNIT_ADVANCE` | — (khusus proyek ini) | 2122 Uang muka PPJB (kode usulan, DOC-25 B9) | `root_type` LIABILITY | Ya bila modul penjualan unit aktif | Payment Entry penjualan unit setelah PPJB; jurnal PPJB 2121 ke 2122 |
-| `UNIT_CANCELLATION_INCOME` | — (khusus proyek ini) | Pendapatan lain-lain (akun ditetapkan di workshop COA) | `root_type` INCOME | Ya bila modul penjualan unit aktif | Potongan pembatalan penjualan unit (DOC-25 K19) |
+| `UNIT_CANCELLATION_INCOME` | — (khusus proyek ini) | 4190 Pendapatan lain-lain (DOC-25 K98) | `root_type` INCOME | Ya bila modul penjualan unit aktif | Potongan pembatalan penjualan unit (DOC-25 K19) |
 | `EMPLOYEE_REIMBURSEMENT` | — (khusus proyek ini) | 2160 Utang penggantian karyawan | PAYABLE | Ya bila belanja langsung aktif | Belanja langsung dengan uang pribadi karyawan (FR-PU-012) |
 | `RETAINED_EARNINGS` | — (di ERPNext dipilih saat Period Closing Voucher) | 3200 Laba ditahan | `root_type` EQUITY | Ya | Jurnal penutup tahun, disusun sistem per project (DOC-25 K12, K78; DR-035), akun khusus CFG-D07 |
 | `OPENING_BALANCE_TEMP` | — (Temporary Opening di ERPNext) | 3900 Saldo awal sementara | `root_type` EQUITY | Ya | Impor saldo awal GL (FD-13) dan Stock Reconciliation Opening (BR-OPS-028), akun khusus CFG-D07 |
@@ -1723,9 +1726,9 @@ Contoh default per tipe voucher (**Perlu konfirmasi** dengan Finance):
 | REVERSAL | `RV/{FY}/{#####}` | FISCAL_YEAR | `RV/2026/00012` |
 | CLOSING (jurnal penutup tahun, **Usulan**, DOC-25 K78) | `YC/{FY}/{###}` | FISCAL_YEAR | `YC/2027/001` |
 | Dari modul operasional ERP (mis. SALES) | `SJ/{FY}/{MM}/{####}` | MONTHLY | `SJ/2026/11/0001` |
-| Purchase Request (DOC-25 K90) | `{###}/{M}/{PREFIX}/{BRANCH}/{YYYY}` | **Perlu konfirmasi** Procurement | `001/7/PR/ABC/2026` |
+| Purchase Request (DOC-25 K90) | `{###}/{M}/{PREFIX}/{BRANCH}/{YYYY}` | FISCAL_YEAR, per PT dan cabang (VN-010, DOC-25 K98) | `001/7/PR/ABC/2026` |
 | PO dari Purchase Request (DOC-25 K90) | `{SOURCE}-{SPLIT}` | — | `001/7/PO/ABC/2026-1` |
-| PO tanpa Purchase Request (DOC-25 K90, **Usulan**) | `L{###}/{M}/{PREFIX}/{BRANCH}/{YYYY}` | **Perlu konfirmasi** Procurement | `L001/7/PO/ABC/2026` |
+| PO tanpa Purchase Request (DOC-25 K90, **Usulan**) | `L{###}/{M}/{PREFIX}/{BRANCH}/{YYYY}` | FISCAL_YEAR, per PT dan cabang (VN-010, DOC-25 K98) | `L001/7/PO/ABC/2026` |
 
 ### 9.3 Aturan
 

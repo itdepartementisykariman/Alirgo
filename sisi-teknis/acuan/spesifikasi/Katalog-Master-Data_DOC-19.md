@@ -5,7 +5,7 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Ditetapkan (7 Des 2026, penerapan usulan); kode akun §6 berstatus Usulan (16 Des 2026); OQ-OPS-11 ditutup 16 Des 2026 |
-| Versi | 0.5.33 |
+| Versi | 0.5.34 |
 | Tanggal | 31 Desember 2026 |
 | Pemilik | System Analyst / Functional Consultant |
 | Pembaca | Product Owner, Finance, tim Sales/Purchasing/Gudang, Engineering, Data Owner |
@@ -110,7 +110,7 @@ Kolom **Tingkat**: P = Platform, G = Grup, PT = per Company. Kolom **Prioritas**
 | MD-044 | Supplier Scorecard | Purchase | G | Supplier Scorecard | — | P2 | Penilaian kinerja pemasok |
 | MD-045 | Kategori pekerjaan (RAB) | Purchase | G | (custom) | (custom) | P0 (usulan) | Pengelompokan RAB dan belanja proyek, delapan isi awal (DOC-25 K47). Bangunan: persiapan dan pondasi, struktur beton, arsitektur, mekanikal dan elektrikal, lain-lain. Kawasan: jalan dan saluran, air dan listrik, pagar dan sarana. Kategori lain dapat ditambah, misalnya pematangan lahan bila proyeknya punya (DOC-25 K80). Dikelola lewat tombol Kategori di SCR-74 (DOC-25 K72) |
 | MD-046 | Tarif pajak (PPN dan potongan PPh) | Accounting | G | Tax Withholding Category | Withholding tax | P0 (usulan) | Tarif PPN per kelas dan PPh jasa konstruksi per kelas sertifikat, dengan pengali dasar pajak dan tanggal berlaku (DOC-25 K48, K75; CFG-P07, CFG-P09) |
-| MD-047 | Jenis Biaya | Accounting | G (akun per PT) | Expense Claim Type | `product.product` (can_be_expensed) | P0 | Jenis pengeluaran tanpa PO: akun per PT, syarat, dan bukti beserta waktunya. Perubahannya disetujui orang kedua (DOC-25 K94, K96; DOC-20 §4.7C). Isinya menunggu Finance (TA-09) |
+| MD-047 | Jenis Biaya | Accounting | G (akun per PT) | Expense Claim Type | `product.product` (can_be_expensed) | P0 | Jenis pengeluaran tanpa PO: akun per PT, syarat, dan bukti beserta waktunya. Perubahannya disetujui orang kedua (DOC-25 K94, K96; DOC-20 §4.7C). Daftar awalnya dipakai (K98); koreksi dan contoh bukti dari Finance menyusul (TA-09) |
 
 ### 3.4 Barang (Inventory)
 
@@ -396,7 +396,7 @@ Uang muka dari pelanggan, termasuk pembayaran penuh sebelum barang dikirim (DOC-
 
 | Objek | Pola | Contoh |
 |---|---|---|
-| Item | `<kode Item Group>-.####` atau manual | `MNM-0001` (minuman), `ALT-0012` (alat) |
+| Item | Nomor urut dengan awalan kelompok besar, `<awalan>-.######`; jenis barang dibaca dari kategorinya (DOC-25 K80, K98, terbuka untuk koreksi Procurement dan Accounting) | `MAT-000123` (material). Kode seperti `MNM-0001` di dokumen lain hanya contoh lama |
 | Customer | `CUST-.#####` | `CUST-00045` |
 | Supplier | `SUP-.#####` | `SUP-00007` |
 | Warehouse | `<kode PT>-<nama>` | `A1-UTAMA`, `C3A-PROYEK-E2` |
@@ -579,3 +579,4 @@ OQ-OPS-13–22 (DOC-18 §14.3) juga ditutup pada tanggal yang sama; lihat DOC-18
 | 0.5.31 | 31 Desember 2026 | §9 urutan 9: berkas unit dan pembeli berjalan beserta layarnya (DOC-25 K97; DOC-14 §3.154). |
 | 0.5.32 | 31 Desember 2026 | §7: urutan nomor Purchase Request dan PO; §6: akun 2123 (DOC-25 K98; DOC-14 §3.155). |
 | 0.5.33 | 31 Desember 2026 | Nama PT legal Gym diganti nama dummy PT A1 (GYM); data asli dimuat sesuai fasenya (DOC-14 §3.156). |
+| 0.5.34 | 31 Desember 2026 | §7: kode barang memakai nomor urut (K80, K98); daftar awal jenis biaya dipakai (K98) (DOC-14 §3.157). |

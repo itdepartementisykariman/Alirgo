@@ -21,7 +21,7 @@
 | E. Lampiran dan komentar | Siap dibangun | Kolom tanda "tidak berlaku" belum ada ([terbuka 25](terbuka.md#4-yang-belum-ada-di-dokumen)) |
 | F. Jurnal antar-PT berpasangan | **Sebagian** | Belum punya milestone ([terbuka 8](terbuka.md#2-ketergantungan-antar-milestone)). Isian sisi PT lawan belum punya tempat simpan ([terbuka 21, 22](terbuka.md#4-yang-belum-ada-di-dokumen)) |
 | G. Template jurnal | Siap dibangun | Belum punya milestone ([terbuka 8](terbuka.md#2-ketergantungan-antar-milestone)). Template antar-PT butuh bagian F |
-| H. Alur Persetujuan (SCR-59) | **Sebagian** | Rancangan disetujui pengguna 29 Des 2026 (DOC-25 K73). Tombol tambah langkah, persetujuan orang kedua, dan jadwal layar (**Usulan** 22–26 Februari 2027) masih **Perlu konfirmasi** PM ([terbuka 27](terbuka.md#4-yang-belum-ada-di-dokumen)). Sampai layarnya jadi, perubahan batas dikerjakan developer dengan persetujuan Finance Controller |
+| H. Alur Persetujuan (SCR-59) | **Sebagian** | Rancangan disetujui pengguna 29 Des 2026 (DOC-25 K73). Tombol tambah langkah, persetujuan orang kedua, dan jadwal layar (22–26 Februari 2027) diputuskan tim proyek (K98), terbuka untuk koreksi PM. Yang belum ada tinggal layarnya ([terbuka 27](terbuka.md#4-yang-belum-ada-di-dokumen)). Sampai layarnya jadi, perubahan batas dikerjakan developer dengan persetujuan Finance Controller |
 | Delegasi (SCR-60), simulasi, penyetuju tambahan, persetujuan bersamaan, pengingat | Tidak dibangun | Menyusul setelah go-live (DOC-25 K73, FD-49). Penyetuju berhalangan memakai penugasan role sementara (R-09.5) |
 
 **Di luar modul ini:** tipe voucher, series, COA, dan Cost Center ([M2](../akun-dimensi/spec.md)); dimensi dan filternya ([M6](../akun-dimensi/spec.md)); saldo awal dan tutup periode ([M7](../tutup-buku/spec.md)); jurnal dari rekening koran dan pemindahan dana antar-project ([M11](../bank/spec.md)); faktur dan Payment Entry ([M14, M15](../faktur-pembayaran/spec.md)); Voucher Pengeluaran dan Jenis Biaya ([M17](../spk-pengeluaran/spec.md)); RAB ([M14](../pembelian/spec.md)); jurnal penutup tahun ([M7](../tutup-buku/spec.md)); jurnal otomatis dari dokumen operasional ([M8](../integrasi/spec.md), [M13](../stok/spec.md)). SCR-13 dibangun di sini, tetapi jenis item selain Voucher baru terisi di M7 dan M13–M18. Modul workflow di sini dipakai semua dokumen; isi alur tiap dokumen (WFT-02 dan seterusnya) ada di DOC-24 §10 dan di modul pemiliknya.
@@ -53,8 +53,8 @@ Kebutuhan modul workflow (FR-WF-001–031) ada di [DOC-24](../../arsitektur/Usul
 
 | Kode | Prioritas | Kebutuhan |
 |---|---|---|
-| FR-WF-027 | P0 (DOC-25 K62, K73; **Perlu konfirmasi** PM) | Tampilan sederhana di SCR-59: daftar level berisi urutan, siapa, dan kapan dipakai, dengan tombol tambah level. Sistem menyusun state dan transisinya. Batas nilai tiap level hanya diubah di sini. Editor tabel state dan transisi, untuk alur yang tidak dapat ditulis sebagai daftar level, menyusul setelah go-live. |
-| FR-WF-028 | P0 (DOC-25 K62, K73; **Perlu konfirmasi** PM) | Versi alur baru berlaku setelah disetujui orang kedua (D-WF-12). Penyetuju melihat perbedaan dengan versi yang berlaku. |
+| FR-WF-027 | P0 (DOC-25 K62, K73; diputuskan tim proyek 31 Des 2026, K98) | Tampilan sederhana di SCR-59: daftar level berisi urutan, siapa, dan kapan dipakai, dengan tombol tambah level. Sistem menyusun state dan transisinya. Batas nilai tiap level hanya diubah di sini. Editor tabel state dan transisi, untuk alur yang tidak dapat ditulis sebagai daftar level, menyusul setelah go-live. |
+| FR-WF-028 | P0 (DOC-25 K62, K73; diputuskan tim proyek 31 Des 2026, K98) | Versi alur baru berlaku setelah disetujui orang kedua (D-WF-12). Penyetuju melihat perbedaan dengan versi yang berlaku. |
 | FR-WF-029 | P0 (DOC-25 K62, K73, K98) | Bila tidak ada pemegang role suatu level pada scope dokumen, atau satu-satunya pemegangnya adalah pengaju, level itu dilewati ke level berikutnya dan tercatat di riwayat. Bila tidak ada level berikutnya, dokumen tidak dapat diajukan dan admin diberi tahu. **Langkah wajib tidak dilewati:** dokumen menunggu dan admin diberi tahu (D-WF-14). Pengecualian DBO (BR-WF-05) tidak berubah. **Pengajuan milik pengganti tidak dilewati:** bila ia satu-satunya pemegang langkah itu, dokumen menunggu dan admin diberi tahu (DOC-25 K87, **Usulan**). |
 
 ## Layar dan hak akses
@@ -367,7 +367,7 @@ _FD-32_
 
 _FD-49_
 
-**Referensi:** FR-017, FR-018, FR-022; DOC-24 FR-WF-001–FR-WF-007, FR-WF-019, FR-WF-027–FR-WF-029; DOC-06 §5.4A; DOC-25 K5, K50, K62, K67, K73; DOC-11 SOP-39. **Disetujui pengguna** 29 Des 2026. **Perlu konfirmasi** PM untuk tombol tambah langkah, persetujuan orang kedua, dan jadwal layar; nama kode **Usulan**. [⚠27](terbuka.md#4-yang-belum-ada-di-dokumen)
+**Referensi:** FR-017, FR-018, FR-022; DOC-24 FR-WF-001–FR-WF-007, FR-WF-019, FR-WF-027–FR-WF-029; DOC-06 §5.4A; DOC-25 K5, K50, K62, K67, K73; DOC-11 SOP-39. **Disetujui pengguna** 29 Des 2026. Tombol tambah langkah, persetujuan orang kedua, dan jadwal layar (22–26 Februari 2027) diputuskan tim proyek 31 Des 2026 (K98), terbuka untuk koreksi PM; nama kode **Usulan**. [⚠27](terbuka.md#4-yang-belum-ada-di-dokumen)
 
 **Tujuan:** siapa menyetujui apa, dan mulai nilai berapa, terlihat dan diubah di satu tempat.
 

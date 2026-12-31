@@ -3,7 +3,7 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft untuk review Product Owner dan Finance |
-| Versi | 0.13.37 |
+| Versi | 0.13.38 |
 | Tanggal | 31 Desember 2026 |
 | Sumber | `Kebutuhan-Sistem-Accounting_DOC-02.md` (FRD induk), `Kebutuhan-Modul-Operasional_DOC-18.md` (DOC-18, FR-MD/SL/PU/ST/IN), `Katalog-Master-Data_DOC-19.md` (DOC-19), `Model-Data-Operasional_DOC-20.md` (DOC-20) |
 
@@ -1225,11 +1225,11 @@ Disetujui pengguna 28 Des 2026 (DOC-25 K54). Sumbernya FR-PROP di [Property Modu
 - **AC-PROP-10i:** Given total uang pembeli berbeda dari saldo 2121 atau 2122, when berkas diajukan tanpa alasan, then OPS-VAL-095 meminta alasan; when alasan diisi, then berkas dapat diajukan.
 - **AC-PROP-10j:** Given berkas pembeli yang sudah disetujui, when isi yang sama diunggah lagi, then ditolak OPS-VAL-065 (DOC-25 K97).
 
-Uang tunai yang dibayar di lokasi diterima admin yang ditunjuk, diberi kuitansi, dan disetor ke rekening proyek paling lama 1 hari kerja, lalu bukti setornya diunggah (BR-PROP-38; dipakai sementara sejak DOC-25 K80, **perlu konfirmasi** TA-32).
+Uang tunai yang dibayar di lokasi diterima admin yang ditunjuk, diberi kuitansi, dan disetor ke rekening proyek paling lama 1 hari kerja, lalu bukti setornya diunggah (BR-PROP-38; diputuskan tim proyek 31 Des 2026, DOC-25 K98, terbuka untuk koreksi Properti).
 
 ### I.8 Alur persetujuan (US-WF)
 
-Berlaku untuk semua dokumen, termasuk voucher. Sumber: DOC-24 §8 dan DOC-09 FD-49 (DOC-25 K62, K73). Tombol tambah langkah dan persetujuan orang kedua **Perlu konfirmasi** PM.
+Berlaku untuk semua dokumen, termasuk voucher. Sumber: DOC-24 §8 dan DOC-09 FD-49 (DOC-25 K62, K73). Tombol tambah langkah dan persetujuan orang kedua diputuskan tim proyek 31 Des 2026, terbuka untuk koreksi PM (K98).
 
 #### US-WF-01 — Mengatur alur lewat daftar langkah (FR-WF-001–006, FR-WF-019, FR-WF-027, P0)
 **Sebagai** Finance Administrator, **saya ingin** mengatur penyetuju lewat satu daftar langkah, **agar** alur dapat diubah tanpa developer.
@@ -1392,3 +1392,4 @@ Sumber: SRS §6.9 (FR-060–FR-065), FSD FD-42. Nama resmi layar memakai bahasa 
 | 0.13.35 | 31 Desember 2026 | AC-PU-031a: transfer dikredit ke 2110; AC-PU-021f sampai 021k dan AC-PU-031j sampai 031l baru: layar Voucher Pengeluaran dan Jenis Biaya (DOC-25 K96; DOC-14 §3.153). |
 | 0.13.36 | 31 Desember 2026 | US-PROP-10: AC-PROP-10e sampai 10j, memuat pembeli berjalan (DOC-25 K97; DOC-14 §3.154). |
 | 0.13.37 | 31 Desember 2026 | AC-PU-001a dan AC-PU-020a: format nomor tidak lagi menunggu jawaban; AC-PU-020d baru (DOC-25 K98; DOC-14 §3.155). |
+| 0.13.38 | 31 Desember 2026 | Bayar tunai di lokasi dan alur persetujuan: status mengikuti K98 (DOC-14 §3.157). |

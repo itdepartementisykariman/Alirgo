@@ -115,7 +115,7 @@ Sumber: [DOC-13](https://github.com/itdepartementisykariman/Alirgo/blob/amal-bus
 | D-OPS-DM-12 | Grain saldo dan valuasi stok | Ditetapkan | [ADR-006](ADR-006_Persediaan-Perpetual.md) |
 | D-OPS-DM-13 | Barang ber-serial | Ditetapkan |  |
 | D-OPS-DM-14 | `company_id` di baris dokumen | Ditetapkan |  |
-| D-OPS-DM-15 | Unit properti punya tabel sendiri, bukan ITEM dan bukan dimensi GL | Usulan (DOC-25 K30), menunggu telaah Tech Lead |  |
+| D-OPS-DM-15 | Unit properti punya tabel sendiri, bukan ITEM dan bukan dimensi GL | Diputuskan tim proyek (DOC-25 K30, K98), terbuka untuk koreksi Tech Lead |  |
 
 Sumber: [DOC-19](../acuan/spesifikasi/Katalog-Master-Data_DOC-19.md) §1 dan [DOC-20](../acuan/erd/Model-Data-Operasional_DOC-20.md) §8.
 
@@ -132,10 +132,10 @@ Sumber: [DOC-19](../acuan/spesifikasi/Katalog-Master-Data_DOC-19.md) §1 dan [DO
 | D-WF-07 | Batas nilai disimpan di syarat langkahnya dan ikut versi alur | Diputuskan (29 Des 2026, DOC-25 K73) | [ADR-007](ADR-007_Model-Persetujuan.md) |
 | D-WF-08 | State yang menunggu keputusan mengunci isi dokumen | Usulan |  |
 | D-WF-09 | Dokumen operasional yang belum disetujui tetap docstatus Draft (0) | Usulan |  |
-| D-WF-10 | Level persetujuan diatur admin | Disetujui pengguna (DOC-25 K62), Perlu konfirmasi PM | [ADR-007](ADR-007_Model-Persetujuan.md) |
+| D-WF-10 | Level persetujuan diatur admin | Disetujui pengguna (DOC-25 K62), diputuskan tim proyek (K98), terbuka untuk koreksi PM | [ADR-007](ADR-007_Model-Persetujuan.md) |
 | D-WF-11 | Pengaman (SoD, satu orang satu level, log, versi alur) tidak ikut diatur | Usulan, Perlu konfirmasi PM |  |
-| D-WF-12 | Penerbitan alur disetujui orang kedua | Disetujui pengguna (DOC-25 K73), Perlu konfirmasi PM | [ADR-007](ADR-007_Model-Persetujuan.md) |
-| D-WF-13 | Penyetuju tambahan per dokumen dan persetujuan bersamaan dibangun setelah go-live | Usulan, Perlu konfirmasi PM |  |
+| D-WF-12 | Penerbitan alur disetujui orang kedua | Disetujui pengguna (DOC-25 K73), diputuskan tim proyek (K98), terbuka untuk koreksi PM | [ADR-007](ADR-007_Model-Persetujuan.md) |
+| D-WF-13 | Penyetuju tambahan per dokumen dan persetujuan bersamaan dibangun setelah go-live | Diputuskan tim proyek (DOC-25 K98), terbuka untuk koreksi PM dan Tech Lead |  |
 | D-WF-14 | Pemeriksaan Accounting dan otorisasi Finance adalah langkah wajib | Diputuskan (29 Des 2026, DOC-25 K73) | [ADR-007](ADR-007_Model-Persetujuan.md) |
 
 Sumber: [DOC-24](../arsitektur/Usulan-Modul-Workflow_DOC-24.md) §5.

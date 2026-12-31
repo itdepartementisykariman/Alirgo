@@ -94,11 +94,11 @@ Nomor `K-1` sampai `K-20` hanya berlaku di halaman ini, dan **berbeda** dari kod
 
 ### K-20. Layar Alur Persetujuan (SCR-59)
 
-- **Pertanyaannya:** apakah tombol tambah langkah, persetujuan orang kedua, dan jadwal layarnya (**Usulan** 22–26 Februari 2027) disetujui PM?
+- **Status:** diputuskan tim proyek 31 Desember 2026 (DOC-25 K98). Tombol tambah langkah dan persetujuan orang kedua dipakai, dan layarnya dikerjakan 22–26 Februari 2027. Terbuka untuk koreksi PM.
 - **Kenapa penting:** layar ini tempat admin mengubah urutan penyetuju dan batas nilai tanpa bantuan developer.
 - **Yang terpengaruh:** Voucher H. Mesin persetujuan dan alur bawaannya tidak tertahan.
-- **Bila belum diputuskan:** mesin dan alur bawaan dibangun lebih dulu (1–5 Februari), layarnya menyusul mengikuti FD-49.
-- **Yang memutuskan:** PM.
+- **Sampai layarnya jadi:** mesin dan alur bawaan dibangun lebih dulu (1–5 Februari), layarnya menyusul mengikuti FD-49.
+- **Yang dapat mengoreksi:** PM.
 - **Perlu sebelum:** pertengahan Februari 2027.
 - **Rujukan:** [voucher/terbuka.md](modul/voucher/terbuka.md) butir 27 (DOC-25 K62, K73, TA-37).
 
@@ -213,7 +213,7 @@ Ini bukan keputusan bisnis. Pengaruhnya ke jadwal uji: tanpa penyesuaian, sebagi
 | Project wajib di setiap baris jurnal sejak M3, tetapi pengaturan dimensi baru di M6 | Aturan "setiap voucher seimbang per project" belum bisa diuji lengkap di M3 | Tabel dan validasi dimensi wajib dibangun di M3 | [akun-dimensi](modul/akun-dimensi/terbuka.md) butir 5 |
 | Jurnal antar-PT (FD-30) dan template jurnal (FD-32) tidak punya milestone | Transaksi antar-PT berisiko tidak terjadwal, padahal dibutuhkan Voucher Pengeluaran | FD-30 dikerjakan di M4 sesudah reversal; FD-32 menyusul | [voucher](modul/voucher/terbuka.md) butir 8 |
 | Integrasi (M8) selesai sebelum ada dokumen operasional nyata (M13) | Rekonsiliasi baru bisa diuji dengan data asli setelah modul stok jadi | Uji M8 dengan sistem sumber tiruan, ulangi di M13 | [integrasi](modul/integrasi/terbuka.md) butir 4 |
-| Voucher Pengeluaran dan Jenis Biaya tercatat di M17, yang masih ditulis diblokir di DOC-12 §9 | Pembayaran pemasok wajib lewat voucher ini (OPS-VAL-050), jadi belanja dan faktur tidak bisa dibayar | Pisahkan FD-43 dan FD-44 dari M17, kerjakan bersama atau tepat setelah M14 | [pembelian](modul/pembelian/terbuka.md) butir 5 |
+| Voucher Pengeluaran dan Jenis Biaya tercatat di M17. Sejak 31 Des 2026 DOC-12 §9 membolehkannya dibangun, tetapi urutannya masih setelah M14 | Pembayaran pemasok wajib lewat voucher ini (OPS-VAL-050), jadi belanja dan faktur tidak bisa dibayar | Kerjakan FD-43 dan FD-44 bersama atau tepat setelah M14 | [pembelian](modul/pembelian/terbuka.md) butir 5 |
 
 ## 4. Kolom dan tabel yang kurang
 
@@ -234,7 +234,7 @@ Tidak menunggu keputusan bisnis. Dikerjakan System Analyst (memperbarui ERD) dan
 
 - **Voucher yang sudah disetujui tetapi gagal diposting belum punya jalan keluar.** SOP-07 meminta penyetuju menolaknya, sedangkan R-08.11 (DOC-25 K84) melarang voucher yang sudah disetujui kembali. Voucher itu menahan tutup buku lewat CL-01. Perlu keputusan System Analyst ([voucher](modul/voucher/terbuka.md) butir 10).
 - **Jadwal Work Order belum memuat semua modul go-live.** Salinan task list yang dipakai masih 14 Desember 2026, sebelum K29, K30, dan K98. Tugas pengembangan 18 Januari–26 Februari di sana belum menyebut Purchase Request, Purchase Order, opname, maupun penjualan unit properti. Penjadwalannya perlu dibahas dengan PM.
-- **Konfirmasi manajemen atas lingkup Sales belum tercatat.** Penjualan unit properti ikut go-live (K30) dan penjualan umum ditunda (K35).
+- **Lingkup Sales diputuskan tim proyek 31 Desember 2026** (K98), terbuka untuk koreksi manajemen. Penjualan unit properti ikut go-live (K30) dan penjualan umum ditunda (K35).
 
 ## 6. Yang sudah dijawab sejak edisi 20 Desember 2026
 

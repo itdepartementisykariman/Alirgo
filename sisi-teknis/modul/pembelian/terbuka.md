@@ -8,7 +8,7 @@ Singkatan PR dipakai untuk dua hal di dokumen sumber. Di file ini **MR** berarti
 
 | No | Pertanyaan | Yang tertahan | Perlu sebelum | Pemilik |
 |---|---|---|---|---|
-| 20 | Anggaran Proyek (FD-48, FR-PU-032): prioritas **P0 (usulan)**, penyetuju RAB = DBO (**Perlu konfirmasi**, DOC-24 WFT-15), dan kode `budget.view`, `budget.manage`, `budget.approve` (**Usulan**). DOC-25 K72 sudah mewajibkan dua tab pertama saat go-live | Tidak menahan pembangunan. Yang bisa berubah: penyetuju WFT-15 dan nama kode hak akses | UAT M14 | PM, DBO |
+| 20 | Anggaran Proyek (FD-48, FR-PU-032): prioritas **P0 (usulan)**, penyetuju RAB = DBO (DOC-24 WFT-15; diputuskan tim proyek, K98, terbuka untuk koreksi DBO), dan kode `budget.view`, `budget.manage`, `budget.approve` (**Usulan**). DOC-25 K72 sudah mewajibkan dua tab pertama saat go-live | Tidak menahan pembangunan. Yang bisa berubah: penyetuju WFT-15 dan nama kode hak akses | UAT M14 | PM, DBO |
 
 Alur persetujuannya dapat diatur ulang admin di SCR-59. Isi awalnya:
 
@@ -36,7 +36,7 @@ Jawabannya dicatat di DOC-25 §5.1 (kode K). Nomor lama dipertahankan agar rujuk
 
 ## 2. Ketergantungan antar-milestone
 
-**4. Enam kebutuhan mengubah dokumen M14, tetapi tercatat di M17 yang diblokir.** DOC-12 §9 menaruh FR-PU-016–031 di M17. Lima di antaranya berprioritas P0: FR-PU-016 sampai FR-PU-020. Nomor MR dan PO (FR-PU-020) sudah diputuskan (nomor 11) dan harus jadi sejak dokumen pertama di M14. Selain itu, FR-PU-001, FR-PU-004, serta FR-PU-008 di M14 sudah merujuk sebagian darinya.
+**4. Enam kebutuhan mengubah dokumen M14, tetapi tercatat di M17.** DOC-12 §9 menaruh FR-PU-016–031 di M17. Lima di antaranya berprioritas P0: FR-PU-016 sampai FR-PU-020. Nomor MR dan PO (FR-PU-020) sudah diputuskan (nomor 11) dan harus jadi sejak dokumen pertama di M14. Selain itu, FR-PU-001, FR-PU-004, serta FR-PU-008 di M14 sudah merujuk sebagian darinya.
 
 | Kebutuhan | Yang berubah di M12–M14 | Bila menunggu M17 |
 |---|---|---|
@@ -48,9 +48,9 @@ Jawabannya dicatat di DOC-25 §5.1 (kode K). Nomor lama dipertahankan agar rujuk
 
 **Saran:** pindahkan FR-PU-018 dan master harga FR-PU-019 ke M12, serta FR-PU-016, 017, dan 020 ke M14. Kategori pekerjaan tetap wajib diisi di baris MR dan PO project properti sejak M14 (DR-OPS-052), supaya pemakaiannya terhitung saat tab Sisa jadi. **Default sementara:** sediakan kolom `dispatch_status` di PO (DOC-20 §4.6A, usulan), wajibkan foto di PR, dan pasang watermark setelah metodenya dipilih.
 
-**5. Pembayaran pemasok harus lewat Voucher Pengeluaran, padahal voucher tercatat di M17 yang diblokir.** FR-PU-012 dan FR-PU-013 mewajibkan Voucher Pengeluaran yang sudah diotorisasi, dan OPS-VAL-050 menolak pembayaran tanpa itu. Layar voucher (SCR-66) dan Jenis Biaya (SCR-67) sudah dirancang dan dibutuhkan untuk go-live (DOC-25 K96), tetapi DOC-12 §9 masih menulis M17 **Diblokir**.
+**5. Pembayaran pemasok harus lewat Voucher Pengeluaran, yang tercatat di M17.** FR-PU-012 dan FR-PU-013 mewajibkan Voucher Pengeluaran yang sudah diotorisasi, dan OPS-VAL-050 menolak pembayaran tanpa itu. Layar voucher (SCR-66) dan Jenis Biaya (SCR-67) sudah dirancang dan dibutuhkan untuk go-live (DOC-25 K96). Sejak 31 Des 2026 DOC-12 §9 membolehkannya dibangun; yang ditahan di M17 hanya SPK.
 
-**Saran:** pisahkan FD-43 dan FD-44 dari M17, lalu kerjakan bersama atau tepat setelah M14. **Default sementara:** M14 selesai sampai Purchase Invoice terverifikasi. Penggantian belanja langsung dan rute jenis biaya diuji setelah FD-43 dan FD-44 jadi.
+**Saran:** kerjakan FD-43 dan FD-44 bersama atau tepat setelah M14. **Default sementara:** M14 selesai sampai Purchase Invoice terverifikasi. Penggantian belanja langsung dan rute jenis biaya diuji setelah FD-43 dan FD-44 jadi.
 
 ## 3. Pertentangan antar-dokumen
 

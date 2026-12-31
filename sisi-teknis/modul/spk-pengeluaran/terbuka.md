@@ -42,14 +42,13 @@ SPK nanti juga butuh Purchase Request jenis SPK, yang belum dipakai saat go-live
 
 ## 3. Pertentangan antar-dokumen
 
-Nomor yang tidak ada di tabel sudah dikoreksi di dokumen acuan atau dijawab di atas. Nomor 18 (nama status voucher) selesai: status persetujuan memakai WFT-08, dan status bayar dihitung dari Payment Entry (R-43.11 dan DR-OPS-070).
+Nomor yang tidak ada di tabel sudah dikoreksi di dokumen acuan atau dijawab di atas. Nomor 18 (nama status voucher) selesai: status persetujuan memakai WFT-08, dan status bayar dihitung dari Payment Entry (R-43.11 dan DR-OPS-070). Nomor 28 (status M17) selesai 31 Des 2026: DOC-12 §9 sudah memisahkan voucher yang boleh dibangun dari SPK yang ditahan (DOC-14 §3.157).
 
 | No | Topik | Dokumen A | Dokumen B | Default sementara |
 |---|---|---|---|---|
 | 14 | Akun kredit tagihan yang dibayar transfer | Diputuskan tim proyek: 2110, dan bank baru berkurang saat Payment Entry (DOC-25 K96, K98) | AC-PU-031a dan FD-43 masih menulis "menunggu Accounting" | Pakai 2110, diambil dari peran akun. Terbuka untuk koreksi Accounting |
 | 25 | Periode pada jenis biaya berbasis kontrak | R-44.6 dan DR-OPS-072: periode hanya wajib bila jenisnya meminta periode. Tanpa periode, satu nomor kontrak hanya dapat ditagih sekali | AC-PU-031b dan SOP-30: nomor kontrak **dan** periode wajib | Ikuti R-44.6. Uang muka dan retensi kontraktor memang tanpa periode |
 | 26 | Opname progres pada tagihan kontraktor | AC-PU-021b: voucher SPK tanpa Opname Progres ditolak | BR-OPS-042 dan daftar jenis biaya: tagihan DP dan retensi tanpa opname | Bukti wajib dibaca dari jenis biayanya (`EXPENSE_TYPE_DOCUMENT`), jangan ditulis di program |
-| 28 | Status M17 | DOC-12 §9 dan §11 masih menulis M17 diblokir, termasuk isi jenis biaya "ditunggu" | DOC-25 K94, K96, K98: voucher dan jenis biaya sudah dirancang dan dipakai | Yang ditahan hanya SPK serta DP dan retensi |
 
 ## 4. Yang belum ada di dokumen
 

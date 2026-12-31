@@ -6,7 +6,7 @@
 |---|---|
 | ID dokumen | DOC-20 |
 | Status | Ditetapkan (7 Des 2026, penerapan usulan) sebagai model data logis baseline |
-| Versi | 0.4.39 |
+| Versi | 0.4.40 |
 | Tanggal | 31 Desember 2026 |
 | Tingkat model | Logis; target PostgreSQL (T2 Solution Blueprint, ditetapkan), satu database per tenant ditambah database pusat `erp_master` (ERD Accounting §3, MT-01–MT-10; menggantikan "satu database bersama, schema per tenant" D-02 sejak 19 Des 2026, DOC-25 K28) — desain fisik (DDL) disusun tim engineering pada tahap berikutnya (§10) |
 | Pemilik | System Analyst / Data Architect |
@@ -76,6 +76,7 @@
 | 0.4.37 | 31-12-2026 | §4.7C: EXPENSE_TYPE_CHANGE, perubahan jenis biaya yang menunggu persetujuan (SA-18 menjadi 17, total 103); DR-OPS-073 baru; syarat voucher yang digabung dalam satu pembayaran di DR-OPS-070 (DOC-25 K96; DOC-14 §3.153). |
 | 0.4.38 | 31-12-2026 | Pembeli berjalan: PROPERTY_SALE `ob_import_id`, PAYMENT_SCHEDULE `opening_paid_amount` dan `opening_paid_vat_amount`; DR-OPS-074 baru; DR-OPS-039 dan DR-OPS-044: keadaan unit saat dimuat; hanya pemuatannya yang tanpa jurnal (DOC-25 K97; DOC-14 §3.154). |
 | 0.4.39 | 31-12-2026 | DR-OPS-075 baru: tujuh dokumen terkunci setelah diajukan dan wajib punya riwayat persetujuan; status REJECTED di BUDGET_VERSION dan UNIT_OPENING_COST; DR-OPS-006, 007, 051, 063 disesuaikan (DOC-25 K98; DOC-14 §3.155). Uang muka pelanggan memakai 2123. |
+| 0.4.40 | 31-12-2026 | §4.6A: konteks tenant dari koneksi database (K28); §4.7C: status tabel mengikuti K98 (DOC-14 §3.157). |
 
 > ERD ini menurunkan katalog master DOC-19 dan kebutuhan modul DOC-18 menjadi entitas, atribut, kunci, kardinalitas, dan kendala integritas. Sejak v0.2 seluruh keputusan D-OPS (DOC-19), D-OPS-DM, dan QD-OPS di dokumen ini **ditetapkan (7 Des 2026, penerapan usulan)**. Format NPWP/NITKU ditetapkan 16 Des 2026 (standar DJP, OQ-OPS-11 ditutup). Entitas milik ERD Accounting (COMPANY, ACCOUNT, ORG_UNIT, APP_USER, VOUCHER, INTEGRATION_MESSAGE, ATTACHMENT, NUMBERING_SERIES, BANK_ACCOUNT, COST_CENTER, CURRENCY) **tidak didefinisikan ulang**; di diagram mereka hanya muncul sebagai ujung relasi.
 
@@ -1325,7 +1326,7 @@ erDiagram
 
 ### 4.6A Entitas usulan procurement (15 Des 2026, belum baseline)
 
-Sumber: DOC-26 dan DOC-18 FR-PU-016–031. Status **Usulan**; nama, kardinalitas, dan atribut **Perlu konfirmasi** sebelum DDL. Entitas di bawah baru berupa relasi dan daftar atribut utama (belum ada blok atribut lengkap, PK, dan status) dan **belum boleh dibangun** (DOC-12 M17). Semua entitas akan memakai kolom standar (`company_id`, `project_id`, status dokumen, audit) sesuai §1.2; konteks tenant tetap dari schema, tanpa kolom tenant (MT-03).
+Sumber: DOC-26 dan DOC-18 FR-PU-016–031. Status **Usulan**; nama, kardinalitas, dan atribut **Perlu konfirmasi** sebelum DDL. Entitas di bawah baru berupa relasi dan daftar atribut utama (belum ada blok atribut lengkap, PK, dan status) dan **belum boleh dibangun** (DOC-12 M17). Semua entitas akan memakai kolom standar (`company_id`, `project_id`, status dokumen, audit) sesuai §1.2; konteks tenant dari koneksi ke database tenant, tanpa kolom tenant (MT-03, MT-04; DOC-25 K28).
 
 ```mermaid
 erDiagram
@@ -1873,7 +1874,7 @@ erDiagram
 
 ### 4.7C Voucher Pengeluaran dan Jenis Biaya (31 Des 2026, usulan)
 
-Dasar: DOC-25 K94 dan [usulan Voucher Pengeluaran](../spesifikasi/Usulan-Desain-Voucher-Pengeluaran.md) §6. Menggantikan baris DISBURSEMENT_VOUCHER di §4.6A. Struktur tabel **Usulan** sampai ditelaah Tech Lead; perlakuan jurnalnya menunggu Accounting.
+Dasar: DOC-25 K94 dan [usulan Voucher Pengeluaran](../spesifikasi/Usulan-Desain-Voucher-Pengeluaran.md) §6. Menggantikan baris DISBURSEMENT_VOUCHER di §4.6A. Struktur tabel diputuskan tim proyek 31 Des 2026, terbuka untuk koreksi Tech Lead (DOC-25 K98); perlakuan jurnalnya menunggu Accounting.
 
 ```mermaid
 erDiagram

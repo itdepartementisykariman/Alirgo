@@ -5,7 +5,7 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft untuk serah terima ke tim Fullstack Engineering |
-| Versi | 0.11.22 |
+| Versi | 0.11.23 |
 | Tanggal | 31 Desember 2026 |
 | Pembaca | Fullstack engineer (frontend, backend, DevOps) |
 | Sumber | Versi setiap dokumen: DOC-14 §1 (register). Dokumen sumber: DOC-01–DOC-11, DOC-13, DOC-17–DOC-23, DOC-25 (keputusan dan pertanyaan terbaru), DOC-26 (meeting Procurement); DOC-24 (modul workflow) dipilih untuk go-live (DOC-25 K5); butir yang masih usulan ditandai di dokumennya. Bagan struktur organisasi terkini tidak ada di repositori; minta ke System Analyst. |
@@ -253,7 +253,7 @@ Modul operasional (tabel dari DOC-20 SA-12–SA-20; FR dari DOC-18, penjualan un
 | Pembelian | `MATERIAL_REQUEST`, `SUPPLIER_QUOTATION`, `PURCHASE_ORDER`, `PURCHASE_RECEIPT` (+ `*_ITEM`) | SCR-49–SCR-51 | FD-36 | FR-PU-001–009, FR-PU-011, FR-PU-014, FR-PU-015 |
 | Belanja langsung | `PURCHASE_INVOICE` (`is_direct_purchase`, `update_stock`, `paid_by_employee`), `ATTACHMENT` | SCR-52 | FD-37 | FR-PU-012 |
 | SPK (usulan 15–16 Des 2026; DOC-20 §4.6A baru berisi relasi dan prosa, atribut belum lengkap, **Perlu konfirmasi sebelum DDL**) | `SERVICE_CONTRACT`, `SERVICE_CONTRACT_ADDENDUM`, `PROGRESS_OPNAME`, `HANDOVER_CERTIFICATE`, `VENDOR_VERIFICATION` | belum ada | belum ada | FR-PU-016–020, FR-PU-022–030 (milestone M17) |
-| Voucher Pengeluaran dan Jenis Biaya (DOC-25 K94, K96, **Usulan** sampai ditelaah Tech Lead) | `DISBURSEMENT_VOUCHER` (+ `_ALLOCATION`), `PURCHASE_INVOICE_ITEM_ALLOCATION`, `EXPENSE_TYPE` (+ `_ACCOUNT`, `_DOCUMENT`, `_CHANGE`); DOC-20 §4.7C | belum ada | FD-43 / SCR-66, FD-44 / SCR-67 | FR-PU-021, FR-PU-031 (milestone M17) |
+| Voucher Pengeluaran dan Jenis Biaya (DOC-25 K94, K96; diputuskan tim proyek di K98, terbuka untuk koreksi Tech Lead) | `DISBURSEMENT_VOUCHER` (+ `_ALLOCATION`), `PURCHASE_INVOICE_ITEM_ALLOCATION`, `EXPENSE_TYPE` (+ `_ACCOUNT`, `_DOCUMENT`, `_CHANGE`); DOC-20 §4.7C | belum ada | FD-43 / SCR-66, FD-44 / SCR-67 | FR-PU-021, FR-PU-031 (milestone M17) |
 | Mutasi stok (Stock Entry, transfer project, transfer antar-PT) | `STOCK_ENTRY`, `STOCK_ENTRY_ITEM`, `STOCK_ENTRY_TYPE`, `BATCH`, `SERIAL_NO`, `ITEM_REORDER` | SCR-53 | FD-38 | FR-ST-002–008, FR-ST-012–015 |
 | Opname dan saldo awal stok | `STOCK_RECONCILIATION`, `STOCK_RECONCILIATION_ITEM`, `STOCK_ADJUSTMENT_REASON` | SCR-54 | FD-39 | FR-ST-009–011, FR-MD-006 |
 | Valuasi, repost, dan laporan inventory | `STOCK_LEDGER_ENTRY`, `STOCK_BALANCE`, `STOCK_VALUATION_LAYER`, `STOCK_REPOST_REQUEST` | SCR-55 | FD-40 | FR-IN-001–003, FR-IN-006–012 |
@@ -361,7 +361,7 @@ Pembatalan dokumen: kunci yang sama, insert SLE pembalik pada `posting_date` asa
 
 ### 6.7 Otorisasi Voucher Pengeluaran lintas PT (usulan)
 
-Berlaku untuk Voucher Pengeluaran yang alokasinya ke beberapa PT (BR-OPS-031, FR-PU-021, DOC-20 §4.7C). Entitasnya masih **Usulan**; draf SQL-nya sudah ada (DOC-25 K94). Dua hal yang dulu terbuka sudah dijawab 17 Des 2026: persetujuan memakai modul workflow (DOC-25 K5), dan jurnal alokasi antar-PT dibentuk saat **otorisasi voucher** (DOC-25 K20), yaitu otorisasi terakhir bila dua tingkat (K67). Layarnya di DOC-09 FD-43 (K96). Pola yang wajib dipakai:
+Berlaku untuk Voucher Pengeluaran yang alokasinya ke beberapa PT (BR-OPS-031, FR-PU-021, DOC-20 §4.7C). Entitasnya diputuskan tim proyek 31 Des 2026, terbuka untuk koreksi Tech Lead (DOC-25 K98), dan draf SQL-nya sudah ada (K94). Dua hal yang dulu terbuka sudah dijawab 17 Des 2026: persetujuan memakai modul workflow (DOC-25 K5), dan jurnal alokasi antar-PT dibentuk saat **otorisasi voucher** (DOC-25 K20), yaitu otorisasi terakhir bila dua tingkat (K67). Layarnya di DOC-09 FD-43 (K96). Pola yang wajib dipakai:
 
 1. Satu transaksi DB; lock mengikuti aturan emas 17, setiap jenis lock diurutkan menurut `company_id`.
 2. Satu voucher GL **per PT** (aturan 13) dan pasangan antar-PT 1130/2140 (kode usulan) dibentuk, diposting, dan dibatalkan bersama (aturan 14, FD-30).
@@ -438,7 +438,7 @@ flowchart LR
     M13 --> M14["M14 Pembelian<br/>MR, PO dua tingkat, PR, PI,<br/>belanja langsung, retur"]
     GL --> M15["M15 Penjualan umum<br/>(setelah go-live)<br/>Quotation, SO, DN,<br/>batas kredit, retur"]
     M14 --> M16["M16 Opname, laporan inventory<br/>dan repost<br/>opname, saldo awal stok,<br/>nilai persediaan vs GL"]
-    M14 --> M17["M17 SPK dan Voucher Pengeluaran<br/>SPK, opname progres, BAST,<br/>Voucher Pengeluaran, non-PO<br/>(diblokir, lihat §11)"]
+    M14 --> M17["M17 SPK dan Voucher Pengeluaran<br/>Voucher Pengeluaran, non-PO: go-live<br/>SPK, opname progres, BAST:<br/>setelah go-live, diblokir (§11)"]
     M4 --> M17
     M12 --> M18["M18 Penjualan unit properti<br/>unit, booking, PPJB,<br/>jadwal bayar, pembatalan"]
     M4 --> M18
@@ -477,7 +477,7 @@ M12–M17 (modul operasional) dimulai setelah M3 dan M8 stabil, karena setiap do
 | M14 | FD-36, FD-37 (FR-PU-001–015); FD-48 (FR-PU-032, dua tab pertama; DOC-25 K72, K98) | **Three-way match PO–PR–PI**: qty PI ≤ qty diterima belum ditagih, rate dalam toleransi CFG-PU06 (OPS-VAL-020). PR membukukan D 1150 / K 2150; PI menutup 2150. Belanja langsung disetujui selain pembelanja (OPS-SOD-04). **Satu RAB aktif per PT per project** (DR-OPS-052); nilai SPK hanya berubah dengan alasan dan tercatat di audit (OPS-VAL-073). |
 | M15 (**setelah go-live**, DOC-25 K35) | FD-35 (FR-SL-001–008, 010, 012–015). SI dan PE (FR-SL-009, 011) dibangun untuk go-live lewat FD-33 | **HPP dibukukan saat DN** (D 5120 / K 1150 pada rate berjalan); SI membukukan pendapatan 4130. Qty DN ≤ sisa SO (OPS-VAL-018). Batas kredit WARNED/BLOCKED sesuai CFG-SL03. |
 | M16 | FD-39, FD-40 (FR-ST-009–011, FR-MD-006, FR-IN-006–011); SCR-54, SCR-55 | **Opname disetujui oleh pengguna berbeda dari penghitung** (OPS-SOD-05) dan selisih ke 5230. Saldo awal stok tidak ganda dengan saldo awal GL (BR-OPS-028). **Repost mundur tanggal konsisten**: hasil repost = hasil posting ulang berurutan, voucher penyesuaian idempotent, rekonsiliasi FR-IN-008 = 0. |
-| M17 | FR-PU-016–031 (DOC-18), DOC-20 §4.6A dan §4.7C; FD-43 dan FD-44 untuk Voucher Pengeluaran dan Jenis Biaya (DOC-25 K96). FD dan layar SPK **belum ada** | **Diblokir** sampai atribut entitas SPK di §4.6A baseline, §4.7C ditelaah Tech Lead, FD dan layar SPK ditulis, serta butir §11 bertanda M17 diputuskan. Kriteria selesai yang sudah pasti: pembuat, pengetahu, verifikator, dan pengotorisasi voucher adalah orang berbeda (OPS-SOD-09); bagian yang dipindah tidak melebihi nilai biaya di tagihan; jenis biaya dengan nomor kontrak + periode yang sama ditolak (OPS-VAL-046); voucher non-PO dibuat `FINANCE_OFFICER` (DOC-25 K3). |
+| M17 | FR-PU-016–031 (DOC-18), DOC-20 §4.6A dan §4.7C; FD-43 dan FD-44 untuk Voucher Pengeluaran dan Jenis Biaya (DOC-25 K96). FD dan layar SPK **belum ada** | **Voucher Pengeluaran dan Jenis Biaya** ikut go-live. Tabel dan layarnya boleh dibangun, karena tabel §4.7C sudah diputuskan tim proyek 31 Des 2026 (DOC-25 K94, K98) dan terbuka untuk koreksi Tech Lead. **Belum boleh dinyatakan selesai** sampai Accounting menyetujui jurnalnya, yaitu utang ke 2110 dan PPN tetap di PT pembayar (K20, K96). Sambil menunggu, pakai jurnal itu dan ambil akunnya dari peran akun. **SPK** (FR-PU-022–029) menyusul sebagai paket pertama setelah go-live (K66, K98) dan **diblokir** sampai atribut entitasnya di §4.6A baseline, FD dan layarnya ditulis, WFT-SPK dirancang (K5, K50), serta TA-06 dan OQ-WF-10 dijawab. Kriteria selesai yang sudah pasti: pembuat, pengetahu, verifikator, dan pengotorisasi voucher adalah orang berbeda (OPS-SOD-09); bagian yang dipindah tidak melebihi nilai biaya di tagihan; jenis biaya dengan nomor kontrak + periode yang sama ditolak (OPS-VAL-046); voucher non-PO dibuat `FINANCE_OFFICER` (DOC-25 K3). |
 | M18 | FR-PROP-03, 09, 21–23, 25, 30, 31, 35, 42, 44 (DOC-25 K30, K39, K54, K71); US-PROP-01–10, DOC-20 §4.9; bergantung pada Payment Entry (FD-33); FD-45–FD-47, SCR-68–SCR-73 (DOC-25 K53) | Dua pengguna membooking unit yang sama: hanya satu berhasil (DR-OPS-038). Penerimaan sebelum PPJB masuk 2121, sesudahnya 2122. **Saldo per pembeli tanpa PPN = saldo GL 2121 + 2122.** Pembeli berjalan dimuat tanpa jurnal, uang lamanya tetap terbaca setelah hitung ulang, dan PPJB-nya tetap dijurnal bila ditandatangani setelah go-live (DR-OPS-074). PPN dipungut masuk 2130 (DR-OPS-060). Pembatalan menghitung potongan K19 dan melepas unit setelah disetujui. |
 
 Kode akun pada tabel ini contoh usulan (aturan emas 22).
@@ -550,7 +550,7 @@ Diputuskan 26 Des 2026 (DOC-25 K35): **Sales umum (toko/barang) tidak dibangun u
 
 | ID | Pertanyaan | Memblokir | Pemilik |
 |---|---|---|---|
-| DOC-25 K5, K50 | Modul workflow dipilih, dan `WORKFLOW_*` sudah masuk ERD DOC-06 §5.4A (28 Des 2026). Batas nilai disimpan di versi alur (K73, 29 Des 2026). Sisa: telaah Tech Lead atas tabelnya dan rancangan WFT-SPK | M4, M14, M16, M17 | System Analyst + Engineering Lead |
+| DOC-25 K5, K50 | Modul workflow dipilih, dan `WORKFLOW_*` sudah masuk ERD DOC-06 §5.4A (28 Des 2026). Batas nilai disimpan di versi alur (K73, 29 Des 2026). Tabelnya diputuskan tim proyek 31 Des 2026, terbuka untuk koreksi Tech Lead (K98). Sisa: rancangan WFT-SPK | M4, M14, M16, M17 | System Analyst + Engineering Lead |
 | DOC-25 K20 | Jurnal alokasi antar-PT dibentuk saat **otorisasi voucher** (17 Des 2026). Kolom posting sudah ada (DOC-20 §4.7C), dan setiap voucher menunjuk satu Purchase Invoice. Sisa: Accounting menyetujui utang dicatat ke 2110 | M17 | System Analyst + Accounting |
 | DOC-25 K2 | Amortisasi biaya dibayar di muka otomatis: FR, entitas jadwal amortisasi, dan job terjadwal belum dirancang | Setelah M7 (belum ada milestone) | System Analyst |
 | QD-014 | Target jumlah tenant per database dan strategi bila terlampaui | M0 (kapasitas) | Platform |
@@ -570,17 +570,17 @@ Diputuskan 26 Des 2026 (DOC-25 K35): **Sales umum (toko/barang) tidak dibangun u
 | OQ-FIN-10 / OQ-WF-04 | Penyetuju voucher = Finance (17 Des 2026, DOC-25 K6). Batas nilai dan nama orang adalah isian CFG-H01 | Tidak memblokir | Finance |
 | DOC-25 K9 | Pembatalan dokumen yang sudah disetujui: pembuat mengajukan dengan alasan, penyetuju terakhir menyetujui (17 Des 2026). Terapkan di setiap template WFT (DOC-24 §7.1, BR-WF-09) | M14, M15 | System Analyst |
 | OQ-FIN-26 / WF-GAP-07 | Pengganti penyetuju (delegasi), recall, SLA | P1 | Finance + Management |
-| DOC-25 K7 | Penyetuju departemen: `DEPT_SUPERVISOR` lalu `DEPT_MANAGER` untuk HO (17 Des 2026). Kedua role sudah masuk matriks hak akses (29 Des 2026). Sisa: basis scope Cost Center di modul workflow | M14, M17 | System Analyst |
+| DOC-25 K7 | Penyetuju departemen: `DEPT_SUPERVISOR` lalu `DEPT_MANAGER` untuk HO (17 Des 2026). Kedua role sudah masuk matriks hak akses (29 Des 2026). Basis scope Cost Center sudah ada di `WORKFLOW_TRANSITION.scope_basis` (DOC-06 §5.4A) dan diputuskan tim proyek 31 Des 2026, terbuka untuk koreksi Tech Lead (K98). Tidak ada sisa | — | System Analyst |
 | OQ-WF-10 | Persetujuan SPK paralel atau berurutan (**menunggu Procurement**, belum boleh dibangun; DOC-25 K95) | M17 | Procurement + Finance |
 | TA-06 | Retensi dan DP SPK kontraktor masih ditanyakan. Booking fee sudah dijawab: dikembalikan dengan potongan (17 Des 2026, DOC-25 K19) | M17 | Finance + Accounting |
-| TA-09 / HD-07 | Daftar jenis biaya non-PO dan Master Jenis Biaya (FR-PU-031). Tabelnya sudah ada (DOC-25 K94); isinya ditunggu | M17 | Finance + Accounting |
-| HD-10 | **Dirancang 28 Des 2026** (DOC-25 K47, DOC-20 §4.6B), menunggu telaah Tech Lead sebelum DDL. Layarnya di DOC-09 FD-48 (29 Des 2026, K72). Semula: entitas anggaran untuk peringatan FR-PU-030 belum dirancang. Level kontrol sudah diputuskan: project per kategori pekerjaan, angka diimpor dari tim proyek (17 Des 2026, DOC-25 K21, TA-12 ditutup). Melebihi RAB wajib disertai alasan, jadi entitasnya perlu tempat untuk alasan dan angka kelebihan (26 Des 2026, K34) | M14 | System Analyst |
-| DOC-25 K1 | Mitigasi nomor kontrak berupa teks bebas (cek bayar ganda OPS-VAL-046): format nomor dan peringatan kemiripan | M17 | System Analyst |
+| TA-09 / HD-07 | Daftar jenis biaya non-PO dan Master Jenis Biaya (FR-PU-031). Tabelnya sudah ada (DOC-25 K94), dan daftar awalnya dipakai (K98). Sisa: koreksi dan contoh bukti dari Finance; tidak memblokir | M17 | Finance + Accounting |
+| HD-10 | **Dirancang 28 Des 2026** (DOC-25 K47, DOC-20 §4.6B). Tabelnya diputuskan tim proyek 31 Des 2026, terbuka untuk koreksi Tech Lead (K98). Layarnya di DOC-09 FD-48 (29 Des 2026, K72). Semula: entitas anggaran untuk peringatan FR-PU-030 belum dirancang. Level kontrol sudah diputuskan: project per kategori pekerjaan (17 Des 2026, DOC-25 K21, TA-12 ditutup). Angkanya **diketik per kategori, bukan diimpor** (29 Des 2026, K72, mengubah K21). Melebihi RAB wajib disertai alasan, jadi entitasnya perlu tempat untuk alasan dan angka kelebihan (26 Des 2026, K34) | M14 | System Analyst |
+| ~~DOC-25 K1~~ | **Ditutup 31 Des 2026** (DOC-25 K94, K96). Nomor kontrak dirapikan ke `contract_no_key` sebelum dibandingkan (OPS-VAL-046), dan nomor yang hanya mirip diperingatkan (OPS-VAL-052) | — | System Analyst |
 | TA-18 / HD-11 | Model kas kecil per cabang (imprest, plafon, sub-akun) | M11 | Finance |
 | TA-04 | Batas selisih pelunasan yang boleh dihapus tanpa approval = isian CFG-B13 | Tidak memblokir | Finance |
-| TA-07a | Nilai CFG-ST08 (ambang eskalasi selisih opname) ; diisi user | Tidak memblokir | Accounting |
-| — | `STOCK_RECONCILIATION` belum punya kolom `verified_by` / `approved_by` untuk verifikasi kepala gudang dan persetujuan Manager Accounting (DOC-25 §8) | M16 | System Analyst |
-| TA-10 / HD-01, TA-11 / HD-02 | Field wajib master vendor; format kode material | M12 | Procurement + Accounting |
+| TA-07a | Nilai CFG-ST08 (ambang eskalasi selisih opname). Dikosongkan dulu dan diisi setelah opname pertama; sampai diisi, cukup Manager Accounting (DOC-25 K93, K98) | Tidak memblokir | Accounting |
+| — | ~~`STOCK_RECONCILIATION` belum punya kolom `verified_by` / `approved_by`~~ **Ditutup** (DOC-25 K50): pemeriksa dan penyetuju dibaca dari WORKFLOW_ACTION_LOG, tidak disalin ke dokumen (DOC-20 DR-OPS-055) | — | System Analyst |
+| TA-10 / HD-01, TA-11 / HD-02 | **Diputuskan tim proyek 31 Des 2026** (DOC-25 K98), terbuka untuk koreksi. Field wajib master vendor dibedakan menurut badan usaha, perorangan, dan kontraktor; yang kurang hanya diperingatkan (K91). Kode material memakai nomor urut, misalnya `MAT-000123` (K80) | Tidak memblokir (M12) | Procurement + Accounting |
 | OQ-FIN-05, OQ-FIN-07 | Pembagian Finance HO vs cabang; pemicu dan jurnal pengakuan pendapatan | M6, M15 | Finance + Accounting |
 
 ### 11.4 Data yang dibutuhkan (tidak memblokir kode)
@@ -699,3 +699,4 @@ Bila sebuah keputusan belum ada saat dibutuhkan, implementasikan usulan default 
 | 0.11.20 | 31 Desember 2026 | M18: memuat pembeli berjalan (DOC-25 K97; DOC-14 §3.154). |
 | 0.11.21 | 31 Desember 2026 | T1, T5, kode akun, login dua langkah, dan penerapan stack mengikuti K98; MIGRATION_FAILED dibaca dari `migration_status`; aturan simpan baris sebelum mengajukan (DOC-25 K98; DOC-14 §3.155). |
 | 0.11.22 | 31 Desember 2026 | Nama PT legal Gym diganti nama dummy PT A1 (GYM); data asli dimuat sesuai fasenya (DOC-14 §3.156). |
+| 0.11.23 | 31 Desember 2026 | M17 dipisah: Voucher Pengeluaran dan Jenis Biaya boleh dibangun, SPK setelah go-live; §6.7; §11: HD-10, TA-09, TA-10, TA-11, kolom penyetuju opname; syarat selesai voucher (K20); K1 dan K7 ditutup; TA-07a; tabel persetujuan (DOC-14 §3.157). |

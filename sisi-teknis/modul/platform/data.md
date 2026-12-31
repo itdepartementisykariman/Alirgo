@@ -4,7 +4,7 @@ Tabel platform, `AUDIT_EVENT`, dan `LOCALE` dibuat di M0. `TRANSLATION` menyusul
 
 Tabel tenant, sesi dukungan, dan audit platform berada di database `erp_master`; `LOCALE` adalah katalog yang disalin ke setiap database tenant ([ADR-001](../../keputusan/ADR-001_Isolasi-Tenant.md); DOC-06 MT-01, MT-09). Kolom tambahan yang diusulkan ada di [terbuka 11, 13, dan 18](terbuka.md#4-yang-belum-ada-di-dokumen) dan belum digambar.
 
-`TENANTS.status` tidak lagi memuat `MIGRATION_FAILED`. Kesiapan skema dibaca dari `migration_status` (`READY`, `MIGRATING`, `MIGRATION_FAILED`; DOC-06 MT-04 dan MT-06, DOC-25 K98). Kolom itu dan tabel login di `erp_master` belum digambar di DOC-06 ([fondasi, terbuka 20](../fondasi/terbuka.md#4-yang-belum-ada-di-dokumen)).
+`TENANTS.status` tidak lagi memuat `MIGRATION_FAILED`. Kesiapan skema dibaca dari `migration_status` (`READY`, `MIGRATING`, `MIGRATION_FAILED`; DOC-06 MT-04 dan MT-06, DOC-25 K98). Kolom itu sudah ada di DOC-06 §5.1 sejak versi 0.9.29. Tabel login di `erp_master` belum digambar di sana ([fondasi, terbuka 20](../fondasi/terbuka.md#4-yang-belum-ada-di-dokumen)).
 
 Setelah coding dimulai, **file migrasi menjadi acuan** dan diagram ini dibuat ulang dari skema.
 
@@ -20,6 +20,7 @@ erDiagram
         string tenant_name
         string status "PROVISIONING|ACTIVE|SUSPENDED|ARCHIVED"
         string schema_version "versi skema database tenant (MT-06)"
+        string migration_status "MIGRATING|READY|MIGRATION_FAILED (MT-04, MT-06, K98)"
         string default_locale FK "ref LOCALE, default id-ID (CFG-A07), v0.7"
         timestamptz created_at
     }

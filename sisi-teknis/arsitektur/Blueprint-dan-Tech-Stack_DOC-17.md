@@ -5,7 +5,7 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft. T2, T3, T6, T7 **Ditetapkan sebagai baseline 7 Des 2026**; T1, T4, T5 **diganti keputusan stack 20 Des 2026** (Go, login aplikasi, River; DOC-25 K51). Semuanya dapat ditinjau TSE; butir lain berstatus **Usulan** atau **Perlu konfirmasi** sesuai penanda di setiap bagian |
-| Versi | 0.6.4 |
+| Versi | 0.6.5 |
 | Tanggal | 31 Desember 2026 |
 | Penyusun | System Analyst |
 | Pembaca | Technical Solution Engineer, Tech Lead, Engineering Manager, tim developer (4 fullstack, §8.3) |
@@ -32,7 +32,7 @@
 | Modul operasional | **Master data operasional** (item, UOM, pelanggan, pemasok, harga, gudang; DOC-19), **Sales** (penjualan unit properti; Quotation, SO, DN, dan retur barang setelah go-live, DOC-25 K35), **Purchase** (MR, SQ, PO dua tingkat persetujuan, Purchase Receipt, belanja langsung, pengeluaran non-PO FR-PU-031; ditambah **usulan** SPK + addendum, Opname Progres, BAST, Verifikasi Vendor, Voucher Pengeluaran + alokasi multi-PT dari meeting 15 Des 2026), **Stock** (Stock Entry, transfer project, transfer antar-PT), **Inventory** (valuasi rata-rata bergerak per item + gudang + project, opname, repost, laporan). Kebutuhan di DOC-18, model data di DOC-20 (SA-12–SA-19; entitas procurement baru di DOC-20 §4.6A masih **Usulan**, belum baseline, **Perlu konfirmasi** sebelum DDL). Dokumen operasional memposting voucher GL perpetual otomatis (BR-OPS-012). |
 | Tech stack | **Ditetapkan (stack 20 Des 2026, DOC-25 K51):** backend Go (Gin, sqlc, GORM), frontend React + TypeScript + Vite, di atas PostgreSQL. Pilihan 7 Des 2026 (NestJS + Kysely) dan alternatifnya disimpan sebagai riwayat (§7.2). |
 | Keputusan teknis | Tujuh keputusan T1–T7 di §11 **ditetapkan sebagai baseline** (7 Des 2026), dengan T1, T4, dan T5 diganti 20 Des 2026; dapat ditinjau TSE. Pilihan teknis yang masih terbuka beserta batas waktunya ada di §11.1. |
-| Belum final (jangan dibangun sebagai aturan final) | Rancangan rinci modul workflow DOC-24 (modulnya sudah dipilih 17 Des 2026, DOC-25 K5; `WORKFLOW_*` masuk ERD DOC-06 §5.4A sejak 28 Des 2026 dan menunggu telaah Tech Lead); entitas procurement DOC-20 §4.6A; seluruh kode akun (workshop COA, DOC-25 TA-01); FR dan entitas jadwal amortisasi otomatis (DOC-25 K2). |
+| Belum final (jangan dibangun sebagai aturan final) | Rancangan rinci modul workflow DOC-24 (modulnya sudah dipilih 17 Des 2026, DOC-25 K5; `WORKFLOW_*` masuk ERD DOC-06 §5.4A sejak 28 Des 2026, dan tabelnya diputuskan tim proyek 31 Des 2026, K98, terbuka untuk koreksi Tech Lead); entitas procurement DOC-20 §4.6A; seluruh kode akun (workshop COA, DOC-25 TA-01); FR dan entitas jadwal amortisasi otomatis (DOC-25 K2). |
 
 ---
 
@@ -394,11 +394,11 @@ Berlaku untuk semua alur posting di atas: voucher manual, AR/AP, dokumen stok, a
 | Lapisan | Rekomendasi | Alternatif | Catatan |
 |---|---|---|---|
 | Database | **PostgreSQL** (versi stabil terbaru saat proyek mulai) — Ditetapkan baseline (T2) | — | AD-007; desain bergantung pada fitur PostgreSQL |
-| Connection pooler | PgBouncer mode transaksi, pool per database tenant | Pool bawaan aplikasi per database | Satu pool per database tenant (MT-05). Ukuran pool dan total koneksi terhadap `max_connections` di §12.1 butir 2. **Disiapkan, belum dinyalakan saat go-live** (DOC-25 K84, menunggu Tech Lead); aplikasi tersambung langsung lewat pool bawaannya |
+| Connection pooler | PgBouncer mode transaksi, pool per database tenant | Pool bawaan aplikasi per database | Satu pool per database tenant (MT-05). Ukuran pool dan total koneksi terhadap `max_connections` di §12.1 butir 2. **Disiapkan, belum dinyalakan saat go-live** (DOC-25 K84, K98, terbuka untuk koreksi Tech Lead); aplikasi tersambung langsung lewat pool bawaannya |
 | Frontend | **React + TypeScript + Vite** (SPA); TanStack Router dan TanStack Query; React Hook Form + Zod; Zustand untuk state tampilan; **AG Grid Community** untuk tabel — Ditetapkan (stack 20 Des 2026, DOC-25 K51) | — | AG Grid Community memuat satu halaman hasil API. Urutan dan filter dikerjakan server |
 | Komponen UI | **shadcn/ui** dengan Tailwind CSS — Ditetapkan (stack 20 Des 2026, DOC-25 K51) | Design system internal | Mengikuti design system platform bila sudah ada (AS-05) |
 | Login | **Dibuat di aplikasi** (T4) — Ditetapkan (stack 20 Des 2026, DOC-25 K51). Akun, keanggotaan tenant, dan sesi di `erp_master`; sandi di-hash Argon2id | ~~Keycloak~~ (diganti) | OAuth 2.0 dan OIDC disiapkan untuk SSO dan integrasi nanti. Rancangan login dua langkah di §9.1 butir 4 |
-| Job queue | **River** (antrean di PostgreSQL) dengan outbox di database tenant (T5) — Ditetapkan (stack 20 Des 2026, DOC-25 K51) | Message broker | DDL dimensi, impor, ekspor, auto-match, repost valuasi stok, notifikasi dari outbox. **Job terjadwal (cron):** amortisasi biaya dibayar di muka otomatis (DOC-25 K2, go-live); pengingat SLA workflow (FR-WF-021, P1, usulan DOC-24); jurnal berulang (GAP-03, P2). Catatan outbox berstatus DONE setelah pekerjaannya selesai; pemeriksa berkala mengirim ulang yang tertinggal (DOC-25 K84). Setiap job wajib membawa `tenant_id`/`tenant_code` dan membuka koneksi ke database tenant yang dirutekan (MT-03, MT-04). Letak tabel antrean (di `erp_master` atau per database tenant) **Perlu konfirmasi** (§11.1) |
+| Job queue | **River** (antrean di PostgreSQL) dengan outbox di database tenant (T5) — Ditetapkan (stack 20 Des 2026, DOC-25 K51) | Message broker | DDL dimensi, impor, ekspor, auto-match, repost valuasi stok, notifikasi dari outbox. **Job terjadwal (cron):** amortisasi biaya dibayar di muka otomatis (DOC-25 K2, go-live); pengingat SLA workflow (FR-WF-021, P1, usulan DOC-24); jurnal berulang (GAP-03, P2). Catatan outbox berstatus DONE setelah pekerjaannya selesai; pemeriksa berkala mengirim ulang yang tertinggal (DOC-25 K84). Setiap job wajib membawa `tenant_id`/`tenant_code` dan membuka koneksi ke database tenant yang dirutekan (MT-03, MT-04). Antreannya di `erp_master`, diputuskan tim proyek 31 Des 2026 (DOC-25 K98; §11.1) |
 | Cache / sesi | Redis (opsional) | — | Tidak wajib di awal; jangan simpan saldo di cache |
 | Object storage | **S3-compatible dari penyedia cloud** — Ditetapkan baseline (T7) | MinIO (on-premise / lokal dev) | Lampiran, ekspor, file rekening koran, foto bukti stok, foto Material On-Site (metode watermark **Perlu konfirmasi**, DOC-20 §4.6A), scan SPK bertanda tangan |
 | Ekspor | Excel: pustaka Go, **belum dipilih** (Tech Lead). PDF: render HTML lewat headless Chromium | — | Total ekspor harus sama dengan tampilan |
@@ -632,3 +632,4 @@ Pilihan di dalam baseline yang belum diambil. Status semua butir: **Perlu konfir
 | 0.6.2 | 31 Desember 2026 | §9 dan §9.1 butir 4: login dua langkah dirancang, daftar role ditambah tiga; PgBouncer belum dinyalakan saat go-live; status selesai outbox (DOC-25 K84; DOC-14 §3.140). |
 | 0.6.3 | 31 Desember 2026 | M17: layar Voucher Pengeluaran dan Jenis Biaya sudah dirancang (DOC-25 K96; DOC-14 §3.153). |
 | 0.6.4 | 31 Desember 2026 | Letak River, pembagian sqlc dan GORM, dan role wajib login dua langkah mengikuti K98 (DOC-25 K98; DOC-14 §3.155). |
+| 0.6.5 | 31 Desember 2026 | Tabel persetujuan, PgBouncer, dan letak antrean River: status mengikuti K98 (DOC-14 §3.157). |

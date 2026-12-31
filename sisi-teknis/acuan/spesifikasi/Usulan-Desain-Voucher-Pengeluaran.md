@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| Versi | 0.16 · 31 Desember 2026 |
-| Status | Rancangan disetujui pengguna 31 Desember 2026 (DOC-25 K94, K96). **Menunggu** Accounting (jurnal), Finance (bentuk cetak, batas, isi jenis biaya), Procurement, dan Tech Lead (tabel). Belum boleh dibangun sebelum itu |
+| Versi | 0.17 · 31 Desember 2026 |
+| Status | Rancangan disetujui pengguna 31 Desember 2026 (DOC-25 K94, K96). Tabel, batas persetujuan, daftar awal jenis biaya, dan jalur tagihan kontraktor diputuskan tim proyek di hari yang sama (K98), terbuka untuk koreksi. **Masih menunggu** Accounting untuk jurnalnya (§11 no. 2 dan 3) dan Finance untuk bentuk cetaknya (§11 no. 4); kedua bagian itu belum final |
 | Kebutuhan | FR-PU-021 dan FR-PU-031 (P0), FR-PU-012 dan FR-PU-013 ([DOC-18](Kebutuhan-Modul-Operasional_DOC-18.md)) |
 | Keputusan dasar | [DOC-25](https://github.com/itdepartementisykariman/Alirgo/blob/amal-business-proses/sisi-bisnis/hasil-meeting/Keputusan-dan-Pertanyaan-Terbuka_DOC-25.md) B2, B6, K1, K3–K7, K9, K16, K20, K26, K30, K45, K47–K49, K66, K94, **K96**; usulan K62; [DOC-26](https://github.com/itdepartementisykariman/Alirgo/blob/amal-business-proses/sisi-bisnis/hasil-meeting/Notulen-Procurement-15-Des-2026_DOC-26.md) X-01 s.d. X-04 |
 | Target | Lolos gate desain 3.4.1, 15 Januari 2027 |
@@ -38,7 +38,7 @@ Celah saldo awal utang, yang semula diimpor per akun tanpa rincian faktur, ditut
 | Tagihan vendor dari PO (CBD, COD, TOP) | Ya | Staf Procurement |
 | Biaya non-PO yang dibayar transfer: listrik, internet, sewa, setoran pajak, BPJS | Ya | Finance, termasuk Finance cabang |
 | Penggantian uang pribadi karyawan | Ya | Finance, termasuk Finance cabang |
-| Tagihan kontraktor selama SPK belum dibuat di sistem (DOC-25 K66, **Perlu konfirmasi** PM, Finance, Procurement) | Ya, sebagai biaya non-PO berbasis kontrak | Finance |
+| Tagihan kontraktor selama SPK belum dibuat di sistem (DOC-25 K66, diputuskan tim proyek 31 Des 2026 di K98, terbuka untuk koreksi) | Ya, sebagai biaya non-PO berbasis kontrak | Finance |
 | Utang vendor dari saldo awal | Ya, setelah tersedia sebagai PI per faktur (**Usulan**, §11 no. 7) | Finance |
 | Biaya yang sudah dibayar dari kas kecil | Tidak, uangnya sudah keluar | — |
 | Pengembalian uang pelanggan (SOP-35) | Tidak, langsung PE dengan verifikasi (R-33.7). Batas Rp50.000.000 tetap berlaku lewat WFT-01 (DOC-25 K67) | — |
@@ -203,7 +203,7 @@ Menu: Settings › Accounting. Dikelola `FIN_ADMIN`; perubahan yang dijaga diset
 | Field | Keterangan |
 |---|---|
 | Kode, nama, aktif | — |
-| Akun per PT | Terisi otomatis dari kode akun yang sama di setiap PT. Boleh akun beban, persediaan proyek 1462–1464 untuk upah dan kontraktor (K45), atau akun utang untuk setoran pajak dan BPJS. Akun 2156 dipakai jenis biaya "Pekerjaan sebelum go-live" untuk kontraktor (DOC-25 K81), tanpa rincian unit dan tidak dibagi ke PT lain. Potongan uang muka (1161) dan retensi (2165) dicatat sebagai baris minus di tagihan terminnya, sehingga yang dibayar nilai bersihnya (DOC-25 K84, menunggu Accounting). Pembayaran DP kontraktor (1161) menunggu TA-06 |
+| Akun per PT | Terisi otomatis dari kode akun yang sama di setiap PT. Boleh akun beban, persediaan proyek 1462–1464 untuk upah dan kontraktor (K45), atau akun utang untuk setoran pajak dan BPJS. Akun 2156 dipakai jenis biaya "Pekerjaan sebelum go-live" untuk kontraktor (DOC-25 K81), tanpa rincian unit dan tidak dibagi ke PT lain. Potongan uang muka (1161) dan retensi (2165) dicatat sebagai baris minus di tagihan terminnya, sehingga yang dibayar nilai bersihnya (DOC-25 K84, K98, terbuka untuk koreksi Accounting). Pembayaran DP kontraktor (1161) menunggu TA-06 |
 | Berbasis kontrak | Bila Ya, nomor kontrak wajib. Satu tagihan memuat satu nomor kontrak |
 | Minta periode | Bila Ya, periode awal dan akhir wajib. Bila Tidak, jenis berbasis kontrak hanya dapat ditagih **sekali** per nomor kontrak (DOC-25 K94) |
 | Boleh dibayar di muka | Hanya untuk jenis yang meminta periode. Bila Ya dan periodenya lebih dari satu bulan, dicatat ke 1170 |
@@ -212,7 +212,7 @@ Menu: Settings › Accounting. Dikelola `FIN_ADMIN`; perubahan yang dijaga diset
 
 Daftarnya sendiri diisi Finance (TA-09). Untuk development cukup data contoh (K17).
 
-**Daftar awal yang ditanyakan ke Finance dan Accounting** (**Usulan**, DOC-25 K93). Semua akun menunggu workshop 20 dan 27 Januari 2027.
+**Daftar awal** (DOC-25 K93, dipakai sejak K98; koreksi dan contoh bukti dari Finance dan Accounting menyusul). Kode akunnya difinalkan di workshop 20 dan 27 Januari 2027.
 
 | Jenis biaya | Akun | Berbasis kontrak | Minta periode | Bukti saat diajukan | Bukti setelah dibayar | Diketahui Procurement |
 |---|---|---|---|---|---|---|
@@ -352,7 +352,7 @@ Kode akun hanya contoh (K17). Program membaca akun lewat peran akun.
 | Non-PO transfer disetujui | D akun jenis biaya, D 1140 bila PPN-nya dapat dikreditkan (K75) / K **2110** |
 | Non-PO uang pribadi disetujui | D akun jenis biaya / K 2160 |
 | Sewa di muka lebih dari satu bulan disetujui | D 1170 / K 2110 |
-| Tagihan kontraktor atau upah unit disetujui | D 1463 atau 1462 (2156 dulu bila masih ada saldo awalnya, K81), D 1140 bila PPN-nya dapat dikreditkan (K75) / K 2110 (K45, menunggu Accounting) |
+| Tagihan kontraktor atau upah unit disetujui | D 1463 atau 1462 (2156 dulu bila masih ada saldo awalnya, K81), D 1140 bila PPN-nya dapat dikreditkan (K75) / K 2110 (persediaan: K45, K98; utang ke 2110 menunggu Accounting, §11 no. 2) |
 | VP diotorisasi, tidak dibagi | Tidak ada jurnal |
 | VP diotorisasi, dibagi ke PT lain | PT pembayar: D 1130 / K biaya. PT lain: D biaya / K 2140 |
 | VP diotorisasi, dibagi ke project lain di PT yang sama | Project asal: D 1190 / K biaya. Project lain: D biaya / K 1190 |
@@ -472,7 +472,7 @@ Pemeriksaan OPS-VAL-049 dan 050 mengunci baris PI dan VP lebih dulu, supaya dua 
 
 | No | Pertanyaan | Ke | Yang dipakai bila belum dijawab |
 |---|---|---|---|
-| 1 | **Disetujui pengguna 28 Des 2026 (DOC-25 K48), menunggu Accounting;** tarifnya terisi dari sertifikat kontraktor. Semula: bolehkah PE punya baris **Potongan PPh** yang diisi manual? K1 mencatat PPh lewat jurnal manual, sehingga tagihan yang dipotong PPh tampak belum lunas di layar. Contoh: tagihan Rp10.000.000, dipotong Rp200.000, ditransfer Rp9.800.000. Usulan: D 2110 10.000.000 / K bank 9.800.000 / K utang PPh 200.000. Sistem tidak menghitung tarifnya | Accounting | Potongan di PE sesuai K48 (D-VP-14) |
+| 1 | **Diputuskan tim proyek 31 Des 2026 (DOC-25 K48, K98), terbuka untuk koreksi Accounting;** tarifnya terisi dari sertifikat kontraktor. Semula: bolehkah PE punya baris **Potongan PPh** yang diisi manual? K1 mencatat PPh lewat jurnal manual, sehingga tagihan yang dipotong PPh tampak belum lunas di layar. Contoh: tagihan Rp10.000.000, dipotong Rp200.000, ditransfer Rp9.800.000. Usulan: D 2110 10.000.000 / K bank 9.800.000 / K utang PPh 200.000. Sistem tidak menghitung tarifnya | Accounting | Potongan di PE sesuai K48 (D-VP-14) |
 | 2 | Setuju biaya transfer dicatat ke 2110 sebelum dibayar? (D-VP-02) | Accounting | 2110 |
 | 3 | Setuju PPN tetap di PT pembayar dan hanya nilai sebelum PPN yang dibagi? Apakah penagihan antar-PT itu menimbulkan pajak? | Accounting, pajak | PPN tetap di PT pembayar |
 | 4 | Template Voucher Pengeluaran yang dipakai sekarang (OQ-PRC-07) | Finance | Susunan di §5.1 |
@@ -517,3 +517,4 @@ Pemeriksaan OPS-VAL-049 dan 050 mengunci baris PI dan VP lebih dulu, supaya dua 
 | 0.14 | 31 Desember 2026 | Enam tabel masuk DOC-20 §4.7C dan draf SQL 0.28; hanya bagian yang dipindah yang disimpan; bukti menurut waktunya; penanda minta periode; daftar awal jenis biaya; kriteria 25–30 (DOC-25 K94; DOC-14 §3.151) |
 | 0.15 | 31 Desember 2026 | Kedua layar disetujui pengguna dan masuk DOC-09, DOC-10, dan DOC-11; D-VP-22 sampai 25, OPS-VAL-093, tab Bukti belum lengkap, perubahan jenis biaya disetujui orang kedua; jenis "Perbaikan garansi" ditambahkan; kriteria 31–36 (DOC-25 K96; DOC-14 §3.153) |
 | 0.16 | 31 Desember 2026 | Pertanyaan 6, 7, dan 9 serta batas persetujuan diputuskan tim proyek (DOC-25 K98) |
+| 0.17 | 31 Desember 2026 | Status, K45, K48, K66, K84, dan daftar awal jenis biaya mengikuti K98 (DOC-14 §3.157) |

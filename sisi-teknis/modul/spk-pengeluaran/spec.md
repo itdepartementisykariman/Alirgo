@@ -102,7 +102,7 @@ Melihat voucher memakai `voucher.view`, dibatasi PT dan project pengguna (R-43.1
 
 _FD-43_
 
-**Referensi:** FR-PU-013, FR-PU-021, FR-PU-031; BR-OPS-031, BR-OPS-032, BR-OPS-036; DOC-20 §4.7C, DR-OPS-070, DR-OPS-071; DOC-24 WFT-08; DOC-25 K6, K16, K20, K67, K94, K96; DOC-11 SOP-41. Rancangan lengkapnya di [Usulan Voucher Pengeluaran](../../acuan/spesifikasi/Usulan-Desain-Voucher-Pengeluaran.md). **Disetujui pengguna** 31 Des 2026. **Perlu konfirmasi:** jurnalnya (Accounting), bentuk cetak dan batas Rp 50.000.000 (Finance), tabelnya (Tech Lead).
+**Referensi:** FR-PU-013, FR-PU-021, FR-PU-031; BR-OPS-031, BR-OPS-032, BR-OPS-036; DOC-20 §4.7C, DR-OPS-070, DR-OPS-071; DOC-24 WFT-08; DOC-25 K6, K16, K20, K67, K94, K96; DOC-11 SOP-41. Rancangan lengkapnya di [Usulan Voucher Pengeluaran](../../acuan/spesifikasi/Usulan-Desain-Voucher-Pengeluaran.md). **Disetujui pengguna** 31 Des 2026. Batas Rp 50.000.000 dan tabelnya diputuskan tim proyek 31 Des 2026 (K98), terbuka untuk koreksi Finance dan Tech Lead. **Perlu konfirmasi:** jurnalnya (Accounting) dan bentuk cetaknya (Finance).
 
 **Tujuan:** setiap tagihan diperiksa dan diizinkan sebelum uang keluar, oleh orang yang berbeda.
 
@@ -184,7 +184,7 @@ _FD-43_
 
 _FD-44_
 
-**Referensi:** FR-PU-031; BR-OPS-051; DOC-20 §4.7C, DR-OPS-072, DR-OPS-073; DOC-25 TA-09, K93, K94, K96; DOC-11 SOP-41. **Disetujui pengguna** 31 Des 2026. **Perlu konfirmasi:** isi daftarnya dan akunnya (Finance dan Accounting), tabelnya (Tech Lead).
+**Referensi:** FR-PU-031; BR-OPS-051; DOC-20 §4.7C, DR-OPS-072, DR-OPS-073; DOC-25 TA-09, K93, K94, K96; DOC-11 SOP-41. **Disetujui pengguna** 31 Des 2026. Daftar awal dan tabelnya diputuskan tim proyek 31 Des 2026 (K98), terbuka untuk koreksi Finance, Accounting, dan Tech Lead. **Tetap ditagih:** contoh bukti dari Finance.
 
 **Tujuan:** setiap pengeluaran tanpa PO memakai akun, bukti, dan syarat yang sama di semua PT.
 
