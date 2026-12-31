@@ -183,7 +183,7 @@ footer.kaki-halaman { padding-block: 36px 48px; color: var(--faint); font-size: 
       <li><b>DOC-22 diterapkan</b> (FSD 0.7): pohon menu per modul, Approval Inbox terpadu (SCR-13, FD-09) untuk semua persetujuan, permission master data dan <code>ops_document.view</code>, layar Default Accounts &amp; Finance Settings (SCR-58). <code>payment_entry.create/submit</code> default hanya <b>ACCOUNTANT</b>; APPROVER menyetujui lewat Approval Inbox (F-04).</li>
       <li><b>Multi-bahasa</b> (FR-060–FR-065, FD-42): nama resmi layar bahasa Inggris (<code>en-US</code> sumber), <code>id-ID</code> terjemahan. ERD Accounting 0.7: <code>platform.LOCALE</code>, <code>TENANT.default_locale</code>, <code>APP_USER.preferred_locale</code>, TRANSLATION (P1). ERD Operasional 0.2.1: <code>print_locale</code> (P1) pada Customer dan Supplier.</li>
       <li><b>D-ORG-19 DBO adalah role</b>, bukan tingkat struktur. Satu user DBO memegang dua role: staf/pengaju dan penyetuju (APPROVER pada Approval Rule BU/project yang dipegangnya); jejak audit mencatat role per langkah. Persetujuan atas pengajuan DBO sendiri <span class="tanda usul">DITAHAN</span> (OQ-FIN-34): SOD-01 dan OPS-SOD-01 tetap memblokir.</li>
-      <li><b>Discovery Finance (DOC-23)</b>: kesenjangan FIN-G-01–22 dan pertanyaan OQ-FIN. <b>COA tunggal</b> ditegaskan (FIN-G-13, sesuai D-ORG-13). PT legal Gym = <b>PT Sinergi Pratama (GYM)</b> (A-OPS-02). Pelaku Payment Entry (Finance HO atau Accounting) <span class="tanda usul">PERLU KONFIRMASI</span> (OQ-FIN-08).</li>
+      <li><b>Discovery Finance (DOC-23)</b>: kesenjangan FIN-G-01–22 dan pertanyaan OQ-FIN. <b>COA tunggal</b> ditegaskan (FIN-G-13, sesuai D-ORG-13). PT legal Gym = <b>PT A1 (GYM)</b> (A-OPS-02). Pelaku Payment Entry (Finance HO atau Accounting) <span class="tanda usul">PERLU KONFIRMASI</span> (OQ-FIN-08).</li>
     </ol>
     <div class="panel gulir"><table class="data"><thead><tr><th>Area</th><th>Sebelumnya</th><th>Sekarang</th><th>Rujukan</th></tr></thead><tbody>
       <tr><td class="mono">Bahasa antarmuka</td><td>tidak diatur</td><td>LOCALE (platform), default bahasa tenant, bahasa pilihan user, TRANSLATION (P1), print_locale Customer/Supplier (P1)</td><td>FR-060–FR-065, ERD 0.7, DOC-20 0.2.1</td></tr>
@@ -191,7 +191,7 @@ footer.kaki-halaman { padding-block: 36px 48px; color: var(--faint); font-size: 
       <tr><td class="mono">Approval Inbox</td><td>hanya voucher</td><td>terpadu: voucher, MR, PO, override harga/kredit, belanja langsung, opname, verifikasi PI</td><td>FSD FD-09, DOC-22 F-05</td></tr>
       <tr><td class="mono">DBO</td><td>—</td><td>role (D-ORG-19); dua role satu user. Persetujuan atas pengajuan sendiri <span class="tanda usul">DITAHAN</span> (OQ-FIN-34), SOD-01/OPS-SOD-01 blokir</td><td>DOC-13 1.5.2, FSD 0.8.3 §3.1</td></tr>
       <tr><td class="mono">COA</td><td>COA tunggal grup (D-ORG-13)</td><td>tetap tunggal; FIN-G-13 ditetapkan 9 Des 2026</td><td>DOC-23 0.4</td></tr>
-      <tr><td class="mono">PT Gym</td><td>nama contoh "PT A1"</td><td>PT Sinergi Pratama (GYM); PT A1 tetap nama contoh di mockup. Posisi Gym (BU sendiri atau project) <span class="tanda usul">PERLU KONFIRMASI</span> OQ-FIN-02</td><td>A-OPS-02, DOC-23</td></tr>
+      <tr><td class="mono">PT Gym</td><td>nama contoh "PT A1"</td><td>PT A1 (GYM), nama dummy di semua dokumen. Posisi Gym (BU sendiri atau project) <span class="tanda usul">PERLU KONFIRMASI</span> OQ-FIN-02</td><td>A-OPS-02, DOC-23</td></tr>
     </tbody></table></div>
     <h3 class="alur-judul">Riwayat: perubahan 6 → 7 Des 2026</h3>
     <p class="pengantar"><b>Ringkas:</b> rancangan diperluas ke <b>modul operasional</b> (Sales, Purchase, Gudang/Stok, Inventory) dan <b>semua usulan yang punya nilai default ditetapkan</b> per 7 Des 2026. Arsitektur akuntansi (PT = Company, satu voucher satu PT, project wajib, antar-PT berpasangan) tidak berubah.</p>
@@ -402,7 +402,7 @@ footer.kaki-halaman { padding-block: 36px 48px; color: var(--faint); font-size: 
         <li><b>CFG-PU07:</b> ambang dan penyetuju PO tingkat dua (sementara satu tingkat persetujuan). <b>CFG-ST08:</b> ambang selisih opname yang butuh penyetuju tambahan (sementara satu penyetuju).</li>
         <li><b>ERD:</b> QD-006 reversal parsial/recall, QD-007 status periode tambahan, QD-009 pemilik master dimensi eksternal, QD-010 retensi data, QD-011 mapping laporan, QD-013 batas jumlah dimensi aktif, QD-014 tenant per database, QD-016 bentuk template PT; nilai <code>max_auto_round_off</code> dan pola nomor per tipe voucher.</li>
         <li><b>Teknis:</b> penyedia & region cloud production (T3), ketersediaan platform IAM (T4), pilihan pg-boss atau Graphile Worker (T5), Q-014 RPO/RTO.</li>
-        <li><b>OQ-FIN-02:</b> PT legal Gym = PT Sinergi Pratama (GYM) (A-OPS-02). Posisi Gym sebagai BU sendiri atau project di bawah BU tertentu belum diputuskan — perlu dipastikan sebelum migrasi data. "PT A1" hanya nama contoh di mockup.</li>
+        <li><b>OQ-FIN-02:</b> nama PT legal Gym sudah dikonfirmasi (A-OPS-02). Posisi Gym sebagai BU sendiri atau project di bawah BU tertentu belum diputuskan — perlu dipastikan sebelum migrasi data. "PT A1" hanya nama dummy.</li>
       </ul>
     </div>
     <div class="audit-box">
@@ -418,7 +418,7 @@ footer.kaki-halaman { padding-block: 36px 48px; color: var(--faint); font-size: 
       <h3>✔ Ditetapkan 8–9 Des 2026</h3>
       <ul>
         <li>DOC-22 F-01–F-07 dan F-11 (menu, Approval Inbox terpadu, permission master, SCR-58, nama resmi layar bahasa Inggris); multi-bahasa FR-060–FR-063 (P0).</li>
-        <li>D-ORG-19 DBO adalah role (dua role satu user); COA tunggal (FIN-G-13 = D-ORG-13); PT legal Gym = PT Sinergi Pratama (GYM).</li>
+        <li>D-ORG-19 DBO adalah role (dua role satu user); COA tunggal (FIN-G-13 = D-ORG-13); PT legal Gym = PT A1 (GYM).</li>
       </ul>
     </div>
     <div class="audit-box">

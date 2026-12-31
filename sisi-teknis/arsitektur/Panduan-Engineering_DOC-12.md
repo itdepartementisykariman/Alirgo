@@ -176,7 +176,7 @@ Stack (T1), PostgreSQL (T2), antrean (T5), IAM (T4), dan object storage (T7) **s
 | RPO/RTO dan retensi | **Perlu konfirmasi** (Q-014) | Belum ada nilai usulan. |
 | Pelaku Payment Entry | **Ditetapkan** 12 Des 2026 (OQ-FIN-08): Finance (`FINANCE_OFFICER`), yang juga membuat Voucher Pengeluaran non-PO (DOC-25 K3) | Semua pengeluaran diverifikasi Accounting sebelum dibayar (FSD R-33.7; mekanisme pada PE non-PI Perlu konfirmasi). Permission dapat dikonfigurasi; jangan hardcode. |
 | Persetujuan DBO atas pengajuannya sendiri | **Ditetapkan 11 Des 2026** (OQ-FIN-34 ditutup) | Auto-approve khusus DBO pada langkah persetujuan DBO; SOD-01/OPS-SOD-01 tetap memblokir user lain (ACC-VAL-013). |
-| Posisi Gym (PT Sinergi Pratama (GYM)) di struktur | **Ditetapkan** 12 Des 2026 (OQ-FIN-02): BU tersendiri | Project Gym berada di BU Gym; nama project pertama belum ditentukan. Di mockup masih data contoh. Memengaruhi data migrasi, bukan skema. |
+| Posisi Gym (PT A1 (GYM)) di struktur | **Ditetapkan** 12 Des 2026 (OQ-FIN-02): BU tersendiri | Project Gym berada di BU Gym; nama project pertama belum ditentukan. Di mockup masih data contoh. Memengaruhi data migrasi, bukan skema. |
 
 ---
 

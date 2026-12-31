@@ -230,7 +230,7 @@ Matriks ini **Usulan**; sudah disalin ke DOC-10 CFG-J dan DOC-19 §8, sedangkan 
 
 ### 4.1 AS-IS sistem unit GFC
 
-Sumber: dokumen tim sistem Granada Fitness Center (GFC) yang sudah berjalan. GFC adalah unit gym grup milik **PT Sinergi Pratama (GYM)** (dikonfirmasi 8 Des 2026); di contoh dokumen ditulis Project A1 (GYM) milik PT A1 (DOC-19 §9.1, posisi struktur **Perlu konfirmasi**).
+Sumber: dokumen tim sistem Granada Fitness Center (GFC) yang sudah berjalan. GFC adalah unit gym grup milik **PT A1 (GYM)** (nama dummy); contoh project-nya Project A1 (GYM) (DOC-19 §9.1, posisi struktur **Perlu konfirmasi**).
 
 | Proses | Praktik AS-IS |
 |---|---|
@@ -903,7 +903,7 @@ Semua laporan mengikuti scope pengguna (Company untuk transaksi, ORG_UNIT untuk 
 | ID | Asumsi |
 |---|---|
 | A-OPS-01 | D-OPS-01–10 (DOC-19) **ditetapkan 7 Des 2026**; asumsi ini terpenuhi. |
-| A-OPS-02 | PT legal unit gym (GFC) adalah **PT Sinergi Pratama (GYM)** (dikonfirmasi pengguna 8 Des 2026). Di mockup dan contoh dokumen, PT ini masih ditulis dengan nama contoh **PT A1** di "Project A1 (GYM)"; **Gym adalah BU tersendiri** (ditetapkan 12 Des 2026, OQ-FIN-02 ditutup); project Gym berikutnya berada di BU yang sama. Struktur contoh "BU 1 → Project A1 (GYM)" hanya data ilustrasi (DOC-19 §9.1). |
+| A-OPS-02 | PT legal unit gym (GFC) ditulis dengan nama dummy **PT A1 (GYM)** di semua dokumen sampai data asli dimuat sesuai fasenya (arahan pengguna 31 Des 2026). Contoh project-nya "Project A1 (GYM)"; **Gym adalah BU tersendiri** (ditetapkan 12 Des 2026, OQ-FIN-02 ditutup); project Gym berikutnya berada di BU yang sama. Struktur contoh "BU 1 → Project A1 (GYM)" hanya data ilustrasi (DOC-19 §9.1). |
 | A-OPS-03 | Akun COA 1111, 1150, 1160, 2150, 2155, 2160, 3900, 4130, 5120, 5230, 5240 **ditetapkan 7 Des 2026** (DOC-19 §6, OQ-OPS-07 ditutup); asumsi ini terpenuhi. |
 | A-OPS-04 | Satu mata uang IDR; PPN satu tarif parameter CFG-P07. |
 | A-OPS-05 | **Diubah 15 Des 2026:** belanja langsung "diketahui" Kepala Procurement (`PURCHASE_MANAGER`); otorisasi dana penggantian oleh `APPROVER` PT lewat Voucher Pengeluaran. |
@@ -939,7 +939,7 @@ OQ-OPS-01–10 dan OQ-OPS-12 (DOC-19 §10.1), OQ-IKG-05 (PPN = CFG-P07 default 1
 
 **Procurement (15 Des 2026):** OQ-PRC-01–10 di [DOC-26 §6](https://github.com/itdepartementisykariman/Alirgo/blob/amal-business-proses/sisi-bisnis/hasil-meeting/Notulen-Procurement-15-Des-2026_DOC-26.md): struktur Voucher Pengeluaran dan pengecualian BR-OPS-001, kontrol RAB, kode material/proyek, format nomor PO, material alam (Hold), ambang belanja langsung, template voucher, jabatan Bu Meta, format KomPIA, dan akun DP kontraktor.
 
-**Masih terbuka (tidak ada nilai usulan di dokumen):** tidak ada. OQ-FIN-35 ditutup 17 Des 2026 (DOC-25 K22): uang muka dulu, pendapatan saat barang dikirim, PPN saat uang diterima. CFG-ST08 bukan pertanyaan lagi: nilainya diisi user; A-OPS-02: PT legal Gym dikonfirmasi PT Sinergi Pratama (GYM); posisi struktur ditetapkan BU tersendiri (OQ-FIN-02 ditutup 12 Des 2026).
+**Masih terbuka (tidak ada nilai usulan di dokumen):** tidak ada. OQ-FIN-35 ditutup 17 Des 2026 (DOC-25 K22): uang muka dulu, pendapatan saat barang dikirim, PPN saat uang diterima. CFG-ST08 bukan pertanyaan lagi: nilainya diisi user; A-OPS-02: nama PT legal Gym dikonfirmasi (di dokumen ditulis PT A1); posisi struktur ditetapkan BU tersendiri (OQ-FIN-02 ditutup 12 Des 2026).
 
 ---
 
@@ -977,7 +977,7 @@ Kolom **Desain fungsional** merujuk alokasi ID FSD (FD-34–FD-41, SCR-40–SCR-
 | 0.1 | 7 Desember 2026 | Versi awal: ruang lingkup P0/P1/P2 per modul, role dan permission, AS-IS GFC dan TO-BE, tujuh alur Mermaid, 66 FR (FR-MD/SL/PU/ST/IN), BR-OPS-001–030, parameter usulan CFG-SL06–07/B06–09/I07–08, matriks integrasi GL perpetual, OPS-VAL-015–038, OPS-SOD-01–08, NFR-OPS-01–12, RPT-OPS-01–18, OQ-OPS-13–22. |
 | 0.2 | 7 Desember 2026 | Penerapan usulan: status Ditetapkan; BR-OPS-004 (kunci item + gudang + project) dan BR-OPS-012 ditetapkan; permission §3.2 dan parameter §7.1 resmi; matriks GL §8 diselaraskan dengan COA DOC-19 §6 (aset D 1210 / K 2155, uang pribadi K 2160 dan penggantian D 2160, kas kecil 1111, saldo awal stok K 3900, selisih pembulatan 5240); transfer project dalam gudang yang sama (FR-ST-006); transfer antar-PT sebagai pasangan DN ↔ PR tanpa approval PT tujuan (FR-ST-007, D-ORG-18, selaras DOC-20 QD-OPS-04); OQ-OPS-13–22 ditutup (OQ-OPS-18 = otomatis); §15 tambah kolom Desain fungsional (FD-34–FD-41, SCR-40–SCR-57, SOP-27–SOP-32). Sisa terbuka: OQ-OPS-11, CFG-PU07, CFG-ST08. |
 | 0.3 | 8 Desember 2026 | Penerapan saran DOC-22: Payment Entry `create/submit` hanya ACCOUNTANT (APPROVER menyetujui lewat FD-09); hak master data memakai permission baru FSD §3.2 dan `ops_document.view` untuk hak baca dokumen operasional (§3.3). |
-| 0.3.1 | 8 Desember 2026 | A-OPS-02: PT legal Gym = PT Sinergi Pratama (GYM); PT A1 tetap nama contoh; posisi struktur OQ-FIN-02. |
+| 0.3.1 | 8 Desember 2026 | A-OPS-02: nama PT legal Gym dikonfirmasi; di dokumen ditulis PT A1 (GYM), nama dummy; posisi struktur OQ-FIN-02. |
 | 0.3.2 | 9 Desember 2026 | OPS-SOD-01: pengecualian untuk DBO ditahan (OQ-FIN-34). |
 | 0.3.3 | 9 Desember 2026 | Matriks §3.3: penanda **Perlu konfirmasi** OQ-FIN-08 pada Payment Entry (DOC-23). |
 | 0.3.4 | 10 Desember 2026 | Nomor versi dihapus dari rujukan ke dokumen lain (baris Sumber dan Dokumen terkait, §15); versi terkini dibaca di DOC-14 §1 sesuai aturan rujukan DOC-21 §4. Isi tidak berubah. |

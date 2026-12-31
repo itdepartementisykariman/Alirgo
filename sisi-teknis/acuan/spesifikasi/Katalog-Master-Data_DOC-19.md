@@ -468,7 +468,7 @@ Setiap impor memakai template CSV, mode uji (validasi tanpa simpan), laporan err
 
 ### 9.1 Pemetaan dari sistem GFC berjalan (AS-IS)
 
-Dokumen acuan tim menunjukkan unit **Granada Fitness Center (GFC)** sudah memakai modul inventory sendiri. GFC adalah unit gym grup milik **PT Sinergi Pratama (GYM)** (dikonfirmasi 8 Des 2026); di contoh dokumen ditulis Project A1 (GYM) / PT A1. Gym adalah **BU tersendiri** (ditetapkan 12 Des 2026, OQ-FIN-02 ditutup); project Gym berikutnya berada di BU yang sama.
+Dokumen acuan tim menunjukkan unit **Granada Fitness Center (GFC)** sudah memakai modul inventory sendiri. GFC adalah unit gym grup milik **PT A1 (GYM)** (nama dummy); contoh project-nya Project A1 (GYM). Gym adalah **BU tersendiri** (ditetapkan 12 Des 2026, OQ-FIN-02 ditutup); project Gym berikutnya berada di BU yang sama.
 
 | Tabel GFC | Master tujuan | Catatan pemetaan |
 |---|---|---|
@@ -520,7 +520,7 @@ OQ-OPS-13–22 (DOC-18 §14.3) juga ditutup pada tanggal yang sama; lihat DOC-18
 | 0.2 | 7 Desember 2026 | Penerapan usulan: status dokumen Ditetapkan; D-OPS-01–10 Ditetapkan; valuasi per item + gudang + project; §3.6 parameter CFG-SL06–07, CFG-PU06–09, CFG-ST07–08 dari DOC-18; §4 nama field diselaraskan dengan DOC-20 (`payment_terms_template_id`, `uom_category_id`, `tax_template_id`, Party Account `party_type` + `customer_id`/`supplier_id`); §6 COA lengkap ditetapkan (tambah 1111, 2155, 2160, 3900, 5240); §8.1 permission transaksi resmi; §9 saldo awal stok K 3900; §10 menjadi tabel keputusan ditutup + sisa terbuka (OQ-OPS-11, CFG-PU07, CFG-ST08). |
 | 0.3 | 8 Desember 2026 | §8 hak akses master data dipetakan ke kode permission (ditetapkan 8 Des 2026, FSD §3.2): `item.manage`, `customer.manage`/`customer.draft`, `sales_price.manage`, `supplier.manage`/`supplier.draft`, `purchase_price.manage`, `warehouse.manage`, `finance_default.manage` (layar SCR-58), `master_data.view`. |
 | 0.3.1 | 8 Desember 2026 | Field `print_locale` (P1) pada Customer dan Supplier (FR-065). |
-| 0.3.2 | 8 Desember 2026 | §9.1: PT legal Gym = PT Sinergi Pratama (GYM). |
+| 0.3.2 | 8 Desember 2026 | §9.1: PT legal Gym = PT A1 (GYM). |
 | 0.3.3 | 10 Desember 2026 | Nomor versi dihapus dari rujukan ke dokumen lain (baris Sumber dan Dokumen terkait); versi terkini dibaca di DOC-14 §1 sesuai aturan rujukan DOC-21 §4. Isi tidak berubah. |
 | 0.4 | 11 Desember 2026 | §7 CFG-PU07 Ditahan dan CFG-PU10; §8 permission PO per tingkat; OQ-OPS-10 dan §10.2 diselaraskan (DOC-14 §3.31). |
 | 0.4.1 | 11 Desember 2026 | §7 CFG-SL02 dan CFG-PU03: pengecualian pembayaran lebih dulu tanpa DP (DOC-14 §3.32). |
