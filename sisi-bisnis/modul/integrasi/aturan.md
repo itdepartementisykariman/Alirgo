@@ -13,6 +13,7 @@
 | Transaksi baru disebut berhasil setelah benar-benar tercatat di buku besar | Tidak ada laporan berhasil yang keliru | R-17.5 |
 | Setiap proses otomatis tercatat: sumbernya, waktunya, dan hasilnya | Bisa diperiksa auditor | BR-012 |
 | Dokumen yang belum punya jurnal menahan tutup buku | Laporan bulanan tidak kurang catat | CL-04 |
+| Stok gym tidak masuk ke akun 1150 selama masih dicatat di sistem GFC. Usulannya, rekap bulanannya dijurnal ke akun 1151 | Akun 1150 harus selalu sama dengan buku stok | DOC-25 K43, K91 |
 
 ## Nilai yang perlu ditetapkan
 

@@ -5,8 +5,8 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft untuk validasi stakeholder |
-| Versi | 0.8.20 |
-| Tanggal | 19 Desember 2026 |
+| Versi | 0.8.30 |
+| Tanggal | 31 Desember 2026 |
 | Pemilik bisnis | Belum ditetapkan |
 | Sumber kebutuhan | `Kebutuhan-Sistem-Accounting_DOC-02.md`, `Kebutuhan-Modul-Operasional_DOC-18.md` (DOC-18), `Katalog-Master-Data_DOC-19.md` (DOC-19), `Model-Data-Operasional_DOC-20.md` (DOC-20), `Struktur-Organisasi_DOC-13.md`, `Penyelarasan-Mockup_DOC-16.md` |
 | Referensi pola | Konsep umum ERPNext/Odoo; bukan spesifikasi kesetaraan produk |
@@ -21,10 +21,10 @@ Kemampuan bisnis inti meliputi konfigurasi Company dan periode, Chart of Account
 
 | Hal | Ringkasan |
 |---|---|
-| Go-live operasional (P0) | Sales Order, Delivery Note, Sales Invoice, retur jual; Material Request, Purchase Order, Purchase Receipt, Purchase Invoice dengan pencocokan tiga arah, belanja langsung, retur beli; gudang per PT, mutasi stok, opname dan saldo awal; valuasi rata-rata bergerak; jurnal persediaan otomatis (perpetual); master data grup dan impor |
-| Segera setelah go-live (P1) | Quotation, batas kredit, Pricing Rule, uang muka, Supplier Quotation, transfer antar-PT, batch/kedaluwarsa, pesan ulang otomatis, FIFO, laba kotor, umur stok |
+| Go-live operasional (P0) | Penjualan unit properti; Sales Invoice dan penerimaan (Accounting); Material Request, Purchase Order, Purchase Receipt, Purchase Invoice dengan pencocokan tiga arah, belanja langsung, retur beli; gudang per PT, mutasi stok, opname dan saldo awal; valuasi rata-rata bergerak; jurnal persediaan otomatis (perpetual); master data grup dan impor |
+| Segera setelah go-live (P1) | **Sales umum (toko/barang) seluruhnya sejak 26 Des 2026 (DOC-25 K35):** Sales Order, Delivery Note, retur jual, Quotation, batas kredit, uang muka barang. Juga Pricing Rule, Supplier Quotation, transfer antar-PT, batch/kedaluwarsa, pesan ulang otomatis, FIFO, laba kotor, umur stok |
 | Pengembangan berikutnya (P2) | Product Bundle, komisi, landed cost, Supplier Scorecard, gudang transit, serial number, quality inspection, modul aset tetap penuh |
-| Di luar lingkup | CRM, manufaktur/BoM, aplikasi kasir POS (hanya integrasi), e-Faktur/Coretax dan PPh, multi-currency, peminjaman barang ke member |
+| Di luar lingkup | CRM, manufaktur/BoM, aplikasi kasir POS (hanya integrasi), e-Faktur/Coretax dan PPh (kecuali pencatatan potongan PPh kontraktor, DOC-25 K48), multi-currency, peminjaman barang ke member |
 
 Proses AS-IS Accounting grup belum dijelaskan sehingga tidak dinyatakan sebagai fakta. Untuk modul operasional, AS-IS pengadaan, belanja langsung, dan pemakaian barang unit GFC sudah tersedia dari tim sistem GFC (DOC-18 §4) dan menjadi dasar TO-BE (§4A).
 
@@ -63,7 +63,7 @@ Masalah bisnis tambahan dari sisi operasional:
 |---|---|---|---|
 | TB-OPS-01 | Transaksi operasional langsung tercatat di GL PT dan project tanpa input ulang | Finance tidak lagi menyalin jurnal dari sistem unit | 100% dokumen operasional Submitted punya voucher POSTED tertaut; 0 jurnal manual untuk transaksi yang sudah ada dokumennya |
 | TB-OPS-02 | Saldo persediaan di GL sama dengan buku stok | Rekonsiliasi persediaan bukan lagi pekerjaan manual akhir bulan | Selisih laporan Nilai Persediaan vs GL = **Rp 0** per PT, akun, dan project pada setiap tutup bulan; tutup bulan PT selesai paling lambat **H+5 hari kerja** setelah akhir bulan (**Usulan**; baseline waktu tutup bulan saat ini belum diukur, perlu konfirmasi Finance) |
-| TB-OPS-03 | Kontrol pengadaan: tidak ada pembelian di atas ambang tanpa permintaan dan persetujuan; tidak ada utang tanpa pencocokan PO–penerimaan–faktur | Kontrol GFC berlaku di seluruh PT dan dapat diaudit | **100%** pembelian di atas ambang CFG-PU02 (default Rp 500.000) melalui PO; 0 Purchase Invoice di atas ambang tanpa PO; 100% faktur diverifikasi oleh pemeriksa ≠ penginput |
+| TB-OPS-03 | Kontrol pengadaan: tidak ada pembelian di atas ambang tanpa permintaan dan persetujuan; tidak ada utang tanpa pencocokan PO–penerimaan–faktur | Kontrol GFC berlaku di seluruh PT dan dapat diaudit | **100%** pembelian di atas ambang CFG-PU02 (default Rp 500.000) lewat PO, atau tercatat sebagai Belanja Langsung dengan alasan dan disetujui Kepala Procurement (DOC-25 K85); 0 tagihan vendor di atas ambang tanpa PO; 100% faktur diverifikasi oleh pemeriksa ≠ penginput |
 | TB-OPS-04 | Laba kotor per barang, pelanggan, dan project tersedia | Manajemen menilai profitabilitas project dari sistem | Laporan laba kotor dapat ditarik per project, barang, dan pelanggan langsung dari sistem, tanpa olahan spreadsheet |
 | TB-OPS-05 | Satu katalog barang, pelanggan, dan pemasok untuk grup (D-OPS-01) | Kode yang sama dipakai semua PT | 0 kode ganda untuk barang/pihak yang sama lintas PT (diukur dari laporan duplikasi saat migrasi dan audit triwulanan) |
 
@@ -78,7 +78,7 @@ Masalah bisnis tambahan dari sisi operasional:
 | Pemilik modul operasional ERP | Kontrak transaksi dan status posting yang stabil untuk modul operasional ERP |
 | Auditor | Akses baca terbatas, bukti audit, dan drill-down transaksi |
 | Platform/Security/Operations | Isolasi tenant, keandalan, monitoring, pemulihan, dan dukungan operasional |
-| **Tim Penjualan** (Staf dan Manajer Penjualan) | Pesanan, pengiriman, dan retur yang cepat; harga dari daftar harga; persetujuan harga di bawah daftar dan batas kredit yang jelas |
+| **Tim Penjualan** (Staf dan Supervisor Lokasi (Sales Manager)) | Pesanan, pengiriman, dan retur yang cepat; harga dari daftar harga; persetujuan harga di bawah daftar oleh Supervisor Lokasi, lalu DBO bila di atas batas (DOC-25 K32) |
 | **Tim Purchasing** (Staf dan Manajer/penyetuju pengadaan) | Permintaan dan PO dengan persetujuan berjenjang; pembanding penawaran; status penerimaan dan tagihan per PO |
 | **Tim Gudang** (Staf dan Kepala Gudang) | Penerimaan bertahap dengan foto, mutasi dan transfer stok, opname yang terkendali, kartu stok yang akurat |
 | **Pengelola master data** (Item Manager, pengelola master penjualan dan pembelian) | Satu katalog grup, aturan pembatasan per PT, impor massal dengan validasi, audit perubahan |
@@ -88,7 +88,7 @@ Masalah bisnis tambahan dari sisi operasional:
 | **Finance cabang** (±40 personel, ±100 cabang, **Perlu konfirmasi**) | Mengajukan dan mengelola transaksi cabang yang dipegangnya (1–4 cabang per orang) |
 | **Sales / Admin Sales / Legal** | PPJB, status booking, identifikasi penerimaan pelanggan, informasi perubahan site plan |
 | **Operational / Surveyor** | RAB, laporan progres mingguan, perubahan site plan dan lahan |
-| **DBO** (role, bukan tingkat struktur, D-ORG-19) | Monitoring BU/project yang dipegang; hak input/approval **Pertanyaan terbuka** (OQ-FIN-04) |
+| **DBO** (role, bukan tingkat struktur, D-ORG-19) | Mengajukan dan menyetujui untuk BU/project yang dipegang, serta membaca laporannya. Tidak mengotorisasi pembayaran (OQ-FIN-04 terjawab 9 Des 2026; role sendiri, DOC-25 K77) |
 
 ### 4A. Dampak organisasi: proses unit GFC AS-IS → TO-BE (ringkas)
 
@@ -102,7 +102,7 @@ Rincian ada di DOC-18 §4.
 | Batas wajib PO | Rp 500.000 | Parameter CFG-PU02 untuk barang/material (acuan Rp 500.000); pengeluaran non-PO tanpa batas pengunci (CFG-PU13 estimasi, 16 Des 2026) | Nilai dapat diubah tanpa perubahan sistem |
 | Penerimaan barang | LPB bertahap + foto, jurnal ke GR/IR | Purchase Receipt bertahap, foto wajib, akun 2150 Barang diterima belum ditagih (aset: 2155) | Disiplin foto tetap; arah akun ditentukan jenis barang |
 | Faktur dan pembayaran | Voucher tagihan diverifikasi Accounting; Finance membayar bertahap | Purchase Invoice dengan pencocokan tiga arah otomatis; Payment Entry bertahap lalu dicocokkan ke rekening koran oleh Treasury Grup | Verifikasi manual berkurang; rekonsiliasi bank terpusat |
-| Belanja langsung | Kas kecil/uang pribadi, disetujui Finance | Kategori non-PO (barang kecil ≤ CFG-PU02, reimburse, petty cash, recurring/kontrak) dengan foto nota; barang diketahui Kepala Procurement, jenis biaya disetujui SPV lalu DBO; penggantian lewat Voucher Pengeluaran yang diotorisasi Finance; uang pribadi menjadi utang penggantian karyawan (2160) | Penggantian uang pribadi terlacak per karyawan |
+| Belanja langsung | Kas kecil/uang pribadi, disetujui Finance | Kategori non-PO (barang kecil; di atas CFG-PU02 dengan alasan wajib, reimburse, petty cash, recurring/kontrak) dengan foto nota; barang diketahui Kepala Procurement, jenis biaya disetujui SPV lalu DBO; penggantian lewat Voucher Pengeluaran yang diotorisasi Finance; uang pribadi menjadi utang penggantian karyawan (2160) | Penggantian uang pribadi terlacak per karyawan |
 | Pemakaian barang | Stok keluar rata-rata bergerak | Stock Entry Pemakaian dengan project dan akun beban otomatis | Beban per project langsung tersedia |
 | Penjualan | Tidak dijelaskan | SO → DN → SI → Payment Entry, HPP saat pengiriman | Laba kotor per project/barang tersedia |
 | Master barang | Satu tabel per unit | Satu katalog grup (Item) dengan pengaturan akun per PT | Kode sama di seluruh grup; migrasi perlu pembersihan duplikasi |
@@ -140,20 +140,22 @@ Batas kepemilikan yang **belum diputuskan**: budgeting, konsolidasi statutory, P
 - Implementasi proses operasional di luar Sales, Purchase, Gudang/Stok, dan Inventory (mis. payroll, manufaktur) selain kebutuhan integrasi.
 - Migrasi historis menyeluruh tanpa mapping, rekonsiliasi, cutover, dan sign-off.
 - Fitur produk Alirgo untuk lini bisnis lain (katalog Reference PM di luar Accounting, Sales, Purchase, Gudang/Stok, dan Inventory) beserta core khususnya: dikembangkan setelah go-live 29 Maret 2027 (DOC-25 K29, 19 Des 2026). Core platform dan core bisnis yang dipakai modul baseline tetap dibangun dari awal; integrasi di §10 tidak berubah.
+- **Dikecualikan dari daftar ini (25 Des 2026, DOC-25 K30):** penjualan unit properti masuk go-live, yaitu persetujuan proyek, unit, keep dan booking, PPJB, jadwal bayar, penerimaan, dan pembatalan. Rinciannya di [Property Modul 07](https://github.com/itdepartementisykariman/ERP_Architectures/blob/main/Property%20Modul/07-Bedah-Go-Live-Penjualan-Unit.md). Skema Produk, site plan, RAB rinci, SPK, HPP per unit, dan serah terima tetap setelah go-live.
+- **Sales umum (toko/barang) ditunda sampai setelah go-live (26 Des 2026, DOC-25 K35):** pesanan, surat jalan, retur jual, batas kredit, penjualan kounter. Sales saat go-live hanya penjualan unit properti; faktur dan penerimaan oleh Accounting dan Finance tetap ada. Isinya di [Pasca Go-Live 07](https://github.com/itdepartementisykariman/ERP_Architectures/blob/main/Pasca%20Go-Live/07-Sales-Umum-dan-Toko.md). **Perlu konfirmasi** manajemen.
 
 ### 5.4 Ruang lingkup modul operasional (DOC-18 §2)
 
 | Modul | P0 (go-live operasional) | P1 (segera setelah go-live) | P2 (berikutnya) |
 |---|---|---|---|
 | **Master data grup** | Item, Item Group, UOM, Customer, Supplier, Price List, Payment Terms, Warehouse, pengaturan akun per PT, impor CSV dengan mode uji, migrasi data GFC | Pembuatan pihak baru sebagai draft yang disetujui pengelola master, Pricing Rule | Varian barang |
-| **Sales** | Sales Order, Delivery Note, Sales Invoice*, Payment Entry penerimaan*, retur penjualan, persetujuan harga di bawah daftar, penjualan jasa | Quotation, cek batas kredit, uang muka pelanggan, penjualan kounter, pemilihan batch | Product Bundle, komisi, target Territory, penjualan antar-PT dengan margin |
+| **Sales** | Penjualan unit properti (DOC-25 K30), Sales Invoice*, Payment Entry penerimaan* | **Sales umum (toko/barang), DOC-25 K35:** Sales Order, Delivery Note, retur penjualan, persetujuan harga di bawah daftar, penjualan jasa, Quotation, cek batas kredit, uang muka pelanggan, penjualan kounter, pemilihan batch | Product Bundle, komisi, target Territory, penjualan antar-PT dengan margin |
 | **Purchase** | Material Request dan persetujuan, Purchase Order dan persetujuan, Purchase Receipt bertahap dengan foto, Purchase Invoice* dengan pencocokan tiga arah, belanja langsung, Payment Entry pembayaran*, retur pembelian, Supplier Quotation (P0 sejak 15 Des 2026) | Uang muka kontraktor (SPK), MR otomatis dari pesan ulang, penutupan PO | Landed cost, Supplier Scorecard, blanket order |
 | **Gudang/Stok** | Gudang per PT, kartu stok, penerimaan lain, pemakaian, transfer dalam PT (sama/beda project), opname dan saldo awal, pencegahan stok negatif | Transfer antar-PT berpasangan, pembekuan dan hitung buta, batch dan kedaluwarsa, pesan ulang otomatis, gudang barang pinjaman | Gudang transit, serial number, putaway, quality inspection |
 | **Inventory** | Valuasi rata-rata bergerak, HPP saat pengiriman, jurnal persediaan otomatis (perpetual), repost transaksi mundur tanggal, saldo dan nilai persediaan, rekonsiliasi persediaan vs GL | FIFO per barang, penyesuaian selisih harga faktur, umur stok, laba kotor | Landed cost dalam valuasi |
 
 \* Dokumen milik modul Accounting (D-OPS-07).
 
-**Di luar lingkup modul operasional:** CRM (lead, opportunity, kampanye); manufaktur, BoM, work order; aplikasi kasir POS (hanya integrasi ringkasan penjualan harian, OQ-OPS-20); e-Faktur/Coretax DJP dan PPh; multi-currency (baseline IDR); aset tetap penuh (P2); peminjaman barang ke member (barang pinjaman hanya stok di gudang khusus).
+**Di luar lingkup modul operasional:** CRM (lead, opportunity, kampanye); manufaktur, BoM, work order; aplikasi kasir POS (hanya integrasi ringkasan penjualan harian, OQ-OPS-20); e-Faktur/Coretax DJP dan PPh (kecuali pencatatan potongan PPh kontraktor, DOC-25 K48); multi-currency (baseline IDR); aset tetap penuh (P2); peminjaman barang ke member (barang pinjaman hanya stok di gudang khusus).
 
 ## 6. Kebutuhan bisnis
 
@@ -185,8 +187,8 @@ Pemilik bisnis per kebutuhan ditulis sebagai peran; nama orang belum ditetapkan.
 | ID | Prioritas | Pernyataan kebutuhan bisnis | Kriteria hasil | Pemilik bisnis | Rujukan DOC-18 |
 |---|---|---|---|---|---|
 | BREQ-019 | Must | **Master data terpadu grup.** Barang, pelanggan, pemasok, daftar harga, syarat bayar, dan gudang dikelola sekali untuk seluruh grup, dengan pengaturan akun per PT dan pembatasan per PT bila perlu. Master yang sudah dipakai hanya dinonaktifkan. | Tidak ada kode ganda untuk barang/pihak yang sama lintas PT; perubahan master tercatat (siapa, kapan, sebelum/sesudah); data GFC termigrasi dengan laporan duplikasi; impor berkas invalid tidak tersimpan sebagian. | Pengelola master data grup (Item Manager) bersama Finance Controller | FR-MD-001–FR-MD-009 (P0: 001–007) |
-| BREQ-020 | Must | **Penjualan.** Pesanan, pengiriman, penagihan, penerimaan pembayaran, dan retur berjalan dalam satu alur per PT dan project, dengan harga dari daftar harga dan persetujuan untuk harga di bawah daftar. | Setiap pengiriman memotong stok dan membentuk HPP; setiap faktur membentuk piutang dan pendapatan per project; harga di bawah daftar tanpa persetujuan ditolak; status pesanan (terkirim/tertagih/lunas) terlihat. | Manajer Penjualan; faktur dan pembayaran: Finance Controller | FR-SL-001–FR-SL-015 (P0: 002–004, 007–009, 011–013) |
-| BREQ-021 | Must | **Pembelian.** Permintaan, persetujuan, PO, penerimaan bertahap dengan foto, faktur dengan pencocokan tiga arah, belanja langsung, pembayaran bertahap, dan retur, dengan kontrol minimal setara GFC. | 100% pembelian di atas ambang CFG-PU02 lewat PO; penyetuju ≠ pengaju dan pemeriksa faktur ≠ penginput; penerimaan tanpa foto ditolak; faktur di luar toleransi qty/harga dikembalikan. | Manajer Purchasing / penyetuju pengadaan; faktur dan pembayaran: Finance Controller | FR-PU-001–FR-PU-015 (P0: 001–002, 004–006, 008–014) |
+| BREQ-020 | Must | **Penjualan.** Pesanan, pengiriman, penagihan, penerimaan pembayaran, dan retur berjalan dalam satu alur per PT dan project, dengan harga dari daftar harga dan persetujuan untuk harga di bawah daftar. | Setiap pengiriman memotong stok dan membentuk HPP; setiap faktur membentuk piutang dan pendapatan per project; harga di bawah daftar tanpa persetujuan ditolak; status pesanan (terkirim/tertagih/lunas) terlihat. | Supervisor Lokasi (Sales Manager); faktur dan pembayaran: Finance Controller | FR-SL-001–FR-SL-015. **Setelah go-live kecuali FR-SL-009 dan 011 (26 Des 2026, DOC-25 K35)** |
+| BREQ-021 | Must | **Pembelian.** Permintaan, persetujuan, PO, penerimaan bertahap dengan foto, faktur dengan pencocokan tiga arah, belanja langsung, pembayaran bertahap, dan retur, dengan kontrol minimal setara GFC. | 100% pembelian di atas ambang CFG-PU02 lewat PO, atau tercatat dengan alasan dan disetujui (DOC-25 K85); penyetuju ≠ pengaju dan pemeriksa faktur ≠ penginput; penerimaan tanpa foto ditolak; faktur di luar toleransi qty/harga dikembalikan. | Manajer Purchasing / penyetuju pengadaan; faktur dan pembayaran: Finance Controller | FR-PU-001–FR-PU-015 (P0: 001–002, 004–006, 008–014) |
 | BREQ-022 | Must | **Gudang dan mutasi stok.** Gudang milik satu PT; penerimaan lain, pemakaian, transfer dalam PT (sama/beda project) dan antar-PT, serta opname dan saldo awal tercatat di buku stok yang tidak dapat diubah. | Kartu stok menampilkan setiap mutasi dengan saldo berjalan; stok tidak pernah negatif; selisih opname butuh alasan dan persetujuan selain penghitung; transfer antar-PT tercatat berpasangan di kedua PT. | Kepala Gudang | FR-ST-001–FR-ST-015 (P0: 001–006, 009, 011) |
 | BREQ-023 | Must | **Inventory dan valuasi.** Nilai persediaan dihitung dengan rata-rata bergerak per barang, gudang, dan project; HPP diakui saat barang keluar; transaksi mundur tanggal dihitung ulang tanpa mengubah jurnal lama. | Nilai persediaan dan laba kotor dapat ditarik per PT, project, barang, dan pelanggan; repost selesai dengan status terlihat; laporan menandai angka yang belum final selama repost. | Finance Controller bersama Kepala Gudang | FR-IN-001–FR-IN-012 (P0: 001, 003–006, 008–009, 012) |
 | BREQ-024 | Must | **Integrasi perpetual ke GL.** Setiap dokumen operasional bernilai langsung membentuk jurnal di buku PT dan project yang benar, dalam satu transaksi dengan buku stok, tanpa approval voucher terpisah (BR-OPS-012); Payment Entry tetap mengikuti approval tipe voucher. | 100% dokumen Submitted punya voucher POSTED tertaut; selisih Nilai Persediaan vs GL = Rp 0 per PT/akun/project saat tutup bulan; penolakan Accounting (mis. periode tertutup) membuat dokumen tetap Draft tanpa data parsial. | Finance Controller | FR-IN-004, FR-IN-008, FR-SL-007, FR-PU-008, FR-ST-006–007; DOC-18 §8 |
@@ -198,9 +200,9 @@ Sumber: [DOC-23](../../hasil-meeting/Review-Proses-Finance_DOC-23.md) §6, hasil
 
 | ID | Prioritas awal | Pernyataan kebutuhan bisnis (ringkas) | Kesenjangan terkait |
 |---|---|---|---|
-| BREQ-026 | Must (usulan) | Cash In dan deposit pelanggan: status booking, PPJB, DP, pelunasan; booking fee dan DP tetap titipan/uang muka sampai PPJB ditandatangani; verifikasi pembayaran, kuitansi, identifikasi penerimaan tanpa identitas | FIN-G-05, 06, 07 |
+| BREQ-026 | Must (usulan) | Cash In dan deposit pelanggan (bagian penjualan unit **ikut go-live**, 25 Des 2026, DOC-25 K30): status booking, PPJB, DP, pelunasan; booking fee dan DP tetap titipan/uang muka sampai PPJB ditandatangani; verifikasi pembayaran, kuitansi, identifikasi penerimaan tanpa identitas | FIN-G-05, 06, 07 |
 | BREQ-027 | Must (usulan) | Cash Out terkendali: Payment Request per kategori, lampiran di satu halaman, approval beralasan, status dan jadwal bayar; verifikasi Accounting sebelum bayar untuk semua pengeluaran (ditetapkan 12 Des 2026) | FIN-G-01–04 |
-| BREQ-028 | Must untuk laporan arus kas aktual (go-live, 17 Des 2026, DOC-25 K13); Should untuk forecast | Laporan arus kas aktual (Accounting) dan cash flow forecast (Finance) yang terpisah tetapi dapat dibandingkan. Forecast menyusul setelah go-live | FIN-G-08 |
+| BREQ-028 | Must untuk laporan arus kas aktual (go-live, 17 Des 2026, DOC-25 K13); Should untuk forecast | Laporan arus kas aktual (Accounting) dan cash flow forecast (Finance) yang terpisah tetapi dapat dibandingkan. Rincian arus kas aktual: FR-067 (DOC-25 K79). Forecast menyusul setelah go-live | FIN-G-08 |
 | BREQ-029 | Should (usulan) | RAB per project/tahap, progres mingguan, budget vs actual | FIN-G-10 |
 | BREQ-030 | Should (usulan) | Stok lahan dan unit dengan versi site plan dan approval perubahan | FIN-G-11 |
 | BREQ-031 | Should (usulan) | Register aset tetap, audit fisik, depresiasi | FIN-G-12 |
@@ -247,7 +249,7 @@ Proses operasional utama (rincian dan diagram di DOC-18 §5):
 |---|---|---|
 | Penjualan | Sales Order → Delivery Note → Sales Invoice → Payment Entry | Pengiriman: HPP / Persediaan. Faktur: Piutang / Pendapatan + PPN keluaran. Pembayaran: Bank / Piutang |
 | Pembelian | Material Request → (Supplier Quotation) → Purchase Order → Purchase Receipt → Purchase Invoice → Payment Entry | Penerimaan: Persediaan (atau Aset/Beban) / Barang diterima belum ditagih. Faktur: penampung + PPN masukan / Utang. Pembayaran: Utang / Bank |
-| Belanja langsung | Pengeluaran non-PO per Jenis Biaya (barang ≤ CFG-PU02; jenis biaya tanpa batas) dengan foto nota → persetujuan Finance | Persediaan atau Beban / Kas kecil atau Utang penggantian karyawan |
+| Belanja langsung | Pengeluaran non-PO per Jenis Biaya (barang di atas CFG-PU02 dan biaya di atas estimasi: alasan wajib) dengan foto nota → persetujuan Finance | Persediaan atau Beban / Kas kecil atau Utang penggantian karyawan |
 | Mutasi dan opname | Stock Entry (penerimaan lain, pemakaian, transfer), Stock Reconciliation | Pemakaian: Beban / Persediaan. Selisih opname: Selisih persediaan / Persediaan |
 
 Contoh: PT C1a di project "Sub BU 2.1 - Project C1" mengirim 60 botol dari gudang `C1A-UTAMA`; stok berkurang 60 dan jurnal HPP Rp 192.000 langsung tercatat di buku PT C1a untuk project C1.
@@ -278,8 +280,8 @@ Target angka awal dan metode verifikasi rinci terdapat pada spesifikasi sistem d
 | Fixed Assets | Pengakuan awal saat penerimaan (1210/2155) masuk lingkup; akuisisi lanjutan, depresiasi, dan disposal adalah modul P2 |
 | Banking/Payments | Pembayaran, biaya, settlement, bank statement/reconciliation |
 | Reporting/Data Platform | Semantik saldo, cutoff posting, scope tenant, freshness, export |
-| Sistem unit GFC | Ekspor data barang, pemasok, dan saldo persediaan untuk migrasi (DOC-19 §9.1); penghentian sistem unit setelah cut-over |
-| POS kasir gym (bila ada) | Ringkasan penjualan harian per gudang sebagai Sales Invoice dengan update stok (OQ-OPS-20) |
+| Sistem unit GFC | Ekspor data barang, pemasok, dan saldo persediaan untuk migrasi (DOC-19 §9.1); penghentian sistem unit setelah cut-over. Saldo persediaan gym pindah setelah ringkasan kasir harian siap, jadi inventory GFC belum dihentikan saat go-live (DOC-25 K43) |
+| POS kasir gym (bila ada) | Ringkasan penjualan harian per gudang sebagai Sales Invoice dengan update stok (OQ-OPS-20). Menjadi syarat pindahnya stok gym (DOC-25 K43) |
 | Tim pajak | Nilai tarif PPN efektif (CFG-P07); format NPWP 16 digit/NITKU 22 digit sudah ditetapkan (OQ-OPS-11 ditutup 16 Des 2026) |
 
 Semua integrasi harus menyepakati schema/versioning, source reference, idempotency, status/error, correlation ID, retry, dan rekonsiliasi.
@@ -356,11 +358,11 @@ Status semua butir di tabel ini: **Ditetapkan (7 Des 2026, penerapan usulan)**.
 
 | ID | Keputusan | Dampak biaya/jadwal |
 |---|---|---|
-| T1 | TypeScript (NestJS + Kysely + React) | Satu bahasa untuk backend dan frontend; menentukan profil rekrutmen tim |
+| T1 | Go (Gin, sqlc, GORM) untuk backend; React + TypeScript untuk web (diganti 20 Des 2026, DOC-25 K51) | Dua bahasa, sehingga profil rekrutmen backend dan web berbeda; kesiapan tim diurus PM |
 | T2 | PostgreSQL | Basis data open source tanpa lisensi |
 | T3 | Cloud: VPS yang ada 2 vCPU/4 GB untuk Fase 0–2, naik ke 4 vCPU/8 GB/80–100 GB di Fase 3–4 | Biaya infrastruktur awal rendah; anggaran kenaikan kapasitas perlu disiapkan sebelum modul operasional (Fase 3–4) |
-| T4 | Keycloak (OIDC), kecuali platform IAM sudah tersedia | Tanpa biaya lisensi; perlu upaya setup dan operasi |
-| T5 | Antrean job berbasis PostgreSQL (pg-boss atau Graphile Worker) | Tidak perlu layanan antrean terpisah; dipakai untuk repost valuasi |
+| T4 | Login dibuat di aplikasi (diganti 20 Des 2026, DOC-25 K51) | Tanpa server login terpisah; login, ganti sandi, dan login dua langkah menjadi pekerjaan tim, belum ada perkiraan jamnya |
+| T5 | Antrean job River di PostgreSQL (diganti 20 Des 2026, DOC-25 K51) | Tidak perlu layanan antrean terpisah; dipakai untuk repost valuasi |
 | T6 | Saldo ringkasan diperbarui sinkron saat posting (menutup QD-008) | Laporan cepat tanpa job tambahan; posting sedikit lebih berat |
 | T7 | Object storage S3-compatible dari penyedia cloud | Biaya penyimpanan foto bukti berbanding volume; perlu kebijakan retensi |
 
@@ -397,7 +399,7 @@ Penambahan modul operasional menambah milestone build M12–M16 (master data ope
 |---|---|---|---|---|
 | R-BRD-OPS-01 | Migrasi data GFC: kode barang/pemasok ganda, saldo stok tidak cocok, atau saldo persediaan tercatat dua kali (lewat saldo awal GL dan stok) | Nilai persediaan dan utang salah sejak hari pertama | Laporan duplikasi saat migrasi (FR-MD-007); saldo awal stok hanya lewat Stock Reconciliation Opening (BR-OPS-028); rekonsiliasi persediaan vs GL dan saldo 3900 = 0 sebelum go-live | Pengelola master data, Finance Controller |
 | R-BRD-OPS-02 | Disiplin input stok di unit menurun (foto, penerimaan sebelum faktur, pemakaian tidak dicatat) | Selisih opname besar, HPP dan laba kotor tidak akurat | Validasi wajib (foto, PR sebelum PI kecuali PO bertermin CBD), stok negatif diblokir, opname berkala dengan alasan dan persetujuan, SOP-31/SOP-32 | Kepala Gudang |
-| R-BRD-OPS-03 | Pelatihan pengguna baru (Sales, Purchasing, Gudang, pemohon unit) tidak memadai | Adopsi lambat, kembali ke spreadsheet/sistem lama | Pelatihan berbasis SOP-27–SOP-32 sebelum UAT, pendamping per unit pada bulan pertama, sistem GFC dihentikan setelah cut-over | Product Owner |
+| R-BRD-OPS-03 | Pelatihan pengguna baru (Sales, Purchasing, Gudang, pemohon unit) tidak memadai | Adopsi lambat, kembali ke spreadsheet/sistem lama | Pelatihan berbasis SOP-27–SOP-32 sebelum UAT, pendamping per unit pada bulan pertama, sistem GFC dihentikan setelah cut-over (inventory GFC setelah stok gym pindah, DOC-25 K43) | Product Owner |
 | R-BRD-OPS-04 | Transaksi mundur tanggal memicu hitung ulang valuasi besar | Laporan stok sementara belum final, beban sistem naik | Batas 7 hari tanpa izin khusus (CFG-ST07), repost asinkron dengan status terlihat | Kepala Gudang, Controller |
 | R-BRD-OPS-05 | Gudang dipakai beberapa project | Persediaan per project tidak cocok dengan buku stok | Kunci valuasi barang + gudang + project (BR-OPS-004); perpindahan antar-project lewat 1190 | Finance Controller |
 | R-BRD-OPS-06 | Perluasan lingkup ke modul operasional menambah biaya dan durasi | Jadwal go-live Accounting tertekan | Rilis bertahap P0/P1/P2; milestone M12–M16 terpisah; kenaikan kapasitas server di Fase 3–4 dianggarkan | Sponsor bisnis, Product Owner |
@@ -408,12 +410,14 @@ Penambahan modul operasional menambah milestone build M12–M16 (master data ope
 | Ketergantungan | Diperlukan sebelum |
 |---|---|
 | Pengelola master data grup ditunjuk dan workshop master data selesai (DOC-19) | Migrasi dan impor master |
-| Data GFC (barang, pemasok, saldo persediaan) diekspor dan dibersihkan | UAT dan cut-over |
+| Data GFC (barang, pemasok) diekspor dan dibersihkan | UAT dan cut-over |
+| Ringkasan kasir harian gym siap; saldo persediaan GFC diekspor dan dibersihkan (DOC-25 K43) | Pemindahan stok gym, setelah atau saat go-live |
 | Daftar gudang per PT dan project yang diizinkan | Saldo awal stok |
 | Workshop COA mengonfirmasi akun tambahan A.6 (seluruh kode masih Usulan, 16 Des 2026) | Template PT grup final |
 | Penyetuju MR/PO per PT ditunjuk sesuai OQ-OPS-10 | UAT pembelian |
 | Format NPWP/NITKU sudah ditetapkan 16 Des 2026 (standar DJP; OQ-OPS-11) | Faktur pajak dan validasi pihak |
-| Jadwal pelatihan per unit dan tanggal penghentian sistem GFC | Go-live operasional |
+| Jadwal pelatihan per unit | Go-live operasional |
+| Tanggal penghentian inventory GFC | Pemindahan stok gym (DOC-25 K43) |
 
 ## 12. Kriteria penerimaan BRD
 
@@ -425,7 +429,7 @@ BRD dianggap siap untuk persetujuan bisnis ketika:
 4. As-Is sudah divalidasi oleh pemilik proses atau secara eksplisit disetujui sebagai belum tersedia.
 5. Batas tanggung jawab setiap subledger dan modul operasional ERP disepakati.
 6. Target NFR awal disetujui atau diberi status usulan dengan pemilik keputusan.
-7. Ruang lingkup P0/P1/P2 modul operasional (§5.4) dan ukuran keberhasilan TB-OPS (§3.1) disetujui Manajer Penjualan, Manajer Purchasing, Kepala Gudang, dan Finance Controller.
+7. Ruang lingkup P0/P1/P2 modul operasional (§5.4) dan ukuran keberhasilan TB-OPS (§3.1) disetujui Supervisor Lokasi (Sales Manager), Manajer Purchasing, Kepala Gudang, dan Finance Controller.
 
 ## 13. Riwayat perubahan
 
@@ -458,6 +462,16 @@ BRD dianggap siap untuk persetujuan bisnis ketika:
 | 0.8.18 | 17 Desember 2026 | BREQ-028: laporan arus kas aktual menjadi Must untuk go-live (DOC-14 §3.70). |
 | 0.8.19 | 19 Desember 2026 | Isolasi tenant: satu database per tenant + `erp_master` (DOC-25 K28; DOC-14 §3.79). |
 | 0.8.20 | 19 Desember 2026 | §5.3: fitur produk Alirgo untuk lini bisnis lain dan core khususnya setelah go-live (DOC-25 K29; DOC-14 §3.80). |
+| 0.8.21 | 25 Desember 2026 | §5.3 dan BREQ-026: penjualan unit properti ikut go-live (DOC-25 K30; DOC-14 §3.82). |
+| 0.8.22 | 26 Desember 2026 | Tim Penjualan: Supervisor Lokasi (Sales Manager), lalu DBO (DOC-25 K32; DOC-14 §3.84). |
+| 0.8.23 | 26 Desember 2026 | §1, §5.3, §5.4, BREQ-020: Sales umum (toko/barang) ditunda sampai setelah go-live (DOC-25 K35; DOC-14 §3.85). |
+| 0.8.24 | 28 Desember 2026 | §10, §11: stok gym pindah setelah ringkasan kasir siap (DOC-25 K43; DOC-14 §3.93). |
+| 0.8.25 | 28 Desember 2026 | §1, §5: pengecualian potongan PPh kontraktor (DOC-25 K48; DOC-14 §3.98). |
+| 0.8.26 | 28 Desember 2026 | Dampak biaya T1, T4, T5: stack Go dan login aplikasi (DOC-25 K51; DOC-14 §3.101). |
+| 0.8.27 | 30 Desember 2026 | Baris DBO: haknya sudah ditetapkan, tidak lagi pertanyaan terbuka (DOC-25 K77; DOC-14 §3.133). |
+| 0.8.28 | 30 Desember 2026 | BREQ-028: laporan arus kas aktual dirinci di FR-067 (DOC-25 K79; DOC-14 §3.135). |
+| 0.8.29 | 31 Desember 2026 | TB-OPS-03, BREQ-021, §3.2, §8: barang di atas batas yang sudah dibayar staf dicatat dengan alasan (DOC-25 K85; DOC-14 §3.142). |
+| 0.8.30 | 31 Desember 2026 | Nama PT legal Gym diganti nama dummy PT A1 (GYM); data asli dimuat sesuai fasenya (DOC-14 §3.156). |
 
 ## 14. Persetujuan
 
@@ -468,4 +482,4 @@ BRD dianggap siap untuk persetujuan bisnis ketika:
 | Product Owner | Belum ditetapkan | Pending | — |
 | Architecture/Security | Belum ditetapkan | Pending | — |
 | Pemilik modul ERP terkait | Belum ditetapkan | Pending | — |
-| Manajer Penjualan, Manajer Purchasing, Kepala Gudang | Belum ditetapkan | Pending | — |
+| Supervisor Lokasi (Sales Manager), Manajer Purchasing, Kepala Gudang | Belum ditetapkan | Pending | — |

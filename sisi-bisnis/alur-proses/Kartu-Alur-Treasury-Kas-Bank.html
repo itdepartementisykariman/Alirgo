@@ -109,6 +109,7 @@ table.data td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertica
   <a href="Kartu-Alur-O2C-Penjualan.html" style="background:#f0f2f6;color:#111a22;">O2C</a>
   <a href="Kartu-Alur-Inventory-Persediaan.html" style="background:#f0f2f6;color:#111a22;">Inventory</a>
   <a href="Kartu-Alur-R2R-Accounting.html" style="background:#f0f2f6;color:#111a22;">R2R</a>
+  <a href="Kartu-Alur-Properti-Penjualan-Unit.html" style="background:#f0f2f6;color:#111a22;">Properti</a>
   <label><input type="checkbox" id="asli"> Ukuran asli (100%)</label>
 </nav>
 
@@ -126,21 +127,21 @@ table.data td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertica
       <div class="k-atas">
         <section>
           <p class="k-label">Pengertian</p>
-          <p class="k-pengertian">Dikelola terpusat oleh <b>Treasury Grup (<code>GROUP_TREASURY</code>)</b> untuk seluruh rekening PT (<code>1112.nn</code>). Baris rekening bersama di luar scope project disamarkan (<code>FR-044</code>). <b>Payment Entry tidak otomatis <i>Reconciled</i></b> (<code>D-ORG-03</code>); status tersebut hanya aktif setelah pencocokan rekening koran dan tanda tangan rekonsiliasi (<code>SOD-09</code>) untuk memenuhi syarat wajib tutup periode (<code>CL-07</code>).</p>
+          <p class="k-pengertian">Dikelola terpusat oleh role <b><code>GROUP_TREASURY</code></b>, yang di Isykariman dipegang <b>Finance HO</b> (<code>K25</code>), untuk seluruh rekening PT (<code>1112.nn</code>). Baris rekening bersama di luar scope project disamarkan (<code>FR-044</code>). <b>Payment Entry tidak otomatis <i>Reconciled</i></b> (<code>D-ORG-03</code>); status tersebut hanya aktif setelah pencocokan rekening koran dan tanda tangan rekonsiliasi (<code>SOD-09</code>) untuk memenuhi syarat wajib tutup periode (<code>CL-07</code>). Finance BU dan Finance proyek tidak merekonsiliasi; mereka menjelaskan mutasi yang belum cocok dan melengkapi buktinya.</p>
           <div class="k-simbol"><p class="k-label">Simbol</p><div class="alur-legenda"><span><i class="lg-t"></i>Mulai / Selesai</span><span><i class="lg-n"></i>Langkah / proses</span><span><i class="lg-p"></i>Keputusan</span><span><i class="lg-o"></i>Otomatis sistem</span><span><i class="lg-a"></i>Urutan</span></div></div>
         </section>
         <section>
           <p class="k-label">Bagian (lajur) &amp; peran</p>
           <div class="k-bagian">
-            <div><i style="background:#e9c23d"></i><span><b>Group Treasury</b><code>GROUP_TREASURY</code> (impor CSV/MT940 &amp; pencocokan <code>SCR-31</code>)</span></div>
-            <div><i style="background:#f39a9a"></i><span><b>Accounting</b><code>ACCOUNTANT</code> (posting jurnal biaya bank / bunga yang disiapkan Treasury; <code>SOD-08</code>)</span></div>
-            <div><i style="background:#8fc77a"></i><span><b>Penanda Tangan</b><code>GROUP_TREASURY</code> (user lain, <code>SOD-09</code>)</span></div>
+            <div><i style="background:#e9c23d"></i><span><b>Finance HO</b><code>GROUP_TREASURY</code>, staf (impor CSV &amp; pencocokan <code>SCR-31</code>)</span></div>
+            <div><i style="background:#f39a9a"></i><span><b>Accounting</b><code>ACCOUNTANT</code> (posting jurnal biaya bank / bunga yang disiapkan Finance HO; <code>SOD-08</code>)</span></div>
+            <div><i style="background:#8fc77a"></i><span><b>Penanda Tangan</b><code>GROUP_TREASURY</code>, atasan di Finance HO (<code>SOD-09</code>)</span></div>
             <div><i style="background:#9aa7b6"></i><span><b>Sistem (Bank)</b>Auto-matching <code>CFG-Q04</code>, status <code>Reconciled</code> &amp; <code>CL-07</code></span></div>
           </div>
         </section>
       </div>
       <section class="k-diagram"><p class="k-label">Diagram alur</p><div class="alur-gulir"><div class="alur" style="--kol: 8;" id="alur-a"><svg class="panah" aria-hidden="true"></svg>
-        <div class="lajur lj-kuning" style="grid-row:1"><span>Group Treasury</span></div>
+        <div class="lajur lj-kuning" style="grid-row:1"><span>Finance HO</span></div>
         <div class="lajur lj-merah" style="grid-row:2"><span>Accounting</span></div>
         <div class="lajur lj-hijau" style="grid-row:3"><span>Penanda Tangan</span></div>
         <div class="lajur lj-abu akhir" style="grid-row:4"><span>Sistem (Bank)</span></div>
@@ -154,12 +155,12 @@ table.data td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertica
         <div class="n s" id="t7" style="grid-row:4;grid-column:9"><b>Syarat CL-07 terpenuhi</b></div>
       </div></div></section>
       <section class="k-tabel"><p class="k-label">Langkah &amp; keterangan</p><div class="panel gulir ket-tabel"><table class="data"><thead><tr><th>No</th><th>Lajur</th><th>Langkah</th><th>Keterangan &amp; Kontrol Audit</th></tr></thead><tbody>
-        <tr><td>–</td><td><i style="background:#e9c23d"></i>Group Treasury</td><td><b>Mutasi rekening koran</b> <small>(mulai)</small></td><td>File rekening koran per rekening PT (<code>1112.nn</code>).</td></tr>
-        <tr><td><span>1</span></td><td><i style="background:#e9c23d"></i>Group Treasury</td><td><b>Impor rekening koran</b></td><td>Impor CSV/MT940 di <code>SCR-31</code> (<code>CFG-Q05</code>). Baris di luar scope project disamarkan (<code>FR-044</code>).</td></tr>
-        <tr><td><span>2</span></td><td><i style="background:#9aa7b6"></i>Sistem (Bank)</td><td><b>Pencocokan otomatis</b> <small>(otomatis)</small></td><td>Aturan <code>CFG-Q04</code>: nominal sama + tanggal ± 3 hari + referensi ke Payment Entry / voucher.</td></tr>
-        <tr><td><span>3</span></td><td><i style="background:#e9c23d"></i>Group Treasury</td><td><b>Semua baris cocok?</b> <small>(keputusan)</small></td><td>Periksa baris <code>UNMATCHED</code> (biaya admin bank, bunga/jasa giro, atau setoran belum teridentifikasi).</td></tr>
-        <tr><td><span>4</span></td><td><i style="background:#f39a9a"></i>Accounting</td><td><b>Jurnal biaya / bunga bank</b></td><td>Draft dibuat Treasury dari baris koran (<code>FD-26</code>), lalu diposting Accounting PT (<code>CFG-P01</code> = <code>PREPARE</code>); empat mata (<code>SOD-08</code>): pembuat ≠ pemosting.</td></tr>
-        <tr><td><span>5</span></td><td><i style="background:#8fc77a"></i>Penanda Tangan</td><td><b>Tanda tangan rekonsiliasi</b></td><td>Tidak boleh ada baris <code>UNMATCHED</code>; empat mata (<code>SOD-09</code>): penyiap ≠ penanda tangan (<code>SCR-32</code>, <code>FD-27</code>).</td></tr>
+        <tr><td>–</td><td><i style="background:#e9c23d"></i>Finance HO</td><td><b>Mutasi rekening koran</b> <small>(mulai)</small></td><td>File rekening koran per rekening PT (<code>1112.nn</code>). Sekarang diperoleh sekitar sebulan sekali (<code>K37</code>).</td></tr>
+        <tr><td><span>1</span></td><td><i style="background:#e9c23d"></i>Finance HO</td><td><b>Impor rekening koran</b></td><td>Impor file CSV per bank di <code>SCR-31</code> (<code>CFG-Q05</code>; MT940 menyusul). File yang tumpang tindih dengan impor sebelumnya boleh dimuat: baris lama dilewati, baris baru dimuat, baris mirip ditanyakan, dan saldonya harus cocok dengan file (<code>K58</code>). Baris di luar scope project disamarkan (<code>FR-044</code>). Pengecualian (<code>K37</code>): saat memeriksa bukti bayar unit, Finance proyek dapat <b>melihat</b> uang masuk yang belum dicatat, terbatas pada proyeknya (<code>K26</code>). <b>Usulan:</b> mutasi diimpor tiap minggu, supaya penerimaan unit properti bertanda "belum cocok bank" cepat selesai.</td></tr>
+        <tr><td><span>2</span></td><td><i style="background:#9aa7b6"></i>Sistem (Bank)</td><td><b>Pencocokan otomatis</b> <small>(otomatis)</small></td><td>Aturan <code>CFG-Q04</code>: nominal sama + tanggal ± 3 hari + referensi bila ada. Satu mutasi boleh cocok dengan beberapa Payment Entry bila pembeli membayar beberapa unit sekaligus (<code>K54</code>). Pencocokan seperti ini dipilih manual oleh Finance HO, dan total kedua sisinya harus sama (<code>K59</code>).</td></tr>
+        <tr><td><span>3</span></td><td><i style="background:#e9c23d"></i>Finance HO</td><td><b>Semua baris cocok?</b> <small>(keputusan)</small></td><td>Periksa baris <code>UNMATCHED</code> (biaya admin bank, bunga/jasa giro, atau setoran belum teridentifikasi). Finance BU atau Finance proyek membantu menjelaskan dan melengkapi bukti (<code>K25</code>). Uang masuk tanpa identitas dicatat ke <code>2170</code> (kode usulan).</td></tr>
+        <tr><td><span>4</span></td><td><i style="background:#f39a9a"></i>Accounting</td><td><b>Jurnal biaya / bunga bank</b></td><td>Draft dibuat Finance HO dari baris koran (<code>FD-26</code>), lalu diposting Accounting PT (<code>CFG-P01</code> = <code>PREPARE</code>); empat mata (<code>SOD-08</code>): pembuat ≠ pemosting.</td></tr>
+        <tr><td><span>5</span></td><td><i style="background:#8fc77a"></i>Penanda Tangan</td><td><b>Tanda tangan rekonsiliasi</b></td><td>Tidak boleh ada baris <code>UNMATCHED</code> atau tanggal yang belum dimuat (<code>K58</code>); empat mata (<code>SOD-09</code>): penyiap ≠ penanda tangan (<code>SCR-32</code>, <code>FD-27</code>).</td></tr>
         <tr><td><span>6</span></td><td><i style="background:#9aa7b6"></i>Sistem (Bank)</td><td><b>Status PE → Reconciled</b> <small>(otomatis)</small></td><td>Seluruh PE terkait menjadi <code>Reconciled</code> dan checklist <code>CL-07</code> pada tutup buku otomatis lolos.</td></tr>
         <tr><td>–</td><td><i style="background:#9aa7b6"></i>Sistem (Bank)</td><td><b>Syarat CL-07 terpenuhi</b> <small>(selesai)</small></td><td>Periode PT siap ditutup di Kartu R2R.</td></tr>
       </tbody></table></div></section>
@@ -180,26 +181,26 @@ table.data td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertica
       <div class="k-atas">
         <section>
           <p class="k-label">Pengertian</p>
-          <p class="k-pengertian">Menangani dua <i>case</i> khas pengelolaan kas grup: (1) <b>Pemindahan Dana Antar-Project di Rekening Bersama (<code>SWL-15</code>, <code>SOP-22</code>)</b> ketika saldo satu project di rekening bersama mendekati/menjadi negatif (peringatan <code>ACC-WARN-001</code> / checklist <code>CL-08</code>), dipindahkan via akun perantara <b><code>1190</code></b>; dan (2) <b>Rekonsiliasi Penerimaan Unit Mandiri / Gym (<code>PT A1</code>, <code>DOC-23 §3.8</code>)</b>: data kasir Gym direkonsiliasi Finance HO dengan mutasi rekening PT Gym sebelum dibukukan Accounting HO (transaksi pribadi di lokasi Gym <b>bukan</b> pendapatan PT).</p>
+          <p class="k-pengertian">Menangani dua <i>case</i> khas pengelolaan kas grup: (1) <b>Pemindahan Dana Antar-Project di Rekening Bersama (<code>SWL-15</code>, <code>SOP-22</code>)</b> ketika saldo satu project di rekening bersama mendekati/menjadi negatif (peringatan <code>ACC-WARN-001</code> dan <code>ACC-WARN-002</code>, checklist <code>CL-08</code>), dipindahkan via akun perantara <b><code>1190</code></b>; dan (2) <b>Rekonsiliasi Penerimaan Unit Mandiri / Gym (<code>PT A1</code>, <code>DOC-23 §3.8</code>)</b>: data kasir Gym direkonsiliasi Finance HO dengan mutasi rekening PT Gym sebelum dibukukan Accounting HO (transaksi pribadi di lokasi Gym <b>bukan</b> pendapatan PT). Uang masuk penjualan unit properti tidak lewat kartu ini, lihat <a href="Kartu-Alur-Properti-Penjualan-Unit.html#kartu-c">Kartu Properti C</a>.</p>
           <div class="k-simbol"><p class="k-label">Simbol</p><div class="alur-legenda"><span><i class="lg-t"></i>Mulai / Selesai</span><span><i class="lg-n"></i>Langkah / proses</span><span><i class="lg-p"></i>Keputusan</span><span><i class="lg-o"></i>Otomatis sistem (GL)</span><span><i class="lg-a"></i>Urutan</span><span><i class="lg-b"></i>Klarifikasi unit</span></div></div>
         </section>
         <section>
           <p class="k-label">Bagian (lajur) &amp; peran</p>
           <div class="k-bagian">
             <div><i style="background:#a77bdc"></i><span><b>Unit / Admin Gym</b>Admin Gym · Project Finance (input penerimaan / pantau saldo)</span></div>
-            <div><i style="background:#e9c23d"></i><span><b>Finance HO / Trs</b><code>GROUP_TREASURY</code> &amp; Finance HO (cocokkan mutasi / pindah dana <code>1190</code>)</span></div>
+            <div><i style="background:#e9c23d"></i><span><b>Finance HO</b><code>GROUP_TREASURY</code> (cocokkan mutasi) · <code>ACCOUNTANT</code> (pindah dana <code>1190</code>, <code>K8</code>)</span></div>
             <div><i style="background:#f39a9a"></i><span><b>Accounting HO</b><code>ACCOUNTANT</code> (catat pembukuan PT Gym &amp; review <code>1190</code>)</span></div>
-            <div><i style="background:#9aa7b6"></i><span><b>Sistem (GL)</b>Peringatan <code>ACC-WARN-001</code>, jurnal <code>1190</code> &amp; pembukuan PT</span></div>
+            <div><i style="background:#9aa7b6"></i><span><b>Sistem (GL)</b>Peringatan saldo project, jurnal <code>1190</code> &amp; pembukuan PT</span></div>
           </div>
         </section>
       </div>
       <section class="k-diagram"><p class="k-label">Diagram alur</p><div class="alur-gulir"><div class="alur" style="--kol: 8;" id="alur-b"><svg class="panah" aria-hidden="true"></svg>
         <div class="lajur lj-ungu" style="grid-row:1"><span>Unit / Admin Gym</span></div>
-        <div class="lajur lj-kuning" style="grid-row:2"><span>Finance HO / Trs</span></div>
+        <div class="lajur lj-kuning" style="grid-row:2"><span>Finance HO</span></div>
         <div class="lajur lj-merah" style="grid-row:3"><span>Accounting HO</span></div>
         <div class="lajur lj-abu akhir" style="grid-row:4"><span>Sistem (GL)</span></div>
         <div class="n s" id="g0" style="grid-row:1;grid-column:2" data-ke="g1"><b>Mutasi kas unit / saldo project</b></div>
-        <div class="n p" id="g1" style="grid-row:1;grid-column:3" data-ke="g2:Penerimaan Gym;g5:Saldo project negatif"><i class="no">1</i><b>Jenis kasus kas?</b></div>
+        <div class="n p" id="g1" style="grid-row:1;grid-column:3" data-ke="g2:Penerimaan Gym;g5:Saldo project kurang"><i class="no">1</i><b>Jenis kasus kas?</b></div>
         <div class="n" id="g2" style="grid-row:2;grid-column:4" data-ke="g3"><i class="no">2</i><b>Cocokkan data Gym vs Bank</b></div>
         <div class="n p" id="g3" style="grid-row:2;grid-column:5" data-ke="g4:Ya (cocok);g2:Tidak (selisih):balik"><i class="no">3</i><b>Mutasi cocok?</b></div>
         <div class="n" id="g4" style="grid-row:3;grid-column:6" data-ke="g6"><i class="no">4</i><b>Catat buku PT Gym</b></div>
@@ -208,13 +209,13 @@ table.data td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertica
         <div class="n s" id="g7" style="grid-row:4;grid-column:8"><b>Kas PT &amp; Project sehat</b></div>
       </div></div></section>
       <section class="k-tabel"><p class="k-label">Langkah &amp; keterangan</p><div class="panel gulir ket-tabel"><table class="data"><thead><tr><th>No</th><th>Lajur</th><th>Langkah</th><th>Keterangan &amp; Dampak Akuntansi</th></tr></thead><tbody>
-        <tr><td>–</td><td><i style="background:#a77bdc"></i>Unit / Admin Gym</td><td><b>Mutasi kas unit / saldo project</b> <small>(mulai)</small></td><td>Laporan penerimaan harian sistem Gym atau peringatan saldo project negatif (<code>ACC-WARN-001</code>) di rekening bersama.</td></tr>
+        <tr><td>–</td><td><i style="background:#a77bdc"></i>Unit / Admin Gym</td><td><b>Mutasi kas unit / saldo project</b> <small>(mulai)</small></td><td>Laporan penerimaan harian sistem Gym atau peringatan saldo project di rekening bersama: di bawah batas (<code>ACC-WARN-001</code>) atau negatif (<code>ACC-WARN-002</code>).</td></tr>
         <tr><td><span>1</span></td><td><i style="background:#a77bdc"></i>Unit / Admin Gym</td><td><b>Jenis kasus kas?</b> <small>(keputusan)</small></td><td>Memilih jalur rekonsiliasi penerimaan unit mandiri (Gym) atau pemindahan saldo antar-project dalam 1 rekening bersama.</td></tr>
-        <tr><td><span>2</span></td><td><i style="background:#e9c23d"></i>Finance HO / Trs</td><td><b>Cocokkan data Gym vs Bank</b></td><td>Finance HO membandingkan data kasir sistem Gym terhadap mutasi rekening <b>PT A1 (GYM)</b> (<code>FIN-AS-81</code>). Transaksi pribadi di lokasi Gym dikecualikan (<code>FIN-AS-83</code>).</td></tr>
-        <tr><td><span>3</span></td><td><i style="background:#e9c23d"></i>Finance HO / Trs</td><td><b>Mutasi cocok?</b> <small>(keputusan)</small></td><td>Bila ada selisih/pengirim tak dikenal, diklarifikasi kembali ke Admin Gym/Sales.</td></tr>
-        <tr><td><span>4</span></td><td><i style="background:#f39a9a"></i>Accounting HO</td><td><b>Catat buku PT Gym</b></td><td>Accounting HO membukukan pendapatan terverifikasi ke buku terpisah PT A1 (GYM).</td></tr>
-        <tr><td><span>5</span></td><td><i style="background:#e9c23d"></i>Finance HO / Trs</td><td><b>Pindah dana antar-project</b></td><td>Finance (default Accountant, 17 Des 2026) memindahkan alokasi saldo kas dari project surplus ke project defisit pada rekening bersama yang sama (<code>SWL-15</code>, <code>SOP-22</code>).</td></tr>
-        <tr><td><span>6</span></td><td><i style="background:#9aa7b6"></i>Sistem (GL)</td><td><b>Post GL PT / Akun 1190</b> <small>(otomatis)</small></td><td><code>Pindah dana (1 rekening): Project Asal D 1190 · K 1112.nn | Project Tujuan D 1112.nn · K 1190</code><code>Penerimaan Gym: D 1112.nn (PT Gym) · K Pendapatan / 2120</code></td></tr>
+        <tr><td><span>2</span></td><td><i style="background:#e9c23d"></i>Finance HO</td><td><b>Cocokkan data Gym vs Bank</b></td><td>Finance HO membandingkan data kasir sistem Gym terhadap mutasi rekening <b>PT A1 (GYM)</b> (<code>FIN-AS-81</code>). Transaksi pribadi di lokasi Gym dikecualikan (<code>FIN-AS-83</code>).</td></tr>
+        <tr><td><span>3</span></td><td><i style="background:#e9c23d"></i>Finance HO</td><td><b>Mutasi cocok?</b> <small>(keputusan)</small></td><td>Bila ada selisih/pengirim tak dikenal, diklarifikasi kembali ke Admin Gym/Sales.</td></tr>
+        <tr><td><span>4</span></td><td><i style="background:#f39a9a"></i>Accounting HO</td><td><b>Catat buku PT Gym</b></td><td>Accounting HO membukukan pendapatan terverifikasi ke buku terpisah PT A1 (GYM). Cabang gym dibaca sebagai sub-project (<code>K27</code>). Stok gym tetap di sistem GFC sampai ringkasan kasir harian siap (<code>K43</code>).</td></tr>
+        <tr><td><span>5</span></td><td><i style="background:#e9c23d"></i>Finance HO</td><td><b>Pindah dana antar-project</b></td><td>Tugas departemen Finance, default role <code>ACCOUNTANT</code> (<code>K8</code>; pembagian role <b>Usulan</b>): memindahkan alokasi saldo kas dari project surplus ke project defisit pada rekening bersama yang sama (<code>SWL-15</code>, <code>SOP-22</code>). Tidak ada mutasi di rekening koran, jadi tidak perlu dicocokkan. Bentuk persetujuan manajemen kedua project <b>Perlu konfirmasi</b>.</td></tr>
+        <tr><td><span>6</span></td><td><i style="background:#9aa7b6"></i>Sistem (GL)</td><td><b>Post GL PT / Akun 1190</b> <small>(otomatis)</small></td><td><code>Pindah dana (1 rekening): Project Asal D 1190 · K 1112.nn | Project Tujuan D 1112.nn · K 1190</code><code>Penerimaan Gym: D 1112.nn (PT Gym) · K Pendapatan / 2123</code></td></tr>
         <tr><td>–</td><td><i style="background:#9aa7b6"></i>Sistem (GL)</td><td><b>Kas PT &amp; Project sehat</b> <small>(selesai)</small></td><td>Checklist saldo project (<code>CL-08</code>) terpenuhi &amp; laporan per entitas akurat.</td></tr>
       </tbody></table></div></section>
     </div>

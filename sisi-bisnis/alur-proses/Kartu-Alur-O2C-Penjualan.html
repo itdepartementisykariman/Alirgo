@@ -113,8 +113,11 @@ table.data td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertica
   <a href="Kartu-Alur-Inventory-Persediaan.html" style="background:#f0f2f6;color:#111a22;">Inventory</a>
   <a href="Kartu-Alur-R2R-Accounting.html" style="background:#f0f2f6;color:#111a22;">R2R</a>
   <a href="Kartu-Alur-Treasury-Kas-Bank.html" style="background:#f0f2f6;color:#111a22;">Treasury</a>
+  <a href="Kartu-Alur-Properti-Penjualan-Unit.html" style="background:#f0f2f6;color:#111a22;">Properti</a>
   <label><input type="checkbox" id="asli"> Ukuran asli (100%)</label>
 </nav>
+
+<p style="max-width:1100px;margin:18px auto 0;padding:10px 16px;border-radius:8px;background:#fff4dc;color:#6b4100;font-size:14px;line-height:1.5"><b>Setelah go-live (26 Des 2026, DOC-25 K35).</b> Penjualan barang (pesanan, surat jalan, kounter, retur) dibangun setelah 29 Maret 2027. Saat go-live yang berjalan adalah penjualan unit properti, serta faktur di Accounting (Kartu A langkah 6–7, tanpa surat jalan) dan penerimaan di Finance (langkah 8–10). Faktur jasa atau sewa tanpa Sales Order masih pertanyaan terbuka. Stok dan kasir gym tetap di sistem yang sekarang sampai ringkasan kasir harian siap (K43). Alur unit properti, termasuk uang mukanya, ada di <a href="Kartu-Alur-Properti-Penjualan-Unit.html">Kartu Alur Properti</a> (K30).</p>
 
 <main class="k-daftar">
 
@@ -124,23 +127,23 @@ table.data td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertica
     <header class="k-kepala">
       <p class="k-alis">ERP ISYKARIMAN GROUP · PENJUALAN RESMI END-TO-END (O2C)</p>
       <div class="k-judul"><div class="k-huruf">A</div><h1>Penjualan Resmi: Quotation → Sales Order → Delivery Note → Sales Invoice → PE → Bank</h1></div>
-      <div class="k-meta"><span class="tanda ok">TO-BE DITETAPKAN</span><span>Swimlane 6 peran · Acuan DOC-18 §5.1, DOC-22 §D.1 &amp; DOC-05 §6B.1</span></div>
+      <div class="k-meta"><span class="tanda ok">TO-BE DITETAPKAN</span><span class="tanda usul">SETELAH GO-LIVE · DOC-25 K35</span><span>Swimlane 6 peran · Acuan DOC-18 §5.1, DOC-22 §D.1 &amp; DOC-05 §6B.1</span></div>
     </header>
     <div class="k-isi">
       <div class="k-atas">
         <section>
           <p class="k-label">Pengertian</p>
-          <p class="k-pengertian">Alur utama penjualan barang dan jasa hingga dana masuk &amp; terekonsiliasi di rekening PT. Header dokumen wajib memuat <b>PT &amp; Project</b> (<code>BR-017</code>). Barang stok lewat <b>Delivery Note</b> yang memotong stok dan mengakui <b>HPP (`5120`)</b> atomik via `FD-17`; jasa/non-stok langsung dari SO ke `Sales Invoice`. <b>Urutan kirim dan bayar (17 Des 2026, DOC-25 K22):</b> barang boleh dikirim sebelum atau sesudah pembayaran. Uang yang masuk sebelum barang dikirim dicatat sebagai uang muka (Kartu B); faktur selalu terbit setelah barang dikirim. Akun pendapatan diambil otomatis dari `Item Default (PT)` (`FR-MD-003`).</p>
+          <p class="k-pengertian">Alur utama penjualan barang dan jasa hingga dana masuk &amp; terekonsiliasi di rekening PT. Header dokumen wajib memuat <b>PT &amp; Project</b> (<code>BR-017</code>). Barang stok lewat <b>Delivery Note</b> yang memotong stok dan mengakui <b>HPP (<code>5120</code>)</b> atomik via <code>FD-17</code>; jasa/non-stok langsung dari SO ke Sales Invoice. <b>Urutan kirim dan bayar (17 Des 2026, DOC-25 K22):</b> barang boleh dikirim sebelum atau sesudah pembayaran. Uang yang masuk sebelum barang dikirim dicatat sebagai uang muka (Kartu B); faktur selalu terbit setelah barang dikirim. Akun pendapatan diambil otomatis dari Item Default (PT) (<code>FR-MD-003</code>).</p>
           <div class="k-simbol"><p class="k-label">Simbol</p><div class="alur-legenda"><span><i class="lg-t"></i>Mulai / Selesai</span><span><i class="lg-n"></i>Langkah / proses</span><span><i class="lg-p"></i>Keputusan</span><span><i class="lg-o"></i>Otomatis sistem (FD-17)</span><span><i class="lg-a"></i>Urutan</span><span><i class="lg-b"></i>Ditolak / kembali</span></div></div>
         </section>
         <section>
           <p class="k-label">Bagian (lajur) &amp; peran</p>
           <div class="k-bagian">
             <div><i style="background:#a77bdc"></i><span><b>Sales</b><code>SALES_USER</code> · <code>SALES_MANAGER</code> (Quotation P1, SO)</span></div>
-            <div><i style="background:#8fc77a"></i><span><b>Approver</b><code>SALES_MANAGER</code> (<code>price.override</code>) · <code>APPROVER</code> (kredit)</span></div>
+            <div><i style="background:#8fc77a"></i><span><b>Approver</b><code>SALES_MANAGER</code> (<code>price.override</code>, sampai batas) · <code>BU_APPROVER</code> = DBO (di atas batas, kredit)</span></div>
             <div><i style="background:#3fb6e8"></i><span><b>Gudang</b><code>STOCK_USER</code> · <code>STOCK_MANAGER</code> (Delivery Note)</span></div>
             <div><i style="background:#f39a9a"></i><span><b>Accounting</b><code>ACCOUNTANT</code> (Sales Invoice <code>SCR-37</code>, piutang)</span></div>
-            <div><i style="background:#e9c23d"></i><span><b>Finance &amp; Trs</b>Finance HO (PE terima <code>SCR-39</code>) · <code>GROUP_TREASURY</code></span></div>
+            <div><i style="background:#e9c23d"></i><span><b>Finance HO</b><code>FINANCE_OFFICER</code> (PE terima <code>SCR-39</code>) · <code>GROUP_TREASURY</code> (rekonsiliasi, <code>K25</code>)</span></div>
             <div><i style="background:#9aa7b6"></i><span><b>Sistem (FD-17)</b>Buku stok, Auto-Post HPP, Piutang &amp; Kas/Bank</span></div>
           </div>
         </section>
@@ -150,7 +153,7 @@ table.data td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertica
         <div class="lajur lj-hijau" style="grid-row:2"><span>Approver</span></div>
         <div class="lajur lj-biru" style="grid-row:3"><span>Gudang</span></div>
         <div class="lajur lj-merah" style="grid-row:4"><span>Accounting</span></div>
-        <div class="lajur lj-kuning" style="grid-row:5"><span>Finance &amp; Trs</span></div>
+        <div class="lajur lj-kuning" style="grid-row:5"><span>Finance HO</span></div>
         <div class="lajur lj-abu akhir" style="grid-row:6"><span>Sistem (FD-17)</span></div>
         <div class="n s" id="o0" style="grid-row:1;grid-column:2" data-ke="o1"><b>Pesanan pelanggan</b></div>
         <div class="n" id="o1" style="grid-row:1;grid-column:3" data-ke="o2"><i class="no">1</i><b>Buat Sales Order</b></div>
@@ -168,15 +171,15 @@ table.data td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertica
       <section class="k-tabel"><p class="k-label">Langkah &amp; keterangan</p><div class="panel gulir ket-tabel"><table class="data"><thead><tr><th>No</th><th>Lajur</th><th>Langkah</th><th>Keterangan &amp; Dampak Akuntansi</th></tr></thead><tbody>
         <tr><td>–</td><td><i style="background:#a77bdc"></i>Sales</td><td><b>Pesanan pelanggan</b> <small>(mulai)</small></td><td>Dapat didahului <i>Quotation</i> (P1, <code>SCR-46</code>) atau langsung membuat Sales Order.</td></tr>
         <tr><td><span>1</span></td><td><i style="background:#a77bdc"></i>Sales</td><td><b>Buat Sales Order</b></td><td>Isi header <b>PT, Project, Gudang, Pelanggan, Price List</b>. Tidak membentuk jurnal GL.<em>SCR-47 · validasi OPS-VAL-015 &amp; OPS-VAL-028</em></td></tr>
-        <tr><td><span>2</span></td><td><i style="background:#8fc77a"></i>Approver</td><td><b>Harga &amp; kredit valid?</b> <small>(keputusan)</small></td><td>Harga di bawah price list wajib <code>price.override</code> (<code>OPS-SOD-06</code>); batas kredit terlampaui wajib <code>credit_limit.override</code> (<code>OPS-SOD-07</code>).</td></tr>
+        <tr><td><span>2</span></td><td><i style="background:#8fc77a"></i>Approver</td><td><b>Harga &amp; kredit valid?</b> <small>(keputusan)</small></td><td>Harga di bawah price list wajib <code>price.override</code>: Supervisor Lokasi sampai batas <code>CFG-SL08</code>, DBO di atasnya (<code>OPS-SOD-06</code>). Batas kredit terlampaui memunculkan peringatan; bila <code>CFG-SL03</code> disetel Blokir, wajib <code>credit_limit.override</code> dari DBO (<code>OPS-SOD-07</code>).</td></tr>
         <tr><td><span>3</span></td><td><i style="background:#a77bdc"></i>Sales</td><td><b>SO Submitted</b></td><td>Status <i>To Deliver and Bill</i>. Barang stok ke Gudang (DN); jasa/non-stok langsung ke Accounting (SI). Bila pelanggan membayar sebelum barang dikirim, uangnya dicatat sebagai uang muka lewat Kartu B, lalu alur lanjut ke DN.</td></tr>
         <tr><td><span>4</span></td><td><i style="background:#3fb6e8"></i>Gudang</td><td><b>Buat Delivery Note</b></td><td>Boleh parsial; stok tidak boleh negatif (<code>OPS-VAL-017</code>); qty ≤ sisa SO + toleransi <code>CFG-SL06</code>.<em>SCR-48</em></td></tr>
         <tr><td><span>5</span></td><td><i style="background:#9aa7b6"></i>Sistem (FD-17)</td><td><b>Stok keluar &amp; HPP</b> <small>(otomatis)</small></td><td>Buku stok berkurang &amp; HPP diakui atomik pada rate rata-rata bergerak.<code>D 5120 HPP · K 1150 Persediaan</code></td></tr>
         <tr><td><span>6</span></td><td><i style="background:#f39a9a"></i>Accounting</td><td><b>Terbitkan Sales Invoice</b></td><td>Milik Accounting (<code>D-OPS-07</code>); mewarisi PT, Project, dan qty dari DN/SO.<em>SCR-37 · DN wajib untuk barang stok (CFG-SL02), juga bila pelanggan sudah membayar</em></td></tr>
         <tr><td><span>7</span></td><td><i style="background:#9aa7b6"></i>Sistem (FD-17)</td><td><b>Posting GL Piutang</b> <small>(otomatis)</small></td><td>Piutang, pendapatan (Item Default), &amp; PPN Keluaran (<code>CFG-P07</code>) tercatat.<code>D 1120 Piutang · K 4130/4110 Pendapatan · K 2130 PPN Keluaran</code></td></tr>
-        <tr><td><span>8</span></td><td><i style="background:#e9c23d"></i>Finance &amp; Trs</td><td><b>Catat PE penerimaan</b></td><td>Pembayaran pelanggan (boleh bertahap, alokasi ≤ outstanding <code>OPS-VAL-038</code>), approval <code>FD-09</code>. Uang muka yang sudah diterima dialokasikan lebih dulu; sisanya melunasi piutang.<em>SCR-39 · rekening milik PT &amp; terdaftar untuk Project</em></td></tr>
+        <tr><td><span>8</span></td><td><i style="background:#e9c23d"></i>Finance HO</td><td><b>Catat PE penerimaan</b></td><td>Pembayaran pelanggan (boleh bertahap, alokasi ≤ outstanding <code>OPS-VAL-038</code>), approval <code>FD-09</code>. Uang muka yang sudah diterima dialokasikan lebih dulu; sisanya melunasi piutang.<em>SCR-39 · rekening milik PT &amp; terdaftar untuk Project</em></td></tr>
         <tr><td><span>9</span></td><td><i style="background:#9aa7b6"></i>Sistem (FD-17)</td><td><b>Posting GL Kas/Bank</b> <small>(otomatis)</small></td><td>Saldo bank bertambah &amp; piutang berkurang; status PE: <i>Unreconciled</i>.<code>D 1112.nn Bank · K 1120 Piutang Usaha</code></td></tr>
-        <tr><td><span>10</span></td><td><i style="background:#e9c23d"></i>Finance &amp; Trs</td><td><b>Rekonsiliasi bank</b></td><td><code>GROUP_TREASURY</code> mencocokkan ke rekening koran (<code>SOD-09</code>) hingga PE → <i>Reconciled</i>.</td></tr>
+        <tr><td><span>10</span></td><td><i style="background:#e9c23d"></i>Finance HO</td><td><b>Rekonsiliasi bank</b></td><td>Finance HO, lewat role <code>GROUP_TREASURY</code> (<code>K25</code>), mencocokkan ke rekening koran. Penyiap dan penanda tangan orang berbeda (<code>SOD-09</code>), hingga PE → <i>Reconciled</i>.</td></tr>
         <tr><td>–</td><td><i style="background:#9aa7b6"></i>Sistem (FD-17)</td><td><b>Piutang lunas &amp; GL</b> <small>(selesai)</small></td><td>Masuk ke laporan Laba Kotor per barang/project &amp; Laporan Keuangan.</td></tr>
       </tbody></table></div></section>
     </div>
@@ -188,24 +191,24 @@ table.data td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertica
 <div class="k-bingkai" id="kartu-b">
   <div class="kartu">
     <header class="k-kepala">
-      <p class="k-alis">ERP ISYKARIMAN GROUP · JALUR PENDEK KOUNTER &amp; DEPOSIT / UANG MUKA (P1 / DOC-23)</p>
-      <div class="k-judul"><div class="k-huruf">B</div><h1>Penjualan Kounter (SI Update Stok) &amp; Uang Muka / Deposit Pelanggan (2120)</h1></div>
-      <div class="k-meta"><span class="tanda usul">FASE P1 &amp; USULAN DOC-23</span><span>Swimlane 4 peran · Acuan DOC-18 §2.2, §8 (CFG-SL07, FR-SL-006) &amp; DOC-23 §3.1 (PPJB / Booking Fee)</span></div>
+      <p class="k-alis">ERP ISYKARIMAN GROUP · JALUR PENDEK KOUNTER &amp; DEPOSIT / UANG MUKA (P1)</p>
+      <div class="k-judul"><div class="k-huruf">B</div><h1>Penjualan Kounter (SI Update Stok) &amp; Uang Muka / Deposit Pelanggan (2123)</h1></div>
+      <div class="k-meta"><span class="tanda usul">FASE P1</span><span class="tanda usul">PENJUALAN BARANG SETELAH GO-LIVE · K35</span><span>Swimlane 4 peran · Acuan DOC-18 §2.2, §8 (CFG-SL07, FR-SL-006)</span></div>
     </header>
     <div class="k-isi">
       <div class="k-atas">
         <section>
           <p class="k-label">Pengertian</p>
-          <p class="k-pengertian">Mencakup dua <i>case</i> khusus di luar penjualan tempo standar: (1) <b>Penjualan Kounter / Tunai (<code>CFG-SL07</code>)</b> di mana <code>Sales Invoice</code> langsung memotong stok &amp; membentuk HPP dalam 1 voucher tanpa DN terpisah; dan (2) <b>Uang Muka / Booking Fee / Deposit Pelanggan (<code>2120</code>)</b> untuk setiap uang yang masuk sebelum barang dikirim (sebagian atau penuh) atau sebelum <b>PPJB ditandatangani</b> (<code>DOC-23 §3.1</code>, <code>OQ-FIN-07</code>), yang baru diakui sebagai pendapatan dan dialokasikan saat <code>SI</code> terbit. <b>Saat go-live</b> cabang uang muka belum ada di Payment Entry (P1) dan dicatat lewat voucher jurnal (DOC-25 K24).</p>
+          <p class="k-pengertian">Mencakup dua <i>case</i> khusus di luar penjualan tempo standar: (1) <b>Penjualan Kounter / Tunai (<code>CFG-SL07</code>)</b> di mana <code>Sales Invoice</code> langsung memotong stok &amp; membentuk HPP dalam 1 voucher tanpa DN terpisah; dan (2) <b>Uang Muka / Deposit Pelanggan (<code>2123</code>)</b> untuk setiap uang yang masuk sebelum barang dikirim (sebagian atau penuh), yang baru diakui sebagai pendapatan dan dialokasikan saat <code>SI</code> terbit. <b>Tidak ada di go-live:</b> penjualan barang seluruhnya dibangun setelahnya (K35), termasuk uang muka lewat Payment Entry (<code>FR-SL-006</code>, K24). <b>Unit properti punya jalur sendiri dan ikut go-live (K30):</b> uangnya diperiksa Finance proyek dan dicatat lewat Payment Entry, lihat <a href="Kartu-Alur-Properti-Penjualan-Unit.html#kartu-c">Kartu Properti C</a>.</p>
           <div class="k-simbol"><p class="k-label">Simbol</p><div class="alur-legenda"><span><i class="lg-t"></i>Mulai / Selesai</span><span><i class="lg-n"></i>Langkah / proses</span><span><i class="lg-p"></i>Keputusan</span><span><i class="lg-o"></i>Otomatis sistem (FD-17)</span><span><i class="lg-a"></i>Urutan</span></div></div>
         </section>
         <section>
           <p class="k-label">Bagian (lajur) &amp; peran</p>
           <div class="k-bagian">
             <div><i style="background:#a77bdc"></i><span><b>Sales / Kounter</b><code>SALES_USER</code> / Admin Sales (terima pesanan / kounter)</span></div>
-            <div><i style="background:#e9c23d"></i><span><b>Finance</b>Finance HO (terima transfer DP/Booking Fee, terbit kuitansi)</span></div>
+            <div><i style="background:#e9c23d"></i><span><b>Finance</b>Finance HO (terima transfer DP, terbit kuitansi)</span></div>
             <div><i style="background:#f39a9a"></i><span><b>Accounting</b><code>ACCOUNTANT</code> (SI Update Stok / alokasi DP ke pendapatan)</span></div>
-            <div><i style="background:#9aa7b6"></i><span><b>Sistem (FD-17)</b>Auto-Post titipan <code>2120</code>, HPP + Piutang 1 voucher, alokasi DP</span></div>
+            <div><i style="background:#9aa7b6"></i><span><b>Sistem (FD-17)</b>Auto-Post titipan <code>2123</code>, HPP + Piutang 1 voucher, alokasi DP</span></div>
           </div>
         </section>
       </div>
@@ -215,26 +218,26 @@ table.data td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertica
         <div class="lajur lj-merah" style="grid-row:3"><span>Accounting</span></div>
         <div class="lajur lj-abu akhir" style="grid-row:4"><span>Sistem (FD-17)</span></div>
         <div class="n s" id="k0" style="grid-row:1;grid-column:2" data-ke="k1"><b>Transaksi kounter / DP</b></div>
-        <div class="n p" id="k1" style="grid-row:1;grid-column:3" data-ke="k2:Uang muka / PPJB;k5:Kounter (langsung)"><i class="no">1</i><b>Jenis transaksi?</b></div>
+        <div class="n p" id="k1" style="grid-row:1;grid-column:3" data-ke="k2:Uang muka;k5:Kounter (langsung)"><i class="no">1</i><b>Jenis transaksi?</b></div>
         <div class="n" id="k2" style="grid-row:2;grid-column:4" data-ke="k3"><i class="no">2</i><b>Terima DP &amp; kuitansi</b></div>
-        <div class="n o" id="k3" style="grid-row:4;grid-column:4" data-ke="k4"><i class="no">3</i><b>Catat Titipan (2120)</b></div>
+        <div class="n o" id="k3" style="grid-row:4;grid-column:4" data-ke="k4"><i class="no">3</i><b>Catat Titipan (2123)</b></div>
         <div class="n" id="k4" style="grid-row:3;grid-column:6" data-ke="k6"><i class="no">4</i><b>Terbit SI &amp; alokasi DP</b></div>
         <div class="n" id="k5" style="grid-row:3;grid-column:5" data-ke="k6"><i class="no">5</i><b>SI Update Stok (1 langkah)</b></div>
         <div class="n o" id="k6" style="grid-row:4;grid-column:7" data-ke="k7"><i class="no">6</i><b>Post GL Gabungan / Alokasi</b></div>
         <div class="n s" id="k7" style="grid-row:4;grid-column:8"><b>Pendapatan &amp; stok tercatat</b></div>
       </div></div></section>
       <section class="k-tabel"><p class="k-label">Langkah &amp; keterangan</p><div class="panel gulir ket-tabel"><table class="data"><thead><tr><th>No</th><th>Lajur</th><th>Langkah</th><th>Keterangan &amp; Dampak Akuntansi</th></tr></thead><tbody>
-        <tr><td>–</td><td><i style="background:#a77bdc"></i>Sales / Kounter</td><td><b>Transaksi kounter / DP</b> <small>(mulai)</small></td><td>Pelanggan membeli langsung di kounter atau membayar booking fee / DP sebelum penyerahan/PPJB.</td></tr>
-        <tr><td><span>1</span></td><td><i style="background:#a77bdc"></i>Sales / Kounter</td><td><b>Jenis transaksi?</b> <small>(keputusan)</small></td><td>Cabang <b>Uang muka / PPJB</b> masuk ke titipan <code>2120</code> dulu; cabang <b>Kounter</b> langsung membuat SI dengan <i>update stock</i> (<code>CFG-SL07</code>).</td></tr>
+        <tr><td>–</td><td><i style="background:#a77bdc"></i>Sales / Kounter</td><td><b>Transaksi kounter / DP</b> <small>(mulai)</small></td><td>Pelanggan membeli langsung di kounter atau membayar DP sebelum barang dikirim.</td></tr>
+        <tr><td><span>1</span></td><td><i style="background:#a77bdc"></i>Sales / Kounter</td><td><b>Jenis transaksi?</b> <small>(keputusan)</small></td><td>Cabang <b>Uang muka</b> masuk ke titipan <code>2123</code> dulu; cabang <b>Kounter</b> langsung membuat SI dengan <i>update stock</i> (<code>CFG-SL07</code>).</td></tr>
         <tr><td><span>2</span></td><td><i style="background:#e9c23d"></i>Finance</td><td><b>Terima DP &amp; kuitansi</b></td><td>Finance memverifikasi bukti transfer &amp; mutasi bank, mencatat Payment Entry uang muka (<code>FR-SL-006</code>), dan menerbitkan kuitansi.</td></tr>
-        <tr><td><span>3</span></td><td><i style="background:#9aa7b6"></i>Sistem (FD-17)</td><td><b>Catat Titipan (2120)</b> <small>(otomatis)</small></td><td>Dana belum diakui sebagai pendapatan (menunggu serah terima / tanda tangan PPJB, <code>OQ-FIN-07</code>).Untuk PT berstatus PKP, PPN dicatat saat uang diterima (DOC-25 K22). Properti: 2121 sebelum PPJB, 2122 setelah PPJB (kode usulan).<code>D 1112.nn Bank · K 2120 Uang Muka Pelanggan · K 2130 PPN (PT PKP)</code></td></tr>
-        <tr><td><span>4</span></td><td><i style="background:#f39a9a"></i>Accounting</td><td><b>Terbit SI &amp; alokasi DP</b></td><td>Setelah syarat pengakuan terpenuhi (barang dikirim / PPJB sah), Accounting menerbitkan SI dan mengalokasikan saldo DP <code>2120</code>.</td></tr>
-        <tr><td><span>5</span></td><td><i style="background:#f39a9a"></i>Accounting</td><td><b>SI Update Stok (1 langkah)</b></td><td>Khusus penjualan kounter (P1, <code>CFG-SL07</code>): SI langsung memotong stok di gudang tanpa DN terpisah.</td></tr>
-        <tr><td><span>6</span></td><td><i style="background:#9aa7b6"></i>Sistem (FD-17)</td><td><b>Post GL Gabungan / Alokasi</b> <small>(otomatis)</small></td><td><code>Kounter (1 voucher): D 1120 · K 4130 · K 2130 + D 5120 · K 1150</code><code>Alokasi DP: D 2120 Uang Muka · D 2130 PPN (PT PKP) · K 1120 Piutang Usaha</code></td></tr>
+        <tr><td><span>3</span></td><td><i style="background:#9aa7b6"></i>Sistem (FD-17)</td><td><b>Catat Titipan (2123)</b> <small>(otomatis)</small></td><td>Dana belum diakui sebagai pendapatan sampai barang dikirim. Untuk PT berstatus PKP, PPN dicatat saat uang diterima (DOC-25 K22).<code>D 1112.nn Bank · K 2123 Uang Muka Pelanggan · K 2130 PPN (PT PKP)</code></td></tr>
+        <tr><td><span>4</span></td><td><i style="background:#f39a9a"></i>Accounting</td><td><b>Terbit SI &amp; alokasi DP</b></td><td>Setelah syarat pengakuan terpenuhi (barang dikirim), Accounting menerbitkan SI dan mengalokasikan saldo DP <code>2123</code>.</td></tr>
+        <tr><td><span>5</span></td><td><i style="background:#f39a9a"></i>Accounting</td><td><b>SI Update Stok (1 langkah)</b></td><td>Khusus penjualan kounter (P1, <code>CFG-SL07</code>): SI langsung memotong stok di gudang tanpa DN terpisah. Untuk PT Gym baru dinyalakan saat stok gym pindah dari sistem GFC (<code>K43</code>).</td></tr>
+        <tr><td><span>6</span></td><td><i style="background:#9aa7b6"></i>Sistem (FD-17)</td><td><b>Post GL Gabungan / Alokasi</b> <small>(otomatis)</small></td><td><code>Kounter (1 voucher): D 1120 · K 4130 · K 2130 + D 5120 · K 1150</code><code>Alokasi DP: D 2123 Uang Muka · D 2130 PPN (PT PKP) · K 1120 Piutang Usaha</code></td></tr>
         <tr><td>–</td><td><i style="background:#9aa7b6"></i>Sistem (FD-17)</td><td><b>Pendapatan &amp; stok tercatat</b> <small>(selesai)</small></td><td>Bila masih ada sisa piutang setelah alokasi DP, dilunasi lewat PE (Kartu A Langkah 8–10).</td></tr>
       </tbody></table></div></section>
     </div>
-    <footer class="k-kaki"><span>ERP Isykariman Group · Penjualan Kounter &amp; Uang Muka Pelanggan</span><span>Pemicu pengakuan pendapatan PPJB mengikuti keputusan OQ-FIN-07</span></footer>
+    <footer class="k-kaki"><span>ERP Isykariman Group · Penjualan Kounter &amp; Uang Muka Pelanggan</span><span>Uang muka unit properti ada di Kartu Properti C</span></footer>
   </div>
 </div>
 
@@ -244,7 +247,7 @@ table.data td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertica
     <header class="k-kepala">
       <p class="k-alis">ERP ISYKARIMAN GROUP · RETUR PENJUALAN &amp; CREDIT NOTE</p>
       <div class="k-judul"><div class="k-huruf">C</div><h1>Retur Penjualan: DN Retur (Gudang Asal / DAMAGED) → Credit Note (SI Retur) → Refund</h1></div>
-      <div class="k-meta"><span class="tanda ok">TO-BE DITETAPKAN</span><span>Swimlane 5 peran · Acuan DOC-18 §5.2 &amp; §8 (OPS-VAL-034)</span></div>
+      <div class="k-meta"><span class="tanda ok">TO-BE DITETAPKAN</span><span class="tanda usul">SETELAH GO-LIVE · DOC-25 K35</span><span>Swimlane 5 peran · Acuan DOC-18 §5.2 &amp; §8 (OPS-VAL-034)</span></div>
     </header>
     <div class="k-isi">
       <div class="k-atas">
@@ -256,16 +259,16 @@ table.data td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertica
         <section>
           <p class="k-label">Bagian (lajur) &amp; peran</p>
           <div class="k-bagian">
-            <div><i style="background:#a77bdc"></i><span><b>Sales Manager</b><code>SALES_MANAGER</code> (<code>sales_return.submit</code>)</span></div>
+            <div><i style="background:#a77bdc"></i><span><b>Supervisor Lokasi</b>(Sales Manager) <code>SALES_MANAGER</code> (<code>sales_return.submit</code>)</span></div>
             <div><i style="background:#3fb6e8"></i><span><b>Gudang</b><code>STOCK_USER</code> (cek kondisi barang: Layak Jual vs <code>DAMAGED</code>)</span></div>
             <div><i style="background:#f39a9a"></i><span><b>Accounting</b><code>ACCOUNTANT</code> (terbitkan Credit Note / SI Retur)</span></div>
             <div><i style="background:#e9c23d"></i><span><b>Finance</b>Finance HO (Refund lewat PE bila SI asal sudah lunas)</span></div>
-            <div><i style="background:#9aa7b6"></i><span><b>Sistem (FD-17)</b>Auto-Post balik HPP (`D 1150 · K 5120`) &amp; Credit Note</span></div>
+            <div><i style="background:#9aa7b6"></i><span><b>Sistem (FD-17)</b>Auto-Post balik HPP (<code>D 1150 · K 5120</code>) &amp; Credit Note</span></div>
           </div>
         </section>
       </div>
       <section class="k-diagram"><p class="k-label">Diagram alur</p><div class="alur-gulir"><div class="alur" style="--kol: 10;" id="alur-c"><svg class="panah" aria-hidden="true"></svg>
-        <div class="lajur lj-ungu" style="grid-row:1"><span>Sales Manager</span></div>
+        <div class="lajur lj-ungu" style="grid-row:1"><span>Supervisor Lokasi</span></div>
         <div class="lajur lj-biru" style="grid-row:2"><span>Gudang</span></div>
         <div class="lajur lj-merah" style="grid-row:3"><span>Accounting</span></div>
         <div class="lajur lj-kuning" style="grid-row:4"><span>Finance</span></div>
@@ -283,7 +286,7 @@ table.data td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertica
         <div class="n s" id="s7" style="grid-row:4;grid-column:11"><b>Retur penjualan selesai</b></div>
       </div></div></section>
       <section class="k-tabel"><p class="k-label">Langkah &amp; keterangan</p><div class="panel gulir ket-tabel"><table class="data"><thead><tr><th>No</th><th>Lajur</th><th>Langkah</th><th>Keterangan &amp; Dampak Akuntansi</th></tr></thead><tbody>
-        <tr><td>–</td><td><i style="background:#a77bdc"></i>Sales Manager</td><td><b>Pelanggan retur barang</b> <small>(mulai)</small></td><td>Disetujui pemegang izin sensitif <code>sales_return.submit</code>.</td></tr>
+        <tr><td>–</td><td><i style="background:#a77bdc"></i>Supervisor Lokasi</td><td><b>Pelanggan retur barang</b> <small>(mulai)</small></td><td>Disetujui pemegang izin sensitif <code>sales_return.submit</code>.</td></tr>
         <tr><td><span>1</span></td><td><i style="background:#3fb6e8"></i>Gudang</td><td><b>Buat DN Retur (cek kondisi)</b></td><td>Merujuk DN asal; validasi qty retur ≤ qty asal (<code>OPS-VAL-034</code>). Layak jual → gudang asal; Rusak → gudang tipe <code>DAMAGED</code>.</td></tr>
         <tr><td><span>2</span></td><td><i style="background:#9aa7b6"></i>Sistem (FD-17)</td><td><b>Stok masuk &amp; balik HPP</b> <small>(otomatis)</small></td><td>Stok kembali bertambah pada <b>rate keluar DN asal</b> (Project DN asal).<code>D 1150 Persediaan · K 5120 HPP</code></td></tr>
         <tr><td><span>3</span></td><td><i style="background:#f39a9a"></i>Accounting</td><td><b>SI asal sudah terbit?</b> <small>(keputusan)</small></td><td>Jika SI belum terbit, sisa qty DN yang akan ditagih otomatis berkurang tanpa Credit Note.</td></tr>

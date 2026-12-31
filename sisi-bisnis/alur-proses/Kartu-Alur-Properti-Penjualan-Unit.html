@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kartu Alur ERP Isykariman — Penjualan Unit Properti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg: #f7f8fa; --panel: #ffffff; --panel-2: #f0f2f6; --line: #e2e5eb; --line-strong: #c3c9d5;
+  --fg: #111a22; --muted: #5a6470; --faint: #848d99; --accent: #1557c0; --accent-soft: #e7effc;
+  --edge: #9aa2b3; --g-fase2_stok: #15803d;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  --sw-proses: #dff3fd; --sw-proses-garis: #2f6fb3;
+  --sw-putus: #fff1b8; --sw-putus-garis: #a2790d;
+  --sw-ujung: #fbe3d6; --sw-ujung-garis: #c2531a;
+  --sw-oto: #e3f6e8; --sw-oto-garis: #2f8a4c;
+  --lj-ungu: #a77bdc; --lj-hijau: #8fc77a; --lj-biru-tua: #6d8ce8; --lj-oranye: #f59a23;
+  --lj-biru: #3fb6e8; --lj-merah: #f39a9a; --lj-kuning: #e9c23d; --lj-abu: #9aa7b6;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #e6ebf2; color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.6; }
+code { font-family: var(--font-mono); font-size: 0.86em; background: var(--panel-2); padding: 1px 5px; border-radius: 4px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+.gulir { overflow-x: auto; }
+table.data { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.data th { text-align: left; font-weight: 600; color: var(--muted); font-size: 11px; text-transform: uppercase; padding: 9px 10px; border-bottom: 1px solid var(--line); background: var(--panel-2); }
+table.data td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.alur-legenda { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0 0 8px; font-size: 13px; color: var(--muted); }
+.alur-legenda span { display: inline-flex; align-items: center; gap: 7px; }
+.alur-legenda i { width: 24px; height: 14px; border: 1.5px solid var(--sw-proses-garis); background: var(--sw-proses); display: inline-block; }
+.alur-legenda .lg-t { border-color: var(--sw-ujung-garis); background: var(--sw-ujung); border-radius: 999px; }
+.alur-legenda .lg-p { width: 16px; height: 16px; margin-inline: 4px; border-color: var(--sw-putus-garis); background: var(--sw-putus); transform: rotate(45deg); }
+.alur-legenda .lg-o { border: 1.5px dashed var(--sw-oto-garis); background: var(--sw-oto); }
+.alur-legenda .lg-a { width: 26px; height: 0; border: 0; border-top: 2px solid var(--edge); background: none; }
+.alur-legenda .lg-b { width: 26px; height: 0; border: 0; border-top: 2px dashed #d97706; background: none; }
+.tanda { font: 600 11px var(--font-mono); letter-spacing: 0.04em; padding: 2px 9px; border-radius: 999px; }
+.tanda.ok { color: var(--g-fase2_stok); background: color-mix(in srgb, var(--g-fase2_stok) 12%, transparent); }
+.tanda.usul { color: var(--accent); background: var(--accent-soft); }
+.alur-gulir { overflow: visible; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--panel); width: max-content; }
+.alur { position: relative; display: grid; grid-template-columns: 46px repeat(var(--kol), minmax(156px, 1fr)); column-gap: 44px; row-gap: 0; min-width: calc(46px + var(--kol) * 200px); padding: 0 24px 0 0; width: max-content; }
+.alur .lajur { --w: var(--lj-abu); grid-column: 1 / -1; position: relative; min-height: 118px; border-bottom: 1px solid var(--line-strong); background: linear-gradient(to right, var(--w) 46px, var(--line-strong) 46px 47px, transparent 47px); }
+.alur .lajur.akhir { border-bottom: 0; }
+.alur .lajur > span { position: absolute; left: 0; top: 0; bottom: 0; width: 46px; display: flex; align-items: center; justify-content: center; writing-mode: vertical-rl; transform: rotate(180deg); font-size: 13px; font-weight: 700; color: #1b2128; white-space: normal; text-align: center; line-height: 1.15; padding-block: 8px; }
+.alur .lj-ungu { --w: var(--lj-ungu); } .alur .lj-hijau { --w: var(--lj-hijau); } .alur .lj-biru { --w: var(--lj-biru); }
+.alur .lj-biru-tua { --w: var(--lj-biru-tua); } .alur .lj-merah { --w: var(--lj-merah); } .alur .lj-kuning { --w: var(--lj-kuning); } .alur .lj-abu { --w: var(--lj-abu); }
+.alur .n { position: relative; z-index: 2; align-self: center; justify-self: stretch; margin-block: 16px; padding: 10px 12px; border: 1.5px solid var(--sw-proses-garis); border-radius: 2px; background: var(--sw-proses); font-size: 11.5px; line-height: 1.4; color: var(--muted); text-align: center; display: flex; flex-direction: column; justify-content: center; min-height: 58px; }
+.alur .n b { display: block; color: var(--fg); font-size: 12.6px; font-weight: 600; margin: 0; line-height: 1.3; }
+.alur .n.p { min-height: 104px; padding: 22px 26px; border: 0; background: none; font-size: 10.8px; line-height: 1.3; }
+.alur .n.p::before, .alur .n.p::after { content: ''; position: absolute; z-index: -1; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.alur .n.p::before { inset: 0; background: var(--sw-putus-garis); }
+.alur .n.p::after { inset: 2.2px 3px; background: var(--sw-putus); }
+.alur .n.p b { font-size: 11.8px; }
+.alur .n.s { border-color: var(--sw-ujung-garis); background: var(--sw-ujung); border-radius: 999px; padding: 12px 18px; }
+.alur .n.o { border-style: dashed; border-color: var(--sw-oto-garis); background: var(--sw-oto); }
+.alur .n .no { position: absolute; top: -9px; left: -9px; width: 20px; height: 20px; border-radius: 50%; background: var(--fg); color: var(--panel); font: 700 10.5px/20px var(--font-mono); font-style: normal; text-align: center; z-index: 3; }
+.alur .n.p .no { top: 8px; left: 16px; }
+.alur svg.panah { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; overflow: visible; }
+.alur svg.panah path { fill: none; stroke: var(--edge); stroke-width: 1.7; stroke-linejoin: miter; }
+.alur svg.panah path.balik { stroke: #d97706; stroke-dasharray: 5 4; }
+.alur svg.panah text { font: 600 10.5px var(--font-body); fill: var(--muted); paint-order: stroke; stroke: var(--panel); stroke-width: 4px; }
+.alur svg.panah text.balik { fill: #b45309; }
+.ket-tabel { margin: 0; }
+.ket-tabel td:first-child { width: 42px; text-align: center; font: 700 12px var(--font-mono); }
+.ket-tabel td:first-child span { display: inline-block; min-width: 21px; height: 21px; line-height: 21px; border-radius: 50%; background: var(--fg); color: var(--panel); }
+.ket-tabel td:nth-child(2) { white-space: nowrap; }
+.ket-tabel td:nth-child(2) i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 6px; }
+.ket-tabel td { vertical-align: top; font-size: 13.5px; }
+.ket-tabel code { display: inline-block; margin: 3px 6px 0 0; font-size: 11.5px; }
+.ket-tabel em { display: block; font-style: normal; font: 500 11px var(--font-mono); color: var(--faint); margin-top: 3px; }
+.kartu { background: #fff; border-radius: 28px; overflow: hidden; box-shadow: 0 18px 50px rgba(17,26,34,.16), 0 2px 6px rgba(17,26,34,.08); font-family: var(--font-body); color: var(--fg); }
+.k-kepala { position: relative; padding: 40px 48px 36px; color: #fff; background: linear-gradient(120deg, #123f8c 0%, #1557c0 48%, #0f766e 100%); }
+.k-kepala::after { content: ''; position: absolute; right: -80px; top: -120px; width: 420px; height: 420px; border-radius: 50%; background: rgba(255,255,255,.07); }
+.k-kepala .k-alis { color: rgba(255,255,255,.85); font: 600 14px var(--font-mono); letter-spacing: .12em; text-transform: uppercase; margin: 0 0 14px; }
+.k-judul { display: flex; align-items: center; gap: 20px; margin: 0; }
+.k-huruf { flex: none; width: 66px; height: 66px; border-radius: 18px; background: rgba(255,255,255,.16); border: 1.5px solid rgba(255,255,255,.35); display: grid; place-items: center; font: 700 34px var(--font-body); }
+.k-judul h1 { margin: 0; font-size: 31px; line-height: 1.2; font-weight: 700; color: #fff; }
+.k-meta { display: flex; gap: 12px; align-items: center; margin-top: 18px; font-size: 14px; opacity: .95; }
+.k-meta .tanda { background: #fff !important; font-size: 12.5px; padding: 4px 12px; }
+.k-isi { padding: 34px 48px 40px; }
+.k-label { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font: 700 13px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: #1557c0; }
+.k-label::after { content: ''; flex: 1; height: 1px; background: #dde3ec; }
+.k-atas { display: grid; grid-template-columns: 1.25fr 1fr; gap: 36px; margin-bottom: 34px; }
+.k-pengertian { font-size: 15px; line-height: 1.7; color: #2b3540; margin: 0; }
+.k-bagian { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.k-bagian div { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 12px; background: #f4f6fa; border: 1px solid #e3e8ef; font-size: 13px; line-height: 1.4; color: #5a6470; }
+.k-bagian i { flex: none; width: 14px; height: 38px; border-radius: 4px; }
+.k-bagian b { display: block; color: #111a22; font-size: 14px; }
+.k-simbol { margin-top: 18px; }
+.k-diagram { margin-bottom: 34px; }
+.k-kaki { display: flex; justify-content: space-between; padding: 18px 48px; background: #f4f6fa; border-top: 1px solid #e3e8ef; font-size: 13px; color: #848d99; }
+.k-navbar { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; padding: 12px 24px; background: rgba(255,255,255,.94); backdrop-filter: blur(8px); border-bottom: 1px solid #dde3ec; font-size: 14px; }
+.k-navbar b { margin-right: 8px; }
+.k-navbar a { color: #1557c0; text-decoration: none; padding: 5px 12px; border-radius: 999px; background: #e7effc; font-weight: 600; }
+.k-navbar label { margin-left: auto; display: inline-flex; gap: 6px; align-items: center; color: #5a6470; cursor: pointer; }
+.k-daftar { display: flex; flex-direction: column; align-items: safe center; gap: 48px; padding: 36px 20px 60px; }
+.k-bingkai { scroll-margin-top: 70px; }
+.k-bingkai .kartu { transform-origin: top left; }
+@media print { body { background: #fff; } .k-navbar { display: none; } .k-daftar { padding: 0; gap: 0; } .k-bingkai { break-after: page; } .kartu { box-shadow: none; } }
+</style>
+</head>
+<body>
+
+<nav class="k-navbar">
+  <b>Properti · Penjualan Unit</b>
+  <a href="#kartu-a">A · Alur Utama</a>
+  <a href="#kartu-b">B · Keep &amp; Booking</a>
+  <a href="#kartu-c">C · Uang Masuk</a>
+  <a href="#kartu-d">D · Pembatalan</a>
+  <a href="#kartu-e">E · Ubah Harga</a>
+  <span style="color:#c3c9d5">|</span>
+  <a href="Kartu-Alur-P2P-MR-to-Accounting.html" style="background:#f0f2f6;color:#111a22;">P2P</a>
+  <a href="Kartu-Alur-O2C-Penjualan.html" style="background:#f0f2f6;color:#111a22;">O2C</a>
+  <a href="Kartu-Alur-Inventory-Persediaan.html" style="background:#f0f2f6;color:#111a22;">Inventory</a>
+  <a href="Kartu-Alur-R2R-Accounting.html" style="background:#f0f2f6;color:#111a22;">R2R</a>
+  <a href="Kartu-Alur-Treasury-Kas-Bank.html" style="background:#f0f2f6;color:#111a22;">Treasury</a>
+  <label><input type="checkbox" id="asli"> Ukuran asli (100%)</label>
+</nav>
+
+<p style="max-width:1100px;margin:18px auto 0;padding:10px 16px;border-radius:8px;background:#fff4dc;color:#6b4100;font-size:14px;line-height:1.5"><b>Status per 31 Des 2026.</b> Alur dan penyetujunya sudah diputuskan (DOC-25 K19, K30–K40, K50, K53, K54, K56, K82, K83), kecuali yang bertanda Usulan atau Perlu konfirmasi. Konfirmasi manajemen bahwa penjualan unit ikut go-live belum tercatat. Layarnya SCR-68 sampai SCR-73 (K53). Kode akun masih menyusul. Rancangan rinci ada di Property Modul 07.</p>
+
+<main class="k-daftar">
+
+<!-- ==================== KARTU A ==================== -->
+<div class="k-bingkai" id="kartu-a">
+  <div class="kartu">
+    <header class="k-kepala">
+      <p class="k-alis">PENJUALAN UNIT PROPERTI · ALUR UTAMA</p>
+      <div class="k-judul"><div class="k-huruf">A</div><h1>Dari proyek disetujui sampai unit lunas</h1></div>
+      <div class="k-meta"><span class="tanda ok">GO-LIVE 29 MARET 2027</span><span>4 peran · Rincian langkah ada di Kartu B, C, dan D</span></div>
+    </header>
+    <div class="k-isi">
+      <div class="k-atas">
+        <section>
+          <p class="k-label">Pengertian</p>
+          <p class="k-pengertian">Gambaran satu pembelian dari awal sampai lunas. Unit baru boleh dijual setelah <b>DBO menyetujui proyeknya satu kali</b> (<code>K36</code>). Setiap uang masuk diperiksa <b>Finance proyek</b>. Finance pusat hanya melihat dan tidak menjadi langkah tunggu. Uang yang diterima <b>belum menjadi pendapatan</b>: sebelum PPJB dicatat di <code>2121</code>, sesudahnya di <code>2122</code>.</p>
+          <div class="k-simbol"><p class="k-label">Simbol</p><div class="alur-legenda"><span><i class="lg-t"></i>Mulai / Selesai</span><span><i class="lg-n"></i>Langkah</span><span><i class="lg-p"></i>Keputusan</span><span><i class="lg-o"></i>Otomatis oleh sistem</span><span><i class="lg-a"></i>Urutan</span><span><i class="lg-b"></i>Ditolak / kembali</span></div></div>
+        </section>
+        <section>
+          <p class="k-label">Siapa mengerjakan apa</p>
+          <div class="k-bagian">
+            <div><i style="background:#a77bdc"></i><span><b>Sales &amp; Admin</b>Isi data, keep, booking, unggah bukti, ajukan PPJB</span></div>
+            <div><i style="background:#8fc77a"></i><span><b>DBO</b>Menyetujui proyek, tahap baru, dan perubahan harga</span></div>
+            <div><i style="background:#e9c23d"></i><span><b>Finance proyek</b>Harga terendah dan HPP anggaran, cek uang masuk, periksa PPJB</span></div>
+            <div><i style="background:#9aa7b6"></i><span><b>Sistem</b>Mengunci unit, membuat jurnal dan kuitansi</span></div>
+          </div>
+        </section>
+      </div>
+      <section class="k-diagram"><p class="k-label">Diagram alur</p><div class="alur-gulir"><div class="alur" style="--kol: 11;" id="alur-a"><svg class="panah" aria-hidden="true"></svg>
+        <div class="lajur lj-ungu" style="grid-row:1"><span>Sales &amp; Admin</span></div>
+        <div class="lajur lj-hijau" style="grid-row:2"><span>DBO</span></div>
+        <div class="lajur lj-kuning" style="grid-row:3"><span>Finance proyek</span></div>
+        <div class="lajur lj-abu akhir" style="grid-row:4"><span>Sistem</span></div>
+        <div class="n s" id="a0" style="grid-row:1;grid-column:2" data-ke="a1"><b>Data proyek &amp; unit diisi</b></div>
+        <div class="n" id="a1" style="grid-row:3;grid-column:2" data-ke="a2:::h"><i class="no">1</i><b>Isi harga terendah &amp; HPP</b></div>
+        <div class="n p" id="a2" style="grid-row:2;grid-column:3" data-ke="a3:Ya::h;a0:Tidak, perbaiki:balik:v"><i class="no">2</i><b>Proyek disetujui?</b></div>
+        <div class="n o" id="a3" style="grid-row:4;grid-column:4" data-ke="a4:::h"><i class="no">3</i><b>Unit tersedia</b></div>
+        <div class="n" id="a4" style="grid-row:1;grid-column:5" data-ke="a5"><i class="no">4</i><b>Keep atau booking</b></div>
+        <div class="n" id="a5" style="grid-row:1;grid-column:6" data-ke="a6:::h"><i class="no">5</i><b>Unggah bukti bayar</b></div>
+        <div class="n p" id="a6" style="grid-row:3;grid-column:7" data-ke="a7:Ya;a5:Tidak:balik:h"><i class="no">6</i><b>Uang sudah masuk bank?</b></div>
+        <div class="n o" id="a7" style="grid-row:4;grid-column:7" data-ke="a8:::h"><i class="no">7</i><b>Jurnal &amp; kuitansi</b></div>
+        <div class="n" id="a8" style="grid-row:1;grid-column:8" data-ke="a9:::h"><i class="no">8</i><b>Ajukan PPJB</b></div>
+        <div class="n p" id="a9" style="grid-row:3;grid-column:9" data-ke="a10:Ya::h;a8:Perbaiki:balik:h:34"><i class="no">9</i><b>Harga &amp; jadwal bayar sesuai?</b></div>
+        <div class="n" id="a10" style="grid-row:1;grid-column:10" data-ke="a11:::h"><i class="no">10</i><b>PPJB ditandatangani</b></div>
+        <div class="n o" id="a11" style="grid-row:4;grid-column:11" data-ke="a12:::h"><i class="no">11</i><b>Saldo pindah akun</b></div>
+        <div class="n" id="a12" style="grid-row:3;grid-column:12" data-ke="a13"><i class="no">12</i><b>Terima DP &amp; angsuran</b></div>
+        <div class="n s" id="a13" style="grid-row:1;grid-column:12"><b>Unit lunas</b></div>
+      </div></div></section>
+      <section class="k-tabel"><p class="k-label">Langkah &amp; keterangan</p><div class="panel gulir ket-tabel"><table class="data"><thead><tr><th>No</th><th>Pelaku</th><th>Langkah</th><th>Keterangan</th></tr></thead><tbody>
+        <tr><td>–</td><td><i style="background:#a77bdc"></i>Sales &amp; Admin</td><td><b>Data proyek &amp; unit diisi</b> <small>(mulai)</small></td><td>Proyek, tahap, tipe unit, daftar unit, harga tunai, dan kenaikan harga cicilan. Daftar unit boleh diimpor dari Excel. Pembeli yang sudah berjalan sebelum go-live dimuat lewat file tersendiri tanpa jurnal baru.</td></tr>
+        <tr><td><span>1</span></td><td><i style="background:#e9c23d"></i>Finance proyek</td><td><b>Isi harga terendah &amp; HPP</b></td><td>Harga terendah ditulis per tipe unit dan per cara bayar, HPP anggaran dan <b>titik impas</b> per tipe unit (<code>K56</code>, <code>K89</code>), dengan lampiran hitungannya. Titik impas adalah harga saat labanya nol. Harga terendah cicilan yang kosong dihitung sistem. HPP berisi tanah, bangunan, izin, dan sarana (<b>Perlu konfirmasi</b> Accounting, TA-34). Angkanya berbeda di tiap proyek (<code>K36</code>). Harga terendah yang kosong hanya memunculkan peringatan, sedangkan tipe yang <b>HPP-nya kosong belum dapat dijual</b> (<code>K83</code>).<em>SCR-69</em></td></tr>
+        <tr><td><span>2</span></td><td><i style="background:#8fc77a"></i>DBO</td><td><b>Proyek disetujui?</b> <small>(keputusan)</small></td><td>Tujuh butir diperiksa: tata ruang, hak tanah, kepemilikan, PBG, jaminan pembangunan, RAB, dan daftar harga. Yang belum lengkap hanya peringatan. DBO yang mengisi harga terendah atau HPP tidak boleh menyetujui proyek itu (<code>K37</code>). Direktur Utama diberi tahu HPP yang ditetapkan.<em>SCR-13</em></td></tr>
+        <tr><td><span>3</span></td><td><i style="background:#9aa7b6"></i>Sistem</td><td><b>Unit tersedia</b> <small>(otomatis)</small></td><td>Status unit berubah dari rencana menjadi tersedia. Unit yang <b>harga daftarnya di bawah HPP</b> ditahan dulu sampai harganya dinaikkan lewat Kartu E; tipe lain tetap dijual (<code>K82</code>, <b>Usulan</b>). Unit yang <b>HPP-nya belum diisi</b> belum dapat di-keep atau dibooking sampai Finance proyek mengisinya dan DBO menetapkannya (<code>K83</code>). Tahap baru diajukan terpisah, dan penjualan tahap lama tetap berjalan.</td></tr>
+        <tr><td><span>4</span></td><td><i style="background:#a77bdc"></i>Sales &amp; Admin</td><td><b>Keep atau booking</b></td><td>Pilih unit, pembeli, dan cara bayar. Unit langsung <b>terkunci</b>, jadi pembeli kedua ditolak. Diskon diajukan sebelum booking.<em>SCR-68, SCR-70 · Rincian: Kartu B</em></td></tr>
+        <tr><td><span>5</span></td><td><i style="background:#a77bdc"></i>Sales &amp; Admin</td><td><b>Unggah bukti bayar</b></td><td>Bukti saja belum mengurangi tagihan.<em>SCR-70 · Rincian: Kartu C</em></td></tr>
+        <tr><td><span>6</span></td><td><i style="background:#e9c23d"></i>Finance proyek</td><td><b>Uang sudah masuk bank?</b> <small>(keputusan)</small></td><td>Finance proyek mengecek mutasi bank. Bila tidak cocok, bukti ditolak dengan alasan.<em>SCR-71</em></td></tr>
+        <tr><td><span>7</span></td><td><i style="background:#9aa7b6"></i>Sistem</td><td><b>Jurnal &amp; kuitansi</b> <small>(otomatis)</small></td><td>Uang keep dan booking mengurangi harga jual, bukan biaya tambahan.<code>D 1112.nn Bank · K 2121 Titipan</code></td></tr>
+        <tr><td><span>8</span></td><td><i style="background:#a77bdc"></i>Sales &amp; Admin</td><td><b>Ajukan PPJB</b></td><td>Satu PPJB untuk satu unit dan satu pembeli utama. Setelah diajukan, unit tidak bisa lepas otomatis. Daftar periksa 11 butir yang belum lengkap diperingatkan, begitu juga uang masuk di atas 80% harga (<code>K91</code>).</td></tr>
+        <tr><td><span>9</span></td><td><i style="background:#e9c23d"></i>Finance proyek</td><td><b>Harga &amp; jadwal bayar sesuai?</b> <small>(keputusan)</small></td><td>Finance proyek memeriksa harga, diskon, dan jadwal bayar. Tanpa pemeriksaan ini, PPJB tidak bisa ditandai sudah ditandatangani.</td></tr>
+        <tr><td><span>10</span></td><td><i style="background:#a77bdc"></i>Sales &amp; Admin</td><td><b>PPJB ditandatangani</b></td><td>Scan PPJB wajib diunggah. Setelah itu harga, jadwal, pembeli, dan unit hanya berubah lewat <b>addendum yang disetujui DBO</b> (<code>K50</code>). PPJB asli dan nilai lamanya tetap tersimpan. <b>Ganti nama</b> dan <b>pindah unit</b> boleh sejak booking; nama baru berlaku setelah bukti pajak pembeli lama diperiksa Finance proyek (<code>K86</code>, <code>OPS-VAL-081</code>). <b>Usulan:</b> addendum yang menurunkan harga ke bawah HPP ditolak (<code>K82</code>).</td></tr>
+        <tr><td><span>11</span></td><td><i style="background:#9aa7b6"></i>Sistem</td><td><b>Saldo pindah akun</b> <small>(otomatis)</small></td><td>Status unit menjadi terjual.<code>D 2121 Titipan · K 2122 Uang muka</code></td></tr>
+        <tr><td><span>12</span></td><td><i style="background:#e9c23d"></i>Finance proyek</td><td><b>Terima DP &amp; angsuran</b></td><td>Diulang untuk setiap pembayaran lewat Kartu C, sampai jadwal bayar habis. Cicilan tanpa bunga dan tanpa denda (<code>K38</code>).<code>D 1112.nn Bank · K 2122 Uang muka</code></td></tr>
+        <tr><td>–</td><td><i style="background:#a77bdc"></i>Sales &amp; Admin</td><td><b>Unit lunas</b> <small>(selesai)</small></td><td>Unit tetap berstatus terjual. Serah terima dan pengakuan pendapatan belum ada di sistem saat go-live, jadi dicatat Accounting dengan jurnal manual (<code>OQ-FIN-07</code>). Selisih harga cicilan dan tunai mengikuti K69.</td></tr>
+      </tbody></table></div></section>
+    </div>
+    <footer class="k-kaki"><span>ERP Isykariman Group · Penjualan Unit Properti</span><span>Pembatalan dapat diajukan kapan saja setelah langkah 4: lihat Kartu D</span></footer>
+  </div>
+</div>
+
+<!-- ==================== KARTU B ==================== -->
+<div class="k-bingkai" id="kartu-b">
+  <div class="kartu">
+    <header class="k-kepala">
+      <p class="k-alis">PENJUALAN UNIT PROPERTI · KEEP, DISKON, DAN BOOKING</p>
+      <div class="k-judul"><div class="k-huruf">B</div><h1>Mengunci unit untuk satu pembeli</h1></div>
+      <div class="k-meta"><span class="tanda ok">GO-LIVE 29 MARET 2027</span><span>3 peran · Rincian langkah 4 di Kartu A</span></div>
+    </header>
+    <div class="k-isi">
+      <div class="k-atas">
+        <section>
+          <p class="k-label">Pengertian</p>
+          <p class="k-pengertian"><b>Keep</b> dan <b>booking</b> sama-sama mengunci unit; bedanya hanya nominal dan masa berlaku. Pembeli memilih <b>satu cara bayar</b>, tunai atau cicilan, dan harganya terkunci sejak itu (<code>K38</code>). Diskon diputuskan <b>DBO sebelum booking</b> dan berhenti di sana (<code>K31</code>). Harga di bawah HPP anggaran <b>ditolak sistem</b> (<code>K82</code>). Pembeli juga boleh langsung booking tanpa keep bila tidak meminta diskon.</p>
+          <div class="k-simbol"><p class="k-label">Simbol</p><div class="alur-legenda"><span><i class="lg-t"></i>Mulai / Selesai</span><span><i class="lg-n"></i>Langkah</span><span><i class="lg-p"></i>Keputusan</span><span><i class="lg-o"></i>Otomatis oleh sistem</span><span><i class="lg-a"></i>Urutan</span><span><i class="lg-b"></i>Ditolak / kembali</span></div></div>
+        </section>
+        <section>
+          <p class="k-label">Siapa mengerjakan apa</p>
+          <div class="k-bagian">
+            <div><i style="background:#a77bdc"></i><span><b>Sales &amp; Admin</b>Memilih unit, mengajukan diskon, menaikkan ke booking</span></div>
+            <div><i style="background:#8fc77a"></i><span><b>DBO</b>Memutuskan diskon</span></div>
+            <div><i style="background:#9aa7b6"></i><span><b>Sistem</b>Mengunci unit, menolak harga di bawah HPP, melepas unit</span></div>
+          </div>
+        </section>
+      </div>
+      <section class="k-diagram"><p class="k-label">Diagram alur</p><div class="alur-gulir"><div class="alur" style="--kol: 11;" id="alur-b"><svg class="panah" aria-hidden="true"></svg>
+        <div class="lajur lj-ungu" style="grid-row:1"><span>Sales &amp; Admin</span></div>
+        <div class="lajur lj-hijau" style="grid-row:2"><span>DBO</span></div>
+        <div class="lajur lj-abu akhir" style="grid-row:3"><span>Sistem</span></div>
+        <div class="n s" id="b0" style="grid-row:1;grid-column:2" data-ke="b1"><b>Pembeli memilih unit</b></div>
+        <div class="n" id="b1" style="grid-row:1;grid-column:3" data-ke="b2"><i class="no">1</i><b>Keep unit &amp; cara bayar</b></div>
+        <div class="n o" id="b2" style="grid-row:3;grid-column:3" data-ke="b3:::h"><i class="no">2</i><b>Unit terkunci</b></div>
+        <div class="n p" id="b3" style="grid-row:1;grid-column:4" data-ke="b4:Ya;b7:Tidak::atas"><i class="no">3</i><b>Minta diskon?</b></div>
+        <div class="n" id="b4" style="grid-row:1;grid-column:5" data-ke="bh:::v"><i class="no">4</i><b>Ajukan diskon</b></div>
+        <div class="n p" id="bh" style="grid-row:3;grid-column:6" data-ke="b5:Tidak::h;b4:Ya, ditolak:balik:v"><i class="no">5</i><b>Harga di bawah HPP?</b></div>
+        <div class="n p" id="b5" style="grid-row:2;grid-column:7" data-ke="b6:Ya::h;b7:Tidak, harga tetap::v"><i class="no">6</i><b>DBO setuju?</b></div>
+        <div class="n o" id="b6" style="grid-row:3;grid-column:8" data-ke="b7:::h"><i class="no">7</i><b>Harga dikurangi diskon</b></div>
+        <div class="n" id="b7" style="grid-row:1;grid-column:9" data-ke="b8:::h"><i class="no">8</i><b>Naikkan ke booking</b></div>
+        <div class="n o" id="b8" style="grid-row:3;grid-column:10" data-ke="b9"><i class="no">9</i><b>Masa berlaku dihitung</b></div>
+        <div class="n p" id="b9" style="grid-row:3;grid-column:11" data-ke="b10:Ya;b11:Tidak"><i class="no">10</i><b>PPJB sudah diajukan?</b></div>
+        <div class="n s" id="b10" style="grid-row:1;grid-column:11"><b>Lanjut ke PPJB</b></div>
+        <div class="n s" id="b11" style="grid-row:3;grid-column:12"><b>Unit lepas otomatis</b></div>
+      </div></div></section>
+      <section class="k-tabel"><p class="k-label">Langkah &amp; keterangan</p><div class="panel gulir ket-tabel"><table class="data"><thead><tr><th>No</th><th>Pelaku</th><th>Langkah</th><th>Keterangan</th></tr></thead><tbody>
+        <tr><td>–</td><td><i style="background:#a77bdc"></i>Sales &amp; Admin</td><td><b>Pembeli memilih unit</b> <small>(mulai)</small></td><td>Sales melihat daftar unit yang sama dengan Finance.</td></tr>
+        <tr><td><span>1</span></td><td><i style="background:#a77bdc"></i>Sales &amp; Admin</td><td><b>Keep unit &amp; cara bayar</b></td><td>Hanya unit berstatus tersedia dan HPP-nya sudah diisi (<code>K83</code>). Contoh: tunai Rp285.000.000, cicilan 12 bulan Rp300.000.000.<em>SCR-68</em></td></tr>
+        <tr><td><span>2</span></td><td><i style="background:#9aa7b6"></i>Sistem</td><td><b>Unit terkunci</b> <small>(otomatis)</small></td><td>Bila dua Sales memilih unit yang sama bersamaan, satu berhasil dan satu mendapat pesan unit sudah dipesan.</td></tr>
+        <tr><td><span>3</span></td><td><i style="background:#a77bdc"></i>Sales &amp; Admin</td><td><b>Minta diskon?</b> <small>(keputusan)</small></td><td>Diskon hanya untuk satu pembeli. Mengubah harga unit untuk semua pembeli memakai Kartu E.</td></tr>
+        <tr><td><span>4</span></td><td><i style="background:#a77bdc"></i>Sales &amp; Admin</td><td><b>Ajukan diskon</b></td><td>Isi nilai diskon dan alasannya (alasan wajib: <b>Usulan</b>). Selama menunggu, unit belum bisa naik ke booking.<em>SCR-70</em></td></tr>
+        <tr><td><span>5</span></td><td><i style="background:#9aa7b6"></i>Sistem</td><td><b>Harga di bawah HPP?</b> <small>(keputusan)</small></td><td>Yang dibandingkan adalah harga setelah diskon, tanpa PPN. Bila di bawah HPP, pengajuan <b>ditolak</b> dan diskonnya harus dikurangi; tidak ada yang dapat menyetujuinya (<code>K82</code>). Contoh: HPP Rp200.000.000, harga Rp205.000.000 diteruskan ke DBO, Rp195.000.000 ditolak.</td></tr>
+        <tr><td><span>6</span></td><td><i style="background:#8fc77a"></i>DBO</td><td><b>DBO setuju?</b> <small>(keputusan)</small></td><td>Harga di bawah harga terendah hanya memunculkan <b>peringatan</b>. Di bawah titik impas, peringatannya menyebut <b>penjualan ini rugi</b>, dan DBO tetap boleh menyetujui (<code>K89</code>). Bila DBO sendiri yang mengajukan, persetujuannya otomatis atas namanya (<code>K40</code>). Pengganti DBO tidak mendapatnya; pengajuannya menunggu DBO tetap (<code>K87</code>).</td></tr>
+        <tr><td><span>7</span></td><td><i style="background:#9aa7b6"></i>Sistem</td><td><b>Harga dikurangi diskon</b> <small>(otomatis)</small></td><td>Accounting diberi tahu tanpa ikut menyetujui (<b>Usulan</b>).</td></tr>
+        <tr><td><span>8</span></td><td><i style="background:#a77bdc"></i>Sales &amp; Admin</td><td><b>Naikkan ke booking</b></td><td>Uang keep ikut terhitung. Contoh: keep Rp200.000, booking Rp5.000.000, kekurangannya Rp4.800.000.</td></tr>
+        <tr><td><span>9</span></td><td><i style="background:#9aa7b6"></i>Sistem</td><td><b>Masa berlaku dihitung</b> <small>(otomatis)</small></td><td>Pengingat dikirim sebelum masanya habis. Keep yang belum naik ke booking juga dihitung. Dipakai sementara: keep 3 hari, booking 14 hari (<code>K80</code>, menunggu Properti). <b>Supervisor Lokasi</b> boleh memperpanjang satu kali dengan alasan, selama masa awalnya; bila ia sendiri penjualnya, DBO yang memperpanjang (<code>K90</code>). Contoh: booking habis 19 April menjadi 3 Mei, harganya tetap.</td></tr>
+        <tr><td><span>10</span></td><td><i style="background:#9aa7b6"></i>Sistem</td><td><b>PPJB sudah diajukan?</b> <small>(keputusan)</small></td><td>Unit juga ditahan bila masih ada bukti bayar yang belum diperiksa Finance (<b>Usulan</b>).</td></tr>
+        <tr><td>–</td><td><i style="background:#a77bdc"></i>Sales &amp; Admin</td><td><b>Lanjut ke PPJB</b> <small>(selesai)</small></td><td>Kembali ke Kartu A langkah 8.</td></tr>
+        <tr><td>–</td><td><i style="background:#9aa7b6"></i>Sistem</td><td><b>Unit lepas otomatis</b> <small>(selesai)</small></td><td>Berlaku bila masanya habis. Unit tersedia lagi. Uang yang sudah masuk tetap di <code>2121</code> sampai diproses Finance, lihat Kartu D langkah 5. Riwayatnya tersimpan.</td></tr>
+      </tbody></table></div></section>
+    </div>
+    <footer class="k-kaki"><span>ERP Isykariman Group · Penjualan Unit Properti</span><span>Booking dan keep memakai aturan yang sama, masa berlakunya diatur terpisah</span></footer>
+  </div>
+</div>
+
+<!-- ==================== KARTU C ==================== -->
+<div class="k-bingkai" id="kartu-c">
+  <div class="kartu">
+    <header class="k-kepala">
+      <p class="k-alis">PENJUALAN UNIT PROPERTI · UANG MASUK</p>
+      <div class="k-judul"><div class="k-huruf">C</div><h1>Dari bukti bayar sampai cocok dengan bank</h1></div>
+      <div class="k-meta"><span class="tanda ok">GO-LIVE 29 MARET 2027</span><span>4 peran · Berlaku untuk keep, booking, DP, dan angsuran</span></div>
+    </header>
+    <div class="k-isi">
+      <div class="k-atas">
+        <section>
+          <p class="k-label">Pengertian</p>
+          <p class="k-pengertian">Semua uang masuk melewati alur yang sama. Admin mengunggah bukti, <b>Finance proyek</b> memeriksa, lalu penerimaan tercatat <b>satu kali</b>. Rekening koran sekarang diperoleh sekitar sebulan sekali, jadi Finance proyek mengecek langsung di bank dan bukti boleh diterima dengan tanda <b>"belum cocok bank"</b> (<code>K37</code>).</p>
+          <div class="k-simbol"><p class="k-label">Simbol</p><div class="alur-legenda"><span><i class="lg-t"></i>Mulai / Selesai</span><span><i class="lg-n"></i>Langkah</span><span><i class="lg-p"></i>Keputusan</span><span><i class="lg-o"></i>Otomatis oleh sistem</span><span><i class="lg-a"></i>Urutan</span><span><i class="lg-b"></i>Ditolak / kembali</span></div></div>
+        </section>
+        <section>
+          <p class="k-label">Siapa mengerjakan apa</p>
+          <div class="k-bagian">
+            <div><i style="background:#a77bdc"></i><span><b>Sales &amp; Admin</b>Mengunggah bukti bayar</span></div>
+            <div><i style="background:#e9c23d"></i><span><b>Finance proyek</b>Memeriksa dan menerima bukti, hanya di proyeknya</span></div>
+            <div><i style="background:#3fb6e8"></i><span><b>Finance HO</b>Mengimpor mutasi dan rekonsiliasi (<code>GROUP_TREASURY</code>)</span></div>
+            <div><i style="background:#9aa7b6"></i><span><b>Sistem</b>Payment Entry, jurnal, kuitansi, jadwal bayar</span></div>
+          </div>
+        </section>
+      </div>
+      <section class="k-diagram"><p class="k-label">Diagram alur</p><div class="alur-gulir"><div class="alur" style="--kol: 8;" id="alur-c"><svg class="panah" aria-hidden="true"></svg>
+        <div class="lajur lj-ungu" style="grid-row:1"><span>Sales &amp; Admin</span></div>
+        <div class="lajur lj-kuning" style="grid-row:2"><span>Finance proyek</span></div>
+        <div class="lajur lj-biru" style="grid-row:3"><span>Finance HO</span></div>
+        <div class="lajur lj-abu akhir" style="grid-row:4"><span>Sistem</span></div>
+        <div class="n s" id="c0" style="grid-row:1;grid-column:2" data-ke="c1"><b>Pembeli transfer</b></div>
+        <div class="n" id="c1" style="grid-row:1;grid-column:3" data-ke="c2:::h"><i class="no">1</i><b>Unggah bukti bayar</b></div>
+        <div class="n p" id="c2" style="grid-row:2;grid-column:4" data-ke="c3:Ya;c1:Tidak, tolak:balik:h"><i class="no">2</i><b>Uang ada di bank?</b></div>
+        <div class="n" id="c3" style="grid-row:2;grid-column:5" data-ke="c4:::h"><i class="no">3</i><b>Terima bukti</b></div>
+        <div class="n o" id="c4" style="grid-row:4;grid-column:6" data-ke="c5"><i class="no">4</i><b>Jurnal &amp; kuitansi</b></div>
+        <div class="n p" id="c5" style="grid-row:4;grid-column:7" data-ke="c7:Ya;c6:Belum::v"><i class="no">5</i><b>Mutasi sudah diimpor?</b></div>
+        <div class="n" id="c6" style="grid-row:3;grid-column:8" data-ke="c7:::h"><i class="no">6</i><b>Impor &amp; cocokkan mutasi</b></div>
+        <div class="n s" id="c7" style="grid-row:4;grid-column:9"><b>Penerimaan cocok bank</b></div>
+      </div></div></section>
+      <section class="k-tabel"><p class="k-label">Langkah &amp; keterangan</p><div class="panel gulir ket-tabel"><table class="data"><thead><tr><th>No</th><th>Pelaku</th><th>Langkah</th><th>Keterangan</th></tr></thead><tbody>
+        <tr><td>–</td><td><i style="background:#a77bdc"></i>Sales &amp; Admin</td><td><b>Pembeli transfer</b> <small>(mulai)</small></td><td>Ke rekening PT pemilik proyek. Bila pengirimnya tidak dikenal, ikuti <code>SOP-36</code> dan jangan menebak pembelinya.</td></tr>
+        <tr><td><span>1</span></td><td><i style="background:#a77bdc"></i>Sales &amp; Admin</td><td><b>Unggah bukti bayar</b></td><td>Pilih baris jadwal yang dibayar. Tagihan belum berkurang.<em>SCR-70</em></td></tr>
+        <tr><td><span>2</span></td><td><i style="background:#e9c23d"></i>Finance proyek</td><td><b>Uang ada di bank?</b> <small>(keputusan)</small></td><td>Mutasi dengan nominal sama tampil bila sudah diimpor. Bila belum, cek langsung di bank. Penolakan wajib beralasan.<em>SCR-71</em></td></tr>
+        <tr><td><span>3</span></td><td><i style="background:#e9c23d"></i>Finance proyek</td><td><b>Terima bukti</b></td><td>Bila mutasi tanggal itu sudah diimpor tetapi tidak ada yang cocok, alasan wajib diisi (<b>Usulan</b>). Pengunggah bukti tidak boleh menerima buktinya sendiri (<b>Usulan</b>).<em>SCR-71 · Payment Entry (SCR-39) terbentuk dari bukti ini</em></td></tr>
+        <tr><td><span>4</span></td><td><i style="background:#9aa7b6"></i>Sistem</td><td><b>Jurnal &amp; kuitansi</b> <small>(otomatis)</small></td><td>Sistem memilih akun dari status penjualan, bukan pengguna. Kuitansi bernomor per PT, dan tagihan di jadwal bayar berkurang.<code>Sebelum PPJB: D 1112.nn · K 2121</code><code>Setelah PPJB: D 1112.nn · K 2122</code><code>Bila PPN dipungut: ditambah K 2130 sebesar PPN (K71)</code></td></tr>
+        <tr><td><span>5</span></td><td><i style="background:#9aa7b6"></i>Sistem</td><td><b>Mutasi sudah diimpor?</b> <small>(keputusan)</small></td><td>Bila belum, penerimaan diberi tanda "belum cocok bank".</td></tr>
+        <tr><td><span>6</span></td><td><i style="background:#3fb6e8"></i>Finance HO</td><td><b>Impor &amp; cocokkan mutasi</b></td><td>Usulan: impor tiap minggu, sedangkan rekening koran bulanan tetap dipakai untuk rekonsiliasi.<em>SCR-31</em></td></tr>
+        <tr><td>–</td><td><i style="background:#9aa7b6"></i>Sistem</td><td><b>Penerimaan cocok bank</b> <small>(selesai)</small></td><td>Tanda "belum cocok bank" hilang. Rekonsiliasi akhir tetap dilakukan Finance HO.</td></tr>
+      </tbody></table></div></section>
+      <section class="k-tabel" style="margin-top:28px"><p class="k-label">Contoh satu pembelian (cicilan 12 bulan, Rp300.000.000)</p><div class="panel gulir"><table class="data"><thead><tr><th>Kejadian</th><th>Uang masuk</th><th>Jurnal</th><th>Total uang pembeli</th></tr></thead><tbody>
+        <tr><td>Keep</td><td>Rp200.000</td><td>D Bank · K 2121</td><td>Rp200.000</td></tr>
+        <tr><td>Naik ke booking Rp5.000.000</td><td>Rp4.800.000</td><td>D Bank · K 2121</td><td>Rp5.000.000</td></tr>
+        <tr><td>PPJB ditandatangani</td><td>–</td><td>D 2121 · K 2122 Rp5.000.000</td><td>Rp5.000.000, kini di 2122</td></tr>
+        <tr><td>DP</td><td>Rp55.000.000</td><td>D Bank · K 2122</td><td>Rp60.000.000</td></tr>
+        <tr><td>12 angsuran Rp20.000.000</td><td>Rp240.000.000</td><td>D Bank · K 2122 tiap angsuran</td><td>Rp300.000.000, lunas</td></tr>
+      </tbody></table></div><p style="margin:8px 0 0;font-size:13px;color:#5a6470">Contoh ini tanpa PPN. Bila PT sudah PKP dan PPN dipungut (<code>K71</code>), DP Rp55.000.000 dibayar Rp61.050.000: D Bank Rp61.050.000 · K 2122 Rp55.000.000 · K 2130 Rp6.050.000. Rumah yang PPN-nya ditanggung pemerintah atau dibebaskan memakai angka di tabel. Kode akun masih usulan sampai workshop COA.</p></section>
+      <section class="k-tabel" style="margin-top:28px"><p class="k-label">Kejadian khusus (K54)</p><div class="panel gulir"><table class="data"><thead><tr><th>Kejadian</th><th>Yang dilakukan</th></tr></thead><tbody>
+        <tr><td>Pembeli membayar lebih</td><td>Kelebihannya mengurangi angsuran berikutnya. Bila semua sudah lunas, sisanya dikembalikan setelah diverifikasi Accounting</td></tr>
+        <tr><td>Satu transfer untuk beberapa unit</td><td>Bukti diunggah di tiap unit dengan bagiannya, ditambah nilai transfer penuh. Bila jumlah bagiannya melebihi transfer, sistem mengingatkan</td></tr>
+        <tr><td>Uang masuk setelah unit lepas</td><td>Dicatat ke <code>2121</code>, lalu dibawa ke booking baru atau dikembalikan penuh</td></tr>
+        <tr><td>Bukti mirip dengan yang sudah ada</td><td>Peringatan saja, tidak ditolak otomatis</td></tr>
+        <tr><td>Bukti diterima di pembeli yang salah</td><td>Finance proyek membatalkan penerimaan dengan alasan. Jurnalnya dibalik dan bukti dipindahkan ke pembeli yang benar. Bila mutasinya sudah direkonsiliasi dan ditandatangani, Accounting memindahkan saldonya lewat jurnal (<b>Usulan</b>)</td></tr>
+        <tr><td>Bayar tunai di lokasi</td><td>Diterima admin yang ditunjuk dengan kuitansi, disetor ke rekening proyek paling lama 1 hari kerja, lalu bukti setornya diunggah. Dipakai sementara (<code>K80</code>), <b>perlu konfirmasi</b> (<code>TA-32</code>)</td></tr>
+      </tbody></table></div></section>
+    </div>
+    <footer class="k-kaki"><span>ERP Isykariman Group · Penjualan Unit Properti</span><span>Perlu konfirmasi Accounting: jurnal penerimaan unit langsung diposting, atau menunggu Accounting (CFG-G03)</span></footer>
+  </div>
+</div>
+
+<!-- ==================== KARTU D ==================== -->
+<div class="k-bingkai" id="kartu-d">
+  <div class="kartu">
+    <header class="k-kepala">
+      <p class="k-alis">PENJUALAN UNIT PROPERTI · PEMBATALAN DAN PENGEMBALIAN UANG</p>
+      <div class="k-judul"><div class="k-huruf">D</div><h1>Pembeli batal, unit dilepas, uang dikembalikan</h1></div>
+      <div class="k-meta"><span class="tanda ok">GO-LIVE 29 MARET 2027</span><span>6 peran · Acuan potongan: PP 12/2021</span></div>
+    </header>
+    <div class="k-isi">
+      <div class="k-atas">
+        <section>
+          <p class="k-label">Pengertian</p>
+          <p class="k-pengertian">Penyetuju ditentukan oleh PPJB: <b>sebelum ditandatangani Supervisor Lokasi, sesudahnya DBO</b> (<code>K33</code>). Penyetuju tidak menentukan angka potongan. Sistem menghitung usulannya, dan <b>Finance proyek</b> yang menetapkan (<code>K19</code>). Unit baru dilepas setelah pembatalan disetujui.</p>
+          <div class="k-simbol"><p class="k-label">Simbol</p><div class="alur-legenda"><span><i class="lg-t"></i>Mulai / Selesai</span><span><i class="lg-n"></i>Langkah</span><span><i class="lg-p"></i>Keputusan</span><span><i class="lg-o"></i>Otomatis oleh sistem</span><span><i class="lg-a"></i>Urutan</span><span><i class="lg-b"></i>Ditolak / kembali</span></div></div>
+        </section>
+        <section>
+          <p class="k-label">Siapa mengerjakan apa</p>
+          <div class="k-bagian">
+            <div><i style="background:#a77bdc"></i><span><b>Sales &amp; Admin</b>Mengajukan dengan surat batal dan alasan</span></div>
+            <div><i style="background:#3fb6e8"></i><span><b>Supervisor Lokasi</b>Memutuskan bila PPJB belum ditandatangani</span></div>
+            <div><i style="background:#8fc77a"></i><span><b>DBO</b>Memutuskan bila PPJB sudah ditandatangani</span></div>
+            <div><i style="background:#e9c23d"></i><span><b>Finance proyek</b>Menetapkan potongan, membayar pengembalian</span></div>
+            <div><i style="background:#f39a9a"></i><span><b>Accounting</b>Memverifikasi sebelum uang keluar</span></div>
+            <div><i style="background:#9aa7b6"></i><span><b>Sistem</b>Melepas unit, menghitung usulan, menjurnal</span></div>
+          </div>
+        </section>
+      </div>
+      <section class="k-diagram"><p class="k-label">Diagram alur</p><div class="alur-gulir"><div class="alur" style="--kol: 11;" id="alur-d"><svg class="panah" aria-hidden="true"></svg>
+        <div class="lajur lj-ungu" style="grid-row:1"><span>Sales &amp; Admin</span></div>
+        <div class="lajur lj-biru" style="grid-row:2"><span>Supervisor Lokasi</span></div>
+        <div class="lajur lj-hijau" style="grid-row:3"><span>DBO</span></div>
+        <div class="lajur lj-kuning" style="grid-row:4"><span>Finance proyek</span></div>
+        <div class="lajur lj-merah" style="grid-row:5"><span>Accounting</span></div>
+        <div class="lajur lj-abu akhir" style="grid-row:6"><span>Sistem</span></div>
+        <div class="n s" id="d0" style="grid-row:1;grid-column:2" data-ke="d1"><b>Pembeli minta batal</b></div>
+        <div class="n" id="d1" style="grid-row:1;grid-column:3" data-ke="d2"><i class="no">1</i><b>Ajukan pembatalan</b></div>
+        <div class="n p" id="d2" style="grid-row:1;grid-column:4" data-ke="d3:Belum;d4:Sudah::h"><i class="no">2</i><b>PPJB sudah ditandatangani?</b></div>
+        <div class="n p" id="d3" style="grid-row:2;grid-column:4" data-ke="d5:Ya::h:-24;dx:Tidak"><i class="no">3a</i><b>Supervisor setuju?</b></div>
+        <div class="n p" id="d4" style="grid-row:3;grid-column:5" data-ke="d5:Ya::h:24;dx:Tidak::v"><i class="no">3b</i><b>DBO setuju?</b></div>
+        <div class="n s" id="dx" style="grid-row:6;grid-column:4"><b>Penjualan berlanjut</b></div>
+        <div class="n o" id="d5" style="grid-row:6;grid-column:6" data-ke="d6:::h"><i class="no">4</i><b>Unit dilepas</b></div>
+        <div class="n" id="d6" style="grid-row:4;grid-column:7" data-ke="d7"><i class="no">5</i><b>Tetapkan potongan</b></div>
+        <div class="n p" id="d7" style="grid-row:4;grid-column:8" data-ke="d8:Ya;d11:Tidak::v"><i class="no">6</i><b>Ada uang dikembalikan?</b></div>
+        <div class="n" id="d8" style="grid-row:4;grid-column:9" data-ke="d9"><i class="no">7</i><b>Buat pengembalian</b></div>
+        <div class="n" id="d9" style="grid-row:5;grid-column:9" data-ke="d10:::h"><i class="no">8</i><b>Verifikasi Accounting</b></div>
+        <div class="n" id="d10" style="grid-row:4;grid-column:10" data-ke="d11:::h"><i class="no">9</i><b>Transfer ke pembeli</b></div>
+        <div class="n o" id="d11" style="grid-row:6;grid-column:11" data-ke="d12"><i class="no">10</i><b>Jurnal pembatalan</b></div>
+        <div class="n s" id="d12" style="grid-row:6;grid-column:12"><b>Pembatalan selesai</b></div>
+      </div></div></section>
+      <section class="k-tabel"><p class="k-label">Langkah &amp; keterangan</p><div class="panel gulir ket-tabel"><table class="data"><thead><tr><th>No</th><th>Pelaku</th><th>Langkah</th><th>Keterangan</th></tr></thead><tbody>
+        <tr><td>–</td><td><i style="background:#a77bdc"></i>Sales &amp; Admin</td><td><b>Pembeli minta batal</b> <small>(mulai)</small></td><td>Minta surat pembatalan tertulis dari pembeli. Bila pembeli menunggak setelah PPJB dan tidak dapat dihubungi, dipakai <b>surat perusahaan</b> dengan peringatan terakhir dan bukti kirimnya (<code>K88</code>, <code>OPS-VAL-083</code>).</td></tr>
+        <tr><td><span>1</span></td><td><i style="background:#a77bdc"></i>Sales &amp; Admin</td><td><b>Ajukan pembatalan</b></td><td>Unggah surat dan pilih alasan. Pengaju tidak boleh menyetujui sendiri. Bukti bayar yang belum diperiksa diselesaikan dulu (<b>Usulan</b>, <code>K53</code>).<em>SCR-72</em></td></tr>
+        <tr><td><span>2</span></td><td><i style="background:#a77bdc"></i>Sales &amp; Admin</td><td><b>PPJB sudah ditandatangani?</b> <small>(keputusan)</small></td><td>Dibaca otomatis dari status penjualan, bukan dipilih pengguna.</td></tr>
+        <tr><td><span>3a</span></td><td><i style="background:#3fb6e8"></i>Supervisor Lokasi</td><td><b>Supervisor setuju?</b> <small>(keputusan)</small></td><td>Bila pengajunya Supervisor, atau lokasi belum punya Supervisor, langsung ke DBO.</td></tr>
+        <tr><td><span>3b</span></td><td><i style="background:#8fc77a"></i>DBO</td><td><b>DBO setuju?</b> <small>(keputusan)</small></td><td>Berlaku setelah PPJB ditandatangani.</td></tr>
+        <tr><td>–</td><td><i style="background:#9aa7b6"></i>Sistem</td><td><b>Penjualan berlanjut</b> <small>(selesai)</small></td><td>Pengajuan ditolak. Unit tetap terkunci untuk pembeli itu.</td></tr>
+        <tr><td><span>4</span></td><td><i style="background:#9aa7b6"></i>Sistem</td><td><b>Unit dilepas</b> <small>(otomatis)</small></td><td>Unit tersedia lagi, sisa jadwal bayar dibatalkan, dan usulan potongan dihitung dari alasan batal.</td></tr>
+        <tr><td><span>5</span></td><td><i style="background:#e9c23d"></i>Finance proyek</td><td><b>Tetapkan potongan</b></td><td>Mengikuti tabel di bawah dan perjanjian dengan pembeli. Untuk wisata, makam, kios, dan kavling, usulannya kosong dan diisi menurut pasal PPJB (<code>K91</code>). Bila berbeda dari usulan sistem, alasannya wajib diisi. Uang dari keep atau booking yang masanya habis juga masuk di langkah ini.</td></tr>
+        <tr><td><span>6</span></td><td><i style="background:#e9c23d"></i>Finance proyek</td><td><b>Ada uang dikembalikan?</b> <small>(keputusan)</small></td><td>Bisa tidak ada, misalnya batal setelah PPJB dan pembayaran belum lebih dari 10% harga.</td></tr>
+        <tr><td><span>7</span></td><td><i style="background:#e9c23d"></i>Finance proyek</td><td><b>Buat pengembalian</b></td><td>Payment Entry pengeluaran atas nama pembeli utama.<em>SCR-39</em></td></tr>
+        <tr><td><span>8</span></td><td><i style="background:#f39a9a"></i>Accounting</td><td><b>Verifikasi Accounting</b></td><td>Semua uang keluar diverifikasi sebelum dibayar. Pembuat tidak boleh memverifikasi sendiri (<code>SOD-10</code>).</td></tr>
+        <tr><td><span>9</span></td><td><i style="background:#e9c23d"></i>Finance proyek</td><td><b>Transfer ke pembeli</b></td><td>Setelah disetujui Finance. Pengembalian mulai Rp50 juta juga disetujui <b>Finance Controller</b> (<code>K67</code>, <code>K98</code>). Untuk batal sebelum PPJB, paling lambat <b>30 hari kalender</b> sejak surat batal ditandatangani; terlambat dikenai denda 1 per mil per hari. Sistem menampilkan perkiraannya, tanpa menjurnalnya (<code>K95</code>, menunggu Legal).</td></tr>
+        <tr><td><span>10</span></td><td><i style="background:#9aa7b6"></i>Sistem</td><td><b>Jurnal pembatalan</b> <small>(otomatis)</small></td><td>Akun potongan ditetapkan di workshop COA. Contoh: uang masuk Rp60.000.000, potongan Rp30.000.000, dikembalikan Rp30.000.000.<code>D 2121 atau 2122 · K 1112.nn Bank (bila ada) · K Pendapatan lain-lain</code><code>Bila PPN dipungut: ditambah D 2130 atas uang yang kembali (K71)</code></td></tr>
+        <tr><td>–</td><td><i style="background:#9aa7b6"></i>Sistem</td><td><b>Pembatalan selesai</b> <small>(selesai)</small></td><td>Riwayat penjualan tetap tersimpan.</td></tr>
+      </tbody></table></div></section>
+      <section class="k-tabel" style="margin-top:28px"><p class="k-label">Potongan saat batal (K19)</p><div class="panel gulir"><table class="data"><thead><tr><th>Keadaan</th><th>Yang dikembalikan ke pembeli</th></tr></thead><tbody>
+        <tr><td>Developer lalai memenuhi jadwal</td><td>Seluruhnya</td></tr>
+        <tr><td>Sebelum PPJB, pembeli batal sendiri</td><td>Uang masuk dikurangi potongan paling rendah 20% dan pajak yang sudah diperhitungkan</td></tr>
+        <tr><td>Setelah PPJB karena kelalaian pembeli, sudah bayar sampai 10% harga</td><td>Tidak ada</td></tr>
+        <tr><td>Setelah PPJB karena kelalaian pembeli, sudah bayar lebih dari 10% harga</td><td>Uang masuk dikurangi 10% harga transaksi</td></tr>
+      </tbody></table></div><p style="margin:8px 0 0;font-size:13px;color:#5a6470"><b>Perlu konfirmasi Legal:</b> aturan ini untuk rumah dan rumah susun. Untuk unit lain sistem tidak mengisi usulan potongan (<code>K91</code>). Kavling tanpa rumah dan makam belum dapat dijual sampai Legal menjawab.</p></section>
+    </div>
+    <footer class="k-kaki"><span>ERP Isykariman Group · Penjualan Unit Properti</span><span>Batal satu unit tidak memengaruhi unit lain milik pembeli yang sama</span></footer>
+  </div>
+</div>
+
+<!-- ==================== KARTU E ==================== -->
+<div class="k-bingkai" id="kartu-e">
+  <div class="kartu">
+    <header class="k-kepala">
+      <p class="k-alis">PENJUALAN UNIT PROPERTI · PERUBAHAN HARGA</p>
+      <div class="k-judul"><div class="k-huruf">E</div><h1>Mengubah harga setelah proyek disetujui</h1></div>
+      <div class="k-meta"><span class="tanda ok">GO-LIVE 29 MARET 2027</span><span>4 peran · Bukan untuk diskon satu pembeli</span></div>
+    </header>
+    <div class="k-isi">
+      <div class="k-atas">
+        <section>
+          <p class="k-label">Pengertian</p>
+          <p class="k-pengertian">Harga tidak bisa diedit langsung setelah proyek disetujui. <b>Harga jual</b> diajukan admin, <b>harga terendah</b> dan <b>HPP anggaran</b> diajukan Finance proyek, dan <b>DBO yang menyetujui</b> (<code>K39</code>). Harga jual di bawah HPP anggaran <b>ditolak sistem</b> (<code>K82</code>). Harga baru hanya berlaku untuk pembeli berikutnya. Potongan untuk satu pembeli memakai Kartu B.</p>
+          <div class="k-simbol"><p class="k-label">Simbol</p><div class="alur-legenda"><span><i class="lg-t"></i>Mulai / Selesai</span><span><i class="lg-n"></i>Langkah</span><span><i class="lg-p"></i>Keputusan</span><span><i class="lg-o"></i>Otomatis oleh sistem</span><span><i class="lg-a"></i>Urutan</span><span><i class="lg-b"></i>Ditolak / kembali</span></div></div>
+        </section>
+        <section>
+          <p class="k-label">Siapa mengerjakan apa</p>
+          <div class="k-bagian">
+            <div><i style="background:#a77bdc"></i><span><b>Sales &amp; Admin</b>Mengajukan harga tunai dan kenaikan cicilan</span></div>
+            <div><i style="background:#e9c23d"></i><span><b>Finance proyek</b>Mengajukan harga terendah dan HPP anggaran</span></div>
+            <div><i style="background:#8fc77a"></i><span><b>DBO</b>Menyetujui atau menolak</span></div>
+            <div><i style="background:#9aa7b6"></i><span><b>Sistem</b>Menolak harga di bawah HPP, memberi peringatan, menerapkan harga</span></div>
+          </div>
+        </section>
+      </div>
+      <section class="k-diagram"><p class="k-label">Diagram alur</p><div class="alur-gulir"><div class="alur" style="--kol: 7;" id="alur-e"><svg class="panah" aria-hidden="true"></svg>
+        <div class="lajur lj-ungu" style="grid-row:1"><span>Sales &amp; Admin</span></div>
+        <div class="lajur lj-kuning" style="grid-row:2"><span>Finance proyek</span></div>
+        <div class="lajur lj-hijau" style="grid-row:3"><span>DBO</span></div>
+        <div class="lajur lj-abu akhir" style="grid-row:4"><span>Sistem</span></div>
+        <div class="n s" id="e0" style="grid-row:1;grid-column:2" data-ke="e1"><b>Harga perlu diubah</b></div>
+        <div class="n p" id="e1" style="grid-row:1;grid-column:3" data-ke="e2:Jual;e3:Terendah / HPP"><i class="no">1</i><b>Harga yang mana?</b></div>
+        <div class="n" id="e2" style="grid-row:1;grid-column:4" data-ke="e4:::v"><i class="no">2a</i><b>Ajukan harga jual</b></div>
+        <div class="n" id="e3" style="grid-row:2;grid-column:3" data-ke="e4:::v"><i class="no">2b</i><b>Ajukan harga terendah atau HPP</b></div>
+        <div class="n p" id="e4" style="grid-row:4;grid-column:5" data-ke="e5:Tidak::h;e2:Ya, ditolak:balik:v"><i class="no">3</i><b>Harga jual di bawah HPP?</b></div>
+        <div class="n p" id="e5" style="grid-row:3;grid-column:6" data-ke="e6:Ya::h;e7:Tidak"><i class="no">4</i><b>DBO setuju?</b></div>
+        <div class="n s" id="e7" style="grid-row:1;grid-column:6"><b>Harga lama tetap</b></div>
+        <div class="n o" id="e6" style="grid-row:4;grid-column:7" data-ke="e8"><i class="no">5</i><b>Harga baru berlaku</b></div>
+        <div class="n s" id="e8" style="grid-row:4;grid-column:8"><b>Dipakai pembeli berikutnya</b></div>
+      </div></div></section>
+      <section class="k-tabel"><p class="k-label">Langkah &amp; keterangan</p><div class="panel gulir ket-tabel"><table class="data"><thead><tr><th>No</th><th>Pelaku</th><th>Langkah</th><th>Keterangan</th></tr></thead><tbody>
+        <tr><td>–</td><td><i style="background:#a77bdc"></i>Sales &amp; Admin</td><td><b>Harga perlu diubah</b> <small>(mulai)</small></td><td>Selama proses, Sales tetap menjual dengan harga lama.</td></tr>
+        <tr><td><span>1</span></td><td><i style="background:#a77bdc"></i>Sales &amp; Admin</td><td><b>Harga yang mana?</b> <small>(keputusan)</small></td><td>Harga jual mencakup harga tunai unit dan kenaikan cicilan.</td></tr>
+        <tr><td><span>2a</span></td><td><i style="background:#a77bdc"></i>Sales &amp; Admin</td><td><b>Ajukan harga jual</b></td><td>Satu pengajuan boleh memuat banyak unit. Alasan wajib diisi. Menahan dan melepas unit juga lewat pengajuan (<code>K50</code>). Bila satu unit di bawah HPP, pengajuannya belum dapat dikirim dan sistem menunjukkan unitnya (<b>Usulan</b>).<em>SCR-68</em></td></tr>
+        <tr><td><span>2b</span></td><td><i style="background:#e9c23d"></i>Finance proyek</td><td><b>Ajukan harga terendah atau HPP</b></td><td>Harga terendah ditulis per tipe unit dan cara bayar. HPP anggaran dan titik impas masing-masing satu angka per tipe unit untuk semua cara bayar (<code>K89</code>). Alasan wajib diisi. Bila HPP berubah, Direktur Utama diberi tahu angka lama dan barunya (<code>K56</code>).</td></tr>
+        <tr><td><span>3</span></td><td><i style="background:#9aa7b6"></i>Sistem</td><td><b>Harga jual di bawah HPP?</b> <small>(keputusan)</small></td><td>Harga jual di bawah HPP <b>ditolak</b>, tidak ada yang dapat menyetujuinya (<code>K82</code>). Pengajuan harga terendah dan HPP selalu ke DBO. Harga jual yang di bawah harga terendah tetapi masih di atas HPP hanya ditandai, tidak memblokir. Bila HPP anggaran belum diisi, harganya tetap dapat diajukan, tetapi unitnya belum dapat dijual (<code>K83</code>).</td></tr>
+        <tr><td><span>4</span></td><td><i style="background:#8fc77a"></i>DBO</td><td><b>DBO setuju?</b> <small>(keputusan)</small></td><td>Pengaju tidak boleh menyetujui pengajuannya sendiri, termasuk DBO (<code>SOD-12</code>).</td></tr>
+        <tr><td>–</td><td><i style="background:#a77bdc"></i>Sales &amp; Admin</td><td><b>Harga lama tetap</b> <small>(selesai)</small></td><td>Pengaju melihat alasan penolakan dan boleh mengajukan lagi.</td></tr>
+        <tr><td><span>5</span></td><td><i style="background:#9aa7b6"></i>Sistem</td><td><b>Harga baru berlaku</b> <small>(otomatis)</small></td><td>Pembeli yang sudah keep, booking, atau PPJB tetap memakai harga lamanya.</td></tr>
+        <tr><td>–</td><td><i style="background:#9aa7b6"></i>Sistem</td><td><b>Dipakai pembeli berikutnya</b> <small>(selesai)</small></td><td>Contoh: harga tunai naik dari Rp285.000.000 ke Rp295.000.000. Unit yang sudah dibooking tetap Rp285.000.000.</td></tr>
+      </tbody></table></div></section>
+    </div>
+    <footer class="k-kaki"><span>ERP Isykariman Group · Penjualan Unit Properti</span><span>Syarat: masa berlaku keep perlu ditetapkan sebelum harga pertama kali diubah</span></footer>
+  </div>
+</div>
+
+</main>
+<script>
+/* Panah: data-ke="tujuan:label:tipe:rute:geser;..."
+   tipe  = balik (garis putus-putus oranye) atau kosong
+   rute  = h (mendatar dulu lalu tegak), v (tegak dulu lalu mendatar), atas (lewat atas), kosong (lurus)
+   geser = jarak titik masuk dari tengah kotak tujuan, untuk rute h */
+(() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs = {}) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); return e; };
+  function gambarPanah(alur, idx) {
+    const svg = alur.querySelector('svg.panah'); svg.innerHTML = '';
+    const mkId = 'mk' + idx, mkBId = 'mkb' + idx;
+    const penanda = (id, warna) => { const m = el('marker', { id, viewBox: '0 0 10 10', refX: '9', refY: '5', markerWidth: '7', markerHeight: '7', orient: 'auto-start-reverse' }); m.appendChild(el('path', { d: 'M0,0 L10,5 L0,10 z', style: 'fill:' + warna })); return m; };
+    const defs = el('defs'); defs.append(penanda(mkId, 'var(--edge)'), penanda(mkBId, '#d97706')); svg.appendChild(defs);
+    const base = alur.getBoundingClientRect();
+    const box = n => { const r = n.getBoundingClientRect(); return { l: r.left - base.left, r: r.right - base.left, t: r.top - base.top, b: r.bottom - base.top, cx: (r.left + r.right) / 2 - base.left, cy: (r.top + r.bottom) / 2 - base.top }; };
+    alur.querySelectorAll('.n[data-ke]').forEach(src => {
+      const s = box(src);
+      src.dataset.ke.split(';').filter(Boolean).forEach(spec => {
+        const [tid, label = '', tipe = '', rute = '', geser = '0'] = spec.split(':');
+        const dst = alur.querySelector('#' + tid); if (!dst) { console.error('Tujuan panah tidak ada: ' + tid); return; }
+        const d = box(dst), balik = tipe === 'balik', g = parseFloat(geser) || 0;
+        const kanan = d.cx > s.cx, bawah = d.cy > s.cy;
+        let pts, tx, ty, anchor = 'start';
+        if (rute === 'h') {
+          const x = d.cx + g + (balik && !g ? 34 : 0);
+          const m = dst.classList.contains('p') ? Math.abs(x - d.cx) * (d.b - d.t) / (d.r - d.l) : 0;
+          pts = [[kanan ? s.r : s.l, s.cy], [x, s.cy], [x, bawah ? d.t + m : d.b - m]];
+          tx = kanan ? s.r + 6 : s.l - 6; ty = s.cy - 7; anchor = kanan ? 'start' : 'end';
+        } else if (rute === 'v') {
+          pts = [[s.cx, bawah ? s.b : s.t], [s.cx, d.cy], [kanan ? d.l : d.r, d.cy]];
+          tx = s.cx + 7; ty = bawah ? s.b + 18 : s.t - 8;
+        } else if (rute === 'atas') {
+          const y = Math.min(s.t, d.t) - 8;
+          pts = [[s.cx, s.t], [s.cx, y], [d.cx, y], [d.cx, d.t]]; tx = s.cx + 10; ty = y + 15; tx = s.cx + 24;
+        } else if (Math.abs(s.cy - d.cy) < Math.abs(s.cx - d.cx)) {
+          pts = [[kanan ? s.r : s.l, s.cy], [kanan ? d.l : d.r, s.cy]]; tx = s.r + 6; ty = s.cy - 7;
+        } else {
+          pts = [[s.cx, bawah ? s.b : s.t], [s.cx, bawah ? d.t : d.b]]; tx = s.cx + 7; ty = bawah ? s.b + 18 : s.t - 8;
+        }
+        const path = el('path', { d: pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' '), 'marker-end': 'url(#' + (balik ? mkBId : mkId) + ')' });
+        if (balik) path.setAttribute('class', 'balik');
+        svg.appendChild(path);
+        if (label) { const t = el('text', { x: tx.toFixed(1), y: ty.toFixed(1), 'text-anchor': anchor }); if (balik) t.setAttribute('class', 'balik'); t.textContent = label; svg.appendChild(t); }
+      });
+    });
+  }
+  const asli = document.getElementById('asli');
+  function tataSemua() {
+    document.querySelectorAll('.k-bingkai').forEach(b => { const k = b.querySelector('.kartu'); k.style.transform = ''; b.style.width = ''; b.style.height = ''; });
+    document.querySelectorAll('.k-bingkai').forEach((b, idx) => { const k = b.querySelector('.kartu'), alur = k.querySelector('.alur'); if (!alur) return; k.style.width = (alur.scrollWidth + 98) + 'px'; gambarPanah(alur, idx); });
+    document.querySelectorAll('.k-bingkai').forEach(b => { const k = b.querySelector('.kartu'), w = k.offsetWidth, h = k.offsetHeight, s = asli.checked ? 1 : Math.min(1, (document.documentElement.clientWidth - 40) / w); k.style.transform = s < 1 ? 'scale(' + s + ')' : ''; b.style.width = (w * s) + 'px'; b.style.height = (h * s) + 'px'; });
+  }
+  asli.addEventListener('change', tataSemua); window.addEventListener('resize', tataSemua); window.addEventListener('beforeprint', () => { asli.checked = false; tataSemua(); });
+  (document.fonts?.ready || Promise.resolve()).then(tataSemua); tataSemua();
+})();
+</script>
+<script src="kartu-glosarium.js"></script>
+</body>
+</html>

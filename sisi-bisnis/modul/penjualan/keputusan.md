@@ -1,14 +1,20 @@
-# Penjualan (M15): keputusan
+# Penjualan umum (M15): keputusan
+
+> **Setelah go-live** (DOC-25 K35). Tidak ada jawaban di file ini yang menahan go-live, kecuali nomor 10.
 
 ## Sudah diputuskan
 
 | Keputusan | Tanggal | Rujukan |
 |---|---|---|
+| Penjualan barang dan jasa umum ditunda sampai setelah go-live 29 Maret 2027. Saat go-live hanya wadah datanya yang disiapkan. Perlu konfirmasi manajemen | 26 Des 2026 | DOC-25 K35 |
+| Harga di bawah daftar, barang kembali, dan penutupan pesanan diputuskan Supervisor Lokasi, menggantikan Manajer Penjualan. Diskon di atas batas dan pelampauan batas kredit naik ke DBO | 26 Des 2026 | DOC-25 K32, CFG-SL08 |
+| Batas diskon Supervisor diatur per lokasi dan boleh diganti kapan saja. Selama kosong, Supervisor memutuskan dan DBO diberi tahu | 26 Des 2026 | DOC-25 K32, CFG-SL08 |
+| Stok gym tetap dicatat di sistem GFC sampai ringkasan kasir hariannya siap | 27 Des 2026 | DOC-25 K43 |
 | Barang boleh dikirim sebelum atau sesudah pelanggan membayar. Uang yang masuk lebih dulu dicatat sebagai uang muka, dan faktur barang terbit setelah barang dikirim. Menggantikan aturan 11 Des 2026 | 17 Des 2026 | DOC-25 K22, BR-OPS-024 |
 | Pendapatan diakui saat barang dikirim. Untuk PT yang PKP, PPN mengikuti saat uang diterima | 17 Des 2026 | DOC-25 K22 |
 | Pesanan yang sudah disetujui dibatalkan lewat pengajuan pembuatnya dengan alasan, lalu disetujui penyetuju terakhir | 17 Des 2026 | DOC-25 K9 |
 | Barang ke PT lain dalam grup dipindahkan senilai harga pokok. Penjualan antar-PT dengan untung tidak masuk go-live | 7 Des 2026 | OQ-OPS-04 |
-| Penjualan unit properti, PPJB, dan jadwal angsuran tidak masuk go-live | 16 Des 2026 | DOC-25 K1 |
+| Penjualan unit properti, PPJB, dan jadwal angsuran **ikut** go-live, di modul [Penjualan unit](../penjualan-unit/keputusan.md). Mengubah keputusan 16 Des 2026. Konfirmasi manajemen belum tercatat | 25 Des 2026 | DOC-25 K30 |
 | Barang tidak bisa dikirim tanpa pesanan penjualan | 7 Des 2026 | CFG-SL01 |
 | Harga di bawah daftar harga harus disetujui lebih dulu | 7 Des 2026 | CFG-SL04 |
 | Batas kredit berupa peringatan. PT tertentu boleh memilih blokir | 7 Des 2026 | CFG-SL03, OQ-OPS-09 |
@@ -21,7 +27,9 @@
 
 | No | Pertanyaan | Bila belum dijawab | Siapa |
 |---|---|---|---|
-| 9 | Seperti apa bentuk cetak penawaran, pesanan, dan surat jalan per PT? (DOC-22 F-08) | Penawaran belum bisa dicetak dari sistem | Product Owner, Finance |
+| 10 | Adakah sewa kost atau penjualan jasa di luar unit properti saat go-live, dan apakah Accounting perlu menerbitkan faktur langsung tanpa pesanan? (K35) | Cara membuat faktur pelanggan saat go-live belum bisa dipastikan | Accounting, Penjualan |
+| 11 | Unit bisnis mana yang nantinya memakai penjualan barang: gym, kafe, toko, atau lainnya? (K35) Dijawab setelah go-live | Urutan pengerjaannya belum bisa ditentukan | Manajemen, Penjualan |
+| 9 | Seperti apa bentuk cetak penawaran, pesanan, dan surat jalan per PT? (DOC-22 F-08) Dijawab setelah go-live | Dokumennya belum bisa dicetak dari sistem | Product Owner, Finance |
 
 Nomor yang tidak ada di tabel sudah dijawab, digabung ke pertanyaan lain, atau dipindah ke usulan di bawah (disaring 17 Des 2026).
 
@@ -37,16 +45,16 @@ Tidak perlu dijawab. Sistem dibangun dengan cara ini, kecuali ada yang keberatan
 |---|---|
 | Diskon | Sistem memeriksa apakah harga akhir di bawah daftar harga. Tidak ada batas diskon tersendiri |
 | Batas kredit (CFG-SL03) | Semua PT hanya mendapat peringatan |
-| Barang kembali dari pelanggan | Dicatat Manajer Penjualan atau Kepala Gudang. Barang pengganti memakai pesanan baru |
+| Barang kembali dari pelanggan | Dicatat Supervisor Lokasi atau Kepala Gudang. Barang pengganti memakai pesanan baru |
 | Pembatalan surat jalan | Disetujui atasan di modulnya, misalnya Kepala Gudang, karena surat jalan tidak punya penyetuju (DOC-25 K9) |
 
 ## Sedang ditangani tim teknis
 
 | Hal | Dampak ke bisnis |
 |---|---|
-| Rancangan rinci modul persetujuan | Tombol setuju, tolak, dan batal menunggu modul ini jadi. Siapa yang menyetujui tidak berubah |
-| Urutan pembangunan faktur, pembelian, dan penjualan | Hitungan batas kredit baru lengkap setelah faktur penjualan jadi |
-| Tempat data untuk ringkasan harian kasir gym | Menahan penjualan kasir gym, walaupun sistem gym sudah bisa mengirim data |
+| Layar penawaran, pesanan, dan surat jalan | Dibangun setelah go-live. Kerangka datanya sudah disiapkan, jadi tidak perlu memindahkan data nanti |
+| Faktur penjualan tanpa pesanan | Menunggu jawaban nomor 10 |
+| Tempat data untuk ringkasan harian kasir gym | Menahan penjualan kasir gym dan pemindahan stok gym dari GFC |
 
 Rinciannya di [terbuka.md](https://github.com/itdepartementisykariman/Alirgo/blob/functional-architectures/sisi-teknis/modul/penjualan/terbuka.md) sisi teknis.
 

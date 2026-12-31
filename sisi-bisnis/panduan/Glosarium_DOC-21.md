@@ -5,8 +5,8 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Aktif. Diperbarui bila ada awalan ID atau dokumen baru |
-| Versi | 1.9.3 |
-| Tanggal | 19 Desember 2026 |
+| Versi | 1.9.9 |
+| Tanggal | 30 Desember 2026 |
 | ID dokumen | DOC-21 |
 | Pemilik | System Analyst |
 | Pembaca | Semua: sponsor, Finance, Product Owner, QA, Technical Solution Engineer, developer |
@@ -37,14 +37,14 @@
 | DOC-19 | [Katalog-Master-Data_DOC-19.md](https://github.com/itdepartementisykariman/Alirgo/blob/functional-architectures/sisi-teknis/acuan/spesifikasi/Katalog-Master-Data_DOC-19.md) | **FRD** | Katalog master data, padanan ERPNext/Odoo, keputusan modul operasional | MD, D-OPS, OPS-VAL-001–014, OQ-OPS, CFG-SL/PU/ST (definisi awal) |
 | DOC-09 | [Spesifikasi-Fungsional_DOC-09.md](https://github.com/itdepartementisykariman/Alirgo/blob/functional-architectures/sisi-teknis/acuan/spesifikasi/Spesifikasi-Fungsional_DOC-09.md) | **FRD** (desain fungsional) | Role, permission, menu, layar, desain fungsional, pesan validasi | FD, SCR, R-xx.y, FDD, DP, SOD, ACC-VAL, ACC-WARN, CL, GAP, AS |
 | DOC-24 | [Usulan-Modul-Workflow_DOC-24.md](https://github.com/itdepartementisykariman/Alirgo/blob/functional-architectures/sisi-teknis/arsitektur/Usulan-Modul-Workflow_DOC-24.md) | **FRD** (desain fungsional; modul dipilih 17 Des 2026) | Rancangan modul workflow lintas modul berpola Frappe Workflow: state, transisi, syarat, scope penyetuju, Approval Inbox, template persetujuan per dokumen | TB-WF, FR-WF, BR-WF, NFR-WF, WFT, WF-VAL, WF-GAP, D-WF, A-WF, R-WF, OQ-WF, DR-WF, CFG-WF (usulan) |
-| DOC-03 | [User-Story-dan-Kriteria-Uji_DOC-03.md](https://github.com/itdepartementisykariman/Alirgo/blob/functional-architectures/sisi-teknis/acuan/spesifikasi/User-Story-dan-Kriteria-Uji_DOC-03.md) | **FRD** | User story dan kriteria penerimaan (Given/When/Then) | US, AC, US-/AC-MD/SL/PU/ST/IN, AC-X |
+| DOC-03 | [User-Story-dan-Kriteria-Uji_DOC-03.md](https://github.com/itdepartementisykariman/Alirgo/blob/functional-architectures/sisi-teknis/acuan/spesifikasi/User-Story-dan-Kriteria-Uji_DOC-03.md) | **FRD** | User story dan kriteria penerimaan (Given/When/Then) | US, AC, US-/AC-MD/SL/PU/ST/IN/PROP, AC-X |
 | DOC-04 | [Matriks-Keterlacakan_DOC-04.md](https://github.com/itdepartementisykariman/Alirgo/blob/functional-architectures/sisi-teknis/acuan/spesifikasi/Matriks-Keterlacakan_DOC-04.md) | **FRD** (penelusuran) | BIZ → BREQ → FR → US/AC → entitas → FD/SCR → verifikasi | BIZ |
 | DOC-15 | [Analisis-Dashboard-Grup_DOC-15.md](https://github.com/itdepartementisykariman/Alirgo/blob/functional-architectures/sisi-teknis/acuan/spesifikasi/Analisis-Dashboard-Grup_DOC-15.md) | **FRD** (spesifikasi layar) | Spesifikasi dashboard konsolidasi grup (SCR-35) | G (koreksi dashboard), OQ-DASH |
 | DOC-22 | [Peta-Menu-dan-Hak-Akses_DOC-22.md](https://github.com/itdepartementisykariman/Alirgo/blob/functional-architectures/sisi-teknis/acuan/spesifikasi/Peta-Menu-dan-Hak-Akses_DOC-22.md) | **FRD** (menu dan hak akses) | Peta menu, fitur per menu, kaitan antar modul, alur integrasi, matriks role × permission | F (temuan), AS-22-nn (asumsi), G-1–G-3 (penanda celah, §3.9) |
 | DOC-08 | [Diagram-Sistem-Ringkas_DOC-08.md](https://github.com/itdepartementisykariman/Alirgo/blob/functional-architectures/sisi-teknis/arsitektur/Diagram-Sistem-Ringkas_DOC-08.md) | **FRD** (pendukung) | Diagram UML ringkas untuk semua pembaca | — (penomoran bab 1.1, 2.7, …) |
 | DOC-17 | [Blueprint-dan-Tech-Stack_DOC-17.md](https://github.com/itdepartementisykariman/Alirgo/blob/functional-architectures/sisi-teknis/arsitektur/Blueprint-dan-Tech-Stack_DOC-17.md) | **TRD** (utama) | Arsitektur, tech stack, deployment, dev environment, tahapan | T1–T7 |
 | DOC-06 | [Model-Data-Accounting_DOC-06.md](https://github.com/itdepartementisykariman/Alirgo/blob/functional-architectures/sisi-teknis/acuan/erd/Model-Data-Accounting_DOC-06.md) | **TRD** | Model data akuntansi (SA-0–SA-11) | SA, MT, MC, RP, VN, DR, D (keputusan desain), QD, AD |
-| DOC-20 | [Model-Data-Operasional_DOC-20.md](https://github.com/itdepartementisykariman/Alirgo/blob/functional-architectures/sisi-teknis/acuan/erd/Model-Data-Operasional_DOC-20.md) | **TRD** | Model data operasional (SA-12–SA-19) | OC, DR-OPS, D-OPS-DM, QD-OPS |
+| DOC-20 | [Model-Data-Operasional_DOC-20.md](https://github.com/itdepartementisykariman/Alirgo/blob/functional-architectures/sisi-teknis/acuan/erd/Model-Data-Operasional_DOC-20.md) | **TRD** | Model data operasional (SA-12–SA-20) | OC, DR-OPS, D-OPS-DM, QD-OPS |
 | DOC-12 | [Panduan-Engineering_DOC-12.md](https://github.com/itdepartementisykariman/Alirgo/blob/functional-architectures/sisi-teknis/arsitektur/Panduan-Engineering_DOC-12.md) | **TRD** (pintu masuk developer) | Aturan emas, peta modul, alur kritis, urutan build, tes minimum | M0–M17, aturan emas 1–22 (nomor urut, bukan kode) |
 | DOC-07 | [Diagram-Sistem-Lengkap_DOC-07.md](https://github.com/itdepartementisykariman/Alirgo/blob/functional-architectures/sisi-teknis/arsitektur/Diagram-Sistem-Lengkap_DOC-07.md) | **TRD** (pendukung; sebagian fungsional) | Use case, swimlane, sequence, komponen, deployment | UC, UCD, SWL, SD, CMP, DEP, CTX, DFD |
 | DOC-13 | [Struktur-Organisasi_DOC-13.md](../acuan/kebutuhan/Struktur-Organisasi_DOC-13.md) | Keputusan (BRD + TRD) | Keputusan struktur organisasi, PT, rekening bersama, antar-PT | D-ORG, A-ORG, OQ-ORG, R-BANK |
@@ -63,6 +63,21 @@
 - Untuk bisnis: DOC-01 → DOC-05 → DOC-16.
 - Untuk fungsional: DOC-02 → DOC-18/DOC-19 → DOC-09 → DOC-03.
 - Untuk teknis: DOC-17 → DOC-12 → DOC-06/DOC-20.
+
+### 1.3 Letak file di folder `DOC/`
+
+Folder disusun menurut jenis isi, jadi tidak selalu sama dengan kelompok BRD, FRD, dan TRD di §1.2. `README.md`, `CLAUDE.md`, dan `tools/` langsung di bawah `DOC/`.
+
+| Folder | Dokumen |
+|---|---|
+| `00-Register-dan-Peta/` | DOC-14, DOC-21, Panduan Review, peta pengetahuan dan peta koneksi repo |
+| `01-Keputusan-dan-Pertanyaan/` | DOC-23, DOC-25, DOC-26, daftar pertanyaan, permintaan keputusan, bahan Procurement |
+| `02-Kebutuhan/` | DOC-01, DOC-02, DOC-03, DOC-04, DOC-18 |
+| `03-Proses-dan-Alur/` | DOC-05, DOC-07, DOC-08, `Kartu-Alur/` (termasuk `Kartu-Alur/GFC/`) |
+| `04-Rancangan-Fungsional/` | DOC-09, DOC-13, DOC-15, DOC-16, DOC-22, DOC-24, mockup |
+| `05-Model-Data/` | DOC-06, DOC-19, DOC-20, ERD-Viewer, berkas `.drawio` |
+| `06-Teknis/` | DOC-12, DOC-17, ADR-001 |
+| `07-Konfigurasi-dan-SOP/` | DOC-10, DOC-11, Daftar Pengaturan Master |
 
 ---
 
@@ -99,7 +114,7 @@ Kolom **Di mana** menunjukkan tempat definisi resmi. Dokumen lain hanya merujuk.
 | **BR-OPS** | Aturan bisnis modul operasional | DOC-18 §7 | BR-OPS-012 auto-post |
 | **NFR / NFR-OPS** | Non-Functional Requirement (kinerja, keamanan, audit), umum / operasional | SRS §9 / DOC-18 §11 | NFR-017, NFR-OPS-01 |
 | **US / AC** | User Story / Acceptance Criteria | User Stories (DOC-03) | US-056, AC-056a |
-| **US-xx / AC-xx** | Story dan kriteria modul operasional, mengikuti seri FR (MD/SL/PU/ST/IN) | DOC-03 bagian I | US-PU-009, AC-PU-009a |
+| **US-xx / AC-xx** | Story dan kriteria modul operasional, mengikuti seri FR (MD/SL/PU/ST/IN). Seri PROP (penjualan unit properti) dan WF (alur persetujuan) bernomor sendiri | DOC-03 bagian I | US-PU-009, AC-PU-009a |
 | **AC-X** | Kriteria penerimaan lintas story (berlaku umum) | DOC-03 | AC-X07 |
 | **RPT-OPS** | Laporan modul operasional | DOC-18 §12 | RPT-OPS-08 |
 | **MD** | Master Data: butir katalog master | DOC-19 §3 | MD-060 Item |
@@ -115,7 +130,7 @@ Kolom **Di mana** menunjukkan tempat definisi resmi. Dokumen lain hanya merujuk.
 | **FDD** | Functional Design Decision: keputusan desain fungsional | FSD §2.3 | FDD-10 node switcher |
 | **DP** | Design Principle: prinsip desain fungsional | FSD §2.2 | DP-08 |
 | **AS** | Asumsi FSD | FSD §12 | AS-03 single-currency |
-| **GAP** | Celah/isu terbuka desain | FSD §12 | GAP-01 jurnal penutup (keputusan ditutup 17 Des 2026) |
+| **GAP** | Celah/isu terbuka desain | FSD §12 | GAP-01 jurnal penutup (ditutup 30 Des 2026, FR-066) |
 | **CL** | Checklist item tutup periode | FSD FD-14 (parameter di Workbook CFG-I) | CL-07 rekonsiliasi bank |
 | **WFT** | Workflow Template: template alur persetujuan default per jenis dokumen (draft usulan) | DOC-24 §10 | WFT-03 Purchase Order dua tingkat |
 | **WF-GAP** | Celah rancangan persetujuan saat ini | DOC-24 §3 | WF-GAP-01 dua mekanisme approval |
@@ -151,13 +166,13 @@ Kolom **Di mana** menunjukkan tempat definisi resmi. Dokumen lain hanya merujuk.
 | **K** | Koreksi atas mockup kedua stakeholder | DOC-16 §3 | K-03 |
 | **G** | Koreksi atas mockup dashboard stakeholder | DOC-15 §3 | G-01 |
 | **R-OPS / R-BRD-OPS** | Risiko modul operasional (di DOC-18 / di BRD) | DOC-18 §14 / BRD §11 | R-OPS-01 |
-| **T1–T7** | Keputusan teknis baseline (bahasa, database, hosting, IAM, antrean, saldo, storage) | Blueprint (DOC-17) §11 | T1 TypeScript |
+| **T1–T7** | Keputusan teknis baseline (bahasa, database, hosting, login, antrean, saldo, storage) | Blueprint (DOC-17) §11 | T1 Go + React |
 
 ### 3.5 Model data (ERD)
 
 | Awalan | Kepanjangan / arti | Di mana | Contoh |
 |---|---|---|---|
-| **SA** | Subject Area: area subjek data. SA-0–SA-11 akuntansi, SA-12–SA-19 operasional | ERD Accounting §5, DOC-20 §2 | SA-19 Buku stok |
+| **SA** | Subject Area: area subjek data. SA-0–SA-11 akuntansi, SA-12–SA-19 operasional, SA-20 penjualan unit properti | ERD Accounting §5, DOC-20 §2 | SA-19 Buku stok |
 | **MT** | Multi-Tenant rule: aturan isolasi tenant (satu database per tenant + `erp_master`) | ERD Accounting §3 | MT-04 rute dan status tenant dari `erp_master` |
 | **MC** | Modeling Convention: konvensi pemodelan (uuid, decimal, append-only) | ERD Accounting §4 | MC-03 tanpa floating-point |
 | **OC** | Operations Convention: konvensi tambahan modul operasional | DOC-20 §1.3 | OC-04 nama FK berperan |
@@ -178,7 +193,7 @@ Kolom **Di mana** menunjukkan tempat definisi resmi. Dokumen lain hanya merujuk.
 | **SOP** | Standard Operating Procedure | SOP (DOC-11) | SOP-29 Pembelian |
 | **R-BANK** | Aturan rekening bank bersama | DOC-13 §3.5 | R-BANK-03 |
 | **M0–M16** | Milestone build | Handover (DOC-12) §9, Blueprint §10 | M13 Buku stok & valuasi |
-| **UAT-‹AREA›-nn** | Skenario uji UAT (UAT ditunda) | FSD §1.3 | UAT-BNK-01 |
+| **UAT-‹AREA›-nn** | Skenario uji UAT (UAT ditunda) | FSD §1.3; UAT-PROP di Property Modul 01 §10 | UAT-BNK-01 |
 
 ### 3.7 Konfigurasi (CFG)
 
@@ -226,7 +241,7 @@ Kode berikut hanya dipakai di satu dokumen dan **bukan** seri di kamus §3.1–�
 | **AS-22-nn** | Asumsi DOC-22 | DOC-22 §F | AS-nn asumsi FSD (§3.2) |
 | Aturan emas 1–22 | Aturan yang tidak boleh dilanggar developer; nomor urut tabel, bukan kode | DOC-12 §4 | — |
 
-**Folder `Technical Side` (di luar folder DOC)** memakai penomoran sendiri dari rancangan 2–5 Des 2026: K-1–K-11 (keputusan diskusi manager dan senior, `CATATAN-PERUBAHAN 2026-12-02.md`), R-00–R-11 (diagram revisi, `System-Diagrams Revisi 2026-12-02.html`), D-1–D-4 (keputusan desain, `Analisis-Gap-ERP-Isykariman.html`), serta ACC-VAL-TAG-nn, ACC-VAL-IC-nn, dan ACC-VAL-TAX-nn (validasi rancangan). Kode itu **tidak sama** dengan K-nn (DOC-16), R-xx.y (FSD), D-nn (ERD), dan ACC-VAL-nnn (FSD §6).
+**Folder `Arsip/Technical Side/` (di luar folder `DOC/`)** memakai penomoran sendiri dari rancangan 2–5 Des 2026: K-1–K-11 (keputusan diskusi manager dan senior, `CATATAN-PERUBAHAN 2026-12-02.md`), R-00–R-11 (diagram revisi, `System-Diagrams Revisi 2026-12-02.html`), D-1–D-4 (keputusan desain, `Analisis-Gap-ERP-Isykariman.html`), serta ACC-VAL-TAG-nn, ACC-VAL-IC-nn, dan ACC-VAL-TAX-nn (validasi rancangan). Kode itu **tidak sama** dengan K-nn (DOC-16), R-xx.y (FSD), D-nn (ERD), dan ACC-VAL-nnn (FSD §6).
 
 ---
 
@@ -296,6 +311,12 @@ Kode berikut muncul di contoh dan data, **bukan** nomor butir dokumen:
 
 | Versi | Tanggal | Perubahan |
 |---|---|---|
+| 1.9.9 | 30 Desember 2026 | GAP-01 ditutup oleh FR-066 (DOC-25 K78; DOC-14 §3.134). |
+| 1.9.8 | 29 Desember 2026 | Seri US-WF dan AC-WF (DOC-25 K73; DOC-14 §3.129). |
+| 1.9.7 | 29 Desember 2026 | §1.3: letak file di folder baru (DOC-14 §3.110). |
+| 1.9.6 | 28 Desember 2026 | Seri US-PROP, AC-PROP, dan UAT-PROP (DOC-25 K54; DOC-14 §3.104). |
+| 1.9.5 | 28 Desember 2026 | Contoh T1–T7 mengikuti stack Go (DOC-25 K51; DOC-14 §3.101). |
+| 1.9.4 | 25 Desember 2026 | Awalan SA sampai SA-20 (DOC-25 K30; DOC-14 §3.82). |
 | 1.9.3 | 19 Desember 2026 | Isolasi tenant: satu database per tenant + `erp_master` (DOC-25 K28; DOC-14 §3.79). §3.5 awalan MT. |
 | 1.9.2 | 17 Desember 2026 | Contoh D-WF dan GAP mengikuti keputusan 17 Des 2026 (DOC-14 §3.70). |
 | 1.9 | 16 Desember 2026 | Rentang OPS-VAL-015–047; contoh WFT-03 dua tingkat; urutan riwayat diperbaiki (audit 16 Des 2026). |

@@ -88,7 +88,7 @@ table.data td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertica
 .alur .n.p b { font-size: 11.8px; }
 .alur .n.s { border-color: var(--sw-ujung-garis); background: var(--sw-ujung); border-radius: 999px; padding: 12px 18px; }
 .alur .n.o { border-style: dashed; border-color: var(--sw-oto-garis); background: var(--sw-oto); }
-.alur .n .no { position: absolute; top: -9px; left: -9px; width: 20px; height: 20px; border-radius: 50%; background: var(--fg); color: var(--panel); font: 700 10.5px/20px var(--font-mono); font-style: normal; text-align: center; z-index: 3; }
+.alur .n .no { position: absolute; top: -9px; left: -9px; min-width: 20px; padding: 0 3px; height: 20px; border-radius: 10px; background: var(--fg); color: var(--panel); font: 700 10.5px/20px var(--font-mono); font-style: normal; text-align: center; z-index: 3; }
 .alur .n.p .no { top: 8px; left: 16px; }
 
 /* Panah SVG */
@@ -101,7 +101,7 @@ table.data td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertica
 /* Tabel langkah & keterangan */
 .ket-tabel { margin: 0; }
 .ket-tabel td:first-child { width: 42px; text-align: center; font: 700 12px var(--font-mono); }
-.ket-tabel td:first-child span { display: inline-block; min-width: 21px; height: 21px; line-height: 21px; border-radius: 50%; background: var(--fg); color: var(--panel); }
+.ket-tabel td:first-child span { display: inline-block; min-width: 21px; padding: 0 3px; height: 21px; line-height: 21px; border-radius: 11px; background: var(--fg); color: var(--panel); }
 .ket-tabel td:nth-child(2) { white-space: nowrap; }
 .ket-tabel td:nth-child(2) i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 6px; vertical-align: 0; }
 .ket-tabel td { vertical-align: top; font-size: 13.5px; }
@@ -157,14 +157,17 @@ table.data td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertica
   <a href="#kartu-b">B · Belanja Langsung</a>
   <a href="#kartu-c">C · Retur Pembelian</a>
   <a href="#kartu-d">D · Lama vs Baru</a>
+  <a href="#kartu-e">E · Bayar Kontraktor</a>
   <span style="color:#c3c9d5">|</span>
   <a href="Kartu-Alur-O2C-Penjualan.html" style="background:#f0f2f6;color:#111a22;">O2C</a>
   <a href="Kartu-Alur-Inventory-Persediaan.html" style="background:#f0f2f6;color:#111a22;">Inventory</a>
   <a href="Kartu-Alur-R2R-Accounting.html" style="background:#f0f2f6;color:#111a22;">R2R</a>
   <a href="Kartu-Alur-Treasury-Kas-Bank.html" style="background:#f0f2f6;color:#111a22;">Treasury</a>
+  <a href="Kartu-Alur-Properti-Penjualan-Unit.html" style="background:#f0f2f6;color:#111a22;">Properti</a>
   <label><input type="checkbox" id="asli"> Ukuran asli (100%)</label>
 </nav>
 
+<p style="max-width:1100px;margin:18px auto 0;padding:10px 16px;border-radius:8px;background:#fff4dc;color:#6b4100;font-size:14px;line-height:1.5"><b>Status per 29 Des 2026.</b> Kartu A, B, dan E memuat keputusan RAB (<code>K34</code>, <code>K47</code>, <code>K72</code>), biaya proyek sebagai persediaan (<code>K45</code>, <code>K98</code>), dan pajak kontraktor (<code>K48</code>). SPK menyusul setelah go-live (<code>K66</code>) dan persetujuannya masih ditahan, jadi alurnya belum digambar. Kolom SPK di Kartu D hanya mencatat hasil rapat 15 Des 2026.</p>
 <main class="k-daftar">
 
 <!-- ==================== KARTU A ==================== -->
@@ -178,7 +181,7 @@ table.data td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertica
       </div>
       <div class="k-meta">
         <span class="tanda ok">HYBRID TO-BE</span>
-        <span>Swimlane 10 peran · Approval PO SPV → Kepala Procurement (≥ CFG-PU10) · Termin CBD/COD/TOP tanpa DP · Voucher Pengeluaran (diperbarui 15 Des 2026, DOC-26) + Penanganan COA Dadakan (Bea Cukai) + Pemisahan Accounting vs Finance</span>
+        <span>Swimlane 10 peran · Approval PO SPV → Kepala Procurement (≥ CFG-PU10) · Termin CBD/COD/TOP tanpa DP · Voucher Pengeluaran (diperbarui 29 Des 2026) + Penanganan COA Dadakan (Bea Cukai) + Pemisahan Accounting vs Finance</span>
       </div>
     </header>
 
@@ -187,7 +190,7 @@ table.data td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertica
         <section>
           <p class="k-label">Pengertian</p>
           <p class="k-pengertian">
-            Alur resmi pengadaan di atas <b>Rp 500.000</b> (<code>CFG-PU02</code>) hingga tuntas di <b>Accounting &amp; Finance</b>. Setiap dokumen wajib mencantumkan <b>PT</b> &amp; <b>Project</b> di header (<code>BR-017</code>). <b>COA di-set di awal</b> pada Master Data (<code>SCR-58</code>) dengan urutan default otomatis <code>Item Default → Item Group → Akun Default PT</code> (<code>FR-MD-003</code>); jika di tahap Draft PI muncul <b>biaya/COA dadakan</b> (mis. <i>fee bea cukai</i>), penambahan akun dilakukan lewat <b>Controller &amp; FIN_ADMIN</b> di Template COA Grup sebelum PI di-submit (<code>FD-04 R-04.6</code>). <b>Purchase Request</b> project disetujui <b>PM</b>; Purchase Request departemen HO disetujui <b>SPV</b>, lalu <b>Manager departemen</b> (DOC-25 K7). PO dibuat <b>Staf Purchasing</b>, disetujui <b>SPV Procurement</b>, dan mulai <code>CFG-PU10</code> (Rp 5.000.000) dilanjutkan ke <b>Kepala Procurement</b>. Termin hanya <b>CBD, COD, atau TOP, tanpa DP</b> (<code>CFG-PU12</code>). Pada termin CBD, draft PI dibuat dari PO tanpa menunggu PR, dan PR yang menyusul menutup akun penampung <code>2150</code>. Semua jurnal diposting otomatis lewat <code>FD-17</code>.
+            Alur resmi pengadaan di atas <b>Rp 500.000</b> (<code>CFG-PU02</code>) hingga tuntas di <b>Accounting &amp; Finance</b>. Setiap dokumen wajib mencantumkan <b>PT</b> &amp; <b>Project</b> di header (<code>BR-017</code>). <b>COA di-set di awal</b> pada Master Data (<code>SCR-58</code>) dengan urutan default otomatis <code>Item Default → Item Group → Akun Default PT</code> (<code>FR-MD-003</code>); jika di tahap Draft PI muncul <b>biaya/COA dadakan</b> (mis. <i>fee bea cukai</i>), penambahan akun dilakukan lewat <b>Controller &amp; FIN_ADMIN</b> di Template COA Grup sebelum PI di-submit (<code>FD-04 R-04.6</code>). <b>Purchase Request</b> project disetujui <b>PM</b>; Purchase Request departemen HO disetujui <b>SPV</b>, lalu <b>Manager departemen</b> (DOC-25 K7). PO dibuat <b>Staf Purchasing</b>, disetujui <b>SPV Procurement</b>, dan mulai <code>CFG-PU10</code> (Rp 5.000.000) dilanjutkan ke <b>Kepala Procurement</b>. Termin hanya <b>CBD, COD, atau TOP, tanpa DP</b> (<code>CFG-PU12</code>). Pada termin CBD, draft PI dibuat dari PO tanpa menunggu PR, dan PR yang menyusul menutup akun penampung <code>2150</code>. Di project properti setiap baris wajib berkategori pekerjaan supaya sisa RAB terhitung (<code>K47</code>). RAB dan nilai SPK diisi Finance di layar Anggaran Proyek (<code>SCR-74</code>, <code>K72</code>). Semua jurnal diposting otomatis lewat <code>FD-17</code>.
           </p>
           <div class="k-simbol">
             <p class="k-label">Simbol</p>
@@ -210,8 +213,8 @@ table.data td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertica
             <div><i style="background:#5fbfa8"></i><span><b>SPV Procurement</b>Penyetuju PO Tingkat 1 (<code>PURCHASE_SUPERVISOR</code>); PO &lt; <code>CFG-PU10</code> selesai di sini</span></div>
             <div><i style="background:#c9b458"></i><span><b>Kepala Procurement</b>Penyetuju PO Tingkat 2 bila nominal ≥ <code>CFG-PU10</code>; mengetahui Voucher Pengeluaran (<code>PURCHASE_MANAGER</code>)</span></div>
             <div><i style="background:#6d8ce8"></i><span><b>Vendor</b>Kirim barang dengan Surat Jalan (status Di Vendor → Delivery). Dirut (Pak Gun) tidak lagi menyetujui PO; hanya SPK ≥ <code>CFG-PU07</code></span></div>
-            <div><i style="background:#f59a23"></i><span><b>Purchasing</b><code>PURCHASE_USER</code> Staf (administratif) · Buat PO &amp; Input Draft PI + Faktur</span></div>
-            <div><i style="background:#3fb6e8"></i><span><b>Gudang / QC / Admin Logistik</b><code>STOCK_USER</code> · <code>QC</code> · <code>LOGISTICS_ADMIN</code> (Material On-Site, foto ber-watermark, alokasi per unit)</span></div>
+            <div><i style="background:#f59a23"></i><span><b>Purchasing</b><code>PURCHASE_USER</code> Staf (administratif) · Buat PO, Input Draft PI + Faktur, buat Voucher Pengeluaran</span></div>
+            <div><i style="background:#3fb6e8"></i><span><b>Gudang / QC / Admin Logistik</b><code>STOCK_USER</code> · <code>QC</code> · <code>LOGISTICS_ADMIN</code> (Material On-Site, foto ber-watermark, rencana unit)</span></div>
             <div><i style="background:#f39a9a"></i><span><b>Accounting</b><code>ACCOUNTANT</code> (Cek COA, 3-Way Match, verifikasi Voucher Pengeluaran) · <code>CONTROLLER</code> &amp; <code>FIN_ADMIN</code> (COA Grup &amp; Tutup Buku)</span></div>
             <div><i style="background:#e9c23d"></i><span><b>Finance</b>Finance HO / <code>APPROVER</code> (otorisasi Voucher) · <code>FINANCE_OFFICER</code> (PE) · <code>GROUP_TREASURY</code></span></div>
             <div><i style="background:#9aa7b6"></i><span><b>Sistem (FD-17)</b>Buku stok, Auto-Post <code>GL_ENTRY</code>, Subledger AP &amp; Laporan</span></div>
@@ -239,10 +242,10 @@ table.data td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertica
             <!-- Row 1: Pemohon -->
             <div class="n s" id="a0" style="grid-row:1;grid-column:2" data-ke="a1"><b>Butuh barang / jasa</b></div>
             <div class="n" id="a1" style="grid-row:1;grid-column:3" data-ke="a2"><i class="no">1</i><b>Buat &amp; ajukan Purchase Request</b></div>
-            <div class="n s" id="a2x" style="grid-row:1;grid-column:4"><b>PR ditolak</b></div>
+            <div class="n s" id="a2x" style="grid-row:1;grid-column:4"><b>Purchase Request ditolak</b></div>
 
             <!-- Row 2: PM Project -->
-            <div class="n p" id="a2" style="grid-row:2;grid-column:4" data-ke="a3:Ya;a2x:Tidak:balik"><i class="no">2</i><b>Setujui PR (PM)?</b></div>
+            <div class="n p" id="a2" style="grid-row:2;grid-column:4" data-ke="a3:Ya;a2x:Tidak:balik"><i class="no">2</i><b>Setujui Purchase Request?</b></div>
 
 
             <!-- Row 3: SPV Purchasing -->
@@ -255,11 +258,11 @@ table.data td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertica
             <div class="n" id="av1" style="grid-row:4;grid-column:15" data-ke="av2"><i class="no">17a</i><b>Voucher Pengeluaran (diketahui)</b></div>
 
             <!-- Row 5: Vendor -->
-            <div class="n" id="a5x" style="grid-row:5;grid-column:10" data-ke="a6:Surat Jalan"><i class="no">6</i><b>Kirim barang (Delivery)</b></div>
+            <div class="n" id="a5x" style="grid-row:5;grid-column:10" data-ke="a6:Surat Jalan"><i class="no">7</i><b>Kirim barang (Delivery)</b></div>
 
             <!-- Row 6: Staf Purchasing -->
             <div class="n" id="a3" style="grid-row:6;grid-column:5" data-ke="a4"><i class="no">3</i><b>Buat &amp; ajukan PO</b></div>
-            <div class="n" id="a5" style="grid-row:6;grid-column:9" data-ke="a5x:COD/TOP;a7:CBD, bayar dulu"><i class="no">7</i><b>PO dikirim ke vendor</b></div>
+            <div class="n" id="a5" style="grid-row:6;grid-column:9" data-ke="a5x:COD/TOP;a7:CBD, bayar dulu"><i class="no">6</i><b>PO dikirim ke vendor</b></div>
             <div class="n" id="a7" style="grid-row:6;grid-column:11" data-ke="a7c"><i class="no">12</i><b>Input draft PI</b></div>
 
             <!-- Row 7: Gudang -->
@@ -296,32 +299,32 @@ table.data td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertica
               <tr><th>No</th><th>Lajur</th><th>Langkah</th><th>Keterangan &amp; Dampak Akuntansi</th></tr>
             </thead>
             <tbody>
-              <tr><td>–</td><td><i style="background:#a77bdc"></i>Pemohon</td><td><b>Butuh barang / jasa</b> <small>(mulai)</small></td><td>Kebutuhan pengadaan di atas ambang <b>Rp 500.000</b> (<code>CFG-PU02</code>) wajib melalui alur MR → PO.</td></tr>
-              <tr><td><span>1</span></td><td><i style="background:#a77bdc"></i>Pemohon</td><td><b>Buat &amp; ajukan MR</b></td><td>Isi header <b>PT, Project, Gudang</b>, item, qty, dan estimasi harga. Tidak mengirim jurnal GL.<em>SCR-49 · status: Draft → Submitted</em></td></tr>
+              <tr><td>–</td><td><i style="background:#a77bdc"></i>Pemohon</td><td><b>Butuh barang / jasa</b> <small>(mulai)</small></td><td>Kebutuhan pengadaan di atas ambang <b>Rp 500.000</b> (<code>CFG-PU02</code>) wajib melalui alur Purchase Request → PO.</td></tr>
+              <tr><td><span>1</span></td><td><i style="background:#a77bdc"></i>Pemohon</td><td><b>Buat &amp; ajukan Purchase Request</b></td><td>Isi header <b>PT, Project, Gudang</b>, item, qty, dan estimasi harga (terisi dari harga beli terakhir, tidak wajib; <code>K15</code>). Di project properti pilih juga <b>kategori pekerjaan</b> (<code>OPS-VAL-054</code>); kategorinya ikut ke PO. Bila melebihi sisa RAB, muncul <b>peringatan dan alasan wajib diisi</b>, tidak memblokir (<code>K34</code>; peringatan P1, kolom kategori <b>Usulan</b> P0). Tidak mengirim jurnal GL.<em>SCR-49 · status: Draft → Submitted</em></td></tr>
               <tr><td><span>2</span></td><td><i style="background:#8fc77a"></i>PM Project</td><td><b>Setujui Purchase Request?</b> <small>(keputusan)</small></td><td>Purchase Request project (material dan SPK) disetujui <b>PM</b>, tanpa ambang nilai (15 Des 2026, DOC-26). Purchase Request departemen HO disetujui <b>SPV</b>, lalu <b>Manager departemen</b> (17 Des 2026, DOC-25 K7). Empat mata (<code>OPS-SOD-01</code>): penyetuju ≠ pengaju. Jasa/kontraktor lanjut ke alur SPK (DOC-18 §5.3A), tidak digambar di kartu ini.<em>SCR-49 · status: Submitted → Approved / Rejected</em></td></tr>
-              <tr><td>–</td><td><i style="background:#a77bdc"></i>Pemohon</td><td><b>MR ditolak</b> <small>(selesai)</small></td><td>Pengajuan berhenti; bila masih dibutuhkan, pemohon merevisi atau mengajukan MR baru.</td></tr>
-              <tr><td><span>3</span></td><td><i style="background:#f59a23"></i>Purchasing</td><td><b>Buat &amp; ajukan PO</b></td><td>Vendor baru: minimal 3 penawaran (<code>CFG-PU11</code>). Satu PO per vendor; nomor PO mengikuti Purchase Request. Termin <b>CBD/COD/TOP tanpa DP</b> (<code>CFG-PU12</code>). Pemasok tidak <code>on_hold</code> (<code>OPS-VAL-035</code>).<em>SCR-50 · status: Draft → Pending Approval</em></td></tr>
+              <tr><td>–</td><td><i style="background:#a77bdc"></i>Pemohon</td><td><b>Purchase Request ditolak</b> <small>(selesai)</small></td><td>Pengajuan berhenti; bila masih dibutuhkan, pemohon merevisi atau mengajukan Purchase Request baru.</td></tr>
+              <tr><td><span>3</span></td><td><i style="background:#f59a23"></i>Purchasing</td><td><b>Buat &amp; ajukan PO</b></td><td>Vendor baru: minimal 3 penawaran (<code>CFG-PU11</code>), kecuali material alam dari warga atau alasan lain yang disetujui Kepala Procurement (<code>K15</code>). Satu PO per vendor; nomor PO mengikuti Purchase Request. Termin <b>CBD/COD/TOP tanpa DP</b> (<code>CFG-PU12</code>). Pemasok tidak <code>on_hold</code> (<code>OPS-VAL-035</code>). <b>PO yang disetujui mengurangi sisa RAB</b>; Purchase Request belum (<code>K47</code>).<em>SCR-50 · status: Draft → Pending Approval</em></td></tr>
               <tr><td><span>4</span></td><td><i style="background:#5fbfa8"></i>SPV Procurement</td><td><b>Setujui PO (SPV)?</b> <small>(keputusan)</small></td><td>Approval PO tingkat 1 (<code>purchase_order.approve</code>). PO &lt; <code>CFG-PU10</code> (Rp 5.000.000) selesai di sini; PO ≥ Rp 5.000.000 naik ke Kepala Procurement.</td></tr>
               <tr><td><span>5</span></td><td><i style="background:#c9b458"></i>Kepala Procurement</td><td><b>Setujui PO (Kepala Procurement)?</b> <small>(keputusan · ≥ CFG-PU10)</small></td><td>Tingkat tertinggi PO material; penyetuju ≠ tingkat 1 (<code>OPS-SOD-02</code>). Tidak ada tingkat Dirut untuk PO sejak 15 Des 2026.</td></tr>
-              <tr><td><span>6</span></td><td><i style="background:#6d8ce8"></i>Vendor</td><td><b>Kirim barang (Delivery)</b></td><td>Purchasing memperbarui status kirim <b>Di Vendor → Delivery</b> dan mencatat nomor Surat Jalan (FR-PU-017).</td></tr>
-              <tr><td><span>7</span></td><td><i style="background:#f59a23"></i>Purchasing</td><td><b>PO dikirim ke vendor</b></td><td>PT &amp; Project diwariskan ke dokumen turunan. <b>COD/TOP</b>: barang datang dulu. <b>CBD</b>: dibayar lebih dulu (Langkah 12, 18), barang menyusul (Langkah 19).<em>SCR-50 · status: Approved (To Receive and Bill)</em></td></tr>
-              <tr><td><span>10</span></td><td><i style="background:#3fb6e8"></i>Gudang / QC / Logistik</td><td><b>Material On-Site (Purchase Receipt)</b></td><td>QC/Admin Logistik atau Staf Gudang membuat <i>Purchase Receipt</i> (boleh bertahap), <b>foto ber-watermark</b> wajib, Admin Logistik mengisi alokasi per unit/blok. Qty ≤ sisa PO + <code>CFG-PU04</code> (<code>OPS-VAL-019</code>).<em>SCR-51 · status kirim: On-Site</em></td></tr>
+              <tr><td><span>6</span></td><td><i style="background:#f59a23"></i>Purchasing</td><td><b>PO dikirim ke vendor</b></td><td>PT &amp; Project diwariskan ke dokumen turunan. <b>COD/TOP</b>: barang datang dulu. <b>CBD</b>: dibayar lebih dulu (Langkah 12, 18), barang menyusul (Langkah 19).<em>SCR-50 · status: Approved (To Receive and Bill)</em></td></tr>
+              <tr><td><span>7</span></td><td><i style="background:#6d8ce8"></i>Vendor</td><td><b>Kirim barang (Delivery)</b></td><td>Purchasing memperbarui status kirim <b>Di Vendor → Delivery</b> dan mencatat nomor Surat Jalan (FR-PU-016).</td></tr>
+              <tr><td><span>10</span></td><td><i style="background:#3fb6e8"></i>Gudang / QC / Logistik</td><td><b>Material On-Site (Purchase Receipt)</b></td><td>QC/Admin Logistik atau Staf Gudang membuat <i>Purchase Receipt</i> (boleh bertahap), <b>foto ber-watermark</b> wajib, Admin Logistik mengisi <b>rencana</b> unit/blok. Pembagian yang dihitung dilakukan saat bahan dipakai (<code>K44</code>, Kartu Inventory D). Semua bahan bangunan didaftarkan sebagai barang stok. Qty ≤ sisa PO + <code>CFG-PU04</code> (<code>OPS-VAL-019</code>).<em>SCR-51 · status kirim: On-Site</em></td></tr>
               <tr><td><span>11</span></td><td><i style="background:#9aa7b6"></i>Sistem (FD-17)</td><td><b>Catat stok &amp; GL PR</b> <small>(otomatis)</small></td><td>Buku stok (<code>STOCK_LEDGER_ENTRY</code>) dan jurnal perpetual diposting atomik tanpa approval voucher (<code>BR-OPS-012</code>).<code>Stok: D 1150 · K 2150</code><code>Aset ≥ 500 rb: D 1210 · K 2155</code><code>Non-stok (CFG-PU08): D Beban · K 2150</code></td></tr>
               <tr><td><span>12</span></td><td><i style="background:#f59a23"></i>Purchasing</td><td><b>Input draft PI</b></td><td>Terima faktur &amp; lampiran dari Supplier (termasuk bila ada tagihan biaya tambahan seperti <i>fee bea cukai</i>/ongkir), buat draft <i>Purchase Invoice</i> tertaut PO &amp; PR (PR belum ada bila termin CBD), unggah foto faktur (wajib), lalu kirim ke <b>Accounting</b>. Dokumen tetap <i>Draft</i>; operasional tidak memilih COA manual.<em>SCR-38 · sesuai alur AP Lokal langkah 1–3</em></td></tr>
-              <tr><td><span>13</span></td><td><i style="background:#f39a9a"></i>Accounting</td><td><b>COA tersedia?</b> <small>(keputusan)</small></td><td>Pada kondisi normal, COA terisi otomatis dari setup awal (<code>SCR-58</code>) dengan urutan bertingkat <code>Item Default → Item Group → Akun Default PT</code> (<code>FR-MD-003</code>). Jika akun sudah ada (termasuk Item Jasa existing mis. <code>JASA-BEA-CUKAI</code>), langsung ke Langkah 15. Jika muncul <b>biaya/COA dadakan</b> yang belum ada di COA Grup, masuk ke Langkah 13.</td></tr>
+              <tr><td><span>13</span></td><td><i style="background:#f39a9a"></i>Accounting</td><td><b>COA tersedia?</b> <small>(keputusan)</small></td><td>Pada kondisi normal, COA terisi otomatis dari setup awal (<code>SCR-58</code>) dengan urutan bertingkat <code>Item Default → Item Group → Akun Default PT</code> (<code>FR-MD-003</code>). Jika akun sudah ada (termasuk Item Jasa existing mis. <code>JASA-BEA-CUKAI</code>), langsung ke Langkah 16. Jika muncul <b>biaya/COA dadakan</b> yang belum ada di COA Grup, masuk ke Langkah 14.</td></tr>
               <tr><td><span>14</span></td><td><i style="background:#f39a9a"></i>Accounting</td><td><b>Approve &amp; tambah COA</b> <small>(COA dadakan)</small></td><td><code>CONTROLLER</code> mengevaluasi apakah benar-benar butuh kode akun baru (atau cukup akun beban existing + dimensi Project). Bila disetujui, <code>FIN_ADMIN</code> menambahkan akun ke <b>Template COA Grup</b> dan memetakan default di <code>SCR-58</code> (bila berulang).<em>FD-04 R-04.6 · COA Tunggal Grup (D-ORG-13) · fitur Landed Cost ke 1150 di P2</em></td></tr>
               <tr><td><span>15</span></td><td><i style="background:#9aa7b6"></i>Sistem (FD-17)</td><td><b>Sebar COA ke PT</b> <small>(otomatis)</small></td><td>Sistem otomatis menyebarkan akun baru dari Template COA Grup ke PT terkait sehingga langsung aktif dan dapat dipilih pada baris Draft PI.</td></tr>
               <tr><td><span>16</span></td><td><i style="background:#f39a9a"></i>Accounting</td><td><b>Periksa &amp; 3-Way Match?</b> <small>(keputusan)</small></td><td><b>Accounting</b> mencocokkan <b>PO – PR – Faktur</b> sebelum pembayaran (bila PR belum ada karena termin CBD: PO – Faktur, dan tiga arah selesai saat PR; toleransi harga <code>CFG-PU06</code> 0%, <code>OPS-VAL-020</code>) dan memastikan pratinjau akun/jurnal sudah tepat. Empat mata (<code>OPS-SOD-03</code>): pemeriksa ≠ penginput. Jika tidak cocok, dikembalikan ke Purchasing; jika <b>OK</b>, utang diakui dan diteruskan ke <b>Finance</b>.</td></tr>
-              <tr><td><span>17</span></td><td><i style="background:#9aa7b6"></i>Sistem (FD-17)</td><td><b>Posting GL PI &amp; AP</b> <small>(otomatis)</small></td><td>Akun penampung <code>2150/2155</code> dinihilkan, lalu PPN Masukan &amp; Utang Usaha diakui otomatis. Tagihan muncul di antrean bayar Finance.<code>D 2150/2155 · D 1140 PPN Masukan · K 2110 Utang Usaha</code></td></tr>
-              <tr><td><span>17a</span></td><td><i style="background:#c9b458"></i>Kepala Procurement</td><td><b>Voucher Pengeluaran (diketahui)</b></td><td>Voucher Pengeluaran adalah dokumen internal Finance, berbeda dari Purchase Invoice (tagihan vendor). Dibuat per tagihan dengan alokasi per unit, lalu diketahui Kepala Procurement (FR-PU-028).</td></tr>
-              <tr><td><span>17b</span></td><td><i style="background:#f39a9a"></i>Accounting</td><td><b>Verifikasi Voucher Pengeluaran</b></td><td>Accounting memverifikasi kelengkapan tagihan dan alokasi (<code>disbursement_voucher.verify</code>; <code>OPS-SOD-09</code>). Alokasi lintas PT <b>diputuskan 16 Des 2026</b>: saat otorisasi sistem membentuk jurnal per PT dan pasangan antar-PT 1130/2140 otomatis (BR-OPS-031).</td></tr>
-              <tr><td><span>18</span></td><td><i style="background:#e9c23d"></i>Finance</td><td><b>Otorisasi voucher &amp; bayar (PE)</b></td><td>Finance (<code>APPROVER</code>) mengotorisasi Voucher Pengeluaran, lalu <code>FINANCE_OFFICER</code> membuat <i>Payment Entry</i> (boleh bertahap, unggah bukti transfer).<code>D 2110 Utang Usaha · K 1112.nn Bank</code><em>SCR-39</em></td></tr>
-                            <tr><td><span>19</span></td><td><i style="background:#3fb6e8"></i>Gudang</td><td><b>Terima barang menyusul (PR)</b></td><td>Hanya untuk PO bertermin CBD (Langkah 7, 12, 18). Staf Gudang membuat <i>Purchase Receipt</i> dari PO saat barang datang; sistem memposting stok dan GL (stok D 1150 · K 2150; aset D 1210 · K 2155) yang menutup akun penampung yang sudah didebit PI di Langkah 17. Foto bukti wajib; qty terima ≤ sisa PO + toleransi <code>CFG-PU04</code>. Saat inilah penerimaan barang diketahui.<em>SCR-51 · dokumen Submitted tidak diubah</em></td></tr>
+              <tr><td><span>17</span></td><td><i style="background:#9aa7b6"></i>Sistem (FD-17)</td><td><b>Posting GL PI &amp; AP</b> <small>(otomatis)</small></td><td>Akun penampung <code>2150/2155</code> dinihilkan, lalu PPN Masukan &amp; Utang Usaha diakui otomatis. PPN masuk <code>1140</code> hanya bila PT sudah PKP dan ada faktur pajak; selain itu menjadi biaya (<code>K75</code>). Tagihan muncul di antrean bayar Finance.<code>D 2150/2155 · D 1140 PPN Masukan · K 2110 Utang Usaha</code></td></tr>
+              <tr><td><span>17a</span></td><td><i style="background:#c9b458"></i>Kepala Procurement</td><td><b>Voucher Pengeluaran (diketahui)</b></td><td>Voucher Pengeluaran adalah dokumen internal Finance, berbeda dari Purchase Invoice (tagihan vendor). Dibuat Staf Procurement per tagihan (<code>K3</code>), lalu diketahui Kepala Procurement (FR-PU-021). Alokasi per unit di voucher hanya untuk upah dan jasa, supaya bahan tidak terhitung dua kali (<code>K44</code>).</td></tr>
+              <tr><td><span>17b</span></td><td><i style="background:#f39a9a"></i>Accounting</td><td><b>Verifikasi Voucher Pengeluaran</b></td><td>Accounting memverifikasi kelengkapan tagihan dan alokasi (<code>disbursement_voucher.verify</code>; <code>OPS-SOD-09</code>). Alokasi lintas PT <b>diputuskan 16 Des 2026</b>: saat otorisasi sistem membentuk jurnal per PT dan pasangan antar-PT 1130/2140 otomatis (BR-OPS-031), jadi bebannya masuk bulan yang benar walaupun dibayar bulan berikutnya (<code>K20</code>).</td></tr>
+              <tr><td><span>18</span></td><td><i style="background:#e9c23d"></i>Finance</td><td><b>Otorisasi voucher &amp; bayar (PE)</b></td><td>Finance (<code>APPROVER</code>) mengotorisasi Voucher Pengeluaran. Tagihan mulai Rp50 juta juga diotorisasi <b>Finance Controller</b> (<code>K67</code>, <code>K98</code>). Lalu <code>FINANCE_OFFICER</code> membuat <i>Payment Entry</i> (boleh bertahap, unggah bukti transfer). Payment Entry dari voucher ini tidak diverifikasi atau disetujui ulang (<code>K6</code>). Pembayaran kontraktor dipotong PPh, lihat Kartu E.<code>D 2110 Utang Usaha · K 1112.nn Bank</code><em>SCR-39</em></td></tr>
+                            <tr><td><span>19</span></td><td><i style="background:#3fb6e8"></i>Gudang</td><td><b>Terima barang menyusul (PR)</b></td><td>Hanya untuk PO bertermin CBD (Langkah 6, 12, 18). Staf Gudang membuat <i>Purchase Receipt</i> dari PO saat barang datang; sistem memposting stok dan GL (stok D 1150 · K 2150; aset D 1210 · K 2155) yang menutup akun penampung yang sudah didebit PI di Langkah 17. Foto bukti wajib; qty terima ≤ sisa PO + toleransi <code>CFG-PU04</code>. Saat inilah penerimaan barang diketahui.<em>SCR-51 · dokumen Submitted tidak diubah</em></td></tr>
               <tr><td>–</td><td><i style="background:#3fb6e8"></i>Gudang</td><td><b>Penerimaan tercatat</b> <small>(selesai)</small></td><td>Stok bertambah dan akun penampung <code>2150</code> kembali nol. Pembelian yang dibayar lebih dulu tuntas dari sisi barang.</td></tr>
               <tr><td><span>20</span></td><td><i style="background:#9aa7b6"></i>Sistem (FD-17)</td><td><b>Posting GL Pelunasan</b> <small>(otomatis)</small></td><td>Menggantikan input manual langkah 6 AP Lokal: sistem otomatis mengurangi utang usaha &amp; saldo bank, serta menyimpan arsip digital voucher + bukti transfer. Status PE: <i>Unreconciled</i>.<code>D 2110 Utang Usaha · K 1112.nn Bank</code></td></tr>
-              <tr><td><span>21</span></td><td><i style="background:#e9c23d"></i>Finance</td><td><b>Rekonsiliasi bank</b></td><td><code>GROUP_TREASURY</code> mengimpor rekening koran, mencocokkan ke PE/voucher, dan menandatangani rekonsiliasi (<code>SOD-09</code>: penyiap ≠ penanda tangan).<em>SCR-31, SCR-32 · status PE → Reconciled</em></td></tr>
-              <tr><td><span>22</span></td><td><i style="background:#f39a9a"></i>Accounting</td><td><b>Review GL &amp; tutup buku</b></td><td><code>CONTROLLER</code> / Accounting memverifikasi kelengkapan arsip digital &amp; checklist tutup bulan: rekonsiliasi bank selesai (<code>CL-07</code>, <i>blocking</i>). Selisih Persediaan <code>1150</code> vs Buku Stok (<code>CL-11</code>) dan saldo <code>2150/2155</code> yang lama mengendap (<code>CL-12</code>) diperingatkan.<em>SCR-15 · periode OPEN → CLOSED</em></td></tr>
-              <tr><td>–</td><td><i style="background:#9aa7b6"></i>Sistem (FD-17)</td><td><b>Laporan Keuangan</b> <small>(selesai)</small></td><td>Neraca, Laba Rugi, Aging AP, Buku Besar, dan Laporan Berjenjang tersedia per PT, per Project, hingga konsolidasi Grup.<em>SCR-16–19, SCR-33</em></td></tr>
+              <tr><td><span>21</span></td><td><i style="background:#e9c23d"></i>Finance</td><td><b>Rekonsiliasi bank</b></td><td><code>GROUP_TREASURY</code> mengimpor rekening koran, mencocokkan ke PE/voucher, dan menandatangani rekonsiliasi. Di Isykariman role ini dipegang Finance HO (<code>K25</code>; <code>SOD-09</code>: penyiap ≠ penanda tangan).<em>SCR-31, SCR-32 · status PE → Reconciled</em></td></tr>
+              <tr><td><span>22</span></td><td><i style="background:#f39a9a"></i>Accounting</td><td><b>Review GL &amp; tutup buku</b></td><td><code>CONTROLLER</code> / Accounting memverifikasi kelengkapan arsip digital &amp; checklist tutup bulan: rekonsiliasi bank selesai (<code>CL-07</code>, <i>blocking</i>). Selisih Persediaan <code>1150</code> vs Buku Stok (<code>CL-11</code>) dan saldo <code>2150/2155</code> yang lama mengendap (<code>CL-12</code>) diperingatkan, begitu juga bahan yang belum dibagi ke unit (<code>CL-13</code>).<em>SCR-15 · periode OPEN → CLOSED</em></td></tr>
+              <tr><td>–</td><td><i style="background:#9aa7b6"></i>Sistem (FD-17)</td><td><b>Laporan Keuangan</b> <small>(selesai)</small></td><td>Neraca, Laba Rugi, Aging AP, Buku Besar, dan Laporan Berjenjang tersedia per PT, per Project, hingga gabungan Grup. Saat go-live laporan gabungan belum dieliminasi antar-PT (<code>K23</code>).<em>SCR-16–19, SCR-33</em></td></tr>
             </tbody>
           </table>
         </div>
@@ -329,7 +332,7 @@ table.data td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertica
     </div>
 
     <footer class="k-kaki">
-      <span>ERP Isykariman Group · Arsitektur Hybrid Procure to Pay (Purchase Request → SPV → Kepala Procurement → On-Site → Voucher Pengeluaran → Finance) · diperbarui 15 Des 2026 (DOC-26)</span>
+      <span>ERP Isykariman Group · Arsitektur Hybrid Procure to Pay (Purchase Request → SPV → Kepala Procurement → On-Site → Voucher Pengeluaran → Finance) · diperbarui 29 Des 2026</span>
       <span>Angka di kotak = nomor langkah pada tabel · Koreksi dokumen Submitted melalui Reversal / Retur</span>
     </footer>
   </div>
@@ -355,7 +358,7 @@ table.data td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertica
         <section>
           <p class="k-label">Pengertian</p>
           <p class="k-pengertian">
-            Jalur pendek tanpa MR/PO/PR untuk <b>pengeluaran non-PO</b>: reimburse, petty cash, dan pembayaran recurring/kontrak (mis. sewa), dibedakan per <b>Jenis Biaya</b>/COA. <b>Barang/material</b> di atas <code>CFG-PU02</code> tetap ditolak (<code>OPS-VAL-023</code>) dan wajib Kartu A; jenis biaya tidak dibatasi nominal, Rp 500.000 hanya estimasi (<code>CFG-PU13</code>, peringatan <code>OPS-VAL-045</code>; diputuskan 16 Des 2026). Stok dan jurnal GL <b>baru terbentuk setelah disetujui</b>: barang oleh Kepala Procurement, jenis biaya oleh SPV atau PM lalu DBO untuk BU/project, dan SPV lalu Manager departemen untuk HO (DOC-24 WFT-05, DOC-25 K7), dengan kontrol empat mata (<code>OPS-SOD-04</code>: penyetuju ≠ pembelanja).
+            Jalur pendek tanpa Purchase Request, PO, dan Purchase Receipt untuk <b>pengeluaran non-PO</b>: reimburse, petty cash, dan pembayaran recurring/kontrak (mis. sewa), dibedakan per <b>Jenis Biaya</b>/COA. <b>Barang/material</b> di atas <code>CFG-PU02</code> yang <b>sudah dibayar</b> dengan kas kecil atau uang pribadi diperingatkan dan wajib diberi alasan (<code>OPS-VAL-080</code>, <code>K85</code>); bila vendornya belum dibayar tetap ditolak (<code>OPS-VAL-023</code>) dan wajib Kartu A; jenis biaya tidak dibatasi nominal, Rp 500.000 hanya estimasi (<code>CFG-PU13</code>, peringatan <code>OPS-VAL-045</code>; diputuskan 16 Des 2026). Stok dan jurnal GL <b>baru terbentuk setelah disetujui</b>: barang oleh Kepala Procurement, jenis biaya oleh SPV atau PM lalu DBO untuk BU/project, dan SPV lalu Manager departemen untuk HO (DOC-24 WFT-05, DOC-25 K7), dengan kontrol empat mata (<code>OPS-SOD-04</code>: penyetuju ≠ pembelanja).
           </p>
           <div class="k-simbol">
             <p class="k-label">Simbol</p>
@@ -374,7 +377,7 @@ table.data td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertica
           <p class="k-label">Bagian (lajur) &amp; peran</p>
           <div class="k-bagian">
             <div><i style="background:#a77bdc"></i><span><b>Pembelanja</b>Staf · Admin Ops · Purchasing · Gudang (<code>SCR-52</code>)</span></div>
-            <div><i style="background:#f39a9a"></i><span><b>Kepala Procurement</b><code>PURCHASE_MANAGER</code> (memeriksa &amp; mengetahui nota; diubah 15 Des 2026, DOC-26)</span></div>
+            <div><i style="background:#f39a9a"></i><span><b>Kepala Procurement</b><code>PURCHASE_MANAGER</code> (memeriksa &amp; mengetahui nota barang). Jenis biaya: SPV atau PM, lalu DBO; di HO SPV, lalu Manager departemen</span></div>
             <div><i style="background:#f39a9a"></i><span><b>Accounting</b><code>ACCOUNTANT</code> (verifikasi Voucher Pengeluaran penggantian)</span></div>
             <div><i style="background:#e9c23d"></i><span><b>Finance &amp; Trs</b>Finance HO (PE ganti <code>2160</code>) · <code>GROUP_TREASURY</code></span></div>
             <div><i style="background:#9aa7b6"></i><span><b>Sistem (FD-17)</b>Update stok &amp; Auto-Post <code>GL_ENTRY</code></span></div>
@@ -400,7 +403,7 @@ table.data td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertica
             <div class="n p" id="b2" style="grid-row:2;grid-column:4" data-ke="b3:Ya;b1:Tidak:balik"><i class="no">2</i><b>Nota sah?</b></div>
 
             <div class="n o" id="b3" style="grid-row:5;grid-column:5" data-ke="b4"><i class="no">3</i><b>Catat stok &amp; GL</b></div>
-            <div class="n p" id="b4" style="grid-row:5;grid-column:6" data-ke="b5v:Ya;b4s:Tidak"><i class="no">4</i><b>Uang pribadi?</b></div>
+            <div class="n p" id="b4" style="grid-row:5;grid-column:6" data-ke="b5v:Ya;b4s:Tidak"><i class="no">4</i><b>Uang pribadi atau transfer?</b></div>
             <div class="n s" id="b4s" style="grid-row:5;grid-column:7"><b>Selesai (Kas Kecil)</b></div>
 
             <div class="n" id="b5v" style="grid-row:3;grid-column:7" data-ke="b5"><i class="no">4a</i><b>Verifikasi Voucher Pengeluaran</b></div>
@@ -419,14 +422,14 @@ table.data td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertica
               <tr><th>No</th><th>Lajur</th><th>Langkah</th><th>Keterangan &amp; Dampak Akuntansi</th></tr>
             </thead>
             <tbody>
-              <tr><td>–</td><td><i style="background:#a77bdc"></i>Pembelanja</td><td><b>Butuh pengeluaran non-PO</b> <small>(mulai)</small></td><td>Reimburse, petty cash, atau pembayaran recurring/kontrak; dibayar kas kecil, transfer, atau uang pribadi staf. Barang/material di atas <code>CFG-PU02</code> ditolak (<code>OPS-VAL-023</code>); jenis biaya berbasis kontrak wajib nomor kontrak dan periode (<code>OPS-VAL-046</code>).</td></tr>
-              <tr><td><span>1</span></td><td><i style="background:#a77bdc"></i>Pembelanja</td><td><b>Belanja &amp; ajukan nota</b></td><td>Buat draft <i>PI Belanja Langsung</i> (header PT, Project, Gudang, sumber dana, foto nota wajib), lalu ajukan ke Kepala Procurement. Stok &amp; GL belum bergerak.<em>SCR-52 · status: Draft → Submitted</em></td></tr>
-              <tr><td><span>2</span></td><td><i style="background:#f39a9a"></i>Kepala Procurement</td><td><b>Nota sah?</b> <small>(keputusan)</small></td><td>Kepala Procurement (<code>direct_purchase.approve</code>) mengetahui dan memeriksa keabsahan &amp; kewajaran nota barang; jenis biaya di BU/project disetujui SPV atau PM, lalu DBO; di HO disetujui SPV, lalu Manager departemen (DOC-25 K4, K7). Empat mata (<code>OPS-SOD-04</code>): penyetuju ≠ pembelanja. Bila ditolak, dikembalikan untuk perbaikan.</td></tr>
-              <tr><td><span>3</span></td><td><i style="background:#9aa7b6"></i>Sistem (FD-17)</td><td><b>Catat stok &amp; GL</b> <small>(otomatis)</small></td><td>Saat disetujui, stok bertambah di gudang dokumen dan jurnal GL diposting otomatis via <code>FD-17</code>.<code>Kas kecil: D 1150/Beban · D 1140 · K 1111 Kas Kecil PT</code><code>Uang pribadi: D 1150/Beban · D 1140 · K 2160 Utang Penggantian Karyawan</code></td></tr>
-              <tr><td><span>4</span></td><td><i style="background:#9aa7b6"></i>Sistem (FD-17)</td><td><b>Uang pribadi?</b> <small>(keputusan)</small></td><td>Bila sumber dana Kas Kecil (<code>1111</code>), proses selesai tanpa penggantian.</td></tr>
+              <tr><td>–</td><td><i style="background:#a77bdc"></i>Pembelanja</td><td><b>Butuh pengeluaran non-PO</b> <small>(mulai)</small></td><td>Reimburse, petty cash, atau pembayaran recurring/kontrak; dibayar kas kecil, transfer, atau uang pribadi staf. Barang/material di atas <code>CFG-PU02</code> wajib diberi alasan bila sudah dibayar (<code>OPS-VAL-080</code>), dan ditolak bila dibayar transfer (<code>OPS-VAL-023</code>); jenis biaya berbasis kontrak wajib nomor kontrak dan periode (<code>OPS-VAL-046</code>).</td></tr>
+              <tr><td><span>1</span></td><td><i style="background:#a77bdc"></i>Pembelanja</td><td><b>Belanja &amp; ajukan nota</b></td><td>Buat draft <i>PI Belanja Langsung</i> (header PT, Project, Gudang, sumber dana, foto nota wajib), lalu ajukan ke penyetujunya (Langkah 2). Di project properti pilih <b>kategori pekerjaan</b>, karena pengeluaran tanpa PO juga mengurangi sisa RAB (<code>K47</code>). Stok &amp; GL belum bergerak.<em>SCR-52 · status: Draft → Submitted</em></td></tr>
+              <tr><td><span>2</span></td><td><i style="background:#f39a9a"></i>Kepala Procurement</td><td><b>Nota sah?</b> <small>(keputusan)</small></td><td>Kepala Procurement (<code>direct_purchase.approve</code>) mengetahui dan memeriksa keabsahan &amp; kewajaran nota barang, termasuk alasan untuk nota bertanda di atas batas PO (<code>K85</code>); jenis biaya di BU/project disetujui SPV atau PM, lalu DBO; di HO disetujui SPV, lalu Manager departemen (DOC-25 K4, K7). Empat mata (<code>OPS-SOD-04</code>): penyetuju ≠ pembelanja. Bila ditolak, dikembalikan untuk perbaikan.</td></tr>
+              <tr><td><span>3</span></td><td><i style="background:#9aa7b6"></i>Sistem (FD-17)</td><td><b>Catat stok &amp; GL</b> <small>(otomatis)</small></td><td>Saat disetujui, stok bertambah di gudang dokumen dan jurnal GL diposting otomatis via <code>FD-17</code>. Untuk project properti, upah memakai <code>1462</code> dan jasa borongan <code>1463</code>, bukan beban (<code>K45</code>, <code>K98</code>).<code>Kas kecil: D 1150/Beban · D 1140 · K 1111 Kas Kecil PT</code><code>Uang pribadi: D 1150/Beban · D 1140 · K 2160 Utang Penggantian Karyawan</code></td></tr>
+              <tr><td><span>4</span></td><td><i style="background:#9aa7b6"></i>Sistem (FD-17)</td><td><b>Uang pribadi atau transfer?</b> <small>(keputusan)</small></td><td>Bila sumber dana Kas Kecil (<code>1111</code>), proses selesai tanpa penggantian. Uang pribadi diganti, dan transfer dibayar Finance; keduanya lewat Voucher Pengeluaran (Langkah 4a).</td></tr>
               <tr><td>–</td><td><i style="background:#9aa7b6"></i>Sistem (FD-17)</td><td><b>Selesai (Kas Kecil)</b> <small>(selesai)</small></td><td>Saldo kas kecil PT berkurang dan transaksi masuk ke GL &amp; laporan keuangan.</td></tr>
-              <tr><td><span>4a</span></td><td><i style="background:#f39a9a"></i>Accounting</td><td><b>Verifikasi Voucher Pengeluaran</b></td><td>Penggantian uang pribadi (dan isi ulang kas kecil) dibuatkan <b>Voucher Pengeluaran</b> oleh Finance, lalu langsung diverifikasi <b>Accounting</b>, karena pengajuannya sudah disetujui di Langkah 2 (<code>disbursement_voucher.verify</code>, FR-PU-028).</td></tr>
-              <tr><td><span>5</span></td><td><i style="background:#e9c23d"></i>Finance &amp; Trs</td><td><b>Otorisasi voucher &amp; bayar PE</b></td><td>Finance (<code>APPROVER</code>) mengotorisasi Voucher Pengeluaran. <b>Finance</b> mengeksekusi <i>Payment Entry</i> penggantian karyawan tanpa persetujuan ulang, karena vouchernya sudah diverifikasi <b>Accounting</b> di Langkah 4a dan diotorisasi (DOC-25 K6), lalu transfer, dan dicocokkan saat rekonsiliasi bank oleh <code>GROUP_TREASURY</code>.<em>SCR-39 · SCR-31/32</em></td></tr>
+              <tr><td><span>4a</span></td><td><i style="background:#f39a9a"></i>Accounting</td><td><b>Verifikasi Voucher Pengeluaran</b></td><td>Penggantian uang pribadi (dan isi ulang kas kecil) dibuatkan <b>Voucher Pengeluaran</b> oleh Finance (<code>K3</code>), lalu langsung diverifikasi <b>Accounting</b>, karena pengajuannya sudah disetujui di Langkah 2 (<code>disbursement_voucher.verify</code>, FR-PU-021).</td></tr>
+              <tr><td><span>5</span></td><td><i style="background:#e9c23d"></i>Finance &amp; Trs</td><td><b>Otorisasi voucher &amp; bayar PE</b></td><td>Finance (<code>APPROVER</code>) mengotorisasi Voucher Pengeluaran; mulai Rp50 juta ditambah <b>Finance Controller</b> (<code>K67</code>, <code>K98</code>). <b>Finance</b> mengeksekusi <i>Payment Entry</i> penggantian karyawan tanpa persetujuan ulang, karena vouchernya sudah diverifikasi <b>Accounting</b> di Langkah 4a dan diotorisasi (DOC-25 K6), lalu transfer, dan dicocokkan saat rekonsiliasi bank oleh <code>GROUP_TREASURY</code>.<em>SCR-39 · SCR-31/32</em></td></tr>
               <tr><td><span>6</span></td><td><i style="background:#9aa7b6"></i>Sistem (FD-17)</td><td><b>Posting GL Pelunasan</b> <small>(otomatis)</small></td><td>Utang penggantian karyawan dinihilkan terhadap rekening bank PT.<code>D 2160 Utang Penggantian Karyawan · K 1112.nn Bank</code></td></tr>
               <tr><td>–</td><td><i style="background:#e9c23d"></i>Finance &amp; Trs</td><td><b>Penggantian lunas</b> <small>(selesai)</small></td><td>Talangan karyawan lunas dan siap masuk tutup periode.</td></tr>
             </tbody>
@@ -589,14 +592,14 @@ table.data td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertica
       </div>
       <div class="k-meta">
         <span class="tanda ok">LAMA vs BARU</span>
-        <span>Sebelumnya = desain ERP 11–14 Des 2026 (DOC-18 0.7.6) · Terbaru = hasil meeting Procurement 15 Des 2026 (DOC-18 0.8)</span>
+        <span>Sebelumnya = desain ERP 11–14 Des 2026 (DOC-18 0.7.6) · Terbaru = hasil meeting Procurement 15 Des 2026 (DOC-18 0.8), diperbarui 29 Des 2026 dengan keputusan DOC-25</span>
       </div>
     </header>
 
     <div class="k-isi">
       <div class="bd-ring">
         <div><b>3 → 2</b>Tingkat persetujuan PO (Dirut tidak lagi menyetujui PO)</div>
-        <div><b>DBO → PM</b>Penyetuju Purchase Requisition, tanpa ambang nilai</div>
+        <div><b>DBO → PM</b>Penyetuju Purchase Request project, tanpa ambang nilai</div>
         <div><b>+1 jalur</b>SPK jasa/kontraktor terpisah dari PO material</div>
         <div><b>+1 dokumen</b>Voucher Pengeluaran sebelum pembayaran</div>
       </div>
@@ -631,16 +634,16 @@ table.data td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertica
           <h3>Terbaru · Material</h3>
           <p class="bd-sub">PR → sourcing → PO per vendor → on-site → voucher</p>
           <ol class="bd-l">
-            <li class="ubah"><b>User/project mengajukan Purchase Requisition</b><span class="bd-t u">BERUBAH</span><small>Form PR: PIC, PT, proyek, material, qty, satuan, Order By. Format nomor <span class="bd-t k">HOLD</span></small></li>
+            <li class="ubah"><b>User/project mengajukan Purchase Request</b><span class="bd-t u">BERUBAH</span><small>Form PR: PIC, PT, proyek, material, qty, satuan, Order By. Di project properti juga kategori pekerjaan (K47); melebihi sisa RAB = peringatan dan alasan wajib (K34). Format nomor <span class="bd-t k">HOLD</span></small></li>
             <li class="ubah"><b>PM menyetujui PR project</b><span class="bd-t u">BERUBAH</span><small>Tanpa ambang nilai; HO: SPV, lalu Manager departemen; penyetuju ≠ pengaju (OPS-SOD-01)</small></li>
             <li class="baru"><b>Sourcing: RFQ minimal 3 vendor</b><span class="bd-t n">BARU</span><small>Form Komparasi Harga + evaluasi vendor; negosiasi (CFG-PU11)</small></li>
-            <li class="ubah"><b>PO per vendor, termin CBD / COD / TOP</b><span class="bd-t u">BERUBAH</span><small>Tanpa DP (CFG-PU12); nomor PO mengikuti PR</small></li>
+            <li class="ubah"><b>PO per vendor, termin CBD / COD / TOP</b><span class="bd-t u">BERUBAH</span><small>Tanpa DP (CFG-PU12); nomor PO mengikuti PR. PO yang disetujui mengurangi sisa RAB (K47)</small></li>
             <li><b>PO disetujui SPV Procurement</b><small>PO &lt; Rp 5 jt selesai di SPV</small></li>
             <li class="ubah"><b>Kepala Procurement (GM, Pak Yadi)</b><span class="bd-t u">BERUBAH</span><small>PO ≥ Rp 5 jt; tingkat tertinggi PO</small></li>
-            <li class="baru"><b>Tracking: Di Vendor → Delivery (Surat Jalan)</b><span class="bd-t n">BARU</span><small>Status kirim PO (FR-PU-017)</small></li>
-            <li class="ubah"><b>Material On-Site (Purchase Receipt)</b><span class="bd-t u">BERUBAH</span><small>QC / Admin Logistik; foto ber-watermark; alokasi per unit</small></li>
+            <li class="baru"><b>Tracking: Di Vendor → Delivery (Surat Jalan)</b><span class="bd-t n">BARU</span><small>Status kirim PO (FR-PU-016)</small></li>
+            <li class="ubah"><b>Material On-Site (Purchase Receipt)</b><span class="bd-t u">BERUBAH</span><small>QC / Admin Logistik; foto ber-watermark; rencana unit</small></li>
             <li><b>Purchase Invoice (tagihan vendor) + 3-way match</b><small>Accounting: D 2150, D 1140 / K 2110</small></li>
-            <li class="baru"><b>Voucher Pengeluaran</b><span class="bd-t n">BARU</span><small>Diketahui Kepala Procurement → verifikasi Accounting → otorisasi Finance. Alokasi lintas PT otomatis (jurnal per PT + antar-PT)</small></li>
+            <li class="baru"><b>Voucher Pengeluaran</b><span class="bd-t n">BARU</span><small>Dibuat Staf Procurement → diketahui Kepala Procurement → verifikasi Accounting → otorisasi Finance. Alokasi lintas PT otomatis (jurnal per PT + antar-PT)</small></li>
             <li><b>Finance membayar (Payment Entry)</b><small>D 2110 / K Bank; boleh bertahap</small></li>
           </ol>
         </section>
@@ -649,7 +652,7 @@ table.data td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertica
           <h3>Terbaru · SPK (jalur baru)</h3>
           <p class="bd-sub">Jasa / kontraktor tidak lagi lewat PO</p>
           <ol class="bd-l">
-            <li class="baru"><b>PR SPK + RAB, BOQ, DED (dan SPH)</b><span class="bd-t n">BARU</span><small>Disetujui PM. Melebihi RAB = peringatan (FR-PU-030); level kontrol <span class="bd-t k">KONFIRMASI</span></small></li>
+            <li class="baru"><b>PR SPK + RAB, BOQ, DED (dan SPH)</b><span class="bd-t n">BARU</span><small>Disetujui PM. Melebihi RAB = peringatan dan alasan wajib (FR-PU-030), dicek per project dan kategori pekerjaan</small></li>
             <li class="baru"><b>Penawaran dan negosiasi kontraktor</b><span class="bd-t n">BARU</span><small>Minimal 3 pembanding untuk vendor baru</small></li>
             <li class="baru"><b>Verifikasi vendor (offline)</b><span class="bd-t n">BARU</span><small>Hasil verifikasi dicatat di sistem</small></li>
             <li class="baru"><b>Susun SPK dari template</b><span class="bd-t n">BARU</span><small>Klausul mutlak vs fleksibel</small></li>
@@ -657,7 +660,7 @@ table.data td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertica
             <li class="baru"><b>+ Pak Gun (Dirut) bila ≥ Rp 50 jt</b><span class="bd-t n">BARU</span><small>Penyetuju tambahan, bukan pengganti (CFG-PU07)</small></li>
             <li class="baru"><b>Tanda tangan basah, scan diunggah</b><span class="bd-t n">BARU</span></li>
             <li class="baru"><b>Opname Progres (QC + PM) → tagihan termin</b><span class="bd-t n">BARU</span><small>Addendum bila nilai/waktu berubah. DP dan retensi kontraktor <span class="bd-t k">KONFIRMASI</span></small></li>
-            <li class="baru"><b>Voucher Pengeluaran → Payment Entry</b><span class="bd-t n">BARU</span><small>Sama dengan jalur material</small></li>
+            <li class="baru"><b>Voucher Pengeluaran → Payment Entry</b><span class="bd-t n">BARU</span><small>Sama dengan jalur material, ditambah potongan PPh (K48, Kartu E)</small></li>
             <li class="baru"><b>BAST menutup SPK</b><span class="bd-t n">BARU</span></li>
           </ol>
         </section>
@@ -669,16 +672,16 @@ table.data td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertica
           <table class="data bd-tab">
             <thead><tr><th>Aspek</th><th>Sebelumnya</th><th>Terbaru</th><th>Dampak ke sistem / rujukan</th></tr></thead>
             <tbody>
-              <tr><td>Nama dokumen permintaan</td><td>Material Request (MR)</td><td>Purchase Requisition (PR); tetap entitas MATERIAL_REQUEST</td><td>"PR" juga singkatan Purchase Receipt; label UI perlu dibedakan (DOC-18 §1.1)</td></tr>
+              <tr><td>Nama dokumen permintaan</td><td>Material Request (MR)</td><td>Purchase Request (PR); tetap entitas MATERIAL_REQUEST</td><td>"PR" juga singkatan Purchase Receipt; label UI perlu dibedakan (DOC-18 §1.1)</td></tr>
               <tr><td>Penyetuju permintaan</td><td>DBO, hanya bila &gt; Rp 500.000</td><td>Project: PM, semua nilai. HO: SPV, lalu Manager departemen</td><td>WFT-02 (DOC-24); DOC-25 K7</td></tr>
-              <tr><td>Jalur jasa</td><td>Lewat PO biasa</td><td>SPK terpisah: verifikasi vendor, template, opname, addendum, BAST</td><td>FR-PU-021–027; entitas usulan DOC-20 §4.6A</td></tr>
+              <tr><td>Jalur jasa</td><td>Lewat PO biasa</td><td>SPK terpisah: verifikasi vendor, template, opname, addendum, BAST</td><td>FR-PU-022–028; entitas usulan DOC-20 §4.6A</td></tr>
               <tr><td>Pembanding vendor</td><td>Supplier Quotation opsional (P1)</td><td>Wajib minimal 3 untuk vendor baru</td><td>CFG-PU11; Form Komparasi Harga</td></tr>
-              <tr><td>Termin PO material</td><td>Lunas / DP / Tempo</td><td>CBD / COD / TOP, tanpa DP</td><td>CFG-PU12; jalur DP 1160 hanya untuk SPK</td></tr>
+              <tr><td>Termin PO material</td><td>Lunas / DP / Tempo</td><td>CBD / COD / TOP, tanpa DP</td><td>CFG-PU12; DP hanya untuk SPK, ke akun 1161 (kode usulan)</td></tr>
               <tr><td>Approval PO</td><td>SPV → Manager (≥ 5 jt) → Dirut (&gt; 50 jt)</td><td>SPV → Kepala Procurement (≥ 5 jt)</td><td>WFT-03 dua tingkat; OPS-SOD-02</td></tr>
               <tr><td>Peran Pak Gun (Dirut)</td><td>Penyetuju PO &gt; Rp 50 jt</td><td>Penyetuju tambahan SPK ≥ Rp 50 jt</td><td>CFG-PU07 dipindah ke SPK; nilai tepat 50 jt naik</td></tr>
-              <tr><td>Penerimaan</td><td>Staf Gudang, foto bukti</td><td>QC / Admin Logistik, foto ber-watermark, alokasi per unit, status On-Site</td><td>FR-PU-017/018; metode watermark perlu konfirmasi</td></tr>
+              <tr><td>Penerimaan</td><td>Staf Gudang, foto bukti</td><td>QC / Admin Logistik, foto ber-watermark, rencana unit (pembagian saat dipakai, K44), status On-Site</td><td>FR-PU-016/017; metode watermark perlu konfirmasi</td></tr>
               <tr><td>Sebelum bayar</td><td>PI terverifikasi → approval PE</td><td>PI → Voucher Pengeluaran (diketahui, verifikasi, otorisasi) → PE</td><td>Voucher ≠ PI. PE dari voucher yang sudah diotorisasi tidak disetujui ulang (DOC-25 K6)</td></tr>
-              <tr><td>Belanja langsung</td><td>Disetujui Finance (APPROVER)</td><td>Diketahui Kepala Procurement; penggantian lewat Voucher Pengeluaran</td><td>SOP-30; non-PO tanpa batas pengunci, Rp 500.000 hanya estimasi (CFG-PU13; OQ-PRC-06 ditutup 16 Des 2026)</td></tr>
+              <tr><td>Belanja langsung</td><td>Disetujui Finance (APPROVER)</td><td>Barang: diketahui Kepala Procurement. Jenis biaya: SPV atau PM, lalu DBO; HO: SPV, lalu Manager departemen (K4, K7). Penggantian lewat Voucher Pengeluaran</td><td>SOP-30; non-PO tanpa batas pengunci, Rp 500.000 hanya estimasi (CFG-PU13; OQ-PRC-06 ditutup 16 Des 2026)</td></tr>
               <tr><td>Laporan</td><td>Laporan pembelian umum</td><td>+ HSP per kota, komparasi per cabang/vendor</td><td>RPT-OPS-19/20</td></tr>
             </tbody>
           </table>
@@ -696,7 +699,7 @@ table.data td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertica
               <tr><td>Arti kolom "Order By" (HO / cabang)</td><td>Selesai: hanya keterangan, alur semua PO sama</td><td>17 Des 2026 (OQ-PRC-13, DOC-25 K15)</td></tr>
               <tr><td>Peran 5 kolom approval Form Komparasi</td><td>Komparasi menjadi lampiran PO, tanpa persetujuan sendiri (Usulan)</td><td>17 Des 2026 (OQ-PRC-14, DOC-25 K15)</td></tr>
               <tr><td>Voucher lintas PT</td><td>Diputuskan 16 Des 2026: jurnal per PT + pasangan antar-PT otomatis</td><td>OQ-PRC-01 ditutup</td></tr><tr><td>Otorisator voucher, hubungan dengan approval PE</td><td>Selesai: diotorisasi Finance, PE tidak disetujui ulang</td><td>17 Des 2026 (DOC-25 K6)</td></tr><tr><td>Template Voucher Pengeluaran yang berlaku</td><td>Perlu contoh</td><td>Finance (OQ-PRC-07)</td></tr>
-              <tr><td>DP dan retensi kontraktor, PPh jasa</td><td>DP dan retensi ditahan; akun DP 1161 sudah disetujui fungsinya</td><td>Finance &amp; Accounting (DOC-25 TA-06)</td></tr>
+              <tr><td>DP dan retensi kontraktor, PPh jasa</td><td>Cara potong PPh diputuskan 28 Des 2026 (Kartu E). Persentase retensi dan syarat DP masih terbuka</td><td>Accounting dan tim pajak (DOC-25 K48, TA-26); Finance &amp; Accounting (TA-06)</td></tr>
               <tr><td>Kontrol material alam</td><td>Hold</td><td>Procurement (OQ-PRC-05)</td></tr>
             </tbody>
           </table>
@@ -708,6 +711,83 @@ table.data td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertica
       <span>ERP Isykariman Group · Perbandingan alur procurement lama vs baru · sumber DOC-26, DOC-18 §5.3/§5.3A, folder Procurement Pak Yadi</span>
       <span>Ditetapkan: Kepala Procurement = GM Procurement (Pak Yadi)</span>
     </footer>
+  </div>
+</div>
+
+<!-- ==================== KARTU E ==================== -->
+<div class="k-bingkai" id="kartu-e">
+  <div class="kartu">
+    <header class="k-kepala">
+      <p class="k-alis">ERP ISYKARIMAN GROUP · PEMBAYARAN KONTRAKTOR</p>
+      <div class="k-judul"><div class="k-huruf">E</div><h1>Bayar termin kontraktor dan potong PPh</h1></div>
+      <div class="k-meta"><span class="tanda usul">MENUNGGU ACCOUNTING &amp; PAJAK</span><span>5 peran · Acuan DOC-25 K48, DOC-18 FR-PU-033, DOC-24 WFT-08</span></div>
+    </header>
+    <div class="k-isi">
+      <div class="k-atas">
+        <section>
+          <p class="k-label">Pengertian</p>
+          <p class="k-pengertian">Saat kontraktor dibayar, PT memotong <b>PPh jasa konstruksi</b>. Yang ditransfer adalah uang yang dibayar dikurangi PPh, tetapi tagihannya langsung lunas (<code>K48</code>). PPh dihitung dari <b>uang yang dibayar sebelum PPN</b>, bukan dari nilai tagihan, supaya bagian DP tidak dipotong dua kali. Biaya unit tetap sebesar nilai pekerjaan karena PPh adalah pajak kontraktor. Bila SPK memakai harga bersih, PPh ditanggung PT dan menambah biaya. <b>Perlu konfirmasi</b> Accounting dan tim pajak (<code>TA-26</code>).</p>
+          <div class="k-simbol"><p class="k-label">Simbol</p><div class="alur-legenda"><span><i class="lg-t"></i>Mulai / Selesai</span><span><i class="lg-n"></i>Langkah</span><span><i class="lg-p"></i>Keputusan</span><span><i class="lg-o"></i>Otomatis oleh sistem</span><span><i class="lg-a"></i>Urutan</span><span><i class="lg-b"></i>Ditolak / kembali</span></div></div>
+        </section>
+        <section>
+          <p class="k-label">Siapa mengerjakan apa</p>
+          <div class="k-bagian">
+            <div><i style="background:#f59a23"></i><span><b>Purchasing</b>Staf Procurement membuat voucher</span></div>
+            <div><i style="background:#c9b458"></i><span><b>Kepala Procurement</b>Mengetahui voucher</span></div>
+            <div><i style="background:#f39a9a"></i><span><b>Accounting</b>Memverifikasi tagihan dan potongan</span></div>
+            <div><i style="background:#e9c23d"></i><span><b>Finance</b>Mengotorisasi, memeriksa tarif, membayar, menyetor PPh</span></div>
+            <div><i style="background:#9aa7b6"></i><span><b>Sistem</b>Mengisi tarif dari sertifikat, menjurnal, menyusun daftar PPh</span></div>
+          </div>
+        </section>
+      </div>
+      <section class="k-diagram"><p class="k-label">Diagram alur</p><div class="alur-gulir"><div class="alur" style="--kol: 11; grid-template-columns: 46px repeat(11, 156px);" id="alur-e"><svg class="panah" aria-hidden="true"></svg>
+        <div class="lajur lj-purch" style="grid-row:1"><span>Purchasing</span></div>
+        <div class="lajur lj-mgr" style="grid-row:2"><span>Kepala Procurement</span></div>
+        <div class="lajur lj-acc" style="grid-row:3"><span>Accounting</span></div>
+        <div class="lajur lj-fin" style="grid-row:4 / span 2"><span>Finance</span></div>
+        <div class="lajur lj-sis akhir" style="grid-row:6"><span>Sistem</span></div>
+        <div class="n s" id="e0" style="grid-row:1;grid-column:2" data-ke="e1"><b>Tagihan termin siap dibayar</b></div>
+        <div class="n" id="e1" style="grid-row:1;grid-column:3" data-ke="e2:::h"><i class="no">1</i><b>Buat Voucher Pengeluaran</b></div>
+        <div class="n o" id="e2" style="grid-row:6;grid-column:4" data-ke="e3:::h"><i class="no">2</i><b>Hitung PPh dari sertifikat</b></div>
+        <div class="n" id="e3" style="grid-row:2;grid-column:5" data-ke="e4:::h"><i class="no">3</i><b>Voucher diketahui</b></div>
+        <div class="n" id="e4" style="grid-row:3;grid-column:6" data-ke="e5:::h"><i class="no">4</i><b>Verifikasi voucher</b></div>
+        <div class="n" id="e5" style="grid-row:4;grid-column:7" data-ke="e6"><i class="no">5</i><b>Otorisasi voucher</b></div>
+        <div class="n p" id="e6" style="grid-row:4;grid-column:8" data-ke="e8:Ya;e7:Tidak"><i class="no">6</i><b>Tarif sesuai?</b></div>
+        <div class="n" id="e7" style="grid-row:5;grid-column:8" data-ke="e8:::h"><i class="no">7</i><b>Ubah tarif, isi alasan</b></div>
+        <div class="n" id="e8" style="grid-row:4;grid-column:9" data-ke="e9:::h"><i class="no">8</i><b>Transfer jumlah bersih</b></div>
+        <div class="n o" id="e9" style="grid-row:6;grid-column:10" data-ke="e10:::h"><i class="no">9</i><b>Jurnal pembayaran</b></div>
+        <div class="n" id="e10" style="grid-row:4;grid-column:11" data-ke="e11"><i class="no">10</i><b>Setor PPh bulanan</b></div>
+        <div class="n s" id="e11" style="grid-row:4;grid-column:12"><b>Termin selesai</b></div>
+      </div></div></section>
+      <section class="k-tabel"><p class="k-label">Langkah &amp; keterangan</p><div class="panel gulir ket-tabel"><table class="data"><thead><tr><th>No</th><th>Pelaku</th><th>Langkah</th><th>Keterangan</th></tr></thead><tbody>
+        <tr><td>–</td><td><i style="background:#f59a23"></i>Purchasing</td><td><b>Tagihan termin siap dibayar</b> <small>(mulai)</small></td><td>Tagihannya sudah dicatat dan diperiksa Accounting. SPK mengurangi sisa RAB sebesar nilai penuhnya, jadi termin dengan nomor SPK yang sama tidak menguranginya lagi (<code>K47</code>).</td></tr>
+        <tr><td><span>1</span></td><td><i style="background:#f59a23"></i>Purchasing</td><td><b>Buat Voucher Pengeluaran</b></td><td>Voucher untuk tagihan SPK dibuat Staf Procurement (<code>K3</code>), dengan lampiran SPK, invoice, dan Opname Progres. DP, termin, dan retensi masing-masing dipotong saat dibayar. <b>Selama SPK belum dibuat di sistem</b> (<code>K66</code>, <code>K98</code>), tagihannya lewat jalur non-PO (Kartu B) dan voucher dibuat Finance. Langkah 3 tetap ada. Bila total tagihan melebihi nilai SPK, sistem memperingatkan dan alasan wajib diisi (<code>OPS-VAL-070</code>).</td></tr>
+        <tr><td><span>2</span></td><td><i style="background:#9aa7b6"></i>Sistem</td><td><b>Hitung PPh dari sertifikat</b> <small>(otomatis)</small></td><td>Tarif dibaca dari sertifikat SBU atau SKK di master vendor (lihat tabel). Voucher menampilkan tagihan, potongan PPh, dan jumlah yang ditransfer. Sertifikat yang kedaluwarsa dihitung sebagai tanpa sertifikat dan memunculkan peringatan.</td></tr>
+        <tr><td><span>3</span></td><td><i style="background:#c9b458"></i>Kepala Procurement</td><td><b>Voucher diketahui</b></td><td>Sama dengan pembayaran material di Kartu A langkah 17a.</td></tr>
+        <tr><td><span>4</span></td><td><i style="background:#f39a9a"></i>Accounting</td><td><b>Verifikasi voucher</b></td><td>Memeriksa tagihan, potongan, dan alokasi per unit untuk upah dan jasa.</td></tr>
+        <tr><td><span>5</span></td><td><i style="background:#e9c23d"></i>Finance</td><td><b>Otorisasi voucher</b></td><td>Dilakukan <code>APPROVER</code>, orang yang berbeda dari pembuat, yang mengetahui, dan pemeriksa voucher (<code>OPS-SOD-09</code>). Tagihan mulai Rp50 juta juga diotorisasi <b>Finance Controller</b> (<code>K67</code>, <code>K98</code>).</td></tr>
+        <tr><td><span>6</span></td><td><i style="background:#e9c23d"></i>Finance</td><td><b>Tarif sesuai?</b> <small>(keputusan)</small></td><td><code>FINANCE_OFFICER</code> membuat Payment Entry dari voucher, lalu memeriksa baris potongan: sertifikat masih berlaku pada tanggal bayar, dan dasarnya uang yang dibayar sebelum PPN.<em>SCR-39</em></td></tr>
+        <tr><td><span>7</span></td><td><i style="background:#e9c23d"></i>Finance</td><td><b>Ubah tarif, isi alasan</b></td><td>Alasan wajib diisi (<code>OPS-VAL-056</code>).</td></tr>
+        <tr><td><span>8</span></td><td><i style="background:#e9c23d"></i>Finance</td><td><b>Transfer jumlah bersih</b></td><td>Kontraktor menerima jumlah setelah potongan, lalu bukti transfer diunggah. Pembayaran yang salah potong dibatalkan dan dibuat ulang.<em>SCR-39</em></td></tr>
+        <tr><td><span>9</span></td><td><i style="background:#9aa7b6"></i>Sistem</td><td><b>Jurnal pembayaran</b> <small>(otomatis)</small></td><td>Akun utang PPh terpisah dari <code>2130</code> (PPN). Kode <code>2135</code> masih usulan. Pembayaran DP mendebit <code>1161</code>, bukan <code>2110</code>.<code>D 2110 Utang Usaha · K 1112.nn Bank · K 2135 Utang PPh</code></td></tr>
+        <tr><td><span>10</span></td><td><i style="background:#e9c23d"></i>Finance</td><td><b>Setor PPh bulanan</b></td><td>Sistem menyusun daftar per PT: vendor, NPWP, dasar, tarif, jumlah, dan nomor bukti potong. Totalnya dicocokkan dengan akun utang PPh sebelum disetor. Setorannya lewat pengeluaran non-PO (Kartu B). Bukti potong dibuat di luar sistem sampai setelah go-live.</td></tr>
+        <tr><td>–</td><td><i style="background:#e9c23d"></i>Finance</td><td><b>Termin selesai</b> <small>(selesai)</small></td><td>Uang keluar dicocokkan saat rekonsiliasi bank (Kartu Treasury A).</td></tr>
+      </tbody></table></div></section>
+      <section class="k-tabel" style="margin-top:28px"><p class="k-label">Contoh satu termin (angka contoh, belum PPN)</p><div class="panel gulir"><table class="data"><thead><tr><th>Hitungan</th><th>Jumlah</th></tr></thead><tbody>
+        <tr><td>Tagihan termin</td><td>Rp40.000.000</td></tr>
+        <tr><td>Dikurangi bagian DP yang sudah dibayar</td><td>Rp8.000.000</td></tr>
+        <tr><td>Dikurangi retensi yang ditahan</td><td>Rp2.000.000</td></tr>
+        <tr><td><b>Dasar potongan</b> (uang yang dibayar)</td><td>Rp30.000.000</td></tr>
+        <tr><td>PPh 1,75% (SBU kecil)</td><td>Rp525.000</td></tr>
+        <tr><td><b>Ditransfer ke kontraktor</b></td><td>Rp29.475.000</td></tr>
+      </tbody></table></div><p style="margin:8px 0 0;font-size:13px;color:#5a6470">Persentase DP dan retensi kontraktor belum diputuskan (<code>TA-06</code>).</p></section>
+      <section class="k-tabel" style="margin-top:28px"><p class="k-label">Tarif awal</p><div class="panel gulir"><table class="data"><thead><tr><th>Sertifikat kontraktor</th><th>Tarif PPh</th></tr></thead><tbody>
+        <tr><td>SBU kecil, atau SKK perorangan</td><td>1,75%</td></tr>
+        <tr><td>SBU menengah, besar, atau spesialis</td><td>2,65%</td></tr>
+        <tr><td>Tanpa sertifikat atau kedaluwarsa</td><td>4%</td></tr>
+      </tbody></table></div><p style="margin:8px 0 0;font-size:13px;color:#5a6470">Isian awal menurut PP 9/2022. Tarif disimpan di pengaturan beserta tanggal berlakunya, dan masih perlu dipastikan tim pajak.</p></section>
+    </div>
+    <footer class="k-kaki"><span>ERP Isykariman Group · Pembayaran Kontraktor</span><span>Persetujuan SPK masih ditahan dan tidak digambar di sini</span></footer>
   </div>
 </div>
 
@@ -754,7 +834,7 @@ table.data td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertica
     alur.querySelectorAll('.n[data-ke]').forEach(src => {
       const s = box(src);
       src.dataset.ke.split(';').filter(Boolean).forEach(spec => {
-        const [tid, label = '', tipe = ''] = spec.split(':');
+        const [tid, label = '', tipe = '', rute = '', gs = '0'] = spec.split(':'), geser = parseFloat(gs) || 0;
         const dst = alur.querySelector('#' + tid);
         if (!dst) return;
         const d = box(dst);
@@ -764,7 +844,9 @@ table.data td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertica
         let tx = 0, ty = 0, anchor = 'start';
 
         // Routing khusus untuk percabangan PO (SPV -> Manager -> Dirut / PO Submitted & Tolak ke Purchasing)
-        if (src.id === 'a3' && tid === 'a4') {
+        if (rute === 'h') { const x = d.cx + geser + (balik && !geser ? 34 : 0), kn = d.cx > s.cx; pts = [[kn ? s.r : s.l, s.cy], [x, s.cy], [x, d.cy > s.cy ? d.t : d.b]]; tx = kn ? s.r + 6 : s.l - 6; ty = s.cy - 7; anchor = kn ? 'start' : 'end'; }
+        else if (rute === 'v') { const bw = d.cy > s.cy; pts = [[s.cx, bw ? s.b : s.t], [s.cx, d.cy], [d.cx > s.cx ? d.l : d.r, d.cy]]; tx = s.cx + 7; ty = bw ? s.b + 18 : s.t - 8; }
+        else if (src.id === 'a3' && tid === 'a4') {
           const midX = (s.r + d.l) / 2;
           pts = [[s.r, s.cy], [midX, s.cy], [midX, d.cy], [d.l, d.cy]];
         } else if ((src.id === 'a4' || src.id === 'a4m' || src.id === 'a4b') && tid === 'a3') {
@@ -781,6 +863,16 @@ table.data td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertica
           // Naik tingkat: keluar BAWAH -> turun ke tengah baris tujuan -> kanan ke kiri tujuan
           pts = [[s.cx, s.b], [s.cx, d.cy], [d.l, d.cy]];
           tx = s.cx + 7; ty = s.b + 16;
+        } else if (src.id === 'a5' && tid === 'a5x') {
+          // COD/TOP: garis tegak digeser ke kiri supaya terpisah dari Surat Jalan dan dari label CBD
+          const x = d.cx - 40;
+          pts = [[s.r, s.cy], [x, s.cy], [x, d.b]];
+          tx = x - 6; ty = d.b + 24; anchor = 'end';
+        } else if (src.id === 'a9' && tid === 'a9g') {
+          // Barang menyusul: digeser ke kanan supaya terpisah dari panah verifikasi voucher
+          const x = s.cx + 40;
+          pts = [[x, s.t], [x, d.b]];
+          tx = x + 6; ty = (s.t + d.b) / 2 + 4;
         } else if (src.id === 'a5' && tid === 'a6') {
           // Tanpa DP, barang datang dulu: keluar BAWAH a5 (bergeser ke kanan dari jalur DP) -> turun ke tengah baris Gudang -> kanan ke kiri a6
           const x = s.cx + 28;
@@ -833,7 +925,7 @@ table.data td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertica
             const rx = s.r + 16;
             const topY = d.t - 14;
             pts = [[s.r, s.cy], [rx, s.cy], [rx, topY], [d.cx, topY], [d.cx, d.t]];
-            tx = rx + 6; ty = s.cy - 14; anchor = 'start';
+            tx = rx - 8; ty = topY - 5; anchor = 'end';
           }
         } else if (d.col > s.col && d.row > s.row) {
           // Kanan bawah

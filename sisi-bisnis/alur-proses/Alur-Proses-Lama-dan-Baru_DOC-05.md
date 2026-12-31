@@ -3,8 +3,8 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft; As-Is Finance tersedia sebagian dari discovery 8 Des 2026 (§2.6, belum divalidasi); As-Is unit GFC (operasional) tersedia sebagian |
-| Versi | 0.7.5 |
-| Tanggal | 17 Desember 2026 |
+| Versi | 0.7.14 |
+| Tanggal | 31 Desember 2026 |
 | Sumber | `Kebutuhan-Sistem-Accounting_DOC-02.md`, kebutuhan pengguna, `Struktur-Organisasi_DOC-13.md`, `Penyelarasan-Mockup_DOC-16.md`, `Kebutuhan-Modul-Operasional_DOC-18.md` (DOC-18), `Katalog-Master-Data_DOC-19.md` (DOC-19), `Model-Data-Operasional_DOC-20.md` (DOC-20) |
 
 ## 1. Tujuan
@@ -87,8 +87,8 @@ Sumber: [DOC-23](../hasil-meeting/Review-Proses-Finance_DOC-23.md) §3 (diskusi 
 |---|---|---|---|
 | Cash In | Sales/Legal siapkan PPJB → Finance periksa ketentuan finansial → pelanggan bayar → Finance cek bukti transfer + mutasi, identifikasi pengirim bersama Sales Admin → buku piutang + kuitansi → Accounting catat | Excel, bukti transfer | Booking fee dan DP = titipan sampai PPJB ditandatangani; status PPJB belum ada di baseline (FIN-G-05) |
 | Cash Out | Cabang/Purchasing/departemen ajukan sebelum 10.00 → Finance rangkum ±10.30 → approval Pak Bun ±30 menit → **Finance bayar** 11.00–12.00 → Accounting catat dari dokumen/buku bank | Dokumen fisik, Excel | Baseline: Payment Entry hanya `ACCOUNTANT` dan PI diverifikasi Accounting sebelum bayar (FIN-G-01, FIN-G-02) |
-| Cash flow | Forecast bulanan Finance (proyeksi departemen + penjualan); laporan arus kas aktual Accounting | Excel | Laporan arus kas aktual masuk go-live (DOC-25 K13), FR belum ditulis; forecast menyusul (FIN-G-08) |
-| Cost control | RAB → progres mingguan Operational → input Finance → budget vs actual | Excel | Budgeting belum masuk lingkup (FIN-G-10) |
+| Cash flow | Forecast bulanan Finance (proyeksi departemen + penjualan); laporan arus kas aktual Accounting | Excel | Laporan arus kas aktual masuk go-live (DOC-25 K13, K79; FR-067); forecast menyusul (FIN-G-08) |
+| Cost control | RAB → progres mingguan Operational → input Finance → budget vs actual | Excel | RAB per kategori pekerjaan masuk lingkup (DOC-25 K47, K72); progres mingguan belum (FIN-G-10) |
 | Perubahan lahan/unit | Surveyor → Operational → Marcom/Admin Sales → Finance → Accounting | WhatsApp | Belum ada di baseline (FIN-G-11) |
 | Penerimaan Gym | Admin Gym input di sistem Gym → Finance HO rekonsiliasi dengan mutasi PT Gym → Accounting HO catat | Sistem Gym, Excel | Baseline: ringkasan harian POS ke Sales Invoice (OQ-OPS-20) (FIN-G-17) |
 
@@ -231,6 +231,8 @@ Alur mengikuti pola ERPNext/Odoo (D-ORG-14, FR-059, FD-33). PT (Company) dan pro
 
 ### 6B.1 AR: Sales Order → Sales Invoice → Payment Entry → rekonsiliasi bank
 
+> **Saat go-live (26 Des 2026, DOC-25 K35):** Sales umum ditunda, jadi alur dari Sales Order ini belum dijalankan. Faktur, penerimaan, dan rekonsiliasinya (langkah Sales Invoice ke bawah) tetap berlaku di Accounting. Penjualan unit properti memakai alur di [Property Modul 07](https://github.com/itdepartementisykariman/ERP_Architectures/blob/main/Property%20Modul/07-Bedah-Go-Live-Penjualan-Unit.md).
+
 ```mermaid
 flowchart TD
     A["Sales Order<br/>header: PT dan project"] --> B["Sales Invoice<br/>mewarisi PT dan project dari Sales Order"]
@@ -266,8 +268,8 @@ flowchart TD
 Aturan yang berlaku untuk kedua alur:
 
 - Satu dokumen hanya untuk satu PT. Bila pembayaran dilakukan oleh PT lain atas nama PT pemilik dokumen, transaksinya dicatat sebagai jurnal antar-PT berpasangan (1130/2140, FR-056, SWL-16), bukan dengan memakai rekening PT lain.
-- Tarif PPN diambil dari parameter grup CFG-P07 (default 11%, **Ditetapkan 7 Des 2026**; nilai efektif boleh diubah tim pajak tanpa perubahan sistem, OQ-IKG-05). Perhitungan pajak lanjutan (PPh, e-Faktur) di luar cakupan baseline.
-- Purchase Receipt memakai akun penampung **2150 Barang diterima belum ditagih**: barang stok D 1150 / K 2150, barang non-stok D beban / K 2150; Purchase Invoice atas PR mendebit 2150 (D-OPS-06, **Ditetapkan 7 Des 2026**). Penerimaan aset tetap memakai **2155 Aset diterima belum ditagih**: D 1210 / K 2155, bukan 2150 (**Ditetapkan 7 Des 2026**). Diagram 6B.2 di atas menyederhanakan jurnal Purchase Invoice tanpa PR; bila ada PR, debit PI adalah 2150 atau 2155 (§6C.3).
+- Tarif PPN diambil dari parameter grup CFG-P07 (default 11%, **Ditetapkan 7 Des 2026**; yaitu 12% × 11/12, disimpan menurut tanggal berlaku, OQ-IKG-05, DOC-25 K75). Perhitungan pajak lanjutan (PPh, e-Faktur) di luar cakupan baseline.
+- Purchase Receipt memakai akun penampung **2150 Barang diterima belum ditagih**: barang stok D 1150 / K 2150, barang non-stok D beban / K 2150; Purchase Invoice atas PR mendebit 2150 (D-OPS-06, **Ditetapkan 7 Des 2026**). Penerimaan aset tetap memakai **2155 Aset diterima belum ditagih**: D 1210 / K 2155, bukan 2150 (**Ditetapkan 7 Des 2026**). Diagram 6B.2 di atas menyederhanakan jurnal Purchase Invoice tanpa PR; bila ada PR, debit PI adalah 2150 atau 2155 (§6C.3), dan biaya membangun unit yang dijual didebit ke 1462–1464, bukan 5110 (**Usulan**, DOC-25 K45, menunggu Accounting).
 - Voucher dari Delivery Note, Purchase Receipt, Sales Invoice, Purchase Invoice, Stock Entry, dan Stock Reconciliation diposting otomatis tanpa approval voucher FD-09; Payment Entry tetap mengikuti aturan approval tipe voucher (BR-OPS-012, **Ditetapkan 7 Des 2026**).
 - Payment Entry tidak otomatis berstatus terekonsiliasi. Rekonsiliasi hanya melalui pencocokan rekening koran oleh Treasury Grup (D-ORG-03, koreksi K-07).
 
@@ -291,11 +293,13 @@ Rincian dan diagram As-Is ada di DOC-18 §4.1; perbandingan lengkap di DOC-18 §
 | Pesanan | PO wajib bila > Rp 500.000; Lunas/DP/Tempo, DP lewat voucher | Purchase Order per vendor; vendor baru minimal 3 pembanding; termin material CBD/COD/TOP tanpa DP; PO disetujui SPV (< Rp5 jt) atau SPV → Kepala Procurement (≥ Rp5 jt). Jasa/kontraktor lewat SPK (DOC-18 §5.3A) |
 | Penerimaan | LPB bertahap dengan foto; jurnal D Persediaan/Aset/Beban, K GR/IR | Purchase Receipt bertahap, foto wajib; K 2150 (stok, non-stok) atau K 2155 (aset) |
 | Faktur dan bayar | Voucher tagihan + foto, diverifikasi Accounting; Finance membayar bertahap | Purchase Invoice (tagihan vendor, Accounting) dengan pencocokan tiga arah; **Voucher Pengeluaran** (dokumen internal Finance: diketahui Kepala Procurement, diverifikasi Accounting, diotorisasi Finance); Payment Entry bertahap oleh Finance |
-| Belanja langsung | < Rp 500.000, kas kecil/uang pribadi, disetujui Finance | Kategori non-PO: barang ≤ CFG-PU02, jenis biaya (reimburse, petty cash, recurring/kontrak) tanpa batas (CFG-PU13 estimasi; OQ-PRC-06 ditutup 16 Des 2026), foto nota; barang diketahui Kepala Procurement, jenis biaya disetujui SPV lalu DBO; penggantian lewat Voucher Pengeluaran; K 1111 kas kecil atau K 2160 utang penggantian karyawan |
+| Belanja langsung | < Rp 500.000, kas kecil/uang pribadi, disetujui Finance | Kategori non-PO: barang (di atas CFG-PU02: alasan wajib, DOC-25 K85), jenis biaya (reimburse, petty cash, recurring/kontrak) tanpa batas (CFG-PU13 estimasi; OQ-PRC-06 ditutup 16 Des 2026), foto nota; barang diketahui Kepala Procurement, jenis biaya disetujui SPV lalu DBO; penggantian lewat Voucher Pengeluaran; K 1111 kas kecil atau K 2160 utang penggantian karyawan |
 | Pemakaian barang | Stok keluar rata-rata bergerak, D Beban / K Persediaan | Stock Entry Pemakaian, akun beban dari Item Default, project dari header |
 | Penjualan | Tidak terdokumentasi | SO → DN → SI → PE, HPP saat DN (§6C.2) |
 
 ### 6C.2 Penjualan dengan Delivery Note
+
+> **Setelah go-live (26 Des 2026, [DOC-25](../hasil-meeting/Keputusan-dan-Pertanyaan-Terbuka_DOC-25.md) K35).** Seluruh alur di bagian ini dikerjakan setelah go-live. Ringkasannya di [Pasca Go-Live 07](https://github.com/itdepartementisykariman/ERP_Architectures/blob/main/Pasca%20Go-Live/07-Sales-Umum-dan-Toko.md).
 
 ```mermaid
 flowchart TD
@@ -307,7 +311,7 @@ flowchart TD
     D -- Ya --> E["SO Submitted<br/>To Deliver and Bill"]
     C -- Tidak --> E
     E --> P{"Pelanggan membayar<br/>sebelum barang dikirim?"}
-    P -- Ya --> Q["Payment Entry uang muka<br/>D 1112.nn, K 2120, K 2130 bila PT PKP"]
+    P -- Ya --> Q["Payment Entry uang muka<br/>D 1112.nn, K 2123, K 2130 bila PT PKP"]
     Q --> F
     P -- Tidak --> F["Delivery Note dari SO<br/>boleh parsial"]
     F --> G{"Stok cukup per item, gudang, project?"}
@@ -340,7 +344,7 @@ flowchart TD
     S2 -- "≥ Rp50 jt" --> S4["Kepala Procurement + Bu Meta + Pak Gun (Dirut)"]
     S3 --> S5["Tanda tangan basah, scan diunggah<br/>Opname Progres QC + PM, Addendum bila perlu"]
     S4 --> S5
-    S5 --> H2["Tagihan termin kontraktor (PI jasa)<br/>D 5110, D 1140, K 2110"]
+    S5 --> H2["Tagihan termin kontraktor (PI jasa)<br/>unit yang dijual: D 1463; pekerjaan lain: D 5110<br/>D 1140 bila PPN dapat dikreditkan, K 2110"]
     H --> V["Voucher Pengeluaran<br/>diketahui Kepala Procurement, verifikasi Accounting, otorisasi Finance"]
     H2 --> V
     V --> P["Payment Entry bertahap oleh Finance<br/>D 2110, K 1112.nn"]
@@ -353,13 +357,15 @@ flowchart TD
 flowchart TD
     A["Staf membeli barang atau jasa kecil<br/>kas kecil atau uang pribadi"] --> B["Draft Belanja Langsung<br/>update stok, foto nota"]
     B --> C{"Total tidak melebihi CFG-PU02?"}
-    C -- Tidak --> X1["Ditolak: wajib lewat Purchase Request dan PO (OPS-VAL-023)"]
+    C -- "Tidak, sudah dibayar" --> W["Peringatan, alasan wajib diisi<br/>(OPS-VAL-080)"]
+    C -- "Tidak, transfer (vendor belum dibayar)" --> X1["Ditolak: wajib lewat Purchase Request dan PO (OPS-VAL-023)"]
+    W --> D
     C -- Ya --> D{"Foto nota ada?"}
     D -- Tidak --> X2["Ditolak: foto nota wajib (OPS-VAL-036)"]
     D -- Ya --> E{"Diketahui Kepala Procurement<br/>yang bukan pembelanja?"}
     E -- Tidak --> X3["Ditolak atau dikembalikan (ACC-VAL-013)"]
     E -- Ya --> G{"Sumber dana?"}
-    G -- "Kas kecil" --> H["Posting: D 1150 atau beban<br/>D 1140 bila ada faktur pajak<br/>K 1111 Kas kecil"]
+    G -- "Kas kecil" --> H["Posting: D 1150 atau beban<br/>D 1140 bila PT sudah PKP dan ada faktur pajak<br/>K 1111 Kas kecil"]
     G -- "Uang pribadi" --> I["Posting: D 1150 atau beban<br/>K 2160 Utang penggantian karyawan"]
     H --> K["Stok bertambah di gudang dokumen"]
     I --> K
@@ -408,9 +414,9 @@ Transfer antar-PT dibentuk dari pintasan Stock Entry yang menghasilkan pasangan 
 | Transaksi antar-PT | Di mockup kedua dicatat dalam satu voucher lintas PT | Satu voucher per PT; pasangan 1130/2140 dibuat otomatis dan saling bertaut (D-ORG-15, FR-056) | Ditetapkan 7 Desember 2026: pasangan diposting otomatis tanpa approval PT lawan, dibatalkan berpasangan (D-ORG-18) |
 | AR/AP | Belum diberikan | Sales Order → Sales Invoice → Payment Entry dan Purchase Order → Purchase Receipt → Purchase Invoice → Payment Entry, PT dan project diwariskan dari header (D-ORG-14) | Ditetapkan 7 Desember 2026: SI/PI/PE milik Accounting (D-OPS-07); PPN parameter CFG-P07 default 11% (OQ-IKG-05); Purchase Receipt K 2150, aset K 2155 |
 | Master data operasional | GFC: satu tabel barang (dijual/habis pakai/aset/pinjaman), tabel pemasok per unit | Master tingkat grup (Item, Customer, Supplier, Price List) dengan pengaturan akun per PT; gudang milik satu PT; impor CSV dengan mode uji (DOC-19, FR-MD) | D-OPS-01–03, D-OPS-10 ditetapkan; format NPWP/NITKU standar DJP (OQ-OPS-11 ditutup 16 Des 2026) |
-| Penjualan | Tidak terdokumentasi | SO → DN (HPP D 5120 / K 1150) → SI → PE; harga di bawah price list dan batas kredit lewat persetujuan (§6C.2) | CFG-SL01–SL07 ditetapkan sesuai usulan |
+| Penjualan | Tidak terdokumentasi | SO → DN (HPP D 5120 / K 1150) → SI → PE; harga di bawah price list dan batas kredit lewat persetujuan (§6C.2) | CFG-SL01–SL07 ditetapkan sesuai usulan; **dikerjakan setelah go-live (DOC-25 K35)** |
 | Pembelian | GFC: Request Order → DBO → PO → LPB → voucher tagihan → bayar; GR/IR. Procurement properti (DOC-26): PR → sourcing → PO → SJ → on-site → voucher; jasa lewat SPK | Purchase Request (disetujui PM) → PO dua tingkat → Purchase Receipt (K 2150/2155) → PI tiga arah → Voucher Pengeluaran → PE; SPK dengan Opname Progres, Addendum, BAST (§6C.3) | Ditetapkan 15 Des 2026: PO SPV (< Rp5 jt) atau SPV → Kepala Procurement (≥ Rp5 jt); CFG-PU07 Rp50 jt kini untuk SPK (Dirut sebagai penyetuju tambahan); struktur voucher **Perlu konfirmasi** Finance |
-| Belanja langsung | GFC: < Rp 500.000, kas kecil/uang pribadi, disetujui Finance | Belanja Langsung, foto nota; barang (≤ CFG-PU02) diketahui Kepala Procurement, jenis biaya disetujui SPV lalu DBO; penggantian lewat Voucher Pengeluaran; K 1111 atau K 2160 (§6C.4) | Akun usulan (OQ-OPS-17, menunggu workshop COA); OQ-PRC-06 ditutup 16 Des 2026: barang ≤ CFG-PU02, jenis biaya tanpa batas (CFG-PU13 estimasi) |
+| Belanja langsung | GFC: < Rp 500.000, kas kecil/uang pribadi, disetujui Finance | Belanja Langsung, foto nota; barang (di atas CFG-PU02: alasan wajib) diketahui Kepala Procurement, jenis biaya disetujui SPV lalu DBO; penggantian lewat Voucher Pengeluaran; K 1111 atau K 2160 (§6C.4) | Akun usulan (OQ-OPS-17, menunggu workshop COA); OQ-PRC-06 ditutup 16 Des 2026: barang di atas CFG-PU02 diperingatkan sejak 31 Des 2026 (DOC-25 K85), jenis biaya tanpa batas (CFG-PU13 estimasi) |
 | Persediaan dan valuasi | GFC: rata-rata bergerak (`hpp_stok`), jurnal sistem unit | Perpetual, rata-rata bergerak per item + gudang + project, repost asinkron, rekonsiliasi nilai persediaan vs GL 1150 | Ditetapkan (D-OPS-04/05, BR-OPS-004) |
 | Mutasi dan opname stok | GFC: pemakaian barang; opname tidak terdokumentasi | Stock Entry (penerimaan lain, pemakaian, transfer project 1190, transfer antar-PT 1130/2140); Stock Reconciliation opname (5230) dan saldo awal (K 3900) (§6C.5) | Frekuensi opname CFG-ST05 dan ambang CFG-ST08 **Perlu konfirmasi** |
 | Cost Center/dimensi | Jenis dan aturan belum diberikan | Master/definisi terkontrol dan validasi configurable | Workshop Finance dan data owners |
@@ -433,7 +439,7 @@ Transfer antar-PT dibentuk dari pintasan Stock Entry yang menghasilkan pasangan 
 | Rekonsiliasi bank | — | — | Impor rekening koran, cocokkan, ajukan dan tandatangani rekonsiliasi (SOD-09 bila aktif) | Pencocokan otomatis, cek kelengkapan sebelum tanda tangan | — |
 | Close | Selesaikan item | Jalankan checklist dan close/reopen | Pastikan rekonsiliasi semua rekening ditandatangani (CL-07) | Blokir posting dan catat audit | Tangani status transaksi sesuai kontrak |
 | Master data operasional | — | — | — | Validasi master dan akun per PT (OPS-VAL-001–014) | Pengelola master (`ITEM_MANAGER`, `SALES/PURCHASE_MASTER_MANAGER`) memelihara master grup; `STOCK_MANAGER` gudang PT; `FIN_ADMIN` akun per PT |
-| Penjualan | Buat dan submit Sales Invoice; Payment Entry penerimaan dibuat Finance (`FINANCE_OFFICER`) | Approver menyetujui PE sesuai aturan; override batas kredit bersama Sales Manager | Cocokkan PE ke rekening koran | Posting DN dan SI otomatis tanpa approval voucher; validasi per project | `SALES_USER` membuat SO; `SALES_MANAGER` menyetujui harga/kredit; `STOCK_USER` submit DN |
+| Penjualan | Buat dan submit Sales Invoice; Payment Entry penerimaan dibuat Finance (`FINANCE_OFFICER`) | Approver menyetujui PE sesuai aturan; DBO memutuskan pelampauan batas kredit dan diskon di atas batas (DOC-25 K32) | Cocokkan PE ke rekening koran | Posting DN dan SI otomatis tanpa approval voucher; validasi per project | `SALES_USER` membuat SO; `SALES_MANAGER` (Supervisor Lokasi) menyetujui harga sampai batas CFG-SL08; `STOCK_USER` submit DN |
 | Pembelian | Input dan verifikasi Purchase Invoice (pemeriksa ≠ penginput); verifikasi pengeluaran (`payment_entry.verify`); Payment Entry dibuat Finance | Approver menyetujui PE | Cocokkan PE ke rekening koran | Posting PR dan PI otomatis; pencocokan tiga arah | Pemohon mengajukan Purchase Request; PM menyetujui; PO disetujui SPV → Kepala Procurement (≥ Rp5 jt); SPK disetujui Kepala Procurement + Bu Meta (+ Pak Gun ≥ Rp50 jt); QC/Admin Logistik mengunggah Material On-Site; Kepala Procurement mengetahui Voucher Pengeluaran |
 | Belanja langsung | Verifikasi Voucher Pengeluaran penggantian karyawan (2160) | `APPROVER` mengotorisasi Voucher Pengeluaran; Kepala Procurement mengetahui belanja langsung (≠ pembelanja) | — | Posting otomatis setelah disetujui | Staf membuat belanja langsung dengan foto nota |
 | Mutasi dan opname stok | — | Controller merekonsiliasi nilai persediaan vs GL 1150 sebelum tutup buku | — | Posting Stock Entry/Stock Reconciliation otomatis; pasangan antar-PT tanpa approval PT lawan; repost | `STOCK_USER` mencatat mutasi dan hitung; `STOCK_MANAGER` memverifikasi hitung opname (tanpa posting), transfer antar-PT, backdate; `ACCOUNTING_MANAGER` menyetujui dan memposting opname (16 Des 2026) |
@@ -495,3 +501,12 @@ Proses To-Be siap menjadi baseline desain ketika:
 | 0.7.3 | 17 Desember 2026 | Penyetuju belanja langsung per jenis: barang Kepala Procurement, biaya SPV lalu DBO (DOC-14 §3.69). |
 | 0.7.4 | 17 Desember 2026 | Arus kas aktual masuk go-live; catatan OQ-FIN-35 (DOC-14 §3.70). |
 | 0.7.5 | 17 Desember 2026 | §6C.2: pembayaran sebelum barang dikirim menjadi uang muka; jalur faktur sebelum surat jalan dihapus (DOC-14 §3.71). |
+| 0.7.6 | 26 Desember 2026 | § matriks peran penjualan: Supervisor Lokasi dan DBO (DOC-25 K32; DOC-14 §3.84). |
+| 0.7.7 | 26 Desember 2026 | §6B.1 dan §6C.2: Sales umum setelah go-live (DOC-25 K35; DOC-14 §3.85). |
+| 0.7.8 | 29 Desember 2026 | §2.6: RAB per kategori pekerjaan masuk lingkup (DOC-25 K72; DOC-14 §3.128). |
+| 0.7.9 | 30 Desember 2026 | §6C: PPN belanja langsung masuk 1140 hanya bila PT sudah PKP; sumber tarif PPN (DOC-25 K75; DOC-14 §3.131). |
+| 0.7.10 | 30 Desember 2026 | §2.6: rincian laporan arus kas aktual (DOC-25 K79; DOC-14 §3.135). |
+| 0.7.11 | 31 Desember 2026 | §6C.4: barang di atas batas yang sudah dibayar diperingatkan (DOC-25 K85; DOC-14 §3.142). |
+| 0.7.12 | 31 Desember 2026 | §6C.3: termin kontraktor untuk unit yang dijual ke 1463, bukan 5110; catatan §6B.2 (DOC-25 K95; DOC-14 §3.152). |
+| 0.7.13 | 31 Desember 2026 | Uang muka pelanggan memakai 2123 (DOC-25 K98; DOC-14 §3.155). |
+| 0.7.14 | 31 Desember 2026 | Nama PT legal Gym diganti nama dummy PT A1 (GYM); data asli dimuat sesuai fasenya (DOC-14 §3.156). |

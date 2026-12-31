@@ -5,8 +5,8 @@
 | Atribut | Nilai |
 |---|---|
 | Status | **Disetujui dan diterapkan** ke dokumen baseline pada 1 Desember 2026 (lihat `Daftar-Versi-Dokumen_DOC-14.md`) |
-| Versi | 1.7.2 |
-| Tanggal | 19 Desember 2026 |
+| Versi | 1.7.5 |
+| Tanggal | 30 Desember 2026 |
 | Keputusan | D-ORG-01 sampai D-ORG-09 ditetapkan 1 Desember 2026, D-ORG-10 dan D-ORG-11 ditetapkan 2 Desember 2026, D-ORG-12 sampai D-ORG-15 ditetapkan 3 Desember 2026, D-ORG-16 ditetapkan 5 Desember 2026, D-ORG-17 dan D-ORG-18 ditetapkan 7 Desember 2026, D-ORG-19 ditetapkan 8 Desember 2026 (§1A) |
 | Dokumen terkait | `Penyelarasan-Mockup_DOC-16.md` (COA tunggal §4.2), `Katalog-Master-Data_DOC-19.md` (DOC-19) (D-OPS-01–10), `Kebutuhan-Modul-Operasional_DOC-18.md` (DOC-18) |
 | Pembaca | Product Owner, Finance/Accounting (pemangku kebijakan), System Analyst, Engineering Lead |
@@ -51,7 +51,7 @@
 | D-ORG-16 | **Struktur disederhanakan** (5 Desember 2026): **Organisasi → BU → Project (→ sub-project)**. Tingkat Sub BU dihapus. Pengelompokan setara Sub BU dicatat di nama project dengan format `<Sub BU> - <Project>`, mis. "Sub BU 2.1 - Project C1". Menggantikan bagian Sub BU di D-ORG-12; hierarki fleksibel dan sub-project tetap berlaku. | `unit_type` = ORG, BU, PROJECT. DR-026: ORG→BU, BU→PROJECT, PROJECT→PROJECT (ACC-VAL-040 tetap). Role `SUB_BU_CONTROLLER` dihapus; pengawas beberapa project memakai `PROJECT_FINANCE` (atau `BU_HEAD` untuk satu BU) dengan beberapa baris scope ORG_UNIT. Laporan berjenjang tanpa subtotal Sub BU (OQ-IKG-10). OQ-IKG-07 ditutup. |
 | D-ORG-17 | **PT tetap Company, sekaligus dimensi laporan** (7 Desember 2026, **Ditetapkan (7 Des 2026, penerapan usulan)**). Pendekatan A: PT tetap = Company dengan buku sendiri (D-ORG-01). PT juga tampil sebagai **dimensi laporan/filter** yang terisi otomatis dari header voucher (`company_id`), tidak diisi pengguna. COA tunggal dapat difilter per PT, per project, per BU, dan kombinasinya. | Penjelajah COA dan slicer FD-31/FR-057: filter PT = filter Company, bukan Accounting Dimension terpisah. Tidak ada kolom dimensi PT tambahan di baris jurnal; tidak ada validasi "PT dimensi ≠ Company". Menegaskan koreksi K-02 di `Penyelarasan-Mockup_DOC-16.md`. |
 | D-ORG-18 | **Voucher pasangan antar-PT diposting otomatis** (7 Desember 2026, **Ditetapkan (7 Des 2026, penerapan usulan)**) tanpa approval terpisah di PT lawan. Voucher pasangan tetap terlihat di buku PT lawan (audit trail kedua PT) dan dibatalkan berpasangan. | Menutup pertanyaan approval PT lawan (FSD FD-30 R-30.2) dan OQ-OPS-18: transfer barang antar-PT (D-OPS-09) juga diposting otomatis bersama. Saldo 1130 dan 2140 selalu sama (DR-027). Finance PT lawan memantau lewat laporan antar-PT, bukan approval. |
-| D-ORG-19 | **DBO (Director Business Operation) adalah role, bukan tingkat struktur** (8 Desember 2026, keputusan pengguna setelah discovery Finance, [DOC-23](../../hasil-meeting/Review-Proses-Finance_DOC-23.md) FIN-G-14). Struktur tetap Organisasi → BU → Project (→ sub-project) sesuai D-ORG-16. Cabang yang dalam praktik "di bawah DBO" tetap ditempatkan di BU/project; DBO mendapat scope atas BU atau project yang dipegangnya. | Tidak ada perubahan model data ORG_UNIT. Pemetaan role sistem **usulan**: `BU_HEAD` bila DBO memegang satu BU penuh, atau `PROJECT_FINANCE` dengan beberapa baris scope project. **Hak akses ditetapkan 9 Des 2026:** satu user DBO memegang **dua role**: (a) role **staf/pengaju** untuk membuat dan mengajukan dokumen, dan (b) role **penyetuju DBO** (`APPROVER` dalam Approval Rule BU/project yang dipegangnya). Jejak audit mencatat role yang dipakai di setiap langkah (pengaju vs penyetuju). Aturan persetujuan atas **pengajuan DBO sendiri** **Ditetapkan 11 Des 2026** (OQ-FIN-34 ditutup): bila DBO mengajukan voucher atau MR, langkah persetujuan DBO disetujui otomatis atas nama DBO pengaju, dan langkah berikutnya (Accounting, Finance, atau Procurement) tetap berjalan. Pengecualian hanya untuk DBO; user lain tetap diblokir oleh SOD-01/OPS-SOD-01 (ACC-VAL-013). |
+| D-ORG-19 | **DBO (Director Business Operation) adalah role, bukan tingkat struktur** (8 Desember 2026, keputusan pengguna setelah discovery Finance, [DOC-23](../../hasil-meeting/Review-Proses-Finance_DOC-23.md) FIN-G-14). Struktur tetap Organisasi → BU → Project (→ sub-project) sesuai D-ORG-16. Cabang yang dalam praktik "di bawah DBO" tetap ditempatkan di BU/project; DBO mendapat scope atas BU atau project yang dipegangnya. | Tidak ada perubahan model data ORG_UNIT. **Hak akses ditetapkan 9 Des 2026:** DBO mengajukan dokumen sebagai staf dan menyetujuinya sebagai DBO. **Diubah 30 Des 2026 (DOC-25 K77):** kedua hak itu, beserta hak membaca laporan, ada di satu role sendiri, `BU_APPROVER` (kode **Usulan**), dengan satu baris scope per BU atau project. Sebelumnya dua role: pengaju dan `APPROVER`. Jejak audit mencatat role yang dipakai di setiap langkah (pengaju vs penyetuju). Aturan persetujuan atas **pengajuan DBO sendiri** **Ditetapkan 11 Des 2026** (OQ-FIN-34 ditutup): bila DBO mengajukan voucher atau MR, langkah persetujuan DBO disetujui otomatis atas nama DBO pengaju, dan langkah berikutnya (Accounting, Finance, atau Procurement) tetap berjalan. Pengecualian hanya untuk DBO; user lain tetap diblokir oleh SOD-01/OPS-SOD-01 (ACC-VAL-013). **Tingkat di unit bisnis (26 Des 2026, DOC-25 K32):** wadah bawaannya tiga tingkat, yaitu DBO (memegang beberapa lokasi, boleh dibantu **DBO Muda** yang tidak selalu ada; sebutan **DBO Utama** = DBO), Supervisor Lokasi, dan staf. Semuanya role, bukan tingkat struktur. Wewenang DBO Muda **Perlu konfirmasi**. |
 
 ---
 
@@ -269,7 +269,7 @@ Aturan pemisahan tugas baru, melengkapi SOD-01–SOD-07 di FSD §3.4:
 | SOD-08 | Pembuat draft jurnal dari baris rekening koran tidak boleh memposting jurnal yang sama. | CFG-P02 = Tidak |
 | SOD-09 | Penyiap rekonsiliasi bank tidak boleh menandatangani rekonsiliasi yang sama. | CFG-P03 = Tidak |
 
-Pelanggaran keduanya ditolak dengan pesan ACC-VAL-013 (pelanggaran SoD). Perubahan parameter CFG-P tercatat di audit trail dengan nilai sebelum dan sesudah.
+Pelanggaran keduanya ditolak dengan pesan ACC-VAL-013 (pelanggaran SoD). Perubahan parameter CFG-P tercatat di audit trail dengan nilai sebelum dan sesudah. Sejak 31 Desember 2026, perubahan CFG-P01, P02, P03, P05, P06, dan P08 berlaku setelah disetujui Finance Controller (DOC-25 K93).
 
 ---
 
@@ -313,7 +313,7 @@ ID melanjutkan penomoran di SRS. Prioritas adalah usulan.
 |---|---|
 | BR-017 | Setiap voucher harus seimbang **per project**. Selisih antar-project hanya boleh lewat akun "Rekening antar-project" yang saldonya nol di tingkat PT. |
 | BR-018 | PT hanya boleh memakai project yang ditugaskan kepadanya pada tanggal posting. |
-| BR-019 | Scope ORG_UNIT memberi hak baca laporan saja. Hak transaksi tetap per Company. Pengecualian: rekonsiliasi bank di scope Organisasi (BR-021). |
+| BR-019 | Scope ORG_UNIT memberi hak baca laporan saja. Hak transaksi tetap per Company. Pengecualian: rekonsiliasi bank di scope Organisasi (BR-021), dan tugas DBO di BU atau project yang dipegangnya (`BU_APPROVER`, DOC-25 K77). |
 | BR-020 | Laporan Project ke atas diberi label "laporan manajemen" sampai eliminasi antar-PT tersedia. |
 | BR-021 | Rekonsiliasi semua rekening bank semua PT dilakukan dan ditandatangani oleh role di scope Organisasi. |
 | BR-022 | Setiap baris jurnal akun bank wajib memilih rekening dan project yang terdaftar untuk rekening itu (R-BANK-01, R-BANK-02). |
@@ -480,3 +480,6 @@ Sumber tunggal ID baru yang dipakai saat revisi diterapkan ke dokumen baseline. 
 | 1.7 | 18 Desember 2026 | §3.6 dan §3.13: Treasury Grup dipegang Finance HO (DOC-25 K25); CFG-P08 pembatasan transaksi per project (DOC-25 K26) (DOC-14 §3.76). |
 | 1.7.1 | 18 Desember 2026 | A-ORG-04: sub-project dapat dipakai sebagai cabang (DOC-25 K27; DOC-14 §3.77). |
 | 1.7.2 | 19 Desember 2026 | Isolasi tenant: satu database per tenant + `erp_master` (DOC-25 K28; DOC-14 §3.79). |
+| 1.7.3 | 26 Desember 2026 | D-ORG-19: tiga tingkat di unit bisnis dan DBO Muda (DOC-25 K32; DOC-14 §3.84). |
+| 1.7.4 | 30 Desember 2026 | D-ORG-19: DBO memakai satu role sendiri, `BU_APPROVER`; BR-019 (DOC-25 K77; DOC-14 §3.133). |
+| 1.7.5 | 31 Desember 2026 | §3.13: perubahan CFG-P yang melonggarkan pemeriksaan disetujui orang kedua (DOC-25 K93; DOC-14 §3.150). |

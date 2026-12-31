@@ -4,6 +4,8 @@
 
 | Keputusan | Tanggal | Rujukan |
 |---|---|---|
+| Membuka NIK pemasok perorangan dicatat di jejak audit, dan hanya untuk pemegang haknya. Diputuskan pengguna sebagai pegangan sementara; nama hak aksesnya **Usulan** | 31 Des 2026 | DOC-25 K91 |
+| Membuka NIK dan berkas PPJB pembeli unit dicatat di jejak audit, dan hanya untuk pemegang haknya. Nama hak aksesnya **Usulan** | 28 Des 2026 | DOC-25 K53 |
 | Sistem tersedia dalam bahasa Inggris dan Indonesia. Setiap orang memilih bahasanya sendiri. Nama resmi menu dan layar memakai bahasa Inggris | 8 Des 2026 | BREQ-025, FD-42 |
 | Sesi dukungan paling lama 4 jam. Security boleh meninjaunya | 7 Des 2026 | CFG-O01, FD-20 |
 
@@ -30,7 +32,7 @@ Tidak perlu dijawab. Sistem dibangun dengan cara ini, kecuali ada yang keberatan
 | Persetujuan akses dukungan saat Tenant Administrator tidak bisa dihubungi (CFG-O04) | Menunggu Tenant Administrator kembali |
 | Perubahan oleh tim dukungan | Tidak boleh mengubah user dan hak akses. Perubahan lain hanya dengan izin baca-tulis, dan semuanya tercatat |
 | Data yang disamarkan di jejak audit | Nomor rekening, NPWP, dan NIK. Tenant Administrator tidak melihat nilai jurnal |
-| Treasury Grup melihat jejak audit | Boleh |
+| Treasury Grup (dipegang Finance HO) melihat jejak audit | Boleh |
 | Pemberitahuan akses dukungan (GAP-05) | Hanya di aplikasi, belum lewat email |
 | Nama data dalam dua bahasa (FR-064) | Nama tampil apa adanya di kedua bahasa |
 | Nilai berstatus *Rekomendasi* di [aturan.md](aturan.md) | Dipakai apa adanya. Persetujuannya diminta sekali untuk semua modul ([README](../../README.md#nilai-rekomendasi)) |

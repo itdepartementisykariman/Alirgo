@@ -1,10 +1,10 @@
 # Laporan dan dashboard (M5, M10): alur
 
-Modul ini mengubah transaksi yang sudah dicatat menjadi laporan: Buku Besar, Neraca Saldo, Laba Rugi, dan Neraca. Laporan bisa dilihat per PT, per Project, per BU, atau untuk seluruh grup. Setiap angka bisa diklik sampai ke transaksi asalnya, dan setiap orang hanya melihat bagian yang menjadi tanggung jawabnya.
+Modul ini mengubah transaksi yang sudah dicatat menjadi laporan: Buku Besar, Neraca Saldo, Laba Rugi, Neraca, dan Arus Kas. Laporan bisa dilihat per PT, per Project, per BU, atau untuk seluruh grup. Setiap angka bisa diklik sampai ke transaksi asalnya, dan setiap orang hanya melihat bagian yang menjadi tanggung jawabnya.
 
 | | |
 |---|---|
-| Dipakai oleh | Accountant, Finance Manager (Approver), Controller, Finance Administrator, Auditor, Treasury Grup, Kepala BU, dan Finance Project |
+| Dipakai oleh | Accountant, Finance Manager (Approver), Controller, Finance Administrator, Auditor, Treasury Grup (dipegang Finance HO), Kepala BU, DBO, dan Finance Project |
 | Kapan | Kapan saja saat perlu memeriksa angka. Wajib saat tutup buku bulanan |
 | File lain | [aturan.md](aturan.md) · [keputusan.md](keputusan.md) |
 
@@ -42,18 +42,19 @@ _SOP-12_
 3. Klik **Jalankan**.
 4. **General Ledger:** periksa saldo awal, baris transaksi, saldo berjalan, dan saldo akhir per akun. Klik nomor voucher untuk membuka voucher.
 5. **Trial Balance:** pastikan total debit sama dengan total kredit. Atur opsi tampilkan saldo nol dan tingkat hierarki.
-6. **Laba Rugi dan Neraca:** baca nilai per hierarki akun. Neraca memuat laba berjalan tahun ini.
-7. **Analisis Dimensi:** pilih dimensi/Cost Center sebagai baris dan akun/kelompok akun sebagai kolom.
-8. **Drill-down:** klik angka mana pun untuk melihat daftar GL entry dengan filter yang sama, lalu klik nomor voucher untuk membuka voucher, lalu tautan sumber bila Anda punya izin di modul operasional ERP.
+6. **Laba Rugi dan Neraca:** baca nilai per hierarki akun. Neraca memuat laba tahun berjalan dan laba tahun lalu yang belum ditutup.
+7. **Arus Kas** (tab di layar yang sama): baca uang masuk dan keluar menurut Operasi, Investasi, dan Pendanaan. Saldo akhirnya harus sama dengan kas dan bank di Neraca. Bila ada baris "Belum dikelompokkan", minta Finance Administrator mengisi baris arus kas di akunnya (SCR-04).
+8. **Analisis Dimensi:** pilih dimensi/Cost Center sebagai baris dan akun/kelompok akun sebagai kolom.
+9. **Drill-down:** klik angka mana pun untuk melihat daftar GL entry dengan filter yang sama, lalu klik nomor voucher untuk membuka voucher, lalu tautan sumber bila Anda punya izin di modul operasional ERP.
 
 **Laporan berjenjang (Kepala BU, Finance Project, Treasury Grup)**
 
 1. Buka **Reports → Hierarchical Reports** (SCR-33). Node switcher hanya berisi node scope Anda dan turunannya. Finance Project yang mengawasi beberapa project melihat setiap project yang menjadi scope-nya.
 2. Pilih node: Organisasi, BU, Project, PT utuh, atau porsi PT di satu project.
-3. Pilih laporan (Neraca, Laba Rugi, Neraca Saldo). Kolom menampilkan tingkat di bawah node (Organisasi › BU › Project › sub-project, tanpa subtotal Sub BU); klik nama kolom untuk turun satu tingkat.
+3. Pilih laporan (Neraca, Laba Rugi, Arus Kas, Neraca Saldo). Kolom menampilkan tingkat di bawah node (Organisasi › BU › Project › sub-project, tanpa subtotal Sub BU); klik nama kolom untuk turun satu tingkat.
 4. Gunakan **Matriks PT × Project** untuk melihat PT yang ikut beberapa project.
 5. Klik angka untuk drill-down sampai jurnal dan, untuk akun bank, sampai mutasi rekening koran.
-6. Saldo sub-project selalu ikut dijumlahkan ke project induknya (R-22.8). Untuk melihat satu sub-project saja, pilih node sub-project itu.
+6. Saldo sub-project selalu ikut dijumlahkan ke project induknya (R-22.8). Untuk melihat satu sub-project saja, pilih node sub-project itu. Cabang adalah sub-project, jadi laporan per cabang dilihat dengan cara yang sama (DOC-25 K27).
 
 **Saldo akun per Project dan PT dari Chart of Accounts**
 
@@ -65,7 +66,7 @@ _SOP-12_
 |---|---|
 | Kontrol | Laporan hanya memuat voucher POSTED dan REVERSED (draft tidak ikut). Filter Company/periode/dimensi tetap terbawa di setiap tingkat drill-down. Laporan yang terlalu besar dialihkan ke ekspor latar belakang (SOP-13). Total Analisis Dimensi tanpa filter nilai harus sama dengan Trial Balance. Perbandingan periode di Laba Rugi tersedia pada fase P1. Pada laporan berjenjang: node di atas scope Anda terkunci; porsi PT di project di luar scope tidak dihitung; laporan Project ke atas berlabel **"Laporan manajemen, belum dieliminasi antar-PT"** karena transaksi antar-PT belum dieliminasi (BR-020). |
 | Hasil | Informasi saldo yang dapat ditelusuri. |
-| Referensi | FD-15, FD-28, FD-31; FR-028–FR-031, FR-043, FR-044, FR-057; SWL-09, SD-07, SD-09 |
+| Referensi | FD-15, FD-28, FD-31; FR-028–FR-031, FR-067, FR-043, FR-044, FR-057; SWL-09, SD-07, SD-09 |
 
 **Masalah umum**
 
@@ -74,6 +75,9 @@ _SOP-12_
 | Angka tidak sesuai harapan | Periksa Company aktif dan filter; drill-down ke GL entry. |
 | Pemberitahuan dialihkan ke ekspor | Pantau di **My Exports** (SOP-13). |
 | Detail sumber tidak tampil | Anda tidak punya izin di modul operasional ERP; hanya referensi sumber yang ditampilkan. |
+| ACC-WARN-004 | Ada uang yang belum dikelompokkan di Arus Kas. Isi baris arus kas di akun yang disebut (SCR-04), lalu jalankan ulang. |
+| ACC-WARN-005 | Saldo akhir Arus Kas berbeda dari Neraca. Jangan mengoreksi dengan jurnal; laporkan ke tim IT. |
+| Arus Kas setahun 2027 tidak memuat Januari–Maret | Transaksinya ada di catatan lama. Ekspor laporannya, lalu tambahkan angka tiga bulan itu di file Excel (DOC-25 K79). |
 | ACC-VAL-001 | Company di luar akses Anda. Ganti Company melalui switcher. |
 
 ## Ekspor laporan
@@ -117,8 +121,9 @@ _SOP-13_
 | Susunan BU dan Project, serta PT yang ikut di dalamnya | M9 |
 | Rekonsiliasi rekening bank. Dashboard hanya menampilkan hasilnya | M11 |
 | Laporan stok dan nilai persediaan | M16 |
-| Laporan penjualan, pembelian, serta umur piutang dan utang | Layarnya belum ditetapkan, lihat [keputusan.md](keputusan.md) |
-| Laporan arus kas aktual | Masuk go-live, rancangannya belum ditulis ([keputusan.md](keputusan.md)) |
+| Laporan stok unit, umur tagihan unit, uang pembeli, dan PPN uang pembeli | M18 |
+| Laporan penjualan, pembelian, serta umur piutang dan utang | Masuk go-live dan bisa diekspor, tetapi layarnya belum ditetapkan, lihat [keputusan.md](keputusan.md) |
+| Perkiraan kas ke depan | Menyusul setelah go-live ([keputusan.md](keputusan.md)) |
 | Konsolidasi resmi antar-PT | Menyusul setelah go-live ([keputusan.md](keputusan.md)) |
 
 ## Sumber

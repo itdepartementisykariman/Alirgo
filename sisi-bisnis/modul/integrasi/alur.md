@@ -25,6 +25,8 @@ flowchart TD
 
 Diagram ini untuk modul di dalam ERP. Transaksi dari sistem luar, bila nanti ada, masuk lewat jalur terpisah yang bisa gagal dan dicoba ulang. Langkah penanganan pesan gagal di bawah berlaku untuk jalur itu. Sistem luar mana yang dipakai belum diputuskan. Lihat [keputusan.md](keputusan.md) nomor 1 dan 2.
 
+Saat go-live, dokumen penjualan yang masuk adalah faktur penjualan dan penjualan unit. Surat jalan ke pelanggan menyusul (DOC-25 K35). Stok gym tetap dicatat di sistem GFC sampai ringkasan kasir hariannya siap. Usulannya, selama masa itu Accounting HO menjurnal rekap persediaan gym sebulan sekali ke akun 1151 (DOC-25 K43, K91).
+
 ## Monitoring dan penanganan pesan integrasi
 
 _SOP-14_
@@ -105,7 +107,8 @@ _SOP-15_
 | Jurnal manual, persetujuan voucher, dan jurnal pembalik | [Voucher, persetujuan, dan posting](../voucher/alur.md) |
 | Dokumen gudang, opname, dan hitung ulang nilai stok | [Stok, opname, dan valuasi](../stok/alur.md) |
 | Dokumen pembelian | [Pembelian](../pembelian/alur.md) |
-| Dokumen penjualan | [Penjualan](../penjualan/alur.md) |
+| Dokumen penjualan barang dan jasa, setelah go-live | [Penjualan](../penjualan/alur.md) |
+| Penjualan unit properti | [Penjualan unit](../penjualan-unit/alur.md) |
 | Faktur dan Payment Entry | [Faktur dan pembayaran](../faktur-pembayaran/alur.md) |
 | Pencocokan dengan rekening koran bank | [Rekening bank dan rekonsiliasi](../bank/alur.md) |
 | Daftar syarat tutup buku | [Saldo awal dan tutup buku](../tutup-buku/alur.md) |

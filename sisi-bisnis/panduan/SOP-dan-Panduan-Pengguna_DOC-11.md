@@ -5,8 +5,8 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft untuk review Finance Process Owner |
-| Versi | 0.12.1 |
-| Tanggal | 17 Desember 2026 |
+| Versi | 0.13.54 |
+| Tanggal | 31 Desember 2026 |
 | Penyusun | Functional Consultant (draft) |
 | Sumber | `Spesifikasi-Fungsional_DOC-09.md`, `Kebutuhan-Sistem-Accounting_DOC-02.md`, `Model-Data-Accounting_DOC-06.md`, `Alur-Proses-Lama-dan-Baru_DOC-05.md`, `Struktur-Organisasi_DOC-13.md`, `Penyelarasan-Mockup_DOC-16.md`, `Kebutuhan-Modul-Operasional_DOC-18.md` (DOC-18), `Katalog-Master-Data_DOC-19.md` (DOC-19), `Model-Data-Operasional_DOC-20.md` (DOC-20), `Buku-Kerja-Konfigurasi_DOC-10.md` |
 | Pembaca | Finance Administrator, Accountant, Approver/Finance Manager, Controller, Auditor, Tenant Administrator, Treasury Grup, Kepala BU, Finance Project, staf dan manajer Penjualan, Purchasing, dan Gudang, pengelola master data |
@@ -22,13 +22,14 @@
 | Role | Kode role | SOP utama |
 |---|---|---|
 | Tenant Administrator | `TENANT_ADMIN` | SOP-18, SOP-19 |
-| Finance Administrator | `FIN_ADMIN` | SOP-01, SOP-02, SOP-03, SOP-04, SOP-09, SOP-14, SOP-27 (akun per PT, parameter modul operasional) |
-| Accountant (termasuk Accountant grup untuk beberapa PT) | `ACCOUNTANT` | SOP-05, SOP-07, SOP-08, SOP-12, SOP-13, SOP-16, SOP-26, SOP-28 (Sales Invoice), SOP-29 (verifikasi Purchase Invoice), SOP-30 dan SOP-34 (verifikasi pengeluaran) |
-| Finance / Kasir (nama role usulan, **Perlu konfirmasi**) | `FINANCE_OFFICER` | SOP-28, SOP-29, SOP-30, SOP-34 (Payment Entry) |
-| Approver / Finance Manager | `APPROVER` | SOP-06, SOP-07, SOP-12, SOP-13, SOP-30 (otorisasi Voucher Pengeluaran penggantian belanja langsung) |
-| Controller / Period Closer | `CONTROLLER` | SOP-09 (approve), SOP-10, SOP-11, SOP-15, SOP-17, SOP-20, SOP-32 (rekonsiliasi persediaan vs GL) |
-| Staf / Manajer Penjualan | `SALES_USER`, `SALES_MANAGER` | SOP-28 |
-| Staf / SPV / Manajer Purchasing (penyetuju MR/PO) | `PURCHASE_USER`, `PURCHASE_SUPERVISOR`, `PURCHASE_MANAGER` | SOP-29, SOP-30 |
+| Finance Administrator | `FIN_ADMIN` | SOP-01, SOP-02, SOP-03, SOP-04, SOP-09, SOP-14, SOP-27 (akun per PT, parameter modul operasional), SOP-39, SOP-41 bagian D |
+| Accountant (termasuk Accountant grup untuk beberapa PT) | `ACCOUNTANT` | SOP-05, SOP-07, SOP-08, SOP-12, SOP-13, SOP-16, SOP-26, SOP-28 (Sales Invoice), SOP-29 (verifikasi Purchase Invoice), SOP-30, SOP-34, dan SOP-41 (verifikasi pengeluaran) |
+| Finance / Kasir (nama role usulan, **Perlu konfirmasi**) | `FINANCE_OFFICER` | SOP-28, SOP-29, SOP-30, SOP-34 (Payment Entry), SOP-41 (Voucher Pengeluaran) |
+| Approver / Finance Manager | `APPROVER` | SOP-06, SOP-07, SOP-12, SOP-13, SOP-41 (otorisasi Voucher Pengeluaran) |
+| DBO | `BU_APPROVER` | SOP-06 (persetujuan), SOP-12 (laporan unit bisnis atau project-nya), SOP-27 langkah C, SOP-30, SOP-35, SOP-38 |
+| Controller / Period Closer | `CONTROLLER` | SOP-09 (approve), SOP-10, SOP-11, SOP-15, SOP-17, SOP-20, SOP-27 (menyetujui perubahan pengaturan), SOP-32 (rekonsiliasi persediaan vs GL), SOP-39 (menyetujui perubahan alur), SOP-41 (otorisasi tagihan besar dan perubahan jenis biaya), SOP-40 (setelah fiturnya ada) |
+| Staf / Supervisor Lokasi (Sales Manager) | `SALES_USER`, `SALES_MANAGER` | SOP-35; SOP-28 setelah go-live (DOC-25 K35) |
+| Staf / SPV / Manajer Purchasing (penyetuju MR/PO) | `PURCHASE_USER`, `PURCHASE_SUPERVISOR`, `PURCHASE_MANAGER` | SOP-29, SOP-30, SOP-41 |
 | Staf / Kepala Gudang | `STOCK_USER`, `STOCK_MANAGER` | SOP-28 (Delivery Note), SOP-29 (Purchase Receipt), SOP-31, SOP-32 |
 | Pengelola master data | `ITEM_MANAGER`, `SALES_MASTER_MANAGER`, `PURCHASE_MASTER_MANAGER` | SOP-27 |
 | Pemohon barang (role mana pun dengan `material_request.create`) | — | SOP-29 langkah A, SOP-30 |
@@ -36,7 +37,7 @@
 | Treasury Grup (tingkat Organisasi) | `GROUP_TREASURY` | SOP-21, SOP-22, SOP-17 |
 | Kepala BU / Finance Project (termasuk pengawas beberapa project) | `BU_HEAD`, `PROJECT_FINANCE` | SOP-12 (laporan berjenjang), SOP-13 |
 | Finance Controller grup | — | SOP-23, SOP-24, SOP-25 |
-| Finance HO / Finance cabang (role sistem belum ditetapkan, OQ-FIN-05/08) | — | SOP-34, SOP-35, SOP-36, SOP-37 (draft, discovery 8 Des 2026) |
+| Finance HO / Finance cabang (role sistem belum ditetapkan, OQ-FIN-05/08) | — | SOP-34, SOP-35, SOP-36, SOP-37 (draft, discovery 8 Des 2026), SOP-38 (draft, DOC-25 K72) |
 | Semua pengguna | — | SOP-16 (arti pesan error) |
 
 ### 1.2 Konsep dasar
@@ -78,26 +79,31 @@ Jalur menu di SOP ini ditulis dengan **nama resmi bahasa Inggris** (FSD §4.0). 
 |  |  | Customer | Pelanggan | SCR-42 |
 |  |  | Price List & Item Price (selling) | Daftar Harga & Harga Barang (jual) | SCR-44 |
 |  |  | Sales Reports (RPT-OPS-04, 06, 10, 13) | Laporan Penjualan | — (GAP-11) |
+|  |  | Operations Settings (property) | Pengaturan Operasional (properti) | SCR-56 |
 | Purchasing | Pembelian | Material Request | Permintaan Barang | SCR-49 |
 |  |  | Purchase Order | Pesanan Pembelian | SCR-50 |
 |  |  | Purchase Receipt | Penerimaan Barang | SCR-51 |
 |  |  | Direct Purchase | Belanja Langsung | SCR-52 |
 |  |  | Purchase Invoice | Faktur Pembelian | SCR-38 |
+|  |  | Disbursement Voucher | Voucher Pengeluaran | SCR-66 |
 |  |  | Payment Entry | Pembayaran | SCR-39 |
 |  |  | Supplier | Pemasok | SCR-43 |
 |  |  | Price List & Item Price (buying) | Daftar Harga & Harga Barang (beli) | SCR-44 |
 |  |  | Purchasing Reports (RPT-OPS-05, 07, 08, 12) | Laporan Pembelian | — (GAP-11) |
+|  |  | Operations Settings (purchasing) | Pengaturan Operasional (pembelian) | SCR-56 |
 | Inventory | Persediaan | Stock Entry | Mutasi Stok | SCR-53 |
 |  |  | Stock Reconciliation | Stok Opname | SCR-54 |
 |  |  | Stock Reports & Valuation | Laporan Stok & Valuasi | SCR-55 |
 |  |  | Item | Barang | SCR-40 |
 |  |  | Item Group & UOM | Kelompok Barang & Satuan | SCR-41 |
 |  |  | Warehouse | Gudang | SCR-45 |
+|  |  | Operations Settings (stock) | Pengaturan Operasional (stok) | SCR-56 |
 | Accounting | Keuangan | Voucher List | Daftar Voucher | SCR-11 |
 |  |  | Voucher | Voucher | SCR-12 |
 |  |  | Journal Template | Template Jurnal | SCR-36 |
 |  |  | Sales Invoice | Faktur Penjualan | SCR-37 |
 |  |  | Purchase Invoice | Faktur Pembelian | SCR-38 |
+|  |  | Disbursement Voucher | Voucher Pengeluaran | SCR-66 |
 |  |  | Payment Entry | Pembayaran | SCR-39 |
 |  |  | Opening Balance Import | Impor Saldo Awal | SCR-14 |
 |  |  | Period Closing | Tutup Periode | SCR-15 |
@@ -125,10 +131,11 @@ Jalur menu di SOP ini ditulis dengan **nama resmi bahasa Inggris** (FSD §4.0). 
 |  |  | Accounting Dimension | Dimensi Akuntansi | SCR-06 |
 |  |  | Dimension Filter | Filter Dimensi | SCR-07 |
 |  |  | Voucher Type & Numbering Series | Tipe Voucher & Seri Penomoran | SCR-08 |
-|  |  | Approval Rule | Aturan Persetujuan | SCR-09 |
+|  |  | Workflow | Alur Persetujuan | SCR-59 |
 |  |  | Closing Checklist Template | Template Checklist Tutup Buku | SCR-10 |
 |  |  | Report Definition | Definisi Laporan | SCR-26 |
 |  |  | Default Accounts & Finance Settings | Akun Default & Pengaturan Keuangan | SCR-58 |
+|  |  | Expense Type | Jenis Biaya | SCR-67 |
 |  |  | Operations Settings | Pengaturan Operasional | SCR-56 |
 |  |  | Master Data Import | Impor Master Data | SCR-57 |
 | Administration | Administrasi | Users & Roles | Pengguna & Role | SCR-23 |
@@ -182,7 +189,7 @@ Setiap SOP memakai format yang sama: Tujuan, Pelaksana, Frekuensi/pemicu, Prasya
 1. Buka **Settings → Company**, klik **Baru**.
 2. Isi **Kode Company** (mis. CMP-A1), **Nama legal** (PT Contoh Satu), **Singkatan**, dan **Mata uang dasar**.
 3. Isi **Akun round-off** (akun posting aktif) dan **Cost Center round-off** bila akun tersebut mewajibkan Cost Center.
-4. Isi bagian **Kebijakan**: Self-approval diizinkan (default Tidak), Approval default, Kebijakan backdating, Tutup periode berurutan (default Ya), dan tanggal berlaku.
+4. Periksa bagian **Kebijakan**: Approval default, Kebijakan backdating, Tutup periode berurutan (default Ya), dan Batas selisih pelunasan (boleh kosong). Bila berbeda dari nilai grup, isi alasannya lalu klik **Ajukan**. Nilai barunya berlaku setelah disetujui Finance Controller (DOC-25 K93). Self-approval selalu Tidak.
 5. Klik **Simpan**. Status Company masih DRAFT.
 
 **C. Fiscal year dan periode** [Tangkapan layar SCR-03 menyusul]
@@ -313,38 +320,31 @@ Setiap SOP memakai format yang sama: Tujuan, Pelaksana, Frekuensi/pemicu, Prasya
 
 ---
 
-### SOP-04 Pengaturan tipe voucher, series penomoran, dan aturan approval
+### SOP-04 Pengaturan tipe voucher dan series penomoran
 
 | Item | Isi |
 |---|---|
-| Tujuan | Memastikan setiap jenis voucher bernomor benar dan mendapat approval sesuai kewenangan. |
-| Pelaksana | Finance Administrator (`numbering.manage`, `approval_rule.manage`) |
-| Frekuensi/pemicu | Saat implementasi; saat ada tipe voucher baru, perubahan format nomor, atau perubahan matriks kewenangan. |
-| Prasyarat | Format nomor dan matriks approval sudah disetujui Finance. |
-| Menu | Settings → Voucher Type & Numbering Series (SCR-08); Settings → Approval Rule (SCR-09) |
+| Tujuan | Memastikan setiap jenis voucher bernomor benar. |
+| Pelaksana | Finance Administrator (`numbering.manage`) |
+| Frekuensi/pemicu | Saat implementasi; saat ada tipe voucher baru atau perubahan format nomor. |
+| Prasyarat | Format nomor sudah disetujui Finance. |
+| Menu | Settings → Voucher Type & Numbering Series (SCR-08) |
 
 **A. Series penomoran** [Tangkapan layar SCR-08 menyusul]
 
 1. Buka **Settings → Voucher Type & Numbering Series**, pilih tipe voucher (mis. JOURNAL).
-2. Periksa pengaturan tipe: **Entri manual**, **Perlu approval**, **Auto-post setelah approval**.
-3. Klik **Tambah Series**, isi **Prefix** (JV) dan **Pattern** (mis. `{PREFIX}/{FY}/{#####}`).
+2. Periksa pengaturan tipe: **Entri manual** dan **Auto-post setelah approval**. **Perlu approval** hanya dibaca di sini; ubah lewat SOP-39.
+3. Klik **Tambah Series**, isi **Prefix** (JV) dan **Pattern** (mis. `{PREFIX}/{FY}/{#####}`). Untuk PO, pakai `{SOURCE}-{SPLIT}` supaya nomornya mengikuti Purchase Request, lalu isi juga pola untuk PO tanpa Purchase Request, misalnya `L{###}/{M}/{PREFIX}/{BRANCH}/{YYYY}` (**Usulan**, DOC-25 K90).
 4. Pilih **Reset** (FISCAL_YEAR untuk jurnal umum) dan **Waktu pemberian nomor** (ON_POST, default).
 5. Centang **Default**, periksa **Pratinjau nomor berikutnya** (mis. JV/2026/00001), lalu **Simpan**.
 
-**B. Aturan approval** [Tangkapan layar SCR-09 menyusul]
-
-1. Buka **Settings → Approval Rule**, klik **Baru**.
-2. Isi Company, **Tipe voucher** (opsional), **Nominal min–max** (berdasarkan total debit).
-3. Isi **Akun** dan/atau **Dimensi + nilai** bila aturan hanya berlaku untuk akun/dimensi tertentu.
-4. Isi **Step** (1, 2, …) dan **Role approver**.
-5. Isi **Prioritas** (angka kecil = prioritas tinggi) dan tanggal berlaku, lalu **Simpan**.
-6. Ulangi untuk setiap step/rentang nominal.
+**B. Alur persetujuan.** Diatur di layar tersendiri; ikuti SOP-39.
 
 | Item | Isi |
 |---|---|
-| Kontrol | Setiap tipe voucher aktif wajib punya tepat satu series default. Perubahan pattern hanya berlaku untuk nomor berikutnya; reset tidak dapat diubah di tengah periode reset yang sudah dipakai. Pastikan setiap kombinasi voucher yang perlu approval tercakup aturan, kalau tidak pengguna tidak dapat submit. |
-| Hasil | Nomor voucher terbentuk otomatis saat posting; voucher diarahkan ke approver yang benar. |
-| Referensi | FD-07, FD-09; FR-014, FR-022, FR-039; SWL-03 |
+| Kontrol | Setiap tipe voucher aktif wajib punya tepat satu series default. Perubahan pattern hanya berlaku untuk nomor berikutnya; reset tidak dapat diubah di tengah periode reset yang sudah dipakai. |
+| Hasil | Nomor voucher terbentuk otomatis saat posting. |
+| Referensi | FD-07; FR-014, FR-039; SWL-03 |
 
 **Masalah umum**
 
@@ -423,7 +423,7 @@ Setiap SOP memakai format yang sama: Tujuan, Pelaksana, Frekuensi/pemicu, Prasya
 2. Klik voucher untuk membuka detail. Periksa header, baris, Cost Center, dimensi, lampiran, dan komentar.
 3. Bila sesuai, klik **Approve**.
 4. Bila tidak sesuai, klik **Reject**, isi **alasan** (wajib) yang jelas agar pembuat dapat memperbaiki, lalu konfirmasi.
-5. Fitur **Delegasi** belum tersedia saat go-live; direncanakan fase P1 (CFG-H06 = Tidak, ditetapkan 7 Des 2026).
+5. Fitur **Delegasi** belum tersedia saat go-live; direncanakan fase P1 (CFG-H06 = Tidak, ditetapkan 7 Des 2026). Bila penyetuju, misalnya DBO, berhalangan, minta Tenant Administrator memberi hak sementara ke pengganti dengan tanggal berakhir. Pengajuan milik pengganti sendiri tetap menunggu DBO tetap (DOC-25 K50, K87).
 
 | Item | Isi |
 |---|---|
@@ -527,7 +527,7 @@ Setiap SOP memakai format yang sama: Tujuan, Pelaksana, Frekuensi/pemicu, Prasya
 
 | Kolom | Wajib | Contoh |
 |---|---|---|
-| account_code | Ya | 1120 |
+| account_code | Ya | 1112.01 |
 | cost_center_code | Sesuai akun | CC-FIN |
 | `<fieldname>_code` per dimensi aktif | Sesuai aturan | branch_code = BR-JKT, project_code = PRJ-001 |
 | debit | Salah satu | 250000000 |
@@ -537,16 +537,29 @@ Setiap SOP memakai format yang sama: Tujuan, Pelaksana, Frekuensi/pemicu, Prasya
 **Langkah** [Tangkapan layar SCR-14 menyusul]
 
 1. Finance Administrator: buka **Accounting → Opening Balance Import**, klik **Baru**.
-2. Isi **Tanggal saldo awal** (disarankan tanggal terakhir sebelum go-live) dan unggah file.
+2. Isi **Tanggal saldo awal** dan unggah file. Untuk go-live tanggalnya **31 Maret 2027** (DOC-25 K65).
 3. Klik **Preview**. Periksa ringkasan total debit/kredit, jumlah baris valid/invalid, dan error per baris.
 4. Bila ada error, perbaiki file lalu unggah ulang. Batch tidak dapat diajukan selama ada satu baris invalid atau total tidak seimbang.
 5. Klik **Ajukan**.
 6. Controller: buka impor yang diajukan, periksa ringkasan dan file, lalu klik **Approve** atau **Reject** (dengan alasan).
 7. Setelah approve, sistem membuat dan memposting voucher OPENING. Catat nomor vouchernya.
+   **Utang, piutang, retensi, dan uang muka vendor** (DOC-25 K49) diunggah terpisah dengan template DOC-10 §3.7A, satu baris per faktur, kontrak, atau orang, sebesar sisa yang belum dibayar. Jangan memasukkan akunnya di file total per akun. Bila PT tidak punya rincian, pakai satu baris per pihak dengan tanda "tanpa rincian". **Faktur yang dicicil** (DOC-25 K63) ditulis satu baris per angsuran yang belum lunas, lengkap dengan nomor angsurannya, semuanya dalam satu file. **Pelanggan yang lebih bayar** (DOC-25 K64) tidak ditulis sebagai piutang minus: potongkan dulu ke fakturnya di buku lama atau kembalikan uangnya, lalu muat sisanya sebagai total di akun 2123 pada file total per akun dan simpan daftar namanya. Setelah semua dimuat, periksa sisa akun 3900. Bila tidak nol, cari penyebabnya atau isi alasannya.
+8. **Project properti dengan unit yang sedang dibangun** (DOC-25 K46): lakukan opname gudang dan cek progres unit di hari yang sama, lalu unggah **Biaya awal unit** (template tersendiri). Isi biaya per unit dan satu baris Kawasan. Bahan yang masih di gudang tidak dimasukkan di sini. Bila angkanya hasil taksiran, beri tanda taksiran. Bila totalnya berbeda dari saldo awal 146x, isi alasannya. Langkah ini tidak membuat jurnal.
+   **Pekerjaan kontraktor yang sudah selesai tetapi belum ditagih** (DOC-25 K81) dimasukkan ke akun 2156 di file total per akun, satu baris per kontrak, dengan nomor SPK di keterangan. Isinya pekerjaan selesai dikurangi yang sudah ditagih, bukan yang sudah dibayar. Sebelum tanggal itu, minta kontraktor menagih pekerjaan yang sudah selesai.
+   **Unit dan pembeli yang sudah berjalan** (DOC-25 K97), templat DOC-10 §3.20–§3.23:
+   - Sales Admin memuat tipe unit, lalu daftar unit, di **Settings → Master Data Import**. Unit yang sudah terjual ditulis TERJUAL, supaya tidak ikut dijual lagi saat DBO menyetujui proyek.
+   - Finance Administrator mengunggah berkas pembeli di layar ini, satu berkas per PT dengan lembar Pembeli dan Jadwal. Pakai kode pelanggan dan jangan menulis NIK.
+   - Cek sejak sekarang: setiap PPJB yang sudah ditandatangani harus punya nomor dan tanggal. Yang kosong ditolak.
+   - Bila totalnya berbeda dari 2121 dan 2122, cari sebabnya dulu. Biasanya ada pembeli batal yang uangnya belum kembali. Tulis itu di alasan dan simpan daftar namanya.
+   - Controller menyetujuinya **sebelum** uang pembeli pertama dicatat. Langkah ini tidak membuat jurnal.
+9. **Impor tambahan** (DOC-25 K57): pakai file berisi data yang belum dimuat saja. Bila akun dan project-nya sudah berisi, periksa saldo lama, tambahan, dan hasilnya di layar, lalu isi alasan.
+10. **Salah impor:** buka impornya, klik **Ajukan pembatalan**, dan isi alasan. Setelah Controller menyetujui, seluruh isinya dibalik dan file yang sudah dibetulkan dapat dimuat lagi. Jangan membetulkannya dengan jurnal manual atau impor kedua.
+11. **Kelebihan bayar yang masih ada setelah go-live** (DOC-25 K64): Finance membuat Payment Entry pengembalian ke pelanggan dengan akun 2123, lalu Accounting memverifikasinya. Jangan memotongkannya ke faktur baru lewat jurnal kecuali terpaksa, karena sisa faktur di layar tidak ikut berkurang. Bila terpaksa, catat selisihnya untuk pencocokan laporan umur.
+12. **Dimuat dua tahap** (DOC-25 K65). Sebelum transaksi pertama 1 April, muat stok, faktur yang belum lunas, data unit dan pembeli, uang pembeli (2121 dan 2122), dan saldo bank. Saldo lainnya menyusul paling lambat 7 April dengan tanggal saldo yang sama. Bila satu PT belum selesai, minta persetujuan Finance Controller; pendampingan PT itu ikut diperpanjang (DOC-25 K90). Pada 29–31 Maret, unggah file cukup sampai **Preview** untuk mencari kesalahan, lalu ajukan file terakhir setelah catatan lama ditutup.
 
 | Item | Isi |
 |---|---|
-| Kontrol | Pengaju tidak boleh menyetujui impornya sendiri (SOD-03). Tidak ada posting sebagian. Bila saldo dari beberapa sumber perlu diseimbangkan, gunakan akun ekuitas sementara **3900 Saldo awal sementara**, yang wajib bernilai nol setelah cut-over selesai (CFG-M02, ditetapkan 7 Des 2026). Bila modul operasional dipakai, file **tidak boleh** memuat akun 1150 Persediaan; saldo persediaan masuk lewat Stock Reconciliation Opening (SOP-32) yang menutup selisih di 3900 (BR-OPS-028). Impor kedua untuk Company yang sama boleh dilakukan dengan alasan. |
+| Kontrol | Pengaju tidak boleh menyetujui impornya sendiri (SOD-03). Tidak ada posting sebagian. Bila saldo dari beberapa sumber perlu diseimbangkan, gunakan akun ekuitas sementara **3900 Saldo awal sementara**, yang wajib bernilai nol setelah cut-over selesai (CFG-M02, ditetapkan 7 Des 2026). Bila modul operasional dipakai, file **tidak boleh** memuat akun 1150 Persediaan; saldo persediaan masuk lewat Stock Reconciliation Opening (SOP-32) yang menutup selisih di 3900 (BR-OPS-028). Impor kedua untuk Company yang sama boleh dilakukan dengan alasan, tetapi isi atau faktur yang sudah dimuat ditolak. |
 | Hasil | Voucher OPENING POSTED; Trial Balance pembukaan tersedia. |
 | Referensi | FD-13; FR-026, FR-027; SWL-07 |
 
@@ -559,6 +572,12 @@ Setiap SOP memakai format yang sama: Tujuan, Pelaksana, Frekuensi/pemicu, Prasya
 | ACC-VAL-011 | Kode dimensi tidak ditemukan atau nonaktif. Periksa master dimensi. |
 | ACC-VAL-003 | Tanggal saldo awal berada di periode tertutup. Ganti tanggal. |
 | ACC-VAL-013 | Approve harus dilakukan pengguna lain. |
+| OPS-VAL-065 | Isi file atau faktur itu sudah dimuat. Buka nomor impor yang disebut di pesan dan periksa dulu. |
+| OPS-VAL-066 | Saldo awalnya sudah ada. Pastikan ini memang tambahan, lalu isi alasan. |
+| OPS-VAL-067 | Isi alasan, atau batalkan dulu pembayaran yang disebut di pesan. |
+| OPS-VAL-069 | Periksa baris angsuran faktur yang disebut: nomor angsuran harus terisi dan berbeda, tanggal dan nilai aslinya sama, dan total sisanya tidak melebihi nilai asli. |
+| OPS-VAL-094 | Betulkan baris unit yang disebut: jumlah angsuran harus sama dengan harga, yang dibayar tidak melebihi tagihannya, satu unit satu pembeli, dan PPJB punya nomor serta tanggal. |
+| OPS-VAL-095 | Total uang pembeli berbeda dari 2121 atau 2122. Cari sebabnya, lalu isi alasan. |
 
 ---
 
@@ -592,15 +611,23 @@ Setiap SOP memakai format yang sama: Tujuan, Pelaksana, Frekuensi/pemicu, Prasya
 | CL-10 | Tidak ada hitung ulang nilai stok yang gagal | Otomatis | Tidak, peringatan | Perbaiki penyebabnya, jalankan ulang (SOP-31) |
 | CL-11 | Nilai stok sama dengan akun persediaan 1150 | Otomatis | Tidak, peringatan | Telusuri selisih (SOP-32 bagian C) |
 | CL-12 | Tidak ada saldo 2150/2155 yang lama menggantung | Otomatis | Tidak, peringatan | Cocokkan penerimaan barang dengan faktur |
+| CL-13 | Tidak ada pemakaian bahan bangunan yang belum dibagi ke unit | Otomatis | Tidak, peringatan | Admin Logistik membagi ke unit atau Kawasan (SOP-31 langkah 3a) |
 
 4. Untuk item manual, isi hasil (PASS atau ACCEPTED_EXCEPTION) dan **catatan**. Item otomatis yang FAIL tidak dapat diterima sebagai pengecualian; perbaiki sumber masalahnya lalu jalankan checklist lagi.
 5. Bila semua item blocking PASS atau diterima, klik **Tutup Periode** dan konfirmasi.
 
 | Item | Isi |
 |---|---|
-| Kontrol | Periode CLOSED menolak posting baru, termasuk reversal. Penutupan tercatat di riwayat periode dan audit. Fiscal year hanya dapat ditutup bila seluruh periodenya CLOSED. Jurnal penutup laba rugi ke laba ditahan dibuat otomatis oleh sistem; Controller memeriksa lalu memposting (17 Des 2026, DOC-25 K12). Fiturnya belum tersedia; sampai ada, buat jurnal JOURNAL di periode terakhir tahun buku. Periode ditutup **per PT**. Laporan Project ke atas menampilkan berapa PT terkait yang sudah CLOSED; laporan dianggap final bila semuanya sudah tutup. |
+| Kontrol | Periode CLOSED menolak posting baru, termasuk reversal. Penutupan tercatat di riwayat periode dan audit. Desember ditutup seperti bulan lain; tutup tahun adalah langkah terpisah (SOP-40, DOC-25 K78). Periode ditutup **per PT**. Laporan Project ke atas menampilkan berapa PT terkait yang sudah CLOSED; laporan dianggap final bila semuanya sudah tutup. |
 | Hasil | Periode CLOSED; pengguna terkait menerima notifikasi. |
 | Referensi | FD-14, FD-27; FR-024, FR-025, FR-027, FR-047; SWL-08, SD-04 |
+
+**Pantau omzet per PT setiap bulan** (DOC-25 K68). Accounting membandingkan omzet PT sejak awal tahun buku dengan Rp 4.800.000.000. Catat **dua angka terpisah** (DOC-25 K91): **(a) yang sudah diserahkan**, yaitu pendapatan di Laba Rugi per PT, sebagai batas pasti; dan **(b) termasuk uang yang diterima**, yaitu (a) ditambah saldo 2121 dan 2122, sebagai peringatan dini. Tindakan di bawah mengikuti angka yang lebih besar, sampai konsultan pajak memastikan yang mana yang dihitung (TA-25). Contoh karangan: (a) Rp 1,5 miliar dan (b) Rp 5,5 miliar berarti hubungi konsultan sekarang, tetapi belum tentu sudah wajib PKP.
+
+| Omzet sejak awal tahun buku | Tindakan |
+|---|---|
+| Mencapai Rp 3.840.000.000 (80%) | Beri tahu Finance Controller dan konsultan pajak |
+| Melewati Rp 4.800.000.000 dan PT belum PKP | Bila angka (a) yang melewati: laporkan untuk dikukuhkan PKP sebelum akhir tahun buku itu. Bila baru angka (b): minta jawaban tertulis konsultan pajak sebelum akhir tahun buku. Setelah dikukuhkan, isi status PKP di data PT (SCR-02) |
 
 **Masalah umum**
 
@@ -663,15 +690,16 @@ Setiap SOP memakai format yang sama: Tujuan, Pelaksana, Frekuensi/pemicu, Prasya
 3. Klik **Jalankan**.
 4. **General Ledger:** periksa saldo awal, baris transaksi, saldo berjalan, dan saldo akhir per akun. Klik nomor voucher untuk membuka voucher.
 5. **Trial Balance:** pastikan total debit sama dengan total kredit. Atur opsi tampilkan saldo nol dan tingkat hierarki.
-6. **Laba Rugi dan Neraca:** baca nilai per hierarki akun. Neraca memuat laba berjalan tahun ini.
-7. **Analisis Dimensi:** pilih dimensi/Cost Center sebagai baris dan akun/kelompok akun sebagai kolom.
-8. **Drill-down:** klik angka mana pun untuk melihat daftar GL entry dengan filter yang sama, lalu klik nomor voucher untuk membuka voucher, lalu tautan sumber bila Anda punya izin di modul operasional ERP.
+6. **Laba Rugi dan Neraca:** baca nilai per hierarki akun. Neraca memuat laba tahun berjalan dan laba tahun lalu yang belum ditutup.
+7. **Arus Kas** (tab di layar yang sama): baca uang masuk dan keluar menurut Operasi, Investasi, dan Pendanaan. Saldo akhirnya harus sama dengan kas dan bank di Neraca. Bila ada baris "Belum dikelompokkan", minta Finance Administrator mengisi baris arus kas di akunnya (SCR-04).
+8. **Analisis Dimensi:** pilih dimensi/Cost Center sebagai baris dan akun/kelompok akun sebagai kolom.
+9. **Drill-down:** klik angka mana pun untuk melihat daftar GL entry dengan filter yang sama, lalu klik nomor voucher untuk membuka voucher, lalu tautan sumber bila Anda punya izin di modul operasional ERP.
 
 **Laporan berjenjang (Kepala BU, Finance Project, Treasury Grup)** [Tangkapan layar SCR-33 menyusul]
 
 1. Buka **Reports → Hierarchical Reports** (SCR-33). Node switcher hanya berisi node scope Anda dan turunannya. Finance Project yang mengawasi beberapa project melihat setiap project yang menjadi scope-nya.
 2. Pilih node: Organisasi, BU, Project, PT utuh, atau porsi PT di satu project.
-3. Pilih laporan (Neraca, Laba Rugi, Neraca Saldo). Kolom menampilkan tingkat di bawah node (Organisasi › BU › Project › sub-project, tanpa subtotal Sub BU); klik nama kolom untuk turun satu tingkat.
+3. Pilih laporan (Neraca, Laba Rugi, Arus Kas, Neraca Saldo). Kolom menampilkan tingkat di bawah node (Organisasi › BU › Project › sub-project, tanpa subtotal Sub BU); klik nama kolom untuk turun satu tingkat.
 4. Gunakan **Matriks PT × Project** untuk melihat PT yang ikut beberapa project.
 5. Klik angka untuk drill-down sampai jurnal dan, untuk akun bank, sampai mutasi rekening koran.
 6. Saldo sub-project selalu ikut dijumlahkan ke project induknya (R-22.8). Untuk melihat satu sub-project saja, pilih node sub-project itu.
@@ -686,7 +714,7 @@ Setiap SOP memakai format yang sama: Tujuan, Pelaksana, Frekuensi/pemicu, Prasya
 |---|---|
 | Kontrol | Laporan hanya memuat voucher POSTED dan REVERSED (draft tidak ikut). Filter Company/periode/dimensi tetap terbawa di setiap tingkat drill-down. Laporan yang terlalu besar dialihkan ke ekspor latar belakang (SOP-13). Total Analisis Dimensi tanpa filter nilai harus sama dengan Trial Balance. Perbandingan periode di Laba Rugi tersedia pada fase P1. Pada laporan berjenjang: node di atas scope Anda terkunci; porsi PT di project di luar scope tidak dihitung; laporan Project ke atas berlabel **"Laporan manajemen, belum dieliminasi antar-PT"** karena transaksi antar-PT belum dieliminasi (BR-020). |
 | Hasil | Informasi saldo yang dapat ditelusuri. |
-| Referensi | FD-15, FD-28, FD-31; FR-028–FR-031, FR-043, FR-044, FR-057; SWL-09, SD-07, SD-09 |
+| Referensi | FD-15, FD-28, FD-31; FR-028–FR-031, FR-067, FR-043, FR-044, FR-057; SWL-09, SD-07, SD-09 |
 
 **Masalah umum**
 
@@ -695,6 +723,9 @@ Setiap SOP memakai format yang sama: Tujuan, Pelaksana, Frekuensi/pemicu, Prasya
 | Angka tidak sesuai harapan | Periksa Company aktif dan filter; drill-down ke GL entry. |
 | Pemberitahuan dialihkan ke ekspor | Pantau di **My Exports** (SOP-13). |
 | Detail sumber tidak tampil | Anda tidak punya izin di modul operasional ERP; hanya referensi sumber yang ditampilkan. |
+| ACC-WARN-004 | Ada uang yang belum dikelompokkan di Arus Kas. Isi baris arus kas di akun yang disebut (SCR-04), lalu jalankan ulang. |
+| ACC-WARN-005 | Saldo akhir Arus Kas berbeda dari Neraca. Jangan mengoreksi dengan jurnal; laporkan ke tim IT. |
+| Arus Kas setahun 2027 tidak memuat Januari–Maret | Transaksinya ada di catatan lama. Ekspor laporannya, lalu tambahkan angka tiga bulan itu di file Excel (DOC-25 K79). |
 | ACC-VAL-001 | Company di luar akses Anda. Ganti Company melalui switcher. |
 
 ---
@@ -847,7 +878,7 @@ Setiap SOP memakai format yang sama: Tujuan, Pelaksana, Frekuensi/pemicu, Prasya
 | ACC-VAL-027 | Aturan bertabrakan dengan aturan lain di prioritas sama | Ubah prioritas, kondisi, atau tanggal berlaku | — |
 | ACC-VAL-028 | Tipe atau ukuran lampiran melebihi batas | Gunakan PDF/JPG/PNG/XLSX/CSV ≤ 10 MB, maks. 20 file | — |
 | ACC-VAL-029 | Ada akun posting belum terpetakan di definisi laporan (P1) | Petakan akun yang disebut | Finance Administrator |
-| ACC-VAL-030 | Tidak ada aturan approval yang berlaku | — | Finance Administrator (SOP-04) |
+| ACC-VAL-030 | Tidak ada aturan approval yang berlaku | — | Finance Administrator (SOP-39) |
 | ACC-VAL-031 | Periode sebelumnya belum ditutup | Tutup periode sebelumnya dahulu | Controller |
 | ACC-VAL-032 | Company belum aktif untuk transaksi | — | Finance Administrator (SOP-01) |
 | ACC-VAL-033 | Project tidak ditugaskan ke PT ini pada tanggal posting | Pilih project yang ditugaskan, atau periksa tanggal posting | Finance Controller grup (SOP-23) |
@@ -893,7 +924,7 @@ Setiap SOP memakai format yang sama: Tujuan, Pelaksana, Frekuensi/pemicu, Prasya
 | H+1 s.d. H+3 | Impor rekening koran semua rekening PT, cocokkan, buat/posting jurnal mutasi tanpa jurnal, tanda tangan rekonsiliasi (CL-07) | Treasury Grup (tingkat Organisasi); Finance PT memposting bila CFG-P01 = `PREPARE` | SOP-21 |
 | H+3 | Periksa saldo project di rekening bersama; jelaskan saldo negatif (CL-08) | Treasury Grup, Controller | SOP-22 |
 | H+4 | Jalankan checklist; selesaikan item FAIL; isi item manual | Controller | SOP-10 |
-| H+5 | Tutup periode; ekspor Trial Balance, Laba Rugi, Neraca sebagai arsip | Controller | SOP-10, SOP-13 |
+| H+5 | Tutup periode; ekspor Trial Balance, Laba Rugi, Neraca, Arus Kas sebagai arsip | Controller | SOP-10, SOP-13 |
 | H+5 | Distribusi laporan ke manajemen | Finance Manager | SOP-13 |
 
 **Contoh: penutupan November 2026** (hari kerja terakhir 30 November 2026; akhir pekan dikecualikan)
@@ -938,20 +969,35 @@ gantt
 | Tujuan | Memberikan akses sesuai tugas (least privilege) dan meninjaunya secara berkala. |
 | Pelaksana | Tenant Administrator (`user.manage`) |
 | Frekuensi/pemicu | Saat karyawan masuk/pindah/keluar; review akses berkala per kuartal (CFG-J05, ditetapkan 7 Des 2026). |
-| Prasyarat | User sudah terdaftar di platform IAM; permintaan akses disetujui atasan. |
+| Prasyarat | Akun login user sudah dibuat; permintaan akses disetujui atasan. |
 | Menu | Administration → Users & Roles (SCR-23) |
 
 **A. Memberi atau mengubah akses** [Tangkapan layar SCR-23 menyusul]
 
 1. Buka **Administration → Users & Roles**, cari user (mis. ua.acc1).
 2. Klik **Tambah Role**, pilih role (mis. `ACCOUNTANT`).
-3. Pilih **Scope**: Tenant, Company (pilih CMP-A1), atau **Unit organisasi** (ORG_UNIT: Organisasi, BU, atau Project). Scope unit organisasi dipakai untuk role `GROUP_TREASURY` (Organisasi), `BU_HEAD`, dan `PROJECT_FINANCE`; scope ini memberi hak baca laporan node tersebut dan turunannya, bukan hak transaksi (BR-019). Untuk user yang mengawasi beberapa project, tambahkan role `PROJECT_FINANCE` sekali per project (satu baris scope per project); untuk pengawas satu BU utuh, cukup `BU_HEAD` dengan scope BU tersebut (D-ORG-16).
-4. Isi masa berlaku (dari/sampai) bila akses sementara, lalu **Simpan**.
+3. Pilih **Scope**: Tenant, Company (pilih CMP-A1), atau **Unit organisasi** (ORG_UNIT: Organisasi, BU, atau Project). Scope unit organisasi dipakai untuk role `GROUP_TREASURY` (Organisasi), `BU_HEAD`, `PROJECT_FINANCE`, dan `BU_APPROVER` (DBO; hanya BU atau project). Selain untuk DBO, scope ini hanya memberi hak baca laporan node tersebut dan turunannya, bukan hak transaksi (BR-019). Layar hanya menampilkan scope yang diizinkan role itu, misalnya role DBO tidak dapat diberikan untuk PT (ACC-VAL-048, DOC-25 K77). Untuk user yang mengawasi beberapa project, tambahkan role `PROJECT_FINANCE` sekali per project (satu baris scope per project); untuk pengawas satu BU utuh, cukup `BU_HEAD` dengan scope BU tersebut (D-ORG-16).
+4. Isi masa berlaku (dari/sampai) bila akses sementara, lalu **Simpan**. Untuk pengganti DBO yang berhalangan: pilih role **DBO** (`BU_APPROVER`), pilih project-nya, isi **Menggantikan**, lalu isi kedua tanggalnya. Cara memilih orangnya ada di bagian **Pengganti DBO** di bawah.
 5. Perhatikan peringatan kombinasi role (mis. `voucher.create` + `voucher.approve`, SOD-07). Lanjutkan hanya bila sudah disetujui.
 
 **B. Mencabut akses**
 
 1. Buka user, ubah status role menjadi nonaktif atau isi tanggal **sampai**, lalu **Simpan**. Akses dicabut pada aksi berikutnya user.
+
+**Pengganti DBO** (DOC-25 K87)
+
+1. DBO menentukan penggantinya sebelum cuti, satu orang per lokasi. Dahulukan DBO lokasi lain, lalu DBO Muda (menunggu konfirmasi Manajemen, TA-54), dan terakhir Supervisor. Sebaiknya bukan Finance proyek atau admin lokasi itu.
+2. Tenant Administrator memberi rolenya seperti langkah A. Tanpa tanggal berakhir, sistem menolak.
+3. **Jangan mencabut hak DBO tetap.** Ia tetap dapat memutuskan dari jauh, dan pengajuan milik penggantinya menunggu dia.
+4. Bila DBO tetap tidak dapat dihubungi, beri hak sementara ke DBO lain untuk memutuskan pengajuan milik pengganti.
+5. Persetujuan proyek, RAB, dan harga terendah sebaiknya menunggu bila DBO kembali dalam 5 hari kerja. Sistem tidak menahannya.
+
+Bila penggantinya Supervisor, biaya non-PO yang sudah ia setujui sebagai Supervisor tidak dapat ia setujui lagi sebagai pengganti. Biaya itu menunggu DBO tetap.
+
+**Login dua langkah** (DOC-25 K84, K98)
+
+- Pengguna dengan role yang mewajibkannya mendaftarkan aplikasi autentikator saat login pertama, lalu menyimpan kode cadangannya.
+- **HP hilang:** satu admin mengajukan reset setelah memastikan identitas pengguna. Admin lain menyetujuinya. Semua sesi pengguna itu dihentikan, lalu ia mendaftarkan HP barunya.
 
 **C. Review akses berkala**
 
@@ -1038,13 +1084,13 @@ gantt
 |---|---|
 | Tujuan | Memastikan setiap mutasi di rekening koran semua PT tercatat di buku dengan project yang benar, dan saldo buku cocok dengan saldo bank. |
 | Pelaksana | **Treasury Grup** di tingkat Organisasi (`GROUP_TREASURY`: `bank.statement.import`, `bank.reconcile`, `bank.reconciliation.sign`). Finance PT memposting jurnal dari rekening koran bila CFG-P01 = `PREPARE`. |
-| Frekuensi/pemicu | Minimal bulanan sebelum tutup buku (SOP-17, H+1 s.d. H+3); disarankan mingguan untuk rekening bervolume tinggi. |
+| Frekuensi/pemicu | Minimal bulanan sebelum tutup buku (SOP-17, H+1 s.d. H+3); disarankan mingguan untuk rekening bervolume tinggi. Untuk rekening penerimaan unit properti, impor mutasi mingguan masih **Usulan**; sekarang rekening koran diperoleh sekitar sebulan sekali (DOC-25 K37). |
 | Prasyarat | Rekening terdaftar dengan project pemakainya (SCR-30); file rekening koran tersedia dalam format CFG-Q05 (awal: CSV per bank). |
 | Menu | Cash & Bank → Bank Statement & Matching (SCR-31), Cash & Bank → Bank Reconciliation (SCR-32) |
 
 **Langkah** [Tangkapan layar SCR-31, SCR-32 menyusul]
 
-1. Buka **Cash & Bank → Bank Statement & Matching**, pilih rekening dan periode, klik **Impor** lalu unggah file rekening koran.
+1. Buka **Cash & Bank → Bank Statement & Matching**, pilih rekening dan periode, klik **Impor** lalu unggah file rekening koran apa adanya, tanpa dipotong. Periksa pratinjau: baris yang dilewati, baris baru, dan baris mirip. Untuk baris mirip, pilih **Sama** atau **Transaksi lain**, lalu klik **Simpan** (DOC-25 K58). Bila tombol **Anggap sama semua** tersedia, baca dulu beberapa barisnya sebelum menekan; tombol itu baru dibuat bila contoh file bank membuktikan perlu (DOC-25 K92).
 2. Klik **Cocokkan Otomatis**. Sistem mencocokkan mutasi ke baris jurnal akun bank berdasarkan aturan CFG-Q04 (nominal, tanggal, referensi, kode project). Baris yang cocok mendapat project dari jurnalnya.
 3. Tinjau baris **UNMATCHED**:
    - **Ada di bank, belum di buku** (biaya admin, bunga, setoran tanpa keterangan): klik **Buat Jurnal dari Baris Ini**. Pilih project (wajib). Untuk rekening bersama, sistem mengusulkan alokasi pro-rata saldo project atau project default rekening (CFG-Q06).
@@ -1052,13 +1098,13 @@ gantt
      - Bila CFG-P01 = `PREPARE_POST`: Treasury Grup memposting sendiri. Bila CFG-P02 = Tidak, pemosting harus orang lain dari pembuat draft (SOD-08).
    - **Ada di buku, belum di bank** (cek/transfer belum kliring): biarkan sebagai item dalam perjalanan.
    - **Tidak relevan** (mis. koreksi bank yang saling meniadakan): tandai **IGNORED** dengan alasan.
-4. Cocokkan manual baris yang tersisa: pilih baris rekening koran dan baris jurnal, klik **Cocokkan**.
+4. Cocokkan manual baris yang tersisa: pilih baris rekening koran dan baris jurnal, klik **Cocokkan**. Bila satu transfer membayar beberapa unit atau faktur, pilih satu mutasi dan semua jurnalnya; begitu juga satu jurnal untuk beberapa mutasi. Total kedua sisi harus sama. Bila bank memotong biaya, buat dulu jurnal biayanya, lalu ikut pilih (DOC-25 K59).
 5. Buka **Cash & Bank → Bank Reconciliation**, pilih rekening dan periode. Periksa: saldo buku + item dalam perjalanan − mutasi belum dicatat = saldo rekening koran. Periksa juga **saldo per project**.
 6. Klik **Tandatangani**. Bila CFG-P03 = Tidak, penanda tangan harus berbeda dari penyiap (SOD-09).
 
 | Item | Isi |
 |---|---|
-| Kontrol | Tanda tangan ditolak bila masih ada mutasi tanpa jurnal/project (ACC-VAL-038). Pemindahan dana antar-project dalam rekening yang sama tidak menghasilkan mutasi bank dan tidak perlu dicocokkan (SOP-22). Rekonsiliasi yang ditandatangani menjadi syarat CL-07 tutup buku. Semua aksi tercatat di audit trail. |
+| Kontrol | Tanda tangan ditolak bila masih ada mutasi tanpa jurnal/project (ACC-VAL-038). Pemindahan dana antar-project dalam rekening yang sama tidak menghasilkan mutasi bank dan tidak perlu dicocokkan (SOP-22). File yang tumpang tindih tidak membuat baris ganda, dan saldonya harus sama dengan saldo di file. Salah rekening: batalkan impornya selama belum ada baris yang dicocokkan. Rekonsiliasi yang ditandatangani menjadi syarat CL-07 tutup buku. Semua aksi tercatat di audit trail. |
 | Hasil | Rekonsiliasi bank per rekening per periode, ditandatangani, dengan saldo per project. |
 | Referensi | FD-26, FD-27; FR-045–FR-047, BR-021, BR-022; R-BANK-01–R-BANK-05; CFG-P01–P03, CFG-Q03–Q06; SWL-13, SD-08 |
 
@@ -1067,7 +1113,12 @@ gantt
 | Pesan | Tindakan |
 |---|---|
 | ACC-VAL-035 | Baris jurnal bank belum memilih rekening atau project tidak terdaftar di rekening. Perbaiki di draft. |
-| ACC-VAL-038 | Selesaikan semua baris UNMATCHED, atau minta penanda tangan lain (SOD-09). |
+| ACC-VAL-038 | Selesaikan semua baris UNMATCHED dan celah tanggal, atau minta penanda tangan lain (SOD-09). |
+| ACC-VAL-045 | File sudah pernah dimuat, saldonya tidak cocok, atau periodenya sudah ditandatangani. Unduh ulang file dari bank, atau buka kembali rekonsiliasinya. |
+| ACC-VAL-046 | Batalkan dulu pencocokan atau jurnal dari baris itu, lalu batalkan impornya. |
+| ACC-VAL-047 | Total mutasi dan jurnal yang dipilih tidak sama, atau salah satunya sudah dicocokkan. Periksa pilihan, tambahkan jurnal biaya bank bila ada, atau batalkan pencocokan lama. |
+| ACC-VAL-049 | Tahun buku belum dapat ditutup. Tutup dulu semua periodenya dan tahun sebelumnya. Bila saldo berubah, muat ulang pratinjau (SOP-40). |
+| ACC-WARN-003 | Ada tanggal yang belum dimuat. Unduh mutasi untuk tanggal itu, lalu impor. |
 | ACC-VAL-013 | Pemosting sama dengan pembuat draft padahal CFG-P02 = Tidak (SOD-08). Serahkan ke orang lain. |
 
 ---
@@ -1117,7 +1168,7 @@ gantt
 **Langkah** [Tangkapan layar SCR-27, SCR-28, SCR-34 menyusul]
 
 1. **Project:** di **Struktur Organisasi**, tambahkan node Project langsung di bawah BU yang tepat (atau di bawah project induk bila sub-project), isi tanggal mulai. Bila project termasuk kelompok tertentu, awali namanya dengan kelompok tersebut, mis. `Sub BU 2.1 - Project C1` (D-ORG-16).
-2. **PT baru:** di **Inisiasi PT dari Template**, isi kode, nama legal, singkatan, dan mata uang, lalu klik **Buat dari Template**. Sistem menyalin COA grup, kebijakan, tipe voucher dan series, aturan approval, dan checklist. Catat bila ada penyimpangan dari template.
+2. **PT baru:** di **Inisiasi PT dari Template**, isi kode, nama legal, singkatan, NPWP, status PKP beserta tanggal mulainya, dan mata uang, lalu klik **Buat dari Template**. Sistem menyalin COA grup, kebijakan, tipe voucher dan series, aturan approval, dan checklist. Catat bila ada penyimpangan dari template.
 3. Lengkapi fiscal year dan periode, Cost Center, serta akun round-off (Workbook §4.3 B2–B3).
 4. **Rekening:** Finance Administrator mendaftarkan rekening PT beserta project pemakainya (SCR-30).
 5. **Penugasan:** di **Penugasan PT–Project**, tambahkan PT ke project dengan tanggal mulai. Ulangi untuk setiap PT yang terlibat. Untuk PT yang sudah ada, cukup langkah 4 (bila perlu) dan 5.
@@ -1238,10 +1289,10 @@ gantt
 | Item | Isi |
 |---|---|
 | Tujuan | Menjaga satu katalog barang, pelanggan, pemasok, harga, dan gudang untuk seluruh grup dengan pengaturan akun per PT, serta memuat master awal lewat impor. |
-| Pelaksana | `ITEM_MANAGER` (Item, Item Group, Brand, UOM, Item Price, Batch); `SALES_MASTER_MANAGER` (Customer, kelompok, Territory, Price List jual, Pricing Rule); `PURCHASE_MASTER_MANAGER` (Supplier, kelompok, Item Supplier, Price List beli); `STOCK_MANAGER` PT (Warehouse); `FIN_ADMIN` PT (akun Item Default, Party Account, Mode of Payment, template pajak, Payment Terms, parameter `ops_settings.manage`) |
+| Pelaksana | `ITEM_MANAGER` (Item, Item Group, Brand, UOM, Item Price, Batch); `SALES_MASTER_MANAGER` (Customer, kelompok, Territory, Price List jual, Pricing Rule); `PURCHASE_MASTER_MANAGER` (Supplier, kelompok, Item Supplier, Price List beli); `STOCK_MANAGER` PT (Warehouse); `FIN_ADMIN` PT (akun Item Default, Party Account, Mode of Payment, template pajak, Payment Terms, parameter `ops_settings.manage`); `CONTROLLER` (menyetujui perubahan pengaturan, `ops_settings.approve`); DBO (empat pengaturan properti untuk project-nya, `property_settings.manage`) |
 | Frekuensi/pemicu | Setup awal (impor); ada barang, pihak, harga, atau gudang baru; perubahan data master. |
-| Prasyarat | COA PT memuat akun tambahan modul operasional (Workbook §2.D.1: 1150, 2150, 2155, 4130, 5120, 5230, dst.); PT ACTIVE dan ditugaskan ke project; parameter CFG-SL/PU/ST terisi (SCR-56). |
-| Menu | Inventory → Item (SCR-40), Item Group & UOM (SCR-41), Customer (SCR-42), Supplier (SCR-43), Price List & Item Price (SCR-44), Warehouse (SCR-45), Master Data Import (SCR-57) |
+| Prasyarat | COA PT memuat akun tambahan modul operasional (Workbook §2.D.1: 1150, 2150, 2155, 4130, 5120, 5230, dst.); PT ACTIVE dan ditugaskan ke project; parameter CFG-PU/ST terisi (SCR-56, langkah C). |
+| Menu | Inventory → Item (SCR-40), Item Group & UOM (SCR-41), Customer (SCR-42), Supplier (SCR-43), Price List & Item Price (SCR-44), Warehouse (SCR-45), Master Data Import (SCR-57); Settings → Operations Settings (SCR-56) |
 
 **Langkah A: impor master awal** [Tangkapan layar SCR-57 menyusul]
 
@@ -1261,11 +1312,29 @@ gantt
 6. **Harga:** tambah Item Price per price list, satuan, dan tanggal berlaku tanpa tumpang tindih.
 7. Master yang tidak dipakai lagi: klik **Nonaktifkan**, jangan dihapus.
 
+**Langkah C: mengubah pengaturan operasional** (DOC-25 K74) [Tangkapan layar SCR-56 menyusul]
+
+1. `FIN_ADMIN`: buka **Pengaturan → Pengaturan Operasional**. Pilih **Grup**, satu PT, atau satu project. Setiap baris menampilkan nilai yang berlaku dan asalnya, misalnya "ikut grup".
+2. Ubah nilainya. Isi nilai PT hanya bila memang berbeda dari grup. Untuk kembali seragam, klik **Ikuti tingkat di atasnya**.
+3. Bila pengaturannya bertanda **dijaga**, isi alasan lalu klik **Ajukan**. Nilai lama tetap dipakai sampai disetujui. Pengaturan lain langsung berlaku saat disimpan.
+4. `CONTROLLER`: buka perubahan yang menunggu, bandingkan nilai lama dan baru beserta alasannya, lalu **Setujui** atau **Tolak**.
+5. Nilai baru berlaku untuk dokumen yang diajukan sesudahnya. Riwayatnya dapat dibuka di baris pengaturan itu.
+6. DBO (DOC-25 K76): buka **Penjualan → Pengaturan Operasional (properti)**, lalu pilih project. Yang dapat diubah hanya masa keep, masa booking, pengingat, dan tampilan stok publik. Aturan ganti nama dan pindah unit (P-12) diusulkan ke Finance Administrator dan disetujui Finance Controller (DOC-25 K86). Pengaturan lain tampil baca saja dengan keterangan pengelolanya.
+7. **Parameter grup dan kebijakan PT** (DOC-25 K93): caranya sama, tetapi layarnya **Pengaturan → Parameter Grup** (SCR-29) dan **Pengaturan → Company** (SCR-02). Sebelum menyetujui, Finance Controller memeriksa siapa yang diuntungkan oleh perubahannya. Contoh: bila pembuat dan pemosting jurnal rekening koran boleh orang yang sama, tidak ada lagi orang kedua yang memeriksa jurnal itu.
+
+**Langkah D: mengubah tarif pajak** (DOC-25 K75) [Tangkapan layar SCR-58 menyusul]
+
+1. `FIN_ADMIN`: buka **Pengaturan → Akun Default & Pengaturan Keuangan → Tarif pajak**, lalu klik **Tambah tarif**. Jangan mengubah baris lama.
+2. Isi jenis pajak, kelas, tarif resmi, pengali dasar pajak, tanggal mulai, dan dasar hukumnya. PPN umum saat ini 12% dengan pengali 11/12. Tanggal mulai boleh di masa depan.
+3. Isi alasan, lalu klik **Ajukan**. Tarif yang sedang berlaku belum berubah.
+4. `CONTROLLER`: cocokkan dengan peraturannya, lalu **Setujui** atau **Tolak**. Setelah disetujui, tanggal akhir tarif lama terisi otomatis.
+5. Dokumen yang sudah diposting tidak berubah. Faktur bertanggal pajak lama tetap memakai tarif lama.
+
 | Item | Isi |
 |---|---|
 | Kontrol | Kode unik di tenant (OPS-VAL-001). Master yang sudah dipakai tidak dapat dihapus (OPS-VAL-002). UOM stok, jenis barang, metode valuasi, batch/serial, dan PT gudang terkunci setelah ada transaksi (OPS-VAL-003). Akun default harus bertipe sesuai dan akun posting (OPS-VAL-006). Node grup tidak dapat dipilih di dokumen (OPS-VAL-005). Gudang bersaldo tidak dapat dinonaktifkan (OPS-VAL-012). Pembatasan PT ditegakkan di semua dokumen (OPS-VAL-014). Setiap perubahan tercatat di audit trail dengan nilai sebelum/sesudah. Format NPWP/NIK/NITKU mengikuti standar DJP: NPWP 16 digit, NITKU 22 digit (OQ-OPS-11 ditutup 16 Des 2026). |
 | Hasil | Master tersedia untuk semua PT yang diizinkan, dengan akun dan gudang benar per PT. |
-| Referensi | FD-34; SCR-40–SCR-45, SCR-57; FR-MD-001–FR-MD-009; D-OPS-01–D-OPS-03, D-OPS-10; OPS-VAL-001–014; DOC-19 §4, §8, §9; Workbook §3.12–§3.19, §4.5 |
+| Referensi | FD-34; SCR-40–SCR-45, SCR-56, SCR-57; FR-MD-001–FR-MD-009, FR-MD-013, FR-MD-014; D-OPS-01–D-OPS-03, D-OPS-10; OPS-VAL-001–014; DOC-19 §4, §8, §9; Workbook §3.12–§3.19, §4.5 |
 
 **Masalah umum**
 
@@ -1274,16 +1343,20 @@ gantt
 | OPS-VAL-003 | Field terkunci karena master sudah dipakai. Buat master baru atau hubungi pengelola master. |
 | OPS-VAL-005 | Anda memilih node grup. Pilih node daun (mis. Item Group "Minuman", bukan "Semua Barang"). |
 | OPS-VAL-011 | Kemungkinan duplikat. Cari pihak yang sudah ada sebelum membuat baru. |
+| OPS-VAL-074 | Isi pengaturan sesuai jenisnya, di tingkat yang diizinkan, dan isi alasannya. |
+| OPS-VAL-068 | File dengan isi yang sama sudah pernah disimpan. Perbaiki data lewat layar masternya, atau unggah file yang hanya berisi data baru. |
 | ACC-VAL-014 | Anda bukan pengelola master tersebut. Ajukan perubahan ke pemilik master (DOC-19 §8). |
 
 ---
 
 ### SOP-28 Penjualan
 
+> **Setelah go-live (26 Des 2026, [DOC-25](../hasil-meeting/Keputusan-dan-Pertanyaan-Terbuka_DOC-25.md) K35).** SOP ini belum dipakai saat go-live. Untuk penjualan unit properti pakai **SOP-35**; faktur dan penerimaan lain tetap dikerjakan Accounting dan Finance. Ringkasannya di [Pasca Go-Live 07](https://github.com/itdepartementisykariman/ERP_Architectures/blob/main/Pasca%20Go-Live/07-Sales-Umum-dan-Toko.md).
+
 | Item | Isi |
 |---|---|
 | Tujuan | Mencatat pesanan, pengiriman, faktur, dan penerimaan pembayaran penjualan sehingga stok, HPP, piutang, dan pendapatan tercatat otomatis per PT dan project. |
-| Pelaksana | `SALES_USER` (Sales Order); `SALES_MANAGER` (persetujuan harga/kredit, retur, tutup SO); `STOCK_USER` (Delivery Note); `ACCOUNTANT` (Sales Invoice); `FINANCE_OFFICER` (Payment Entry); `APPROVER` (persetujuan Payment Entry, override kredit) |
+| Pelaksana | `SALES_USER` (Sales Order); `SALES_MANAGER` = Supervisor Lokasi (Sales Manager) (persetujuan harga sampai batas, retur, tutup SO); `STOCK_USER` (Delivery Note); `ACCOUNTANT` (Sales Invoice); `FINANCE_OFFICER` (Payment Entry); `APPROVER` (persetujuan Payment Entry); `BU_APPROVER` (DBO: harga di atas batas dan override kredit) |
 | Frekuensi/pemicu | Setiap pesanan pelanggan. |
 | Prasyarat | Customer, Item, dan Price List aktif dan diizinkan untuk PT; project ditugaskan ke PT; gudang milik PT; periode OPEN. |
 | Menu | Sales → Quotation (SCR-46, P1), Sales Order (SCR-47), Delivery Note (SCR-48); Accounting → Sales Invoice (SCR-37), Payment Entry (SCR-39) |
@@ -1296,7 +1369,7 @@ gantt
 2. Isi header: pelanggan, project ("Sub BU 2.1 - Project C1"), gudang (`C1A-UTAMA`), tanggal kirim. Price list, syarat bayar, dan PPN (CFG-P07) terisi otomatis.
 3. Isi barang dan qty. Harga di bawah price list membuat SO masuk status **Menunggu Persetujuan Harga**.
 4. Klik **Submit**. Bila batas kredit terlampaui: mode Peringatan → baca peringatan lalu lanjutkan; mode Blokir → SO menunggu override.
-5. Sales Manager (bukan pembuat SO) membuka Approval Inbox dan menyetujui atau menolak harga/kredit dengan alasan.
+5. Supervisor Lokasi (Sales Manager), bukan pembuat SO, membuka Approval Inbox lalu menyetujui atau menolak harga dengan alasan. Diskon di atas batas CFG-SL08 dan pelampauan batas kredit dilanjutkan ke **DBO**.
 
 *B. Delivery Note*
 
@@ -1325,7 +1398,7 @@ gantt
 | Pesan | Tindakan |
 |---|---|
 | OPS-VAL-017 | Stok di gudang dan project tidak cukup. Periksa kartu stok, tunggu penerimaan, atau kirim parsial. |
-| OPS-VAL-021 | Harga di bawah price list belum disetujui. Minta Sales Manager lain menyetujui. |
+| OPS-VAL-021 | Harga di bawah price list belum disetujui. Minta Supervisor Lokasi menyetujui, atau DBO bila di atas batas. |
 | OPS-VAL-022 | Batas kredit pelanggan di PT terlampaui (mode blokir). Minta override atau tagih piutang terbuka. |
 | OPS-VAL-025 | Faktur barang stok harus dibuat dari Delivery Note (atau dari Purchase Receipt untuk pembelian). Pengecualian: PO bertermin CBD. Bila pelanggan sudah membayar, catat uangnya sebagai uang muka, kirim barang, lalu terbitkan faktur. |
 | OPS-VAL-037 | Posting GL ditolak; baca kode ACC-VAL yang ditampilkan (mis. ACC-VAL-003 periode tertutup). |
@@ -1346,25 +1419,25 @@ gantt
 
 *A. Material Request*
 
-1. Pemohon (mis. Supervisor PT A1): **Purchasing → Material Request → Baru**. Isi project ("Project A1 (GYM)"), gudang tujuan (`A1-UTAMA`), tanggal dibutuhkan, alasan, barang, qty, dan perkiraan harga (terisi otomatis dari harga beli terakhir, dapat diubah, tidak wajib; DOC-25 K15); lampirkan bukti bila ada. Submit.
+1. Pemohon (mis. Supervisor PT A1): **Purchasing → Material Request → Baru**. Isi project ("Project A1 (GYM)"), gudang tujuan (`A1-UTAMA`), tanggal dibutuhkan, alasan, barang, qty, dan perkiraan harga (terisi otomatis dari harga beli terakhir, dapat diubah, tidak wajib; DOC-25 K15); lampirkan bukti bila ada. Submit. Di project properti pilih juga **kategori pekerjaan** tiap baris; barang untuk beberapa kategori dipecah menjadi beberapa baris (DOC-25 K47).
 2. Purchase Request masuk **Menunggu Persetujuan**. PM project (bukan pengaju) menyetujui atau menolak dengan alasan di Approval Inbox (diubah 15 Des 2026). Purchase Request departemen HO disetujui SPV, lalu Manager departemen (17 Des 2026, DOC-25 K7).
 
 *B. Purchase Order*
 
-3. Purchasing: bila vendor belum terdaftar, kumpulkan minimal 3 penawaran (Supplier Quotation, CFG-PU11), kecuali material alam dari warga atau alasan pengecualian yang disetujui Kepala Procurement (DOC-25 K15). Dari Purchase Request klik **Buat Purchase Order**, satu PO per vendor. Pilih Payment Terms **CBD, COD, atau TOP** (tanpa DP, CFG-PU12) dan tanggal terima.
+3. Purchasing: bila vendor belum terdaftar, kumpulkan minimal 3 penawaran (Supplier Quotation, CFG-PU11), kecuali material alam dari warga atau alasan pengecualian yang disetujui Kepala Procurement (DOC-25 K15). Dari Purchase Request klik **Buat Purchase Order**, satu PO per vendor. Nomor PO mengikuti nomor Purchase Request (`001/7/PO/ABC/2026-1`, lalu `-2`). PO tanpa Purchase Request memakai urutan sendiri (`L001/7/PO/ABC/2026`, **Usulan**, DOC-25 K90). Pilih Payment Terms **CBD, COD, atau TOP** (tanpa DP, CFG-PU12) dan tanggal terima.
 4. Ajukan. SPV Procurement menyetujui; PO di bawah CFG-PU10 (Rp 5.000.000) selesai di SPV. PO ≥ Rp 5.000.000 dilanjutkan ke Kepala Procurement. Tidak ada tingkat Dirut untuk PO (15 Des 2026). Satu orang tidak menyetujui dua tingkat (OPS-SOD-02).
 5. Kirim PO ke vendor; perbarui status kirim **Di Vendor → Delivery** (nomor Surat Jalan).
 
 *C. Purchase Receipt*
 
-6. QC, Admin Logistik, Staf Gudang, atau staf procurement cabang: saat barang datang, dari PO klik **Buat Purchase Receipt** (Material On-Site). Isi qty yang benar-benar diterima (boleh bertahap), batch bila perlu, dan **unggah foto ber-watermark**. Admin Logistik mengisi alokasi per unit/blok. Submit.
+6. QC, Admin Logistik, Staf Gudang, atau staf procurement cabang: saat barang datang, dari PO klik **Buat Purchase Receipt** (Material On-Site). Isi qty yang benar-benar diterima (boleh bertahap), batch bila perlu, dan **unggah foto ber-watermark**. Isi **rencana** unit/blok bila sudah diketahui; pembagian yang dihitung dilakukan saat bahan dipakai (SOP-31 langkah 3a). Submit.
 7. Sistem memposting: barang stok D 1150 / K 2150; barang aset dengan nilai per unit ≥ CFG-ST04 (Rp 500.000) D 1210 / K 2155; barang non-stok dan aset di bawah ambang D beban / K 2150 (CFG-PU08).
 
 *D. Purchase Invoice (Accounting) dan pembayaran (Finance)*
 
-8. Accountant penginput: dari PR (atau dari PO untuk jasa bila CFG-PU08 = Tidak) klik **Buat Purchase Invoice**, isi nomor dan tanggal faktur pemasok, **unggah foto faktur**, simpan. Status **Menunggu Verifikasi**.
-9. Accountant pemeriksa (bukan penginput): cocokkan PO, PR, dan faktur (qty ≤ diterima belum ditagih; harga dalam toleransi CFG-PU06), lalu klik **Verifikasi dan Submit**. Jurnal D 2150 atau 2155, D 1140 / K 2110. Uang muka hanya ada pada SPK dan dialokasikan saat PI termin: D 2110 / K 1161 (kode usulan).
-10. Finance membayar sesuai jadwal (boleh bertahap) lewat Payment Entry dari rekening PT pembayar. Untuk PO bertermin **CBD**, pembayaran dilakukan sebelum barang dikirim: Accountant membuat PI dari PO tanpa menunggu PR, Finance membayar, dan PR dibuat saat barang datang (2150 menjadi nol). COD dan TOP menunggu PR. Sebelum Payment Entry, tagihan dibuatkan **Voucher Pengeluaran** (diketahui Kepala Procurement, diverifikasi Accounting, diotorisasi Finance). Material tidak memakai DP (CFG-PU12); DP hanya untuk termin SPK; ajukan approval (SOP-06) dan posting. Rekonsiliasi oleh Treasury Grup. Siklus harian dan verifikasi pengeluaran: SOP-34 (draft).
+8. Accountant penginput: dari PR (atau dari PO untuk jasa bila CFG-PU08 = Tidak) klik **Buat Purchase Invoice**, isi nomor dan tanggal faktur pemasok, isi nomor dan tanggal **faktur pajak** bila ada, **unggah foto faktur**, simpan. PPN terisi dari tarif pada tanggal faktur pajak. Bila berbeda, pakai angka di faktur vendor. Status **Menunggu Verifikasi**.
+9. Accountant pemeriksa (bukan penginput): cocokkan PO, PR, dan faktur (qty ≤ diterima belum ditagih; harga dalam toleransi CFG-PU06), lalu klik **Verifikasi dan Submit**. Jurnal D 2150 atau 2155, D 1140 / K 2110. Bila PT belum PKP atau faktur pajaknya tidak ada, PPN menjadi biaya barang atau beban, bukan 1140 (DOC-25 K75). Uang muka hanya ada pada SPK dan dialokasikan saat PI termin: D 2110 / K 1161 (kode usulan).
+10. Finance membayar sesuai jadwal (boleh bertahap) lewat Payment Entry dari rekening PT pembayar. Untuk PO bertermin **CBD**, pembayaran dilakukan sebelum barang dikirim: Accountant membuat PI dari PO tanpa menunggu PR, Finance membayar, dan PR dibuat saat barang datang (2150 menjadi nol). COD dan TOP menunggu PR. Sebelum Payment Entry, tagihan dibuatkan **Voucher Pengeluaran** (diketahui Kepala Procurement, diverifikasi Accounting, diotorisasi Finance; SOP-41), dan Payment Entry dibuat dari voucher itu. Material tidak memakai DP (CFG-PU12); DP hanya untuk termin SPK; ajukan approval (SOP-06) dan posting. Rekonsiliasi oleh Treasury Grup. Siklus harian dan verifikasi pengeluaran: SOP-34 (draft).
 
 *E. Retur dan penutupan*
 
@@ -1384,6 +1457,7 @@ gantt
 | OPS-VAL-024 | PO di atas batas tanpa MR disetujui. Buat MR dan minta persetujuan dulu. |
 | OPS-VAL-019 | Qty terima melebihi sisa PO. Terima sesuai PO; kelebihan dikembalikan atau dibuat PO tambahan. |
 | OPS-VAL-020 | Qty atau harga faktur tidak cocok. Kembalikan ke penginput atau minta koreksi faktur pemasok. |
+| OPS-VAL-079 | Faktur dengan nomor yang sama atau mirip sudah dicatat. Buka faktur yang disebut dan pastikan bukan faktur yang sama. |
 | OPS-VAL-036 | Foto bukti atau faktur belum diunggah. |
 | ACC-VAL-013 | Anda pengaju/pembuat/penginput dokumen tersebut. Serahkan ke penyetuju atau pemeriksa lain. |
 
@@ -1393,25 +1467,34 @@ gantt
 
 | Item | Isi |
 |---|---|
-| Tujuan | Mencatat pengeluaran non-PO (pembelian kecil barang ≤ CFG-PU02, reimburse, petty cash, dan pembayaran recurring/kontrak seperti sewa) yang dibayar dari kas kecil, transfer, atau uang pribadi staf, lengkap dengan bukti, disetujui menurut jenisnya (barang: Kepala Procurement; biaya: SPV lalu DBO), dan diganti lewat Voucher Pengeluaran. |
+| Tujuan | Mencatat pengeluaran non-PO (pembelian kecil barang, atau barang di atas batas yang sudah telanjur dibayar, reimburse, petty cash, dan pembayaran recurring/kontrak seperti sewa) yang dibayar dari kas kecil, transfer, atau uang pribadi staf, lengkap dengan bukti, disetujui menurut jenisnya (barang: Kepala Procurement; biaya: SPV lalu DBO), dan diganti lewat Voucher Pengeluaran. |
 | Pelaksana | Staf pembelanja (`direct_purchase.create`); Kepala Procurement (`direct_purchase.approve`, mengetahui belanja barang); SPV pengaju, lalu DBO sesuai BU/project (jenis biaya, DOC-24 WFT-05); Finance termasuk Finance cabang (`FINANCE_OFFICER`, membuat Voucher Pengeluaran); `ACCOUNTANT` (verifikasi Voucher Pengeluaran); `APPROVER` (otorisasi); `FINANCE_OFFICER` (Payment Entry) |
 | Frekuensi/pemicu | Setiap belanja kecil. |
 | Prasyarat | Nota/kuitansi tersedia; Item tersedia (barang stok atau jasa/beban); gudang dan project milik PT. |
-| Menu | Purchasing → Direct Purchase (SCR-52); Accounting → Payment Entry (SCR-39) |
+| Menu | Purchasing → Direct Purchase (SCR-52); Accounting → Disbursement Voucher (SCR-66) dan Payment Entry (SCR-39) |
 
 **Langkah** [Tangkapan layar SCR-52 menyusul]
 
 1. Pilih Company, buka **Belanja Langsung → Baru**.
 2. Isi project, gudang (untuk barang stok, mis. `A1-UTAMA`), pemasok, barang, qty, harga, dan PPN bila ada faktur pajak.
 3. Pilih **Sumber dana**: Kas kecil, Transfer (dibayar Finance lewat Voucher Pengeluaran dan Payment Entry), atau Uang pribadi (isi karyawan penerima penggantian).
-4. Unggah **foto nota**, lalu klik **Ajukan**.
-5. Penyetuju (bukan pembelanja) memeriksa nota dan nilai, lalu **Ketahui/Setujui** atau **Kembalikan** dengan alasan: barang → Kepala Procurement; jenis biaya → SPV pengaju, lalu DBO sesuai BU/project.
-6. Setelah disetujui, stok bertambah dan sistem memposting D 1150 atau beban, D 1140 bila ada faktur pajak / K **1111 Kas kecil**, atau K **2160 Utang penggantian karyawan**. Contoh: sabun Rp 300.000 dengan uang pribadi di PT A1 → D 1150 / K 2160.
-7. Penggantian uang pribadi atau isi ulang kas kecil: Finance (`FINANCE_OFFICER`, termasuk Finance cabang) membuat **Voucher Pengeluaran** (diverifikasi Accounting, diotorisasi `APPROVER`; tanpa langkah Kepala Procurement untuk sumber non-PO, DOC-24 WFT-08), lalu Finance membuat Payment Entry (D 2160 / K 1112.nn).
+4. Unggah **foto nota**, lalu klik **Ajukan**. Bila barangnya di atas batas wajib PO dan sudah dibayar dengan kas kecil atau uang pribadi, sistem memperingatkan. Isi **alasannya**, misalnya "pompa rusak di hari libur", lalu ajukan lagi (DOC-25 K85). Bila sumber dananya Transfer, ajukan Purchase Request dulu (SOP-29).
+5. Penyetuju (bukan pembelanja) memeriksa nota dan nilai, lalu **Ketahui/Setujui** atau **Kembalikan** dengan alasan: barang → Kepala Procurement; jenis biaya → SPV pengaju, lalu DBO sesuai BU/project. Untuk barang bertanda **di atas batas PO**, Kepala Procurement membaca alasannya dulu.
+6. Setelah disetujui, stok bertambah dan sistem memposting D 1150 atau beban, D 1140 bila PT sudah PKP dan ada faktur pajak / K **1111 Kas kecil**, K **2160 Utang penggantian karyawan**, atau K **2110 Utang usaha** untuk transfer (menunggu Accounting). Untuk biaya upah, kontraktor, dan alat di project properti, Admin Logistik memilih **Bagi ke unit** pada barisnya, termasuk yang dibayar dari kas kecil (DOC-25 K96). Contoh: sabun Rp 300.000 dengan uang pribadi di PT A1 → D 1150 / K 2160.
+7. Penggantian uang pribadi atau isi ulang kas kecil: Finance (`FINANCE_OFFICER`, termasuk Finance cabang) membuat **Voucher Pengeluaran** (diverifikasi Accounting, diotorisasi `APPROVER`; tanpa langkah Kepala Procurement untuk sumber non-PO, DOC-24 WFT-08; caranya di SOP-41), lalu Finance membuat Payment Entry (D 2160 / K 1112.nn).
+8. **Tagihan kontraktor, selama SPK belum dibuat di sistem** (DOC-25 K66, menunggu konfirmasi PM, Finance, dan Procurement):
+   - Saat SPK ditandatangani, Finance mencatat nomor, nilai, dan kategori pekerjaannya di **Anggaran Proyek** (SCR-74, SOP-38). Bila ada addendum, nilainya diperbarui dengan alasan.
+   - Untuk setiap termin, pilih jenis biaya kontraktor, lalu isi nomor SPK dan periode opnamenya. Lampirkan SPK bertanda tangan, invoice, dan opname progres yang ditandatangani QC dan PM. Tagihan DP tidak perlu opname.
+   - **Tagihan pertama setelah 1 April** (DOC-25 K81): bila kontraknya masih punya saldo 2156, pecah tagihannya menjadi dua baris. Baris pertama memakai jenis biaya "Pekerjaan sebelum go-live", paling banyak sebesar saldonya dan tanpa rincian unit. Sisanya memakai jenis biaya kontraktor seperti biasa.
+   - **Potongan uang muka dan retensi** (DOC-25 K84, menunggu Accounting): catat nilai pekerjaan penuh, lalu tambahkan baris potongan bernilai minus untuk uang muka (1161) dan retensi (2165). Contoh: pekerjaan Rp 40 juta, potongan Rp 4 juta dan Rp 2 juta, utang Rp 34 juta. Jangan mencatat Rp 34 juta saja, karena biaya unitnya menjadi kurang.
+   - Bila muncul peringatan bahwa total tagihan melebihi nilai SPK, periksa dulu apakah ada addendum yang belum dicatat. Bila memang melebihi, isi alasannya.
+   - Finance membuat Voucher Pengeluaran. Kepala Procurement mengetahuinya, lalu Accounting memverifikasi dan Finance mengotorisasi.
+   - Sebaiknya pencatat nilai SPK **bukan** orang yang membuat tagihannya. Bila sama, sistem memperingatkan, dan tagihannya tetap dapat diajukan (DOC-25 K90).
+   - **Yang dicocokkan Kepala Procurement** dengan SPK di kertas (DOC-25 K90): (a) nomor SPK, nama kontraktor, dan tanda tangannya; (b) nilai SPK di sistem sama dengan SPK ditambah addendumnya; (c) nilai pekerjaan yang ditagih sampai sekarang tidak melebihi progres opname × nilai SPK; (d) rekening tujuan atas nama kontraktor. Bila ada yang tidak cocok, voucher dikembalikan dengan alasan. Bila Kepala Procurement berhalangan, penggantinya yang memeriksa; namanya **perlu konfirmasi** Procurement.
 
 | Item | Isi |
 |---|---|
-| Kontrol | Barang/material > CFG-PU02 ditolak dan wajib lewat PO (OPS-VAL-023). Jenis biaya tanpa batas nominal; di atas estimasi CFG-PU13 muncul peringatan dan alasan wajib (OPS-VAL-045). Jenis biaya berbasis kontrak wajib nomor kontrak dan periode (OPS-VAL-046). Foto nota wajib (OPS-VAL-036). Pembelanja tidak dapat mengetahui belanjanya sendiri (OPS-SOD-04, ACC-VAL-013). Penggantian lewat Voucher Pengeluaran (FR-PU-028). OQ-PRC-06 ditutup 16 Des 2026. |
+| Kontrol | Barang/material > CFG-PU02 yang sudah dibayar diperingatkan dan wajib diberi alasan (OPS-VAL-080); yang vendornya belum dibayar ditolak dan wajib lewat PO (OPS-VAL-023). Finance Controller membaca laporan belanja di atas batas PO tiap bulan (RPT-OPS-26). Jenis biaya tanpa batas nominal; di atas estimasi CFG-PU13 muncul peringatan dan alasan wajib (OPS-VAL-045). Jenis biaya berbasis kontrak wajib nomor kontrak dan periode (OPS-VAL-046). Foto nota wajib (OPS-VAL-036). Pembelanja tidak dapat mengetahui belanjanya sendiri (OPS-SOD-04, ACC-VAL-013). Penggantian lewat Voucher Pengeluaran (FR-PU-021). OQ-PRC-06 ditutup 16 Des 2026. |
 | Hasil | Belanja kecil tercatat dengan bukti; stok dan beban per project tepat; utang penggantian karyawan terpantau di 2160. |
 | Referensi | FD-37; SCR-52, SCR-39; FR-PU-012; BR-OPS-016, BR-OPS-017; CFG-PU02; OPS-SOD-04; Process Flow §6C.4 |
 
@@ -1432,6 +1515,7 @@ gantt
 1. Pilih Company, buka **Stock Entry → Baru**, pilih **Jenis mutasi**.
 2. **Penerimaan lain** (hibah, temuan): isi gudang tujuan, barang, qty, rate, dan alasan. Jurnal D 1150 / K akun lawan jenis mutasi (default 5230).
 3. **Pemakaian**: isi gudang asal, project pemakai, barang, qty. Nilai memakai rate rata-rata bergerak; jurnal D beban dari Item Default (mis. 5210) / K 1150. Contoh: 5 BTL pembersih @ Rp 12.000 di Project A1 (GYM) → Rp 60.000. Barang pinjaman yang rusak di `A1-PINJAMAN` dicatat dengan cara yang sama, alasan "Rusak".
+   3a. **Bagi ke unit** (project properti, Admin Logistik): buka baris pemakaian, klik **Bagi ke unit**, isi qty per unit atau pilih **Kawasan** untuk jalan, saluran, dan fasilitas bersama. Contoh: semen 100 sak dibagi 60 ke A1 dan 40 ke A2. Untuk pasir dan bahan curah, isi taksiran. Boleh menyusul, tetapi selesaikan sebelum tutup buku (CL-13). Salah unit: ubah pembagiannya dan isi alasan, jangan membatalkan dokumen stok (DOC-25 K44).
 4. **Transfer gudang, project sama** (mis. `C1A-UTAMA` → `C1A-KANTIN`): hanya buku stok; jurnal dibentuk hanya bila akun persediaan kedua gudang berbeda.
 5. **Transfer project dalam PT** (gudang sama atau berbeda): isi project asal dan tujuan. Jurnal project asal D 1190 / K 1150, project tujuan D 1150 / K 1190, sehingga seimbang per project.
 6. **Transfer antar-PT** (P1, Kepala Gudang): isi PT tujuan, gudang tujuan (mis. `C1B-UTAMA`), dan project tujuan. Saat submit, sistem membentuk pasangan pengiriman di PT asal dan penerimaan di PT tujuan senilai harga pokok: PT asal D 1130 / K 1150, PT tujuan D 1150 / K 2140. Pasangan diposting otomatis tanpa persetujuan PT tujuan dan tampil di buku PT tujuan (D-ORG-18).
@@ -1461,7 +1545,7 @@ gantt
 | Item | Isi |
 |---|---|
 | Tujuan | Mencocokkan stok fisik dengan buku stok, membukukan selisih dengan alasan dan persetujuan, memasukkan saldo awal stok saat cut-over, dan memastikan nilai persediaan sama dengan GL 1150. |
-| Pelaksana | `STOCK_MANAGER` (jadwal, verifikasi hasil hitung tanpa posting); penghitung `STOCK_USER`; **Manager Accounting** (`ACCOUNTING_MANAGER`; persetujuan dan posting, diputuskan 16 Des 2026, DOC-25 §5 A10, TA-07b); `APPROVER` eskalasi bila selisih melebihi CFG-ST08; `CONTROLLER` (rekonsiliasi nilai persediaan vs GL) |
+| Pelaksana | `STOCK_MANAGER` (jadwal, verifikasi hasil hitung tanpa posting); penghitung `STOCK_USER`; **Manager Accounting** (`ACCOUNTING_MANAGER`; persetujuan dan posting, diputuskan 16 Des 2026, DOC-25 §5 A10, TA-07b); `CONTROLLER` (persetujuan tambahan bila selisih melebihi CFG-ST08, DOC-25 K77; rekonsiliasi nilai persediaan vs GL) |
 | Frekuensi/pemicu | Sesuai jadwal opname per gudang (frekuensi CFG-ST05 **(Perlu konfirmasi)**); saat cut-over; setiap tutup bulan untuk rekonsiliasi. |
 | Prasyarat | Daftar barang per gudang; penghitung berbeda dari penyetuju; periode OPEN. |
 | Menu | Inventory → Stock Reconciliation (SCR-54), Stock Reports & Valuation (SCR-55) |
@@ -1474,7 +1558,7 @@ gantt
 2. Cetak atau ekspor lembar hitung. Sistem menyimpan snapshot qty sistem pada jam opname.
 3. Penghitung memasukkan qty fisik per barang (dan batch).
 4. Sistem menghitung selisih qty dan nilai. Untuk setiap selisih, pilih **alasan** (hilang, rusak, kedaluwarsa, salah hitung).
-5. Ajukan. Kepala gudang memverifikasi hasil hitung; Manager Accounting (bukan penghitung) menyetujui dan memposting; eskalasi ke Approver bila selisih melebihi CFG-ST08 (nilai **Perlu konfirmasi**, boleh kosong).
+5. Ajukan. Kepala gudang memverifikasi hasil hitung; Manager Accounting (bukan penghitung) menyetujui dan memposting; eskalasi ke Finance Controller bila selisih melebihi CFG-ST08 (nilai **Perlu konfirmasi**, boleh kosong).
 6. Setelah disetujui, sistem memposting: lebih D 1150 / K 5230; kurang D 5230 / K 1150 (atau akun alasan). Contoh: sistem 100, hitung 97 @ Rp 3.200 → D 5230 / K 1150 Rp 9.600. Pembekuan gudang dibuka.
 
 *B. Saldo awal stok (cut-over)*
@@ -1537,7 +1621,7 @@ gantt
 | Item | Isi |
 |---|---|
 | Tujuan | Memproses pengajuan pembayaran dari cabang, Purchasing, dan departemen dalam satu siklus harian yang terdokumentasi lengkap. |
-| Pelaksana | Pengaju (cabang/store, Purchasing, departemen); Finance HO (merangkum, memeriksa kelengkapan, membayar); Approver sesuai Approval Rule (praktik berjalan: Pak Bun); Accounting (mencatat dan memverifikasi dokumen). |
+| Pelaksana | Pengaju (cabang/store, Purchasing, departemen); Finance HO (merangkum, memeriksa kelengkapan, membayar); Approver sesuai alur persetujuan (praktik berjalan: Pak Bun); Accounting (mencatat dan memverifikasi dokumen). |
 | Frekuensi/pemicu | Setiap hari kerja. |
 | Prasyarat | Dokumen dasar sudah ada di sistem: Purchase Invoice terverifikasi (utang vendor, SOP-29), Belanja Langsung (SOP-30), atau dokumen lain yang disepakati. Rekening pembayar milik PT yang sama. |
 | Menu | Home → Approval Inbox (SCR-13); Accounting → Payment Entry (SCR-39) |
@@ -1547,41 +1631,169 @@ gantt
 | Waktu (praktik berjalan) | Langkah |
 |---|---|
 | Sebelum 10.00 | 1. Pengaju melengkapi dokumen dasar di sistem dan **mengunggah semua lampiran** (voucher, PO, invoice, bukti pendukung) pada dokumen yang sama. Pengajuan setelah jam itu tetap diterima; sistem hanya mengingatkan. |
-| ±10.30 | 2. Finance HO memeriksa kelengkapan lampiran dan merangkum daftar bayar hari itu. Dokumen tidak lengkap dikembalikan dengan alasan. Untuk yang lengkap, Finance (`FINANCE_OFFICER`) membuat Payment Entry dari dokumen dasar, memilih rekening PT pembayar, lalu mengajukannya. |
-| Sebelum approval | 3. **Accounting memverifikasi semua pengeluaran:** utang pemasok sudah terverifikasi di Purchase Invoice; selainnya Accounting memverifikasi Payment Entry (`payment_entry.verify`). Payment Entry dari Voucher Pengeluaran yang sudah diverifikasi tidak diperiksa lagi (DOC-25 K6). Tidak ada batas waktu pemeriksaan yang mengunci (OQ-FIN-25 ditutup 17 Des 2026). |
-| ±30 menit | 4. Approver membuka **Approval Inbox**, menyetujui atau menolak **dengan alasan**. Pengaju tidak boleh menyetujui pengajuannya sendiri (SOD-01), kecuali DBO: pengajuan DBO otomatis disetujui pada langkah DBO. |
+| ±10.30 | 2. Finance HO memeriksa kelengkapan lampiran dan merangkum daftar bayar hari itu. Dokumen tidak lengkap dikembalikan dengan alasan. Untuk yang lengkap, Finance (`FINANCE_OFFICER`) membuat Payment Entry dari tab **Siap dibayar** di Voucher Pengeluaran (SOP-41), memilih rekening PT pembayar, lalu mengajukannya. Untuk **kontraktor**, periksa jenis jasa (pelaksana, atau perencana dan pengawas) serta baris potongan PPh: tarif mengikuti sertifikat yang masih berlaku, dan dasarnya uang yang dibayar sebelum PPN. Transfer sebesar jumlah setelah potongan (DOC-25 K48). |
+| Sebelum approval | 3. **Accounting memverifikasi semua pengeluaran:** tagihan dan belanja langsung diverifikasi di Voucher Pengeluaran (SOP-41); selainnya, misalnya pengembalian uang pelanggan, Accounting memverifikasi Payment Entry (`payment_entry.verify`). Payment Entry dari Voucher Pengeluaran yang sudah diverifikasi tidak diperiksa lagi (DOC-25 K6). Tidak ada batas waktu pemeriksaan yang mengunci (OQ-FIN-25 ditutup 17 Des 2026). |
+| ±30 menit | 4. Approver membuka **Approval Inbox**, menyetujui atau menolak **dengan alasan**. Pengaju tidak boleh menyetujui pengajuannya sendiri (SOD-01), kecuali DBO: pengajuan DBO otomatis disetujui pada langkah DBO. Tagihan **mulai Rp 50.000.000** termasuk PPN juga menunggu **Finance Controller** (DOC-25 K67, K98), jadi ajukan lebih pagi. |
 | 11.00–12.00 | 5. Finance mentransfer hanya pengeluaran yang sudah diverifikasi dan disetujui. |
-| Setelah bayar | 6. Unggah bukti transfer ke Payment Entry. Accounting mencatat (posting). Rekonsiliasi bank oleh Treasury Grup (SOP-21). |
+| Setelah bayar | 6. Unggah bukti transfer ke Payment Entry. Accounting mencatat (posting). Rekonsiliasi bank oleh Treasury Grup (SOP-21). Untuk kontraktor, isi nomor bukti potong setelah terbit. Setiap bulan cocokkan **Daftar PPh dipotong** dengan saldo akun utang PPh sebelum disetor. |
 
 | Item | Isi |
 |---|---|
 | Kontrol | Satu Payment Entry hanya untuk satu PT; rekening PT lain ditolak (ACC-VAL-039). Approval tidak boleh menambah tahap yang tidak perlu karena siklus harian ketat. |
 | Hasil | Setiap pembayaran punya dokumen dasar, lampiran, keputusan approval beralasan, dan bukti bayar di satu tempat. |
-| Belum tersedia | Payment Request umum untuk pengeluaran non-PO (operasional, reimbursement) dan jadwal bayar per kategori: usulan BREQ-027, belum di baseline. Sementara gunakan dokumen yang ada (Purchase Invoice, Belanja Langsung). |
-| Referensi | DOC-23 §3.2, FIN-G-01–04; FD-09; SOP-06, SOP-21, SOP-29, SOP-30 |
+| Belum tersedia | Jadwal bayar per kategori: usulan BREQ-027, belum di baseline. Pengeluaran tanpa PO memakai Belanja Langsung dan Voucher Pengeluaran (SOP-30, SOP-41). |
+| Referensi | DOC-23 §3.2, FIN-G-01–04; FD-09; SOP-06, SOP-21, SOP-29, SOP-30, SOP-41 |
 
 ---
 
 ### SOP-35 Penerimaan booking fee dan DP sebelum PPJB (DRAFT)
 
-> **Status: Draft dari discovery Finance 8 Des 2026** (DOC-23 §3.1). Prinsipnya sudah jelas: **booking fee dan DP belum pendapatan selama PPJB belum ditandatangani**. Penerimaan dicatat langsung di ERP per pelanggan: sebelum PPJB ke akun titipan **2121**, setelah PPJB ke uang muka **2122** (diputuskan 17 Des 2026, DOC-25 K19; kode akun usulan). Bila pembeli batal, uangnya dikembalikan dengan potongan. Pemicu pengakuan pendapatan dan status PPJB di sistem masih menunggu Accounting (OQ-FIN-07, BREQ-026).
+> **Status: Draft dari discovery Finance 8 Des 2026** (DOC-23 §3.1). Prinsipnya sudah jelas: **booking fee dan DP belum pendapatan selama PPJB belum ditandatangani**. Penerimaan dicatat langsung di ERP per pelanggan: sebelum PPJB ke akun titipan **2121**, setelah PPJB ke uang muka **2122** (diputuskan 17 Des 2026, DOC-25 K19; kode akun usulan). Bila pembeli batal, uangnya dikembalikan dengan potongan. Pemicu pengakuan pendapatan masih menunggu Accounting (OQ-FIN-07).
 >
-> **Saat go-live (DOC-25 K24):** fitur uang muka di Payment Entry belum ada. Sebagai ganti langkah 2, Accounting membuat voucher jurnal D Bank / K 2121 atau 2122 dengan nama pelanggan dan nomor unit di keterangan, dan rincian per pelanggan tetap dicatat di buku piutang (**Usulan**).
+> **Saat go-live (DOC-25 K30, 25 Des 2026):** penjualan unit dikerjakan di modul penjualan unit, dan uangnya dicatat lewat Payment Entry. Bagian yang bergantung pada keputusan pemiliknya masih **Usulan**. Alur lengkapnya di [Property Modul 07](https://github.com/itdepartementisykariman/ERP_Architectures/blob/main/Property%20Modul/07-Bedah-Go-Live-Penjualan-Unit.md).
+>
+> **Cadangan bila modulnya belum siap (DOC-25 K24):** Accounting membuat voucher jurnal D Bank / K 2121 atau 2122 dengan nama pelanggan dan nomor unit di keterangan, dan rincian per pelanggan tetap dicatat di buku piutang.
 
 | Item | Isi |
 |---|---|
 | Tujuan | Mencatat penerimaan pelanggan sebelum PPJB tanpa mengakuinya sebagai pendapatan. |
-| Pelaksana | Finance HO (verifikasi dan pencatatan penerimaan); Sales Admin (identifikasi pelanggan); Accounting (pengakuan setelah PPJB). |
-| Frekuensi/pemicu | Setiap penerimaan booking fee, DP, atau angsuran. |
-| Prasyarat | Pelanggan terdaftar (SOP-27); Sales Order atau dokumen penjualan tersedia. |
-| Menu | Accounting → Payment Entry (SCR-39) |
+| Pelaksana | Sales Admin (keep, booking, unggah bukti bayar, pengajuan PPJB dan batal); Finance proyek (harga terendah, HPP anggaran, verifikasi, penerimaan, pemeriksaan PPJB); Supervisor Lokasi (pembatalan sebelum PPJB); DBO (persetujuan proyek, perubahan harga, diskon, dan pembatalan setelah PPJB); Accounting (verifikasi pengeluaran, pengakuan pendapatan). |
+| Frekuensi/pemicu | Setiap keep, booking, penerimaan booking fee, DP, atau angsuran. |
+| Prasyarat | Pelanggan terdaftar (SOP-27); harga terendah dan HPP anggaran per tipe unit sudah diisi Finance proyek; proyek, atau tahapnya bila baru, sudah disetujui DBO; unit berstatus tersedia. |
+| Menu | Sales → Unit Stock (SCR-68), Project Sales Approval (SCR-69), Unit Sale (SCR-70), Payment Proof Review (SCR-71), Unit Cancellation (SCR-72) dan Accounting → Payment Entry (SCR-39) |
 
-**Langkah (interim, memakai fitur baseline)**
+**Langkah**
 
-1. Cocokkan bukti transfer dengan mutasi bank. Bila pengirim tidak jelas, ikuti SOP-36.
-2. Buat **Payment Entry penerimaan uang muka** terhadap dokumen penjualan pelanggan. Sistem mencatat D Bank / K **2121** sebelum PPJB, atau K **2122** setelah PPJB (FR-SL-006; kode usulan). Jangan membuat Sales Invoice sebelum PPJB ditandatangani.
-3. Catat di keterangan: jenis penerimaan (booking fee / DP / angsuran), nomor unit/blok, dan status PPJB.
-4. Setelah PPJB ditandatangani, Accounting memproses penjualan sesuai kebijakan yang disepakati, dan uang muka dialokasikan ke faktur.
+1. Sales Admin memilih unit, pelanggan, jenis pemesanan (keep atau booking), dan **cara bayar**. Harga mengikuti cara bayarnya: cicilan lebih tinggi dari tunai, tetap sejak akad, dan tanpa bunga (DOC-25 K38). Unit terkunci untuk pelanggan itu sampai batas waktunya: isian awal 3 hari untuk keep dan 14 hari untuk booking, dapat diubah DBO untuk proyeknya (DOC-25 K80). Bila pembeli perlu waktu tambahan, lihat **Memperpanjang keep atau booking** di bawah.
+2. Sales Admin mengunggah bukti bayar di hari yang sama saat diterima. Tagihan belum berkurang.
+3. Finance proyek mencocokkan bukti dengan mutasi bank. Mutasi yang nominalnya sama tampil di sebelah bukti bila sudah diimpor. Bila belum, cek langsung di bank lalu terima; sistem menandainya **"belum cocok bank"** sampai Finance HO mencocokkan (DOC-25 K37). Isi alasan bila mutasi tanggal itu sudah diimpor tetapi tidak ada yang cocok. Bila pengirim tidak jelas, ikuti SOP-36. Bila cocok, Finance menerima bukti itu dan **Payment Entry** terbentuk. Sistem memilih akunnya: D Bank / K **2121** sebelum PPJB, atau K **2122** setelah PPJB (kode usulan). Bila PT sudah PKP dan PPN dipungut, sistem memisahkan PPN-nya ke **2130** (DOC-25 K71). Bila perlakuan PPN belum diisi, muncul peringatan; Finance proyek mengisinya sebelum PPJB diperiksa.
+4. Sales Admin mengajukan PPJB, dan Finance proyek memeriksa harga, diskon, serta jadwal bayarnya. Isi **daftar periksa PPJB** (11 butir). Butir tingkat proyek sudah terisi dari penjualan sebelumnya dengan tanda "disalin"; periksa lagi sebelum melanjutkan (DOC-25 K91).
+5. Setelah PPJB ditandatangani, saldo titipan pembeli pindah dari 2121 ke 2122 dan jadwal bayar berlaku.
+6. Jangan membuat Sales Invoice atau mencatat pendapatan dari uang ini. Pengakuan pendapatan mengikuti kebijakan Accounting (OQ-FIN-07).
+7. Finance proyek membuka laporan **umur tagihan unit** (RPT-OPS-23) tiap minggu untuk menemukan angsuran yang terlambat, karena pengingat otomatisnya belum ada (DOC-25 K84).
+
+**Memperpanjang keep atau booking** (DOC-25 K90)
+
+1. Sales atau Admin meminta Supervisor Lokasi **sebelum masanya habis**. Unit yang sudah lepas tidak dapat diperpanjang.
+2. Supervisor membuka **Unit Stock** atau halaman penjualannya, menekan **Perpanjang**, lalu mengisi alasannya, misalnya "menunggu dokumen dari bank pembeli".
+3. Batas waktunya bertambah sebesar masa awal, dan harganya tetap. Contoh: booking 5 April habis 19 April, lalu diperpanjang sampai 3 Mei.
+4. Hanya **satu kali**. Setelah itu pembeli mengajukan PPJB, atau unitnya lepas.
+5. Bila Supervisor sendiri penjualnya, atau lokasinya belum punya Supervisor, DBO yang memperpanjang.
+
+**Batas uang masuk 80%** (DOC-25 K91)
+
+1. Selama daftar periksa PPJB belum lengkap, jangan menerima lebih dari **80% harga** tanpa PPN. Ini larangan undang-undang.
+2. Pembeli tunai paling sering melewatinya. Buat jadwalnya paling banyak 80% di awal, dan sisanya setelah PPJB. Contoh: harga Rp 285.000.000, paling banyak Rp 228.000.000.
+3. Bila uangnya sudah terlanjur masuk, tetap catat. Sistem memperingatkan, lalu Legal dan Finance proyek melengkapi syaratnya.
+
+**Kavling tanpa rumah dan petak makam** belum dapat dijual di sistem sampai Legal menjawab per proyek (DOC-25 K91).
+
+**PPN rumah 2027** (DOC-25 K90)
+
+Finance proyek memakai perlakuan **dipungut** sampai peraturan PPN rumah 2027 terbit. Sales **tidak menjanjikan bebas PPN**. Contoh: harga Rp 300.000.000 yang fasilitasnya gugur menimbulkan PPN Rp 33.000.000. Pilih "ditanggung pemerintah" hanya setelah peraturannya terbit dan syarat penjualan itu diperiksa.
+
+**Bila pembeli mengeluh** (mulai 1 April 2027, sampai modulnya dibuat; DOC-25 K90)
+
+1. Semua keluhan diterima **Admin**, lalu dicatat di satu lembar per proyek. Kolomnya: nomor, tanggal, unit, jenis, isi keluhan, sudah serah terima atau belum, penanggung jawab, target selesai, ditanggung oleh, biaya, dan tanggal selesai.
+2. Penanggung jawabnya: PM atau pengawas untuk fisik dan jadwal, Legal atau Admin untuk dokumen, Finance proyek untuk pembayaran.
+3. Supervisor Lokasi mengingatkan yang lewat target. Yang lewat 30 hari dilaporkan ke DBO (**Usulan**).
+4. Biaya perbaikan setelah serah terima tetap dicatat di ERP dengan jenis biaya "Perbaikan garansi" (akunnya menunggu workshop akun).
+5. **Jangan menulis NIK atau nomor rekening** di lembar itu.
+
+**Bila pembeli minta ganti nama** (sejak booking, DOC-25 K86)
+
+1. Sales Admin membuka penjualannya, pilih **Ganti nama pembeli**, lalu pilih alasannya dan unggah dokumennya.
+
+| Alasan | Dokumen | Bukti pajak |
+|---|---|---|
+| Koreksi ejaan atau nomor identitas, orangnya sama | KTP | Tidak diminta |
+| Ahli waris | Surat kematian dan surat keterangan waris | Surat Keterangan Bebas (SKB) |
+| Orang tua–anak, tanpa bayaran | Kartu keluarga dan surat hibah | SKB |
+| Keluarga lain, atau ada bayaran | Kartu keluarga dan pernyataan | Bukti setor pajak yang sudah diteliti kantor pajak |
+
+2. DBO menyetujui atau menolak.
+3. Minta pembeli lama menyerahkan bukti pajaknya. **Jangan menandatangani perubahan sebelum bukti itu ada.** Selama menunggu, cicilan tetap diterima atas nama lama.
+4. Finance proyek memeriksa bukti pajak dan mengisi nomornya. Setelah itu nama baru berlaku. Uang yang sudah masuk tetap di unitnya.
+5. Accounting melaporkan perubahan ke kantor pajak paling lama 20 hari setelah akhir bulan, lalu mengisi tanggal lapornya.
+
+Bila penggantinya orang di luar keluarga, catat sebagai batal lalu penjualan baru. Daftar alasan dan dokumen ini **perlu konfirmasi** konsultan pajak dan Legal (TA-53).
+
+**Bila pembeli minta pindah unit** (sejak booking, DOC-25 K86)
+
+1. Sales Admin memilih **Pindah unit** dan unit tujuannya. Unit tujuan harus tersedia, dan berada di PT serta proyek yang sama.
+2. DBO menyetujui atau menolak. Setelah disetujui, uang terbawa utuh, harga mengikuti harga hari itu, dan unit lama kembali tersedia.
+3. **Contoh:** uang masuk Rp 60.000.000 dan unit baru Rp 330.000.000, sisanya Rp 270.000.000.
+
+**Bila harga perlu diubah setelah proyek disetujui** (DOC-25 K39)
+
+1. Sales Admin mengajukan perubahan harga jual atau kenaikan cicilan. Finance proyek mengajukan perubahan harga terendah atau HPP anggaran. Satu pengajuan boleh untuk banyak unit, dan alasannya wajib diisi.
+2. DBO menyetujui atau menolak. Pengaju tidak boleh menyetujui sendiri. Harga jual di bawah harga terendah ditandai peringatan. Harga jual di bawah HPP anggaran **ditolak sistem** saat diajukan (DOC-25 K82). Perubahan HPP anggaran diberitahukan ke Direktur Utama.
+3. Selama menunggu, Sales tetap menjual dengan harga lama. Setelah disetujui, harga baru berlaku untuk pembeli berikutnya; yang sudah keep, booking, atau PPJB tidak berubah.
+
+Potongan untuk satu pembeli bukan perubahan harga. Ajukan sebagai diskon. DBO yang memutuskan. Bila harganya di bawah HPP anggaran, sistem **menolak** pengajuannya dan tidak ada yang dapat menyetujuinya; kurangi diskonnya (DOC-25 K82).
+
+**Mengisi HPP anggaran** (DOC-25 K56)
+
+Finance proyek mengisinya sekali per tipe unit bersama harga terendah, lalu melampirkan hitungannya. **Unit yang HPP anggarannya belum diisi belum dapat di-keep atau dibooking** (DOC-25 K83). Bila tanda "HPP belum diisi" muncul di daftar unit, hubungi Finance proyek. Setelah proyek berjalan, HPP diajukan lewat perubahan harga, dan unitnya dapat dijual begitu DBO menyetujui. HPP proyek yang sudah berjualan harus terisi sebelum go-live.
+
+| Komponen | Masuk HPP anggaran |
+|---|---|
+| Tanah, bangunan, izin, sarana | Ya |
+| PPN atas bahan dan jasa pembangunan | Ya, bila PT belum PKP. Bila sudah PKP, tidak (DOC-25 K75) |
+| Operasional, fee, pajak lain, laba | Tidak, masuk ke harga terendah. Operasional, fee, dan PPh juga masuk ke titik impas. Biaya alat dan pengawas sementara ikut operasional, sampai Accounting menjawab (DOC-25 K90) |
+
+**Contoh (angka karangan):** tanah Rp 60.000.000 + bangunan Rp 120.000.000 + izin dan sarana Rp 20.000.000 = HPP anggaran Rp 200.000.000. Harga setelah diskon Rp 205.000.000 diputuskan DBO, sedangkan Rp 195.000.000 ditolak. Isi komponennya **perlu konfirmasi** Accounting (TA-34).
+
+**Mengisi titik impas dan harga terendah** (DOC-25 K89)
+
+Titik impas adalah harga jual saat labanya nol. Finance proyek mengisinya per tipe unit, bersama HPP anggaran dan harga terendah.
+
+| Yang dihitung | Rumus | Contoh (angka karangan) |
+|---|---|---|
+| Titik impas | (HPP + operasional per unit) ÷ (100% − fee − PPh) | (200 + 10) ÷ 95% = Rp 221.052.632 |
+| Harga terendah tunai | (HPP + operasional per unit) ÷ (100% − laba − fee − PPh) | (200 + 10) ÷ 80% = Rp 262.500.000 |
+| Harga terendah cicilan | Harga terendah tunai + kenaikan. Bila dikosongkan, sistem menghitungnya | 262,5 + 15 = Rp 277.500.000 |
+
+1. Pakai satu lembar hitungan Excel yang sama untuk semua proyek. Kolomnya: proyek dan tipe, jumlah unit, tanah, bangunan, izin dan sarana, HPP, operasional, laba, fee, PPh, titik impas, harga terendah tunai, harga terendah cicilan, selisih ke RAB, dan sumber tiap angka.
+2. Cocokkan biaya bangunan semua unit dengan RAB. RAB belum termasuk PPN, jadi samakan dulu bila PT belum PKP. Selisihnya ditulis dan dijelaskan, tidak menahan pengajuan.
+3. Ketik angkanya di **Project Sales Approval**, lalu lampirkan lembarnya. DBO menetapkannya saat menyetujui proyek.
+4. Unit sudut atau yang tanahnya lebih dibuat sebagai tipe tersendiri, supaya biaya tanah tambahannya ikut dihitung.
+5. Tinjau ulang saat RAB direvisi, sebelum tahap baru dibuka, dan paling lama tiap 6 bulan. Perubahannya diajukan ke DBO.
+
+Harga di bawah titik impas **boleh disetujui DBO**, tetapi sistem memberi tahu bahwa penjualannya rugi. Contoh: harga Rp 215.000.000 berarti rugi Rp 5.750.000. Besar fee, operasional, dan tarif PPh **perlu konfirmasi** Finance proyek dan Accounting (TA-56).
+
+**Bila pembayarannya tidak biasa** (DOC-25 K54)
+
+| Keadaan | Yang dilakukan |
+|---|---|
+| Pembeli membayar lebih | Terima seperti biasa. Kelebihannya mengurangi angsuran berikutnya. Bila sudah lunas semua, kembalikan lewat Payment Entry |
+| Satu transfer untuk dua unit | Unggah bukti yang sama di tiap unit dengan bagiannya, dan isi nilai transfer penuhnya |
+| Bukti dikirim setelah unit lepas | Unggah di penjualan lamanya. Bila pembeli booking lagi, Finance proyek memindahkan uangnya ke penjualan baru. Bila tidak, kembalikan penuh |
+| Sistem memperingatkan bukti mirip | Bandingkan dengan bukti yang disebut. Tolak bila ternyata bukti yang sama |
+| Bukti diterima di pembeli yang salah | Finance proyek menekan **Batalkan penerimaan** dan mengisi alasan, memindahkan bukti ke penjualan yang benar, lalu menerimanya |
+| Pembeli membayar tunai di lokasi | Utamakan transfer. Bila tetap tunai, admin yang ditunjuk menerimanya, atau Supervisor Lokasi bila adminnya merangkap Sales. Beri kuitansi, setor ke rekening proyek paling lama 1 hari kerja, lalu unggah bukti setornya. Sales tidak menyimpan uang (dipakai sementara, DOC-25 K80; **perlu konfirmasi** Properti) |
+
+**Bila pembeli menunggak setelah PPJB** (DOC-25 K88)
+
+| Tunggakan tertua | Yang menangani | Yang dilakukan |
+|---|---|---|
+| 1–30 hari | Sales dan admin | Menghubungi pembeli, menanyakan sebabnya, dan mencatat janji bayar |
+| 31–60 hari | Supervisor Lokasi | Menemui atau menelepon, lalu mengirim surat peringatan pertama |
+| 61–90 hari | DBO | Memilih jadwal ulang, atau mengirim peringatan terakhir dengan tenggat 14 hari |
+| Lebih dari 90 hari | DBO | Memutuskan batal atau tidak |
+
+1. Buka **Sales → Unit Sale**, lalu saring **Menunggak**. Bila tandanya "Menunggu pemeriksaan bukti", selesaikan buktinya dulu.
+2. Tulis hasilnya lewat **Catat tindak lanjut**. Surat dibuat di luar sistem, lalu suratnya dan bukti kirimnya diunggah.
+3. Tanyakan apakah pembeli menahan bayar karena ada keluhan. Bila ya, selesaikan keluhannya lebih dulu.
+4. Jadwal ulang diajukan sebagai addendum. Harganya tidak naik dan tidak ada denda.
+5. Bila tetap tidak dibayar, Sales Admin mengajukan batal dengan alasan menunggak. Lampirkan surat peringatan terakhir, surat pembatalan dari perusahaan, dan bukti kirim keduanya. Tanpa itu sistem menolak. DBO yang menyetujui.
+6. Bila uang kembali tidak dapat dikirim, jangan dijadikan pendapatan. Nilainya tetap tercatat atas nama pembeli sampai dibayar.
+
+**Pembeli yang sudah berjalan sebelum go-live** tetap melewati tahap di atas, dan Legal memeriksa PPJB lamanya dulu. Batas hari, jumlah peringatan, dan klausulnya **perlu konfirmasi** Legal dan Properti (TA-55).
+
+Bila pembeli lama itu masih booking, prosesnya sama seperti pembeli baru. Saat PPJB-nya ditandatangani, seluruh uangnya, termasuk yang dibayar sebelum go-live, dipindahkan sistem dari 2121 ke 2122 (DOC-25 K97).
+
+**Contoh:** harga Rp 300.000.000, uang masuk Rp 115.000.000, tunggakan Rp 45.000.000 dengan yang tertua 68 hari. DBO yang menangani. Bila akhirnya batal, potongannya Rp 30.000.000 dan yang kembali Rp 85.000.000.
 
 **Bila pembelian dibatalkan** (PP 12/2021 Pasal 22H dan 22L; DOC-25 K19)
 
@@ -1589,14 +1801,25 @@ gantt
 |---|---|
 | Developer lalai memenuhi jadwal | Seluruhnya |
 | Sebelum PPJB, pembeli batal sendiri | Yang diterima dikurangi potongan **paling rendah 20%** dan pajak yang sudah diperhitungkan |
-| Sebelum PPJB, KPR ditolak bank | Yang diterima dikurangi potongan **10%** dan pajak yang sudah diperhitungkan |
 | Setelah PPJB karena kelalaian pembeli, sudah bayar sampai 10% harga | Tidak ada; seluruhnya menjadi hak developer |
 | Setelah PPJB karena kelalaian pembeli, sudah bayar lebih dari 10% harga | Yang diterima dikurangi 10% dari harga transaksi |
 
-1. Minta surat pembatalan tertulis dari pembeli. Pengembalian sebelum PPJB paling lambat **30 hari kalender** sejak surat itu ditandatangani; terlambat dikenai denda 1 per mil per hari.
-2. Finance menetapkan persen potongan sesuai tabel dan perjanjian dengan pembeli, lalu membuat Payment Entry refund. Tulis alasan batal dan potongannya di keterangan.
-3. Accounting memverifikasi (`payment_entry.verify`), lalu pembayaran disetujui dan ditransfer (FSD R-33.7).
-4. Accounting mencatat potongannya: D 2121 atau 2122 / K pendapatan lain-lain (akun ditetapkan di workshop COA).
+1. Minta surat pembatalan tertulis dari pembeli (untuk pembeli yang menunggak, lihat bagian sebelum ini), lalu Sales Admin mengajukan pembatalan di sistem dengan alasannya. Unit baru dilepas setelah disetujui **Supervisor Lokasi** (PPJB belum ditandatangani) atau **DBO** (sudah ditandatangani). Yang mengajukan tidak boleh menyetujui sendiri. Pengembalian sebelum PPJB paling lambat **30 hari kalender** sejak surat itu ditandatangani (P-18, boleh diperkecil). Lewat dari itu, PT dikenai denda 1 per mil per hari (lihat "Bila telat mengembalikan").
+2. Sistem menghitung usulan potongan dari alasan batal, hanya untuk rumah dan rukos. Untuk wisata, makam, kios, dan kavling kolomnya kosong: isi menurut pasal di formulir booking atau PPJB, atau kembalikan penuh bila pasalnya tidak ada (DOC-25 K91). Finance menetapkannya sesuai tabel dan perjanjian dengan pembeli, lalu membuat Payment Entry pengembalian.
+3. Accounting memverifikasi (`payment_entry.verify`), lalu pembayaran disetujui Finance dan ditransfer (FSD R-33.7). Pengembalian mulai Rp 50.000.000 juga disetujui **Finance Controller** (DOC-25 K67, K98). Batas 30 hari kalender di langkah 1 tetap berjalan selama menunggu persetujuan.
+4. Potongannya dijurnal D 2121 atau 2122 / K pendapatan lain-lain (akun ditetapkan di workshop COA).
+5. Bila PPN dipungut, PPN atas uang yang dikembalikan ikut ditransfer dan mengurangi 2130. Accounting membatalkan atau mengganti faktur pajaknya di Coretax.
+
+**Setiap bulan** (DOC-25 K71): Accounting membuka laporan **PPN uang pembeli** (SCR-73), mencocokkannya dengan 2130, membuat faktur pajak di Coretax untuk **tiap pembayaran**, termasuk yang PPN-nya ditanggung pemerintah (kode transaksi 07, DOC-25 K95), lalu mengetik nomornya di Payment Entry. Selama pengaturan P-16 masih mati, Accounting menghitung PPN dari daftar penerimaan dan menjurnalnya D 2121 atau 2122 / K 2130.
+
+**Bila telat mengembalikan** (DOC-25 K95)
+
+| Keadaan | Yang berlaku |
+|---|---|
+| Batal sebelum PPJB, pembeli yang membatalkan atau developer yang lalai | Denda 1 per mil per hari kalender dari uang yang harus dikembalikan, mulai hari ke-31 (PP 12/2021 Pasal 22H) |
+| Batal setelah PPJB | Target 30 hari tetap dipakai sebagai kebijakan sendiri. Pasal 22L tidak menyebut denda |
+
+Sistem hanya menampilkan hari telat dan perkiraan dendanya. Finance proyek yang memutuskan, dan Accounting mencatatnya. Contoh (karangan): yang dikembalikan Rp 30.000.000, telat 10 hari, perkiraan denda Rp 300.000. Apakah denda juga berlaku setelah PPJB dan untuk unit selain rumah **perlu konfirmasi** Legal (TA-62).
 
 **Contoh:** booking fee Rp 5.000.000, pembeli batal sendiri sebelum PPJB. Potongan 20% = Rp 1.000.000, dikembalikan Rp 4.000.000 (belum termasuk pajak).
 
@@ -1604,8 +1827,8 @@ gantt
 
 | Item | Isi |
 |---|---|
-| Belum tersedia | Status booking/PPJB di sistem dan cetak kuitansi (DOC-22 F-08). Sementara status PPJB tetap dipantau di buku piutang yang berjalan. |
-| Referensi | DOC-23 §3.1, FIN-G-05, FIN-G-07; FR-SL-006, BR-OPS-024 |
+| Belum tersedia | Format cetak kuitansi (DOC-22 F-08) |
+| Referensi | DOC-23 §3.1, FIN-G-05, FIN-G-07; DOC-25 K19, K30; DOC-20 §4.9; BR-OPS-024 |
 
 ---
 
@@ -1630,22 +1853,154 @@ gantt
 2. Hanya dana yang masuk ke rekening PT yang dicatat sebagai penerimaan PT. Satu voucher hanya untuk satu PT (D-ORG-15).
 3. Temuan transaksi pribadi yang tercampur dilaporkan ke Finance HO.
 
+### SOP-38 Mengisi RAB dan nilai SPK (DRAFT)
+
+> Rancangan 29 Des 2026 (DOC-25 K72). Jadwalnya mengikuti usulan yang diputuskan tim proyek (K98).
+
+| Item | Isi |
+|---|---|
+| Tujuan | Anggaran proyek dan nilai SPK tercatat, supaya pemakaiannya dapat dibandingkan. |
+| Pelaksana | Tim Proyek (menyiapkan file dan jumlah per kategori); Finance (`FINANCE_OFFICER`, mengisi); DBO (`BU_APPROVER`, menyetujui) |
+| Pemicu | Proyek baru, revisi RAB, SPK baru, atau addendum. |
+| Prasyarat | Tim Proyek sudah menghitung ulang total RAB dan menjumlahkannya ke kategori pekerjaan. |
+| Menu | Purchasing → Project Budget (SCR-74) |
+
+**A. Mengisi RAB**
+
+1. Buka **Anggaran Proyek**, lalu pilih PT dan project.
+2. Di tab **RAB**, ketik nilai tiap kategori **sebelum PPN**. Ketik juga total di file asli, lalu lampirkan filenya.
+3. Bandingkan jumlahnya. Bila muncul peringatan selisih, minta Tim Proyek memeriksa dulu; biasanya ada baris yang tidak ikut dijumlahkan.
+4. Klik **Ajukan**. DBO menyetujui atau menolak dari Approval Inbox.
+5. Bila RAB berubah, klik **Buat revisi**, isi alasannya, lalu ubah angkanya. RAB lama tetap berlaku sampai revisinya disetujui.
+
+**B. Mencatat SPK dan belanja lama**
+
+1. Di tab **SPK dan belanja lama**, klik **Tambah**. Isi nomor SPK, kontraktor, kategori, dan nilai penuhnya, lalu lampirkan SPK yang sudah ditandatangani. Bila SPK mencakup beberapa kategori, buat satu baris per kategori. **Harga bersih** (DOC-25 K92, menunggu tim pajak): bila SPK menyebut jumlah yang harus diterima kontraktor, catat nilai sebelum potongan pajak, yaitu nilai bersih ÷ (1 − tarif), dan tulis nilai bersihnya di keterangan. Contoh: Rp 100.000.000 dengan tarif 4% dicatat Rp 104.166.667. Invoice kontraktor juga memakai nilai itu.
+2. Untuk SPK yang sudah berjalan saat go-live, buat dua baris: yang sudah ditagih sebagai **belanja sebelum go-live**, dan sisanya sebagai **SPK**.
+3. Bila ada addendum atau salah ketik, pilih **Ubah nilai**, isi alasannya, dan lampirkan addendumnya. Nama pengubahnya tampil di voucher, dan sebaiknya ia bukan pembuat tagihannya (DOC-25 K90).
+
+Kontrol: Finance tidak dapat menyetujui RAB yang diajukannya (SOD-13). SPK tanpa lampiran dan perubahan nilai tanpa alasan ditolak (OPS-VAL-073). Referensi: FD-48; SCR-74; FR-PU-032; DOC-24 WFT-15.
+
+### SOP-39 Mengubah alur persetujuan (DRAFT)
+
+> Rancangan 29 Des 2026 (DOC-25 K73). Jadwalnya mengikuti usulan yang diputuskan tim proyek (K98). Sampai layarnya ada, perubahan dikerjakan developer berdasarkan persetujuan tertulis Finance Controller.
+
+| Item | Isi |
+|---|---|
+| Tujuan | Penyetuju dan batas nilai tiap dokumen selalu sesuai kewenangan yang berlaku. |
+| Pelaksana | Finance Administrator (menyusun dan mengajukan); Finance Controller (menyetujui) |
+| Pemicu | Batas nilai berubah, jabatan penyetuju berubah, atau ada langkah baru. |
+| Prasyarat | Perubahannya sudah disepakati pemilik prosesnya. |
+| Menu | Settings → Workflow (SCR-59) |
+
+**A. Mengubah alur (Finance Administrator)**
+
+1. Buka **Alur Persetujuan**, pilih jenis dokumen, lalu klik **Buat versi baru**.
+2. Ubah batas nilai di langkahnya. Bila hanya satu PT yang berbeda, isi nilai PT itu di langkah yang sama.
+3. Bila perlu, tambah atau hapus langkah. Langkah bergembok tidak dapat dihapus.
+4. Isi alasan perubahan, lalu klik **Periksa**. Kesalahan harus diperbaiki; peringatan dibaca dan ditindaklanjuti.
+5. Klik **Ajukan**. Versi lama tetap berlaku sampai versi baru disetujui.
+
+**B. Menyetujui (Finance Controller)**
+
+1. Buka versi yang diajukan dan baca bagian **Yang berubah** beserta alasannya.
+2. Klik **Setujui**, atau **Kembalikan** dengan alasan.
+
+**C. Penyetuju berhalangan.** Jangan mengubah alurnya. Tenant Administrator memberi hak sementara ke pengganti dengan tanggal berakhir (SOP-18).
+
+Kontrol: pengaju tidak dapat menyetujui perubahannya sendiri (SOD-15). Dokumen yang sudah diajukan tetap memakai batas lama. Referensi: FD-49; SCR-59; DOC-24 FR-WF-027–029, WF-VAL-012–014.
+
+### SOP-40 Tutup tahun buku (DRAFT)
+
+> Rancangan 30 Des 2026 (DOC-25 K78). Fiturnya menyusul setelah go-live, sebelum Desember 2027. Pembagian tugasnya menunggu konfirmasi Finance Controller (TA-50).
+
+| Item | Isi |
+|---|---|
+| Tujuan | Laba atau rugi satu tahun pindah ke laba ditahan per project, dan tahun bukunya terkunci. |
+| Pelaksana | Controller; Accountant untuk koreksi |
+| Pemicu | Audit tahun buku selesai, atau sesuai jadwal Finance Controller. |
+| Prasyarat | Seluruh periode tahun itu CLOSED (SOP-10), dan tahun sebelumnya sudah ditutup. |
+| Menu | Accounting → Period Closing (SCR-15), bagian **Tutup Tahun** |
+
+**A. Menutup tahun**
+
+1. Pilih PT dan tahun buku.
+2. Klik **Pratinjau**. Cocokkan pendapatan, beban, serta laba atau rugi tiap project dengan Laba Rugi setahun.
+3. Bila sudah cocok, klik **Tutup Tahun**. Jurnal penutup diposting, dan status tahunnya menjadi CLOSED.
+4. Buka Neraca dan pastikan laba ditahan tiap project sudah berubah sebesar labanya.
+
+**B. Koreksi setelah tahun ditutup, misalnya dari auditor**
+
+1. Controller membuka kembali periodenya dengan alasan (SOP-11). Status tahunnya ikut kembali OPEN.
+2. Accountant memposting koreksinya (SOP-05, SOP-07).
+3. Controller menutup periode itu lagi (SOP-10), lalu mengulang bagian A. Sistem hanya membuat jurnal penutup tambahan sebesar koreksinya.
+
+**C. Dividen dan cadangan wajib.** Tidak dibuat sistem. Accountant mencatatnya dengan JOURNAL dari 3200 setelah diputuskan RUPS.
+
+Kontrol: angka jurnal penutup tidak dapat diubah, dan jurnalnya tidak dapat direversal. Laba Rugi tahun lama tidak berubah setelah tahunnya ditutup. Referensi: FD-14 R-14.5, R-14.7–R-14.12; SCR-15; ACC-VAL-049.
+
+### SOP-41 Voucher Pengeluaran dan jenis biaya (DRAFT)
+
+> Rancangan 31 Des 2026 (DOC-25 K96). Jadwalnya mengikuti usulan yang diputuskan tim proyek (K98). Batas Rp 50.000.000 dan bentuk cetaknya menunggu Finance.
+
+| Item | Isi |
+|---|---|
+| Tujuan | Setiap tagihan diperiksa dan diizinkan orang yang berbeda sebelum uangnya keluar. |
+| Pelaksana | Pembuat: staf Procurement (tagihan PO) atau Finance (selain PO). Kepala Procurement, Accounting, Finance Manager, Finance Controller; Finance Administrator untuk jenis biaya |
+| Pemicu | Tagihan sudah diverifikasi, atau belanja langsung sudah disetujui dan belum dibayar. |
+| Prasyarat | Jenis biaya sudah diisi (bagian D); rekening pemasok sudah tercatat. |
+| Menu | Accounting → Disbursement Voucher (SCR-66); Settings → Expense Type (SCR-67) |
+
+**A. Membuat voucher**
+
+1. Dari tagihan atau belanja langsungnya, klik **Buat Voucher Pengeluaran**. Nilainya terisi sebesar sisa tagihan. Turunkan bila dibayar bertahap.
+2. Cocokkan nama, bank, dan nomor rekening penerima dengan invoice.
+3. Bila sebagian biaya ditanggung PT atau project lain, isi **bagian yang dipindah saja**. Periksa "sisa ditanggung PT ini".
+4. Lengkapi bukti bertanda "saat diajukan", lalu klik **Ajukan**. Bukti "setelah dibayar", misalnya NTPN, menyusul.
+
+**B. Memeriksa dan mengotorisasi**
+
+| Siapa | Yang diperiksa |
+|---|---|
+| Kepala Procurement (tagihan PO dan kontraktor) | Barang atau pekerjaannya memang dipesan. Untuk kontraktor, cocokkan dengan SPK di kertas (SOP-30 langkah 8) |
+| Accounting | Bukti lengkap, penerima dan rekening benar, pembagian biayanya tepat |
+| Finance Manager | Uangnya boleh keluar hari ini |
+| Finance Controller (tagihan mulai Rp 50.000.000) | Sama dengan Finance Manager, oleh orang yang berbeda |
+
+Bila ada yang salah, klik **Kembalikan** dengan alasan. Voucher mengulang semua langkah setelah diajukan lagi. Bila muncul peringatan rekening berubah, hubungi pemasok lewat nomor yang sudah tercatat sebelum melanjutkan.
+
+**C. Membayar dan sesudahnya (Finance)**
+
+1. Buka tab **Siap dibayar**, pilih voucher, lalu klik **Buat Payment Entry**. Beberapa voucher dapat dipilih bersama bila PT, project, penerima, dan rekening tujuannya sama. Bila project-nya berbeda, buat transfer terpisah.
+2. Transfer, unggah bukti transfer, lalu Accounting memposting (SOP-34).
+3. Setiap minggu (**Usulan**), buka tab **Bukti belum lengkap** dan unggah bukti yang kurang. Accounting memantau tab yang sama sebelum tutup buku.
+4. **Batal:** hanya bila belum ada Payment Entry. Pembuat memilih **Ajukan batal** dengan alasan. Yang memutuskan Finance Manager, atau Finance Controller bila vouchernya sampai ke tingkat itu; bila yang dulu menyetujui sedang cuti, pemegang hak lainnya boleh memutuskan.
+5. **Tutup sisa:** bila sisa voucher tidak akan dibayar, misalnya karena nota debit, pengotorisasi memilih **Tutup sisa** dengan alasan.
+
+**D. Mengubah jenis biaya**
+
+1. Finance Administrator membuka **Jenis Biaya**, mengubah akun, syarat, atau bukti, mengisi alasan, lalu klik **Ajukan**. Jenis baru juga diajukan.
+2. Finance Controller membandingkan isi lama dan isi baru, lalu **Setujui** atau **Tolak** dengan alasan. Sampai disetujui, isi lama tetap dipakai. Perhatikan perubahan syarat "diketahui Procurement", karena mematikannya menghapus satu pemeriksaan.
+3. Mengganti nama dan menonaktifkan langsung berlaku. Mengaktifkan kembali perlu persetujuan.
+
+Kontrol: semua pelaku berbeda orang (OPS-SOD-09). Yang mengotorisasi tidak membuat pembayarannya (OPS-SOD-11). Pengaju jenis biaya tidak menyetujui sendiri (SOD-16). Tagihan hanya dapat dibayar dari voucher yang sudah diotorisasi (OPS-VAL-050). Referensi: FD-43, FD-44; SCR-66, SCR-67; FR-PU-021, FR-PU-031; DOC-24 WFT-08.
+
 ## 3. Panduan cepat per role
 
 | Role | Harian | Bulanan / periodik | SOP |
 |---|---|---|---|
 | **Accountant** | Buat dan submit jurnal; posting voucher APPROVED; periksa voucher REJECTED dan revisi | Akrual/penyesuaian H+1; review TB H+3; koreksi via reversal | SOP-05, 07, 08, 12, 16 |
 | **Accountant grup** (shared service, beberapa PT) | Ganti Company aktif sebelum membuat voucher; satu voucher per PT; transaksi lintas PT lewat jurnal antar-PT berpasangan; pakai template jurnal untuk transaksi rutin | Cocokkan saldo 1130 dan 2140 antar-PT sebelum tutup buku; review TB setiap PT | SOP-05, 12, 16, 26 |
-| **Approver / Finance Manager** | Proses Approval Inbox; beri alasan jelas saat reject | Selesaikan antrean H+2; review Laba Rugi dan Analisis Dimensi; distribusi laporan | SOP-06, 07, 12, 13 |
-| **Controller** | Pantau voucher tertunda menjelang tutup buku | Rekonsiliasi H+2; checklist H+4; tutup periode H+5; review audit; approve impor saldo awal | SOP-09, 10, 11, 15, 17, 20 |
-| **Finance Administrator** | Pantau Integration Monitor dan tangani pesan gagal | Pemeliharaan COA, Cost Center, dimensi, series, aturan approval; fiscal year baru tiap tahun | SOP-01–04, 09, 14 |
+| **Approver / Finance Manager** | Proses Approval Inbox; beri alasan jelas saat reject | Selesaikan antrean H+2; review Laba Rugi dan Analisis Dimensi; distribusi laporan | SOP-06, 07, 12, 13, 41 |
+| **Controller** | Pantau voucher tertunda menjelang tutup buku | Rekonsiliasi H+2; checklist H+4; tutup periode H+5; review audit; approve impor saldo awal; tutup tahun buku sekali setahun | SOP-09, 10, 11, 15, 17, 20, 40 |
+| **Finance Administrator** | Pantau Integration Monitor dan tangani pesan gagal | Pemeliharaan COA, Cost Center, dimensi, series, aturan approval; fiscal year baru tiap tahun | SOP-01–04, 09, 14, 41 |
 | **Auditor** | — | Review audit trail; uji drill-down laporan ke voucher | SOP-12, 13, 20 |
 | **Tenant Administrator** | Proses permintaan akses user dan akses dukungan | Review akses berkala | SOP-18, 19 |
 | **Treasury Grup** (tingkat Organisasi) | Pantau saldo project di rekening bersama (ACC-WARN-001/002); impor dan cocokkan rekening koran; minta Finance mencatat pemindahan dana antar-project bila perlu | Rekonsiliasi semua rekening PT dan tanda tangan H+1 s.d. H+3 (CL-07); jelaskan saldo project negatif (CL-08) | SOP-21, 22, 17 |
 | **Kepala BU / Finance Project** | Pantau laporan berjenjang node Anda dan peringatan saldo project | Review Neraca dan Laba Rugi node Anda dan turunannya setelah tutup buku; telusuri angka sampai jurnal | SOP-12, 13 |
 | **Finance Controller grup** | — | Setujui project dan PT baru; alokasi biaya bersama; perubahan struktur organisasi; review parameter grup | SOP-23, 24, 25 |
-| **Staf / Manajer Penjualan** | Buat dan submit Sales Order; Sales Manager memproses persetujuan harga/kredit | Tutup SO yang tidak akan dikirim; tinjau SO outstanding | SOP-28 |
-| **Staf / Manajer Purchasing** | Proses MR yang disetujui menjadi PO; Purchasing Manager menyetujui MR dan PO | Tinjau PO outstanding dan saldo diterima belum ditagih; tutup PO | SOP-29, 30 |
+| **Staf / Supervisor Lokasi (Sales Manager)** | Buat dan submit Sales Order; Supervisor Lokasi (Sales Manager) memproses persetujuan harga | Tutup SO yang tidak akan dikirim; tinjau SO outstanding | SOP-28 |
+| **Staf / Manajer Purchasing** | Proses MR yang disetujui menjadi PO; Purchasing Manager menyetujui MR dan PO | Tinjau PO outstanding dan saldo diterima belum ditagih; tutup PO | SOP-29, 30, 41 |
 | **Staf / Kepala Gudang** | Submit Delivery Note, Purchase Receipt dengan foto, Stock Entry; pantau kartu stok | Opname terjadwal; verifikasi hitung opname (disetujui Manager Accounting); pantau repost | SOP-28, 29, 31, 32 |
 | **Pengelola master data** | Tambah/ubah barang, pelanggan, pemasok, harga; tindak lanjuti duplikasi | Review master nonaktif dan pembatasan PT | SOP-27 |
 
@@ -1657,7 +2012,7 @@ gantt
 |---|---|
 | Akun grup / akun posting | Akun pengelompokan vs akun yang menerima transaksi |
 | Approval | Persetujuan voucher sebelum diposting |
-| Checklist tutup buku | Daftar pemeriksaan (CL-01–CL-12) sebelum periode ditutup |
+| Checklist tutup buku | Daftar pemeriksaan (CL-01–CL-13) sebelum periode ditutup |
 | Correlation ID | Kode pelacakan untuk melaporkan error ke Service Desk |
 | Cost Center | Pusat biaya/tanggung jawab untuk analisis internal |
 | Accounting Dimension | Label analisis tambahan (mis. Branch, Project) yang dipilih seperti tag |
@@ -1691,7 +2046,7 @@ gantt
 | Trial Balance | Daftar saldo semua akun; total debit = total kredit |
 | Aset diterima belum ditagih (2155) | Akun penampung saat barang aset tetap diterima sebelum faktur: D 1210 / K 2155; ditutup saat Purchase Invoice |
 | Barang diterima belum ditagih (2150) | Akun penampung saat barang stok atau non-stok diterima sebelum faktur pemasok: D 1150 atau beban / K 2150; ditutup saat Purchase Invoice |
-| Belanja langsung | Pengeluaran non-PO: barang kecil ≤ CFG-PU02, reimburse, petty cash, recurring/kontrak; dibayar kas kecil (1111), transfer (1112.nn), atau uang pribadi (2160), foto nota; barang diketahui Kepala Procurement, jenis biaya disetujui SPV lalu DBO; penggantian lewat Voucher Pengeluaran (SOP-30) |
+| Belanja langsung | Pengeluaran non-PO: barang kecil (di atas CFG-PU02 dengan alasan), reimburse, petty cash, recurring/kontrak; dibayar kas kecil (1111), transfer (1112.nn), atau uang pribadi (2160), foto nota; barang diketahui Kepala Procurement, jenis biaya disetujui SPV lalu DBO; penggantian lewat Voucher Pengeluaran (SOP-30) |
 | Delivery Note (DN) | Dokumen pengiriman barang ke pelanggan; mengurangi stok dan membukukan HPP (5120) |
 | Gudang (Warehouse) | Tempat penyimpanan milik satu PT, mis. `C1A-UTAMA`; boleh dipakai beberapa project yang ditugaskan ke PT tersebut |
 | HPP | Harga pokok penjualan; diakui saat barang dikirim (DN), bukan saat faktur |
@@ -1747,7 +2102,7 @@ Tidak. Sistem hanya mencatat satu posting.
 Round-off otomatis hanya untuk origin yang diizinkan di Initial Setup (default INTEGRATION dan SYSTEM). Jurnal manual harus diseimbangkan sendiri.
 
 **Bagaimana jurnal penutup akhir tahun?**
-Sistem membuat jurnalnya, lalu Controller memeriksa dan memposting (17 Des 2026, DOC-25 K12). Fitur ini belum tersedia; sampai ada, buat jurnal JOURNAL di periode terakhir tahun buku.
+Sistem menyusun jurnalnya, lalu Controller memeriksa dan memposting lewat SOP-40 (DOC-25 K12, K78). Fiturnya menyusul setelah go-live, sebelum Desember 2027. Selama tahun lalu belum ditutup, Neraca tetap seimbang karena labanya tampil di baris "Laba tahun lalu yang belum ditutup".
 
 **Saya Kepala BU. Kenapa angka PT C1b di laporan saya lebih kecil dari buku PT C1b?**
 PT C1b juga ikut project di BU lain. Laporan Anda hanya menghitung porsi PT C1b di project dalam BU Anda. Buku PT secara utuh dilihat Finance PT atau tingkat Organisasi.
@@ -1770,8 +2125,8 @@ Tidak. Voucher pasangan diposting otomatis dan tampil di buku PT lawan untuk dit
 **Kenapa jurnal dari Delivery Note atau Purchase Receipt tidak masuk Approval Inbox?**
 Persetujuan sudah terjadi di dokumen operasional (mis. persetujuan harga, MR, PO, opname). Voucher dari DN, PR, SI, PI, Stock Entry, dan Stock Reconciliation diposting otomatis. Payment Entry tetap mengikuti aturan approval (BR-OPS-012).
 
-**Kenapa belanja langsung Rp 600.000 saya ditolak?**
-Untuk barang/material, batas belanja langsung adalah CFG-PU02 (acuan Rp 500.000). Di atas batas itu, ajukan Material Request dan Purchase Order (SOP-29). Untuk jenis biaya (reimburse, petty cash, sewa/kontrak) tidak ada batas nominal; Rp 500.000 hanya estimasi (CFG-PU13).
+**Kenapa belanja langsung Rp 600.000 saya diminta alasan, atau ditolak?**
+Untuk barang/material, batas wajib PO adalah CFG-PU02 (acuan Rp 500.000). Bila barangnya sudah kamu bayar dengan kas kecil atau uang pribadi, isi alasannya lalu ajukan. Bila vendornya belum dibayar, ajukan Material Request dan Purchase Order dulu (SOP-29). Untuk jenis biaya (reimburse, petty cash, sewa/kontrak) tidak ada batas nominal; Rp 500.000 hanya estimasi (CFG-PU13).
 
 ## 6. Riwayat revisi dan persetujuan
 
@@ -1806,6 +2161,61 @@ Untuk barang/material, batas belanja langsung adalah CFG-PU02 (acuan Rp 500.000)
 | 0.11 | 17-12-2026 | CL-09–CL-12 peringatan; penutup tahun otomatis; SOP-22 (Finance), SOP-24 (persentase), SOP-29 (PR HO, perkiraan harga, pengecualian penawaran), SOP-34, SOP-35, SOP-36 (DOC-14 §3.70). | Functional Consultant |
 | 0.12 | 17-12-2026 | SOP-35: pembatalan dan pengembalian dana properti (PP 12/2021); SOP-24 total 100% dan tanggal berlaku; SOP-28 dan OPS-VAL-025 (DOC-14 §3.71). | Functional Consultant |
 | 0.12.1 | 17-12-2026 | SOP-28 dan SOP-35: uang muka lewat voucher jurnal saat go-live (DOC-14 §3.72). | Functional Consultant |
+| 0.13 | 25-12-2026 | SOP-35 ditulis ulang untuk modul penjualan unit properti; cara voucher jurnal menjadi cadangan (DOC-25 K30; DOC-14 §3.82). | Functional Consultant |
+| 0.13.1 | 25-12-2026 | SOP-35: baris "KPR ditolak bank" dihapus karena penjualan unit tidak memakai KPR (DOC-25 K19; DOC-14 §3.83). | Functional Consultant |
+| 0.13.2 | 26-12-2026 | SOP-28: Supervisor Lokasi dan DBO. SOP-35: penyetuju diskon dan pembatalan (DOC-25 K31–K33; DOC-14 §3.84). | Functional Consultant |
+| 0.13.3 | 26-12-2026 | SOP-28 dipakai setelah go-live (DOC-25 K35; DOC-14 §3.85). | Functional Consultant |
+| 0.13.4 | 26-12-2026 | SOP-35: prasyarat persetujuan proyek dan harga terendah; pelaksananya Finance proyek (DOC-25 K36; DOC-14 §3.86). | Functional Consultant |
+| 0.13.5 | 27-12-2026 | SOP-35: pilihan cara bayar dan pengecekan bukti bayar ke bank; SOP-21: frekuensi impor (DOC-25 K37, K38; DOC-14 §3.87). | Functional Consultant |
+| 0.13.6 | 27-12-2026 | SOP-35: cara mengubah harga setelah proyek disetujui (DOC-25 K39; DOC-14 §3.88). | Functional Consultant |
+| 0.13.7 | 28-12-2026 | SOP-29 langkah 6 (unit saat terima hanya rencana), SOP-31 langkah 3a, CL-13 (DOC-25 K44; DOC-14 §3.94). | Functional Consultant |
+| 0.13.8 | 28-12-2026 | SOP-09 langkah 8: biaya awal unit yang sedang dibangun (DOC-25 K46; DOC-14 §3.96). | Functional Consultant |
+| 0.13.9 | 28-12-2026 | SOP-29 langkah 1: kategori pekerjaan (DOC-25 K47; DOC-14 §3.97). | Functional Consultant |
+| 0.13.10 | 28-12-2026 | SOP-34: potongan PPh kontraktor (DOC-25 K48; DOC-14 §3.98). | Functional Consultant |
+| 0.13.11 | 28-12-2026 | SOP-09: saldo awal rinci per pihak (DOC-25 K49; DOC-14 §3.99). | Functional Consultant |
+| 0.13.12 | 28-12-2026 | SOP-06 langkah 5: penyetuju berhalangan (DOC-25 K50; DOC-14 §3.100). | Functional Consultant |
+| 0.13.13 | 28-12-2026 | Prasyarat SOP hak akses: akun login aplikasi (DOC-25 K51; DOC-14 §3.101). | Functional Consultant |
+| 0.13.14 | 28-12-2026 | SOP-35: menu layar penjualan unit (DOC-25 K53; DOC-14 §3.103). | Functional Consultant |
+| 0.13.15 | 28-12-2026 | SOP-35: enam keadaan pembayaran (DOC-25 K54; DOC-14 §3.104). | Functional Consultant |
+| 0.13.16 | 28-12-2026 | SOP-35: penyetuju harga di bawah HPP anggaran (DOC-25 K55; DOC-14 §3.105). | Functional Consultant |
+| 0.13.17 | 29-12-2026 | SOP-35: cara mengisi HPP anggaran dan penyetuju harga di bawahnya (DOC-25 K56; DOC-14 §3.106). | Functional Consultant |
+| 0.13.18 | 29-12-2026 | SOP-30: rujukan Voucher Pengeluaran dibetulkan ke FR-PU-021 (DOC-14 §3.107). | Functional Consultant |
+| 0.13.19 | 29-12-2026 | SOP-09: impor tambahan dan pembatalan impor saldo awal (DOC-25 K57; DOC-14 §3.108). | Functional Consultant |
+| 0.13.20 | 29-12-2026 | SOP-21: file tumpang tindih, baris mirip, celah tanggal, dan pembatalan impor (DOC-25 K58; DOC-14 §3.109). | Functional Consultant |
+| 0.13.21 | 29-12-2026 | SOP-21: mencocokkan satu mutasi dengan beberapa jurnal; SOP-27: file master yang sama (DOC-25 K59, K60; DOC-14 §3.111). | Functional Consultant |
+| 0.13.22 | 29-12-2026 | SOP-09: faktur lama yang dicicil (DOC-25 K63; DOC-14 §3.116). | Functional Consultant |
+| 0.13.23 | 29-12-2026 | SOP-09: kelebihan bayar pelanggan, contoh akun bank dibetulkan (DOC-25 K64; DOC-14 §3.117). | Functional Consultant |
+| 0.13.24 | 29-12-2026 | SOP-09: tanggal saldo awal 31 Maret 2027 dan pemuatan dua tahap (DOC-25 K65; DOC-14 §3.121). | Functional Consultant |
+| 0.13.25 | 29-12-2026 | SOP-30 langkah 8: tagihan kontraktor selama SPK belum di sistem (DOC-25 K66; DOC-14 §3.122). | Functional Consultant |
+| 0.13.26 | 29-12-2026 | SOP-34 langkah 4 dan SOP-35 pembatalan: persetujuan Finance Controller mulai Rp 50 juta (DOC-25 K67; DOC-14 §3.123). | Functional Consultant |
+| 0.13.27 | 29-12-2026 | SOP-10: pantau omzet per PT setiap bulan; SOP-23: status PKP (DOC-25 K68; DOC-14 §3.124). | Functional Consultant |
+| 0.13.28 | 29-12-2026 | SOP-35: PPN saat uang pembeli diterima dan saat batal (DOC-25 K71; DOC-14 §3.127). | Functional Consultant |
+| 0.13.29 | 29-12-2026 | SOP-38 baru: mengisi RAB dan nilai SPK; SOP-30 langkah 8 (DOC-25 K72; DOC-14 §3.128). | Functional Consultant |
+| 0.13.30 | 29-12-2026 | SOP-39 baru: mengubah alur persetujuan; SOP-04 tinggal tipe voucher dan series (DOC-25 K73; DOC-14 §3.129). | Functional Consultant |
+| 0.13.31 | 30-12-2026 | SOP-27 langkah C: mengubah pengaturan operasional (DOC-25 K74; DOC-14 §3.130). | Functional Consultant |
+| 0.13.32 | 30-12-2026 | SOP-27 langkah D: mengubah tarif pajak; SOP-29 langkah 8–9 dan SOP-30: PPN pembelian; isi HPP anggaran (DOC-25 K75; DOC-14 §3.131). | Functional Consultant |
+| 0.13.33 | 30-12-2026 | SOP-27 langkah C: DBO mengubah pengaturan properti; pintasan pengaturan di daftar menu (DOC-25 K76; DOC-14 §3.132). | Functional Consultant |
+| 0.13.34 | 30-12-2026 | §1.1, SOP-18, SOP-28, SOP-32, SOP-38: role DBO `BU_APPROVER`; opname di atas batas disetujui Controller (DOC-25 K77; DOC-14 §3.133). | Functional Consultant |
+| 0.13.35 | 30-12-2026 | SOP-40 baru: tutup tahun buku; SOP-10 dan tanya jawab jurnal penutup; ACC-VAL-049 (DOC-25 K78; DOC-14 §3.134). | Functional Consultant |
+| 0.13.36 | 30-12-2026 | SOP-12: membaca laporan Arus Kas; ACC-WARN-004 dan ACC-WARN-005 (DOC-25 K79; DOC-14 §3.135). | Functional Consultant |
+| 0.13.37 | 30-12-2026 | SOP-35: menerima uang tunai, masa keep dan booking, dan batas pengembalian dari pengaturan (DOC-25 K80; DOC-14 §3.136). | Functional Consultant |
+| 0.13.38 | 30-12-2026 | SOP-09: pekerjaan kontraktor yang belum ditagih; SOP-30 langkah 8: tagihan pertama setelah go-live (DOC-25 K81; DOC-14 §3.137). | Functional Consultant |
+| 0.13.39 | 31-12-2026 | SOP-35: harga di bawah HPP anggaran ditolak sistem (DOC-25 K82; DOC-14 §3.138). | Functional Consultant |
+| 0.13.40 | 31-12-2026 | SOP-35: unit tanpa HPP anggaran belum dapat dijual (DOC-25 K83; DOC-14 §3.139). | Functional Consultant |
+| 0.13.41 | 31-12-2026 | SOP-18: login dua langkah dan reset perangkat; SOP-29: nomor faktur mirip; SOP-30: baris potongan tagihan kontraktor; SOP-35: umur tagihan unit tiap minggu (DOC-25 K84; DOC-14 §3.140). | Functional Consultant |
+| 0.13.42 | 31-12-2026 | SOP-30: langkah alasan untuk barang di atas batas PO, dan laporan bulanan; FAQ (DOC-25 K85; DOC-14 §3.142). | Functional Consultant |
+| 0.13.43 | 31-12-2026 | SOP-35: ganti nama pembeli dan pindah unit; SOP-27: P-12 tidak lagi diubah DBO (DOC-25 K86; DOC-14 §3.143). | Functional Consultant |
+| 0.13.44 | 31-12-2026 | SOP-18: menunjuk pengganti DBO; SOP-06 langkah 5 (DOC-25 K87; DOC-14 §3.144). | Functional Consultant |
+| 0.13.45 | 31-12-2026 | SOP-35: pembeli menunggak sampai batal (DOC-25 K88; DOC-14 §3.145). | Functional Consultant |
+| 0.13.46 | 31-12-2026 | SOP-35: titik impas, format hitungan harga, dan waktu meninjau ulang (DOC-25 K89; DOC-14 §3.146). | Functional Consultant |
+| 0.13.47 | 31-12-2026 | SOP-04, 09, 29, 30, 35, 38: nomor PO, batas 7 April, pemeriksaan SPK, perpanjangan, PPN rumah 2027, dan keluhan pembeli (DOC-25 K90; DOC-14 §3.147). | Functional Consultant |
+| 0.13.48 | 31-12-2026 | SOP-10 (dua angka omzet), SOP-34 (pembulatan PPh), SOP-35 (batas 80%, daftar periksa, batal unit selain rumah) (DOC-25 K91; DOC-14 §3.148). | Functional Consultant |
+| 0.13.49 | 31-12-2026 | SOP-21 (tombol "Anggap sama semua", bersyarat) dan SOP-38 (SPK dengan harga bersih) (DOC-25 K92; DOC-14 §3.149). | Functional Consultant |
+| 0.13.50 | 31-12-2026 | SOP-01 bagian B langkah 4 dan SOP-27 Langkah C butir 7: parameter grup dan kebijakan PT disetujui orang kedua (DOC-25 K93; DOC-14 §3.150). | Functional Consultant |
+| 0.13.51 | 31-12-2026 | SOP-35: denda telat mengembalikan uang pembeli, dan faktur pajak per pembayaran untuk PPN ditanggung pemerintah (DOC-25 K95; DOC-14 §3.152). | Functional Consultant |
+| 0.13.52 | 31-12-2026 | SOP-41 baru: Voucher Pengeluaran dan jenis biaya; SOP-29 langkah 10, SOP-30, SOP-34, dan SOP-27 merujuk ke sana; §1.1, §1.3, §3 (DOC-25 K96; DOC-14 §3.153). | Functional Consultant |
+| 0.13.53 | 31-12-2026 | SOP-09: langkah 8 (unit dan pembeli berjalan), langkah 12, dan dua pesan baru; SOP-35: pembeli lama yang masih booking (DOC-25 K97; DOC-14 §3.154). | Functional Consultant |
+| 0.13.54 | 31-12-2026 | Login dua langkah tidak lagi menunggu jawaban; koreksi dokumen yang sudah diajukan (DOC-25 K98; DOC-14 §3.155). | Functional Consultant |
 
 | Peran | Nama | Status | Tanggal |
 |---|---|---|---|

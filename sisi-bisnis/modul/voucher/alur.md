@@ -4,7 +4,7 @@ Voucher adalah catatan transaksi yang masuk ke pembukuan. Modul ini mengurus per
 
 | | |
 |---|---|
-| Dipakai oleh | Accountant (membuat, mengajukan, memposting), penyetuju yang ditunjuk, misalnya DBO (Director Business Operation), dan Finance Administrator (mengatur aturan persetujuan). Controller dan auditor bisa melihat |
+| Dipakai oleh | Accountant (membuat, mengajukan, memposting), penyetuju yaitu Finance Manager, dan Finance Controller untuk nilai mulai Rp 50.000.000. Finance Administrator mengatur alur persetujuan dan Finance Controller menyetujui perubahannya. Auditor bisa melihat |
 | Kapan | Setiap ada transaksi yang dijurnal manual, ada transaksi dengan PT lain, atau ada jurnal yang perlu dikoreksi |
 | File lain | [aturan.md](aturan.md) · [keputusan.md](keputusan.md) |
 
@@ -25,7 +25,7 @@ flowchart TD
     G -->|Tidak| I["Selesai"]
 ```
 
-Bila nilainya memerlukan dua tingkat persetujuan, kedua penyetuju harus orang yang berbeda. Bila voucher menyangkut PT lain, sistem langsung membuat jurnal pasangannya di PT lawan saat voucher diposting. Voucher yang gagal diposting setelah disetujui diusulkan dikembalikan oleh penyetujunya. Lihat [keputusan.md](keputusan.md#dipakai-sebagai-usulan).
+Voucher mulai Rp 50.000.000 perlu dua persetujuan: Finance, lalu Finance Controller. Keduanya harus orang yang berbeda (DOC-25 K67). Bila voucher menyangkut PT lain, sistem langsung membuat jurnal pasangannya di PT lawan saat voucher diposting. Voucher yang gagal diposting setelah disetujui diusulkan dikembalikan oleh penyetujunya. Lihat [keputusan.md](keputusan.md#dipakai-sebagai-usulan).
 
 ## Membuat dan mengajukan jurnal umum
 
@@ -41,10 +41,12 @@ _SOP-05_
 
 **Contoh:** pembayaran sewa kantor November 2026 sebesar 15.000.000.
 
-| Baris | Akun | Cost Center | Branch | Project | Debit | Kredit |
-|---|---|---|---|---|---|---|
-| 1 | 5120 Beban Sewa | CC-FIN | BR-JKT | PRJ-001 | 15.000.000 | |
-| 2 | 1120 Bank | | BR-JKT | PRJ-001 | | 15.000.000 |
+| Baris | Akun | Cost Center | Project | Debit | Kredit |
+|---|---|---|---|---|---|
+| 1 | 5120 Beban Sewa | CC-FIN | PRJ-001 | 15.000.000 | |
+| 2 | 1120 Bank | | PRJ-001 | | 15.000.000 |
+
+Tidak ada kolom cabang. Bila biayanya milik satu cabang, pilih sub-project cabang itu di kolom Project (DOC-25 K27).
 
 **Langkah**
 
@@ -77,6 +79,7 @@ _SOP-05_
 | ACC-VAL-010 / 011 / 012 | Isi dimensi wajib atau pilih nilai lain yang diizinkan untuk akun tersebut. |
 | ACC-VAL-030 | Belum ada aturan approval. Hubungi Finance Administrator. |
 | ACC-VAL-032 | Company belum aktif. Hubungi Finance Administrator. |
+| ACC-VAL-044 | Ada baris untuk project di luar project yang Anda pegang (CFG-P08 = Ya, DOC-25 K26, **Usulan**). Pilih project yang Anda pegang, atau minta Finance pemegang project itu atau Finance HO yang mencatatnya. |
 
 ## Menyetujui atau menolak voucher
 
@@ -96,7 +99,7 @@ _SOP-06_
 2. Klik voucher untuk membuka detail. Periksa header, baris, Cost Center, dimensi, lampiran, dan komentar.
 3. Bila sesuai, klik **Approve**.
 4. Bila tidak sesuai, klik **Reject**, isi **alasan** (wajib) yang jelas agar pembuat dapat memperbaiki, lalu konfirmasi.
-5. Fitur **Delegasi** belum tersedia saat go-live; direncanakan fase P1 (CFG-H06 = Tidak, ditetapkan 7 Des 2026).
+5. Fitur **Delegasi** belum tersedia saat go-live; direncanakan fase P1 (CFG-H06 = Tidak, ditetapkan 7 Des 2026). Bila penyetuju, misalnya DBO, berhalangan, minta Tenant Administrator memberi hak sementara ke pengganti dengan tanggal berakhir. Pengajuan milik pengganti sendiri tetap menunggu DBO tetap (DOC-25 K50, K87).
 
 | Item | Isi |
 |---|---|
@@ -257,11 +260,44 @@ _SOP-26_
 | ACC-VAL-033 di sisi pasangan | Project belum ditugaskan ke PT lawan. Hubungi Finance Controller grup (SOP-23). |
 | Periode PT lawan tertutup | Posting ditolak. Minta Controller PT lawan atau pilih tanggal di periode OPEN. |
 
+## Mengubah alur persetujuan
+
+_SOP-39_
+
+Berlaku untuk semua dokumen yang memerlukan persetujuan, bukan hanya voucher. Menurut usulan K73, layarnya dikerjakan 22–26 Februari 2027.
+
+> Rancangan 29 Des 2026 (DOC-25 K73). Jadwalnya mengikuti usulan yang diputuskan tim proyek (K98). Sampai layarnya ada, perubahan dikerjakan developer berdasarkan persetujuan tertulis Finance Controller.
+
+| Item | Isi |
+|---|---|
+| Tujuan | Penyetuju dan batas nilai tiap dokumen selalu sesuai kewenangan yang berlaku. |
+| Pelaksana | Finance Administrator (menyusun dan mengajukan); Finance Controller (menyetujui) |
+| Pemicu | Batas nilai berubah, jabatan penyetuju berubah, atau ada langkah baru. |
+| Prasyarat | Perubahannya sudah disepakati pemilik prosesnya. |
+| Menu | Settings → Workflow (SCR-59) |
+
+**A. Mengubah alur (Finance Administrator)**
+
+1. Buka **Alur Persetujuan**, pilih jenis dokumen, lalu klik **Buat versi baru**.
+2. Ubah batas nilai di langkahnya. Bila hanya satu PT yang berbeda, isi nilai PT itu di langkah yang sama.
+3. Bila perlu, tambah atau hapus langkah. Langkah bergembok tidak dapat dihapus.
+4. Isi alasan perubahan, lalu klik **Periksa**. Kesalahan harus diperbaiki; peringatan dibaca dan ditindaklanjuti.
+5. Klik **Ajukan**. Versi lama tetap berlaku sampai versi baru disetujui.
+
+**B. Menyetujui (Finance Controller)**
+
+1. Buka versi yang diajukan dan baca bagian **Yang berubah** beserta alasannya.
+2. Klik **Setujui**, atau **Kembalikan** dengan alasan.
+
+**C. Penyetuju berhalangan.** Jangan mengubah alurnya. Tenant Administrator memberi hak sementara ke pengganti dengan tanggal berakhir (SOP-18).
+
+Kontrol: pengaju tidak dapat menyetujui perubahannya sendiri (SOD-15). Dokumen yang sudah diajukan tetap memakai batas lama. Referensi: FD-49; SCR-59; DOC-24 FR-WF-027–029, WF-VAL-012–014.
+
 ## Yang tidak diurus modul ini
 
 | Hal | Modul |
 |---|---|
-| Daftar akun, Cost Center, cabang, jenis voucher, dan format nomor | [Akun, Cost Center, dimensi, dan penomoran](../akun-dimensi/alur.md) |
+| Daftar akun, Cost Center, jenis voucher, dan format nomor | [Akun, Cost Center, dimensi, dan penomoran](../akun-dimensi/alur.md) |
 | Faktur, Payment Entry, piutang, dan utang | [Faktur dan pembayaran](../faktur-pembayaran/alur.md) |
 | SPK, Voucher Pengeluaran, dan pengeluaran tanpa PO | [SPK dan Voucher Pengeluaran](../spk-pengeluaran/alur.md) |
 | Jurnal yang terbentuk otomatis dari dokumen gudang, pembelian, dan penjualan | [Integrasi dan rekonsiliasi transaksi](../integrasi/alur.md) |
@@ -270,4 +306,4 @@ _SOP-26_
 
 ## Sumber
 
-[DOC-11](../../panduan/SOP-dan-Panduan-Pengguna_DOC-11.md) SOP-05, SOP-06, SOP-07, SOP-08, SOP-24, SOP-26. Rancangan layarnya ada di [spesifikasi teknis](https://github.com/itdepartementisykariman/Alirgo/blob/functional-architectures/sisi-teknis/modul/voucher/spec.md).
+[DOC-11](../../panduan/SOP-dan-Panduan-Pengguna_DOC-11.md) SOP-05, SOP-06, SOP-07, SOP-08, SOP-24, SOP-26, SOP-39. Rancangan layarnya ada di [spesifikasi teknis](https://github.com/itdepartementisykariman/Alirgo/blob/functional-architectures/sisi-teknis/modul/voucher/spec.md).

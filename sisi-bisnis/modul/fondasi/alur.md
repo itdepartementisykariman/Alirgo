@@ -39,11 +39,13 @@ Setup bisa disimpan dulu dan dilanjutkan nanti. Setelah ada transaksi pertama ya
 
 Menu: **Settings → Company**
 
-1. Klik **Baru**. Isi kode, nama legal, singkatan, dan mata uang.
+1. Klik **Baru**. Isi kode, nama legal, singkatan, dan mata uang. Isi juga apakah PT sudah berstatus PKP dan sejak kapan. Pajak keluaran (PPN) hanya dicatat bila PT sudah PKP pada tanggal transaksi (DOC-25 K68).
 2. Isi akun dan Cost Center untuk selisih pembulatan.
-3. Pilih kebijakan PT: persetujuan sendiri, tanggal mundur, dan urutan tutup buku.
+3. Periksa kebijakan PT: persetujuan untuk jenis voucher baru, tanggal mundur, urutan tutup buku, dan batas selisih pelunasan (boleh kosong). Nilainya mengikuti grup. Bila perlu berbeda, isi alasannya lalu klik **Ajukan**. Nilai baru berlaku setelah disetujui Finance Controller (DOC-25 K93).
 4. Klik **Simpan**. PT berstatus draft dan belum bisa dipakai transaksi.
 5. Setelah tahun buku, akun, dan nomor voucher siap, klik **Aktifkan**. Bila ada yang kurang, sistem menampilkan daftarnya.
+
+Menyetujui voucher sendiri selalu dilarang, jadi tidak ada pilihannya di layar ini (DOC-25 K73).
 
 ## 3. Membuka tahun buku
 
@@ -58,10 +60,25 @@ Menu: **Administration → Users & Roles**
 
 | Kejadian | Yang dilakukan |
 |---|---|
-| Karyawan masuk atau pindah | Atasan menyetujui permintaan akses. Tenant Administrator menambah role dan memilih PT-nya |
+| Karyawan masuk atau pindah | Atasan menyetujui permintaan akses. Tenant Administrator menambah role dan memilih PT-nya. Sistem hanya menampilkan pilihan yang diizinkan untuk role itu; role DBO, misalnya, hanya bisa untuk BU atau project (DOC-25 K77). Untuk staf Finance yang hanya memegang BU atau project tertentu, pilih juga BU atau project-nya; transaksinya dibatasi ke project itu (CFG-P08, DOC-25 K26, rincian **Usulan**) |
 | Akses sementara | Isi tanggal berlaku sampai |
+| DBO berhalangan | Ikuti [Pengganti DBO](#pengganti-dbo) |
+| Login pertama role keuangan dan admin | Daftarkan aplikasi autentikator di HP, lalu simpan kode cadangannya (DOC-25 K84) |
+| HP hilang | Satu admin mengajukan reset setelah memastikan identitas pengguna, dan orang lain menyetujuinya. Semua sesi pengguna itu dihentikan, lalu ia mendaftarkan HP barunya |
 | Karyawan keluar | Nonaktifkan role-nya. Akses hilang pada aksi berikutnya, tanpa menunggu user keluar dari sistem |
 | Review per kuartal | Ekspor laporan **Hak akses per user**, minta pemilik proses mengonfirmasi, cabut yang tidak perlu, simpan buktinya |
+
+### Pengganti DBO
+
+Dipakai saat DBO cuti atau sakit (DOC-25 K87).
+
+1. DBO menentukan penggantinya sebelum cuti, satu orang per lokasi. Dahulukan DBO lokasi lain, lalu DBO Muda, dan terakhir Supervisor. Sebaiknya bukan Finance proyek atau admin lokasi itu.
+2. Tenant Administrator memberi role **DBO** untuk project itu, mengisi **Menggantikan**, lalu mengisi tanggal mulai dan berakhir. Tanpa tanggal berakhir, sistem menolak.
+3. Jangan mencabut hak DBO tetap. Ia masih bisa memutuskan dari jauh, dan pengajuan milik penggantinya menunggu dia.
+4. Bila DBO tetap tidak bisa dihubungi, beri hak sementara ke DBO lain untuk memutuskan pengajuan milik pengganti.
+5. Persetujuan proyek, RAB, dan harga terendah sebaiknya menunggu bila DBO kembali dalam 5 hari kerja. Sistem tidak menahannya.
+
+Bila penggantinya Supervisor, biaya non-PO yang sudah ia setujui sebagai Supervisor tidak bisa ia setujui lagi sebagai pengganti. Biaya itu menunggu DBO tetap.
 
 ## Yang tidak diurus modul ini
 

@@ -14,6 +14,11 @@
 | Barang pindah antar-project dalam satu PT dicatat lewat rekening antar-project | Pembukuan tiap project tetap seimbang | BR-OPS-018 |
 | Transaksi bertanggal mundur lebih dari 7 hari hanya bisa dilakukan Kepala Gudang | Nilai stok yang sudah dilaporkan tidak mudah berubah | CFG-ST07, BR-OPS-021 |
 | Catatan stok tidak pernah dihapus. Kesalahan dibatalkan dengan catatan balik | Bisa diperiksa auditor | BR-OPS-013 |
+| Biaya bahan tiap unit dihitung dari bahan yang dipakai dan sudah dibagi, bukan dari barang yang datang | Bahan yang masih di gudang belum menjadi biaya unit | FR-ST-016, BR-OPS-034 |
+| Salah unit dibetulkan di pembagiannya dengan alasan. Stok dan jurnal tidak berubah | Riwayatnya tersimpan dan dokumen stok tetap utuh | FR-ST-016, DR-OPS-049 |
+| Semua bahan bangunan didaftarkan sebagai barang stok | Barang non-stok langsung menjadi beban saat diterima, sehingga tidak pernah terbagi ke unit | BR-OPS-034 |
+| Biaya membangun unit yang akan dijual dicatat sebagai persediaan, bukan beban. Diputuskan tim proyek, terbuka untuk koreksi Accounting | Biayanya baru menjadi HPP saat unitnya menjadi pendapatan | BR-OPS-035, DOC-25 K45, K98 |
+| Selisih opname tetap menjadi beban (5230) dan tidak dibagi ke unit | Barang hilang bukan biaya membangun rumah | BR-OPS-034 |
 
 ## Nilai yang perlu ditetapkan
 
@@ -28,7 +33,10 @@
 | CFG-ST05 | Frekuensi opname dan pembekuan transaksi saat opname | Frekuensi per gudang; pembekuan Ya / Tidak per opname | Pembekuan dapat diaktifkan per opname (P1, FR-ST-010); frekuensi opname — **Perlu konfirmasi** (tidak ada nilai usulan) | Perlu konfirmasi | Kepala Gudang + Controller |
 | CFG-ST06 | Lacak batch dan serial | Batch Ya / Tidak; serial Ya / Tidak; kedaluwarsa Blokir / Peringatan | Batch mulai P1, serial P2, baris per serial (OQ-OPS-03, QD-OPS-09) — **Ditetapkan (7 Des 2026, penerapan usulan)**; batch kedaluwarsa memblokir pengeluaran | Ditetapkan 7 Des 2026 | Kepala Gudang |
 | CFG-ST07 | Batas hari transaksi stok mundur tanggal tanpa `stock.backdate` | Hari | 7 hari; pemegang `stock.backdate` = `STOCK_MANAGER` — **Ditetapkan (7 Des 2026, penerapan usulan)** (OQ-OPS-22) | Ditetapkan 7 Des 2026 | Finance Controller |
-| CFG-ST08 | Ambang nilai selisih opname yang butuh persetujuan `APPROVER` tambahan | Nominal (Rp) dan/atau % | Wadah parameter, boleh kosong. Penyetuju opname tingkat pertama = **Manager Accounting** (diputuskan 16 Des 2026, DOC-25 §5 A10); ambang ini untuk eskalasi ke Controller/Direksi; nilai diisi user (17 Des 2026, DOC-25 K17) | Ditetapkan 17 Des 2026 | Controller |
+| CFG-ST08 | Ambang nilai selisih opname yang butuh persetujuan tambahan `CONTROLLER` | Nominal (Rp) dan/atau % | Wadah parameter, boleh kosong. Penyetuju opname tingkat pertama = **Manager Accounting** (diputuskan 16 Des 2026, DOC-25 §5 A10); ambang ini untuk eskalasi ke Finance Controller (DOC-25 K77). Cukup Finance Controller, tanpa Direksi: diputuskan tim proyek 31 Des 2026 (DOC-25 K98), terbuka untuk koreksi. Nilainya diisi setelah opname pertama. Diubah di SCR-59 (DOC-25 K73) | Sebagian ditetapkan | Controller |
+| CFG-I15 | CL-13 Tidak ada pemakaian bahan bangunan yang belum dibagi ke unit atau Kawasan | Aktif, otomatis, blocking / non-blocking | Aktif di PT properti, **tidak blocking (peringatan)** — Ditetapkan 28 Des 2026 (DOC-25 K44) | Ditetapkan 28 Des 2026 | Controller |
+
+Untuk CFG-ST08, yang sudah diputuskan adalah penyetujunya. Angkanya dikosongkan dulu dan diisi setelah opname pertama (diputuskan tim proyek 31 Des 2026, terbuka untuk koreksi). CFG-ST02, CFG-ST04, dan CFG-ST07 diubah di [pengaturan operasional](../master-data/aturan.md) dan perlu persetujuan Finance Controller. CFG-ST05 dan CFG-ST06 menyusul setelah go-live.
 
 ## Pemisahan tugas
 

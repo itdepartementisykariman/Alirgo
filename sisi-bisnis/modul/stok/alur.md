@@ -1,10 +1,10 @@
 # Stok, opname, dan valuasi (M13, M16): alur
 
-Modul ini mencatat setiap barang yang masuk, keluar, dan berpindah, beserta nilainya. Setiap mutasi langsung masuk pembukuan, sehingga nilai stok di gudang selalu sama dengan nilai persediaan di neraca. Secara berkala petugas menghitung barang fisik (opname), dan selisihnya dibukukan setelah disetujui.
+Modul ini mencatat setiap barang yang masuk, keluar, dan berpindah, beserta nilainya. Setiap mutasi langsung masuk pembukuan, sehingga nilai stok di gudang selalu sama dengan nilai persediaan di neraca. Di project properti, bahan yang dipakai dibagi ke unit rumah, sehingga biaya membangun tiap unit terlihat. Secara berkala petugas menghitung barang fisik (opname), dan selisihnya dibukukan setelah disetujui.
 
 | | |
 |---|---|
-| Dipakai oleh | Petugas gudang (`STOCK_USER`), Kepala Gudang (`STOCK_MANAGER`), Manager Accounting (`ACCOUNTING_MANAGER`), dan Controller (`CONTROLLER`) |
+| Dipakai oleh | Petugas gudang (`STOCK_USER`), Kepala Gudang (`STOCK_MANAGER`), Admin Logistik (`LOGISTICS_ADMIN`, membagi bahan ke unit), Manager Accounting (`ACCOUNTING_MANAGER`), dan Finance Controller (`CONTROLLER`) |
 | Kapan | Setiap ada barang bergerak di luar pembelian dan penjualan, setiap jadwal opname, saat saldo awal dimasukkan, dan setiap tutup bulan |
 | File lain | [aturan.md](aturan.md) · [keputusan.md](keputusan.md) |
 
@@ -21,12 +21,29 @@ flowchart TD
     D -->|Benar| E["Manager Accounting<br/>Setujui"]
     E -->|Ditolak| C
     E -->|Disetujui| F{"Selisih di atas<br/>ambang?"}
-    F -->|Ya| G["Controller atau Direksi<br/>Setujui"]
+    F -->|Ya| G["Finance Controller<br/>Setujui"]
     F -->|Tidak| H["Sistem<br/>Sesuaikan stok dan<br/>catat selisih di pembukuan"]
     G --> H
 ```
 
-Nilai ambang diisi user (17 Des 2026). Selama kosong, persetujuan Manager Accounting sudah cukup. Penerimaan lain, pemakaian, dan transfer dalam satu PT langsung dicatat petugas gudang tanpa langkah persetujuan. Transfer antar-PT dicatat Kepala Gudang.
+Nilai ambang dikosongkan dulu dan diisi setelah opname pertama (31 Des 2026). Selama kosong, persetujuan Manager Accounting sudah cukup. Penerimaan lain, pemakaian, dan transfer dalam satu PT langsung dicatat petugas gudang tanpa langkah persetujuan. Transfer antar-PT dicatat Kepala Gudang.
+
+Alur bahan bangunan ke unit, di project properti:
+
+```mermaid
+flowchart TD
+    A["Barang datang<br/>Unit yang diisi baru rencana"] --> B["Petugas gudang<br/>Catat pemakaian bahan"]
+    B --> C["Sistem<br/>Kurangi stok, catat biaya di<br/>persediaan bahan proyek (1461)"]
+    C --> D["Admin Logistik<br/>Bagi jumlahnya ke unit atau Kawasan"]
+    D --> E{"Semua sudah<br/>dibagi?"}
+    E -->|Belum| F["Peringatan saat tutup buku,<br/>tidak menahan"]
+    E -->|Sudah| G["Biaya bahan tiap unit lengkap"]
+    F --> D
+```
+
+**Contoh.** Semen 100 sak @ Rp 60.000 dipakai, 60 sak untuk unit A1 dan 40 sak untuk A2. Biaya A1 bertambah Rp 3.600.000 dan A2 Rp 2.400.000. Bila salah unit, yang dibetulkan pembagiannya, bukan catatan stoknya. **Kawasan** berarti jalan, saluran, pagar, dan taman yang dipakai bersama.
+
+Stok gym belum masuk modul ini. Sampai ringkasan kasir harian siap, stok gym tetap dicatat di sistem GFC (28 Des 2026).
 
 ## Penerimaan dan mutasi stok
 
@@ -45,6 +62,7 @@ _SOP-31_
 1. Pilih Company, buka **Stock Entry → Baru**, pilih **Jenis mutasi**.
 2. **Penerimaan lain** (hibah, temuan): isi gudang tujuan, barang, qty, rate, dan alasan. Jurnal D 1150 / K akun lawan jenis mutasi (default 5230).
 3. **Pemakaian**: isi gudang asal, project pemakai, barang, qty. Nilai memakai rate rata-rata bergerak; jurnal D beban dari Item Default (mis. 5210) / K 1150. Contoh: 5 BTL pembersih @ Rp 12.000 di Project A1 (GYM) → Rp 60.000. Barang pinjaman yang rusak di `A1-PINJAMAN` dicatat dengan cara yang sama, alasan "Rusak".
+   3a. **Bagi ke unit** (project properti, Admin Logistik): buka baris pemakaian, klik **Bagi ke unit**, isi qty per unit atau pilih **Kawasan** untuk jalan, saluran, dan fasilitas bersama. Contoh: semen 100 sak dibagi 60 ke A1 dan 40 ke A2. Untuk pasir dan bahan curah, isi taksiran. Boleh menyusul, tetapi selesaikan sebelum tutup buku (CL-13). Salah unit: ubah pembagiannya dan isi alasan, jangan membatalkan dokumen stok (DOC-25 K44).
 4. **Transfer gudang, project sama** (mis. `C1A-UTAMA` → `C1A-KANTIN`): hanya buku stok; jurnal dibentuk hanya bila akun persediaan kedua gudang berbeda.
 5. **Transfer project dalam PT** (gudang sama atau berbeda): isi project asal dan tujuan. Jurnal project asal D 1190 / K 1150, project tujuan D 1150 / K 1190, sehingga seimbang per project.
 6. **Transfer antar-PT** (P1, Kepala Gudang): isi PT tujuan, gudang tujuan (mis. `C1B-UTAMA`), dan project tujuan. Saat submit, sistem membentuk pasangan pengiriman di PT asal dan penerimaan di PT tujuan senilai harga pokok: PT asal D 1130 / K 1150, PT tujuan D 1150 / K 2140. Pasangan diposting otomatis tanpa persetujuan PT tujuan dan tampil di buku PT tujuan (D-ORG-18).
@@ -74,7 +92,7 @@ _SOP-32_
 | Item | Isi |
 |---|---|
 | Tujuan | Mencocokkan stok fisik dengan buku stok, membukukan selisih dengan alasan dan persetujuan, memasukkan saldo awal stok saat cut-over, dan memastikan nilai persediaan sama dengan GL 1150. |
-| Pelaksana | `STOCK_MANAGER` (jadwal, verifikasi hasil hitung tanpa posting); penghitung `STOCK_USER`; **Manager Accounting** (`ACCOUNTING_MANAGER`; persetujuan dan posting, diputuskan 16 Des 2026, DOC-25 §5 A10, TA-07b); `APPROVER` eskalasi bila selisih melebihi CFG-ST08; `CONTROLLER` (rekonsiliasi nilai persediaan vs GL) |
+| Pelaksana | `STOCK_MANAGER` (jadwal, verifikasi hasil hitung tanpa posting); penghitung `STOCK_USER`; **Manager Accounting** (`ACCOUNTING_MANAGER`; persetujuan dan posting, diputuskan 16 Des 2026, DOC-25 §5 A10, TA-07b); `CONTROLLER` (persetujuan tambahan bila selisih melebihi CFG-ST08, DOC-25 K77; rekonsiliasi nilai persediaan vs GL) |
 | Frekuensi/pemicu | Sesuai jadwal opname per gudang (frekuensi CFG-ST05 **(Perlu konfirmasi)**); saat cut-over; setiap tutup bulan untuk rekonsiliasi. |
 | Prasyarat | Daftar barang per gudang; penghitung berbeda dari penyetuju; periode OPEN. |
 | Menu | Inventory → Stock Reconciliation (SCR-54), Stock Reports & Valuation (SCR-55) |
@@ -87,7 +105,7 @@ _SOP-32_
 2. Cetak atau ekspor lembar hitung. Sistem menyimpan snapshot qty sistem pada jam opname.
 3. Penghitung memasukkan qty fisik per barang (dan batch).
 4. Sistem menghitung selisih qty dan nilai. Untuk setiap selisih, pilih **alasan** (hilang, rusak, kedaluwarsa, salah hitung).
-5. Ajukan. Kepala gudang memverifikasi hasil hitung; Manager Accounting (bukan penghitung) menyetujui dan memposting; eskalasi ke Approver bila selisih melebihi CFG-ST08 (nilai diisi user, boleh kosong).
+5. Ajukan. Kepala gudang memverifikasi hasil hitung; Manager Accounting (bukan penghitung) menyetujui dan memposting; eskalasi ke Finance Controller bila selisih melebihi CFG-ST08 (nilai **Perlu konfirmasi**, boleh kosong).
 6. Setelah disetujui, sistem memposting: lebih D 1150 / K 5230; kurang D 5230 / K 1150 (atau akun alasan). Contoh: sistem 100, hitung 97 @ Rp 3.200 → D 5230 / K 1150 Rp 9.600. Pembekuan gudang dibuka.
 
 *B. Saldo awal stok (cut-over)*
@@ -113,11 +131,14 @@ _SOP-32_
 |---|---|
 | Pendaftaran barang, satuan, dan gudang | [Master data](../master-data/alur.md) |
 | Penerimaan barang dari pemasok | [Pembelian](../pembelian/alur.md) |
-| Pengiriman barang ke pelanggan dan retur | [Penjualan](../penjualan/alur.md) |
+| Pengiriman barang ke pelanggan dan retur | [Penjualan](../penjualan/alur.md), setelah go-live (DOC-25 K35) |
 | Faktur dan pembayaran | [Faktur dan pembayaran](../faktur-pembayaran/alur.md) |
 | Penutupan bulan | [Tutup buku](../tutup-buku/alur.md) |
 | Opname progres pekerjaan kontraktor | [SPK dan pengeluaran](../spk-pengeluaran/alur.md) |
 | Produksi dan perakitan barang | Di luar lingkup |
+| Upah, kontraktor, dan alat yang dibagi ke unit | [SPK dan pengeluaran](../spk-pengeluaran/alur.md) |
+| Posisi awal biaya tiap unit | [Tutup buku](../tutup-buku/alur.md) |
+| Stok gym sampai ringkasan kasir harian siap | Sistem inventory GFC (DOC-25 K43) |
 
 ## Sumber
 

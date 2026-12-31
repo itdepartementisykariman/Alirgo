@@ -6,6 +6,8 @@
 |---|---|---|
 | Setiap tindakan penting dan perubahan pengaturan tercatat: siapa, kapan, alasannya, serta nilai sebelum dan sesudahnya | Bisa diperiksa auditor | NFR-003 |
 | Jejak audit hanya bisa dibaca. Tidak ada pengguna yang bisa mengubah atau menghapusnya | Bukti audit tetap utuh | DR-012 |
+| Membuka NIK pemasok perorangan, dan membuka NIK atau berkas PPJB pembeli unit, selalu tercatat: siapa, kapan, dan data siapa yang dibuka | Data pribadi tidak dibuka diam-diam | DOC-25 K53, K91 (nama hak aksesnya **Usulan**) |
+| Pengajuan dan persetujuan perubahan pengaturan yang dijaga, serta reset HP untuk login dua langkah, tercatat dengan alasan dan kedua orangnya | Bisa dibuktikan bahwa ada pemeriksaan orang kedua | DOC-25 K84, K93 |
 | Tim dukungan sistem hanya bisa masuk setelah mengisi alasan dan disetujui Tenant Administrator | Tidak ada akses diam-diam ke data perusahaan | FR-005 |
 | Sesi dukungan paling lama 4 jam dan bisa diakhiri lebih cepat | Akses tidak dibiarkan terbuka | CFG-O01 |
 | Selama sesi, tim dukungan tidak bisa menyetujui, memposting, atau membalik jurnal, dan tidak bisa menutup atau membuka periode | Keputusan keuangan tetap di tangan perusahaan | SOD-06 |

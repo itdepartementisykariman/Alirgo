@@ -106,11 +106,13 @@ table.data td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertica
   <a href="#kartu-a">A · Jurnal Manual &amp; Reversal</a>
   <a href="#kartu-b">B · Antar-PT &amp; Alokasi Biaya</a>
   <a href="#kartu-c">C · Tutup &amp; Reopen Periode</a>
+  <a href="#kartu-d">D · Saldo Awal</a>
   <span style="color:#c3c9d5">|</span>
   <a href="Kartu-Alur-P2P-MR-to-Accounting.html" style="background:#f0f2f6;color:#111a22;">P2P</a>
   <a href="Kartu-Alur-O2C-Penjualan.html" style="background:#f0f2f6;color:#111a22;">O2C</a>
   <a href="Kartu-Alur-Inventory-Persediaan.html" style="background:#f0f2f6;color:#111a22;">Inventory</a>
   <a href="Kartu-Alur-Treasury-Kas-Bank.html" style="background:#f0f2f6;color:#111a22;">Treasury</a>
+  <a href="Kartu-Alur-Properti-Penjualan-Unit.html" style="background:#f0f2f6;color:#111a22;">Properti</a>
   <label><input type="checkbox" id="asli"> Ukuran asli (100%)</label>
 </nav>
 
@@ -128,7 +130,7 @@ table.data td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertica
       <div class="k-atas">
         <section>
           <p class="k-label">Pengertian</p>
-          <p class="k-pengertian">Siklus hidup jurnal manual (penyesuaian, akrual, koreksi). Setiap voucher wajib <b>seimbang per Project</b> (<code>BR-017</code>) pada periode <code>OPEN</code>. Persetujuan dikontrol <code>SOD-01</code> (tanpa self-approval) dan <code>SOD-02</code> (satu user satu tahap). Setelah <code>POSTED</code>, data <code>GL_ENTRY</code> bersifat <b><i>immutable</i></b> (tidak ada <code>UPDATE/DELETE</code>, <code>MC-06</code>); koreksi wajib melalui <b>Reversal (<code>FD-11</code>)</b> lalu buat voucher koreksi baru.</p>
+          <p class="k-pengertian">Siklus hidup jurnal manual (penyesuaian, akrual, koreksi). Setiap voucher wajib <b>seimbang per Project</b> (<code>BR-017</code>) pada periode <code>OPEN</code>. Persetujuan dikontrol <code>SOD-01</code> (tanpa self-approval, kecuali pengajuan DBO) dan <code>SOD-02</code> (satu user satu tahap). Setelah <code>POSTED</code>, data <code>GL_ENTRY</code> bersifat <b><i>immutable</i></b> (tidak ada <code>UPDATE/DELETE</code>, <code>MC-06</code>); koreksi wajib melalui <b>Reversal (<code>FD-11</code>)</b> lalu buat voucher koreksi baru.</p>
           <div class="k-simbol"><p class="k-label">Simbol</p><div class="alur-legenda"><span><i class="lg-t"></i>Mulai / Selesai</span><span><i class="lg-n"></i>Langkah / proses</span><span><i class="lg-p"></i>Keputusan</span><span><i class="lg-o"></i>Otomatis sistem (GL)</span><span><i class="lg-a"></i>Urutan</span><span><i class="lg-b"></i>Dikembalikan</span></div></div>
         </section>
         <section>
@@ -155,11 +157,11 @@ table.data td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertica
       </div></div></section>
       <section class="k-tabel"><p class="k-label">Langkah &amp; keterangan</p><div class="panel gulir ket-tabel"><table class="data"><thead><tr><th>No</th><th>Lajur</th><th>Langkah</th><th>Keterangan &amp; Kontrol Audit</th></tr></thead><tbody>
         <tr><td>–</td><td><i style="background:#f39a9a"></i>Accounting</td><td><b>Butuh jurnal manual</b> <small>(mulai)</small></td><td>Transaksi non-operasional (akrual, penyesuaian, penyusutan, dll.).</td></tr>
-        <tr><td><span>1</span></td><td><i style="background:#f39a9a"></i>Accounting</td><td><b>Buat &amp; submit Voucher</b></td><td>Header PT &amp; tanggal pada periode <code>OPEN</code>; baris debit/kredit wajib seimbang per Project (<code>BR-017</code>).<em>SCR-11, SCR-12</em></td></tr>
-        <tr><td><span>2</span></td><td><i style="background:#8fc77a"></i>Approver</td><td><b>Approve Voucher (FD-09)?</b> <small>(keputusan)</small></td><td>Ditolak bila self-approval (<code>SOD-01</code>) atau user sama menyetujui 2 step (<code>SOD-02</code>). Bila ditolak, kembali ke Draft dengan alasan.</td></tr>
-        <tr><td><span>3</span></td><td><i style="background:#9aa7b6"></i>Sistem (GL)</td><td><b>Post ke GL_ENTRY</b> <small>(otomatis)</small></td><td>Nomor resmi <code>JV/{FY}/{#####}</code> diambil saat posting (<code>VN-002</code>). Immutable (<code>MC-06</code>).</td></tr>
+        <tr><td><span>1</span></td><td><i style="background:#f39a9a"></i>Accounting</td><td><b>Buat &amp; submit Voucher</b></td><td>Header PT &amp; tanggal pada periode <code>OPEN</code>; baris debit/kredit wajib seimbang per Project (<code>BR-017</code>). Finance yang memegang project tertentu hanya dapat membuat voucher yang setiap barisnya di project itu (<code>K26</code>; rincian penerapannya <b>Usulan</b>).<em>SCR-11, SCR-12</em></td></tr>
+        <tr><td><span>2</span></td><td><i style="background:#8fc77a"></i>Approver</td><td><b>Approve Voucher (FD-09)?</b> <small>(keputusan)</small></td><td>Ditolak bila self-approval (<code>SOD-01</code>) atau user sama menyetujui 2 step (<code>SOD-02</code>). Bila pengajunya DBO, langkah DBO disetujui otomatis atas namanya dan langkah berikutnya tetap berjalan. Penolakan wajib beralasan; pembuat merevisi voucher dari Draft. Bila penyetuju berhalangan, admin sistem memberi role sementara ke pengganti dengan tanggal berakhir (<code>K50</code>).</td></tr>
+        <tr><td><span>3</span></td><td><i style="background:#9aa7b6"></i>Sistem (GL)</td><td><b>Post ke GL_ENTRY</b> <small>(otomatis)</small></td><td>Nomor resmi <code>JV/{FY}/{#####}</code> diambil saat posting (<code>VN-002</code>). Posting berjalan otomatis setelah disetujui bila pengaturannya Ya; bila Tidak, pemegang hak <code>voucher.post</code> yang memposting. Immutable (<code>MC-06</code>).</td></tr>
         <tr><td><span>4</span></td><td><i style="background:#f39a9a"></i>Accounting</td><td><b>Perlu koreksi?</b> <small>(keputusan)</small></td><td>Voucher <code>POSTED</code> tidak dapat diubah atau dihapus.</td></tr>
-        <tr><td><span>5</span></td><td><i style="background:#9aa7b6"></i>Sistem (GL)</td><td><b>Post Reversal (FD-11)</b> <small>(otomatis)</small></td><td>Menerbitkan voucher balik penuh <code>RV/{FY}/{#####}</code> tertaut ke voucher asal.</td></tr>
+        <tr><td><span>5</span></td><td><i style="background:#9aa7b6"></i>Sistem (GL)</td><td><b>Post Reversal (FD-11)</b> <small>(otomatis)</small></td><td>Accounting mengajukan reversal dengan alasan. Reversal <b>juga melewati persetujuan</b> seperti langkah 2. Setelah disetujui, terbit voucher balik penuh <code>RV/{FY}/{#####}</code> yang tertaut ke voucher asal. Tanggalnya tidak boleh di periode <code>CLOSED</code>.</td></tr>
         <tr><td><span>6</span></td><td><i style="background:#f39a9a"></i>Accounting</td><td><b>Buat voucher koreksi baru</b></td><td>Input ulang voucher yang benar melalui alur approval normal.</td></tr>
         <tr><td>–</td><td><i style="background:#9aa7b6"></i>Sistem (GL)</td><td><b>Tercatat final di GL</b> <small>(selesai)</small></td><td>Siap masuk laporan dan penutupan periode.</td></tr>
       </tbody></table></div></section>
@@ -205,13 +207,13 @@ table.data td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertica
         <div class="n s" id="b6" style="grid-row:3;grid-column:8"><b>Saldo PT &amp; Project seimbang</b></div>
       </div></div></section>
       <section class="k-tabel"><p class="k-label">Langkah &amp; keterangan</p><div class="panel gulir ket-tabel"><table class="data"><thead><tr><th>No</th><th>Lajur</th><th>Langkah</th><th>Keterangan &amp; Dampak Akuntansi</th></tr></thead><tbody>
-        <tr><td>–</td><td><i style="background:#f39a9a"></i>Accounting</td><td><b>Transaksi antar-PT / biaya bersama</b> <small>(mulai)</small></td><td>Pembayaran lintas PT oleh PT lain atau pembagian biaya overhead dari project "Umum – PT x".</td></tr>
+        <tr><td>–</td><td><i style="background:#f39a9a"></i>Accounting</td><td><b>Transaksi antar-PT / biaya bersama</b> <small>(mulai)</small></td><td>Pembayaran lintas PT oleh PT lain atau pembagian biaya overhead dari project "Umum – PT x". Tagihan vendor yang dibagi ke beberapa PT lewat Voucher Pengeluaran <b>tidak</b> diinput di sini: jurnal pasangannya dibuat sistem saat voucher diotorisasi, sehingga beban masuk bulan yang benar (<code>K20</code>).</td></tr>
         <tr><td><span>1</span></td><td><i style="background:#f39a9a"></i>Accounting</td><td><b>Jenis template?</b> <small>(keputusan)</small></td><td>Memilih <code>JOURNAL_TEMPLATE</code> (<code>SCR-36</code>, <code>CFG-Q08</code>).</td></tr>
         <tr><td><span>2</span></td><td><i style="background:#f39a9a"></i>Accounting</td><td><b>Input Jurnal Antar-PT</b></td><td>Isi PT asal, PT lawan, akun, dan project masing-masing PT. Satu voucher tidak boleh mencampur rekening dua PT (<code>ACC-VAL-039</code>).</td></tr>
-        <tr><td><span>3</span></td><td><i style="background:#f39a9a"></i>Accounting</td><td><b>Jalankan Template Alokasi</b></td><td>Membagi saldo biaya bulanan dari project <i>"Umum – PT x"</i> ke project aktif berdasarkan rasio/nominal default (<code>SOP-24</code>).</td></tr>
+        <tr><td><span>3</span></td><td><i style="background:#f39a9a"></i>Accounting</td><td><b>Jalankan Template Alokasi</b></td><td>Membagi saldo biaya bulanan dari project <i>"Umum – PT x"</i> ke project penerima. Persentasenya diisi Finance, totalnya harus 100%, dan punya tanggal mulai berlaku (<code>K18</code>). Saat go-live alokasi dijurnal manual tiap bulan sebelum tutup buku (<code>SOP-24</code>).</td></tr>
         <tr><td><span>4</span></td><td><i style="background:#8fc77a"></i>Approver</td><td><b>Approve Voucher (PT Asal)</b></td><td>Persetujuan cukup di PT asal; pasangan di PT lawan terbit otomatis tanpa approval ulang (<code>D-ORG-18</code>).</td></tr>
-        <tr><td><span>5</span></td><td><i style="background:#9aa7b6"></i>Sistem (GL)</td><td><b>Post Pasangan / Alokasi GL</b> <small>(otomatis)</small></td><td><code>Antar-PT: PT Asal D 1130 · K 1112.nn | PT Lawan D Beban/2110 · K 2140</code><code>Alokasi: D Beban (Project Tujuan) · K Beban (Umum – PT x)</code></td></tr>
-        <tr><td>–</td><td><i style="background:#9aa7b6"></i>Sistem (GL)</td><td><b>Saldo PT &amp; Project seimbang</b> <small>(selesai)</small></td><td>Pasangan <code>1130</code> dan <code>2140</code> siap dieliminasi pada laporan konsolidasi grup.</td></tr>
+        <tr><td><span>5</span></td><td><i style="background:#9aa7b6"></i>Sistem (GL)</td><td><b>Post Pasangan / Alokasi GL</b> <small>(otomatis)</small></td><td><code>Antar-PT: PT Asal D 1130 · K 1112.nn | PT Lawan D Beban/2110 · K 2140</code><code>Alokasi: D Beban (Project Tujuan) · K Beban (Umum – PT x)</code>Setiap project harus seimbang; bila perlu dibantu akun rekening antar-project (<code>BR-017</code>).</td></tr>
+        <tr><td>–</td><td><i style="background:#9aa7b6"></i>Sistem (GL)</td><td><b>Saldo PT &amp; Project seimbang</b> <small>(selesai)</small></td><td>Pasangan <code>1130</code> dan <code>2140</code> siap dieliminasi. Saat go-live laporan gabungan masih berlabel "belum dieliminasi antar-PT"; laporan konsolidasi resmi menyusul (<code>K23</code>).</td></tr>
       </tbody></table></div></section>
     </div>
     <footer class="k-kaki"><span>ERP Isykariman Group · Jurnal Antar-PT &amp; Alokasi Biaya Bersama</span><span>Angka di kotak = nomor langkah pada tabel</span></footer>
@@ -230,25 +232,25 @@ table.data td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertica
       <div class="k-atas">
         <section>
           <p class="k-label">Pengertian</p>
-          <p class="k-pengertian">Penutupan periode bulanan per PT dikendalikan <b>Checklist Tutup Periode (`FD-14`)</b>: periode <b>tidak dapat ditutup</b> bila masih ada voucher yang belum diposting (`CL-01`), pesan integrasi gagal atau transaksi sumber yang hilang (`CL-02`, `CL-04`), Trial Balance tidak seimbang (`CL-03`), penyesuaian/akrual belum direview (`CL-06`), atau rekonsiliasi bank belum ditandatangani (`CL-07`). Yang hanya memberi <b>peringatan</b>: dokumen operasional belum selesai, antrean repost gagal, selisih Persediaan `1150` vs Buku Stok, saldo `2150/2155` mengendap lama (`CL-09`–`CL-12`, DOC-25 K11), dan akun saldo awal `3900` ≠ 0 (`CL-05`). Periode `CLOSED` hanya dapat dibuka kembali (*reopen*) oleh `CONTROLLER` dengan alasan tercatat di `AUDIT_EVENT`.</p>
+          <p class="k-pengertian">Penutupan periode bulanan per PT dikendalikan <b>Checklist Tutup Periode (<code>FD-14</code>)</b>: periode <b>tidak dapat ditutup</b> bila masih ada voucher yang belum diposting (<code>CL-01</code>), pesan integrasi gagal atau transaksi sumber yang hilang (<code>CL-02</code>, <code>CL-04</code>), Trial Balance tidak seimbang (<code>CL-03</code>), penyesuaian/akrual belum direview (<code>CL-06</code>), atau rekonsiliasi bank belum ditandatangani (<code>CL-07</code>). Yang hanya memberi <b>peringatan</b>: dokumen operasional belum selesai, antrean repost gagal, selisih Persediaan <code>1150</code> vs Buku Stok, saldo <code>2150/2155</code> mengendap lama (<code>CL-09</code>–<code>CL-12</code>, <code>K11</code>), saldo project negatif di rekening bersama tanpa penjelasan (<code>CL-08</code>), bahan bangunan yang belum dibagi ke unit (<code>CL-13</code>, <code>K44</code>), dan akun saldo awal <code>3900</code> ≠ 0 (<code>CL-05</code>). Periode <code>CLOSED</code> hanya dapat dibuka kembali (<i>reopen</i>) oleh <code>CONTROLLER</code> dengan alasan tercatat di <code>AUDIT_EVENT</code>.</p>
           <div class="k-simbol"><p class="k-label">Simbol</p><div class="alur-legenda"><span><i class="lg-t"></i>Mulai / Selesai</span><span><i class="lg-n"></i>Langkah / proses</span><span><i class="lg-p"></i>Keputusan</span><span><i class="lg-o"></i>Otomatis sistem</span><span><i class="lg-a"></i>Urutan</span><span><i class="lg-b"></i>Tindak lanjut / Reopen</span></div></div>
         </section>
         <section>
           <p class="k-label">Bagian (lajur) &amp; peran</p>
           <div class="k-bagian">
             <div><i style="background:#6d8ce8"></i><span><b>Controller</b><code>CONTROLLER</code> (jalankan checklist, tutup &amp; reopen <code>SCR-15</code>)</span></div>
-            <div><i style="background:#f39a9a"></i><span><b>Tim Ops / Treasury</b><code>ACCOUNTANT</code> · <code>STOCK_MGR</code> · <code>GROUP_TREASURY</code> (selesaikan item gagal)</span></div>
+            <div><i style="background:#f39a9a"></i><span><b>Tim Ops / Finance HO</b><code>ACCOUNTANT</code> · <code>STOCK_MANAGER</code> · <code>GROUP_TREASURY</code>, dipegang Finance HO (<code>K25</code>) (selesaikan item gagal)</span></div>
             <div><i style="background:#9aa7b6"></i><span><b>Sistem (GL)</b>Evaluasi checklist otomatis, kunci <code>CLOSED</code>, catat <code>AUDIT_EVENT</code></span></div>
           </div>
         </section>
       </div>
       <section class="k-diagram"><p class="k-label">Diagram alur</p><div class="alur-gulir"><div class="alur" style="--kol: 8;" id="alur-c"><svg class="panah" aria-hidden="true"></svg>
         <div class="lajur lj-biru-tua" style="grid-row:1"><span>Controller</span></div>
-        <div class="lajur lj-merah" style="grid-row:2"><span>Tim Ops / Trs</span></div>
+        <div class="lajur lj-merah" style="grid-row:2"><span>Tim Ops / Fin HO</span></div>
         <div class="lajur lj-abu akhir" style="grid-row:3"><span>Sistem (GL)</span></div>
         <div class="n s" id="c0" style="grid-row:1;grid-column:2" data-ke="c1"><b>Akhir bulan / closing</b></div>
         <div class="n" id="c1" style="grid-row:1;grid-column:3" data-ke="c2"><i class="no">1</i><b>Jalankan Checklist Closing</b></div>
-        <div class="n p" id="c2" style="grid-row:3;grid-column:4" data-ke="c3:Lolos 100%;c2x:Ada blocking gagal:balik"><i class="no">2</i><b>Semua blocking lolos?</b></div>
+        <div class="n p" id="c2" style="grid-row:3;grid-column:4" data-ke="c3:Ya;c2x:Ada blocking gagal:balik"><i class="no">2</i><b>Semua blocking lolos?</b></div>
         <div class="n" id="c2x" style="grid-row:2;grid-column:4" data-ke="c1"><i class="no">3</i><b>Selesaikan selisih / CL-07</b></div>
         <div class="n" id="c3" style="grid-row:1;grid-column:5" data-ke="c4"><i class="no">4</i><b>Klik Tutup Periode</b></div>
         <div class="n o" id="c4" style="grid-row:3;grid-column:6" data-ke="c5"><i class="no">5</i><b>Kunci CLOSED &amp; Laporan</b></div>
@@ -259,16 +261,83 @@ table.data td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertica
       <section class="k-tabel"><p class="k-label">Langkah &amp; keterangan</p><div class="panel gulir ket-tabel"><table class="data"><thead><tr><th>No</th><th>Lajur</th><th>Langkah</th><th>Keterangan &amp; Kontrol Audit</th></tr></thead><tbody>
         <tr><td>–</td><td><i style="background:#6d8ce8"></i>Controller</td><td><b>Akhir bulan / closing</b> <small>(mulai)</small></td><td>Jadwal tutup buku bulanan per Company (PT).</td></tr>
         <tr><td><span>1</span></td><td><i style="background:#6d8ce8"></i>Controller</td><td><b>Jalankan Checklist Closing</b></td><td>Buka layar Period Closing (<code>SCR-15</code>) untuk mengecek seluruh syarat otomatis &amp; manual.</td></tr>
-        <tr><td><span>2</span></td><td><i style="background:#9aa7b6"></i>Sistem (GL)</td><td><b>Semua blocking lolos?</b> <small>(keputusan)</small></td><td>Menahan: voucher belum diposting (CL-01), integrasi (CL-02, CL-04), Trial Balance (CL-03), review penyesuaian/akrual (CL-06), dan rekonsiliasi bank (CL-07). Peringatan saja: dokumen belum selesai, repost gagal, <code>1150</code> ≠ stok (CL-09–CL-11, 17 Des 2026), saldo <code>2150/2155</code> lama (CL-12) dan <code>3900</code> ≠ 0 (CL-05).</td></tr>
-        <tr><td><span>3</span></td><td><i style="background:#f39a9a"></i>Tim Ops / Trs</td><td><b>Selesaikan selisih / CL-07</b></td><td>Accounting/Gudang/Treasury menuntaskan dokumen tertunda atau rekonsiliasi bank, lalu checklist dijalankan ulang.</td></tr>
+        <tr><td><span>2</span></td><td><i style="background:#9aa7b6"></i>Sistem (GL)</td><td><b>Semua blocking lolos?</b> <small>(keputusan)</small></td><td>Menahan: voucher belum diposting (CL-01), integrasi (CL-02, CL-04), Trial Balance (CL-03), review penyesuaian/akrual (CL-06), dan rekonsiliasi bank (CL-07). Peringatan saja: dokumen belum selesai, repost gagal, <code>1150</code> ≠ stok (CL-09–CL-11, 17 Des 2026), saldo <code>2150/2155</code> lama (CL-12), saldo project negatif tanpa penjelasan (CL-08), bahan yang belum dibagi ke unit (CL-13), dan <code>3900</code> ≠ 0 (CL-05). Hasil peringatan tetap tersimpan. Hanya syarat manual (CL-06) yang boleh diterima sebagai pengecualian dengan catatan.</td></tr>
+        <tr><td><span>3</span></td><td><i style="background:#f39a9a"></i>Tim Ops / Finance HO</td><td><b>Selesaikan selisih / CL-07</b></td><td>Accounting, Gudang, atau Finance HO menuntaskan dokumen tertunda atau rekonsiliasi bank, lalu checklist dijalankan ulang. Untuk project properti, saldo <code>146x</code> dibandingkan dengan jumlah biaya unit tiap bulan (<code>K45</code>, menunggu Accounting).</td></tr>
         <tr><td><span>4</span></td><td><i style="background:#6d8ce8"></i>Controller</td><td><b>Klik Tutup Periode</b></td><td>Mengonfirmasi penutupan periode PT.</td></tr>
-        <tr><td><span>5</span></td><td><i style="background:#9aa7b6"></i>Sistem (GL)</td><td><b>Kunci CLOSED &amp; Laporan</b> <small>(otomatis)</small></td><td>Periode dikunci (<code>CLOSED</code>); segala posting baru pada periode itu ditolak. Laporan Neraca, Laba Rugi, Arus Kas &amp; Konsolidasi tersedia (<code>SCR-16–19, SCR-33</code>).</td></tr>
+        <tr><td><span>5</span></td><td><i style="background:#9aa7b6"></i>Sistem (GL)</td><td><b>Kunci CLOSED &amp; Laporan</b> <small>(otomatis)</small></td><td>Periode dikunci (<code>CLOSED</code>); segala posting baru pada periode itu ditolak. Laporan Neraca, Laba Rugi, Arus Kas &amp; gabungan grup (belum dieliminasi) tersedia (<code>SCR-16–19, SCR-33</code>). Arus Kas memuat uang yang benar-benar masuk dan keluar, dan saldo akhirnya dicocokkan dengan Neraca (<code>K79</code>).</td></tr>
         <tr><td><span>6</span></td><td><i style="background:#6d8ce8"></i>Controller</td><td><b>Butuh penyesuaian audit?</b> <small>(keputusan)</small></td><td>Jika setelah tutup buku ada temuan audit material, hanya <code>CONTROLLER</code> yang dapat membuka kembali periode.</td></tr>
         <tr><td><span>7</span></td><td><i style="background:#6d8ce8"></i>Controller</td><td><b>Reopen + alasan audit</b></td><td>Wajib mengisi alasan (tercatat di <code>AUDIT_EVENT</code>); setelah jurnal penyesuaian diposting, periode wajib melewati checklist &amp; ditutup ulang.</td></tr>
-        <tr><td>–</td><td><i style="background:#9aa7b6"></i>Sistem (GL)</td><td><b>Laporan Keuangan Final</b> <small>(selesai)</small></td><td>Laporan resmi manajemen &amp; auditor terkunci.</td></tr>
+        <tr><td>–</td><td><i style="background:#9aa7b6"></i>Sistem (GL)</td><td><b>Laporan Keuangan Final</b> <small>(selesai)</small></td><td>Laporan resmi manajemen &amp; auditor terkunci. <b>Akhir tahun:</b> tutup tahun adalah langkah terpisah setelah semua periode setahun <code>CLOSED</code>. Sistem menyusun jurnal penutup ke laba ditahan per project, lalu Controller memeriksa dan memposting (<code>K78</code>). Laba Rugi tahun lama tidak berubah. Fiturnya menyusul setelah go-live.</td></tr>
       </tbody></table></div></section>
     </div>
     <footer class="k-kaki"><span>ERP Isykariman Group · Tutup Periode &amp; Reopen Auditable</span><span>Angka di kotak = nomor langkah pada tabel</span></footer>
+  </div>
+</div>
+
+<!-- ==================== KARTU D ==================== -->
+<div class="k-bingkai" id="kartu-d">
+  <div class="kartu">
+    <header class="k-kepala">
+      <p class="k-alis">ERP ISYKARIMAN GROUP · SALDO AWAL GO-LIVE</p>
+      <div class="k-judul"><div class="k-huruf">D</div><h1>Memuat saldo awal sampai akun 3900 nol</h1></div>
+      <div class="k-meta"><span class="tanda ok">GO-LIVE 29 MARET 2027</span><span>3 peran · Acuan DOC-25 K46, K49, K50, K57, K63, K64; DOC-09 FD-13; DOC-10 §3.7A; DOC-24 WFT-16</span></div>
+    </header>
+    <div class="k-isi">
+      <div class="k-atas">
+        <section>
+          <p class="k-label">Pengertian</p>
+          <p class="k-pengertian">Saldo dari buku lama dimuat per PT pada tanggal cut-over (31 Maret 2027, transaksi pertama 1 April, K65). <b>Utang dan piutang dimuat per faktur</b>, supaya setelah go-live dapat dibayar dan umurnya terbaca (<code>K49</code>). Saldo yang dimuat rinci memakai lawan akun sementara <code>3900</code>, dan selisih di file total per akun juga ditampung di sana. Bila semua sudah dimuat dan benar, <code>3900</code> bernilai <b>nol</b>. Bila belum nol, muncul peringatan dan alasan wajib diisi, tetapi tidak memblokir.</p>
+          <div class="k-simbol"><p class="k-label">Simbol</p><div class="alur-legenda"><span><i class="lg-t"></i>Mulai / Selesai</span><span><i class="lg-n"></i>Langkah</span><span><i class="lg-p"></i>Keputusan</span><span><i class="lg-o"></i>Otomatis oleh sistem</span><span><i class="lg-a"></i>Urutan</span><span><i class="lg-b"></i>Ditolak / kembali</span></div></div>
+        </section>
+        <section>
+          <p class="k-label">Siapa mengerjakan apa</p>
+          <div class="k-bagian">
+            <div><i style="background:#f39a9a"></i><span><b>Finance &amp; Accounting</b>Menyiapkan file, mengunggah (<code>opening_balance.import</code>), menelusuri selisih</span></div>
+            <div><i style="background:#6d8ce8"></i><span><b>Controller</b>Menyetujui saldo awal (<code>opening_balance.approve</code>)</span></div>
+            <div><i style="background:#9aa7b6"></i><span><b>Sistem</b>Memeriksa baris, menjurnal, menghitung sisa 3900</span></div>
+          </div>
+        </section>
+      </div>
+      <section class="k-diagram"><p class="k-label">Diagram alur</p><div class="alur-gulir"><div class="alur" style="--kol: 9;" id="alur-d"><svg class="panah" aria-hidden="true"></svg>
+        <div class="lajur lj-merah" style="grid-row:1"><span>Finance &amp; Accounting</span></div>
+        <div class="lajur lj-biru-tua" style="grid-row:2"><span>Controller</span></div>
+        <div class="lajur lj-abu akhir" style="grid-row:3"><span>Sistem</span></div>
+        <div class="n s" id="s0" style="grid-row:1;grid-column:2" data-ke="s1"><b>Buku lama ditutup</b></div>
+        <div class="n" id="s1" style="grid-row:1;grid-column:3" data-ke="s2"><i class="no">1</i><b>Siapkan file per jenis</b></div>
+        <div class="n" id="s2" style="grid-row:1;grid-column:4" data-ke="s3:::h"><i class="no">2</i><b>Unggah file</b></div>
+        <div class="n p" id="s3" style="grid-row:3;grid-column:5" data-ke="s4:Ya::h;s1:Tidak, perbaiki:balik:h"><i class="no">3</i><b>Semua baris valid?</b></div>
+        <div class="n" id="s4" style="grid-row:1;grid-column:6" data-ke="s5:::h"><i class="no">4</i><b>Ajukan</b></div>
+        <div class="n p" id="s5" style="grid-row:2;grid-column:7" data-ke="s6:Ya::h;s4:Tidak:balik:h"><i class="no">5</i><b>Controller setuju?</b></div>
+        <div class="n o" id="s6" style="grid-row:3;grid-column:8" data-ke="s7"><i class="no">6</i><b>Jurnal lawan 3900</b></div>
+        <div class="n p" id="s7" style="grid-row:3;grid-column:9" data-ke="s9:Ya;s8:Belum"><i class="no">7</i><b>3900 sudah nol?</b></div>
+        <div class="n" id="s8" style="grid-row:1;grid-column:9" data-ke="s9:::h"><i class="no">8</i><b>Telusuri selisih, isi alasan</b></div>
+        <div class="n s" id="s9" style="grid-row:3;grid-column:10"><b>Saldo awal selesai</b></div>
+      </div></div></section>
+      <section class="k-tabel"><p class="k-label">Langkah &amp; keterangan</p><div class="panel gulir ket-tabel"><table class="data"><thead><tr><th>No</th><th>Pelaku</th><th>Langkah</th><th>Keterangan</th></tr></thead><tbody>
+        <tr><td>–</td><td><i style="background:#f39a9a"></i>Finance &amp; Accounting</td><td><b>Buku lama ditutup</b> <small>(mulai)</small></td><td>Tanggal saldo awalnya masih <b>perlu konfirmasi</b> (<code>TA-29</code>).</td></tr>
+        <tr><td><span>1</span></td><td><i style="background:#f39a9a"></i>Finance &amp; Accounting</td><td><b>Siapkan file per jenis</b></td><td>Lihat tabel di bawah. Akun yang dimuat rinci tidak boleh ikut di file total per akun (<code>OPS-VAL-057</code>). Faktur untuk beberapa project dipecah per project. Untuk unit yang sedang dibangun, Tim Teknik mengisi progres dan Accounting mengisi biaya (<code>K46</code>).</td></tr>
+        <tr><td><span>2</span></td><td><i style="background:#f39a9a"></i>Finance &amp; Accounting</td><td><b>Unggah file</b></td><td>Sistem menampilkan pratinjau sebelum apa pun tercatat. Isi file atau faktur yang sudah pernah dimuat <b>ditolak</b>, juga bila berkasnya disimpan ulang (<code>K57</code>).<em>SCR-14</em></td></tr>
+        <tr><td><span>3</span></td><td><i style="background:#9aa7b6"></i>Sistem</td><td><b>Semua baris valid?</b> <small>(keputusan)</small></td><td>Satu baris salah atau total yang tidak seimbang membuat seluruh file tidak dapat diajukan, jadi tidak ada file yang masuk sebagian.</td></tr>
+        <tr><td><span>4</span></td><td><i style="background:#f39a9a"></i>Finance &amp; Accounting</td><td><b>Ajukan</b></td><td>Impor kedua dan seterusnya untuk PT yang sama wajib beralasan. Bila akun dan project-nya sudah berisi, layar menampilkan saldo lama, tambahan, dan hasilnya. Untuk biaya awal unit, total yang berbeda dari saldo awal <code>146x</code> memunculkan peringatan dan alasannya wajib diisi.</td></tr>
+        <tr><td><span>5</span></td><td><i style="background:#6d8ce8"></i>Controller</td><td><b>Controller setuju?</b> <small>(keputusan)</small></td><td>Pengaju tidak boleh menyetujui file yang ia ajukan (<code>SOD-03</code>; biaya awal unit <code>SOD-13</code>). Penolakan wajib beralasan, lalu file diperbaiki dan diajukan lagi.</td></tr>
+        <tr><td><span>6</span></td><td><i style="background:#9aa7b6"></i>Sistem</td><td><b>Jurnal lawan 3900</b> <small>(otomatis)</small></td><td>Sistem memposting setelah disetujui. Faktur lama tidak mengubah stok, tidak mencatat PPN lagi, dan tidak mengurangi sisa RAB. Biaya awal unit hanya dikunci, tanpa jurnal.<code>Piutang: D 1120 · K 3900</code><code>Utang: D 3900 · K 2110</code></td></tr>
+        <tr><td><span>7</span></td><td><i style="background:#9aa7b6"></i>Sistem</td><td><b>3900 sudah nol?</b> <small>(keputusan)</small></td><td>Sisanya ditampilkan per project setiap kali file selesai dimuat, dan dinilai setelah semua jenis dimuat, termasuk opname persediaan. Bila masih ada jenis yang belum dimuat, ulangi dari langkah 1.</td></tr>
+        <tr><td><span>8</span></td><td><i style="background:#f39a9a"></i>Finance &amp; Accounting</td><td><b>Telusuri selisih, isi alasan</b></td><td>Faktur yang tertinggal dimuat lewat impor tambahan beralasan selama periodenya terbuka. Impor yang salah dibatalkan utuh dengan persetujuan Controller, lalu dimuat ulang (<code>K57</code>). Sisa selisih hanya diperingatkan, juga saat tutup buku (<code>CL-05</code>).</td></tr>
+        <tr><td>–</td><td><i style="background:#9aa7b6"></i>Sistem</td><td><b>Saldo awal selesai</b> <small>(selesai)</small></td><td>Transaksi go-live dapat berjalan. Pembayaran faktur lama memakai alur biasa. Tagihan kontraktor lama tetap dipotong PPh saat dibayar (<code>K48</code>).</td></tr>
+      </tbody></table></div></section>
+      <section class="k-tabel" style="margin-top:28px"><p class="k-label">Cara memuat tiap jenis saldo</p><div class="panel gulir"><table class="data"><thead><tr><th>Jenis saldo</th><th>Dimuat sebagai</th></tr></thead><tbody>
+        <tr><td>Utang vendor <code>2110</code>, piutang pelanggan <code>1120</code></td><td>Per faktur yang belum lunas, sebesar sisanya. Faktur yang dicicil: satu baris per angsuran, semuanya dalam satu file (<code>K63</code>)</td></tr>
+        <tr><td>Utang penggantian karyawan <code>2160</code></td><td>Per orang</td></tr>
+        <tr><td>Retensi kontraktor <code>2165</code></td><td>Per kontrak, jatuh tempo akhir masa pemeliharaan</td></tr>
+        <tr><td>Uang muka vendor dan kontraktor <code>1160</code>, <code>1161</code></td><td>Per vendor atau kontrak</td></tr>
+        <tr><td>Kelebihan bayar pelanggan <code>2123</code></td><td>Dibereskan di buku lama dulu. Sisanya total per project, bukan piutang minus; daftar namanya disimpan Accounting (<code>K64</code>)</td></tr>
+        <tr><td>Bank, aset, modal, uang muka pembeli unit (<code>2121</code>, <code>2122</code>), dan akun lain</td><td>Total per akun dan project. Rincian pembeli ada di data penjualan unit</td></tr>
+        <tr><td>Persediaan <code>1150</code></td><td>Lewat opname, lihat Kartu Inventory C</td></tr>
+        <tr><td>Biaya unit yang sedang dibangun</td><td>Per unit dan Kawasan, <b>tanpa jurnal</b>. Totalnya dibandingkan dengan saldo awal <code>146x</code> (<code>K46</code>, akunnya menunggu Accounting)</td></tr>
+        <tr><td>Pekerjaan kontraktor yang belum ditagih</td><td>Akun <code>2156</code>, satu baris per kontrak di file total per akun: pekerjaan selesai dikurangi yang sudah ditagih. Dipakai sementara (<code>K81</code>), <b>perlu konfirmasi</b> Accounting</td></tr>
+      </tbody></table></div><p style="margin:8px 0 0;font-size:13px;color:#5a6470">PT yang tidak punya rincian faktur memakai satu baris per pihak dengan tanda "tanpa rincian". Urutan memuat: file total per akun, saldo rinci per pihak, opname persediaan, lalu periksa <code>3900</code>; di project properti biaya unit dan daftar kontrak dicocokkan sesudahnya.</p></section>
+    </div>
+    <footer class="k-kaki"><span>ERP Isykariman Group · Saldo Awal Go-Live</span><span>Konfirmasi Finance Controller dan Accounting diminta paling lambat 8 Januari 2027; tanpa jawaban sampai 15 Januari, rancangan ini tetap dipakai</span></footer>
   </div>
 </div>
 
@@ -291,14 +360,16 @@ table.data td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertica
     alur.querySelectorAll('.n[data-ke]').forEach(src => {
       const s = box(src);
       src.dataset.ke.split(';').filter(Boolean).forEach(spec => {
-        const [tid, label = '', tipe = ''] = spec.split(':');
+        const [tid, label = '', tipe = '', rute = '', gs = '0'] = spec.split(':'), geser = parseFloat(gs) || 0;
         const dst = alur.querySelector('#' + tid); if (!dst) return;
         const d = box(dst), balik = tipe === 'balik';
         let pts = [], tx = 0, ty = 0, anchor = 'start';
-        if (src.id === 'a4' && tid === 'a6') { const y0 = Math.min(s.t, box(alur.querySelector('#a5b')).t) - 10; pts = [[s.cx, s.t], [s.cx, y0], [d.cx, y0], [d.cx, d.t]]; tx = s.cx + 8; ty = y0 - 4; }
+        if (rute === 'h') { const x = d.cx + geser + (balik && !geser ? 34 : 0), kn = d.cx > s.cx; pts = [[kn ? s.r : s.l, s.cy], [x, s.cy], [x, d.cy > s.cy ? d.t : d.b]]; tx = kn ? s.r + 6 : s.l - 6; ty = s.cy - 7; anchor = kn ? 'start' : 'end'; }
+        else if (rute === 'v') { const bw = d.cy > s.cy; pts = [[s.cx, bw ? s.b : s.t], [s.cx, d.cy], [d.cx > s.cx ? d.l : d.r, d.cy]]; tx = s.cx + 7; ty = bw ? s.b + 18 : s.t - 8; }
+        else if (src.id === 'a4' && tid === 'a6') { const y0 = Math.min(s.t, box(alur.querySelector('#a5b')).t) - 10; pts = [[s.cx, s.t], [s.cx, y0], [d.cx, y0], [d.cx, d.t]]; tx = s.cx + 24; ty = y0 + 14; }
         else if (src.id === 'c3' && tid === 'c4') { pts = [[s.r, s.cy], [d.cx, s.cy], [d.cx, d.t]]; }
         else if (src.id === 'a4' && tid === 'a5') { pts = [[s.cx, s.b], [s.cx, d.cy], [d.l, d.cy]]; tx = s.cx + 7; ty = s.b + 18; }
-        else if (src.id === 'b1' && tid === 'b3') { const ty0 = s.t - 10; pts = [[s.cx, s.t], [s.cx, ty0], [d.cx, ty0], [d.cx, d.t]]; tx = s.cx + 8; ty = ty0 - 4; }
+        else if (src.id === 'b1' && tid === 'b3') { const ty0 = s.t - 10; pts = [[s.cx, s.t], [s.cx, ty0], [d.cx, ty0], [d.cx, d.t]]; tx = s.cx + 24; ty = ty0 + 14; }
         else if (src.id === 'b2' && tid === 'b4') { pts = [[s.cx, s.b], [s.cx, d.cy], [d.l, d.cy]]; }
         else if (src.id === 'b3' && tid === 'b4') { pts = [[s.r, s.cy], [d.cx, s.cy], [d.cx, d.t]]; }
         else if (src.id === 'c2x' && tid === 'c1') { pts = [[s.cx, s.t], [s.cx, d.cy], [d.r, d.cy]]; }

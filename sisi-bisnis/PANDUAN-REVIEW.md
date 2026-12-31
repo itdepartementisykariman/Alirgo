@@ -13,10 +13,10 @@ Untuk Finance, Accounting, Procurement, kepala divisi, dan PM. Panduan untuk dev
 | Divisi | Modul yang direview |
 |---|---|
 | Accounting | [Akun dan dimensi](modul/akun-dimensi/alur.md), [voucher](modul/voucher/alur.md), [tutup buku](modul/tutup-buku/alur.md), [laporan](modul/laporan/alur.md) |
-| Finance dan Treasury | [Faktur dan pembayaran](modul/faktur-pembayaran/alur.md), [bank](modul/bank/alur.md), [integrasi](modul/integrasi/alur.md) |
-| Procurement | [Pembelian](modul/pembelian/alur.md), [SPK dan pengeluaran](modul/spk-pengeluaran/alur.md), [master data](modul/master-data/alur.md) |
+| Finance dan Treasury | [Faktur dan pembayaran](modul/faktur-pembayaran/alur.md), [Voucher Pengeluaran](modul/spk-pengeluaran/alur.md), [bank](modul/bank/alur.md), [integrasi](modul/integrasi/alur.md) |
+| Procurement | [Pembelian](modul/pembelian/alur.md), [Voucher Pengeluaran dan SPK](modul/spk-pengeluaran/alur.md), [master data](modul/master-data/alur.md) |
 | Gudang | [Stok dan opname](modul/stok/alur.md), [master data](modul/master-data/alur.md) |
-| Sales | [Penjualan](modul/penjualan/alur.md) |
+| Sales dan Properti | [Penjualan unit properti](modul/penjualan-unit/alur.md). [Penjualan umum](modul/penjualan/alur.md) dibangun setelah go-live, jadi belum perlu direview |
 | Manajemen dan PM | [Keputusan lintas modul](hasil-meeting/Keputusan-dan-Pertanyaan-Terbuka_DOC-25.md) §5.1 dan §7, [struktur organisasi](modul/organisasi/alur.md) |
 
 ## Langkah
@@ -24,7 +24,7 @@ Untuk Finance, Accounting, Procurement, kepala divisi, dan PM. Panduan untuk dev
 1. Buka `alur.md`. Apakah urutan kerja dan orang yang mengerjakan sudah benar?
 2. Buka `aturan.md`. Apakah ada aturan yang tidak bisa dijalankan di lapangan? Periksa nilai berstatus *Rekomendasi*, terutama yang bertanda 🔒 karena sulit diubah setelah dipakai.
 3. Buka `keputusan.md`. Apakah bagian **Sudah diputuskan** sesuai dengan yang disepakati? Jawab bagian **Perlu dijawab** bila ada.
-4. Lihat **Dipakai sebagai usulan**. Bila tidak ada keberatan, sistem dibangun dengan cara itu.
+4. Lihat **Dipakai sebagai usulan**, juga keputusan bertanda "diputuskan tim proyek, terbuka untuk koreksi" (DOC-25 K98). Bila tidak ada keberatan sampai desain dikunci 15 Januari 2027, sistem dibangun dengan cara itu.
 
 ## Cara mengirim hasil
 

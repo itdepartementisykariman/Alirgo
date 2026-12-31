@@ -14,6 +14,13 @@ Aturan yang dijalankan sistem, dan nilai yang perlu ditetapkan bisnis sebelum di
 | Kode PT dan mata uang dasar tidak bisa diubah setelah ada transaksi | Nomor dan laporan lama tetap sah | FD-03 |
 | Setiap perubahan akses tercatat: siapa, kapan, sebelum dan sesudahnya | Bisa diperiksa auditor | FR-004 |
 | Pengelola user tidak otomatis punya akses keuangan | Yang memberi akses bukan yang memakai akses | SOD-04 |
+| Tidak ada yang bisa menyetujui voucher buatannya sendiri. Satu pengecualian: langkah DBO disetujui otomatis bila pengajunya DBO tetap di BU atau project itu | Setiap voucher diperiksa orang kedua | DOC-25 K73, K87, SOD-01 |
+| Empat kebijakan PT (persetujuan bawaan, tanggal mundur, urutan tutup buku, batas selisih pelunasan) diajukan dengan alasan dan berlaku setelah disetujui Finance Controller | Pemeriksaan tidak bisa dilonggarkan satu orang | DOC-25 K93, R-03.7 |
+| Role DBO hanya bisa diberikan untuk BU atau project. Role Finance Manager hanya untuk PT | Hak DBO tidak meluas ke seluruh PT | DOC-25 K77, R-19.6 |
+| Pengganti DBO wajib punya tanggal mulai dan berakhir. Pengajuan miliknya sendiri diputuskan DBO tetap | Pengganti tidak menyetujui pengajuannya sendiri | DOC-25 K87, R-19.8 |
+| Role keuangan dan admin masuk dengan dua langkah: sandi, lalu kode dari aplikasi di HP. Kode cadangan dipakai sekali | Sandi yang bocor saja tidak cukup untuk masuk | DOC-25 K84, K98, R-01.6 |
+| Reset HP yang hilang diajukan satu admin dan disetujui orang lain, bukan pemilik akunnya | Akun tidak bisa diambil alih satu orang | R-19.7 |
+| Status PKP dan tanggal mulainya dicatat di data PT. PPN keluaran hanya dicatat bila PT sudah PKP pada tanggal transaksi | Pajak tercatat sesuai status PT | DOC-25 K68 |
 
 ## Syarat PT bisa diaktifkan
 
@@ -50,15 +57,20 @@ Tanda 🔒 berarti sulit atau tidak bisa diubah setelah dipakai, jadi pastikan b
 | CFG-B01 🔒 | PT apa saja yang dibukukan? | Belum ada daftar resmi ([Struktur organisasi, pertanyaan 1](../organisasi/keputusan.md#perlu-dijawab)) | Menunggu | Sponsor bisnis |
 | CFG-B02 | Singkatan PT untuk nomor voucher, paling panjang 10 huruf | Mengikuti daftar PT | Menunggu | Finance Administrator |
 | CFG-B03 🔒 | Mata uang pembukuan | IDR | Rekomendasi | Finance Controller |
-| CFG-B04 | Akun untuk selisih pembulatan | 5240 Selisih pembulatan | Usulan, menunggu workshop COA | Finance Controller |
+| CFG-B04 | Akun untuk selisih pembulatan | 5240 Selisih pembulatan | Usulan yang dipakai sejak 31 Des 2026 (DOC-25 K98); masih bisa diganti sampai saldo awal dimuat | Finance Controller |
 | CFG-B05 | Cost Center untuk selisih pembulatan | Cost Center Finance | Rekomendasi | Finance Controller |
-| CFG-B06 | Bolehkah orang menyetujui vouchernya sendiri? | Tidak. Pengecualian DBO sudah ditetapkan 11 Des 2026 ([keputusan](keputusan.md#sudah-diputuskan)) | Rekomendasi | Finance Controller |
+| CFG-B06 | Bolehkah orang menyetujui vouchernya sendiri? | Tidak, dikunci sistem. Pengecualian DBO tetap ada di [keputusan](keputusan.md#sudah-diputuskan) | Ditetapkan 29 Des 2026 (DOC-25 K73) | Finance Controller |
 | CFG-B07 | Apakah jenis voucher baru otomatis butuh persetujuan? | Ya | Rekomendasi | Finance Controller |
 | CFG-B08 | Bolehkah memakai tanggal mundur selama periodenya masih terbuka? | Boleh, dengan peringatan | Ditetapkan 7 Des 2026 | Finance Controller |
 | CFG-B09 | Haruskah tutup buku berurutan per bulan? | Ya | Rekomendasi | Finance Controller |
 | CFG-B10 | Kebijakan PT mulai berlaku kapan? | Tanggal go-live | Rekomendasi | Finance Administrator |
 | CFG-B11 | Cost Center apa yang dipakai bila tidak dipilih? | Cost Center utama PT, dibuat dari template | Rekomendasi | Finance Administrator |
 | CFG-B12 | Akun bawaan untuk bank, piutang, utang, dan keperluan lain | Terisi otomatis dari daftar akun grup | Rekomendasi | Finance Controller |
+| CFG-B13 | Sampai berapa selisih pelunasan boleh dihapus tanpa persetujuan? | Kosong: setiap penghapusan perlu persetujuan. Diisi setelah satu bulan berjalan | Usulan (DOC-25 K93) | Finance Controller |
+| CFG-B14 | Setelah berapa hari penerimaan yang belum dikenali diberi peringatan? | Kosong: tanpa peringatan | Rekomendasi | Finance Controller |
+| CFG-B15 | Jam berapa batas pengajuan pembayaran? | 10.00, hanya pengingat; pengajuan setelahnya tidak ditolak | Rekomendasi | Finance Controller |
+
+CFG-B07, B08, B09, dan B13 bisa diisi sekali untuk grup, lalu hanya untuk PT yang berbeda. Perubahannya berlaku setelah disetujui Finance Controller (DOC-25 K93).
 
 ### Tahun buku
 
@@ -84,9 +96,11 @@ Tanda 🔒 berarti sulit atau tidak bisa diubah setelah dipakai, jadi pastikan b
 
 | Role | Yang bisa dilakukan |
 |---|---|
-| Tenant Administrator | Mengatur user, role, dan bahasa default; melihat jejak audit |
-| Finance Administrator | Mengatur pembulatan, PT, tahun buku, dan akun default |
-| Controller, Auditor | Melihat jejak audit |
+| Tenant Administrator | Mengatur user, role, dan bahasa default; menunjuk pengganti DBO; mengajukan reset HP yang hilang; melihat jejak audit |
+| Finance Administrator | Mengatur pembulatan, PT, tahun buku, dan akun default; mengajukan perubahan kebijakan PT |
+| Finance Controller | Menyetujui perubahan kebijakan PT; melihat jejak audit |
+| DBO (`BU_APPROVER`, kode **Usulan**) | Mengajukan dan menyetujui untuk BU atau project yang dipegangnya; melihat voucher dan laporannya. Tidak mengotorisasi atau memposting pembayaran |
+| Auditor | Melihat jejak audit |
 
 ## Kombinasi role yang diawasi
 
@@ -94,6 +108,12 @@ Tanda 🔒 berarti sulit atau tidak bisa diubah setelah dipakai, jadi pastikan b
 |---|---|---|
 | Pembuat voucher + penyetuju voucher | Peringatan. Hanya boleh bila larangan menyetujui voucher sendiri tetap aktif | Voucher tanpa pemeriksaan orang kedua |
 | Finance Administrator + Accountant | Peringatan | Mengubah akun default lalu memposting sendiri |
+| Manager Accounting + Kepala Gudang | Tidak boleh dipegang orang yang sama | Memeriksa dan menyetujui hasil hitung stok sendiri |
+| Finance + Accountant | Peringatan (**Usulan**) | Membayar sekaligus mencatat dan memverifikasi faktur |
+| Finance + Finance Manager | Peringatan (**Usulan**). Hanya boleh bila larangan menyetujui voucher sendiri tetap aktif | Membayar dan menyetujui sendiri |
+| DBO + Finance Manager | Peringatan (**Usulan**) | Menyetujui biaya lalu mengotorisasi pembayarannya |
+| DBO + Finance proyek | Peringatan (**Usulan**). Menyetujui proyek yang harga terendahnya ia isi sendiri ditolak (SOD-11) | Mengisi harga terendah lalu menyetujui proyeknya |
+| Pengganti DBO + Finance, admin properti, atau Supervisor di project itu | Peringatan | Mengajukan dan memutuskan di lokasi yang sama |
 | Akun integrasi + hak menyetujui, tutup buku, atau mengubah master | Ditolak | Persetujuan tanpa manusia |
 
 Kombinasi untuk pembelian, gudang, dan penjualan ada di [DOC-10 §2.J](../../panduan/Buku-Kerja-Konfigurasi_DOC-10.md), parameter CFG-J04.

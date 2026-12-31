@@ -1,6 +1,6 @@
 # Akun, Cost Center, dimensi, dan penomoran (M2, M6): alur
 
-Modul ini menyiapkan label yang dipakai setiap jurnal: akunnya apa, Cost Center siapa, dan dimensinya apa, misalnya Project atau Cabang. Modul ini juga mengatur format nomor voucher. Semua PT memakai satu daftar akun grup, supaya laporan antar-PT bisa dijumlahkan.
+Modul ini menyiapkan label yang dipakai setiap jurnal: akunnya apa, Cost Center siapa, dan dimensinya apa, misalnya Project. Cabang tidak menjadi dimensi tersendiri karena dicatat sebagai sub-project di struktur organisasi (DOC-25 K27). Modul ini juga mengatur format nomor voucher. Semua PT memakai satu daftar akun grup, supaya laporan antar-PT bisa dijumlahkan.
 
 | | |
 |---|---|
@@ -24,7 +24,7 @@ flowchart TD
 
 Yang sudah pernah dipakai tidak dihapus, hanya dinonaktifkan. Laporan lama tetap menampilkannya.
 
-Kode akun pada langkah di bawah, misalnya 5120 Beban Sewa dan 1120 Bank, berasal dari data latihan. Kodenya berbeda dari usulan daftar akun grup, dan daftar akhirnya menunggu workshop COA ([keputusan 1](keputusan.md#perlu-dijawab)).
+Kode akun pada langkah di bawah, misalnya 5120 Beban Sewa dan 1120 Bank, berasal dari data latihan. Kode yang dipakai sistem ada di daftar akun grup, [DOC-10 §2.D.1](../../panduan/Buku-Kerja-Konfigurasi_DOC-10.md). Daftar itu sudah dipakai sejak 31 Desember 2026 dan masih bisa dikoreksi sampai saldo awal dimuat, 1 April 2027 ([keputusan 1](keputusan.md#perlu-dijawab)).
 
 ## Pengelolaan COA dan Cost Center
 
@@ -45,7 +45,7 @@ _SOP-02_
 3. Isi **Kode akun** (mis. 5120), **Nama akun** (Beban Sewa), pilih **Posting** (bukan Grup).
 4. Periksa **Root type** dan **Saldo normal** (otomatis dari induk).
 5. Isi **Kewajiban Cost Center**. Akun laba rugi default REQUIRED (FDD-12).
-6. Isi **Account type** bila perlu (mis. BANK untuk 1120 Bank), lalu **Simpan**.
+6. Isi **Account type** bila perlu (mis. BANK untuk 1120 Bank). Untuk akun Posting selain kas dan bank, pilih **Baris arus kas** supaya uangnya muncul di baris laporan yang benar (DOC-25 K79). Lalu **Simpan**.
 
 **B. Menonaktifkan akun**
 
@@ -79,14 +79,14 @@ _SOP-03_
 |---|---|
 | Tujuan | Menambah dimensi analisis baru (seperti tag) dan mengatur kapan dimensi wajib serta nilai mana yang boleh dipakai. Dimensi **Project** sudah bawaan sistem dan selalu wajib; jangan dibuat di sini. |
 | Pelaksana | Finance Administrator (`dimension.manage`) |
-| Frekuensi/pemicu | Saat implementasi; saat ada kebutuhan analisis baru (mis. per Cabang). |
-| Prasyarat | Master referensi sudah tersedia (mis. Master Cabang) atau akan memakai Nilai Dimensi Generik. Daftar master yang boleh dirujuk **(Perlu konfirmasi)**. |
+| Frekuensi/pemicu | Saat implementasi; saat ada kebutuhan analisis baru di luar Project dan Cost Center. Analisis per cabang dan per Unit Bisnis tidak perlu dimensi baru karena dibaca dari struktur organisasi (DOC-25 K14, K27). |
+| Prasyarat | Master referensi sudah tersedia atau akan memakai Nilai Dimensi Generik. Daftar master yang boleh dirujuk **(Perlu konfirmasi)**. |
 | Menu | Settings → Accounting Dimension (SCR-06); Settings → Dimension Filter (SCR-07) |
 
 **A. Menambah dimensi**
 
 1. Buka **Settings → Accounting Dimension**, klik **Baru**.
-2. Isi **Label** (mis. Branch) dan **Fieldname** (huruf kecil dan garis bawah, mis. `branch`). Fieldname tidak dapat diubah setelah disimpan.
+2. Isi **Label** (mis. Branch) dan **Fieldname** (huruf kecil dan garis bawah, mis. `branch`). Fieldname tidak dapat diubah setelah disimpan. Contoh Branch ini untuk perusahaan lain yang memakai ERP ini; di Isykariman cabang memakai sub-project (DOC-25 K27).
 3. Pilih **Master referensi** atau **Nilai Dimensi Generik**.
 4. Pilih **Kolom tampilan pencarian** (default kode + nama).
 5. Klik **Simpan**. **Status provisioning** menjadi PENDING.
@@ -125,59 +125,60 @@ _SOP-03_
 | ACC-VAL-027 | Filter bertabrakan dengan filter lain pada prioritas/periode yang sama. Ubah mode, akun, atau tanggal berlaku. |
 | Status FAILED | Klik **Coba lagi**; bila tetap gagal, laporkan correlation ID ke Service Desk. |
 
-## Pengaturan tipe voucher, series penomoran, dan aturan approval
+## Pengaturan tipe voucher dan series penomoran
 
 _SOP-04_
 
 | Item | Isi |
 |---|---|
-| Tujuan | Memastikan setiap jenis voucher bernomor benar dan mendapat approval sesuai kewenangan. |
-| Pelaksana | Finance Administrator (`numbering.manage`, `approval_rule.manage`) |
-| Frekuensi/pemicu | Saat implementasi; saat ada tipe voucher baru, perubahan format nomor, atau perubahan matriks kewenangan. |
-| Prasyarat | Format nomor dan matriks approval sudah disetujui Finance. |
-| Menu | Settings → Voucher Type & Numbering Series (SCR-08); Settings → Approval Rule (SCR-09) |
+| Tujuan | Memastikan setiap jenis voucher bernomor benar. |
+| Pelaksana | Finance Administrator (`numbering.manage`) |
+| Frekuensi/pemicu | Saat implementasi; saat ada tipe voucher baru atau perubahan format nomor. |
+| Prasyarat | Format nomor sudah disetujui Finance. |
+| Menu | Settings → Voucher Type & Numbering Series (SCR-08) |
 
 **A. Series penomoran**
 
 1. Buka **Settings → Voucher Type & Numbering Series**, pilih tipe voucher (mis. JOURNAL).
-2. Periksa pengaturan tipe: **Entri manual**, **Perlu approval**, **Auto-post setelah approval**.
-3. Klik **Tambah Series**, isi **Prefix** (JV) dan **Pattern** (mis. `{PREFIX}/{FY}/{#####}`).
+2. Periksa pengaturan tipe: **Entri manual** dan **Auto-post setelah approval**. **Perlu approval** hanya dibaca di sini; ubah di layar Alur Persetujuan ([Voucher](../voucher/alur.md), SOP-39).
+3. Klik **Tambah Series**, isi **Prefix** (JV) dan **Pattern** (mis. `{PREFIX}/{FY}/{#####}`). Untuk PO, pakai `{SOURCE}-{SPLIT}` supaya nomornya mengikuti Purchase Request, lalu isi juga pola untuk PO tanpa Purchase Request, misalnya `L{###}/{M}/{PREFIX}/{BRANCH}/{YYYY}` (DOC-25 K90, K98).
 4. Pilih **Reset** (FISCAL_YEAR untuk jurnal umum) dan **Waktu pemberian nomor** (ON_POST, default).
 5. Centang **Default**, periksa **Pratinjau nomor berikutnya** (mis. JV/2026/00001), lalu **Simpan**.
 
-**B. Aturan approval**
+**B. Alur persetujuan.** Diatur di layar tersendiri, SCR-59. Langkahnya ada di [Voucher](../voucher/alur.md) (SOP-39).
 
-1. Buka **Settings → Approval Rule**, klik **Baru**.
-2. Isi Company, **Tipe voucher** (opsional), **Nominal min–max** (berdasarkan total debit).
-3. Isi **Akun** dan/atau **Dimensi + nilai** bila aturan hanya berlaku untuk akun/dimensi tertentu.
-4. Isi **Step** (1, 2, …) dan **Role approver**.
-5. Isi **Prioritas** (angka kecil = prioritas tinggi) dan tanggal berlaku, lalu **Simpan**.
-6. Ulangi untuk setiap step/rentang nominal.
+**Contoh nomor**
+
+| Dokumen | Contoh | Artinya |
+|---|---|---|
+| Jurnal umum | `JV/2027/00001` | Jurnal pertama tahun buku 2027 di PT itu |
+| Purchase Request | `003/7/PR/ABC/2027` | PR ketiga cabang ABC tahun 2027, dibuat bulan Juli. Urutan tidak mulai ulang tiap bulan |
+| PO dari Purchase Request | `003/7/PO/ABC/2027-1` | PO pertama dari PR di atas |
+| PO tanpa Purchase Request | `L001/7/PO/ABC/2027` | Urutan sendiri, diawali huruf L |
 
 | Item | Isi |
 |---|---|
-| Kontrol | Setiap tipe voucher aktif wajib punya tepat satu series default. Perubahan pattern hanya berlaku untuk nomor berikutnya; reset tidak dapat diubah di tengah periode reset yang sudah dipakai. Pastikan setiap kombinasi voucher yang perlu approval tercakup aturan, kalau tidak pengguna tidak dapat submit. |
-| Hasil | Nomor voucher terbentuk otomatis saat posting; voucher diarahkan ke approver yang benar. |
-| Referensi | FD-07, FD-09; FR-014, FR-022, FR-039; SWL-03 |
+| Kontrol | Setiap tipe voucher aktif wajib punya tepat satu series default. Perubahan pattern hanya berlaku untuk nomor berikutnya; reset tidak dapat diubah di tengah periode reset yang sudah dipakai. |
+| Hasil | Nomor voucher terbentuk otomatis saat posting. |
+| Referensi | FD-07; FR-014, FR-039; SWL-03 |
 
 **Masalah umum**
 
 | Pesan | Tindakan |
 |---|---|
 | ACC-VAL-018 | Tipe voucher belum punya series default. Tambahkan series dan centang **Default**. |
-| ACC-VAL-027 | Aturan approval bertabrakan dengan aturan lain pada prioritas yang sama. Ubah prioritas atau kondisinya. |
-| ACC-VAL-030 (dilaporkan Accountant) | Tambahkan aturan approval yang mencakup voucher tersebut. |
 
 ## Yang tidak diurus modul ini
 
 | Hal | Modul |
 |---|---|
-| Siapa yang menyetujui voucher. Langkahnya ada di SOP-04 bagian B, tetapi dibangun terpisah | [Voucher (M4)](../voucher/alur.md) |
-| Akun default per PT, misalnya akun kas dan piutang yang terisi otomatis | [Master data (M12)](../master-data/alur.md) |
+| Siapa yang menyetujui voucher, dan batas nilainya (SCR-59, SOP-39) | [Voucher (M4)](../voucher/alur.md) |
+| Akun default per PT, misalnya akun kas dan piutang yang terisi otomatis, serta tarif pajak | [Master data (M12)](../master-data/alur.md) |
 | Rekening bank dan akunnya | [Bank (M11)](../bank/alur.md) |
 | Struktur BU dan Project, penugasan PT ke Project, dan PT baru | [Organisasi (M9)](../organisasi/alur.md) |
 | Format nomor Purchase Request dan Purchase Order | [Pembelian (M14)](../pembelian/alur.md) |
 | Laporan per Cost Center dan dimensi | [Laporan (M5)](../laporan/alur.md) |
+| Laporan arus kas yang memakai tanda baris di setiap akun | [Laporan](../laporan/alur.md) |
 
 ## Sumber
 
