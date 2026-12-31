@@ -105,7 +105,7 @@ _SOP-32_
 2. Cetak atau ekspor lembar hitung. Sistem menyimpan snapshot qty sistem pada jam opname.
 3. Penghitung memasukkan qty fisik per barang (dan batch).
 4. Sistem menghitung selisih qty dan nilai. Untuk setiap selisih, pilih **alasan** (hilang, rusak, kedaluwarsa, salah hitung).
-5. Ajukan. Kepala gudang memverifikasi hasil hitung; Manager Accounting (bukan penghitung) menyetujui dan memposting; eskalasi ke Finance Controller bila selisih melebihi CFG-ST08 (nilai **Perlu konfirmasi**, boleh kosong).
+5. Ajukan. Kepala gudang memverifikasi hasil hitung; Manager Accounting (bukan penghitung) menyetujui dan memposting; eskalasi ke Finance Controller bila selisih melebihi CFG-ST08, tanpa persetujuan Direksi (DOC-25 K77, K98). Nilainya diisi setelah opname pertama; selama kosong, cukup Manager Accounting (K93).
 6. Setelah disetujui, sistem memposting: lebih D 1150 / K 5230; kurang D 5230 / K 1150 (atau akun alasan). Contoh: sistem 100, hitung 97 @ Rp 3.200 → D 5230 / K 1150 Rp 9.600. Pembekuan gudang dibuka.
 
 *B. Saldo awal stok (cut-over)*

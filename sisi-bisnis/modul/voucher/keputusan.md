@@ -42,7 +42,7 @@ Tidak ada keputusan yang ditunggu. Data yang tetap ditagih:
 |---|---|---|
 | 1 | Nama penyetuju pertama dan kedua di tiap PT, dua orang berbeda (TA-41, DOC-25 K98) | Finance |
 
-Yang masih menunggu konfirmasi, tetapi tidak menahan pekerjaan: PM atas tombol tambah langkah dan jadwal layar Alur Persetujuan (FD-49, DOC-25 K73).
+Tombol tambah langkah dan jadwal layar Alur Persetujuan (FD-49, DOC-25 K73) diputuskan tim proyek 31 Des 2026 (K98), terbuka untuk koreksi PM.
 
 Pertanyaan lama sudah dijawab, digabung ke pertanyaan lain, atau dipindah ke usulan di bawah (disaring 17 dan 31 Des 2026).
 

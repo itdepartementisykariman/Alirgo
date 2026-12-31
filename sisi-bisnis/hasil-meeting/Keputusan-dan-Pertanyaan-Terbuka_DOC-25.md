@@ -6,7 +6,7 @@
 |---|---|
 | ID dokumen | DOC-25 |
 | Status | **Siap Review (`1.2.1`)** — Cakupan 1.2.1 = **wadah** data (struktur, field, format, template), bukan isi data. Gap wadah ditelaah 16 Des 2026 (§5): sebagian diputuskan, sisanya hold (§6) dan pertanyaan ke atasan (§7). Pengumpulan dataset riil, PIC bisnis, *control total*, dan sign-off Finance masuk tahap migrasi (`2.4.1` / `4.3.1` / `5.3.1` / `6.1.1`) |
-| Versi | 0.86 |
+| Versi | 0.87 |
 | Tanggal | 31 Desember 2026 |
 | Pemilik tugas | Konsultan Senior & Konsultan Junior (`Miftahullafid` & `Ahmad Maulana Shibghotulloh`) |
 | Rujukan PM | [01-Katalog-fitur](https://github.com/itdepartementisykariman/ERP_Architectures/blob/main/Reference%20PM/01-Katalog-fitur), [02-alur-dan-aturan](https://github.com/itdepartementisykariman/ERP_Architectures/blob/main/Reference%20PM/02-alur-dan-aturan), [06-backlog-dan-qa](https://github.com/itdepartementisykariman/ERP_Architectures/blob/main/Reference%20PM/06-backlog-dan-qa), [Monitoring Go-Live 29 Maret](https://github.com/itdepartementisykariman/ERP_Architectures/blob/main/Reference%20PM/Monitoring%20Finance%20Accounting%20Go%20Lice%2029%20Maret) (Tugas `1.2.1`, Risiko `R-01`, Keputusan `D-01`/`D-08`) |
@@ -27,8 +27,8 @@
 - **Keputusan 18 Des 2026 (§5.1 K25–K27):** Treasury Grup adalah role wadah yang di Isykariman dipegang Finance HO (K25); transaksi staf Finance BU dan project dapat dibatasi ke project-nya lewat parameter CFG-P08 (K26, rincian Usulan); cabang adalah sub-project di bawah Project (K27).
 - **Keputusan 19 Des 2026 (§5.1 K28):** isolasi tenant memakai satu database per tenant ditambah `erp_master`, mengikuti ADR-001 di `miftah_branch`.
 - **Keputusan 19 Des 2026 (§5.1 K29):** sampai go-live 29 Maret 2027, lingkupnya hanya kebutuhan Isykariman di Finance & Accounting, Procurement, Sales, dan Inventory. Core platform dan core bisnis yang dipakai keempat modul tetap dibangun dari awal; core khusus fitur produk untuk lini bisnis lain dikembangkan setelah go-live.
-- **Keputusan 25 Des 2026 (§5.1 K30):** penjualan unit properti ikut go-live 29 Maret 2027 di samping keempat modul K29. Ini mengubah K1(c) dan memberi pengecualian pada K24. Konfirmasi manajemen belum tercatat.
-- **Keputusan 26 Des 2026 (§5.1 K35):** Sales umum (toko/barang) ditunda sampai setelah go-live; Sales saat go-live hanya penjualan unit properti. Ini mengubah K29. Konfirmasi manajemen belum tercatat.
+- **Keputusan 25 Des 2026 (§5.1 K30):** penjualan unit properti ikut go-live 29 Maret 2027 di samping keempat modul K29. Ini mengubah K1(c) dan memberi pengecualian pada K24. Diputuskan tim proyek 31 Des 2026 (K98), terbuka untuk koreksi manajemen.
+- **Keputusan 26 Des 2026 (§5.1 K35):** Sales umum (toko/barang) ditunda sampai setelah go-live; Sales saat go-live hanya penjualan unit properti. Ini mengubah K29. Diputuskan tim proyek 31 Des 2026 (K98), terbuka untuk koreksi manajemen.
 - **Keputusan 26 Des 2026 (§5.1 K36):** unit baru boleh dijual setelah DBO menyetujui proyeknya satu kali. Harga terendah diisi Finance proyek, bukan Finance pusat. Rencana Harga dibangun setelah go-live.
 - **Keputusan 27 Des 2026 (§5.1 K37, K38):** hak akses Finance proyek dan cara mengecek bukti bayar ke bank disetujui. Harga cicilan lebih tinggi dari harga tunai, tetapi tetap sejak akad dan tanpa bunga.
 - **Keputusan 27 Des 2026 (§5.1 K39):** setelah proyek disetujui, harga unit dan harga terendah hanya berubah lewat pengajuan yang disetujui DBO, dan tidak mengenai pembeli yang sudah keep, booking, atau PPJB.
@@ -609,7 +609,7 @@ Hasil inventaris audit 16 Des 2026 atas seluruh dokumen. Butir di bawah tidak te
   - ERD-Viewer.html belum dibangun ulang untuk atribut BANK_ACCOUNT baru (perlu Python, `DOC/tools/build_erd_viewer.py`).
   - Mockup: menu Voucher Pengeluaran dan Jenis Biaya belum digambar, walaupun kode layarnya sudah ada (SCR-66, SCR-67, K96). SPK dan BAST belum punya kode layar.
   - Kartu P2P kartu B (swimlane) dan kolom perbandingan baru menampilkan Kepala Procurement; rute jenis biaya (SPV → DBO, K4) belum digambar.
-  - DOC-20 STOCK_RECONCILIATION belum punya field `verified_by`/`approved_by` (atau dinyatakan disimpan di instance workflow).
+  - DOC-20 STOCK_RECONCILIATION belum punya field `verified_by`/`approved_by`. **Selesai:** keduanya dibaca dari riwayat persetujuan, tidak disalin ke dokumen (K50, DR-OPS-055).
   - DOC-21 §3.9 penomoran lokal belum memuat ID DOC-25 (A1–B9, HD, TA) dan DOC-26 (M-, S-, X-, T-); catatan tabrakan A1 vs kode PT `A1`.
   - DOC-10 §3 contoh user ACCOUNTING_MANAGER hanya satu (PT-C1a).
 - **Penyetuju departemen (TA-14):** ditutup 17 Des 2026 (K4, K7).
@@ -712,3 +712,4 @@ Hasil inventaris audit 16 Des 2026 atas seluruh dokumen. Butir di bawah tidak te
 | 0.84 | 31 Desember 2026 | §5.1: K97 (memuat unit dan pembeli berjalan); K49, K54, K65, dan K92 diberi rujukan; §1, §7 TA-64, §8 (DOC-14 §3.154). |
 | 0.85 | 31 Desember 2026 | §5.1: K98 (tim proyek memutuskan 69 usulan tanpa menunggu jawaban); K24, K45, K49, K57, K62, K64, K66, K73, K77, K80, K84, K90, K91, dan K93 diberi rujukan; §1; §7 kolom TA diberi status; §7.4, §8 (DOC-14 §3.155). |
 | 0.86 | 31 Desember 2026 | Nama PT legal Gym diganti nama dummy PT A1 (GYM); data asli dimuat sesuai fasenya (DOC-14 §3.156). |
+| 0.87 | 31 Desember 2026 | §8: penyetuju opname selesai (K50). Tidak ada keputusan baru. Ringkasan K30 dan K35 mengikuti K98 (DOC-14 §3.157). |

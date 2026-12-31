@@ -45,9 +45,9 @@ Nilai ini diisi untuk grup, lalu hanya untuk PT atau proyek yang berbeda. DBO me
 
 | Kode | Parameter | Pilihan | Nilai | Status | Pemilik keputusan |
 |---|---|---|---|---|---|
-| P-01 | Masa berlaku keep | Hari, boleh kosong | 3 hari | Rekomendasi, dipakai sementara (DOC-25 K80) | Properti |
-| P-02 | Masa berlaku booking | Hari, boleh kosong | 14 hari kalender | Rekomendasi, dipakai sementara (DOC-25 K80) | Properti |
-| P-03 | Pengingat sebelum masa habis | Hari, boleh kosong | 1 hari untuk keep, 3 hari untuk booking | Rekomendasi, dipakai sementara (DOC-25 K80) | Properti |
+| P-01 | Masa berlaku keep | Hari, boleh kosong | 3 hari | Diputuskan tim proyek 31 Des 2026 (DOC-25 K80, K98), terbuka untuk koreksi | Properti |
+| P-02 | Masa berlaku booking | Hari, boleh kosong | 14 hari kalender | Diputuskan tim proyek 31 Des 2026 (DOC-25 K80, K98), terbuka untuk koreksi | Properti |
+| P-03 | Pengingat sebelum masa habis | Hari, boleh kosong | 1 hari untuk keep, 3 hari untuk booking | Diputuskan tim proyek 31 Des 2026 (DOC-25 K80, K98), terbuka untuk koreksi | Properti |
 | P-04 | Uang saat masa keep atau booking habis | Dikembalikan / dipotong / diperiksa Finance | Keep dikembalikan penuh. Booking dihitung sesuai K19, Finance yang menetapkan | Rekomendasi | Finance |
 | P-05 | Potongan saat batal | Per alasan batal | Sistem menghitung usulan, Finance yang menetapkan | Ditetapkan 17 Des 2026 (DOC-25 K19) | Finance |
 | P-06 | Penyetuju diskon | Role di alur persetujuan | DBO, untuk semua diskon | Ditetapkan 26 Des 2026 (DOC-25 K31) | Properti |

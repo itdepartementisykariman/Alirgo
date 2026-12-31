@@ -6,7 +6,7 @@
 |---|---|---|
 | Stok yang masih dicatat di luar sistem, termasuk gym, memakai akun 1151 per PT dan project | 31 Des 2026 | DOC-25 K91 |
 | Stok gym tetap di sistem GFC sampai ringkasan kasir hariannya siap. Stok project properti dan HO berjalan lebih dulu | 28 Des 2026 | DOC-25 K43 |
-| Penjualan barang dan jasa di luar unit properti ditunda sampai setelah go-live. Faktur penjualan milik Accounting tetap ikut. Perlu konfirmasi manajemen | 26 Des 2026 | DOC-25 K35 |
+| Penjualan barang dan jasa di luar unit properti ditunda sampai setelah go-live. Faktur penjualan milik Accounting tetap ikut. Diputuskan tim proyek, terbuka untuk koreksi manajemen | 26 dan 31 Des 2026 | DOC-25 K35, K98 |
 | Pencatatan dan setoran PPh/BPJS oleh sistem tidak masuk go-live. Accounting mencatat utangnya dengan jurnal manual | 16 Des 2026 | DOC-25 K1 |
 | Dokumen gudang, pembelian, dan penjualan langsung membentuk jurnal, tanpa persetujuan voucher. Payment Entry tetap perlu disetujui | 7 Des 2026 | BR-OPS-012 |
 | Nilai persediaan di pembukuan ikut berubah setiap ada barang masuk atau keluar | 7 Des 2026 | D-OPS-05 |

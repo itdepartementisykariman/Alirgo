@@ -16,4 +16,4 @@ Dokumen per jenis yang menjadi sumber folder `modul/`. Nomor `DOC-xx` di akhir n
 | DOC-26 | [Notulen-Procurement-15-Des-2026_DOC-26.md](../hasil-meeting/Notulen-Procurement-15-Des-2026_DOC-26.md) | `DOC-26_MOM_Meeting-Procurement-20261215.md` |
 | – | [Daftar-Pengaturan-Master-Dulu.md](../panduan/Daftar-Pengaturan-Master-Dulu.md) | `Daftar-Pengaturan-Master-Dulu.md` |
 
-Setara dengan dokumen di ERP_Architectures per DOC-14 versi 2.150 (31 Des 2026). Di sana, isi folder `DOC` sekarang dibagi ke folder bernomor 00 sampai 07. Isinya tidak diubah, kecuali nama file dan tautan antar-dokumen. Bila dokumen di ERP_Architectures diperbarui, salin ulang ke nama yang sesuai di tabel ini.
+Setara dengan dokumen di ERP_Architectures per DOC-14 versi 2.151 (31 Des 2026). Di sana, isi folder `DOC` sekarang dibagi ke folder bernomor 00 sampai 07. Isinya tidak diubah, kecuali nama file dan tautan antar-dokumen. Bila dokumen di ERP_Architectures diperbarui, salin ulang ke nama yang sesuai di tabel ini.

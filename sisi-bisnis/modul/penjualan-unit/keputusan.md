@@ -19,7 +19,7 @@ Baris bertanda **tim proyek** diputuskan tim proyek lewat DOC-25 K98 dan terbuka
 | Ganti nama pembeli ditahan sampai bukti pajak pembeli lama ada. Pindah unit disetujui DBO, hanya di PT dan proyek yang sama | 31 Des 2026 | DOC-25 K86 |
 | Unit yang HPP anggarannya belum diisi belum dapat dijual | 31 Des 2026 | DOC-25 K83 |
 | Harga di bawah HPP anggaran ditolak tanpa jalur persetujuan. Ini mencabut aturan lama yang memperbolehkannya dengan persetujuan DBO (K41) atau Direktur Utama (K55) | 31 Des 2026 | DOC-25 K82 |
-| Isian awal keep 3 hari dan booking 14 hari dipakai sementara | 30 Des 2026 | DOC-25 K80 |
+| Isian awal keep 3 hari dan booking 14 hari dipakai. Diputuskan tim proyek, terbuka untuk koreksi | 30 dan 31 Des 2026 | DOC-25 K80, K98 |
 | Uang tunai di lokasi diterima admin yang ditunjuk, diberi kuitansi, dan disetor paling lama 1 hari kerja (**tim proyek**) | 31 Des 2026 | DOC-25 K80, TA-32, K98 |
 | PPN dicatat otomatis saat uang pembeli diterima, bila PT sudah PKP dan perlakuannya dipungut. Pengaturannya mati sampai konsultan pajak menjawab; sementara itu Accounting menjurnalnya tiap bulan | 29 Des 2026 | DOC-25 K71, P-16 |
 | Pengembalian uang pembeli mulai Rp 50.000.000 juga disetujui Finance Controller (**tim proyek**) | 29 Des 2026 | DOC-25 K67, K98 |
@@ -31,7 +31,7 @@ Baris bertanda **tim proyek** diputuskan tim proyek lewat DOC-25 K98 dan terbuka
 | Harga cicilan boleh lebih tinggi dari harga tunai, tanpa bunga | 27 Des 2026 | DOC-25 K38 |
 | Finance proyek memeriksa bukti bayar dan PPJB, hanya untuk proyek yang dipegangnya. Bukti boleh diterima sebelum rekening korannya diimpor, dengan tanda "belum cocok bank" | 27 Des 2026 | DOC-25 K37 |
 | DBO menyetujui proyek satu kali sebelum unitnya dijual. Harga terendah diisi Finance proyek, dan Finance pusat hanya melihat | 26 Des 2026 | DOC-25 K36 |
-| Penjualan barang dan jasa umum ditunda, jadi penjualan unit menjadi satu-satunya isi Sales saat go-live. Perlu konfirmasi manajemen | 26 Des 2026 | DOC-25 K35 |
+| Penjualan barang dan jasa umum ditunda, jadi penjualan unit menjadi satu-satunya isi Sales saat go-live. Diputuskan tim proyek, terbuka untuk koreksi manajemen | 26 dan 31 Des 2026 | DOC-25 K35, K98 |
 | Pembatalan disetujui Supervisor Lokasi sebelum PPJB, dan DBO sesudahnya | 26 Des 2026 | DOC-25 K33 |
 | Semua diskon unit disetujui DBO sebelum booking | 26 Des 2026 | DOC-25 K31 |
 | Penjualan unit properti ikut go-live 29 Maret 2027. Konfirmasi manajemen belum tercatat | 25 Des 2026 | DOC-25 K30 |

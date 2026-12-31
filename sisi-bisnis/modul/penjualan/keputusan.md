@@ -6,7 +6,7 @@
 
 | Keputusan | Tanggal | Rujukan |
 |---|---|---|
-| Penjualan barang dan jasa umum ditunda sampai setelah go-live 29 Maret 2027. Saat go-live hanya wadah datanya yang disiapkan. Perlu konfirmasi manajemen | 26 Des 2026 | DOC-25 K35 |
+| Penjualan barang dan jasa umum ditunda sampai setelah go-live 29 Maret 2027. Saat go-live hanya wadah datanya yang disiapkan. Diputuskan tim proyek, terbuka untuk koreksi manajemen | 26 dan 31 Des 2026 | DOC-25 K35, K98 |
 | Harga di bawah daftar, barang kembali, dan penutupan pesanan diputuskan Supervisor Lokasi, menggantikan Manajer Penjualan. Diskon di atas batas dan pelampauan batas kredit naik ke DBO | 26 Des 2026 | DOC-25 K32, CFG-SL08 |
 | Batas diskon Supervisor diatur per lokasi dan boleh diganti kapan saja. Selama kosong, Supervisor memutuskan dan DBO diberi tahu | 26 Des 2026 | DOC-25 K32, CFG-SL08 |
 | Stok gym tetap dicatat di sistem GFC sampai ringkasan kasir hariannya siap | 27 Des 2026 | DOC-25 K43 |

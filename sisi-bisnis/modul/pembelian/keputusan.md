@@ -81,7 +81,7 @@ Tidak perlu dijawab. Sistem dibangun dengan cara ini, kecuali ada yang keberatan
 | Hal | Dampak ke bisnis |
 |---|---|
 | Bentuk tabel RAB dan kolom alasan belanja | Usulannya dipakai dan dikunci 15 Januari 2027. Cara kerjanya tidak berubah |
-| Jadwal layar Anggaran Proyek | Menunggu PM. Dua tab pertamanya wajib saat go-live |
+| Jadwal layar Anggaran Proyek | 22–26 Februari 2027. Tabel, kategori, dan isian nilai SPK selesai sebelum 8 Februari. Diputuskan tim proyek (DOC-25 K98), terbuka untuk koreksi PM. Dua tab pertamanya wajib saat go-live |
 | Pelacakan pesanan dan harga per kota | Tercatat di tahap yang sama dengan SPK. Diusulkan dimajukan ke tahap pembelian, supaya cabang tidak memakai cara lama dulu |
 | Daftar alasan tanpa 3 penawaran | Belum punya tempat simpan sendiri |
 

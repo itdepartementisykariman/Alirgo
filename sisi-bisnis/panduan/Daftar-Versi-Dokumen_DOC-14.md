@@ -5,7 +5,7 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Aktif. Diperbarui setiap kali dokumen atau file proyek berubah |
-| Versi | 2.150 |
+| Versi | 2.151 |
 | Tanggal | 31 Desember 2026 |
 | Pemilik | System Analyst / Functional Consultant |
 
@@ -37,29 +37,29 @@
 | DOC-00 | `README.md` | Panduan folder: mulai dari sini, file mana untuk kebutuhan apa | — | 29 Des 2026 | Aktif | Semua |
 | DOC-01 | `Kebutuhan-Bisnis_DOC-01.md` | Business Requirements Document (BRD) — Akuntansi + Operasional (§6.2 usulan BREQ-026–033) | 0.8.30 | 31 Des 2026 | Draft | Sponsor, Finance, Product Owner |
 | DOC-02 | `Kebutuhan-Sistem-Accounting_DOC-02.md` | Spesifikasi Kebutuhan Sistem (SRS, FRD induk; indeks FR operasional §6.8) | 0.8.30 | 31 Des 2026 | Draft | Product Owner, System Analyst, Engineering |
-| DOC-03 | `User-Story-dan-Kriteria-Uji_DOC-03.md` | User Stories dan Acceptance Criteria (termasuk US-MD/SL/PU/ST/IN) | 0.13.37 | 31 Des 2026 | Draft | Product Owner, QA, Engineering |
+| DOC-03 | `User-Story-dan-Kriteria-Uji_DOC-03.md` | User Stories dan Acceptance Criteria (termasuk US-MD/SL/PU/ST/IN) | 0.13.38 | 31 Des 2026 | Draft | Product Owner, QA, Engineering |
 | DOC-04 | `Matriks-Keterlacakan_DOC-04.md` | Requirement Traceability Matrix (RTM) | 0.8.53 | 31 Des 2026 | Draft | QA, System Analyst |
-| DOC-05 | `Alur-Proses-Lama-dan-Baru_DOC-05.md` | Process Flow As-Is / To-Be (termasuk §6C modul operasional, §2.6 As-Is Finance) | 0.7.14 | 31 Des 2026 | Draft (As-Is Finance sebagian, belum divalidasi) | Finance, Product Owner |
-| DOC-06 | `Model-Data-Accounting_DOC-06.md` | ERD dan Model Data Logis — Accounting | 0.9.28 | 31 Des 2026 | Draft. Versi draw.io: FILE-04 (dibangun ulang 17 Des 2026, §3.70) | Architecture, Engineering |
+| DOC-05 | `Alur-Proses-Lama-dan-Baru_DOC-05.md` | Process Flow As-Is / To-Be (termasuk §6C modul operasional, §2.6 As-Is Finance) | 0.7.15 | 31 Des 2026 | Draft (As-Is Finance sebagian, belum divalidasi) | Finance, Product Owner |
+| DOC-06 | `Model-Data-Accounting_DOC-06.md` | ERD dan Model Data Logis — Accounting | 0.9.29 | 31 Des 2026 | Draft. Versi draw.io: FILE-04 (dibangun ulang 17 Des 2026, §3.70) | Architecture, Engineering |
 | DOC-07 | `Diagram-Sistem-Lengkap_DOC-07.md` | Diagram Sistem — Versi Detail | 0.6.10 | 31 Des 2026 | Draft | Engineering, System Analyst |
 | DOC-08 | `Diagram-Sistem-Ringkas_DOC-08.md` | Diagram Sistem — Versi Ringkas (UML) | 0.6.2 | 30 Des 2026 | Draft | Semua pembaca |
-| DOC-09 | `Spesifikasi-Fungsional_DOC-09.md` | Functional Specification (FSD) / Solution Design (termasuk FD-34–FD-41, SCR-40–SCR-58) | 0.60 | 31 Des 2026 | Draft | Product Owner, Finance, Engineering |
-| DOC-10 | `Buku-Kerja-Konfigurasi_DOC-10.md` | Configuration Workbook / Setup Guide (termasuk §2.R CFG-SL/PU/ST) | 0.22.37 | 31 Des 2026 | Draft | Tim implementasi, Finance Admin |
-| DOC-11 | `SOP-dan-Panduan-Pengguna_DOC-11.md` | SOP / User Manual (termasuk SOP-27–SOP-40; SOP-34–40 draft) | 0.13.54 | 31 Des 2026 | Draft | Pengguna Finance, Sales, Purchasing, Gudang |
-| DOC-12 | `Panduan-Engineering_DOC-12.md` | Engineering Handover Guide (pintu masuk developer; §11 butir Perlu konfirmasi/Ditahan) | 0.11.22 | 31 Des 2026 | Draft, siap dibaca developer dengan catatan §11 | Tim Fullstack Engineering |
-| DOC-13 | `Struktur-Organisasi_DOC-13.md` | Catatan Teknis Struktur Organisasi Berjenjang (D-ORG-01–19) | 1.7.5 | 31 Des 2026 | **Disetujui**, diterapkan ke baseline | Product Owner, Finance, Engineering |
-| DOC-14 | `Daftar-Versi-Dokumen_DOC-14.md` | Document Register dan Riwayat Versi (dokumen ini) | 2.150 | 31 Des 2026 | Aktif | Semua |
+| DOC-09 | `Spesifikasi-Fungsional_DOC-09.md` | Functional Specification (FSD) / Solution Design (termasuk FD-34–FD-41, SCR-40–SCR-58) | 0.61 | 31 Des 2026 | Draft | Product Owner, Finance, Engineering |
+| DOC-10 | `Buku-Kerja-Konfigurasi_DOC-10.md` | Configuration Workbook / Setup Guide (termasuk §2.R CFG-SL/PU/ST) | 0.22.38 | 31 Des 2026 | Draft | Tim implementasi, Finance Admin |
+| DOC-11 | `SOP-dan-Panduan-Pengguna_DOC-11.md` | SOP / User Manual (termasuk SOP-27–SOP-40; SOP-34–40 draft) | 0.13.55 | 31 Des 2026 | Draft | Pengguna Finance, Sales, Purchasing, Gudang |
+| DOC-12 | `Panduan-Engineering_DOC-12.md` | Engineering Handover Guide (pintu masuk developer; §11 butir Perlu konfirmasi/Ditahan) | 0.11.23 | 31 Des 2026 | Draft, siap dibaca developer dengan catatan §11 | Tim Fullstack Engineering |
+| DOC-13 | `Struktur-Organisasi_DOC-13.md` | Catatan Teknis Struktur Organisasi Berjenjang (D-ORG-01–19) | 1.7.6 | 31 Des 2026 | **Disetujui**, diterapkan ke baseline | Product Owner, Finance, Engineering |
+| DOC-14 | `Daftar-Versi-Dokumen_DOC-14.md` | Document Register dan Riwayat Versi (dokumen ini) | 2.151 | 31 Des 2026 | Aktif | Semua |
 | DOC-15 | `Analisis-Dashboard-Grup_DOC-15.md` | Analisis Kesenjangan dan Spesifikasi Dashboard Konsol Grup | 1.2.3 | 19 Des 2026 | **Disetujui**, diterapkan ke baseline | Product Owner, Finance, Engineering |
 | DOC-16 | `Penyelarasan-Mockup_DOC-16.md` | Penyelarasan Mockup ISYKARIMAN GROUP dengan Rancangan (COA tunggal lengkap §4.2) | 1.4.4 | 17 Des 2026 | Diterapkan ke baseline. OQ-IKG tertutup | Product Owner, Finance, Engineering |
-| DOC-17 | `Blueprint-dan-Tech-Stack_DOC-17.md` | Solution Blueprint dan Tech Stack (TRD utama) | 0.6.4 | 31 Des 2026 | Draft. T1–T7 ditetapkan sebagai baseline (dapat ditinjau TSE) | Technical Solution Engineer, Tech Lead |
-| DOC-18 | `Kebutuhan-Modul-Operasional_DOC-18.md` | Spesifikasi Kebutuhan Modul Operasional: Sales, Purchase, Gudang/Stok, Inventory (87 FR, termasuk SPK, Voucher Pengeluaran, dan pengeluaran non-PO) | 0.9.47 | 31 Des 2026 | Draft, keputusan ditetapkan | Product Owner, Sales, Purchasing, Gudang, Finance, Engineering |
-| DOC-19 | `Katalog-Master-Data_DOC-19.md` | Katalog Master Data (54 master, padanan ERPNext/Odoo, D-OPS-01–10) | 0.5.33 | 31 Des 2026 | Draft, keputusan ditetapkan | Product Owner, Data Owner, Finance, Engineering |
-| DOC-20 | `Model-Data-Operasional_DOC-20.md` | ERD dan Model Data Logis — Modul Operasional (SA-12–SA-20, 103 entitas; §4.6A entitas usulan procurement) | 0.4.39 | 31 Des 2026 | Draft, baseline model logis. Versi draw.io: FILE-07 | Architecture, Engineering |
+| DOC-17 | `Blueprint-dan-Tech-Stack_DOC-17.md` | Solution Blueprint dan Tech Stack (TRD utama) | 0.6.5 | 31 Des 2026 | Draft. T1–T7 ditetapkan sebagai baseline (dapat ditinjau TSE) | Technical Solution Engineer, Tech Lead |
+| DOC-18 | `Kebutuhan-Modul-Operasional_DOC-18.md` | Spesifikasi Kebutuhan Modul Operasional: Sales, Purchase, Gudang/Stok, Inventory (87 FR, termasuk SPK, Voucher Pengeluaran, dan pengeluaran non-PO) | 0.9.48 | 31 Des 2026 | Draft, keputusan ditetapkan | Product Owner, Sales, Purchasing, Gudang, Finance, Engineering |
+| DOC-19 | `Katalog-Master-Data_DOC-19.md` | Katalog Master Data (54 master, padanan ERPNext/Odoo, D-OPS-01–10) | 0.5.34 | 31 Des 2026 | Draft, keputusan ditetapkan | Product Owner, Data Owner, Finance, Engineering |
+| DOC-20 | `Model-Data-Operasional_DOC-20.md` | ERD dan Model Data Logis — Modul Operasional (SA-12–SA-20, 103 entitas; §4.6A entitas usulan procurement) | 0.4.40 | 31 Des 2026 | Draft, baseline model logis. Versi draw.io: FILE-07 | Architecture, Engineering |
 | DOC-21 | `Glosarium_DOC-21.md` | Glosarium kode ID (±80 awalan), peta dokumen BRD/FRD/TRD, konvensi nama file | 1.9.9 | 30 Des 2026 | Aktif | Semua |
 | DOC-22 | `Peta-Menu-dan-Hak-Akses_DOC-22.md` | Peta menu, fitur per menu, kaitan antar modul, alur integrasi, matriks hak akses (acuan Odoo/ERPNext/Accurate) | 0.10.23 | 31 Des 2026 | Draft; usulan ditetapkan, F-08–F-10 terbuka | Product Owner, UI/UX, Finance, Engineering, QA |
 | DOC-23 | `Review-Proses-Finance_DOC-23.md` | Finance & Accounting Business Process Review: As-Is Finance, masalah, kesenjangan terhadap baseline, usulan BREQ-026–033, OQ-FIN-01–34 | 0.8.8 | 31 Des 2026 | Draft discovery, **belum disetujui** | Finance, Accounting, Product Owner, Management |
-| DOC-24 | `Usulan-Modul-Workflow_DOC-24.md` | Rancangan Modul Workflow berpola Frappe Workflow: celah rancangan persetujuan saat ini, keputusan usulan D-WF, FR-WF, template WFT-01–16, OQ-WF-01–12 | 0.9.19 | 31 Des 2026 | Draft; **modul dipilih 17 Des 2026**, rancangan rinci masih ditinjau | Product Owner, Finance, Engineering |
-| DOC-25 | `Keputusan-dan-Pertanyaan-Terbuka_DOC-25.md` | Register telaah AL-20..35, inventaris wadah 7 objek data, keputusan gap wadah, hold, dan pertanyaan ke atasan (subtugas 1.2.1) | 0.86 | 31 Des 2026 | Siap review | System Analyst, Finance |
+| DOC-24 | `Usulan-Modul-Workflow_DOC-24.md` | Rancangan Modul Workflow berpola Frappe Workflow: celah rancangan persetujuan saat ini, keputusan usulan D-WF, FR-WF, template WFT-01–16, OQ-WF-01–12 | 0.9.20 | 31 Des 2026 | Draft; **modul dipilih 17 Des 2026**, rancangan rinci masih ditinjau | Product Owner, Finance, Engineering |
+| DOC-25 | `Keputusan-dan-Pertanyaan-Terbuka_DOC-25.md` | Register telaah AL-20..35, inventaris wadah 7 objek data, keputusan gap wadah, hold, dan pertanyaan ke atasan (subtugas 1.2.1) | 0.87 | 31 Des 2026 | Siap review | System Analyst, Finance |
 | DOC-26 | `Notulen-Procurement-15-Des-2026_DOC-26.md` | Notulen Meeting Procurement 15 Des 2026: alur material dan SPK, matriks persetujuan, Voucher Pengeluaran, OQ-PRC-01–20 | 1.11 | 31 Des 2026 | Final notulen; butir Perlu konfirmasi/Hold belum mengikat | Procurement, Finance, Product Owner, System Analyst |
 | — | `UAT-Test-Scripts.md` | UAT Test Scripts | — | — | **Ditunda** atas permintaan, belum dibuat | QA, Finance |
 
@@ -79,14 +79,14 @@
 | TOOL-04 | `tools/Build-ErdViewer.ps1` + `tools/erd-viewer.template.html` | Script dan template pembangun ERD-Viewer.html | 0.2 | 7 Des 2026 | Membaca DOC-06 + DOC-20 |
 | FILE-09 | `Review-Proses-Finance-8-Des-2026.html` | Versi bergambar DOC-23: swimlane Cash In, Cash Out, perubahan lahan, penerimaan Gym; siklus bayar harian; matriks kesenjangan dengan filter dan pop-up rincian; tanpa internet | 0.4 | 9 Des 2026 | Ditulis tangan dari DOC-23. Bila berbeda, DOC-23 yang berlaku |
 | FILE-10 | `Daftar-Pertanyaan-Finance-8-Des-2026.html` | Lembar kerja meeting lanjutan Finance & Accounting: 32 pertanyaan (DOC-23 §7) di bagian A–E per prioritas, jawaban bisa diisi, disalin, dicetak; tanpa internet | 0.4 | 9 Des 2026 | Jawaban tersimpan di browser pengguna saja; hasil dicatat ke DOC-23 |
-| FILE-11 | `Kartu-Alur-P2P-MR-to-Accounting.html` | Kartu alur Procure to Pay (5 kartu): A pengadaan dari Purchase Request (disetujui PM), PO (SPV, Kepala Procurement ≥ CFG-PU10), pengiriman vendor, Material On-Site, PI dengan COA dadakan, Voucher Pengeluaran, PE, bank, tutup buku; B belanja langsung / pengeluaran non-PO (barang di atas CFG-PU02 dan biaya di atas CFG-PU13 dengan alasan wajib, K85) dengan Voucher Pengeluaran; C retur pembelian dan debit note; D perbandingan alur procurement lama vs baru (meeting 15 Des 2026); E bayar termin kontraktor dan potong PPh (DOC-25 K48) | — | 29 Des 2026 | Ditulis tangan, tidak diberi nomor versi. Acuan dokumen tertulis di kepala tiap kartu. Memakai `kartu-glosarium.js`. Dirujuk DOC-10 (CFG-PU10–PU12) dan DOC-18 §5.3. |
+| FILE-11 | `Kartu-Alur-P2P-MR-to-Accounting.html` | Kartu alur Procure to Pay (5 kartu): A pengadaan dari Purchase Request (disetujui PM), PO (SPV, Kepala Procurement ≥ CFG-PU10), pengiriman vendor, Material On-Site, PI dengan COA dadakan, Voucher Pengeluaran, PE, bank, tutup buku; B belanja langsung / pengeluaran non-PO (barang di atas CFG-PU02 dan biaya di atas CFG-PU13 dengan alasan wajib, K85) dengan Voucher Pengeluaran; C retur pembelian dan debit note; D perbandingan alur procurement lama vs baru (meeting 15 Des 2026); E bayar termin kontraktor dan potong PPh (DOC-25 K48) | — | 31 Des 2026 | Ditulis tangan, tidak diberi nomor versi. Acuan dokumen tertulis di kepala tiap kartu. Memakai `kartu-glosarium.js`. Dirujuk DOC-10 (CFG-PU10–PU12) dan DOC-18 §5.3. |
 | FILE-12 | `Kartu-Alur-O2C-Penjualan.html` | Kartu alur Order to Cash (3 kartu): A penjualan resmi Quotation, SO, DN, SI, PE, bank; B penjualan kounter dan uang muka pelanggan (2123); C retur penjualan dan credit note | — | 29 Des 2026 | Ditulis tangan, tidak diberi nomor versi. Acuan dokumen tertulis di kepala tiap kartu. Memakai `kartu-glosarium.js`. |
-| FILE-13 | `Kartu-Alur-Inventory-Persediaan.html` | Kartu alur persediaan (4 kartu): A pemakaian barang, penerimaan lain, pesan ulang otomatis; B transfer stok antar-project (1190) dan antar-PT berpasangan (P1); C stock opname, saldo awal (3900), repost valuasi mundur; D bahan bangunan dibagi ke unit (DOC-25 K44, K45) | — | 29 Des 2026 | Ditulis tangan, tidak diberi nomor versi. Acuan dokumen tertulis di kepala tiap kartu. Memakai `kartu-glosarium.js`. |
-| FILE-14 | `Kartu-Alur-R2R-Accounting.html` | Kartu alur Record to Report (4 kartu): A jurnal manual, approval FD-09, reversal; B jurnal antar-PT berpasangan (1130/2140) dan alokasi biaya bersama; C tutup periode bulanan dan reopen (FD-14); D saldo awal go-live (DOC-25 K46, K49) | — | 29 Des 2026 | Ditulis tangan, tidak diberi nomor versi. Acuan dokumen tertulis di kepala tiap kartu. Memakai `kartu-glosarium.js`. |
+| FILE-13 | `Kartu-Alur-Inventory-Persediaan.html` | Kartu alur persediaan (4 kartu): A pemakaian barang, penerimaan lain, pesan ulang otomatis; B transfer stok antar-project (1190) dan antar-PT berpasangan (P1); C stock opname, saldo awal (3900), repost valuasi mundur; D bahan bangunan dibagi ke unit (DOC-25 K44, K45) | — | 31 Des 2026 | Ditulis tangan, tidak diberi nomor versi. Acuan dokumen tertulis di kepala tiap kartu. Memakai `kartu-glosarium.js`. |
+| FILE-14 | `Kartu-Alur-R2R-Accounting.html` | Kartu alur Record to Report (4 kartu): A jurnal manual, approval FD-09, reversal; B jurnal antar-PT berpasangan (1130/2140) dan alokasi biaya bersama; C tutup periode bulanan dan reopen (FD-14); D saldo awal go-live (DOC-25 K46, K49) | — | 31 Des 2026 | Ditulis tangan, tidak diberi nomor versi. Acuan dokumen tertulis di kepala tiap kartu. Memakai `kartu-glosarium.js`. |
 | FILE-15 | `Kartu-Alur-Treasury-Kas-Bank.html` | Kartu alur treasury (2 kartu): A rekonsiliasi bank terpusat; B pemindahan dana antar-project di rekening bersama (1190) dan rekonsiliasi penerimaan unit/gym (discovery DOC-23) | — | 29 Des 2026 | Ditulis tangan, tidak diberi nomor versi. Acuan dokumen tertulis di kepala tiap kartu. Memakai `kartu-glosarium.js`. |
 | FILE-19 | `Kartu-Alur-Properti-Penjualan-Unit.html` | Kartu alur penjualan unit properti (5 kartu): A dari proyek disetujui sampai lunas; B keep, diskon, booking; C uang masuk; D pembatalan dan pengembalian uang; E perubahan harga | — | 31 Des 2026 | Ditulis tangan, tidak diberi nomor versi. Acuan: DOC-25 K19, K30–K40, K50, K53, K54, K56, K82 dan Property Modul 07. Layar SCR-68 sampai SCR-73. Memakai `kartu-glosarium.js`. |
 | FILE-20 | `Alirgo-ERP-Isykariman.html` | Halaman arsitektur satu file, tanpa internet: ringkasan, fitur, penjualan unit, arsitektur, ERD, 12 alur bisnis, API, rancangan layar, go-live dan uji, keputusan K, pertanyaan terbuka, serta 20 dokumen yang dapat dibaca dan dicari | *generated* | 31 Des 2026 (sampai K98; K62 masih Usulan) | **Jangan diedit manual.** Bangun ulang dengan TOOL-11 setelah keputusan atau dokumen sumbernya berubah. |
-| — | `kartu-glosarium.js` | Skrip bersama FILE-11–FILE-15 dan FILE-19: kamus kode rujukan (arti dan lokasi dokumen) untuk tooltip, serta pembagian kode umum lintas kartu dan kode khusus satu kartu | — | 28 Des 2026 | Tidak diberi versi. Arti dan lokasi kode ditulis manual di dalam skrip. |
+| — | `kartu-glosarium.js` | Skrip bersama FILE-11–FILE-15 dan FILE-19: kamus kode rujukan (arti dan lokasi dokumen) untuk tooltip, serta pembagian kode umum lintas kartu dan kode khusus satu kartu | — | 31 Des 2026 | Tidak diberi versi. Arti dan lokasi kode ditulis manual di dalam skrip. |
 | FILE-16 | `Peta-Pengetahuan-ERP.html` | Peta pengetahuan interaktif: konsep besar → seri kode → butir, definisi dan relasi antar-butir, istilah, entitas ERD, role, permission, akun; Kartu Alur sebagai swimlane; cek dukungan dokumen per langkah alur (12 jenis: kebutuhan, layar, aturan, validasi, data, akses, kontrol, konfigurasi, akun, uji, panduan, terbuka); audit otomatis | *generated* | 17 Des 2026 | **Jangan diedit manual.** TOOL-09. Satu file, data tertanam; buka langsung di browser tanpa server dan tanpa internet. |
 | FILE-17 | `Peta-Koneksi-Repo.html` | Peta koneksi antar-file repo: siapa merujuk siapa, versi dan status tiap file dari register ini | *generated* | 17 Des 2026 | **Jangan diedit manual.** TOOL-09. |
 | FILE-18 | `Panduan-Review.md` | Panduan review: pembagian dua repo, padanan file lama dan baru, urutan review, dan cara memasukkan hasilnya | 1.1 | 29 Des 2026 | Aktif, alur review berstatus usulan |
@@ -2843,6 +2843,35 @@ Arahan pengguna: nama PT asli belum dipakai. Semua dokumen memakai nama dummy sa
 
 DOC-01, 05, 10, 12, 18, 19, 23, 25, Kartu Alur Treasury, glosarium, dan User Side disesuaikan.
 
+### 3.157 31 Desember 2026 — Teks lama disamakan dengan DOC-25
+
+Beberapa bagian masih memuat aturan lama, padahal jawabannya sudah tercatat di DOC-25. Status "menunggu" juga diganti bila usulannya sudah diputuskan tim proyek (K98). Itu bukan persetujuan Finance, PM, atau pihak lain. Soal pajak, hukum, dan syariah serta data lapangan tetap ditulis menunggu. Tidak ada keputusan baru di sini.
+
+| Dokumen | Versi | Perubahan |
+|---|---|---|
+| DOC-06 | 0.9.28 → 0.9.29 | §9.2: urutan nomor Purchase Request dan PO; §5.1: `TENANTS.migration_status` dan catatan tabel login; `UNIT_CANCELLATION_INCOME` = 4190. |
+| DOC-09 | 0.60 → 0.61 | FD-47 dan R-14.12: akun 4190, 3210, dan 2180; R-38.15; R-16.5: RPT-OPS-25 dan 26; R-27.2: salah ketik; status TA-09, 32, 34, 50, 51, 52, K73, dan K84 mengikuti K98. |
+| DOC-11 | 0.13.54 → 0.13.55 | SOP-32: eskalasi CFG-ST08 cukup Finance Controller; SOP-35: potongan pembatalan ke 4190; pengganti DBO, tagihan kontraktor, HPP, titik impas, tunggakan, bayar tunai, dan tutup tahun: status mengikuti K98. |
+| DOC-12 | 0.11.22 → 0.11.23 | M17 dipisah: Voucher Pengeluaran dan Jenis Biaya boleh dibangun, SPK setelah go-live; §6.7; §11: HD-10, TA-09, TA-10, TA-11, kolom penyetuju opname; syarat selesai voucher (K20); K1 dan K7 ditutup; TA-07a; tabel persetujuan. |
+| DOC-18 | 0.9.47 → 0.9.48 | FR-MD-013: kriteria belanja di atas batas PO mengikuti K85; BR-OPS-035 dan §8 mengikuti K98; SPK setelah go-live serta BR-OPS-046 sampai 048: status mengikuti K98. |
+| DOC-19 | 0.5.33 → 0.5.34 | §7: kode barang memakai nomor urut (K80, K98); daftar awal jenis biaya dipakai (K98). |
+| DOC-20 | 0.4.39 → 0.4.40 | §4.6A: konteks tenant dari koneksi database (K28); §4.7C: status tabel mengikuti K98. |
+| DOC-25 | 0.86 → 0.87 | §8: penyetuju opname selesai (K50). Tidak ada keputusan baru. Ringkasan K30 dan K35 mengikuti K98. |
+| DOC-03 | 0.13.37 → 0.13.38 | Bayar tunai di lokasi dan alur persetujuan: status mengikuti K98. |
+| DOC-05 | 0.7.14 → 0.7.15 | §6C: biaya membangun unit sebagai persediaan, status mengikuti K98. |
+| DOC-10 | 0.22.37 → 0.22.38 | Pengelola pengaturan properti: status mengikuti K98. |
+| DOC-13 | 1.7.5 → 1.7.6 | D-ORG-19: wewenang DBO Muda (K98). |
+| DOC-17 | 0.6.4 → 0.6.5 | Tabel persetujuan, PgBouncer, dan letak antrean River: status mengikuti K98. |
+| DOC-24 | 0.9.19 → 0.9.20 | WF-GAP-12, D-WF-07, 10, 12, dan 13, FR-WF-027 dan 028, WFT-15: status mengikuti K98. |
+| Usulan Voucher | 0.16 → 0.17 | Status, K45, K48, K66, K84, dan daftar awal jenis biaya mengikuti K98. |
+| Daftar Pengaturan Master | 0.21 → 0.22 | Pengelola pengaturan, P-02, dan P-03 mengikuti K98. |
+| Property Modul 01 | 0.30 → 0.31 | BR-PROP-38 dan BR-PROP-43 mengikuti K98. |
+| Property Modul 06 | 0.12 → 0.13 | UJ-09 mengikuti K98. |
+| Usulan Perubahan WO | 0.23 → 0.24 | M17 dan N-08 mengikuti K98. |
+| Kartu Alur | — | P2P, Inventory, R2R, Penjualan Unit, dan glosarium kartu: status mengikuti K98. |
+
+**Belum diubah karena jawabannya belum ada di DOC-25:** voucher yang sudah disetujui tetapi gagal diposting (SOP-07 terhadap R-08.11 dan DR-013); kapan Payment Entry dari bukti bayar unit diposting (FD-46 terhadap CFG-G03); status dibatalkan untuk dokumen WFT-09, 10, 14, 15, dan 16 di DOC-20; milestone untuk FR-ST-016 dan FR-MD-014. File draw.io dan ERD-Viewer belum dibangun ulang.
+
 ## 4. Arsip versi lama
 
 | Folder | Tanggal | Isi | Alasan |
@@ -3043,3 +3072,4 @@ Versi sebelum 1 Desember 2026 tidak diarsipkan sebagai file terpisah. Isinya han
 | 2.148 | 31 Desember 2026 | §3.154: K97 (memuat unit dan pembeli berjalan); tiga belas DOC lain, Property Modul, dan draf SQL 0.30. |
 | 2.149 | 31 Desember 2026 | §3.155: K98 (tim proyek memutuskan 69 usulan); tujuh belas DOC lain, draf SQL 0.31, dan dokumen 16 serta 17. |
 | 2.150 | 31 Desember 2026 | §3.156: nama PT asli diganti nama dummy di semua dokumen. |
+| 2.151 | 31 Desember 2026 | §3.157: teks lama di empat belas DOC, Usulan Voucher, Property Modul, dan kartu alur disamakan dengan DOC-25; tanpa keputusan baru. |

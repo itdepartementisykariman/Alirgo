@@ -68,7 +68,7 @@ _Kartu alur A dan FD-45. Belum ada SOP tersendiri._
 
 _SOP-35_
 
-> **Status: Draft dari discovery Finance 8 Des 2026** (DOC-23 §3.1). Prinsipnya sudah jelas: **booking fee dan DP belum pendapatan selama PPJB belum ditandatangani**. Penerimaan dicatat langsung di ERP per pelanggan: sebelum PPJB ke akun titipan **2121**, setelah PPJB ke uang muka **2122** (diputuskan 17 Des 2026, DOC-25 K19; kode akun usulan). Bila pembeli batal, uangnya dikembalikan dengan potongan. Pemicu pengakuan pendapatan masih menunggu Accounting (OQ-FIN-07).
+> **Status: Draft dari discovery Finance 8 Des 2026** (DOC-23 §3.1). Prinsipnya sudah jelas: **booking fee dan DP belum pendapatan selama PPJB belum ditandatangani**. Penerimaan dicatat langsung di ERP per pelanggan: sebelum PPJB ke akun titipan **2121**, setelah PPJB ke uang muka **2122** (diputuskan 17 Des 2026, DOC-25 K19; kode akun usulan). Bila pembeli batal, uangnya dikembalikan dengan potongan. Pendapatan diakui saat serah terima, bersamaan dengan HPP. Diputuskan tim proyek 31 Des 2026 (K98), terbuka untuk koreksi Accounting (OQ-FIN-07).
 >
 > **Saat go-live (DOC-25 K30, 25 Des 2026):** penjualan unit dikerjakan di modul penjualan unit, dan uangnya dicatat lewat Payment Entry. Bagian yang bergantung pada keputusan pemiliknya masih **Usulan**.
 >
@@ -162,7 +162,7 @@ Finance proyek mengisinya sekali per tipe unit bersama harga terendah, lalu mela
 | PPN atas bahan dan jasa pembangunan | Ya, bila PT belum PKP. Bila sudah PKP, tidak (DOC-25 K75) |
 | Operasional, fee, pajak lain, laba | Tidak, masuk ke harga terendah. Operasional, fee, dan PPh juga masuk ke titik impas. Biaya alat dan pengawas sementara ikut operasional, sampai Accounting menjawab (DOC-25 K90) |
 
-**Contoh (angka karangan):** tanah Rp 60.000.000 + bangunan Rp 120.000.000 + izin dan sarana Rp 20.000.000 = HPP anggaran Rp 200.000.000. Harga setelah diskon Rp 205.000.000 diputuskan DBO, sedangkan Rp 195.000.000 ditolak. Isi komponennya **perlu konfirmasi** Accounting (TA-34).
+**Contoh (angka karangan):** tanah Rp 60.000.000 + bangunan Rp 120.000.000 + izin dan sarana Rp 20.000.000 = HPP anggaran Rp 200.000.000. Harga setelah diskon Rp 205.000.000 diputuskan DBO, sedangkan Rp 195.000.000 ditolak. Isi komponennya diputuskan tim proyek 31 Des 2026 (DOC-25 K98), terbuka untuk koreksi Accounting.
 
 ### Mengisi titik impas dan harga terendah (DOC-25 K89)
 
@@ -180,7 +180,7 @@ Titik impas adalah harga jual saat labanya nol. Finance proyek mengisinya per ti
 4. Unit sudut atau yang tanahnya lebih dibuat sebagai tipe tersendiri, supaya biaya tanah tambahannya ikut dihitung.
 5. Tinjau ulang saat RAB direvisi, sebelum tahap baru dibuka, dan paling lama tiap 6 bulan. Perubahannya diajukan ke DBO.
 
-Harga di bawah titik impas **boleh disetujui DBO**, tetapi sistem memberi tahu bahwa penjualannya rugi. Contoh: harga Rp 215.000.000 berarti rugi Rp 5.750.000. Besar fee, operasional, dan tarif PPh **perlu konfirmasi** Finance proyek dan Accounting (TA-56).
+Harga di bawah titik impas **boleh disetujui DBO**, tetapi sistem memberi tahu bahwa penjualannya rugi. Contoh: harga Rp 215.000.000 berarti rugi Rp 5.750.000. Format hitungannya sudah dipakai (DOC-25 K98). Besar fee dan operasional diisi Finance proyek, dan PPh penjual memakai 2,5% sampai dipastikan Accounting (TA-56).
 
 ### Bila pembayarannya tidak biasa (DOC-25 K54)
 
@@ -191,7 +191,7 @@ Harga di bawah titik impas **boleh disetujui DBO**, tetapi sistem memberi tahu b
 | Bukti dikirim setelah unit lepas | Unggah di penjualan lamanya. Bila pembeli booking lagi, Finance proyek memindahkan uangnya ke penjualan baru. Bila tidak, kembalikan penuh |
 | Sistem memperingatkan bukti mirip | Bandingkan dengan bukti yang disebut. Tolak bila ternyata bukti yang sama |
 | Bukti diterima di pembeli yang salah | Finance proyek menekan **Batalkan penerimaan** dan mengisi alasan, memindahkan bukti ke penjualan yang benar, lalu menerimanya |
-| Pembeli membayar tunai di lokasi | Utamakan transfer. Bila tetap tunai, admin yang ditunjuk menerimanya, atau Supervisor Lokasi bila adminnya merangkap Sales. Beri kuitansi, setor ke rekening proyek paling lama 1 hari kerja, lalu unggah bukti setornya. Sales tidak menyimpan uang (dipakai sementara, DOC-25 K80; **perlu konfirmasi** Properti) |
+| Pembeli membayar tunai di lokasi | Utamakan transfer. Bila tetap tunai, admin yang ditunjuk menerimanya, atau Supervisor Lokasi bila adminnya merangkap Sales. Beri kuitansi, setor ke rekening proyek paling lama 1 hari kerja, lalu unggah bukti setornya. Sales tidak menyimpan uang (DOC-25 K80, K98) |
 
 ### Bila pembeli menunggak setelah PPJB (DOC-25 K88)
 
@@ -209,7 +209,7 @@ Harga di bawah titik impas **boleh disetujui DBO**, tetapi sistem memberi tahu b
 5. Bila tetap tidak dibayar, Sales Admin mengajukan batal dengan alasan menunggak. Lampirkan surat peringatan terakhir, surat pembatalan dari perusahaan, dan bukti kirim keduanya. Tanpa itu sistem menolak. DBO yang menyetujui.
 6. Bila uang kembali tidak dapat dikirim, jangan dijadikan pendapatan. Nilainya tetap tercatat atas nama pembeli sampai dibayar.
 
-**Pembeli yang sudah berjalan sebelum go-live** tetap melewati tahap di atas, dan Legal memeriksa PPJB lamanya dulu. Batas hari, jumlah peringatan, dan klausulnya **perlu konfirmasi** Legal dan Properti (TA-55).
+**Pembeli yang sudah berjalan sebelum go-live** tetap melewati tahap di atas, dan Legal memeriksa PPJB lamanya dulu. Batas 30, 60, dan 90 hari diputuskan tim proyek 31 Des 2026 (DOC-25 K98). Jumlah peringatan dan klausulnya masih **perlu konfirmasi** Legal (TA-55).
 
 Bila pembeli lama itu masih booking, prosesnya sama seperti pembeli baru. Saat PPJB-nya ditandatangani, seluruh uangnya, termasuk yang dibayar sebelum go-live, dipindahkan sistem dari 2121 ke 2122 (DOC-25 K97).
 
@@ -227,7 +227,7 @@ Bila pembeli lama itu masih booking, prosesnya sama seperti pembeli baru. Saat P
 1. Minta surat pembatalan tertulis dari pembeli (untuk pembeli yang menunggak, lihat bagian sebelum ini), lalu Sales Admin mengajukan pembatalan di sistem dengan alasannya. Unit baru dilepas setelah disetujui **Supervisor Lokasi** (PPJB belum ditandatangani) atau **DBO** (sudah ditandatangani). Yang mengajukan tidak boleh menyetujui sendiri. Pengembalian sebelum PPJB paling lambat **30 hari kalender** sejak surat itu ditandatangani (P-18, boleh diperkecil). Lewat dari itu, PT dikenai denda 1 per mil per hari (lihat "Bila telat mengembalikan").
 2. Sistem menghitung usulan potongan dari alasan batal, hanya untuk rumah dan rukos. Untuk wisata, makam, kios, dan kavling kolomnya kosong: isi menurut pasal di formulir booking atau PPJB, atau kembalikan penuh bila pasalnya tidak ada (DOC-25 K91). Finance menetapkannya sesuai tabel dan perjanjian dengan pembeli, lalu membuat Payment Entry pengembalian.
 3. Accounting memverifikasi (`payment_entry.verify`), lalu pembayaran disetujui Finance dan ditransfer (FSD R-33.7). Pengembalian mulai Rp 50.000.000 juga disetujui **Finance Controller** (DOC-25 K67, K98). Batas 30 hari kalender di langkah 1 tetap berjalan selama menunggu persetujuan.
-4. Potongannya dijurnal D 2121 atau 2122 / K pendapatan lain-lain (akun ditetapkan di workshop COA).
+4. Potongannya dijurnal D 2121 atau 2122 / K **4190 Pendapatan lain-lain** (DOC-25 K98; kodenya masih dapat diganti sebelum saldo awal dimuat 1 April 2027).
 5. Bila PPN dipungut, PPN atas uang yang dikembalikan ikut ditransfer dan mengurangi 2130. Accounting membatalkan atau mengganti faktur pajaknya di Coretax.
 
 **Setiap bulan** (DOC-25 K71): Accounting membuka laporan **PPN uang pembeli** (SCR-73), mencocokkannya dengan 2130, membuat faktur pajak di Coretax untuk **tiap pembayaran**, termasuk yang PPN-nya ditanggung pemerintah (kode transaksi 07, DOC-25 K95), lalu mengetik nomornya di Payment Entry. Selama pengaturan P-16 masih mati, Accounting menghitung PPN dari daftar penerimaan dan menjurnalnya D 2121 atau 2122 / K 2130.

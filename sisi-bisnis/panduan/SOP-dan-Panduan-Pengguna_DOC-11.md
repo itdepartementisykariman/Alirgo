@@ -5,7 +5,7 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft untuk review Finance Process Owner |
-| Versi | 0.13.54 |
+| Versi | 0.13.55 |
 | Tanggal | 31 Desember 2026 |
 | Penyusun | Functional Consultant (draft) |
 | Sumber | `Spesifikasi-Fungsional_DOC-09.md`, `Kebutuhan-Sistem-Accounting_DOC-02.md`, `Model-Data-Accounting_DOC-06.md`, `Alur-Proses-Lama-dan-Baru_DOC-05.md`, `Struktur-Organisasi_DOC-13.md`, `Penyelarasan-Mockup_DOC-16.md`, `Kebutuhan-Modul-Operasional_DOC-18.md` (DOC-18), `Katalog-Master-Data_DOC-19.md` (DOC-19), `Model-Data-Operasional_DOC-20.md` (DOC-20), `Buku-Kerja-Konfigurasi_DOC-10.md` |
@@ -986,7 +986,7 @@ gantt
 
 **Pengganti DBO** (DOC-25 K87)
 
-1. DBO menentukan penggantinya sebelum cuti, satu orang per lokasi. Dahulukan DBO lokasi lain, lalu DBO Muda (menunggu konfirmasi Manajemen, TA-54), dan terakhir Supervisor. Sebaiknya bukan Finance proyek atau admin lokasi itu.
+1. DBO menentukan penggantinya sebelum cuti, satu orang per lokasi. Dahulukan DBO lokasi lain, lalu DBO Muda (boleh ditunjuk, DOC-25 K98), dan terakhir Supervisor. Sebaiknya bukan Finance proyek atau admin lokasi itu.
 2. Tenant Administrator memberi rolenya seperti langkah A. Tanpa tanggal berakhir, sistem menolak.
 3. **Jangan mencabut hak DBO tetap.** Ia tetap dapat memutuskan dari jauh, dan pengajuan milik penggantinya menunggu dia.
 4. Bila DBO tetap tidak dapat dihubungi, beri hak sementara ke DBO lain untuk memutuskan pengajuan milik pengganti.
@@ -1482,11 +1482,11 @@ Bila penggantinya Supervisor, biaya non-PO yang sudah ia setujui sebagai Supervi
 5. Penyetuju (bukan pembelanja) memeriksa nota dan nilai, lalu **Ketahui/Setujui** atau **Kembalikan** dengan alasan: barang → Kepala Procurement; jenis biaya → SPV pengaju, lalu DBO sesuai BU/project. Untuk barang bertanda **di atas batas PO**, Kepala Procurement membaca alasannya dulu.
 6. Setelah disetujui, stok bertambah dan sistem memposting D 1150 atau beban, D 1140 bila PT sudah PKP dan ada faktur pajak / K **1111 Kas kecil**, K **2160 Utang penggantian karyawan**, atau K **2110 Utang usaha** untuk transfer (menunggu Accounting). Untuk biaya upah, kontraktor, dan alat di project properti, Admin Logistik memilih **Bagi ke unit** pada barisnya, termasuk yang dibayar dari kas kecil (DOC-25 K96). Contoh: sabun Rp 300.000 dengan uang pribadi di PT A1 → D 1150 / K 2160.
 7. Penggantian uang pribadi atau isi ulang kas kecil: Finance (`FINANCE_OFFICER`, termasuk Finance cabang) membuat **Voucher Pengeluaran** (diverifikasi Accounting, diotorisasi `APPROVER`; tanpa langkah Kepala Procurement untuk sumber non-PO, DOC-24 WFT-08; caranya di SOP-41), lalu Finance membuat Payment Entry (D 2160 / K 1112.nn).
-8. **Tagihan kontraktor, selama SPK belum dibuat di sistem** (DOC-25 K66, menunggu konfirmasi PM, Finance, dan Procurement):
+8. **Tagihan kontraktor, selama SPK belum dibuat di sistem** (DOC-25 K66, K98):
    - Saat SPK ditandatangani, Finance mencatat nomor, nilai, dan kategori pekerjaannya di **Anggaran Proyek** (SCR-74, SOP-38). Bila ada addendum, nilainya diperbarui dengan alasan.
    - Untuk setiap termin, pilih jenis biaya kontraktor, lalu isi nomor SPK dan periode opnamenya. Lampirkan SPK bertanda tangan, invoice, dan opname progres yang ditandatangani QC dan PM. Tagihan DP tidak perlu opname.
    - **Tagihan pertama setelah 1 April** (DOC-25 K81): bila kontraknya masih punya saldo 2156, pecah tagihannya menjadi dua baris. Baris pertama memakai jenis biaya "Pekerjaan sebelum go-live", paling banyak sebesar saldonya dan tanpa rincian unit. Sisanya memakai jenis biaya kontraktor seperti biasa.
-   - **Potongan uang muka dan retensi** (DOC-25 K84, menunggu Accounting): catat nilai pekerjaan penuh, lalu tambahkan baris potongan bernilai minus untuk uang muka (1161) dan retensi (2165). Contoh: pekerjaan Rp 40 juta, potongan Rp 4 juta dan Rp 2 juta, utang Rp 34 juta. Jangan mencatat Rp 34 juta saja, karena biaya unitnya menjadi kurang.
+   - **Potongan uang muka dan retensi** (DOC-25 K84, K98): catat nilai pekerjaan penuh, lalu tambahkan baris potongan bernilai minus untuk uang muka (1161) dan retensi (2165). Contoh: pekerjaan Rp 40 juta, potongan Rp 4 juta dan Rp 2 juta, utang Rp 34 juta. Jangan mencatat Rp 34 juta saja, karena biaya unitnya menjadi kurang.
    - Bila muncul peringatan bahwa total tagihan melebihi nilai SPK, periksa dulu apakah ada addendum yang belum dicatat. Bila memang melebihi, isi alasannya.
    - Finance membuat Voucher Pengeluaran. Kepala Procurement mengetahuinya, lalu Accounting memverifikasi dan Finance mengotorisasi.
    - Sebaiknya pencatat nilai SPK **bukan** orang yang membuat tagihannya. Bila sama, sistem memperingatkan, dan tagihannya tetap dapat diajukan (DOC-25 K90).
@@ -1558,7 +1558,7 @@ Bila penggantinya Supervisor, biaya non-PO yang sudah ia setujui sebagai Supervi
 2. Cetak atau ekspor lembar hitung. Sistem menyimpan snapshot qty sistem pada jam opname.
 3. Penghitung memasukkan qty fisik per barang (dan batch).
 4. Sistem menghitung selisih qty dan nilai. Untuk setiap selisih, pilih **alasan** (hilang, rusak, kedaluwarsa, salah hitung).
-5. Ajukan. Kepala gudang memverifikasi hasil hitung; Manager Accounting (bukan penghitung) menyetujui dan memposting; eskalasi ke Finance Controller bila selisih melebihi CFG-ST08 (nilai **Perlu konfirmasi**, boleh kosong).
+5. Ajukan. Kepala gudang memverifikasi hasil hitung; Manager Accounting (bukan penghitung) menyetujui dan memposting; eskalasi ke Finance Controller bila selisih melebihi CFG-ST08, tanpa persetujuan Direksi (DOC-25 K77, K98). Nilainya diisi setelah opname pertama; selama kosong, cukup Manager Accounting (K93).
 6. Setelah disetujui, sistem memposting: lebih D 1150 / K 5230; kurang D 5230 / K 1150 (atau akun alasan). Contoh: sistem 100, hitung 97 @ Rp 3.200 → D 5230 / K 1150 Rp 9.600. Pembekuan gudang dibuka.
 
 *B. Saldo awal stok (cut-over)*
@@ -1742,7 +1742,7 @@ Finance proyek mengisinya sekali per tipe unit bersama harga terendah, lalu mela
 | PPN atas bahan dan jasa pembangunan | Ya, bila PT belum PKP. Bila sudah PKP, tidak (DOC-25 K75) |
 | Operasional, fee, pajak lain, laba | Tidak, masuk ke harga terendah. Operasional, fee, dan PPh juga masuk ke titik impas. Biaya alat dan pengawas sementara ikut operasional, sampai Accounting menjawab (DOC-25 K90) |
 
-**Contoh (angka karangan):** tanah Rp 60.000.000 + bangunan Rp 120.000.000 + izin dan sarana Rp 20.000.000 = HPP anggaran Rp 200.000.000. Harga setelah diskon Rp 205.000.000 diputuskan DBO, sedangkan Rp 195.000.000 ditolak. Isi komponennya **perlu konfirmasi** Accounting (TA-34).
+**Contoh (angka karangan):** tanah Rp 60.000.000 + bangunan Rp 120.000.000 + izin dan sarana Rp 20.000.000 = HPP anggaran Rp 200.000.000. Harga setelah diskon Rp 205.000.000 diputuskan DBO, sedangkan Rp 195.000.000 ditolak. Isi komponennya diputuskan tim proyek 31 Des 2026 (DOC-25 K98), terbuka untuk koreksi Accounting.
 
 **Mengisi titik impas dan harga terendah** (DOC-25 K89)
 
@@ -1760,7 +1760,7 @@ Titik impas adalah harga jual saat labanya nol. Finance proyek mengisinya per ti
 4. Unit sudut atau yang tanahnya lebih dibuat sebagai tipe tersendiri, supaya biaya tanah tambahannya ikut dihitung.
 5. Tinjau ulang saat RAB direvisi, sebelum tahap baru dibuka, dan paling lama tiap 6 bulan. Perubahannya diajukan ke DBO.
 
-Harga di bawah titik impas **boleh disetujui DBO**, tetapi sistem memberi tahu bahwa penjualannya rugi. Contoh: harga Rp 215.000.000 berarti rugi Rp 5.750.000. Besar fee, operasional, dan tarif PPh **perlu konfirmasi** Finance proyek dan Accounting (TA-56).
+Harga di bawah titik impas **boleh disetujui DBO**, tetapi sistem memberi tahu bahwa penjualannya rugi. Contoh: harga Rp 215.000.000 berarti rugi Rp 5.750.000. Format hitungannya sudah dipakai (DOC-25 K98). Besar fee dan operasional diisi Finance proyek, dan PPh penjual memakai 2,5% sampai dipastikan Accounting (TA-56).
 
 **Bila pembayarannya tidak biasa** (DOC-25 K54)
 
@@ -1771,7 +1771,7 @@ Harga di bawah titik impas **boleh disetujui DBO**, tetapi sistem memberi tahu b
 | Bukti dikirim setelah unit lepas | Unggah di penjualan lamanya. Bila pembeli booking lagi, Finance proyek memindahkan uangnya ke penjualan baru. Bila tidak, kembalikan penuh |
 | Sistem memperingatkan bukti mirip | Bandingkan dengan bukti yang disebut. Tolak bila ternyata bukti yang sama |
 | Bukti diterima di pembeli yang salah | Finance proyek menekan **Batalkan penerimaan** dan mengisi alasan, memindahkan bukti ke penjualan yang benar, lalu menerimanya |
-| Pembeli membayar tunai di lokasi | Utamakan transfer. Bila tetap tunai, admin yang ditunjuk menerimanya, atau Supervisor Lokasi bila adminnya merangkap Sales. Beri kuitansi, setor ke rekening proyek paling lama 1 hari kerja, lalu unggah bukti setornya. Sales tidak menyimpan uang (dipakai sementara, DOC-25 K80; **perlu konfirmasi** Properti) |
+| Pembeli membayar tunai di lokasi | Utamakan transfer. Bila tetap tunai, admin yang ditunjuk menerimanya, atau Supervisor Lokasi bila adminnya merangkap Sales. Beri kuitansi, setor ke rekening proyek paling lama 1 hari kerja, lalu unggah bukti setornya. Sales tidak menyimpan uang (DOC-25 K80, K98) |
 
 **Bila pembeli menunggak setelah PPJB** (DOC-25 K88)
 
@@ -1789,7 +1789,7 @@ Harga di bawah titik impas **boleh disetujui DBO**, tetapi sistem memberi tahu b
 5. Bila tetap tidak dibayar, Sales Admin mengajukan batal dengan alasan menunggak. Lampirkan surat peringatan terakhir, surat pembatalan dari perusahaan, dan bukti kirim keduanya. Tanpa itu sistem menolak. DBO yang menyetujui.
 6. Bila uang kembali tidak dapat dikirim, jangan dijadikan pendapatan. Nilainya tetap tercatat atas nama pembeli sampai dibayar.
 
-**Pembeli yang sudah berjalan sebelum go-live** tetap melewati tahap di atas, dan Legal memeriksa PPJB lamanya dulu. Batas hari, jumlah peringatan, dan klausulnya **perlu konfirmasi** Legal dan Properti (TA-55).
+**Pembeli yang sudah berjalan sebelum go-live** tetap melewati tahap di atas, dan Legal memeriksa PPJB lamanya dulu. Batas 30, 60, dan 90 hari diputuskan tim proyek 31 Des 2026 (DOC-25 K98). Jumlah peringatan dan klausulnya masih **perlu konfirmasi** Legal (TA-55).
 
 Bila pembeli lama itu masih booking, prosesnya sama seperti pembeli baru. Saat PPJB-nya ditandatangani, seluruh uangnya, termasuk yang dibayar sebelum go-live, dipindahkan sistem dari 2121 ke 2122 (DOC-25 K97).
 
@@ -1807,7 +1807,7 @@ Bila pembeli lama itu masih booking, prosesnya sama seperti pembeli baru. Saat P
 1. Minta surat pembatalan tertulis dari pembeli (untuk pembeli yang menunggak, lihat bagian sebelum ini), lalu Sales Admin mengajukan pembatalan di sistem dengan alasannya. Unit baru dilepas setelah disetujui **Supervisor Lokasi** (PPJB belum ditandatangani) atau **DBO** (sudah ditandatangani). Yang mengajukan tidak boleh menyetujui sendiri. Pengembalian sebelum PPJB paling lambat **30 hari kalender** sejak surat itu ditandatangani (P-18, boleh diperkecil). Lewat dari itu, PT dikenai denda 1 per mil per hari (lihat "Bila telat mengembalikan").
 2. Sistem menghitung usulan potongan dari alasan batal, hanya untuk rumah dan rukos. Untuk wisata, makam, kios, dan kavling kolomnya kosong: isi menurut pasal di formulir booking atau PPJB, atau kembalikan penuh bila pasalnya tidak ada (DOC-25 K91). Finance menetapkannya sesuai tabel dan perjanjian dengan pembeli, lalu membuat Payment Entry pengembalian.
 3. Accounting memverifikasi (`payment_entry.verify`), lalu pembayaran disetujui Finance dan ditransfer (FSD R-33.7). Pengembalian mulai Rp 50.000.000 juga disetujui **Finance Controller** (DOC-25 K67, K98). Batas 30 hari kalender di langkah 1 tetap berjalan selama menunggu persetujuan.
-4. Potongannya dijurnal D 2121 atau 2122 / K pendapatan lain-lain (akun ditetapkan di workshop COA).
+4. Potongannya dijurnal D 2121 atau 2122 / K **4190 Pendapatan lain-lain** (DOC-25 K98; kodenya masih dapat diganti sebelum saldo awal dimuat 1 April 2027).
 5. Bila PPN dipungut, PPN atas uang yang dikembalikan ikut ditransfer dan mengurangi 2130. Accounting membatalkan atau mengganti faktur pajaknya di Coretax.
 
 **Setiap bulan** (DOC-25 K71): Accounting membuka laporan **PPN uang pembeli** (SCR-73), mencocokkannya dengan 2130, membuat faktur pajak di Coretax untuk **tiap pembayaran**, termasuk yang PPN-nya ditanggung pemerintah (kode transaksi 07, DOC-25 K95), lalu mengetik nomornya di Payment Entry. Selama pengaturan P-16 masih mati, Accounting menghitung PPN dari daftar penerimaan dan menjurnalnya D 2121 atau 2122 / K 2130.
@@ -1912,7 +1912,7 @@ Kontrol: pengaju tidak dapat menyetujui perubahannya sendiri (SOD-15). Dokumen y
 
 ### SOP-40 Tutup tahun buku (DRAFT)
 
-> Rancangan 30 Des 2026 (DOC-25 K78). Fiturnya menyusul setelah go-live, sebelum Desember 2027. Pembagian tugasnya menunggu konfirmasi Finance Controller (TA-50).
+> Rancangan 30 Des 2026 (DOC-25 K78). Fiturnya menyusul setelah go-live, sebelum Desember 2027. Pembagian tugasnya diputuskan tim proyek 31 Des 2026 (K98), terbuka untuk koreksi Finance Controller.
 
 | Item | Isi |
 |---|---|
@@ -2216,6 +2216,7 @@ Untuk barang/material, batas wajib PO adalah CFG-PU02 (acuan Rp 500.000). Bila b
 | 0.13.52 | 31-12-2026 | SOP-41 baru: Voucher Pengeluaran dan jenis biaya; SOP-29 langkah 10, SOP-30, SOP-34, dan SOP-27 merujuk ke sana; §1.1, §1.3, §3 (DOC-25 K96; DOC-14 §3.153). | Functional Consultant |
 | 0.13.53 | 31-12-2026 | SOP-09: langkah 8 (unit dan pembeli berjalan), langkah 12, dan dua pesan baru; SOP-35: pembeli lama yang masih booking (DOC-25 K97; DOC-14 §3.154). | Functional Consultant |
 | 0.13.54 | 31-12-2026 | Login dua langkah tidak lagi menunggu jawaban; koreksi dokumen yang sudah diajukan (DOC-25 K98; DOC-14 §3.155). | Functional Consultant |
+| 0.13.55 | 31-12-2026 | SOP-32: eskalasi CFG-ST08 cukup Finance Controller; SOP-35: potongan pembatalan ke 4190; pengganti DBO, tagihan kontraktor, HPP, titik impas, tunggakan, bayar tunai, dan tutup tahun: status mengikuti K98 (DOC-14 §3.157). | Functional Consultant |
 
 | Peran | Nama | Status | Tanggal |
 |---|---|---|---|

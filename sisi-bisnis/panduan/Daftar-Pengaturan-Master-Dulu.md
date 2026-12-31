@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Versi | 0.21 · 31 Desember 2026 |
+| Versi | 0.22 · 31 Desember 2026 |
 | Status | Struktur di bagian 5 dan U-01 **disetujui pengguna** 24 Desember 2026. Lainnya **Usulan** tim IT, dan nilai bawaan boleh diubah pemiliknya kapan saja |
 | Alasan | Alasan dan dasar setiap usulan ada di [usulan jawaban](https://github.com/itdepartementisykariman/ERP_Architectures/blob/main/Property%20Modul/06-Usulan-Jawaban-Pertanyaan-Terbuka.md), nomor UJ di sini merujuk ke sana |
 | Dasar | Arahan manajer IT "buat master dulu, kustomisasi nanti" (disampaikan 24 Desember 2026, artinya **perlu konfirmasi**) dan [DOC-25](../hasil-meeting/Keputusan-dan-Pertanyaan-Terbuka_DOC-25.md) K17: wadah dulu, isi menyusul |
@@ -37,13 +37,13 @@ Alur standar properti: harga terendah dan HPP anggaran dari Finance proyek → p
 
 Diisi untuk grup, lalu hanya PT atau proyek yang berbeda. Sistem membaca nilai proyek, lalu PT, lalu grup, lalu nilai bawaan (DOC-25 K74). Perubahan P-12 dan P-16 berlaku setelah disetujui Finance Controller; yang lain langsung berlaku.
 
-**Siapa yang mengubah di sistem** (DOC-25 K76): DBO mengubah P-01, P-02, P-03, dan P-13 untuk proyek yang dipegangnya. Pengaturan lain, serta nilai grup dan PT, diubah Finance Administrator atas keputusan pemilik di kolom "Diisi oleh". DBO dapat melihat semuanya. Pengelola keempat pengaturan itu **perlu konfirmasi** Properti (TA-48).
+**Siapa yang mengubah di sistem** (DOC-25 K76): DBO mengubah P-01, P-02, P-03, dan P-13 untuk proyek yang dipegangnya. Pengaturan lain, serta nilai grup dan PT, diubah Finance Administrator atas keputusan pemilik di kolom "Diisi oleh". DBO dapat melihat semuanya. Pengelola keempat pengaturan itu diputuskan tim proyek 31 Des 2026 (K98), terbuka untuk koreksi Properti.
 
 | No | Pengaturan | Pilihan | Nilai bawaan | Diisi oleh | Menjawab |
 |---|---|---|---|---|---|
 | P-01 | Masa berlaku keep | Hari, boleh kosong | Kosong: unit tidak lepas otomatis, tetapi ditandai di daftar. **Isian awal sementara: 3 hari** (DOC-25 K80). **Perlu diisi sebelum harga pertama kali diubah**, karena keep tanpa batas menahan harga lama tanpa batas ([DOC-25](../hasil-meeting/Keputusan-dan-Pertanyaan-Terbuka_DOC-25.md) K39) | Properti | Data menyusul, UJ-01 |
-| P-02 | Masa berlaku booking | Hari, boleh kosong | Sama seperti P-01. **Isian awal sementara: 14 hari kalender** (DOC-25 K80) | Properti | UJ-01, menunggu pembenaran Properti |
-| P-03 | Pengingat sebelum masa habis | Hari, boleh kosong | Kosong: pengingat dikirim pada hari terakhir. **Isian awal sementara: 1 hari untuk keep, 3 hari untuk booking** (DOC-25 K80) | Properti | UJ-01, menunggu pembenaran Properti |
+| P-02 | Masa berlaku booking | Hari, boleh kosong | Sama seperti P-01. **Isian awal: 14 hari kalender** (DOC-25 K80, K98) | Properti | UJ-01, terbuka untuk koreksi Properti |
+| P-03 | Pengingat sebelum masa habis | Hari, boleh kosong | Kosong: pengingat dikirim pada hari terakhir. **Isian awal: 1 hari untuk keep, 3 hari untuk booking** (DOC-25 K80, K98) | Properti | UJ-01, terbuka untuk koreksi Properti |
 | P-04 | Uang saat masa keep atau booking habis | Dikembalikan · dipotong · diperiksa Finance | Keep dikembalikan penuh. Booking dihitung sesuai K19, Finance yang menetapkan. Pilihan "hangus" tidak disediakan sebelum PPJB | Finance | OQ-PROP-07, UJ-02 |
 | P-05 | Potongan saat batal | Per alasan batal | Sistem menghitung usulan sesuai K19, Finance yang menetapkan | Finance | K19 |
 | P-06 | Penyetuju diskon | Role di modul workflow | DBO, untuk semua diskon. **Diputuskan** ([DOC-25](../hasil-meeting/Keputusan-dan-Pertanyaan-Terbuka_DOC-25.md) K31) | Properti | OQ-PROP-09, UJ-03 |
@@ -150,3 +150,4 @@ Setiap pertanyaan sudah punya usulan jawaban: no. 1 UJ-23, no. 2 UJ-09, no. 3 UJ
 | 0.19 | 31 Desember 2026 | U-04: daftar awal jenis biaya dibetulkan, dan bukti diberi waktu (DOC-25 K94) |
 | 0.20 | 31 Desember 2026 | P-24: denda telat mengembalikan uang pembeli (DOC-25 K95) |
 | 0.21 | 31 Desember 2026 | U-04: layarnya SCR-67, dan perubahannya disetujui orang kedua (DOC-25 K96) |
+| 0.22 | 31 Desember 2026 | Pengelola pengaturan, P-02, dan P-03 mengikuti K98 (DOC-14 §3.157) |

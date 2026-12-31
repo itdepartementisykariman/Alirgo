@@ -5,7 +5,7 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft untuk workshop konfigurasi |
-| Versi | 0.22.37 |
+| Versi | 0.22.38 |
 | Tanggal | 31 Desember 2026 |
 | Penyusun | Functional Consultant (draft) |
 | Pembaca | Tim implementasi / functional consultant, Finance Administrator klien, Treasury Grup, pemilik modul Sales/Purchase/Gudang, Data Owner master data |
@@ -118,6 +118,7 @@
 | 0.22.35 | 31-12-2026 | Templat baru §3.20–§3.23: tipe unit dan cara bayar, unit, pembeli berjalan, jadwal bayar; langkah C10a, C10b, dan C10c; urutan saldo awal; §6.1 butir 33–35; §6.1.5 (DOC-25 K97; DOC-14 §3.154). | Functional Consultant |
 | 0.22.36 | 31-12-2026 | CFG-PU05, CFG-G04, CFG-H01, CFG-M01, CFG-ST08, dan CFG-B08 tidak lagi menunggu jawaban; akun 2123; kode akun usulan dipakai (DOC-25 K98; DOC-14 §3.155). | Functional Consultant |
 | 0.22.37 | 31-12-2026 | Nama PT legal Gym diganti nama dummy PT A1 (GYM); data asli dimuat sesuai fasenya (DOC-14 §3.156). | Functional Consultant |
+| 0.22.38 | 31-12-2026 | Pengelola pengaturan properti: status mengikuti K98 (DOC-14 §3.157). | Functional Consultant |
 
 ## 1. Ringkasan parameter
 
@@ -694,7 +695,7 @@ Parameter modul Sales, Purchase, Warehouse/Stock, dan Inventory (DOC-19 §3.6, D
 
 **Cara mengisi (DOC-25 K74):** isi nilai grup dulu, lalu hanya PT yang berbeda. Sistem membaca nilai project, lalu PT, lalu grup, lalu nilai bawaan. Perubahan bertanda "Ya" di bawah berlaku setelah disetujui Finance Controller (`ops_settings.approve`), dengan alasan wajib.
 
-**Siapa yang mengubah (DOC-25 K76):** `FIN_ADMIN` mengubah semua pengaturan di semua tingkat. DBO melihat semua pengaturan properti, dan mengubah P-01, P-02, P-03, dan P-13 hanya untuk project yang dipegangnya. P-12 (ganti nama dan pindah unit) diusulkan DBO, diubah `FIN_ADMIN`, dan disetujui Finance Controller (DOC-25 K86). Kepala Procurement hanya melihat pengaturan pembelian dan stok. Pembagian ini **perlu konfirmasi** Properti dan Finance Controller (TA-48).
+**Siapa yang mengubah (DOC-25 K76):** `FIN_ADMIN` mengubah semua pengaturan di semua tingkat. DBO melihat semua pengaturan properti, dan mengubah P-01, P-02, P-03, dan P-13 hanya untuk project yang dipegangnya. P-12 (ganti nama dan pindah unit) diusulkan DBO, diubah `FIN_ADMIN`, dan disetujui Finance Controller (DOC-25 K86). Kepala Procurement hanya melihat pengaturan pembelian dan stok. Pembagian ini diputuskan tim proyek 31 Des 2026 (K98), terbuka untuk koreksi Properti dan Finance Controller.
 
 **Semua angka usulan adalah isian (DOC-25 K80).** Tidak ada yang ditulis tetap di dalam program. Perubahannya berlaku untuk dokumen berikutnya, dan nilai lamanya tersimpan di riwayat.
 

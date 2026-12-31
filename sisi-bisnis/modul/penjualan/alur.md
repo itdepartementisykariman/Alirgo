@@ -1,6 +1,6 @@
 # Penjualan umum (M15): alur
 
-> **Setelah go-live.** Penjualan barang dan jasa umum ditunda sampai sesudah 29 Maret 2027 (DOC-25 K35, 26 Des 2026, perlu konfirmasi manajemen). Alur di bawah belum dipakai dan layarnya belum dibangun.
+> **Setelah go-live.** Penjualan barang dan jasa umum ditunda sampai sesudah 29 Maret 2027 (DOC-25 K35 dan K98; diputuskan tim proyek, terbuka untuk koreksi manajemen). Alur di bawah belum dipakai dan layarnya belum dibangun.
 >
 > **Yang dipakai saat go-live:** penjualan unit properti di [Penjualan unit](../penjualan-unit/alur.md). Faktur ke pelanggan dan penerimaan uang tetap dikerjakan Accounting dan Finance di [Faktur dan pembayaran](../faktur-pembayaran/alur.md).
 

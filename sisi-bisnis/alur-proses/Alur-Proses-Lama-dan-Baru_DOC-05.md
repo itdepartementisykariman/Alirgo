@@ -3,7 +3,7 @@
 | Atribut | Nilai |
 |---|---|
 | Status | Draft; As-Is Finance tersedia sebagian dari discovery 8 Des 2026 (§2.6, belum divalidasi); As-Is unit GFC (operasional) tersedia sebagian |
-| Versi | 0.7.14 |
+| Versi | 0.7.15 |
 | Tanggal | 31 Desember 2026 |
 | Sumber | `Kebutuhan-Sistem-Accounting_DOC-02.md`, kebutuhan pengguna, `Struktur-Organisasi_DOC-13.md`, `Penyelarasan-Mockup_DOC-16.md`, `Kebutuhan-Modul-Operasional_DOC-18.md` (DOC-18), `Katalog-Master-Data_DOC-19.md` (DOC-19), `Model-Data-Operasional_DOC-20.md` (DOC-20) |
 
@@ -269,7 +269,7 @@ Aturan yang berlaku untuk kedua alur:
 
 - Satu dokumen hanya untuk satu PT. Bila pembayaran dilakukan oleh PT lain atas nama PT pemilik dokumen, transaksinya dicatat sebagai jurnal antar-PT berpasangan (1130/2140, FR-056, SWL-16), bukan dengan memakai rekening PT lain.
 - Tarif PPN diambil dari parameter grup CFG-P07 (default 11%, **Ditetapkan 7 Des 2026**; yaitu 12% × 11/12, disimpan menurut tanggal berlaku, OQ-IKG-05, DOC-25 K75). Perhitungan pajak lanjutan (PPh, e-Faktur) di luar cakupan baseline.
-- Purchase Receipt memakai akun penampung **2150 Barang diterima belum ditagih**: barang stok D 1150 / K 2150, barang non-stok D beban / K 2150; Purchase Invoice atas PR mendebit 2150 (D-OPS-06, **Ditetapkan 7 Des 2026**). Penerimaan aset tetap memakai **2155 Aset diterima belum ditagih**: D 1210 / K 2155, bukan 2150 (**Ditetapkan 7 Des 2026**). Diagram 6B.2 di atas menyederhanakan jurnal Purchase Invoice tanpa PR; bila ada PR, debit PI adalah 2150 atau 2155 (§6C.3), dan biaya membangun unit yang dijual didebit ke 1462–1464, bukan 5110 (**Usulan**, DOC-25 K45, menunggu Accounting).
+- Purchase Receipt memakai akun penampung **2150 Barang diterima belum ditagih**: barang stok D 1150 / K 2150, barang non-stok D beban / K 2150; Purchase Invoice atas PR mendebit 2150 (D-OPS-06, **Ditetapkan 7 Des 2026**). Penerimaan aset tetap memakai **2155 Aset diterima belum ditagih**: D 1210 / K 2155, bukan 2150 (**Ditetapkan 7 Des 2026**). Diagram 6B.2 di atas menyederhanakan jurnal Purchase Invoice tanpa PR; bila ada PR, debit PI adalah 2150 atau 2155 (§6C.3), dan biaya membangun unit yang dijual didebit ke 1462–1464, bukan 5110 (diputuskan tim proyek 31 Des 2026, DOC-25 K45, K98, terbuka untuk koreksi Accounting).
 - Voucher dari Delivery Note, Purchase Receipt, Sales Invoice, Purchase Invoice, Stock Entry, dan Stock Reconciliation diposting otomatis tanpa approval voucher FD-09; Payment Entry tetap mengikuti aturan approval tipe voucher (BR-OPS-012, **Ditetapkan 7 Des 2026**).
 - Payment Entry tidak otomatis berstatus terekonsiliasi. Rekonsiliasi hanya melalui pencocokan rekening koran oleh Treasury Grup (D-ORG-03, koreksi K-07).
 
@@ -510,3 +510,4 @@ Proses To-Be siap menjadi baseline desain ketika:
 | 0.7.12 | 31 Desember 2026 | §6C.3: termin kontraktor untuk unit yang dijual ke 1463, bukan 5110; catatan §6B.2 (DOC-25 K95; DOC-14 §3.152). |
 | 0.7.13 | 31 Desember 2026 | Uang muka pelanggan memakai 2123 (DOC-25 K98; DOC-14 §3.155). |
 | 0.7.14 | 31 Desember 2026 | Nama PT legal Gym diganti nama dummy PT A1 (GYM); data asli dimuat sesuai fasenya (DOC-14 §3.156). |
+| 0.7.15 | 31 Desember 2026 | §6C: biaya membangun unit sebagai persediaan, status mengikuti K98 (DOC-14 §3.157). |
