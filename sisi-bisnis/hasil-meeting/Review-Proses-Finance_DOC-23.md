@@ -35,7 +35,7 @@ Organisasi memiliki banyak cabang (disebut sekitar 100), sekitar 40 personel Fin
 | FIN-AS-01 | Struktur operasional melibatkan Head Office (HO), DBO, Cabang, Unit bisnis, Project/Site, dan Legal Entity/PT. Sebagian cabang langsung di bawah HO, sebagian di bawah DBO. | Fakta notulen |
 | FIN-AS-02 | Sekitar 100 cabang dan ±40 personel Finance; satu staf dapat memegang hingga 4 cabang. | **Perlu konfirmasi** dengan data organisasi resmi |
 | FIN-AS-03 | Bisnis/cabang baru menjalani uji pasar maksimal ±3 bulan sebelum menjadi cabang atau project mandiri. | Fakta notulen |
-| FIN-AS-04 | Gym: berawal dari project HO → uji pasar → bisnis mandiri dengan PT sendiri **PT Sinergi Pratama (GYM)**, pendanaan dan operasional sendiri; Finance dan Accounting tetap dikoordinasi Bu Meta/HO; laporan dipisah per entitas. "Mandiri" berarti pendanaan dan operasional, bukan fungsi Finance terpisah. | Nama PT **dikonfirmasi** pengguna 8 Des 2026 |
+| FIN-AS-04 | Gym: berawal dari project HO → uji pasar → bisnis mandiri dengan PT sendiri **PT A1 (GYM)**, pendanaan dan operasional sendiri; Finance dan Accounting tetap dikoordinasi Bu Meta/HO; laporan dipisah per entitas. "Mandiri" berarti pendanaan dan operasional, bukan fungsi Finance terpisah. | Nama PT **dikonfirmasi** pengguna 8 Des 2026 |
 | FIN-AS-05 | Export memiliki PT sendiri; satu project dapat melibatkan lebih dari satu PT. | Fakta notulen |
 | FIN-AS-06 | Dimensi yang perlu dibedakan: PT, Business Unit (jenis bisnis, mis. Gym, Export), Branch (lokasi cabang), Project, Site, Department. | Usulan notulen |
 
@@ -206,7 +206,7 @@ Legenda: **Sejalan** = sudah tercakup baseline; **Sebagian** = ada dasar, perlu 
 | FIN-G-14 | DBO | HO › DBO › Cabang; DBO view-only | Tingkat DBO/Sub BU dihapus (D-ORG-16) | **Ditetapkan 8–9 Des 2026** | DBO adalah **role**, struktur mengikuti DOC (D-ORG-19). DBO **mengajukan dan menyetujui**: satu user, dua role (staf/pengaju dan penyetuju DBO). Persetujuan atas pengajuan sendiri **Ditetapkan 11 Des 2026** (OQ-FIN-34 ditutup): pengajuan DBO otomatis disetujui pada langkah DBO, langkah berikutnya tetap berjalan |
 | FIN-G-15 | Cabang, site, departemen | Branch, Site, Department sebagai dimensi terpisah dari Project | Project = unit manajemen; cabang GFC dipetakan ke project + gudang (DOC-19 §9.1); dimensi akuntansi dinamis dan Cost Center tersedia (D-01, FR-037) | **Ditetapkan 18 Des 2026** | Cabang = sub-project di bawah project (DOC-25 K27); departemen memakai Cost Center. OQ-FIN-05 |
 | FIN-G-16 | Akses Finance cabang | Finance cabang memegang 1–4 cabang | Hak transaksi per Company (BR-019), bukan per cabang | **Sebagian** | Scope per cabang untuk Payment Request bila BREQ-032 disetujui |
-| FIN-G-17 | Gym | PT Gym = **PT Sinergi Pratama (GYM)** (dikonfirmasi 8 Des 2026); Gym = unit bisnis mandiri; penerimaan dari sistem Gym direkonsiliasi Finance HO | Contoh dokumen memakai Project A1 (GYM) / PT A1 (A-OPS-02, kini dirujuk sebagai nama contoh); POS hanya ringkasan harian ke Sales Invoice (OQ-OPS-20) | **Sebagian** | Nama PT dan posisi selesai (Gym = BU tersendiri, 12 Des 2026). Sisa: mekanisme integrasi (OQ-FIN-12) |
+| FIN-G-17 | Gym | PT Gym = **PT A1 (GYM)** (nama dummy; nama aslinya dikonfirmasi 8 Des 2026); Gym = unit bisnis mandiri; penerimaan dari sistem Gym direkonsiliasi Finance HO | Contoh dokumen memakai Project A1 (GYM) / PT A1 (A-OPS-02, kini dirujuk sebagai nama contoh); POS hanya ringkasan harian ke Sales Invoice (OQ-OPS-20) | **Sebagian** | Nama PT dan posisi selesai (Gym = BU tersendiri, 12 Des 2026). Sisa: mekanisme integrasi (OQ-FIN-12) |
 | FIN-G-18 | Transaksi pribadi di lokasi unit | Bukan pendapatan PT | Satu voucher satu PT (D-ORG-15); tidak ada aturan kepemilikan berbasis lokasi | **Sejalan** (prinsip) | Kebijakan tertulis + SOP: hanya dana ke rekening PT yang dicatat |
 | FIN-G-19 | Laporan gabungan | Bedakan laporan manajemen gabungan dan konsolidasi formal | Label "laporan manajemen", tanpa eliminasi fase 1 (BR-020, D-ORG-04) | **Sejalan** | — |
 | FIN-G-20 | Satu platform multi-company | Centralized ERP, laporan per PT | D-ORG-01, D-ORG-10, A-ORG-01 | **Sejalan** | — |
@@ -237,7 +237,7 @@ Legenda: **Sejalan** = sudah tercakup baseline; **Sebagian** = ada dasar, perlu 
 | ID | Topik | Pertanyaan | Pemilik jawaban |
 |---|---|---|---|
 | OQ-FIN-01 | Legal entity | Daftar resmi PT yang masuk ERP? | Management, Accounting |
-| OQ-FIN-02 | Gym | **Ditutup 12 Des 2026.** Gym adalah BU tersendiri (PT Sinergi Pratama (GYM)); project berikutnya tetap di BU Gym. | Management |
+| OQ-FIN-02 | Gym | **Ditutup 12 Des 2026.** Gym adalah BU tersendiri (PT A1 (GYM)); project berikutnya tetap di BU Gym. | Management |
 | OQ-FIN-03 | Multi-company | Mekanisme transaksi antar-PT yang berjalan sekarang? | Accounting |
 | OQ-FIN-04 | DBO | **Terjawab 9 Des 2026:** DBO mengajukan (sebagai staf) dan menyetujui (sebagai DBO) untuk BU/project yang dipegangnya. Lanjutannya di OQ-FIN-34. | Management, DBO |
 | OQ-FIN-05 | Cabang | Cabang dimodelkan sebagai dimensi, project, atau node struktur? Pembagian tanggung jawab Finance HO vs Finance cabang? **Sebagian terjawab:** cabang = sub-project di bawah project (18 Des 2026, DOC-25 K27, menggantikan B4); Finance HO memegang rekonsiliasi bank dan Finance project dapat dibatasi ke project-nya (K25, K26). Pembagian tanggung jawab lain masih terbuka. | Finance |
@@ -288,7 +288,7 @@ Legenda: **Sejalan** = sudah tercakup baseline; **Sebagian** = ada dasar, perlu 
 | Versi | Tanggal | Perubahan |
 |---|---|---|
 | 0.1 | 8 Desember 2026 | Dokumen baru dari notulen Finance & Accounting Business Process Review: As-Is (FIN-AS), masalah (FIN-P-01–12), kesenjangan terhadap baseline (FIN-G-01–22), usulan BREQ-026–033, pertanyaan terbuka OQ-FIN-01–24, versi visual HTML. |
-| 0.2 | 8 Desember 2026 | Keputusan pengguna: DBO adalah role (FIN-G-14 ditetapkan, D-ORG-19); PT Gym = PT Sinergi Pratama (GYM) (FIN-AS-04, FIN-G-17, OQ-FIN-02 dipersempit). OQ-FIN-04 dipersempit ke hak akses. OQ-FIN-25–33 baru. Lampiran daftar pertanyaan (FILE-10). FIN-G-01/02 tetap dalam diskusi. |
+| 0.2 | 8 Desember 2026 | Keputusan pengguna: DBO adalah role (FIN-G-14 ditetapkan, D-ORG-19); PT Gym = PT A1 (GYM) (FIN-AS-04, FIN-G-17, OQ-FIN-02 dipersempit). OQ-FIN-04 dipersempit ke hak akses. OQ-FIN-25–33 baru. Lampiran daftar pertanyaan (FILE-10). FIN-G-01/02 tetap dalam diskusi. |
 | 0.3 | 9 Desember 2026 | DBO mengajukan dan menyetujui, satu user dua role (FIN-G-14, OQ-FIN-04 terjawab); OQ-FIN-34 baru (persetujuan atas pengajuan sendiri). Topik COA (FIN-G-13, OQ-FIN-09/29/30) ditahan sebagai notes. |
 | 0.3.1 | 9 Desember 2026 | OQ-FIN-34 dan aturan persetujuan atas pengajuan DBO sendiri ditahan; SOD-01/OPS-SOD-01 berlaku apa adanya. |
 | 0.4 | 9 Desember 2026 | COA mengikuti DOC: FIN-G-13 ditetapkan (COA tunggal), OQ-FIN-09 dan OQ-FIN-29 ditutup, OQ-FIN-30 dihapus karena bersumber dari bahan User Side lama. |

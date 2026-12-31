@@ -415,13 +415,13 @@ Notulen diskusi Finance & Accounting bersama Bu Meta diterima dan dianalisis ter
 
 ### 3.18 8 Desember 2026 — Keputusan DBO dan PT Gym, daftar pertanyaan Finance
 
-Keputusan pengguna setelah discovery Finance: (1) **DBO adalah role**, struktur mengikuti DOC (D-ORG-19); (2) PT legal Gym = **PT Sinergi Pratama (GYM)**. Butir pembuat Payment Entry dan verifikasi Accounting sebelum bayar (FIN-G-01/02) **masih didiskusikan**; pertanyaannya disusun di FILE-10.
+Keputusan pengguna setelah discovery Finance: (1) **DBO adalah role**, struktur mengikuti DOC (D-ORG-19); (2) PT legal Gym = **PT A1 (GYM)**. Butir pembuat Payment Entry dan verifikasi Accounting sebelum bayar (FIN-G-01/02) **masih didiskusikan**; pertanyaannya disusun di FILE-10.
 
 | Dokumen / file | Versi | Perubahan |
 |---|---|---|
 | Catatan Teknis (DOC-13) | 1.4 → 1.5 | D-ORG-19 DBO adalah role. |
 | FSD | 0.8 → 0.8.1 | Catatan DBO di §3.1 (pemetaan usulan `BU_HEAD`/`PROJECT_FINANCE`). |
-| BRD / Process Flow / Workbook / DOC-18 / DOC-19 | 0.8.1 / 0.6.1 / 0.7.1 / 0.3.1 / 0.3.2 | A-OPS-02: PT legal Gym = PT Sinergi Pratama (GYM); PT A1 tetap nama contoh di mockup dan contoh dokumen. BRD juga DBO = role. |
+| BRD / Process Flow / Workbook / DOC-18 / DOC-19 | 0.8.1 / 0.6.1 / 0.7.1 / 0.3.1 / 0.3.2 | A-OPS-02: nama PT legal Gym dikonfirmasi; di dokumen ditulis PT A1 (GYM), nama dummy di mockup dan contoh dokumen. BRD juga DBO = role. |
 | DOC-23 | 0.1 → 0.2 | FIN-G-14 ditetapkan, FIN-G-17 dan OQ-FIN-02/04 dipersempit, OQ-FIN-25–33 baru. |
 | FILE-09 | 0.1 → 0.2 | Status Ditetapkan untuk DBO, nama PT Gym. |
 | FILE-10 (baru) | 0.1 | Daftar pertanyaan konfirmasi Finance & Accounting. |
@@ -441,7 +441,7 @@ Keputusan pengguna setelah discovery Finance: (1) **DBO adalah role**, struktur 
 
 ### 3.20 9 Desember 2026 — User Side diselaraskan dengan DOC dan catatan Finance
 
-Folder `User Side (Versi Awam)` adalah olahan DOC agar mudah dipahami, berpatokan pada DOC dan catatan Finance terbaru (DOC-23). Semua PDF dibangun ulang mengikuti Register v2.11: DBO sebagai role (pengaju dan penyetuju; persetujuan atas pengajuan sendiri ditahan), PT Gym = PT Sinergi Pratama (GYM), COA per PT ditahan, pelaku Payment Entry masih didiskusikan. PDF baru `05 Finance dan Accounting/Proses Finance dan Accounting - Hasil Diskusi 8 Desember 2026.pdf`. `Apa yang Berubah di Rancangan 1-8 Desember 2026.pdf` diganti nama menjadi `... 1-9 Desember 2026.pdf`. Butir yang tidak ada di DOC tetap ditandai "Hanya di User Side".
+Folder `User Side (Versi Awam)` adalah olahan DOC agar mudah dipahami, berpatokan pada DOC dan catatan Finance terbaru (DOC-23). Semua PDF dibangun ulang mengikuti Register v2.11: DBO sebagai role (pengaju dan penyetuju; persetujuan atas pengajuan sendiri ditahan), PT Gym = PT A1 (GYM), COA per PT ditahan, pelaku Payment Entry masih didiskusikan. PDF baru `05 Finance dan Accounting/Proses Finance dan Accounting - Hasil Diskusi 8 Desember 2026.pdf`. `Apa yang Berubah di Rancangan 1-8 Desember 2026.pdf` diganti nama menjadi `... 1-9 Desember 2026.pdf`. Butir yang tidak ada di DOC tetap ditandai "Hanya di User Side".
 
 ### 3.21 9 Desember 2026 — COA tunggal ditetapkan; isi User Side lama diturunkan
 
@@ -771,7 +771,7 @@ Di §3.45 verifikasi Payment Entry tertulis di slot bayar 11.00–12.00. Dibetul
 
 ### 3.47 12 Desember 2026 — Gym sebagai BU tersendiri (OQ-FIN-02 ditutup)
 
-Keputusan pengguna: Gym adalah BU tersendiri karena ke depan akan ada project lain yang tetap di bawah BU Gym. PT legalnya PT Sinergi Pratama (GYM). Nama project belum ditentukan. Struktur contoh di DOC-10, DOC-16, dan mockup ("BU 1 → Project A1 (GYM)") **tidak** diubah; itu data ilustrasi.
+Keputusan pengguna: Gym adalah BU tersendiri karena ke depan akan ada project lain yang tetap di bawah BU Gym. PT legalnya PT A1 (GYM). Nama project belum ditentukan. Struktur contoh di DOC-10, DOC-16, dan mockup ("BU 1 → Project A1 (GYM)") **tidak** diubah; itu data ilustrasi.
 
 | Dokumen / file | Versi | Perubahan |
 |---|---|---|
@@ -1481,7 +1481,7 @@ Versi sebelum 1 Desember 2026 tidak diarsipkan sebagai file terpisah. Isinya han
 | 2.6 | 8 Desember 2026 | Penyeragaman nama layar di teks (§3.16); FILE-08 mockup menu dan TOOL-07. |
 | 2.7 | 8 Desember 2026 | FILE-03 `System-Diagrams.html` dihapus atas permintaan pengguna; rujukan di DOC-07, DOC-08, DOC-09, DOC-12, dan README diperbarui. |
 | 2.8 | 8 Desember 2026 | Discovery Finance (§3.17): DOC-23 dan FILE-09 baru; BRD 0.8, Process Flow 0.6, SOP 0.8, Glosarium 1.4. |
-| 2.9 | 8 Desember 2026 | §3.18: D-ORG-19 DBO = role; PT Gym = PT Sinergi Pratama (GYM); DOC-23 0.2; FILE-10 baru; versi patch BRD, Process Flow, FSD, Workbook, DOC-18, DOC-19. |
+| 2.9 | 8 Desember 2026 | §3.18: D-ORG-19 DBO = role; PT Gym = PT A1 (GYM); DOC-23 0.2; FILE-10 baru; versi patch BRD, Process Flow, FSD, Workbook, DOC-18, DOC-19. |
 | 2.10 | 9 Desember 2026 | §3.19: hak akses DBO (dua role satu user), COA ditahan; DOC-13 1.5.1, FSD 0.8.2, DOC-23 0.3, FILE-09 0.3, FILE-10 0.2. |
 | 2.11 | 9 Desember 2026 | OQ-FIN-34 dan aturan persetujuan atas pengajuan DBO sendiri ditahan; SOD-01/OPS-SOD-01 tetap blokir. |
 | 2.12 | 9 Desember 2026 | §3.20: User Side diselaraskan dengan DOC (Register 2.11) dan DOC-23; PDF Finance baru. |

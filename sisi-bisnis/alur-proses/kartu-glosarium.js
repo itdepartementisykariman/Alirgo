@@ -125,7 +125,7 @@
     'SOP-24': { kat: 'SOP Pengguna', arti: 'Prosedur alokasi biaya bersama bulanan dari project penampung "Umum – PT x" ke project aktif.', lokasi: 'SOP-dan-Panduan-Pengguna_DOC-11.md (SOP-24)' },
     'OQ-FIN-07': { kat: 'Pertanyaan Terbuka', arti: 'Konfirmasi pemicu pengakuan pendapatan properti/PPJB (kapan uang muka 2120 diakui menjadi pendapatan).', lokasi: 'Review-Proses-Finance_DOC-23.md (§7, OQ-FIN-07)' },
     'FIN-AS-81': { kat: 'Fakta Discovery Finance', arti: 'Finance HO merekonsiliasi data penerimaan kasir sistem Gym terhadap mutasi rekening PT Gym.', lokasi: 'Review-Proses-Finance_DOC-23.md (§3.8)' },
-    'FIN-AS-83': { kat: 'Fakta Discovery Finance', arti: 'Transaksi pribadi di lokasi Gym (mis. jual vitamin pribadi) bukan pendapatan PT Sinergi Pratama.', lokasi: 'Review-Proses-Finance_DOC-23.md (§3.8)' },
+    'FIN-AS-83': { kat: 'Fakta Discovery Finance', arti: 'Transaksi pribadi di lokasi Gym (mis. jual vitamin pribadi) bukan pendapatan PT A1.', lokasi: 'Review-Proses-Finance_DOC-23.md (§3.8)' },
 
     // === Kode Akun COA Utama ===
     '1111': { kat: 'Akun COA', arti: 'Kas Kecil PT — dipakai sebagai akun kredit Belanja Langsung bersumber kas kecil.', lokasi: 'DOC-19_MDC (§6) & DOC-10_CFG (§2.D.1)' },

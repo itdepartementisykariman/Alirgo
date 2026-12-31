@@ -228,7 +228,7 @@ footer{color:var(--muted);font-size:12.5px;padding:30px 0 50px}
 
 <section id="gym">
   <h2><small>08</small>Gym dan kendali Finance terpusat</h2>
-  <p class="sub">Gym sudah mandiri dalam <b>pendanaan dan operasional</b> dengan PT sendiri, <b>PT Sinergi Pratama (GYM)</b>, tetapi Finance dan Accounting tetap di HO.</p>
+  <p class="sub">Gym sudah mandiri dalam <b>pendanaan dan operasional</b> dengan PT sendiri, <b>PT A1 (GYM)</b>, tetapi Finance dan Accounting tetap di HO.</p>
   <div class="swim" id="swimGym"></div>
   <div class="card"><b>Prinsip kepemilikan transaksi.</b> Penjualan pribadi di lokasi Gym (mis. vitamin, dana ke rekening pribadi) bukan pendapatan PT Gym, seperti warung independen di depan Indomaret bukan pendapatan Indomaret. ERP mencatat berdasarkan entitas yang bertransaksi, bukan lokasi. <span class="tag t-ok">Sejalan · satu voucher satu PT</span></div>
 </section>
@@ -293,7 +293,7 @@ const GAP=[
 ['FIN-G-14','DBO','HO › DBO › Cabang; DBO view-only','Tingkat DBO/Sub BU dihapus (D-ORG-16)','set','Ditetapkan: DBO adalah role, struktur mengikuti DOC (D-ORG-19). DBO mengajukan (staf) dan menyetujui (DBO), satu nama dua role. Persetujuan atas pengajuan sendiri ditahan (OQ-FIN-34); sistem tetap memblokir'],
 ['FIN-G-15','Cabang, site, departemen','Dimensi terpisah dari project','Cabang GFC → project + gudang; dimensi dinamis dan Cost Center tersedia','part','Tetapkan sebagai dimensi atau node struktur. OQ-FIN-05'],
 ['FIN-G-16','Akses Finance cabang','Finance cabang memegang 1–4 cabang','Hak transaksi per Company (BR-019)','part','Scope per cabang untuk Payment Request (BREQ-032)'],
-['FIN-G-17','Gym','PT Sinergi Pratama (GYM), dikonfirmasi; unit mandiri; penerimaan direkonsiliasi HO','Contoh dokumen: Project A1 / PT A1 (nama contoh); POS ringkasan harian (OQ-OPS-20)','part','Nama PT selesai. Sisa: posisi Gym BU atau project (OQ-FIN-02), mekanisme integrasi (OQ-FIN-12)'],
+['FIN-G-17','Gym','PT A1 (GYM), nama dummy; unit mandiri; penerimaan direkonsiliasi HO','Contoh dokumen: Project A1 / PT A1 (nama contoh); POS ringkasan harian (OQ-OPS-20)','part','Nama PT selesai. Sisa: posisi Gym BU atau project (OQ-FIN-02), mekanisme integrasi (OQ-FIN-12)'],
 ['FIN-G-18','Transaksi pribadi di lokasi unit','Bukan pendapatan PT','Satu voucher satu PT (D-ORG-15)','ok','Kebijakan tertulis + SOP'],
 ['FIN-G-19','Laporan gabungan vs konsolidasi','Perlu dibedakan','Label laporan manajemen, tanpa eliminasi fase 1 (BR-020, D-ORG-04)','ok','—'],
 ['FIN-G-20','Satu platform multi-company','ERP terpusat, laporan per PT','D-ORG-01, D-ORG-10, A-ORG-01','ok','—'],
@@ -312,7 +312,7 @@ const BREQ=[
 
 const OQ=[
 ['OQ-FIN-08','Siapa membuat Payment Entry? Jenis bayar mana yang wajib diverifikasi Accounting sebelum bayar?','Finance, Accounting, DBO',1],
-['OQ-FIN-02','PT Gym = PT Sinergi Pratama (GYM) sudah dikonfirmasi. Sisa: Gym = BU sendiri atau project?','Management',1],
+['OQ-FIN-02','Nama PT Gym sudah dikonfirmasi (di dokumen ditulis PT A1). Sisa: Gym = BU sendiri atau project?','Management',1],
 ['OQ-FIN-34','[Ditahan] Bila DBO mengajukan sendiri, siapa yang menyetujui? Selama ditahan, sistem memblokir.','Management, Finance',0],
 ['OQ-FIN-05','Cabang dimodelkan sebagai dimensi, project, atau node struktur?','Finance',1],
 ['OQ-FIN-07','Pemicu dan jurnal resmi pengakuan pendapatan; akun titipan vs uang muka?','Accounting',1],

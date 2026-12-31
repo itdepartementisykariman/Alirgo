@@ -283,7 +283,7 @@ Ringkasan dari `Kebutuhan-Modul-Operasional_DOC-18.md` (DOC-18) §5; rincian val
 
 ### 6C.1 As-Is unit GFC (ringkas)
 
-Rincian dan diagram As-Is ada di DOC-18 §4.1; perbandingan lengkap di DOC-18 §4.2. PT legal unit gym (GFC) adalah **PT Sinergi Pratama (GYM)** (dikonfirmasi pengguna 8 Des 2026). Di mockup dan contoh dokumen, PT ini masih ditulis dengan nama contoh **PT A1** di "Project A1 (GYM)"; **Gym adalah BU tersendiri** (ditetapkan 12 Des 2026, OQ-FIN-02 ditutup); project Gym berikutnya berada di BU yang sama. Struktur contoh "BU 1 → Project A1 (GYM)" hanya data ilustrasi (A-OPS-02).
+Rincian dan diagram As-Is ada di DOC-18 §4.1; perbandingan lengkap di DOC-18 §4.2. PT legal unit gym (GFC) ditulis dengan nama dummy **PT A1 (GYM)** di semua dokumen sampai data asli dimuat sesuai fasenya (arahan pengguna 31 Des 2026). Contoh project-nya "Project A1 (GYM)"; **Gym adalah BU tersendiri** (ditetapkan 12 Des 2026, OQ-FIN-02 ditutup); project Gym berikutnya berada di BU yang sama. Struktur contoh "BU 1 → Project A1 (GYM)" hanya data ilustrasi (A-OPS-02).
 
 | Proses | As-Is GFC | To-Be grup |
 |---|---|---|
@@ -480,7 +480,7 @@ Proses To-Be siap menjadi baseline desain ketika:
 | 0.4 | 5 Desember 2026 | Tingkat Sub BU dihapus (D-ORG-16): fakta §2.1, diagram dan catatan agregasi §6A (Project → BU → Organisasi, tanpa subtotal Sub BU), serta baris struktur organisasi §7 disesuaikan; pengelompokan project ditulis di nama project (OQ-IKG-10). |
 | 0.5 | 7 Desember 2026 | Penerapan usulan 7 Desember 2026 dan modul operasional (DOC-18/19/20): fakta §2.1 (D-ORG-17, D-ORG-18, GFC); catatan §6B ditutup (kepemilikan dokumen D-OPS-07, PPN CFG-P07 11%, Purchase Receipt 2150, aset 2155, auto-post BR-OPS-012); §6C baru: As-Is GFC ringkas dan To-Be penjualan dengan Delivery Note, pembelian dengan Material Request dan approval, belanja langsung, mutasi/opname stok (Mermaid); baris modul operasional di §7, §8, §9; OQ-IKG-10 dan approval PT lawan ditutup. |
 | 0.6 | 8 Desember 2026 | §2.6 As-Is Finance dari discovery 8 Des 2026 (DOC-23): Cash In, Cash Out dengan siklus harian, cash flow, cost control, perubahan lahan, penerimaan Gym, beserta perbedaannya dengan To-Be. Status header dan kesimpulan As-Is diperbarui. |
-| 0.6.1 | 8 Desember 2026 | §6C.1: PT legal Gym = PT Sinergi Pratama (GYM); PT A1 tetap nama contoh. |
+| 0.6.1 | 8 Desember 2026 | §6C.1: nama PT legal Gym dikonfirmasi; di dokumen ditulis PT A1 (GYM), nama dummy. |
 | 0.6.2 | 10 Desember 2026 | Nomor versi dihapus dari rujukan ke dokumen lain (baris Sumber, §6A); versi terkini dibaca di DOC-14 §1 sesuai aturan rujukan DOC-21 §4. Isi tidak berubah. |
 | 0.6.3 | 11 Desember 2026 | Flowchart penjualan: DN wajib dikecualikan bila pelanggan membayar lebih dulu tanpa DP (DOC-14 §3.32). |
 | 0.6.4 | 11 Desember 2026 | Ringkasan pembelian: ambang PO Rp 5.000.000 dan Rp 50.000.000 ditetapkan (DOC-14 §3.33). |
