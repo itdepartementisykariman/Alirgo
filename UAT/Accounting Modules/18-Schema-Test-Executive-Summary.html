@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ringkasan uji rancangan database Finance</title>
+<style>
+:root{color-scheme:light;--plane:#f4f6f9;--surface:#fff;--ink:#191919;--ink2:#5c5c5c;--grid:#e7e7e7;--axis:#c2c2c2;--line:rgba(11,11,11,.12);
+--s1:#257de0;--s2:#f47230;--s3:#00b894;--good:#0aac23;--warn:#fbb315;--band:#0e3d7e;--tint:#eaf2fc;--o1:#257de0;--o2:#1b64be;--o3:#0e3d7e;--link:#1757ac}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--plane:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#a6a6a6;--grid:#303030;--axis:#474747;--line:rgba(255,255,255,.13);
+--s1:#338ced;--s2:#e76624;--s3:#00a888;--band:#0c2c58;--tint:#14263d;--o1:#338ced;--o2:#2370cd;--o3:#1757ac;--link:#84b9f3}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--plane);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--link)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header{background:var(--band);color:#fff;padding:40px 0 44px}
+header p{margin:0;color:#e3edfa;max-width:60ch}
+header .meta{color:#c9dcf5;font-size:14px;margin:0 0 20px;max-width:none}
+.hero{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:48px;align-items:end}
+h1{font-size:clamp(28px,4.2vw,42px);line-height:1.15;margin:0 0 16px;letter-spacing:-.015em;text-wrap:balance}
+.num{font-size:clamp(64px,9vw,96px);font-weight:650;line-height:1;letter-spacing:-.03em}
+.num small{font-size:.4em;font-weight:500;color:#c9dcf5;letter-spacing:0}
+.numcap{color:#c9dcf5;margin-top:8px}
+section{padding:44px 0 0}
+h2{font-size:25px;line-height:1.25;margin:0 0 6px;letter-spacing:-.01em;text-wrap:balance}
+.lead{color:var(--ink2);margin:0 0 20px;max-width:70ch}
+h3{font-size:17px;line-height:1.35;margin:0 0 4px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px 22px;min-width:0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.sub{color:var(--ink2);font-size:14px;margin:0 0 10px}
+.so{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:15px}
+.chart{position:relative}
+.chart svg{display:block;width:100%;overflow:visible}
+svg text{font-family:inherit;font-size:13px;fill:var(--ink2)}
+svg .v{fill:var(--ink);font-weight:600;font-size:14px}
+svg .rl{fill:var(--ink);font-size:14px}
+svg .hit{fill:transparent;outline:none}
+svg .hit:focus-visible{stroke:var(--link);stroke-width:2}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--ink2);margin:0 0 8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+#tip{position:fixed;z-index:9;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:0 4px 18px rgba(0,0,0,.16);padding:8px 12px;font-size:14px;line-height:1.45;max-width:270px;display:none}
+#tip b{display:block}
+.proof{list-style:none;margin:0;padding:0}
+.proof li{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr);gap:6px 24px;padding:14px 0;border-top:1px solid var(--line)}
+.proof li:first-child{border-top:0;padding-top:2px}.proof li:last-child{padding-bottom:2px}
+.st{font-size:14px;font-weight:600;white-space:nowrap}
+.st svg{width:18px;height:18px;vertical-align:-4px;margin-right:7px}
+.proof span{color:var(--ink2);font-size:15px}
+.opt{display:flex;flex-direction:column}
+.opt dl{margin:14px 0 0;font-size:15px}.opt dt{color:var(--ink2);font-size:14px}.opt dd{margin:0 0 10px}
+.seg{display:flex;gap:2px;height:28px;margin:10px 0 6px}
+.seg div{flex:1;border-radius:4px;color:#fff;font-size:13px;line-height:28px;padding-left:8px;white-space:nowrap}
+.empty{height:28px;margin:10px 0 6px;border:1px dashed var(--axis);border-radius:4px;font-size:13px;line-height:26px;padding-left:8px;color:var(--ink2)}
+.rec{background:var(--tint);border-radius:10px;padding:16px 22px;margin-top:18px}
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));list-style:none;margin:0 0 24px;padding:0}
+.steps li{border-top:2px solid var(--axis);padding:14px 14px 0 0;position:relative;font-size:14px;color:var(--ink2);line-height:1.4}
+.steps li::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--axis);box-shadow:0 0 0 2px var(--plane)}
+.steps .act::before{background:var(--s1)}
+.steps b{display:block;color:var(--ink);font-size:16px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 16px 10px 0;border-top:1px solid var(--line)}
+thead th{border-top:0;color:var(--ink2);font-weight:500;font-size:14px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+details{margin-top:12px;font-size:14px}summary{cursor:pointer;color:var(--link)}
+details table{font-size:14px;margin-top:8px}details th,details td{padding:6px 14px 6px 0}
+footer{padding:36px 0 48px;color:var(--ink2);font-size:14px}footer p{max-width:80ch;margin:0 0 8px}
+@media screen and (max-width:760px){.hero,.two{grid-template-columns:minmax(0,1fr);gap:24px}.two{gap:16px}.proof li{grid-template-columns:minmax(0,1fr)}
+.steps{grid-template-columns:minmax(0,1fr)}.steps li{border-top:0;border-left:2px solid var(--axis);padding:0 0 18px 20px}.steps li::before{top:5px;left:-7px}.wrap{padding:0 16px}.card{padding:18px 16px}}
+@media print{@page{size:A4;margin:12mm}.chart svg{height:auto}:root{--plane:#fff}body{font-size:12px}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.wrap{padding:0}header{padding:18px 20px}h1{font-size:25px}.num{font-size:56px}h2{font-size:18px}h3{font-size:14px}section{padding-top:20px}.card,.rec{padding:12px 14px}.two{gap:12px}.sub,.so,table,.opt dl,.opt dt,.proof span,.st,.legend,.steps li,footer{font-size:11.5px}.steps b{font-size:13px}.proof li{padding:8px 0}td,th{padding:6px 12px 6px 0}.card,.rec,.steps,tr,.lead,footer p{break-inside:avoid}h2,.lead,.steps{break-after:avoid}details,.noprint{display:none}footer{padding:18px 0 0}footer p,.lead{max-width:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="meta">ERP Isykariman · 1 Januari 2027 · untuk manajemen, Finance Controller, dan Treasury Grup</p>
+<div class="hero">
+<div><h1>Rancangan database Finance lolos uji. Kesiapan aplikasinya belum terbukti.</h1>
+<p>Data ganda dan data yang salah ditolak, sedangkan data yang sah tetap diterima. Rancangan layak dilanjutkan ke pengembangan, tetapi hasil ini belum menjadi dasar untuk go-live.</p></div>
+<div><div class="num">66 <small>dari 66</small></div><div class="numcap">pemeriksaan sesuai harapan pada draf 0.31</div></div>
+</div></div></header>
+
+<main class="wrap">
+<section>
+<h2>Kecenderungan: celah habis, uji bertambah, tetapi rancangan masih sering berubah</h2>
+<p class="lead">Enam versi draf yang tersimpan diuji ulang dengan skrip dari versi masing-masing.<span class="noprint"> Arahkan kursor ke grafik untuk melihat rinciannya.</span></p>
+<div class="two">
+<div class="card"><h3>Celah yang diketahui sudah tertutup sejak draf 0.18</h3><p class="sub">Jumlah topik yang masih punya celah, per versi draf</p><div class="chart" id="c1"></div>
+<p class="so">Keenam celah dari bahan keputusan Finance kini dicegah langsung oleh database.</p></div>
+<div class="card"><h3>Jumlah uji naik sekitar lima kali lipat dan semuanya lulus</h3><p class="sub">Jumlah pemeriksaan, per versi draf</p><div class="legend" id="l2"></div><div class="chart" id="c2"></div>
+<p class="so">Cakupan uji mengikuti pertumbuhan rancangan. Tidak ada pemeriksaan yang gagal di keenam versi.</p></div>
+</div>
+<div class="card" style="margin-top:18px"><h3>27 dari 33 revisi rancangan terjadi dalam tiga hari terakhir Desember</h3><p class="sub">Jumlah revisi draf yang dicatat per hari, Desember 2026</p><div class="chart" id="c3"></div>
+<p class="so"><b>Perlu diwaspadai.</b> Revisi makin sering menjelang rancangan dikunci 15 Januari 2027. Sebagian besar memasukkan keputusan baru. Setiap koreksi setelah tanggal itu berarti mengubah tabel dan mengulang uji, jadi jawaban yang cepat menekan risiko.</p></div>
+</section>
+
+<section>
+<h2>Risiko yang sudah dijaga database</h2>
+<p class="lead">Aturan yang baik menolak data yang salah tanpa menghambat data yang sah. Keduanya diuji untuk setiap risiko.</p>
+<div class="card"><div class="legend" id="l4"></div><div class="chart" id="c4"></div>
+<p class="so">Contoh nilainya: tanpa aturan ini, saldo bank Rp500 juta pada data uji bisa tercatat Rp1 miliar hanya karena berkas saldo awal dimuat dua kali.</p></div>
+</section>
+
+<section>
+<h2>Satu dari lima hal sudah terbukti</h2>
+<p class="lead">Empat hal lain perlu dibuktikan sebelum keputusan go-live.</p>
+<div class="card"><ul class="proof" id="proof"></ul></div>
+</section>
+
+<section>
+<h2>Keputusan utama: faktur lama dimasukkan satu per satu, atau cukup totalnya?</h2>
+<p class="lead">Ada dua arahan pada 31 Desember 2026. Catatan dari Finance menyebut saldo closing saja. Tim proyek memutuskan per faktur, dan rancangan saat ini mengikutinya.</p>
+<div class="two">
+<div class="card opt"><h3>Per faktur (dipakai rancangan)</h3><p class="sub">Yang terlihat di laporan umur, contoh sisa faktur Rp30 juta per 15 April 2027</p>
+<div class="seg" role="img" aria-label="Rp10 juta belum jatuh tempo, Rp10 juta lewat 1 sampai 30 hari, Rp10 juta lewat 31 sampai 60 hari"><div style="background:var(--o1)">Rp10 jt</div><div style="background:var(--o2)">Rp10 jt</div><div style="background:var(--o3)">Rp10 jt</div></div>
+<div class="legend"><span><i style="background:var(--o1)"></i>Belum jatuh tempo</span><span><i style="background:var(--o2)"></i>Lewat 1–30 hari</span><span><i style="background:var(--o3)"></i>Lewat 31–60 hari</span></div>
+<dl><dt>Persiapan Finance</dt><dd>Setiap PT menyiapkan daftar faktur belum lunas beserta jatuh temponya</dd><dt>Pembayaran faktur lama</dt><dd>Dicatat langsung ke fakturnya</dd><dt>Dampak ke rancangan</dt><dd>Tidak ada</dd></dl></div>
+<div class="card opt"><h3>Total saja (closing terakhir)</h3><p class="sub">Yang terlihat di laporan umur, contoh faktur yang sama</p>
+<div class="empty">Tidak tampil, dipantau di luar ERP</div>
+<div class="legend"><span>Saldo Rp30 juta hanya terlihat di buku besar</span></div>
+<dl><dt>Persiapan Finance</dt><dd>Cukup angka closing</dd><dt>Pembayaran faktur lama</dt><dd>Dijurnal manual dan dicocokkan dengan daftar di luar ERP</dd><dt>Dampak ke rancangan</dt><dd>Aturan impor dan uji yang sudah disiapkan perlu diubah</dd></dl></div>
+</div>
+<div class="rec"><b>Rekomendasi: per faktur.</b> Tagihan lama bisa dipantau dan dilunasi di satu sistem. PT yang tidak punya rincian boleh memakai satu baris per vendor atau pelanggan. Setelah saldo dimuat 1 April 2027, pilihan ini sulit diubah.</div>
+</section>
+
+<section>
+<h2>Yang diminta dari Anda</h2>
+<p class="lead">Bila tiga persetujuan pertama tidak dijawab, rancangan tetap memakai usulan yang ada.</p>
+<ol class="steps">
+<li class="act"><b>8 Jan</b>Jawaban Finance Controller</li><li class="act"><b>15 Jan</b>Rancangan dikunci, batas koreksi</li><li class="act"><b>22 Feb</b>Persetujuan pencocokan bank</li><li><b>1–5 Mar</b>Migrasi uji</li><li><b>29 Mar</b>Target go-live</li><li><b>1 Apr</b>Transaksi pertama</li></ol>
+<div class="card scroll"><table><thead><tr><th>Yang diminta</th><th>Dari</th><th>Paling lambat</th></tr></thead><tbody>
+<tr><td>Setujui faktur lama per faktur, atau koreksi</td><td>Finance Controller</td><td>8 Januari, koreksi terakhir 15 Januari</td></tr>
+<tr><td>Setujui penolakan saldo awal ganda dan pembatalan impor yang salah</td><td>Finance Controller</td><td>8 Januari</td></tr>
+<tr><td>Setujui pencocokan satu mutasi bank dengan beberapa jurnal, dan sebaliknya</td><td>Finance HO, Finance Controller</td><td>22 Februari</td></tr>
+<tr><td>Kirim contoh mutasi mingguan dan rekening koran bulanan dari tiap bank</td><td>Finance HO</td><td>Perlu konfirmasi, sebaiknya sebelum 22 Februari</td></tr>
+<tr><td>Lampirkan bukti uji aplikasi: versi, pelaksana, waktu, dan hasil</td><td>Tim yang menguji</td><td>Perlu konfirmasi, sebelum keputusan go-live</td></tr>
+</tbody></table></div>
+</section>
+</main>
+
+<footer class="wrap">
+<p><b>Dasar angka.</b> Skrip uji dijalankan ulang pada 1 Januari 2027 untuk draf 0.1, 0.6, 0.18, 0.19, 0.30, dan 0.31 di PGlite, versi ringan PostgreSQL, dengan data contoh dua usaha. Draf lain tidak tersimpan sebagai versi terpisah, sehingga tidak ikut diukur.</p>
+<p>Jumlah revisi dihitung dari baris riwayat perubahan draf SQL. Besar tiap revisi berbeda, jadi grafiknya menunjukkan frekuensi, bukan besarnya perubahan.</p>
+<p>Versi teks: <a href="18-Schema-Test-Executive-Summary.md">dokumen 18</a> · Rincian: <a href="16-Finance-Acceptance-Scenarios.md">skenario uji</a>, <a href="17-Finance-Decision-Record.md">catatan keputusan Finance</a>, <a href="sql/README.md">riwayat draf SQL</a>, <a href="uji-penerimaan/tools/uji-skema.mjs">skrip uji</a></p>
+</footer>
+<div id="tip" role="status"></div>
+
+<script>
+const VER=['0.1','0.6','0.18','0.19','0.30','0.31'];
+const CELAH=[6,3,0,0,0,0];
+const CELAH_KET=['Rekening koran, saldo awal, data master, pencocokan bank, ekspor, dan faktur lama','Rekening koran, saldo awal, dan faktur lama','Semua topik tertutup','Semua topik tertutup','Semua topik tertutup','Semua topik tertutup'];
+const UJI=[{n:'Uji umum rancangan',c:'--s1',d:[60,60,163,191,297,326]},{n:'Uji celah Finance',c:'--s2',d:[13,28,65,65,66,66]}];
+const REV=[['22',1],['23',0],['24',0],['25',1],['26',1],['27',2],['28',1],['29',8],['30',6],['31',13]];
+const RISK=[['Faktur lama ganda atau tidak lengkap',16,15,1],['Mutasi bank tercatat dua kali',4,4,0],['Mutasi atau jurnal terpakai dua kali',3,3,0],['Saldo awal dimuat dua kali',2,3,0],['Data master tersimpan dua kali',1,2,0],['Laporan umur tidak bisa diekspor',1,1,0],['Pemeriksaan dasar lain',6,2,2]];
+const RS=[['Data salah ditolak','--s1'],['Data sah diterima','--s2'],['Hitungan cocok','--s3']];
+const PROOF=[[1,'Aturan di database','66 pemeriksaan sesuai harapan','Selesai untuk draf 0.31, diulang bila rancangan berubah'],
+[0,'Perilaku aplikasi','Hak akses, persetujuan, dan kecocokan total diperiksa aplikasi','bukti hasil uji. Tim menyatakan sudah menguji, buktinya belum dilampirkan'],
+[0,'Server sebenarnya','Kecepatan dan pemakaian bersamaan belum diukur','uji ulang di server PostgreSQL'],
+[0,'Berkas bank asli','Susunan kolom tiap bank masih perkiraan','contoh berkas dari tiap bank'],
+[0,'Data perusahaan asli','Semua angka uji adalah data contoh','latihan migrasi sebelum go-live']];
+const $=s=>document.querySelector(s),tip=$('#tip');
+const bind=(root)=>root.querySelectorAll('.hit').forEach(h=>{const show=(x,y)=>{tip.innerHTML=h.dataset.t;tip.style.display='block';const r=tip.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(x+14,innerWidth-r.width-8))+'px';tip.style.top=Math.max(8,y-r.height-12)+'px'};
+ h.onpointermove=e=>show(e.clientX,e.clientY);h.onpointerleave=h.onblur=()=>tip.style.display='none';h.onfocus=()=>{const r=h.getBoundingClientRect();show(r.left+r.width/2,r.top+20)}});
+const hit=(x,y,w,h,t)=>`<rect class="hit" tabindex="0" role="img" aria-label="${t.replace(/<[^>]+>/g,' ').trim()}" data-t="${t}" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
+const col=(x,y,w,h,c)=>{const r=Math.min(4,h);return `<path fill="var(${c})" d="M${x},${y+h}V${y+r}Q${x},${y} ${x+r},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h}Z"/>`};
+const svg=(el,w,h,b,l)=>{el.querySelector('svg')?.remove();el.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 ${w} ${h}" height="${h}" role="group" aria-label="${l}">${b}</svg>`);bind(el)};
+const grid=(ticks,Y,x0,x1)=>ticks.map(t=>`<line x1="${x0}" x2="${x1}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(${t?'--grid':'--axis'})"/><text x="${x0-8}" y="${Y(t)+4}" text-anchor="end">${t}</text>`).join('');
+function columns(el,cats,vals,ticks,tips,H,c,lbl,pre,label){const W=el.clientWidth,x0=30,y0=18,y1=H-26,mx=ticks.at(-1),Y=v=>y1-(y1-y0)*v/mx,b=(W-x0)/cats.length,bw=Math.min(24,b*.6);
+ svg(el,W,H,grid(ticks,Y,x0,W)+cats.map((k,i)=>{const cx=x0+b*(i+.5),v=vals[i];return (v?col(cx-bw/2,Y(v),bw,y1-Y(v),c(i)):'')+(lbl(i)?`<text class="v" x="${cx}" y="${Y(v)-7}" text-anchor="middle">${v}</text>`:'')+`<text x="${cx}" y="${H-7}" text-anchor="middle">${pre+k}</text>`+hit(x0+b*i,y0-14,b,y1-y0+14,tips(i))}).join(''),label)}
+function lines(){const el=$('#c2'),W=el.clientWidth,H=236,x0=38,x1=W-44,y0=14,y1=H-26,Y=v=>y1-(y1-y0)*v/400,X=i=>x0+14+(x1-x0-14)*i/(VER.length-1),st=(x1-x0-14)/(VER.length-1);
+ svg(el,W,H,grid([0,100,200,300,400],Y,x0,W)+UJI.map(s=>`<polyline fill="none" stroke="var(${s.c})" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="${s.d.map((v,i)=>X(i)+','+Y(v)).join(' ')}"/>`+s.d.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="4.5" fill="var(${s.c})" stroke="var(--surface)" stroke-width="2"/>`).join('')+`<text class="v" x="${X(5)+11}" y="${Y(s.d[5])+5}">${s.d[5]}</text>`).join('')+VER.map((k,i)=>`<text x="${X(i)}" y="${H-7}" text-anchor="middle">${k}</text>`+hit(X(i)-st/2,y0,st,y1-y0,`<b>Draf ${k}</b>${UJI.map(s=>s.n+': '+s.d[i]).join('<br>')}<br>Gagal: 0`)).join(''),'Jumlah pemeriksaan per versi draf')}
+function risks(){const el=$('#c4'),W=el.clientWidth,nar=W<620,lw=nar?0:270,row=nar?56:40,H=RISK.length*row+6,mx=32,sc=(W-lw-40)/mx;
+ svg(el,W,H,RISK.map((r,i)=>{const y=i*row+(nar?26:9),tot=r[1]+r[2]+r[3];let x=lw,o=`<text class="rl" x="0" y="${nar?y-9:y+16}">${r[0]}</text>`;const parts=[1,2,3].filter(k=>r[k]);
+ parts.forEach((k,j)=>{const w=r[k]*sc-2,last=j===parts.length-1;o+=last?`<path fill="var(${RS[k-1][1]})" d="M${x},${y}H${x+w-4}q4,0 4,4v14q0,4 -4,4H${x}Z"/>`:`<rect fill="var(${RS[k-1][1]})" x="${x}" y="${y}" width="${w}" height="22"/>`;x+=r[k]*sc});
+ return o+`<text class="v" x="${x+6}" y="${y+16}">${tot}</text>`+hit(0,i*row,W,row,`<b>${r[0]}</b>${parts.map(k=>RS[k-1][0]+': '+r[k]).join('<br>')}<br>Sesuai harapan: ${tot} dari ${tot}`)}).join(''),'Jumlah pemeriksaan per risiko')}
+function draw(){const H=236;
+ columns($('#c1'),VER,CELAH,[0,2,4,6],i=>`<b>Draf ${VER[i]}: ${CELAH[i]} celah</b>${CELAH_KET[i]}`,264,()=>'--s1',()=>true,'','Jumlah celah per versi draf');
+ lines();
+ columns($('#c3'),REV.map(r=>r[0]),REV.map(r=>r[1]),[0,5,10,15],i=>`<b>${REV[i][0]} Desember 2026</b>${REV[i][1]} revisi`,220,i=>i>6?'--s1':'--axis',i=>i>6,'','Jumlah revisi per hari');
+ risks()}
+const leg=a=>a.map(([n,c])=>`<span><i style="background:var(${c})"></i>${n}</span>`).join('');
+$('#l2').innerHTML=leg(UJI.map(s=>[s.n,s.c]));$('#l4').innerHTML=leg(RS);
+const tbl=(id,h,rows)=>$(id).insertAdjacentHTML('afterend',`<details><summary>Lihat angka dalam tabel</summary><div class="scroll"><table><thead><tr>${h.map((x,i)=>`<th${i?' class="n"':''}>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((x,i)=>`<td${i?' class="n"':''}>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>`);
+tbl('#c1',['Draf','Celah terbuka'],VER.map((v,i)=>[v,CELAH[i]]));
+tbl('#c2',['Draf',...UJI.map(s=>s.n)],VER.map((v,i)=>[v,...UJI.map(s=>s.d[i])]));
+tbl('#c3',['Desember 2026','Revisi'],REV);
+tbl('#c4',['Risiko',...RS.map(r=>r[0]),'Total'],RISK.map(r=>[...r,r[1]+r[2]+r[3]]));
+const ok='<svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="var(--good)"/><path d="M5 9.3l2.7 2.7L13 6.6" fill="none" stroke="#fff" stroke-width="2"/></svg>',no='<svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="var(--warn)"/><path d="M9 4.6v5.2M9 12v1.6" stroke="#0b0b0b" stroke-width="2"/></svg>';
+$('#proof').innerHTML=PROOF.map(p=>`<li><div class="st">${p[0]?ok+'Terbukti':no+'Belum terbukti'}</div><div><b>${p[1]}</b><br><span>${p[2]}</span></div><span>${p[0]?'':'Dibutuhkan: '}${p[3]}</span></li>`).join('');
+draw();let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;draw()}});
+addEventListener('keydown',e=>{if(e.key==='Escape')tip.style.display='none'});
+</script>
+</body>
+</html>
